@@ -276,3 +276,8 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 [ACI-0370目录会签角色返修](governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md)：DRAFT，VR036901 FAIL返修，新后继待独立复验。
 
 [ACI-0371医生工作台目录选择](governance/ACI-0371-W04-WORKSPACE-CATALOG.md)：DRAFT/IN_PROGRESS；前驱AP037001已接受，新UI独立复核另行。
+
+
+## 2026-10-12 Issue 6 / ACI-0374
+
+[本地远端对账](governance/LOCAL_REMOTE_RECONCILIATION.md) — DRAFT / AWAITING_VALIDATION；75 worktree、111原本地提交、17缺失freeze原对象清单；PR8原接受源已交审核分支，新CI两项FAIL，GO_LIVE_WITHHELD。

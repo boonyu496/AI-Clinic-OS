@@ -1,0 +1,2846 @@
+[
+  {
+    "ref": "refs/heads/aci-0114-vitals-allergy-history",
+    "type": "commit",
+    "object": "87319da6a21ea2cad38a554d891b5a0e7ea7951c",
+    "peeled": "87319da6a21ea2cad38a554d891b5a0e7ea7951c",
+    "remote_object": "87319da6a21ea2cad38a554d891b5a0e7ea7951c",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/aci-0109-independent-review",
+    "type": "commit",
+    "object": "0eb21134efe6fd6473395cd0d0e43da6d87c1e33",
+    "peeled": "0eb21134efe6fd6473395cd0d0e43da6d87c1e33",
+    "remote_object": "0eb21134efe6fd6473395cd0d0e43da6d87c1e33",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/aci-0110-independent-review",
+    "type": "commit",
+    "object": "07d11b2c7a438f1d373d6d5bd961c20230e45144",
+    "peeled": "07d11b2c7a438f1d373d6d5bd961c20230e45144",
+    "remote_object": "07d11b2c7a438f1d373d6d5bd961c20230e45144",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/aci-0111-independent-review",
+    "type": "commit",
+    "object": "f6a2b1065e5a7515ddbfc563a2aa0f81241f497b",
+    "peeled": "f6a2b1065e5a7515ddbfc563a2aa0f81241f497b",
+    "remote_object": "f6a2b1065e5a7515ddbfc563a2aa0f81241f497b",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/aci-0114-correction-care-implementation",
+    "type": "commit",
+    "object": "1675c265f6428f1ff890bec716c95001686f2d7c",
+    "peeled": "1675c265f6428f1ff890bec716c95001686f2d7c",
+    "remote_object": "1675c265f6428f1ff890bec716c95001686f2d7c",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/aci-0115-clinical-note-confirmation",
+    "type": "commit",
+    "object": "474bf54bd9e7ce57f90fc7dae0c5c107aa5f8cef",
+    "peeled": "474bf54bd9e7ce57f90fc7dae0c5c107aa5f8cef",
+    "remote_object": "474bf54bd9e7ce57f90fc7dae0c5c107aa5f8cef",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/aci-0120-audio-retention-privacy",
+    "type": "commit",
+    "object": "3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+    "peeled": "3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+    "remote_object": "3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/aci-0175-0177-independent-review",
+    "type": "commit",
+    "object": "d2ae910c364d8f8f919c8ecaf7f182b362ce5846",
+    "peeled": "d2ae910c364d8f8f919c8ecaf7f182b362ce5846",
+    "remote_object": "d2ae910c364d8f8f919c8ecaf7f182b362ce5846",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/clinic-remediation-plan-20261006",
+    "type": "commit",
+    "object": "371542107f24b6d02070f1e27bbeb3ab8e8ca01e",
+    "peeled": "371542107f24b6d02070f1e27bbeb3ab8e8ca01e",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/antigravity/direction2-cloud-e2e-suite",
+    "type": "commit",
+    "object": "6eef0ca79bbd67756435faa630f9813bb8f8a08b",
+    "peeled": "6eef0ca79bbd67756435faa630f9813bb8f8a08b",
+    "remote_object": "6eef0ca79bbd67756435faa630f9813bb8f8a08b",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/direction3-condition-rx-safety",
+    "type": "commit",
+    "object": "079e91202dff2cb6d54c667b6a65a8c42bda2184",
+    "peeled": "079e91202dff2cb6d54c667b6a65a8c42bda2184",
+    "remote_object": "079e91202dff2cb6d54c667b6a65a8c42bda2184",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/antigravity/direction4-full-encounter-completion",
+    "type": "commit",
+    "object": "7ba0ad22992d344e68430523b3bd9a99e1ff881e",
+    "peeled": "7ba0ad22992d344e68430523b3bd9a99e1ff881e",
+    "remote_object": "7ba0ad22992d344e68430523b3bd9a99e1ff881e",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/backup/uncommitted-worktree-20260917-pre-phase2-merge",
+    "type": "commit",
+    "object": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+    "peeled": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+    "remote_object": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0237-safety-current-medication",
+    "type": "commit",
+    "object": "47e93e9b11a1e62297b62c3801b121a60dabc66f",
+    "peeled": "47e93e9b11a1e62297b62c3801b121a60dabc66f",
+    "remote_object": "47e93e9b11a1e62297b62c3801b121a60dabc66f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0238-drug-instruction-review",
+    "type": "commit",
+    "object": "8c277d96905130ceb3c7cf582c8d1955f01dcf22",
+    "peeled": "8c277d96905130ceb3c7cf582c8d1955f01dcf22",
+    "remote_object": "8c277d96905130ceb3c7cf582c8d1955f01dcf22",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0239-v1-verification",
+    "type": "commit",
+    "object": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
+    "peeled": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
+    "remote_object": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0240-s1",
+    "type": "commit",
+    "object": "c76dab5eced8eec12a2bd190667f91830017b9c7",
+    "peeled": "c76dab5eced8eec12a2bd190667f91830017b9c7",
+    "remote_object": "c76dab5eced8eec12a2bd190667f91830017b9c7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0241-r1",
+    "type": "commit",
+    "object": "ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8",
+    "peeled": "ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8",
+    "remote_object": "ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0242-k1",
+    "type": "commit",
+    "object": "d04324d9bf2a0460a6dbc39e372829ebb26f4bc7",
+    "peeled": "d04324d9bf2a0460a6dbc39e372829ebb26f4bc7",
+    "remote_object": "d04324d9bf2a0460a6dbc39e372829ebb26f4bc7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0243-e1",
+    "type": "commit",
+    "object": "50633f68ac1bdf383fafeee5005e2b57b9697a6a",
+    "peeled": "50633f68ac1bdf383fafeee5005e2b57b9697a6a",
+    "remote_object": "50633f68ac1bdf383fafeee5005e2b57b9697a6a",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0244-t1",
+    "type": "commit",
+    "object": "09734bd6ad822f30d0a04888562ae956641f36ac",
+    "peeled": "09734bd6ad822f30d0a04888562ae956641f36ac",
+    "remote_object": "09734bd6ad822f30d0a04888562ae956641f36ac",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0245-x1",
+    "type": "commit",
+    "object": "d3c17c426474b25b1f626bfb492e9bfb27350066",
+    "peeled": "d3c17c426474b25b1f626bfb492e9bfb27350066",
+    "remote_object": "d3c17c426474b25b1f626bfb492e9bfb27350066",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0246-p1",
+    "type": "commit",
+    "object": "cb32a4a162b5621e7517afd821f84787d347cab0",
+    "peeled": "cb32a4a162b5621e7517afd821f84787d347cab0",
+    "remote_object": "cb32a4a162b5621e7517afd821f84787d347cab0",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0271-n3-pre-pilot-gates",
+    "type": "commit",
+    "object": "e2e5fafae19608d2a4be57bb4587e1f79814746a",
+    "peeled": "e2e5fafae19608d2a4be57bb4587e1f79814746a",
+    "remote_object": "e2e5fafae19608d2a4be57bb4587e1f79814746a",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0272-n3-field-pack-adaptation",
+    "type": "commit",
+    "object": "8a02895b6c34f854ebc595cacb9a17fde39cd8dd",
+    "peeled": "8a02895b6c34f854ebc595cacb9a17fde39cd8dd",
+    "remote_object": "8a02895b6c34f854ebc595cacb9a17fde39cd8dd",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0293-repair",
+    "type": "commit",
+    "object": "8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e",
+    "peeled": "8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e",
+    "remote_object": "8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0293-repair-r2",
+    "type": "commit",
+    "object": "2a380265bd4e7293c951535e69a4a35fc6e5e1b5",
+    "peeled": "2a380265bd4e7293c951535e69a4a35fc6e5e1b5",
+    "remote_object": "2a380265bd4e7293c951535e69a4a35fc6e5e1b5",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0294-today-board",
+    "type": "commit",
+    "object": "6cfba95d9633e9940e16f7f3c1884184811e7e8a",
+    "peeled": "6cfba95d9633e9940e16f7f3c1884184811e7e8a",
+    "remote_object": "8099073459f413b77640fe7d553627b4f770e2a7",
+    "remote_peeled": null,
+    "status": "CONFLICT"
+  },
+  {
+    "ref": "refs/heads/candidate/aci-0295-ops-paper",
+    "type": "commit",
+    "object": "88d787463b4850fce05d2a90016c1ffb9f2c08a8",
+    "peeled": "88d787463b4850fce05d2a90016c1ffb9f2c08a8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/candidate/clinic-phase4-wp41",
+    "type": "commit",
+    "object": "615004348b2d8b44850bb02fa237252b5f84e4e0",
+    "peeled": "615004348b2d8b44850bb02fa237252b5f84e4e0",
+    "remote_object": "615004348b2d8b44850bb02fa237252b5f84e4e0",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/clinic-phase4-wp42",
+    "type": "commit",
+    "object": "c1df216a216476287c2c248f73dbe653b90b3603",
+    "peeled": "c1df216a216476287c2c248f73dbe653b90b3603",
+    "remote_object": "c1df216a216476287c2c248f73dbe653b90b3603",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/g2-01-release-candidate",
+    "type": "commit",
+    "object": "448832a642e1a525ec05d127fc2e6e2ce490fef9",
+    "peeled": "448832a642e1a525ec05d127fc2e6e2ce490fef9",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/candidate/knowledge-phase1-infra",
+    "type": "commit",
+    "object": "60ff8703d5aafd07d50c84afb74a81d4858c6424",
+    "peeled": "60ff8703d5aafd07d50c84afb74a81d4858c6424",
+    "remote_object": "60ff8703d5aafd07d50c84afb74a81d4858c6424",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/knowledge-phase2-wp21",
+    "type": "commit",
+    "object": "fded750448ed6d7c30e8e35beabbdc6a30529f71",
+    "peeled": "fded750448ed6d7c30e8e35beabbdc6a30529f71",
+    "remote_object": "fded750448ed6d7c30e8e35beabbdc6a30529f71",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/knowledge-phase2-wp21-official",
+    "type": "commit",
+    "object": "e6c7d823db4e94b89d71ebf24c78c2b4b4f1c275",
+    "peeled": "e6c7d823db4e94b89d71ebf24c78c2b4b4f1c275",
+    "remote_object": "e6c7d823db4e94b89d71ebf24c78c2b4b4f1c275",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/knowledge-phase2-wp22",
+    "type": "commit",
+    "object": "5386fcaaa0f002c3b32e1c99e2d4054086ac6b26",
+    "peeled": "5386fcaaa0f002c3b32e1c99e2d4054086ac6b26",
+    "remote_object": "5386fcaaa0f002c3b32e1c99e2d4054086ac6b26",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/knowledge-phase2-wp23",
+    "type": "commit",
+    "object": "a272c01a2c302615cd61d8e8d9dc886fccd813fd",
+    "peeled": "a272c01a2c302615cd61d8e8d9dc886fccd813fd",
+    "remote_object": "a272c01a2c302615cd61d8e8d9dc886fccd813fd",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/knowledge-phase3-wp31",
+    "type": "commit",
+    "object": "d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5",
+    "peeled": "d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5",
+    "remote_object": "d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/knowledge-phase3-wp32",
+    "type": "commit",
+    "object": "6de58b81b81293d6c35dc6be4a1173f6dc287db8",
+    "peeled": "6de58b81b81293d6c35dc6be4a1173f6dc287db8",
+    "remote_object": "6de58b81b81293d6c35dc6be4a1173f6dc287db8",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/candidate/knowledge-phase3-wp33",
+    "type": "commit",
+    "object": "ed682fe1970fdca861719086321f448e5950eea4",
+    "peeled": "ed682fe1970fdca861719086321f448e5950eea4",
+    "remote_object": "ed682fe1970fdca861719086321f448e5950eea4",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0114-gate-baseline",
+    "type": "commit",
+    "object": "683ca6396f05a44c8ef89d653373e1e22d77b6da",
+    "peeled": "683ca6396f05a44c8ef89d653373e1e22d77b6da",
+    "remote_object": "683ca6396f05a44c8ef89d653373e1e22d77b6da",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0114-implementation",
+    "type": "commit",
+    "object": "7ddb4361c9918b8a17c9b48bf3206c9e4facb569",
+    "peeled": "7ddb4361c9918b8a17c9b48bf3206c9e4facb569",
+    "remote_object": "7ddb4361c9918b8a17c9b48bf3206c9e4facb569",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0115-sync-retry-rework",
+    "type": "commit",
+    "object": "857e6d602d13a75d39780c0ab1be98b32a1ea5da",
+    "peeled": "857e6d602d13a75d39780c0ab1be98b32a1ea5da",
+    "remote_object": "857e6d602d13a75d39780c0ab1be98b32a1ea5da",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0117-recording-consent",
+    "type": "commit",
+    "object": "ddba97197a8b4e0bd994be866b05cc79148c62eb",
+    "peeled": "ddba97197a8b4e0bd994be866b05cc79148c62eb",
+    "remote_object": "ddba97197a8b4e0bd994be866b05cc79148c62eb",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0118-batch-transcription",
+    "type": "commit",
+    "object": "65f707a89388a2a7befee52eb69dc8322e484236",
+    "peeled": "65f707a89388a2a7befee52eb69dc8322e484236",
+    "remote_object": "65f707a89388a2a7befee52eb69dc8322e484236",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0125-erp-fefo",
+    "type": "commit",
+    "object": "6d55ac6576702130e9bda859f093c86ee5604032",
+    "peeled": "6d55ac6576702130e9bda859f093c86ee5604032",
+    "remote_object": "6d55ac6576702130e9bda859f093c86ee5604032",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0134-tls-backup-recovery",
+    "type": "commit",
+    "object": "00b8de3e108577eec0226e73233da7a41119bb82",
+    "peeled": "00b8de3e108577eec0226e73233da7a41119bb82",
+    "remote_object": "00b8de3e108577eec0226e73233da7a41119bb82",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0140-allergy-version-contract",
+    "type": "commit",
+    "object": "f6275f83cb799c4b1d1322872eeab733f6403426",
+    "peeled": "f6275f83cb799c4b1d1322872eeab733f6403426",
+    "remote_object": "f6275f83cb799c4b1d1322872eeab733f6403426",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0141-shared-root-governance",
+    "type": "commit",
+    "object": "2ae0c00f97e736ba9cd1e1b7db353b3492429a37",
+    "peeled": "2ae0c00f97e736ba9cd1e1b7db353b3492429a37",
+    "remote_object": "2ae0c00f97e736ba9cd1e1b7db353b3492429a37",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0143-login-baseline-repair",
+    "type": "commit",
+    "object": "ba9e1cde3c943e5b889ac7fb48358585fc38516d",
+    "peeled": "ba9e1cde3c943e5b889ac7fb48358585fc38516d",
+    "remote_object": "ba9e1cde3c943e5b889ac7fb48358585fc38516d",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0146-erpnext-stock-posting",
+    "type": "commit",
+    "object": "5fee1038c9e1bba6720dd397f539b795fd03e630",
+    "peeled": "5fee1038c9e1bba6720dd397f539b795fd03e630",
+    "remote_object": "5fee1038c9e1bba6720dd397f539b795fd03e630",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0151-fast-uri-security",
+    "type": "commit",
+    "object": "efaefaf4f03ade6806840947722b7c7e95602a1d",
+    "peeled": "efaefaf4f03ade6806840947722b7c7e95602a1d",
+    "remote_object": "efaefaf4f03ade6806840947722b7c7e95602a1d",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0158-governance-currentness",
+    "type": "commit",
+    "object": "0384256dcb1600f083d60e0f85aa49ab22af4778",
+    "peeled": "0384256dcb1600f083d60e0f85aa49ab22af4778",
+    "remote_object": "0384256dcb1600f083d60e0f85aa49ab22af4778",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0175-billing-dispense-task-row",
+    "type": "commit",
+    "object": "41de87e92bd9b8a677630d91defe6a1ec558a8e4",
+    "peeled": "41de87e92bd9b8a677630d91defe6a1ec558a8e4",
+    "remote_object": "41de87e92bd9b8a677630d91defe6a1ec558a8e4",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0176-diagnosis-confirmation-status",
+    "type": "commit",
+    "object": "bd4c3d7562089cd3590e76d4ebb87eb258bf7cb4",
+    "peeled": "bd4c3d7562089cd3590e76d4ebb87eb258bf7cb4",
+    "remote_object": "bd4c3d7562089cd3590e76d4ebb87eb258bf7cb4",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0177-format-gate-repair",
+    "type": "commit",
+    "object": "3a85610c56ff1b92d72d1968253dd5454d00ed2b",
+    "peeled": "3a85610c56ff1b92d72d1968253dd5454d00ed2b",
+    "remote_object": "3a85610c56ff1b92d72d1968253dd5454d00ed2b",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0178-encounter-complete",
+    "type": "commit",
+    "object": "1f1fa1a3939d67b12306a2a249b0f8858b0be555",
+    "peeled": "1f1fa1a3939d67b12306a2a249b0f8858b0be555",
+    "remote_object": "1f1fa1a3939d67b12306a2a249b0f8858b0be555",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0179-direction234-sanitized",
+    "type": "commit",
+    "object": "cd39e1484e5cdd4531086e47b293b5c756712108",
+    "peeled": "cd39e1484e5cdd4531086e47b293b5c756712108",
+    "remote_object": "cd39e1484e5cdd4531086e47b293b5c756712108",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0180-cloud-p0-e2e",
+    "type": "commit",
+    "object": "aedab4311beb00e629a6b533cd6b98a8c6a974d5",
+    "peeled": "aedab4311beb00e629a6b533cd6b98a8c6a974d5",
+    "remote_object": "aedab4311beb00e629a6b533cd6b98a8c6a974d5",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0181-p1-appointment-queue",
+    "type": "commit",
+    "object": "55e8280e1e91938f159188299dab78087c552c15",
+    "peeled": "55e8280e1e91938f159188299dab78087c552c15",
+    "remote_object": "55e8280e1e91938f159188299dab78087c552c15",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0182-appointment-lifecycle",
+    "type": "commit",
+    "object": "818142dc5f616bc653777894541304a8a5605bc7",
+    "peeled": "818142dc5f616bc653777894541304a8a5605bc7",
+    "remote_object": "818142dc5f616bc653777894541304a8a5605bc7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0185-governance-closeout",
+    "type": "commit",
+    "object": "e011c971652d9a1220c2da20a03799ea58a939bd",
+    "peeled": "e011c971652d9a1220c2da20a03799ea58a939bd",
+    "remote_object": "e011c971652d9a1220c2da20a03799ea58a939bd",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0186-human-decisions",
+    "type": "commit",
+    "object": "93f1db322a44efe14718eaccccf3266430e91ddb",
+    "peeled": "93f1db322a44efe14718eaccccf3266430e91ddb",
+    "remote_object": "93f1db322a44efe14718eaccccf3266430e91ddb",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0187-t09-reliability",
+    "type": "commit",
+    "object": "53a9795018616fb15a8c2743708f42dada192063",
+    "peeled": "53a9795018616fb15a8c2743708f42dada192063",
+    "remote_object": "53a9795018616fb15a8c2743708f42dada192063",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0226-remote-scribe",
+    "type": "commit",
+    "object": "59ae184d0b3bf96126c2299dbb32ce9a7173ea38",
+    "peeled": "59ae184d0b3bf96126c2299dbb32ce9a7173ea38",
+    "remote_object": "59ae184d0b3bf96126c2299dbb32ce9a7173ea38",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0270-vr027006-hba",
+    "type": "commit",
+    "object": "b5b31d436e3126aaf5a361184df993b8e566903c",
+    "peeled": "b5b31d436e3126aaf5a361184df993b8e566903c",
+    "remote_object": "b5b31d436e3126aaf5a361184df993b8e566903c",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0278-comprehensive-remediation",
+    "type": "commit",
+    "object": "b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416",
+    "peeled": "b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416",
+    "remote_object": "b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0278-pre-review-checkpoint",
+    "type": "commit",
+    "object": "00b9271d04791ae7ffbb13b6934f9111ae40c138",
+    "peeled": "00b9271d04791ae7ffbb13b6934f9111ae40c138",
+    "remote_object": "00b9271d04791ae7ffbb13b6934f9111ae40c138",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0278-vr027811-repair",
+    "type": "commit",
+    "object": "f384115168e34d471f48cb65704c652599a6db95",
+    "peeled": "f384115168e34d471f48cb65704c652599a6db95",
+    "remote_object": "f384115168e34d471f48cb65704c652599a6db95",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0278-vr027814-remediation",
+    "type": "commit",
+    "object": "5739a79c0fddcaa3929842cbb4c4bf6ff13bfa8a",
+    "peeled": "5739a79c0fddcaa3929842cbb4c4bf6ff13bfa8a",
+    "remote_object": "5739a79c0fddcaa3929842cbb4c4bf6ff13bfa8a",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0279-vr027901-remediation",
+    "type": "commit",
+    "object": "4debdb0eab720c01c2ac5b109340947f086a68ef",
+    "peeled": "4debdb0eab720c01c2ac5b109340947f086a68ef",
+    "remote_object": "4debdb0eab720c01c2ac5b109340947f086a68ef",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0286-repair",
+    "type": "commit",
+    "object": "747eec4924bf712d723839e72d2d83099cf5d478",
+    "peeled": "747eec4924bf712d723839e72d2d83099cf5d478",
+    "remote_object": "747eec4924bf712d723839e72d2d83099cf5d478",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0287-r1",
+    "type": "commit",
+    "object": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+    "peeled": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+    "remote_object": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0288-r1",
+    "type": "commit",
+    "object": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+    "peeled": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+    "remote_object": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0288-r2",
+    "type": "commit",
+    "object": "8cf8913f6bb7fa8e42b9fc6914e4d39dd7d8b121",
+    "peeled": "8cf8913f6bb7fa8e42b9fc6914e4d39dd7d8b121",
+    "remote_object": "8cf8913f6bb7fa8e42b9fc6914e4d39dd7d8b121",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0294-r3-repair",
+    "type": "commit",
+    "object": "99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+    "peeled": "99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0295-r4-repair",
+    "type": "commit",
+    "object": "8958377d32c4ab8a40ac67f9a1ae51697a29fea2",
+    "peeled": "8958377d32c4ab8a40ac67f9a1ae51697a29fea2",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0295-vr-029506-repair",
+    "type": "commit",
+    "object": "bda5aa72b3088d3c21cf1314bc2f87be665193d9",
+    "peeled": "bda5aa72b3088d3c21cf1314bc2f87be665193d9",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0295-vr-029508-repair",
+    "type": "commit",
+    "object": "51dee2a370cef546f43418bf96661c15c25648cb",
+    "peeled": "51dee2a370cef546f43418bf96661c15c25648cb",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0295-vr-029509-repair",
+    "type": "commit",
+    "object": "783a2fbec3692a3f6d1a2ba86c25a5b38a52d744",
+    "peeled": "783a2fbec3692a3f6d1a2ba86c25a5b38a52d744",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0296-vr-029601-repair",
+    "type": "commit",
+    "object": "ac663ed1a8d82299f92dc6422086ea4885443e5d",
+    "peeled": "ac663ed1a8d82299f92dc6422086ea4885443e5d",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0297-r1-repair",
+    "type": "commit",
+    "object": "81526f160b96ca2cef27293a400f64f534391266",
+    "peeled": "81526f160b96ca2cef27293a400f64f534391266",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0298-r1-repair",
+    "type": "commit",
+    "object": "01818936fbba9beee660c7f86032de3510188a88",
+    "peeled": "01818936fbba9beee660c7f86032de3510188a88",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0299-r1-repair",
+    "type": "commit",
+    "object": "87784355c98b13d39d89981e5a5cb2db114c5c2d",
+    "peeled": "87784355c98b13d39d89981e5a5cb2db114c5c2d",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0300-r1-repair",
+    "type": "commit",
+    "object": "0c0509e7f7339ab2e8a213aa0c9a1d78889a3aae",
+    "peeled": "0c0509e7f7339ab2e8a213aa0c9a1d78889a3aae",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0300-r2-repair",
+    "type": "commit",
+    "object": "ccdec281eff94a85c81f41bd21aea32cec26aefe",
+    "peeled": "ccdec281eff94a85c81f41bd21aea32cec26aefe",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0301-r1-repair",
+    "type": "commit",
+    "object": "176202dc48be031f05405d14a8af5c766d2964d4",
+    "peeled": "176202dc48be031f05405d14a8af5c766d2964d4",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0302-dim3-r1",
+    "type": "commit",
+    "object": "e5bad5ec5330ff9755162d0ca9f7403236f744ec",
+    "peeled": "e5bad5ec5330ff9755162d0ca9f7403236f744ec",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0302-r2-repair",
+    "type": "commit",
+    "object": "5fb061926e83a00d5331b414983cb6e13dce1f25",
+    "peeled": "5fb061926e83a00d5331b414983cb6e13dce1f25",
+    "remote_object": "97a734c615b9440aafc01fecb75cb0ebd204b450",
+    "remote_peeled": null,
+    "status": "CONFLICT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0305-r4-evidence",
+    "type": "commit",
+    "object": "5241d38daf69911cfe85b287cb1ff542851daf74",
+    "peeled": "5241d38daf69911cfe85b287cb1ff542851daf74",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0310-repair",
+    "type": "commit",
+    "object": "e17afca7f53da3e128cdbbac093159bfcd4c6af0",
+    "peeled": "e17afca7f53da3e128cdbbac093159bfcd4c6af0",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0311-repair",
+    "type": "commit",
+    "object": "ad3271930e908a48065e5ede397ded3c825b3ba8",
+    "peeled": "ad3271930e908a48065e5ede397ded3c825b3ba8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0311-repair-pre-withdrawal",
+    "type": "commit",
+    "object": "f4ab0ad98d3562106e28f71b496a43d5f804d8f5",
+    "peeled": "f4ab0ad98d3562106e28f71b496a43d5f804d8f5",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0311-repair-preformat",
+    "type": "commit",
+    "object": "afb45b91f9740c91dff12354ab83d7a001dcbc36",
+    "peeled": "afb45b91f9740c91dff12354ab83d7a001dcbc36",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0311-review",
+    "type": "commit",
+    "object": "14afbcd7c5f8f8bd0a82b3901a432d400c1a6b39",
+    "peeled": "14afbcd7c5f8f8bd0a82b3901a432d400c1a6b39",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0314-request-fulfillment-r2",
+    "type": "commit",
+    "object": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "peeled": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0315-accepted-integration",
+    "type": "commit",
+    "object": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "peeled": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0316-immutable-release",
+    "type": "commit",
+    "object": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "peeled": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0317-platform-identity",
+    "type": "commit",
+    "object": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "peeled": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci-0318-allergy-denial",
+    "type": "commit",
+    "object": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "peeled": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0278-remediation",
+    "type": "commit",
+    "object": "363c30b8ea9a2329cc8c9b97fb15c48f033324b9",
+    "peeled": "363c30b8ea9a2329cc8c9b97fb15c48f033324b9",
+    "remote_object": "363c30b8ea9a2329cc8c9b97fb15c48f033324b9",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci0283-root-repair",
+    "type": "commit",
+    "object": "a809f98a04479d7b064d64e4452281c5444feecf",
+    "peeled": "a809f98a04479d7b064d64e4452281c5444feecf",
+    "remote_object": "a809f98a04479d7b064d64e4452281c5444feecf",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci0283-self-mfa-repair",
+    "type": "commit",
+    "object": "8a200d599af5c2c5307d49d329e2d8b4fb23343b",
+    "peeled": "8a200d599af5c2c5307d49d329e2d8b4fb23343b",
+    "remote_object": "8a200d599af5c2c5307d49d329e2d8b4fb23343b",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci0285-r3-contract-repair",
+    "type": "commit",
+    "object": "aa2f7a0a839d372fd61b2759a1a000216a3318b9",
+    "peeled": "aa2f7a0a839d372fd61b2759a1a000216a3318b9",
+    "remote_object": "aa2f7a0a839d372fd61b2759a1a000216a3318b9",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci0292-repair",
+    "type": "commit",
+    "object": "235898c90aa7ea1ac581f3ede1d3f6e317a33a67",
+    "peeled": "235898c90aa7ea1ac581f3ede1d3f6e317a33a67",
+    "remote_object": "235898c90aa7ea1ac581f3ede1d3f6e317a33a67",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci0293-review-repair",
+    "type": "commit",
+    "object": "780ec291a87bd7bfb4a77cfae0d55ceae45a9fab",
+    "peeled": "780ec291a87bd7bfb4a77cfae0d55ceae45a9fab",
+    "remote_object": "780ec291a87bd7bfb4a77cfae0d55ceae45a9fab",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci0293-step2-frozen",
+    "type": "commit",
+    "object": "8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e",
+    "peeled": "8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e",
+    "remote_object": "8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci0302-d24-r3-repair",
+    "type": "commit",
+    "object": "a370659622a2de35777e810f2e01799e7b3d3b37",
+    "peeled": "a370659622a2de35777e810f2e01799e7b3d3b37",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0302-d24-repair",
+    "type": "commit",
+    "object": "f055fe210dc17e1970c578d5ab8c013fa1ef8da6",
+    "peeled": "f055fe210dc17e1970c578d5ab8c013fa1ef8da6",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0302-d25-r1-repair",
+    "type": "commit",
+    "object": "2c3ab09c0e9ef57afe1a9c190c225a2411810005",
+    "peeled": "2c3ab09c0e9ef57afe1a9c190c225a2411810005",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0320-scribe-binding",
+    "type": "commit",
+    "object": "34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+    "peeled": "34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0321-scribe-stop-upload",
+    "type": "commit",
+    "object": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "peeled": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0322-w12-source-audit",
+    "type": "commit",
+    "object": "3c5d3fc50400f1886845fdf8109806af98c35334",
+    "peeled": "3c5d3fc50400f1886845fdf8109806af98c35334",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0324-diagnosis-catalog",
+    "type": "commit",
+    "object": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "peeled": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0325-diagnosis-readback",
+    "type": "commit",
+    "object": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "peeled": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0326-diagnosis-source-preflight",
+    "type": "commit",
+    "object": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "peeled": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0327-knowledge-provenance-repair",
+    "type": "commit",
+    "object": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "peeled": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0328-accepted-inclusion-preflight",
+    "type": "commit",
+    "object": "ea7740bca64742be901d39da165fc32702daec47",
+    "peeled": "ea7740bca64742be901d39da165fc32702daec47",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0329-versioned-accepted-scope",
+    "type": "commit",
+    "object": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "peeled": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0330-accepted-scope-activation",
+    "type": "commit",
+    "object": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "peeled": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0331-release-readiness-preflight",
+    "type": "commit",
+    "object": "4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+    "peeled": "4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0332-source-acceptance-custody",
+    "type": "commit",
+    "object": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "peeled": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0333-control-scope-successor",
+    "type": "commit",
+    "object": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "peeled": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0334-control-scope-activation",
+    "type": "commit",
+    "object": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "peeled": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0335-real-source-custody-preparation",
+    "type": "commit",
+    "object": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "peeled": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0336-offline-source-restore",
+    "type": "commit",
+    "object": "8569e68d362ca698cf566b129168de6780f5c106",
+    "peeled": "8569e68d362ca698cf566b129168de6780f5c106",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0337-remote-ci-readonly-reconciliation",
+    "type": "commit",
+    "object": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "peeled": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0338-remote-ci-safe-diagnosis",
+    "type": "commit",
+    "object": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "peeled": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0339-precise-format-remediation",
+    "type": "commit",
+    "object": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "peeled": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0340-complete-ci-remediation",
+    "type": "commit",
+    "object": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "peeled": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0341-accepted-successor-inventory",
+    "type": "commit",
+    "object": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "peeled": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0342-complete-accepted-scope",
+    "type": "commit",
+    "object": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "peeled": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0343-integrated-source-preparation",
+    "type": "commit",
+    "object": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "peeled": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0344-remote-ci-integration-preflight",
+    "type": "commit",
+    "object": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "peeled": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "remote_object": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/aci0345-controlled-remote-pr-ci",
+    "type": "commit",
+    "object": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+    "peeled": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0346-main-protection-merge-preflight",
+    "type": "commit",
+    "object": "c9313f0cef1394d023114cbc4369843ea456fad8",
+    "peeled": "c9313f0cef1394d023114cbc4369843ea456fad8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0346-owner-acceptance-entitlement-gate",
+    "type": "commit",
+    "object": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+    "peeled": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0347-w11-retention-postgres",
+    "type": "commit",
+    "object": "771a0de27c8fcd5c34531840072adf84d44d9221",
+    "peeled": "771a0de27c8fcd5c34531840072adf84d44d9221",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0348-scribe-successor-inclusion",
+    "type": "commit",
+    "object": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "peeled": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0349-scribe-accepted-scope",
+    "type": "commit",
+    "object": "b7e8a583bc552709641ed50f90d343e42371e31f",
+    "peeled": "b7e8a583bc552709641ed50f90d343e42371e31f",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0350-scribe-scope-activation",
+    "type": "commit",
+    "object": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "peeled": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0351-exact-source-build-restore",
+    "type": "commit",
+    "object": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+    "peeled": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0352-test-successor-inclusion",
+    "type": "commit",
+    "object": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+    "peeled": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0353-complete-scope-restore-preparation",
+    "type": "commit",
+    "object": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+    "peeled": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0354-activation-local-artifacts",
+    "type": "commit",
+    "object": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+    "peeled": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0355-v1-continuation",
+    "type": "commit",
+    "object": "3ad81564344d1eb3a1b4ef4ae24c087c139f09f8",
+    "peeled": "3ad81564344d1eb3a1b4ef4ae24c087c139f09f8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0356-scribe-adoption-repair",
+    "type": "commit",
+    "object": "10249e77528bac52bf62074a651b1955a4e9a493",
+    "peeled": "10249e77528bac52bf62074a651b1955a4e9a493",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0357-scribe-qr-state-timeout-repair",
+    "type": "commit",
+    "object": "ccec2b76bce00069813b60663896b45914c2856b",
+    "peeled": "ccec2b76bce00069813b60663896b45914c2856b",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0358-presence-recovery-complete",
+    "type": "commit",
+    "object": "5b10c3dd78598deea6ef618182805ecfbb148364",
+    "peeled": "5b10c3dd78598deea6ef618182805ecfbb148364",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0358-scribe-presence",
+    "type": "commit",
+    "object": "ccec2b76bce00069813b60663896b45914c2856b",
+    "peeled": "ccec2b76bce00069813b60663896b45914c2856b",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0359-scribe-continuation-repair",
+    "type": "commit",
+    "object": "c828832cab9eadf5b077232693922db51ffdb417",
+    "peeled": "c828832cab9eadf5b077232693922db51ffdb417",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0360-scribe-simple-flow",
+    "type": "commit",
+    "object": "805cf2839488a6cf50305d3d3c6deb006c89a7d8",
+    "peeled": "805cf2839488a6cf50305d3d3c6deb006c89a7d8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0361-field-flow-repair",
+    "type": "commit",
+    "object": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+    "peeled": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0362-empty-scribe-draft",
+    "type": "commit",
+    "object": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "peeled": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0363-w04-official-source",
+    "type": "commit",
+    "object": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "peeled": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0365-w04-2022",
+    "type": "commit",
+    "object": "ee2b502905e63653e98b36e42c1f765b3d198922",
+    "peeled": "ee2b502905e63653e98b36e42c1f765b3d198922",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0366-w04-runtime-preflight",
+    "type": "commit",
+    "object": "0bc6337c3c3fb179c9654b0752671639cf4a11c3",
+    "peeled": "0bc6337c3c3fb179c9654b0752671639cf4a11c3",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0367-w04-scoped-catalog",
+    "type": "commit",
+    "object": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "peeled": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0368-w04-condition-source-guard",
+    "type": "commit",
+    "object": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+    "peeled": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0369-w04-formal-catalog",
+    "type": "commit",
+    "object": "2774cc1756a268f19ab40c6266c67c960ec63b38",
+    "peeled": "2774cc1756a268f19ab40c6266c67c960ec63b38",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0370-w04-cosign-role-repair",
+    "type": "commit",
+    "object": "3879847cc0545f626b802b8841f406da545f1d23",
+    "peeled": "3879847cc0545f626b802b8841f406da545f1d23",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0371-w04-workspace-catalog",
+    "type": "commit",
+    "object": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "peeled": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0372-w04-fhir-preflight",
+    "type": "commit",
+    "object": "e4fb4f714980ddcc8f345e2420c3711796e6ac89",
+    "peeled": "e4fb4f714980ddcc8f345e2420c3711796e6ac89",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/aci0373-material-drafts-and-ui",
+    "type": "commit",
+    "object": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+    "peeled": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/clinic-remediation-plan-20261005",
+    "type": "commit",
+    "object": "2832e8457c6caa8dd94096f600000bd4e772f47d",
+    "peeled": "2832e8457c6caa8dd94096f600000bd4e772f47d",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/clinic-remediation-review-repair-20261006",
+    "type": "commit",
+    "object": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "peeled": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/direction234-review-remediation",
+    "type": "commit",
+    "object": "630f9ace335bf8d74d7e63439e329ff99909d5dd",
+    "peeled": "630f9ace335bf8d74d7e63439e329ff99909d5dd",
+    "remote_object": "630f9ace335bf8d74d7e63439e329ff99909d5dd",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/drug-import-prod-release-20261007",
+    "type": "commit",
+    "object": "e98c2a94cd492966c43ccfe73a6b9973d4a8c9d9",
+    "peeled": "e98c2a94cd492966c43ccfe73a6b9973d4a8c9d9",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/codex/g101b-iam-repair",
+    "type": "commit",
+    "object": "45828169b04fa9385bdab56e090d48eff6169843",
+    "peeled": "45828169b04fa9385bdab56e090d48eff6169843",
+    "remote_object": "45828169b04fa9385bdab56e090d48eff6169843",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/codex/governance-roadmap-baseline-12f63d9",
+    "type": "commit",
+    "object": "8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+    "peeled": "8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+    "remote_object": "8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0109-internal-workspace-shells",
+    "type": "commit",
+    "object": "6a5e46ec0bba4b593475ad9e177920d108c4b641",
+    "peeled": "6a5e46ec0bba4b593475ad9e177920d108c4b641",
+    "remote_object": "6a5e46ec0bba4b593475ad9e177920d108c4b641",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0110-display-preferences",
+    "type": "commit",
+    "object": "d4483444d76e789ff795a686362ec77efbe0921e",
+    "peeled": "d4483444d76e789ff795a686362ec77efbe0921e",
+    "remote_object": "d4483444d76e789ff795a686362ec77efbe0921e",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0111-login-patient-a11y",
+    "type": "commit",
+    "object": "97580ebdd6e7f2ffc2c9d1934e65783750606b84",
+    "peeled": "97580ebdd6e7f2ffc2c9d1934e65783750606b84",
+    "remote_object": "97580ebdd6e7f2ffc2c9d1934e65783750606b84",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0116-clinical-history",
+    "type": "commit",
+    "object": "832c5a04083f08ee59ce24c8990213cab35f75f3",
+    "peeled": "832c5a04083f08ee59ce24c8990213cab35f75f3",
+    "remote_object": "832c5a04083f08ee59ce24c8990213cab35f75f3",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0119-speaker-label-note-draft",
+    "type": "commit",
+    "object": "c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+    "peeled": "c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+    "remote_object": "c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0121-drug-dose-model",
+    "type": "commit",
+    "object": "bcd3afe325b354fb182ac6fd572b040a1f7b3b2a",
+    "peeled": "bcd3afe325b354fb182ac6fd572b040a1f7b3b2a",
+    "remote_object": "bcd3afe325b354fb182ac6fd572b040a1f7b3b2a",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0122-safety-engine",
+    "type": "commit",
+    "object": "92cc74c8228d67fa5759be4c23743c4ce14b8195",
+    "peeled": "92cc74c8228d67fa5759be4c23743c4ce14b8195",
+    "remote_object": "92cc74c8228d67fa5759be4c23743c4ce14b8195",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0123-prescription-sign",
+    "type": "commit",
+    "object": "2524b702239a88228812588038b31d25b3e6034f",
+    "peeled": "2524b702239a88228812588038b31d25b3e6034f",
+    "remote_object": "2524b702239a88228812588038b31d25b3e6034f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0124-prescription-print",
+    "type": "commit",
+    "object": "01989bc8fac9446cb4b76e6fa89848d896609b45",
+    "peeled": "01989bc8fac9446cb4b76e6fa89848d896609b45",
+    "remote_object": "01989bc8fac9446cb4b76e6fa89848d896609b45",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0126-dispense-verify",
+    "type": "commit",
+    "object": "c68b3bb0c1462517210de2a42e7fb76995cf3157",
+    "peeled": "c68b3bb0c1462517210de2a42e7fb76995cf3157",
+    "remote_object": "c68b3bb0c1462517210de2a42e7fb76995cf3157",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0127-stock-posting",
+    "type": "commit",
+    "object": "98e6699a0731b57dc7c3179aa2b938b72101561f",
+    "peeled": "98e6699a0731b57dc7c3179aa2b938b72101561f",
+    "remote_object": "98e6699a0731b57dc7c3179aa2b938b72101561f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0128-dispense-label",
+    "type": "commit",
+    "object": "8519fd67150d85af741da2b5b75b55b3409dac29",
+    "peeled": "8519fd67150d85af741da2b5b75b55b3409dac29",
+    "remote_object": "8519fd67150d85af741da2b5b75b55b3409dac29",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0129-billing-payment",
+    "type": "commit",
+    "object": "4605a6807e85df71ad117913817217fa80159ee5",
+    "peeled": "4605a6807e85df71ad117913817217fa80159ee5",
+    "remote_object": "4605a6807e85df71ad117913817217fa80159ee5",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0130-void-refund-daily-close",
+    "type": "commit",
+    "object": "494a9ae190ca9b1860ce2ad0559b190e78faa0fe",
+    "peeled": "494a9ae190ca9b1860ce2ad0559b190e78faa0fe",
+    "remote_object": "494a9ae190ca9b1860ce2ad0559b190e78faa0fe",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0131-today-board",
+    "type": "commit",
+    "object": "8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2",
+    "peeled": "8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2",
+    "remote_object": "8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0132-print-scan-opening-ar",
+    "type": "commit",
+    "object": "ae15e79fc5e28021c34614619938c10a1411b6d3",
+    "peeled": "ae15e79fc5e28021c34614619938c10a1411b6d3",
+    "remote_object": "ae15e79fc5e28021c34614619938c10a1411b6d3",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0135-migration-reconcile-rollback",
+    "type": "commit",
+    "object": "9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa",
+    "peeled": "9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa",
+    "remote_object": "9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0136-synthetic-rehearsal-training",
+    "type": "commit",
+    "object": "857408d645d7e8e9bd93f812212c92ba173d5b44",
+    "peeled": "857408d645d7e8e9bd93f812212c92ba173d5b44",
+    "remote_object": "857408d645d7e8e9bd93f812212c92ba173d5b44",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0137-paper-continuity-pilot-monitor",
+    "type": "commit",
+    "object": "4d345db06efbe69ea91456c66e4c6d3b948308a7",
+    "peeled": "4d345db06efbe69ea91456c66e4c6d3b948308a7",
+    "remote_object": "4d345db06efbe69ea91456c66e4c6d3b948308a7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0138-go-live-rollback-pack",
+    "type": "commit",
+    "object": "482a75a4bd56760e2ee16351f727d69eb0640de7",
+    "peeled": "482a75a4bd56760e2ee16351f727d69eb0640de7",
+    "remote_object": "482a75a4bd56760e2ee16351f727d69eb0640de7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0139-synthetic-integration-lab",
+    "type": "commit",
+    "object": "a24884316fd218ace06b6e5baf627617ca6dd9cf",
+    "peeled": "a24884316fd218ace06b6e5baf627617ca6dd9cf",
+    "remote_object": "a24884316fd218ace06b6e5baf627617ca6dd9cf",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0142-audit-coverage-log-scan",
+    "type": "commit",
+    "object": "1fcf5138b4052f7afe09be7cc3a3ad9286570f44",
+    "peeled": "1fcf5138b4052f7afe09be7cc3a3ad9286570f44",
+    "remote_object": "1fcf5138b4052f7afe09be7cc3a3ad9286570f44",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0143-independent-review",
+    "type": "commit",
+    "object": "33714c2d385fa5889041e749b82d3c87b243ffda",
+    "peeled": "33714c2d385fa5889041e749b82d3c87b243ffda",
+    "remote_object": "33714c2d385fa5889041e749b82d3c87b243ffda",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0144-synthetic-lab",
+    "type": "commit",
+    "object": "7670b569f6e7daf2d3bda052d8b731e0b7efc99f",
+    "peeled": "7670b569f6e7daf2d3bda052d8b731e0b7efc99f",
+    "remote_object": "7670b569f6e7daf2d3bda052d8b731e0b7efc99f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0145-erpnext-lab",
+    "type": "commit",
+    "object": "32939270fe30da40d15c997a730e0648cd672515",
+    "peeled": "32939270fe30da40d15c997a730e0648cd672515",
+    "remote_object": "32939270fe30da40d15c997a730e0648cd672515",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0147-erpnext-billing",
+    "type": "commit",
+    "object": "92c0264f89d430934f8d97b7562d89f3c7947137",
+    "peeled": "92c0264f89d430934f8d97b7562d89f3c7947137",
+    "remote_object": "92c0264f89d430934f8d97b7562d89f3c7947137",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0148-erpnext-refund",
+    "type": "commit",
+    "object": "90e4c80c31c91d2cf1998d793ad9dd9035c9b258",
+    "peeled": "90e4c80c31c91d2cf1998d793ad9dd9035c9b258",
+    "remote_object": "90e4c80c31c91d2cf1998d793ad9dd9035c9b258",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0149-erpnext-daily-close",
+    "type": "commit",
+    "object": "76c63ce31ff2a1d84702448953d2f0a5f2162467",
+    "peeled": "76c63ce31ff2a1d84702448953d2f0a5f2162467",
+    "remote_object": "76c63ce31ff2a1d84702448953d2f0a5f2162467",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0150-governance-facts",
+    "type": "commit",
+    "object": "12f63d94330cfef686d2491868c573220c401183",
+    "peeled": "12f63d94330cfef686d2491868c573220c401183",
+    "remote_object": "12f63d94330cfef686d2491868c573220c401183",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0151-independent-review",
+    "type": "commit",
+    "object": "cb97d48b8513cc33ca00ed0a485e4c75826c70eb",
+    "peeled": "cb97d48b8513cc33ca00ed0a485e4c75826c70eb",
+    "remote_object": "cb97d48b8513cc33ca00ed0a485e4c75826c70eb",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0152-fastify-security",
+    "type": "commit",
+    "object": "e941a633e4d22ec995574ca4a8de03a42a7e9eb6",
+    "peeled": "e941a633e4d22ec995574ca4a8de03a42a7e9eb6",
+    "remote_object": "e941a633e4d22ec995574ca4a8de03a42a7e9eb6",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0153-prettier-format",
+    "type": "commit",
+    "object": "afcf5e4a3b57eef32e74cd5b97a3243bb70e868a",
+    "peeled": "afcf5e4a3b57eef32e74cd5b97a3243bb70e868a",
+    "remote_object": "afcf5e4a3b57eef32e74cd5b97a3243bb70e868a",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0154-browser-login-e2e",
+    "type": "commit",
+    "object": "d91d513a2b9ce251549fece7fe85caab822a2f51",
+    "peeled": "d91d513a2b9ce251549fece7fe85caab822a2f51",
+    "remote_object": "d91d513a2b9ce251549fece7fe85caab822a2f51",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0155-clinic-rule-pack",
+    "type": "commit",
+    "object": "c8a333fa7cd1653fde703888e71a761950255483",
+    "peeled": "c8a333fa7cd1653fde703888e71a761950255483",
+    "remote_object": "c8a333fa7cd1653fde703888e71a761950255483",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0156-role-workspaces",
+    "type": "commit",
+    "object": "822568897ab0279af712eaf91c40f3f0cbc3c5c1",
+    "peeled": "822568897ab0279af712eaf91c40f3f0cbc3c5c1",
+    "remote_object": "822568897ab0279af712eaf91c40f3f0cbc3c5c1",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0157-a11y-font-scale",
+    "type": "commit",
+    "object": "68387248cb9dce5424299882db9f27fe6512cece",
+    "peeled": "68387248cb9dce5424299882db9f27fe6512cece",
+    "remote_object": "68387248cb9dce5424299882db9f27fe6512cece",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0160-d02-r2-backup",
+    "type": "commit",
+    "object": "0b571efa8ea7ad717ac82549d8783016a25dfc58",
+    "peeled": "0b571efa8ea7ad717ac82549d8783016a25dfc58",
+    "remote_object": "0b571efa8ea7ad717ac82549d8783016a25dfc58",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0162-cloud-test",
+    "type": "commit",
+    "object": "c1d6dd52f8be3a700edd47d3f4f210bc463e03fa",
+    "peeled": "c1d6dd52f8be3a700edd47d3f4f210bc463e03fa",
+    "remote_object": "c1d6dd52f8be3a700edd47d3f4f210bc463e03fa",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0164-erp-rest-integration",
+    "type": "commit",
+    "object": "cce050574b5484cfb960490a20849e8957f49285",
+    "peeled": "cce050574b5484cfb960490a20849e8957f49285",
+    "remote_object": "cce050574b5484cfb960490a20849e8957f49285",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0165-billing-stock-runtime",
+    "type": "commit",
+    "object": "e95dd687dc013bfff72b647fff210e671e38278a",
+    "peeled": "e95dd687dc013bfff72b647fff210e671e38278a",
+    "remote_object": "e95dd687dc013bfff72b647fff210e671e38278a",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0166-erp-batch-dispense",
+    "type": "commit",
+    "object": "1c17d54a740f440f249053dfa3f2a229fb996a55",
+    "peeled": "1c17d54a740f440f249053dfa3f2a229fb996a55",
+    "remote_object": "1c17d54a740f440f249053dfa3f2a229fb996a55",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0167-clinical-write-stores",
+    "type": "commit",
+    "object": "e8cf96aee1c59319f8ee38a719238759d26fcc6f",
+    "peeled": "e8cf96aee1c59319f8ee38a719238759d26fcc6f",
+    "remote_object": "e8cf96aee1c59319f8ee38a719238759d26fcc6f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0168-durable-patient-confirmation",
+    "type": "commit",
+    "object": "78257c3ade11a0893d5f3ec6f9e315554b1bfa9d",
+    "peeled": "78257c3ade11a0893d5f3ec6f9e315554b1bfa9d",
+    "remote_object": "78257c3ade11a0893d5f3ec6f9e315554b1bfa9d",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0169-cloud-runtime-catchup",
+    "type": "commit",
+    "object": "a7aef45ba149d861cfafa7dc8582739b2d175139",
+    "peeled": "a7aef45ba149d861cfafa7dc8582739b2d175139",
+    "remote_object": "a7aef45ba149d861cfafa7dc8582739b2d175139",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0170-today-board-runtime",
+    "type": "commit",
+    "object": "dcfa14afc38ddeac357b6dfbe48a65158f5fe433",
+    "peeled": "dcfa14afc38ddeac357b6dfbe48a65158f5fe433",
+    "remote_object": "dcfa14afc38ddeac357b6dfbe48a65158f5fe433",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0171-practitioner-role-binding",
+    "type": "commit",
+    "object": "34736bc502e687a01f492193a092e0238aedecc5",
+    "peeled": "34736bc502e687a01f492193a092e0238aedecc5",
+    "remote_object": "34736bc502e687a01f492193a092e0238aedecc5",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0172-identity-confirmation-display",
+    "type": "commit",
+    "object": "5159ebce341d8fb1c07f6f61d3f33f5bb384f633",
+    "peeled": "5159ebce341d8fb1c07f6f61d3f33f5bb384f633",
+    "remote_object": "5159ebce341d8fb1c07f6f61d3f33f5bb384f633",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0173-note-confirm",
+    "type": "commit",
+    "object": "59df8e7eda914568b2387561a7f4ef85447789da",
+    "peeled": "59df8e7eda914568b2387561a7f4ef85447789da",
+    "remote_object": "59df8e7eda914568b2387561a7f4ef85447789da",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0174-prescription-sign",
+    "type": "commit",
+    "object": "21ef835ed0fea04962fcd34f1ddac861383b1ca9",
+    "peeled": "21ef835ed0fea04962fcd34f1ddac861383b1ca9",
+    "remote_object": "21ef835ed0fea04962fcd34f1ddac861383b1ca9",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0183-today-board-follow-up",
+    "type": "commit",
+    "object": "ce434949daa65ee401920a304ba800df75813ff8",
+    "peeled": "ce434949daa65ee401920a304ba800df75813ff8",
+    "remote_object": "ce434949daa65ee401920a304ba800df75813ff8",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0188-d01-facts",
+    "type": "commit",
+    "object": "ead44b3b29f7ec441fe4f7ad8a23c6e3b581f1ae",
+    "peeled": "ead44b3b29f7ec441fe4f7ad8a23c6e3b581f1ae",
+    "remote_object": "ead44b3b29f7ec441fe4f7ad8a23c6e3b581f1ae",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0189-d01-staffing-model",
+    "type": "commit",
+    "object": "381a04154324921573259f647b9a59d0945e88ee",
+    "peeled": "381a04154324921573259f647b9a59d0945e88ee",
+    "remote_object": "381a04154324921573259f647b9a59d0945e88ee",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0190-d02-ops-model",
+    "type": "commit",
+    "object": "bee55acb5b86d58df68b05813425004ddc968eb5",
+    "peeled": "bee55acb5b86d58df68b05813425004ddc968eb5",
+    "remote_object": "bee55acb5b86d58df68b05813425004ddc968eb5",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0191-d04-rule-signoff",
+    "type": "commit",
+    "object": "5699cf1b7d81b394a473197b9b7dcdb3e931257e",
+    "peeled": "5699cf1b7d81b394a473197b9b7dcdb3e931257e",
+    "remote_object": "5699cf1b7d81b394a473197b9b7dcdb3e931257e",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0192-human-decision-pack-unify",
+    "type": "commit",
+    "object": "20d31731e10959d2464967a879e35bc51a253c69",
+    "peeled": "20d31731e10959d2464967a879e35bc51a253c69",
+    "remote_object": "20d31731e10959d2464967a879e35bc51a253c69",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0193-d03-scribe-intent",
+    "type": "commit",
+    "object": "cd93fce3435972fc56b142d4db4aa5628a43e2ad",
+    "peeled": "cd93fce3435972fc56b142d4db4aa5628a43e2ad",
+    "remote_object": "cd93fce3435972fc56b142d4db4aa5628a43e2ad",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0194-d05-clinic-policy",
+    "type": "commit",
+    "object": "5c5cd71e9715bf9bac26c9106caa866fa6984ae7",
+    "peeled": "5c5cd71e9715bf9bac26c9106caa866fa6984ae7",
+    "remote_object": "5c5cd71e9715bf9bac26c9106caa866fa6984ae7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0195-d06a-empty-start",
+    "type": "commit",
+    "object": "096c6ca68e79417a305e048f0713265c6bc4ede9",
+    "peeled": "096c6ca68e79417a305e048f0713265c6bc4ede9",
+    "remote_object": "096c6ca68e79417a305e048f0713265c6bc4ede9",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0196-d06b-device-agnostic",
+    "type": "commit",
+    "object": "e26ab3f7396de956e8af98f034a5ff8fbf44ddd9",
+    "peeled": "e26ab3f7396de956e8af98f034a5ff8fbf44ddd9",
+    "remote_object": "e26ab3f7396de956e8af98f034a5ff8fbf44ddd9",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0197-d07-pilot-rules",
+    "type": "commit",
+    "object": "979a9cdcc119a74c3d07fc254c78244f26d1d068",
+    "peeled": "979a9cdcc119a74c3d07fc254c78244f26d1d068",
+    "remote_object": "979a9cdcc119a74c3d07fc254c78244f26d1d068",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0198-t01-identity",
+    "type": "commit",
+    "object": "34d383aa4ba9e6721485c9ff0b6ff5daa809016f",
+    "peeled": "34d383aa4ba9e6721485c9ff0b6ff5daa809016f",
+    "remote_object": "34d383aa4ba9e6721485c9ff0b6ff5daa809016f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0199-t02-scribe",
+    "type": "commit",
+    "object": "f23420f951bb9cf67fb2900865240fa6eb217844",
+    "peeled": "f23420f951bb9cf67fb2900865240fa6eb217844",
+    "remote_object": "f23420f951bb9cf67fb2900865240fa6eb217844",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0200-t03-safety",
+    "type": "commit",
+    "object": "9d2591246cc6069368af9f922e676e17693964b0",
+    "peeled": "9d2591246cc6069368af9f922e676e17693964b0",
+    "remote_object": "9d2591246cc6069368af9f922e676e17693964b0",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0201-t04-alert-ops",
+    "type": "commit",
+    "object": "adc370301dae284fb879a2fa9ed326ed7f5c0a05",
+    "peeled": "adc370301dae284fb879a2fa9ed326ed7f5c0a05",
+    "remote_object": "adc370301dae284fb879a2fa9ed326ed7f5c0a05",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0202-t05-restore",
+    "type": "commit",
+    "object": "d5f028d9e7b6017c5682e98b416f91a894843bb3",
+    "peeled": "d5f028d9e7b6017c5682e98b416f91a894843bb3",
+    "remote_object": "d5f028d9e7b6017c5682e98b416f91a894843bb3",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0203-t06-platform",
+    "type": "commit",
+    "object": "7b638e4f58d93323878223c72d3acbb9887d5951",
+    "peeled": "7b638e4f58d93323878223c72d3acbb9887d5951",
+    "remote_object": "7b638e4f58d93323878223c72d3acbb9887d5951",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0204-t07-migrate",
+    "type": "commit",
+    "object": "be45bfcd384093536ec7ab5a506180dc19d26cb8",
+    "peeled": "be45bfcd384093536ec7ab5a506180dc19d26cb8",
+    "remote_object": "be45bfcd384093536ec7ab5a506180dc19d26cb8",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0205-t08-walkthrough",
+    "type": "commit",
+    "object": "5d4362ae3032793ff35d7bb2f8cbde6d6584dac5",
+    "peeled": "5d4362ae3032793ff35d7bb2f8cbde6d6584dac5",
+    "remote_object": "5d4362ae3032793ff35d7bb2f8cbde6d6584dac5",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0206-t09-live-reliability",
+    "type": "commit",
+    "object": "1aed0d2c8b2214c07bb3ab306cfdcaa32ddfd362",
+    "peeled": "1aed0d2c8b2214c07bb3ab306cfdcaa32ddfd362",
+    "remote_object": "1aed0d2c8b2214c07bb3ab306cfdcaa32ddfd362",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0207-t10-release",
+    "type": "commit",
+    "object": "6584fee552d5a5bb95896a57be607882759fd679",
+    "peeled": "6584fee552d5a5bb95896a57be607882759fd679",
+    "remote_object": "6584fee552d5a5bb95896a57be607882759fd679",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0208-preview-billing-dispense",
+    "type": "commit",
+    "object": "50d1fe3f6568cca63a7f8ed9602109c9643dbf2e",
+    "peeled": "50d1fe3f6568cca63a7f8ed9602109c9643dbf2e",
+    "remote_object": "50d1fe3f6568cca63a7f8ed9602109c9643dbf2e",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0209-doctor-pilot-r0",
+    "type": "commit",
+    "object": "b41007bc315e1352e07b33168c8da47de3554c60",
+    "peeled": "b41007bc315e1352e07b33168c8da47de3554c60",
+    "remote_object": "b41007bc315e1352e07b33168c8da47de3554c60",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0224-platform-admin-v1",
+    "type": "commit",
+    "object": "1548c1115a315c3335f29afed72acee26b4a0356",
+    "peeled": "1548c1115a315c3335f29afed72acee26b4a0356",
+    "remote_object": "1548c1115a315c3335f29afed72acee26b4a0356",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0285-vr028501-repair",
+    "type": "commit",
+    "object": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+    "peeled": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+    "remote_object": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0285-vr028504-repair",
+    "type": "commit",
+    "object": "5d98727b875b96237a95b86544799ead36acbcc4",
+    "peeled": "5d98727b875b96237a95b86544799ead36acbcc4",
+    "remote_object": "5d98727b875b96237a95b86544799ead36acbcc4",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0288-r1",
+    "type": "commit",
+    "object": "e7b8c8ea4fd456368a7b630ea33ff33f55b974c0",
+    "peeled": "e7b8c8ea4fd456368a7b630ea33ff33f55b974c0",
+    "remote_object": "e7b8c8ea4fd456368a7b630ea33ff33f55b974c0",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0288-r3",
+    "type": "commit",
+    "object": "eac8c27566005220b6ae58cfccded450763a0160",
+    "peeled": "eac8c27566005220b6ae58cfccded450763a0160",
+    "remote_object": "eac8c27566005220b6ae58cfccded450763a0160",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0288-r4",
+    "type": "commit",
+    "object": "3e110394abc83dde4979fd22d5f926b31aa30529",
+    "peeled": "3e110394abc83dde4979fd22d5f926b31aa30529",
+    "remote_object": "3e110394abc83dde4979fd22d5f926b31aa30529",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/aci-0291-vr029102-repair",
+    "type": "commit",
+    "object": "214d88682ba65e55f14a3fcc82a9e67ca8bfea6d",
+    "peeled": "214d88682ba65e55f14a3fcc82a9e67ca8bfea6d",
+    "remote_object": "214d88682ba65e55f14a3fcc82a9e67ca8bfea6d",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/doctor-web-figma-pilot-20260913",
+    "type": "commit",
+    "object": "9610c872ab11d2eb015f082b189c338f7e778c4e",
+    "peeled": "9610c872ab11d2eb015f082b189c338f7e778c4e",
+    "remote_object": "9610c872ab11d2eb015f082b189c338f7e778c4e",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/cursor/figma-fusion-v2-prototype",
+    "type": "commit",
+    "object": "3859bcab843be3c402b9a2a016a5a736713c816f",
+    "peeled": "3859bcab843be3c402b9a2a016a5a736713c816f",
+    "remote_object": "3859bcab843be3c402b9a2a016a5a736713c816f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/delivery/dlv00-clean-baseline",
+    "type": "commit",
+    "object": "5fb061926e83a00d5331b414983cb6e13dce1f25",
+    "peeled": "5fb061926e83a00d5331b414983cb6e13dce1f25",
+    "remote_object": "99e5d8dffef298e594a1f29c42f3f6b38636cfef",
+    "remote_peeled": null,
+    "status": "CONFLICT"
+  },
+  {
+    "ref": "refs/heads/delivery/p0-diagnosis-draft",
+    "type": "commit",
+    "object": "1acd45179a7f23649b1231e272534120eaf39973",
+    "peeled": "1acd45179a7f23649b1231e272534120eaf39973",
+    "remote_object": "1acd45179a7f23649b1231e272534120eaf39973",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/delivery/p0-doctor-workspace",
+    "type": "commit",
+    "object": "4d1a13435f590e78eb4b59b7a7d54cafb2300a94",
+    "peeled": "4d1a13435f590e78eb4b59b7a7d54cafb2300a94",
+    "remote_object": "03bb99df5a04a211fd7d82ac2bc257799fbf12c8",
+    "remote_peeled": null,
+    "status": "CONFLICT"
+  },
+  {
+    "ref": "refs/heads/delivery/p0-evidence-closure",
+    "type": "commit",
+    "object": "366b97badf2d821acd5caf4550b2743cbaf1b965",
+    "peeled": "366b97badf2d821acd5caf4550b2743cbaf1b965",
+    "remote_object": "366b97badf2d821acd5caf4550b2743cbaf1b965",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/delivery/p0-note-draft-recovery",
+    "type": "commit",
+    "object": "ab6956ec2c5ee716715c5fc2807d6d47ade82200",
+    "peeled": "ab6956ec2c5ee716715c5fc2807d6d47ade82200",
+    "remote_object": "ab6956ec2c5ee716715c5fc2807d6d47ade82200",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/delivery/p0-observability-baseline",
+    "type": "commit",
+    "object": "b0e67ca52c37195e17e42132b4b50d9277424ca6",
+    "peeled": "b0e67ca52c37195e17e42132b4b50d9277424ca6",
+    "remote_object": "b0e67ca52c37195e17e42132b4b50d9277424ca6",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/delivery/p0-prescription-draft-safety",
+    "type": "commit",
+    "object": "d2a225114a0b0041e7afbde96dc2cceea35dbbda",
+    "peeled": "d2a225114a0b0041e7afbde96dc2cceea35dbbda",
+    "remote_object": "d2a225114a0b0041e7afbde96dc2cceea35dbbda",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/feat/ui-drug-inventory-redesign",
+    "type": "commit",
+    "object": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "peeled": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/heads/fix/NB-001-doctor-web-test-discovery",
+    "type": "commit",
+    "object": "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
+    "peeled": "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
+    "remote_object": "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/governance/dual-ai-alternating-protocol",
+    "type": "commit",
+    "object": "9adfc305c69fce959ddec5d0e4bb0ba3f5048af8",
+    "peeled": "9adfc305c69fce959ddec5d0e4bb0ba3f5048af8",
+    "remote_object": "9adfc305c69fce959ddec5d0e4bb0ba3f5048af8",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/main",
+    "type": "commit",
+    "object": "5fb061926e83a00d5331b414983cb6e13dce1f25",
+    "peeled": "5fb061926e83a00d5331b414983cb6e13dce1f25",
+    "remote_object": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "remote_peeled": null,
+    "status": "CONFLICT"
+  },
+  {
+    "ref": "refs/heads/salvage/dec01-pc01-patient-confirmation",
+    "type": "commit",
+    "object": "76aa092bdb85f0801d2887406565ca2edf977002",
+    "peeled": "76aa092bdb85f0801d2887406565ca2edf977002",
+    "remote_object": "76aa092bdb85f0801d2887406565ca2edf977002",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/salvage/dec01-trial",
+    "type": "commit",
+    "object": "0c5483c49bf9e913eaf69d1ae8090482e8b78e53",
+    "peeled": "0c5483c49bf9e913eaf69d1ae8090482e8b78e53",
+    "remote_object": "0c5483c49bf9e913eaf69d1ae8090482e8b78e53",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/salvage/wp01-authz-drafts",
+    "type": "commit",
+    "object": "660c192ca77fc7bdbceee899fcd7fad8d1c13586",
+    "peeled": "660c192ca77fc7bdbceee899fcd7fad8d1c13586",
+    "remote_object": "660c192ca77fc7bdbceee899fcd7fad8d1c13586",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/heads/worktree-uncommitted-20260906-cursor",
+    "type": "commit",
+    "object": "3859bcab843be3c402b9a2a016a5a736713c816f",
+    "peeled": "3859bcab843be3c402b9a2a016a5a736713c816f",
+    "remote_object": "3859bcab843be3c402b9a2a016a5a736713c816f",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/archive/branch/fix-aci0106-prettier-baseline",
+    "type": "commit",
+    "object": "4d925fa511c27644ac979f9ccf4431cf88944e57",
+    "peeled": "4d925fa511c27644ac979f9ccf4431cf88944e57",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/archive/branch/fix-aci0106-prettier-baseline-v2",
+    "type": "commit",
+    "object": "7664b01ccd7a2501b6eea54f02d094d64c301699",
+    "peeled": "7664b01ccd7a2501b6eea54f02d094d64c301699",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/archive/nb001-review-candidate-eed1a2c",
+    "type": "commit",
+    "object": "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
+    "peeled": "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/archive/shared-root-pre-aci0141-20260907",
+    "type": "commit",
+    "object": "6d4fad43d6647967ecccc3abdbf2c8326387ee9c",
+    "peeled": "6d4fad43d6647967ecccc3abdbf2c8326387ee9c",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/backup/gov-4d1a134",
+    "type": "commit",
+    "object": "4d1a13435f590e78eb4b59b7a7d54cafb2300a94",
+    "peeled": "4d1a13435f590e78eb4b59b7a7d54cafb2300a94",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0314-w00-20261008",
+    "type": "tag",
+    "object": "b6590fdf43d4c5287989490347b8e7d004c8673c",
+    "peeled": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "remote_object": "b6590fdf43d4c5287989490347b8e7d004c8673c",
+    "remote_peeled": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0315-w01-20261008",
+    "type": "commit",
+    "object": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "peeled": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "remote_object": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0316-w02-20261008",
+    "type": "commit",
+    "object": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "peeled": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "remote_object": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0317-w03-20261008",
+    "type": "commit",
+    "object": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "peeled": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "remote_object": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0318-w05-20261008",
+    "type": "commit",
+    "object": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "peeled": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "remote_object": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0319-w07-20261008",
+    "type": "commit",
+    "object": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "peeled": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "remote_object": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0321-w11-20261008",
+    "type": "commit",
+    "object": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "peeled": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "remote_object": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0324-w04-source-20261008",
+    "type": "commit",
+    "object": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "peeled": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "remote_object": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0325-w04-readback-20261008",
+    "type": "commit",
+    "object": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "peeled": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "remote_object": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0326-w04-source-preflight-20261008",
+    "type": "commit",
+    "object": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "peeled": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "remote_object": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0327-knowledge-provenance-20261008",
+    "type": "commit",
+    "object": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "peeled": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "remote_object": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0328-inclusion-preflight-20261008",
+    "type": "commit",
+    "object": "ea7740bca64742be901d39da165fc32702daec47",
+    "peeled": "ea7740bca64742be901d39da165fc32702daec47",
+    "remote_object": "ea7740bca64742be901d39da165fc32702daec47",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0329-versioned-accepted-scope-20261008",
+    "type": "commit",
+    "object": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "peeled": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "remote_object": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0330-accepted-scope-activation-20261008",
+    "type": "commit",
+    "object": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "peeled": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "remote_object": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0332-source-acceptance-custody-20261009",
+    "type": "commit",
+    "object": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "peeled": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "remote_object": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0333-control-scope-successor-20261009",
+    "type": "commit",
+    "object": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "peeled": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "remote_object": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0334-control-scope-activation-20261009",
+    "type": "commit",
+    "object": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "peeled": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "remote_object": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0335-real-source-custody-20261009",
+    "type": "commit",
+    "object": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "peeled": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "remote_object": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0336-offline-source-restore-20261009",
+    "type": "commit",
+    "object": "8569e68d362ca698cf566b129168de6780f5c106",
+    "peeled": "8569e68d362ca698cf566b129168de6780f5c106",
+    "remote_object": "8569e68d362ca698cf566b129168de6780f5c106",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0337-remote-ci-readonly-20261009",
+    "type": "commit",
+    "object": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "peeled": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "remote_object": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0338-remote-ci-safe-diagnosis-20261009",
+    "type": "commit",
+    "object": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "peeled": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "remote_object": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0339-precise-format-remediation-20261009",
+    "type": "commit",
+    "object": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "peeled": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "remote_object": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0340-complete-ci-remediation-20261009",
+    "type": "commit",
+    "object": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "peeled": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "remote_object": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0341-accepted-successor-inventory-20261009",
+    "type": "commit",
+    "object": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "peeled": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "remote_object": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0342-complete-accepted-scope-20261009",
+    "type": "commit",
+    "object": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "peeled": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "remote_object": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0343-integrated-source-20261009",
+    "type": "commit",
+    "object": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "peeled": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "remote_object": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "remote_peeled": null,
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0344-remote-ci-preflight-20261009",
+    "type": "commit",
+    "object": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "peeled": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0345-controlled-remote-pr-ci-20261009",
+    "type": "commit",
+    "object": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+    "peeled": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0346-main-protection-preflight-20261009",
+    "type": "commit",
+    "object": "c9313f0cef1394d023114cbc4369843ea456fad8",
+    "peeled": "c9313f0cef1394d023114cbc4369843ea456fad8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0347-w11-retention-20261009",
+    "type": "commit",
+    "object": "313c19b4a358838ad4567da3c26e7f874d397b49",
+    "peeled": "313c19b4a358838ad4567da3c26e7f874d397b49",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0348-scribe-successor-inventory-20261009",
+    "type": "commit",
+    "object": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "peeled": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0349-scribe-accepted-scope-20261009",
+    "type": "commit",
+    "object": "b7e8a583bc552709641ed50f90d343e42371e31f",
+    "peeled": "b7e8a583bc552709641ed50f90d343e42371e31f",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0350-complete-scope-activation-20261009",
+    "type": "commit",
+    "object": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "peeled": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0351-build-restore-test-successor-20261009",
+    "type": "commit",
+    "object": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+    "peeled": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0352-complete-test-successor-inventory-20261009",
+    "type": "commit",
+    "object": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+    "peeled": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0353-complete-scope-restore-20261010",
+    "type": "commit",
+    "object": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+    "peeled": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0354-local-artifact-verification-20261010",
+    "type": "commit",
+    "object": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+    "peeled": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0362-scribe-owner-accepted-20261011",
+    "type": "commit",
+    "object": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "peeled": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0365-w04-source-accepted-20261011",
+    "type": "commit",
+    "object": "ee2b502905e63653e98b36e42c1f765b3d198922",
+    "peeled": "ee2b502905e63653e98b36e42c1f765b3d198922",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0367-w04-scoped-staged-accepted-20261011",
+    "type": "commit",
+    "object": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "peeled": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0368-w04-condition-source-guard-accepted-20261011",
+    "type": "commit",
+    "object": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+    "peeled": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0370-w04-cosign-role-accepted-20261012",
+    "type": "commit",
+    "object": "3879847cc0545f626b802b8841f406da545f1d23",
+    "peeled": "3879847cc0545f626b802b8841f406da545f1d23",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0371-w04-workspace-catalog-accepted-20261012",
+    "type": "commit",
+    "object": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "peeled": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT"
+  },
+  {
+    "ref": "refs/tags/freeze/drug-import-go-live-20261007",
+    "type": "tag",
+    "object": "b0c4473471033ae7e8f7e628f64e80c3ada23e33",
+    "peeled": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "remote_object": "b0c4473471033ae7e8f7e628f64e80c3ada23e33",
+    "remote_peeled": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "status": "MATCH"
+  },
+  {
+    "ref": "refs/tags/stage02-gate0-rc-366b97b",
+    "type": "tag",
+    "object": "9a476ac37fd625d789deafd60c1b0a123a0e7d68",
+    "peeled": "366b97badf2d821acd5caf4550b2743cbaf1b965",
+    "remote_object": "9a476ac37fd625d789deafd60c1b0a123a0e7d68",
+    "remote_peeled": "366b97badf2d821acd5caf4550b2743cbaf1b965",
+    "status": "MATCH"
+  }
+]

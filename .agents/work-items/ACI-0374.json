@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0374",
+  "title": "Issue6本地远端盘点及已接受源有界交付",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W02/W24 / Issue6本地远端安全同步：盘点保护全部资产，原已接受W04后继指定审核分支交付；脱敏清单、原标签与真实CI向Muse移交。",
+  "non_goals": [
+    "不上传0372/0373未签收源码或未知/私人/受限资料",
+    "不force/mirror/all/tags/main推送，不改旧源码/原证据/tag或运行态",
+    "不merge/deploy/代造临床签署，不把CI或本次hash核验当独立终验"
+  ],
+  "allowed_paths": [
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/summary.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/comparisons.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/local-only-commits.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/local-refs.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/freeze-authorization-manifest.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/approval-record-index.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/accepted371-new-blobs.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/accepted371-evidence-hashes.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/accepted371-paths.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/pending373-paths.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/dirty-assets.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/worktrees.json",
+    ".agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    ".agents/work-items/validation-reports/ACI-0371-VR-037101.md",
+    ".agents/work-items/evidence/ACI-0371-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0371-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0371-acceptance-clarification.md",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0374/original-evidence-custody.json",
+    ".agents/work-items/evidence/ACI-0374/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0374/checks.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION.md",
+    "docs/README.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/handoffs/ACI-0374.md",
+    ".agents/work-items/ACI-0374.json",
+    ".agents/work-items/task-requests/ACI-0374.json",
+    ".agents/work-items/agent-outputs/ACI-0374.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/export-integrity.json",
+    ".agents/work-items/evidence/ACI-0374/ci-receipt.json",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "不上传0372/0373未签收源码或未知/私人/受限资料",
+    "不force/mirror/all/tags/main推送，不改旧源码/原证据/tag或运行态",
+    "不merge/deploy/代造临床签署，不把CI或本次hash核验当独立终验"
+  ],
+  "acceptance_criteria": [
+    "每个拟交对象绑定原SHA及接受/来源/有限敏感预检，远端指定ref回读一致",
+    "main/旧PR/tag/共享业务与全部未知资产保全，无受限全文或秘密上传",
+    "完整差异/未验证归属和原freeze对象清单及必要性可复核",
+    "新CI失败及NOT_RUN边界如实登记，Muse独立复核且不自签最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0374.json",
+    "integrity_sha256": "7eaf627fcc71466c9a416cbefb3aa64062a4ad237a917aa88c40e23e9f4c2745"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0374/owner-authorization.md",
+    "integrity_sha256": "c76a091950b26628b7357d07bec93a38ba528195c6049c51c51235127b7f49c9"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0374.json",
+    "integrity_sha256": "27f735b4e5a5be902ba67f62489694cdab7dc2c3d569d2b6bd92e2deed32e24e"
+  },
+  "integrity_sha256": "fad14c6fa9f13108729de9da3da72fc4ca4f876b9871d2a061e97e3c60daa59a"
+}

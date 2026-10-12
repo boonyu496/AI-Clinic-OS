@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0374",
+  "correlation_id": "7f06ebe2-828a-4f51-963c-d94682211dd9",
+  "causation_id": "4ff45d38-5749-4291-8113-9589538e8a90",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0374/owner-authorization.md",
+        "integrity_sha256": "c76a091950b26628b7357d07bec93a38ba528195c6049c51c51235127b7f49c9",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "de54ce9c04eec615fca9b7423e277fab2da29c5649c9297a4823010591636cee"
+    }
+  },
+  "message_id": "abab63d6-7cbc-45d7-8d75-d273880870af",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0374/owner-authorization.md",
+      "integrity_sha256": "c76a091950b26628b7357d07bec93a38ba528195c6049c51c51235127b7f49c9",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0374-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0374-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "objective": "W02/W24 / Issue6本地远端安全同步：盘点保护全部资产，原已接受W04后继指定审核分支交付；脱敏清单、原标签与真实CI向Muse移交。",
+  "non_goals": [
+    "不上传0372/0373未签收源码或未知/私人/受限资料",
+    "不force/mirror/all/tags/main推送，不改旧源码/原证据/tag或运行态",
+    "不merge/deploy/代造临床签署，不把CI或本次hash核验当独立终验"
+  ],
+  "allowed_paths": [
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/summary.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/comparisons.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/local-only-commits.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/local-refs.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/freeze-authorization-manifest.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/approval-record-index.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/accepted371-new-blobs.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/accepted371-evidence-hashes.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/accepted371-paths.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/pending373-paths.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/dirty-assets.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/worktrees.json",
+    ".agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    ".agents/work-items/validation-reports/ACI-0371-VR-037101.md",
+    ".agents/work-items/evidence/ACI-0371-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0371-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0371-acceptance-clarification.md",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0374/original-evidence-custody.json",
+    ".agents/work-items/evidence/ACI-0374/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0374/checks.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION.md",
+    "docs/README.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/handoffs/ACI-0374.md",
+    ".agents/work-items/ACI-0374.json",
+    ".agents/work-items/task-requests/ACI-0374.json",
+    ".agents/work-items/agent-outputs/ACI-0374.json",
+    "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/export-integrity.json",
+    ".agents/work-items/evidence/ACI-0374/ci-receipt.json",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "不上传0372/0373未签收源码或未知/私人/受限资料",
+    "不force/mirror/all/tags/main推送，不改旧源码/原证据/tag或运行态",
+    "不merge/deploy/代造临床签署，不把CI或本次hash核验当独立终验"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0374/owner-authorization.md",
+      "integrity_sha256": "c76a091950b26628b7357d07bec93a38ba528195c6049c51c51235127b7f49c9",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "每个拟交对象绑定原SHA及接受/来源/有限敏感预检，远端指定ref回读一致",
+    "main/旧PR/tag/共享业务与全部未知资产保全，无受限全文或秘密上传",
+    "完整差异/未验证归属和原freeze对象清单及必要性可复核",
+    "新CI失败及NOT_RUN边界如实登记，Muse独立复核且不自签最终验收"
+  ],
+  "acceptance_criteria": [
+    "每个拟交对象绑定原SHA及接受/来源/有限敏感预检，远端指定ref回读一致",
+    "main/旧PR/tag/共享业务与全部未知资产保全，无受限全文或秘密上传",
+    "完整差异/未验证归属和原freeze对象清单及必要性可复核",
+    "新CI失败及NOT_RUN边界如实登记，Muse独立复核且不自签最终验收"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "f21130631b49c0ba3b021988921137d8d4fef4a152f2361d76ac6a76838c5845"
+}

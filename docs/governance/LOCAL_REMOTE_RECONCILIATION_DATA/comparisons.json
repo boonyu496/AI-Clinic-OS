@@ -1,0 +1,150 @@
+[
+  {
+    "base_label": "main",
+    "candidate_label": "pr3",
+    "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "candidate": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "tree": "4a58c9388389fc00e6b02ae4020834ec7b23dba1",
+    "merge_base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "ahead_behind": "0\t75",
+    "paths": 1518,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 1288,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 30,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 172,
+      "GENERATED_OR_ARCHIVE": 27,
+      "SOURCE_LICENSE_REVIEW_REQUIRED": 1
+    }
+  },
+  {
+    "base_label": "main",
+    "candidate_label": "pr4",
+    "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "candidate": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "tree": "1406c0a1ccf29c4604f59deb3bf3e0d582778ed0",
+    "merge_base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "ahead_behind": "0\t115",
+    "paths": 3725,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 3200,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 30,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 205,
+      "GENERATED_OR_ARCHIVE": 289,
+      "SOURCE_LICENSE_REVIEW_REQUIRED": 1
+    }
+  },
+  {
+    "base_label": "main",
+    "candidate_label": "accepted371",
+    "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "candidate": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+    "merge_base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "ahead_behind": "0\t126",
+    "paths": 4020,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 3456,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 30,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 243,
+      "GENERATED_OR_ARCHIVE": 289,
+      "SOURCE_LICENSE_REVIEW_REQUIRED": 2
+    }
+  },
+  {
+    "base_label": "pr3",
+    "candidate_label": "accepted371",
+    "base": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "candidate": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+    "merge_base": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "ahead_behind": "0\t51",
+    "paths": 2547,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 2182,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 4,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 98,
+      "GENERATED_OR_ARCHIVE": 262,
+      "SOURCE_LICENSE_REVIEW_REQUIRED": 1
+    }
+  },
+  {
+    "base_label": "pr4",
+    "candidate_label": "accepted371",
+    "base": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "candidate": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+    "merge_base": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "ahead_behind": "0\t11",
+    "paths": 318,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 266,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 3,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 48,
+      "SOURCE_LICENSE_REVIEW_REQUIRED": 1
+    }
+  },
+  {
+    "base_label": "accepted371",
+    "candidate_label": "pending373",
+    "base": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "candidate": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+    "tree": "505fdab67e76fb91d8247125008aed726056bfc0",
+    "merge_base": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "ahead_behind": "0\t2",
+    "paths": 99,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 76,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 3,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 20
+    }
+  },
+  {
+    "base_label": "main",
+    "candidate_label": "shared",
+    "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "candidate": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "tree": "2c37a693ba3136bf9be53da867abaf3ae002e26c",
+    "merge_base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "ahead_behind": "0\t20",
+    "paths": 174,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 56,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 14,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 77,
+      "GENERATED_OR_ARCHIVE": 27
+    }
+  },
+  {
+    "base_label": "pr3",
+    "candidate_label": "shared",
+    "base": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "candidate": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "tree": "2c37a693ba3136bf9be53da867abaf3ae002e26c",
+    "merge_base": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "ahead_behind": "55\t0",
+    "paths": 1373,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 1240,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 19,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 113,
+      "SOURCE_LICENSE_REVIEW_REQUIRED": 1
+    }
+  },
+  {
+    "base_label": "pr4",
+    "candidate_label": "shared",
+    "base": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "candidate": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "tree": "2c37a693ba3136bf9be53da867abaf3ae002e26c",
+    "merge_base": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "ahead_behind": "95\t0",
+    "paths": 3582,
+    "categories": {
+      "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE": 3152,
+      "OTHER_REQUIRES_OWNERSHIP_REVIEW": 19,
+      "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW": 148,
+      "GENERATED_OR_ARCHIVE": 262,
+      "SOURCE_LICENSE_REVIEW_REQUIRED": 1
+    }
+  }
+]

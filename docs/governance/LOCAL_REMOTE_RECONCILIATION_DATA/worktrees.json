@@ -1,0 +1,752 @@
+[
+  {
+    "inventory_id": "WT-001",
+    "local_label": "Clinic Management System",
+    "head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "branch": "refs/heads/feat/ui-drug-inventory-redesign",
+    "tree": "2c37a693ba3136bf9be53da867abaf3ae002e26c",
+    "exists": true,
+    "dirty_count": 4038,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-002",
+    "local_label": "aci-0302-review-6e82ffc38a18bab592d94f18b90285dc45d3bd88",
+    "head": "6e82ffc38a18bab592d94f18b90285dc45d3bd88",
+    "branch": null,
+    "tree": "8df14e7fa11a18d3a45569a9fbea9847b177a640",
+    "exists": true,
+    "dirty_count": 2475,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-003",
+    "local_label": "aci-0302-review-7baa5f4b",
+    "head": "7baa5f4b8d5bccb972bccdb0df1282e4eeb49225",
+    "branch": null,
+    "tree": "118b5e608a420cc5c86399694e545e8d683bb9cf",
+    "exists": true,
+    "dirty_count": 3190,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-004",
+    "local_label": "aci-0302-review-recheck-6e82ffc38a18bab592d94f18b90285dc45d3bd88",
+    "head": "6e82ffc38a18bab592d94f18b90285dc45d3bd88",
+    "branch": null,
+    "tree": "8df14e7fa11a18d3a45569a9fbea9847b177a640",
+    "exists": true,
+    "dirty_count": 1857,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-005",
+    "local_label": "aci0278-full-remediation-codex",
+    "head": "b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416",
+    "branch": "refs/heads/codex/aci-0278-comprehensive-remediation",
+    "tree": "151940f9da74e3075f4bd6bb1cf3f3fe035befb4",
+    "exists": true,
+    "dirty_count": 2788,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-006",
+    "local_label": "aci0278-full-review-f384115-20260925",
+    "head": "f384115168e34d471f48cb65704c652599a6db95",
+    "branch": null,
+    "tree": "e2b33d720435fd6949d0c4768b34d5bfb0c475fe",
+    "exists": true,
+    "dirty_count": 2780,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-007",
+    "local_label": "aci0278-review-df72063-codex",
+    "head": "df72063c41be89179d1ba8044f4dc42c462f7455",
+    "branch": null,
+    "tree": "a29e97c3743af890226b68d9d6ed41ebcfe0d12c",
+    "exists": true,
+    "dirty_count": 2775,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-008",
+    "local_label": "aci0278-vr027811-repair-codex",
+    "head": "f384115168e34d471f48cb65704c652599a6db95",
+    "branch": "refs/heads/codex/aci-0278-vr027811-repair",
+    "tree": "e2b33d720435fd6949d0c4768b34d5bfb0c475fe",
+    "exists": true,
+    "dirty_count": 2780,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-009",
+    "local_label": "aci0278-vr027814-remediation-codex",
+    "head": "5739a79c0fddcaa3929842cbb4c4bf6ff13bfa8a",
+    "branch": "refs/heads/codex/aci-0278-vr027814-remediation",
+    "tree": "7cdca57ed7110883adb35606d4d506847c9b250f",
+    "exists": true,
+    "dirty_count": 2800,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-010",
+    "local_label": "aci0279-vr027901-remediation-codex",
+    "head": "4debdb0eab720c01c2ac5b109340947f086a68ef",
+    "branch": "refs/heads/codex/aci-0279-vr027901-remediation",
+    "tree": "dd7b3e3e0cbe579c593d91aaa9b4cc08643da12a",
+    "exists": true,
+    "dirty_count": 2821,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-011",
+    "local_label": "aci0302-d24-repair",
+    "head": "f055fe210dc17e1970c578d5ab8c013fa1ef8da6",
+    "branch": "refs/heads/codex/aci0302-d24-repair",
+    "tree": "fa0fb1b79c3a2cdb28d3f7682d3c63864c738c51",
+    "exists": true,
+    "dirty_count": 3157,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-012",
+    "local_label": "aci0302-d24-review-767c2817",
+    "head": "a370659622a2de35777e810f2e01799e7b3d3b37",
+    "branch": "refs/heads/codex/aci0302-d24-r3-repair",
+    "tree": "0e28ff6add411f2841739ebc0afbcf4f42958a42",
+    "exists": true,
+    "dirty_count": 3188,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-013",
+    "local_label": "aci0302-d24-review-d31",
+    "head": "d31f4659fe9c50fd547f58cefb1662687eb9aa0e",
+    "branch": null,
+    "tree": "55ed50a2473a64ede30633c7602c057846ea428a",
+    "exists": true,
+    "dirty_count": 3137,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-014",
+    "local_label": "c368",
+    "head": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+    "branch": "refs/heads/codex/aci0368-w04-condition-source-guard",
+    "tree": "6b0a1272871ca785ae3a83cdb69c04eefe53825b",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-015",
+    "local_label": "c369",
+    "head": "2774cc1756a268f19ab40c6266c67c960ec63b38",
+    "branch": "refs/heads/codex/aci0369-w04-formal-catalog",
+    "tree": "fd265bf8c97a8e0be4756d97f8cbb3fda30adaaf",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-016",
+    "local_label": "c370",
+    "head": "3879847cc0545f626b802b8841f406da545f1d23",
+    "branch": "refs/heads/codex/aci0370-w04-cosign-role-repair",
+    "tree": "11d8e19d0d1d22bba90a64ce94d373cc107a1847",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-017",
+    "local_label": "c371",
+    "head": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "branch": "refs/heads/codex/aci0371-w04-workspace-catalog",
+    "tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-018",
+    "local_label": "c372",
+    "head": "e4fb4f714980ddcc8f345e2420c3711796e6ac89",
+    "branch": "refs/heads/codex/aci0372-w04-fhir-preflight",
+    "tree": "640b1c9b9790bf8d4881ce600999aaf6ebfb8704",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-019",
+    "local_label": "c373",
+    "head": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+    "branch": "refs/heads/codex/aci0373-material-drafts-and-ui",
+    "tree": "505fdab67e76fb91d8247125008aed726056bfc0",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-020",
+    "local_label": "clinic-aci0274-0276-deploy-fa393d4",
+    "head": "fa393d4bc2b82906250188d99f9c90ac8e4ce2d3",
+    "branch": null,
+    "tree": "1c4a940542ec13bbfeb94f5602bdafdcdc72d71c",
+    "exists": true,
+    "dirty_count": 2704,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-021",
+    "local_label": "clinic-aci0278-final-verify-5739a79",
+    "head": "5739a79c0fddcaa3929842cbb4c4bf6ff13bfa8a",
+    "branch": null,
+    "tree": "7cdca57ed7110883adb35606d4d506847c9b250f",
+    "exists": true,
+    "dirty_count": 2802,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-022",
+    "local_label": "clinic-aci0278-final-verify-f2245b3",
+    "head": "f2245b3f7551216bd644f6983b89bf7f70a94720",
+    "branch": null,
+    "tree": "7cdca57ed7110883adb35606d4d506847c9b250f",
+    "exists": true,
+    "dirty_count": 2802,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-023",
+    "local_label": "clinic-aci0278-review-b1efd2e",
+    "head": "b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416",
+    "branch": null,
+    "tree": "151940f9da74e3075f4bd6bb1cf3f3fe035befb4",
+    "exists": true,
+    "dirty_count": 2800,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-024",
+    "local_label": "clinic-aci0279-final-verify-4debdb0",
+    "head": "4debdb0eab720c01c2ac5b109340947f086a68ef",
+    "branch": null,
+    "tree": "dd7b3e3e0cbe579c593d91aaa9b4cc08643da12a",
+    "exists": true,
+    "dirty_count": 2823,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-025",
+    "local_label": "clinic-aci0279-final-verify-c432c35",
+    "head": "c432c35494a0f07d9fed4c59076ab033e01461d5",
+    "branch": null,
+    "tree": "50b9e31bc5950bd861740d76cbc6c8796f6b6944",
+    "exists": true,
+    "dirty_count": 2823,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-026",
+    "local_label": "clinic-aci0279-review-9a049b0",
+    "head": "9a049b0638de39e9a5e9cbc9fb90409e9929ca62",
+    "branch": null,
+    "tree": "81d70332eeaa9dd4126c46be21a85e77008390a9",
+    "exists": true,
+    "dirty_count": 2815,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-027",
+    "local_label": "clinic-aci0289-review-6d3c771",
+    "head": "6d3c7716813fb41bab55fbd646cf7a0e1a346644",
+    "branch": null,
+    "tree": "552cfd4e1f4dbd17a929903ab42e6ec133e62f92",
+    "exists": true,
+    "dirty_count": 2955,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-028",
+    "local_label": "clinic-aci0290-review-5163adf",
+    "head": "5163adf12b8c8431056463e40dad2723daa3e6f0",
+    "branch": null,
+    "tree": "d252823a1258a23cbaf1b9f843027d068e89e954",
+    "exists": true,
+    "dirty_count": 2938,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-029",
+    "local_label": "clinic-aci0291-repair-cursor",
+    "head": "214d88682ba65e55f14a3fcc82a9e67ca8bfea6d",
+    "branch": "refs/heads/cursor/aci-0291-vr029102-repair",
+    "tree": "7029d9f9d98830b9f6ca8c62546c12a24f21a449",
+    "exists": true,
+    "dirty_count": 2930,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-030",
+    "local_label": "clinic-aci0291-review-7a7649e",
+    "head": "7a7649e821225cc0ce0f43ca16c169ea51057e89",
+    "branch": null,
+    "tree": "2e25cd5f077fbe2988f6a13de6c30471ef9a5a4c",
+    "exists": true,
+    "dirty_count": 2937,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-031",
+    "local_label": "clinic-aci0295-review-65ec0dc26",
+    "head": "65ec0dc26caabc12d2d1980db744ddeed8e75997",
+    "branch": null,
+    "tree": "ea4b14408e388f6fb40e7b8c5f43f3f59713b604",
+    "exists": true,
+    "dirty_count": 3049,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-032",
+    "local_label": "clinic-aci0296-review-ac663ed",
+    "head": "ac663ed1a8d82299f92dc6422086ea4885443e5d",
+    "branch": null,
+    "tree": "a69967f4d16d081f6a19a2d1b67da36f04c8f5e3",
+    "exists": true,
+    "dirty_count": 3060,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-033",
+    "local_label": "clinic-aci0301-repair-448832a6",
+    "head": "176202dc48be031f05405d14a8af5c766d2964d4",
+    "branch": "refs/heads/codex/aci-0301-r1-repair",
+    "tree": "a2fab6a668479b5e4ce1daf104dbeb33a9da2cca",
+    "exists": true,
+    "dirty_count": 3217,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-034",
+    "local_label": "clinic-aci0301-review-448832a6",
+    "head": "448832a642e1a525ec05d127fc2e6e2ce490fef9",
+    "branch": null,
+    "tree": "5eb7888c1e89dc4d3058eb6d6bb7f71c8b824c56",
+    "exists": true,
+    "dirty_count": 3106,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-035",
+    "local_label": "clinic-aci0302-dim3-r1",
+    "head": "e5bad5ec5330ff9755162d0ca9f7403236f744ec",
+    "branch": "refs/heads/codex/aci-0302-dim3-r1",
+    "tree": "82c2ff5b990e5ff8e6140c663fcec9439d804e08",
+    "exists": true,
+    "dirty_count": 3144,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-036",
+    "local_label": "clinic-aci0302-review-2671dbd4",
+    "head": "2671dbd4a87de27a128a9ff789933b00d09f2d48",
+    "branch": null,
+    "tree": "d5f7c2eb36a8765de3e18be1eb3cf7a29318f90a",
+    "exists": true,
+    "dirty_count": 3134,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-037",
+    "local_label": "clinic-aci0305-review-5241d38-copilot-20261005-1553",
+    "head": "5241d38daf69911cfe85b287cb1ff542851daf74",
+    "branch": null,
+    "tree": "f8dc2c25cf1c07080b51800911ad6e49709cfaff",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-038",
+    "local_label": "clinic-aci0305-review-5241d38-copilot-20261005-1556",
+    "head": "5241d38daf69911cfe85b287cb1ff542851daf74",
+    "branch": null,
+    "tree": "f8dc2c25cf1c07080b51800911ad6e49709cfaff",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-039",
+    "local_label": "clinic-aci0355-review-3ad81564",
+    "head": "3ad81564344d1eb3a1b4ef4ae24c087c139f09f8",
+    "branch": null,
+    "tree": "04bc64bc19744b8d9b8dcf3c0c5ddc945e40e464",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-040",
+    "local_label": "clinic-aci0361-review-84cee52",
+    "head": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+    "branch": null,
+    "tree": "abbba544696eefb26be472e1d42016ae456d374a",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-041",
+    "local_label": "clinic-aci0362-review-329145c",
+    "head": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+    "branch": null,
+    "tree": "74408501886160984e29eedfb225bb6e6ddd4a07",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-042",
+    "local_label": "clinic-aci0362-review-ad377a6",
+    "head": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "branch": null,
+    "tree": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-043",
+    "local_label": "clinic-aci0363-source-candidate",
+    "head": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "branch": "refs/heads/codex/aci0363-w04-official-source",
+    "tree": "1406c0a1ccf29c4604f59deb3bf3e0d582778ed0",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-044",
+    "local_label": "clinic-aci0365-w04-2022",
+    "head": "ee2b502905e63653e98b36e42c1f765b3d198922",
+    "branch": "refs/heads/codex/aci0365-w04-2022",
+    "tree": "a87ee5464f8689a7c59919ff2731b95dbb8fc996",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-045",
+    "local_label": "clinic-aci0366-w04-preflight",
+    "head": "0bc6337c3c3fb179c9654b0752671639cf4a11c3",
+    "branch": "refs/heads/codex/aci0366-w04-runtime-preflight",
+    "tree": "faa5e7e5608b1830bcb12de5e888bdca90588333",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-046",
+    "local_label": "clinic-aci0367-w04-scoped-catalog",
+    "head": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "branch": "refs/heads/codex/aci0367-w04-scoped-catalog",
+    "tree": "af0c11c355987ad839137e915cc3a113ce0db867",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-047",
+    "local_label": "Clinic Management System",
+    "head": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "branch": "refs/heads/codex/aci-0314-request-fulfillment-r2",
+    "tree": "d7e3b964ff4fe60b47a13bd13be611567a70180f",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-048",
+    "local_label": "Clinic Management System",
+    "head": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "branch": "refs/heads/codex/aci-0315-accepted-integration",
+    "tree": "39aab39437e349b9bfcb360a81ec3ddee0b3524f",
+    "exists": true,
+    "dirty_count": 7,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-049",
+    "local_label": "Clinic Management System",
+    "head": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "branch": null,
+    "tree": "39aab39437e349b9bfcb360a81ec3ddee0b3524f",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-050",
+    "local_label": "Clinic Management System",
+    "head": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "branch": "refs/heads/codex/aci-0316-immutable-release",
+    "tree": "19f5c5e9eadce1f95d565b61e053917f777361ea",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-051",
+    "local_label": "Clinic Management System",
+    "head": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "branch": "refs/heads/codex/aci-0317-platform-identity",
+    "tree": "b75422a4266bf858073de53486523a32faa2e414",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-052",
+    "local_label": "Clinic Management System",
+    "head": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "branch": "refs/heads/codex/aci-0318-allergy-denial",
+    "tree": "ccb50d7654e570cef498efde763a6e52b25c2441",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-053",
+    "local_label": "Clinic Management System",
+    "head": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "branch": null,
+    "tree": "881f3ea7f07e4b5b590c875eec2eebbe6dca45f9",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-054",
+    "local_label": "Clinic Management System",
+    "head": "34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+    "branch": "refs/heads/codex/aci0320-scribe-binding",
+    "tree": "f874da7d36e13bf80ccb9f7e2986768ecb177b98",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-055",
+    "local_label": "Clinic Management System",
+    "head": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "branch": "refs/heads/codex/aci0321-scribe-stop-upload",
+    "tree": "7d78d3d666ab52fede9ce91a98e9ee579db900bb",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-056",
+    "local_label": "Clinic Management System",
+    "head": "ccec2b76bce00069813b60663896b45914c2856b",
+    "branch": "refs/heads/codex/aci0358-scribe-presence",
+    "tree": "d3206a996fe6694bbf56547327612e70405abee4",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-057",
+    "local_label": "Clinic Management System",
+    "head": "5b10c3dd78598deea6ef618182805ecfbb148364",
+    "branch": "refs/heads/codex/aci0358-presence-recovery-complete",
+    "tree": "5b7572008ec60096cd79c92066288f56ad9a6775",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-058",
+    "local_label": "Clinic Management System",
+    "head": "c828832cab9eadf5b077232693922db51ffdb417",
+    "branch": "refs/heads/codex/aci0359-scribe-continuation-repair",
+    "tree": "4589b6d60d021e52059065572cc77370a8e970d9",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-059",
+    "local_label": "Clinic Management System",
+    "head": "805cf2839488a6cf50305d3d3c6deb006c89a7d8",
+    "branch": "refs/heads/codex/aci0360-scribe-simple-flow",
+    "tree": "44fe6267e156e4ee638ca63e58ef77a954466a29",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-060",
+    "local_label": "Clinic Management System",
+    "head": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+    "branch": "refs/heads/codex/aci0361-field-flow-repair",
+    "tree": "abbba544696eefb26be472e1d42016ae456d374a",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-061",
+    "local_label": "Clinic Management System",
+    "head": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "branch": "refs/heads/codex/aci0362-empty-scribe-draft",
+    "tree": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-062",
+    "local_label": "Clinic Management System",
+    "head": "e98c2a94cd492966c43ccfe73a6b9973d4a8c9d9",
+    "branch": "refs/heads/codex/drug-import-prod-release-20261007",
+    "tree": "ff9c46cda50ab05f75574b2f469f23f9102064c6",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-063",
+    "local_label": "remediation",
+    "head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "branch": "refs/heads/codex/clinic-remediation-review-repair-20261006",
+    "tree": "2c37a693ba3136bf9be53da867abaf3ae002e26c",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-064",
+    "local_label": "clinic-os-aci0227-review",
+    "head": "bba7d5b87a01be46904d824c39a84355dd49ae4c",
+    "branch": null,
+    "tree": "cbd75933593b09376440fc9b43761e763160b867",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-065",
+    "local_label": "clinic-os-aci0227-review-r2",
+    "head": "7faaa079fe5c92be73ecf442553e79b8f9a21034",
+    "branch": null,
+    "tree": "61841e0481315af9eaa3b969d8230c0ce81e7f4e",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-066",
+    "local_label": "clinic-os-aci0227-review-r3",
+    "head": "35ac505c3cbde190a7487d7fa4b7a7880da13dc8",
+    "branch": null,
+    "tree": "7dae6cbc9233910acc8f06ee753d6c0399019857",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-067",
+    "local_label": "clinic-os-aci0227-review-r4",
+    "head": "f2f4bd0b40ffb533af872ccfcf8d2cbbd91770e0",
+    "branch": null,
+    "tree": "5c07a954c30cc4ef4d25a1b9fcc0187de11dd0b9",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-068",
+    "local_label": "clinic-os-aci0227-review-r5",
+    "head": "60ff8703d5aafd07d50c84afb74a81d4858c6424",
+    "branch": null,
+    "tree": "1154ae21e7e6928d2b1b6bc452031cd754ec0a66",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-069",
+    "local_label": "clinic-os-phase1-candidate",
+    "head": "60ff8703d5aafd07d50c84afb74a81d4858c6424",
+    "branch": "refs/heads/candidate/knowledge-phase1-infra",
+    "tree": "1154ae21e7e6928d2b1b6bc452031cd754ec0a66",
+    "exists": true,
+    "dirty_count": 1,
+    "status": "UNVERIFIED_EXISTING_ASSET_PRESERVED"
+  },
+  {
+    "inventory_id": "WT-070",
+    "local_label": "clinic-os-phase2-candidate",
+    "head": "a272c01a2c302615cd61d8e8d9dc886fccd813fd",
+    "branch": "refs/heads/candidate/knowledge-phase2-wp23",
+    "tree": "4d4d8549454df0b9139fa0ff468cdb96c72bb1cc",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-071",
+    "local_label": "clinic-os-phase3-wp31",
+    "head": "d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5",
+    "branch": "refs/heads/candidate/knowledge-phase3-wp31",
+    "tree": "4bddd4fdabf81d8722b02aa9f22c44d51dc04c48",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-072",
+    "local_label": "clinic-os-phase3-wp32",
+    "head": "ed682fe1970fdca861719086321f448e5950eea4",
+    "branch": "refs/heads/candidate/knowledge-phase3-wp33",
+    "tree": "eef03bba69f2c35539661fde7888917a977ae61f",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-073",
+    "local_label": "clinic-os-phase4-wp41",
+    "head": "615004348b2d8b44850bb02fa237252b5f84e4e0",
+    "branch": "refs/heads/candidate/clinic-phase4-wp41",
+    "tree": "b412e1e18555d91fd31677d804615d568107d395",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-074",
+    "local_label": "clinic-os-phase4-wp42",
+    "head": "c1df216a216476287c2c248f73dbe653b90b3603",
+    "branch": "refs/heads/candidate/clinic-phase4-wp42",
+    "tree": "79c3917d3bad8889f0a8f66429b97b5677afc59e",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  },
+  {
+    "inventory_id": "WT-075",
+    "local_label": "clinic-aci0304-candidate-20261004",
+    "head": "d0b5eddd7ddbde8f9e4f9413b2da6b55d328bf78",
+    "branch": null,
+    "tree": "a4b99b598f87b364ba636c98c37a97d79ee999f9",
+    "exists": true,
+    "dirty_count": 0,
+    "status": "CLEAN_READONLY_INVENTORY"
+  }
+]

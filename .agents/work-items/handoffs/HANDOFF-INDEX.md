@@ -413,3 +413,6 @@ ACI-0369 | IN_PROGRESS | codex@host | W04受控正式目录同版确认后端 | 
 ACI-0370 | AWAITING_VALIDATION | codex@host | VR036901会签角色绑定返修 | .agents/work-items/handoffs/ACI-0370.md
 
 ACI-0371 | AWAITING_VALIDATION | codex@host | 目录选择入口 | .agents/work-items/handoffs/ACI-0371.md
+
+
+| [ACI-0374](./ACI-0374.md) | AWAITING_VALIDATION | codex@host | Issue6本地远端安全对账，PR8源交付/CI FAIL，待Muse |

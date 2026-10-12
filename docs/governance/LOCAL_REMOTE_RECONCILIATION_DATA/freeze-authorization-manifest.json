@@ -1,0 +1,1771 @@
+[
+  {
+    "ref": "refs/tags/freeze/aci-0314-w00-20261008",
+    "type": "tag",
+    "object": "b6590fdf43d4c5287989490347b8e7d004c8673c",
+    "peeled": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "remote_object": "b6590fdf43d4c5287989490347b8e7d004c8673c",
+    "remote_peeled": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0314-owner-final-acceptance.json",
+      "ap": "AP-031401",
+      "task": "ACI-0314",
+      "candidate": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+      "recorded_tree": "d7e3b964ff4fe60b47a13bd13be611567a70180f",
+      "validation_report": "VR-031402",
+      "scope": "W00治理软件切片及本地精确候选技术签收，允许W01本地隔离汇聚；未实际执行远端CI/分支保护及生产门禁保持待交付。",
+      "accepted": true,
+      "raw_sha256": "04ab3528171d26ea48d230417ab25dae5f95422344000d973e2b8a7eb6beaa1d",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0314-owner-acceptance-and-W01-request.md",
+          "expected": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d",
+          "actual": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.json",
+          "expected": "c7a608a80ebe5dfa970a81e60a8e5ef26fddbb375012cbaea7795782cdad052b",
+          "actual": "c7a608a80ebe5dfa970a81e60a8e5ef26fddbb375012cbaea7795782cdad052b",
+          "matches": true
+        }
+      ],
+      "actual_tree": "d7e3b964ff4fe60b47a13bd13be611567a70180f",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0315-w01-20261008",
+    "type": "commit",
+    "object": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "peeled": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "remote_object": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0315-owner-final-acceptance.json",
+      "ap": "AP-031501",
+      "task": "ACI-0315",
+      "candidate": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+      "recorded_tree": "39aab39437e349b9bfcb360a81ec3ddee0b3524f",
+      "validation_report": "VR-031501",
+      "scope": "W01精确集成候选、七切片及已复核电脑打印兼容后继的软件签收；不继承旧源AP冲突的生产结论。W02/B0本地门禁实施授权。",
+      "accepted": true,
+      "raw_sha256": "210e404df6ef021f7ca9cc7c21d938e7539f04ed9a247a4de64c69deda095124",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0315-owner-acceptance-and-W02-request.md",
+          "expected": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3",
+          "actual": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.json",
+          "expected": "da7dacd50d93af869c0463b447c8b7d1c0104376eab23bca2719502f81aa2ce8",
+          "actual": "da7dacd50d93af869c0463b447c8b7d1c0104376eab23bca2719502f81aa2ce8",
+          "matches": true
+        }
+      ],
+      "actual_tree": "39aab39437e349b9bfcb360a81ec3ddee0b3524f",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0316-w02-20261008",
+    "type": "commit",
+    "object": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "peeled": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "remote_object": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0316-owner-final-acceptance.json",
+      "ap": "AP-031601",
+      "task": "ACI-0316",
+      "candidate": "75c4ecd327599a341beedc6abc680de73d3423ad",
+      "recorded_tree": "19f5c5e9eadce1f95d565b61e053917f777361ea",
+      "validation_report": "VR-031601",
+      "scope": "W02不可变发布门禁软件签收；真实Docker/Compose、远端CI及生产发布回读未验证。授权W03及依赖齐全的独立后续软件工单实施。",
+      "accepted": true,
+      "raw_sha256": "d1ec2f5b3486ddbe43e503b0de14bb4aa0d78a92d92fe9e661baafbe9ee9a991",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+          "expected": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126",
+          "actual": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.json",
+          "expected": "607b1fb2f93571b74deb32c2577fe373f919b2d344b50313d5b75f31fd4d4253",
+          "actual": "607b1fb2f93571b74deb32c2577fe373f919b2d344b50313d5b75f31fd4d4253",
+          "matches": true
+        }
+      ],
+      "actual_tree": "19f5c5e9eadce1f95d565b61e053917f777361ea",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0317-w03-20261008",
+    "type": "commit",
+    "object": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "peeled": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "remote_object": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0317-owner-final-acceptance.json",
+      "ap": "AP-031701",
+      "task": "ACI-0317",
+      "candidate": "94db7a0986b83654c1fba0fb53736980ad18a292",
+      "recorded_tree": "b75422a4266bf858073de53486523a32faa2e414",
+      "validation_report": "VR-031701",
+      "scope": "W03按独立VR证明的软件范围签收；实际Dex/Compose/Medplum及现场临床未验证。旧接受源码、证据与标签不可变；正式集成发布必须保留所有已接受必需功能。",
+      "accepted": true,
+      "raw_sha256": "bb748cae7881402ba0bfdfedf303e9be6b9d1301a1b09ef748afb97a9e362a3d",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+          "expected": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+          "actual": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.json",
+          "expected": "7ef3305bc94e247d2cc2e09d9533546cd307973b9c62852efb0bb7cd189fbc88",
+          "actual": "7ef3305bc94e247d2cc2e09d9533546cd307973b9c62852efb0bb7cd189fbc88",
+          "matches": true
+        }
+      ],
+      "actual_tree": "b75422a4266bf858073de53486523a32faa2e414",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0318-w05-20261008",
+    "type": "commit",
+    "object": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "peeled": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "remote_object": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0318-owner-final-acceptance.json",
+      "ap": "AP-031801",
+      "task": "ACI-0318",
+      "candidate": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+      "recorded_tree": "ccb50d7654e570cef498efde763a6e52b25c2441",
+      "validation_report": "VR-031801",
+      "scope": "W05按独立VR证明的软件范围签收；实际Dex/Compose/Medplum及现场临床未验证。旧接受源码、证据与标签不可变；正式集成发布必须保留所有已接受必需功能。",
+      "accepted": true,
+      "raw_sha256": "a57ee2edb8caf2c67c37e915065b7380f9785d01212bff37e39244bb2b69a440",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+          "expected": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+          "actual": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.json",
+          "expected": "11e936804c8a5832b2f280276d48528a4bbf805f42342c70ad6af1ab3e7e59a2",
+          "actual": "11e936804c8a5832b2f280276d48528a4bbf805f42342c70ad6af1ab3e7e59a2",
+          "matches": true
+        }
+      ],
+      "actual_tree": "ccb50d7654e570cef498efde763a6e52b25c2441",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": false,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0319-w07-20261008",
+    "type": "commit",
+    "object": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "peeled": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "remote_object": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0319-owner-final-acceptance.json",
+      "ap": "AP-031901",
+      "task": "ACI-0319",
+      "candidate": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "recorded_tree": "881f3ea7f07e4b5b590c875eec2eebbe6dca45f9",
+      "validation_report": "VR-031901",
+      "scope": "W07按独立VR证明的软件范围签收；实际Dex/Compose/Medplum及现场临床未验证。旧接受源码、证据与标签不可变；正式集成发布必须保留所有已接受必需功能。",
+      "accepted": true,
+      "raw_sha256": "98e542f8b365b611a181e9345462ffcf462e217dd8ce54d43e4608a893276dc1",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0320-owner-acceptance-and-next-request.md",
+          "expected": "8a955b04d832bd1fd460fa57d35640777bbbbe64e6e50d9e2e810328618187c2",
+          "actual": "8a955b04d832bd1fd460fa57d35640777bbbbe64e6e50d9e2e810328618187c2",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.json",
+          "expected": "7f1ebf2c9af56151cb4442d994384964fcfebca514330aa4dcd4073e7cf829c4",
+          "actual": "7f1ebf2c9af56151cb4442d994384964fcfebca514330aa4dcd4073e7cf829c4",
+          "matches": true
+        }
+      ],
+      "actual_tree": "881f3ea7f07e4b5b590c875eec2eebbe6dca45f9",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0321-w11-20261008",
+    "type": "commit",
+    "object": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "peeled": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "remote_object": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0321-owner-final-acceptance.json",
+      "ap": "AP-032101",
+      "task": "ACI-0321",
+      "candidate": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+      "recorded_tree": "7d78d3d666ab52fede9ce91a98e9ee579db900bb",
+      "validation_report": "VR-032101",
+      "scope": "W11/ACI-0321独立VR覆盖的软件修补与累计代码审查范围（含0320两路径），仅软件OWNER_ACCEPTED；未签收完整W11、独立PG/实体录音/真实ASR/privacy/runtime。ACI-0320原候选与原状态历史保留，禁止把历史PG自测当本次独立PG通过。",
+      "accepted": true,
+      "raw_sha256": "7cb727116610d8fa37cbea243a87b5a1489d06212d29ca8ef2097b3278949b72",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0321-owner-acceptance-and-next-preparation.md",
+          "expected": "976e2814cf574a14871acd6b5f34fe9e83e182a7731659857cde713c7971ed54",
+          "actual": "976e2814cf574a14871acd6b5f34fe9e83e182a7731659857cde713c7971ed54",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.json",
+          "expected": "b13c04a3ba93bddfd89d396ab7b31c81f19fd77035a2cab6f6f3771cbe287049",
+          "actual": "b13c04a3ba93bddfd89d396ab7b31c81f19fd77035a2cab6f6f3771cbe287049",
+          "matches": true
+        }
+      ],
+      "actual_tree": "7d78d3d666ab52fede9ce91a98e9ee579db900bb",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0324-w04-source-20261008",
+    "type": "commit",
+    "object": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "peeled": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "remote_object": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0324-owner-final-acceptance.json",
+      "ap": "AP-032401",
+      "task": "ACI-0324",
+      "candidate": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+      "recorded_tree": "8c2c5c8d8914e1960e069feaeee216a913af16a6",
+      "validation_report": "VR-032401",
+      "scope": "W04/ACI-0324来源DRAFT解析/预览校验软件OWNER_ACCEPTED，仅按独立VR证据范围；不是2022现行目录/资料使用或临床采纳批准，不是FHIR签署/E2E/完整W04。",
+      "accepted": true,
+      "raw_sha256": "378736925aac578b4b41bbd57fb21cb9f61dc332a22b5d14cf8135b1e61b1758",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0324-owner-acceptance-and-next-request.md",
+          "expected": "09db290d90810e2918badc802eca0fae5a003814cd9be114d0126a5eb4605da6",
+          "actual": "09db290d90810e2918badc802eca0fae5a003814cd9be114d0126a5eb4605da6",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.json",
+          "expected": "de606cc54b6b38b7b329735b98106cc99ba3c7e80cff71695529522922baf271",
+          "actual": "de606cc54b6b38b7b329735b98106cc99ba3c7e80cff71695529522922baf271",
+          "matches": true
+        }
+      ],
+      "actual_tree": "8c2c5c8d8914e1960e069feaeee216a913af16a6",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0325-w04-readback-20261008",
+    "type": "commit",
+    "object": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "peeled": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "remote_object": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0325-owner-final-acceptance.json",
+      "ap": "AP-032501",
+      "task": "ACI-0325",
+      "candidate": "caaef665c625913ce081ace9d555fb0dbb001704",
+      "recorded_tree": "ef161f43b1bc882c4484ca868e8b8105b3d7a307",
+      "validation_report": "VR-032501",
+      "scope": "W04原Condition精确回读/读审计失败关闭、原键恢复与页面切就诊隔离软件OWNER_ACCEPTED；不是现行完整目录纳入、真实FHIR或完整W04验收。",
+      "accepted": true,
+      "raw_sha256": "d1afb72571a51b233e00bc703c955ac995535f0e5cd1ea9ab1a0bed33e437104",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-acceptance-and-next-request.md",
+          "expected": "920ec293674a2198d90b9ff02321a6edfc4fbb463a72dc6ed7f69619f9884f6a",
+          "actual": "920ec293674a2198d90b9ff02321a6edfc4fbb463a72dc6ed7f69619f9884f6a",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.json",
+          "expected": "d2c80ea7bd8b70e96d27f3a0df3f81a4fdd623f97762b77519f71e23e549f359",
+          "actual": "d2c80ea7bd8b70e96d27f3a0df3f81a4fdd623f97762b77519f71e23e549f359",
+          "matches": true
+        }
+      ],
+      "actual_tree": "ef161f43b1bc882c4484ca868e8b8105b3d7a307",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0326-w04-source-preflight-20261008",
+    "type": "commit",
+    "object": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "peeled": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "remote_object": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0326-owner-final-acceptance.json",
+      "ap": "AP-032601",
+      "task": "ACI-0326",
+      "candidate": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+      "recorded_tree": "6600f28b719b7f64bcd10fd16ff4e4457830de96",
+      "validation_report": "VR-032601",
+      "scope": "W04来源前置核查OWNER_ACCEPTED：公开原件hash、37289条有序主目录比较和未登记hash拒绝；不是临床纳入、全量现行目录激活、真实FHIR或完整W04验收。",
+      "accepted": true,
+      "raw_sha256": "b7d453210f60337e92768d6cc03cf8a7fc0abea07e735272793ca6908e885f2a",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+          "expected": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f",
+          "actual": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.json",
+          "expected": "647cb796ad69c5d4f2deb7aa726a9fc1458b58d7aeb978504a2a17ce49964ae6",
+          "actual": "647cb796ad69c5d4f2deb7aa726a9fc1458b58d7aeb978504a2a17ce49964ae6",
+          "matches": true
+        }
+      ],
+      "actual_tree": "6600f28b719b7f64bcd10fd16ff4e4457830de96",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0327-knowledge-provenance-20261008",
+    "type": "commit",
+    "object": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "peeled": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "remote_object": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0327-owner-final-acceptance.json",
+      "ap": "AP-032701",
+      "task": "ACI-0327",
+      "candidate": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+      "recorded_tree": "a55830124b336d1f2c7ad8a31c5938a4b7a14708",
+      "validation_report": "VR-032701",
+      "scope": "W12 F01-F04来源边界软件返修OWNER_ACCEPTED；完整W12/W04仍PARTIAL，非真实资料/临床纳入/生产批准。",
+      "accepted": true,
+      "raw_sha256": "e2831fb4a838d21c354a1caa450e76101ffdc17f658ff6613f0af503fe6c3640",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0327-owner-acceptance-and-next-request.md",
+          "expected": "9a0410e9b4be3bbbe29bad7dd7cd0d7711e32d8ed4ddc99864011b4a4f7fa916",
+          "actual": "9a0410e9b4be3bbbe29bad7dd7cd0d7711e32d8ed4ddc99864011b4a4f7fa916",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.json",
+          "expected": "81e9bc1b68722ec974108c24140d9247624107a31e8c7425df040ab18718dfb7",
+          "actual": "81e9bc1b68722ec974108c24140d9247624107a31e8c7425df040ab18718dfb7",
+          "matches": true
+        }
+      ],
+      "actual_tree": "a55830124b336d1f2c7ad8a31c5938a4b7a14708",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0328-inclusion-preflight-20261008",
+    "type": "commit",
+    "object": "ea7740bca64742be901d39da165fc32702daec47",
+    "peeled": "ea7740bca64742be901d39da165fc32702daec47",
+    "remote_object": "ea7740bca64742be901d39da165fc32702daec47",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0328-owner-final-acceptance.json",
+      "ap": "AP-032801",
+      "task": "ACI-0328",
+      "candidate": "ea7740bca64742be901d39da165fc32702daec47",
+      "recorded_tree": "2868e1ad5e1367764c53aa48249f9b562837cb9a",
+      "validation_report": "VR-032801",
+      "scope": "W24只读已接受源码包含与原发布拒绝核对OWNER_ACCEPTED；不是门禁后继软件接受、批次构建部署或完整W04/W12。",
+      "accepted": true,
+      "raw_sha256": "f1b679e95c93853ca126bf6079d0b944b98e755c2796263da841daad181996af",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-acceptance-and-next-request.md",
+          "expected": "04a6069df341b8492f1452b87a78f9e9c13991d4f2d697d5b8b06a6d922f7959",
+          "actual": "04a6069df341b8492f1452b87a78f9e9c13991d4f2d697d5b8b06a6d922f7959",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.json",
+          "expected": "7ffc536aff086ae21ac19fbaf79a3b3d7384855fe23798fab2b937ea39990a46",
+          "actual": "7ffc536aff086ae21ac19fbaf79a3b3d7384855fe23798fab2b937ea39990a46",
+          "matches": true
+        }
+      ],
+      "actual_tree": "2868e1ad5e1367764c53aa48249f9b562837cb9a",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0329-versioned-accepted-scope-20261008",
+    "type": "commit",
+    "object": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "peeled": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "remote_object": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0329-owner-final-acceptance.json",
+      "ap": "AP-032901",
+      "task": "ACI-0329",
+      "candidate": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+      "recorded_tree": "93a26a262d08a0ff61cefac66e94c1d65a0230a9",
+      "validation_report": "VR-032901",
+      "scope": "W02/W24版本化接受清单及合法后继门禁软件OWNER_ACCEPTED；允许后续受控metadata绑定此AP激活，不包含构建、正式批次/部署或完整W04/W12。",
+      "accepted": true,
+      "raw_sha256": "faf48750055960109e8080b94cafb3e816053456d050204e396013f0c7559749",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0329-owner-acceptance-and-next-request.md",
+          "expected": "ce7b7f14832240d633d6988e5b2b08084e61f4fbab9d016aa5dcbdc3382b3089",
+          "actual": "ce7b7f14832240d633d6988e5b2b08084e61f4fbab9d016aa5dcbdc3382b3089",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0329-VR-032901.json",
+          "expected": "303468dc0a7d31e881441e105e33398af66b435ce5aef70e0f36a90fae34221c",
+          "actual": "303468dc0a7d31e881441e105e33398af66b435ce5aef70e0f36a90fae34221c",
+          "matches": true
+        }
+      ],
+      "actual_tree": "93a26a262d08a0ff61cefac66e94c1d65a0230a9",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0330-accepted-scope-activation-20261008",
+    "type": "commit",
+    "object": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "peeled": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "remote_object": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0330-owner-final-acceptance.json",
+      "ap": "AP-033001",
+      "task": "ACI-0330",
+      "candidate": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+      "recorded_tree": "d266e72a10f563b2d9de37c58ea3872d175080db",
+      "validation_report": "VR-033001",
+      "scope": "W02/W24已接受scope受控metadata激活OWNER_ACCEPTED；仅本地来源门禁，不包含构建/批次/生产发布或完整W04/W12。",
+      "accepted": true,
+      "raw_sha256": "83a5b8350ebd4e144cc1059deff33565ad108b6b7ec49cc8554ee7aa8a2572c5",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0330-owner-acceptance-and-next-request.md",
+          "expected": "80a66288e469d9aa728a624a9d733158f6dd3637d49e6dd032439ef486e1bcfe",
+          "actual": "80a66288e469d9aa728a624a9d733158f6dd3637d49e6dd032439ef486e1bcfe",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.json",
+          "expected": "9eca07f62e9321b2bf06b5e1af0786a038f69d5f5a721fa0bffbb7e290cc7cab",
+          "actual": "9eca07f62e9321b2bf06b5e1af0786a038f69d5f5a721fa0bffbb7e290cc7cab",
+          "matches": true
+        }
+      ],
+      "actual_tree": "d266e72a10f563b2d9de37c58ea3872d175080db",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0332-source-acceptance-custody-20261009",
+    "type": "commit",
+    "object": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "peeled": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "remote_object": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0332-owner-final-acceptance.json",
+      "ap": "AP-033201",
+      "task": "ACI-0332",
+      "candidate": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+      "recorded_tree": "acc054d7928c32b1d853409633b1c8bf13d10746",
+      "validation_report": "VR-033201",
+      "scope": "F01外部接受凭单保管根软件控制后继OWNER_ACCEPTED；新控制版本/metadata激活另受控，不含本后继333接受或构建/生产权限。",
+      "accepted": true,
+      "raw_sha256": "93286b127291713eef697269cf7c8f40bd9b17c85a1ca86a12c743cf163e73fc",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0332-owner-acceptance-and-next-request.md",
+          "expected": "195de514a3d5a027ea119cf4deb1c2da501f6c2ddba158652fadcc4a0f27bf0d",
+          "actual": "195de514a3d5a027ea119cf4deb1c2da501f6c2ddba158652fadcc4a0f27bf0d",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0332-VR-033201.json",
+          "expected": "a09fd7ff33b3054053a8b5d695f32e45afd313944eac8f5d9da5ddf77eb845c8",
+          "actual": "a09fd7ff33b3054053a8b5d695f32e45afd313944eac8f5d9da5ddf77eb845c8",
+          "matches": true
+        }
+      ],
+      "actual_tree": "acc054d7928c32b1d853409633b1c8bf13d10746",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0333-control-scope-successor-20261009",
+    "type": "commit",
+    "object": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "peeled": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "remote_object": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0333-owner-final-acceptance.json",
+      "ap": "AP-033301",
+      "task": "ACI-0333",
+      "candidate": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+      "recorded_tree": "970d658089b68326180918aa71ef765d7298ce95",
+      "validation_report": "VR-033301",
+      "scope": "W02/W24 selector2控制后继版本与激活合同OWNER_ACCEPTED；允许下一受控metadata填写本AP，不包括新metadata自身接受/正式构建或生产发布。",
+      "accepted": true,
+      "raw_sha256": "ad2c7c5dace18d5a98bfa0ca7f20416ddf884c0cd89ce4b43b46dcd665dab7ad",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0333-owner-acceptance-and-next-request.md",
+          "expected": "fcab1a6ba6917cead9d1fd88acf5cf6f6084d829cb0b21e3da0f62bd3d2222e7",
+          "actual": "fcab1a6ba6917cead9d1fd88acf5cf6f6084d829cb0b21e3da0f62bd3d2222e7",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.json",
+          "expected": "4c8b9f39ff6e87215c6c08de6be037e27700e4be83ab00db2c406957f96b57ae",
+          "actual": "4c8b9f39ff6e87215c6c08de6be037e27700e4be83ab00db2c406957f96b57ae",
+          "matches": true
+        }
+      ],
+      "actual_tree": "970d658089b68326180918aa71ef765d7298ce95",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0334-control-scope-activation-20261009",
+    "type": "commit",
+    "object": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "peeled": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "remote_object": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0334-owner-final-acceptance.json",
+      "ap": "AP-033401",
+      "task": "ACI-0334",
+      "candidate": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+      "recorded_tree": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f",
+      "validation_report": "VR-033401",
+      "scope": "W02/W24已接受控制后继受控metadata激活OWNER_ACCEPTED，来源23/873/160本地闭环；不含构建/批次/临床或生产权限。",
+      "accepted": true,
+      "raw_sha256": "75d384c5d0b917f243e8712fafade3ecb7d3d5c898911a4b339ad265a35524b6",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0334-owner-acceptance-and-next-request.md",
+          "expected": "da5edb8d4f85f7697192a7696c7957b0c587d3cbdc5b5aefbe1646cf28408b4f",
+          "actual": "da5edb8d4f85f7697192a7696c7957b0c587d3cbdc5b5aefbe1646cf28408b4f",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0334-VR-033401.json",
+          "expected": "62c8d310555b5a5a1601bd2b805c10f23d89c0b789c1eb49ca96768ef55491fa",
+          "actual": "62c8d310555b5a5a1601bd2b805c10f23d89c0b789c1eb49ca96768ef55491fa",
+          "matches": true
+        }
+      ],
+      "actual_tree": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0335-real-source-custody-20261009",
+    "type": "commit",
+    "object": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "peeled": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "remote_object": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0335-owner-final-acceptance.json",
+      "ap": "AP-033501",
+      "task": "ACI-0335",
+      "candidate": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+      "recorded_tree": "94a4d9cd9045278eed1afd1a5fdb37f3e31dfc1a",
+      "validation_report": "VR-033501",
+      "scope": "W02/W24真实本地source外部原件包准备与只读回读OWNER_ACCEPTED；不是生产root装配、真实部署/backup签字、构建或上线。",
+      "accepted": true,
+      "raw_sha256": "84fd8455e1a223fa34410acd1a3abe1a887b7a0f87dce9349e76ace3ccd61a30",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0335-owner-acceptance-and-next-request.md",
+          "expected": "e080c79179d8ed7e7eb73c0da5983d1611d30f025704624a81cc81fcd4068e96",
+          "actual": "e080c79179d8ed7e7eb73c0da5983d1611d30f025704624a81cc81fcd4068e96",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0335-VR-033501.json",
+          "expected": "dd0fae6423dd39acccb4e204a6b14140b14d89c9928cfec72592591494dfddc5",
+          "actual": "dd0fae6423dd39acccb4e204a6b14140b14d89c9928cfec72592591494dfddc5",
+          "matches": true
+        }
+      ],
+      "actual_tree": "94a4d9cd9045278eed1afd1a5fdb37f3e31dfc1a",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0336-offline-source-restore-20261009",
+    "type": "commit",
+    "object": "8569e68d362ca698cf566b129168de6780f5c106",
+    "peeled": "8569e68d362ca698cf566b129168de6780f5c106",
+    "remote_object": "8569e68d362ca698cf566b129168de6780f5c106",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0336-owner-final-acceptance.json",
+      "ap": "AP-033601",
+      "task": "ACI-0336",
+      "candidate": "8569e68d362ca698cf566b129168de6780f5c106",
+      "recorded_tree": "4caab9cfe69f7ba34c858a4378803b628cf09f7c",
+      "validation_report": "VR-033601",
+      "scope": "W02/W24源码/Git冻结来源与接受材料自包含离线可恢复性OWNER_ACCEPTED；不是生产Medplum/ERP/Patient/DB备份恢复或RPO/RTO、BACKUP_RESTORE或部署批准。",
+      "accepted": true,
+      "raw_sha256": "3d44bb493a4b00baad2ec2f17375ab09cce01ae1e563f2bd0f1a37e6a3e841fe",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0336-owner-acceptance-and-next-request.md",
+          "expected": "8071b3990c355504505b3967b64fb39a31645f00130e5e12ba903bd899c34e08",
+          "actual": "8071b3990c355504505b3967b64fb39a31645f00130e5e12ba903bd899c34e08",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.json",
+          "expected": "8b0ed3f203039875c44b64a6fcaabb48a83d36c20abddcf910fb5cba8053a29e",
+          "actual": "8b0ed3f203039875c44b64a6fcaabb48a83d36c20abddcf910fb5cba8053a29e",
+          "matches": true
+        }
+      ],
+      "actual_tree": "4caab9cfe69f7ba34c858a4378803b628cf09f7c",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0337-remote-ci-readonly-20261009",
+    "type": "commit",
+    "object": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "peeled": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "remote_object": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0337-owner-final-acceptance.json",
+      "ap": "AP-033701",
+      "task": "ACI-0337",
+      "candidate": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+      "recorded_tree": "fd4852e544939edfd8866be35d85f5dc55bdab8a",
+      "validation_report": "VR-033701",
+      "scope": "W02/W24实际remote main/tree/CI/保护只读对账OWNER_ACCEPTED，接受差异/失败/无法访问证据等级，不是remote CI绿灯或生产验收。",
+      "accepted": true,
+      "raw_sha256": "b1c1e039026a075371ccc891b35a1f7921e0147622d78181f46bfacf500d9da3",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0337-owner-acceptance-and-next-request.md",
+          "expected": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a",
+          "actual": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.json",
+          "expected": "eedec8261939a5c8f60a9c187c0ce81f195cc2cc2d414767edd431078be6bbd5",
+          "actual": "eedec8261939a5c8f60a9c187c0ce81f195cc2cc2d414767edd431078be6bbd5",
+          "matches": true
+        }
+      ],
+      "actual_tree": "fd4852e544939edfd8866be35d85f5dc55bdab8a",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0338-remote-ci-safe-diagnosis-20261009",
+    "type": "commit",
+    "object": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "peeled": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "remote_object": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0338-owner-final-acceptance.json",
+      "ap": "AP-033801",
+      "task": "ACI-0338",
+      "candidate": "224957d0d9c537396a280a3ffdf0b03415977110",
+      "recorded_tree": "6a6c0322327cce9d513ecf424570462234985e35",
+      "validation_report": "VR-033801",
+      "scope": "W02/W24 exact remote main CI安全诊断OWNER_ACCEPTED：真实日志10路径与同SHA同版本Prettier失败复现/三静态通过/最小返修方案，未实施修复，不是remote CI绿灯或生产验收。",
+      "accepted": true,
+      "raw_sha256": "048893d596523756689745993fb4bda2e9d43248a9ccd4d39cf00ef35a6c8006",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0338-owner-acceptance-and-next-request.md",
+          "expected": "8cbb318832d8bd3f209f2399cb17db13949c33a1f2087aafb12c904521994356",
+          "actual": "8cbb318832d8bd3f209f2399cb17db13949c33a1f2087aafb12c904521994356",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0338-VR-033801.json",
+          "expected": "1ca64800c3fae1079980b1bdfef5c11061612739d15e1b188f1a016c8103f248",
+          "actual": "1ca64800c3fae1079980b1bdfef5c11061612739d15e1b188f1a016c8103f248",
+          "matches": true
+        }
+      ],
+      "actual_tree": "6a6c0322327cce9d513ecf424570462234985e35",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0339-precise-format-remediation-20261009",
+    "type": "commit",
+    "object": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "peeled": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "remote_object": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0339-owner-final-acceptance.json",
+      "ap": "AP-033901",
+      "task": "ACI-0339",
+      "candidate": "d64da298a7d430b266d2baa716e99b7ca610639b",
+      "recorded_tree": "9ba926c389e92c2529e2529cff43e7b9cb23a1f7",
+      "validation_report": "VR-033901",
+      "scope": "W02/W24 CI十文件精确版式返修OWNER_ACCEPTED：10文件语义等价/幂等/24+150通过，完整formatter遗留20/发布gate SCOPE_SOURCE_BYTES保持，不是remote CI绿灯或生产验收。",
+      "accepted": true,
+      "raw_sha256": "9ab664a4d0b0e34de9d602d0ecdf0b433de7448ca3336630d09ba83fe239ce7d",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0339-owner-acceptance-and-next-request.md",
+          "expected": "cbcaee399ca6e5d0ea8ef37334105aeb1b7f5b83b1934d4b87c2b5d64aeb458b",
+          "actual": "cbcaee399ca6e5d0ea8ef37334105aeb1b7f5b83b1934d4b87c2b5d64aeb458b",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.json",
+          "expected": "3ebbbac761ed84751b15776b8c43f8ce10a0b0cf2825c8ca500c5bc99e685484",
+          "actual": "3ebbbac761ed84751b15776b8c43f8ce10a0b0cf2825c8ca500c5bc99e685484",
+          "matches": true
+        }
+      ],
+      "actual_tree": "9ba926c389e92c2529e2529cff43e7b9cb23a1f7",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0340-complete-ci-remediation-20261009",
+    "type": "commit",
+    "object": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "peeled": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "remote_object": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0340-owner-final-acceptance.json",
+      "ap": "AP-034001",
+      "task": "ACI-0340",
+      "candidate": "c37fdf8a78093b121a34709ef151243783037fa7",
+      "recorded_tree": "1c173006ca19e37eb1b2555df77be3e9065e21cd",
+      "validation_report": "VR-034001",
+      "scope": "W02/W24 集中本地CI返修OWNER_ACCEPTED：86路径、20版式、冻结129/38历史lint守卫、来源loader/fixture与原断言保持、原件保管；scope后继纳入待独立受控，不是remote CI/临床生产验收。",
+      "accepted": true,
+      "raw_sha256": "3609cb47715bb00750138f7daf7ce712d82419dba6ca1d6d06c1b43bd1583bc1",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0340-owner-acceptance-and-next-request.md",
+          "expected": "bc7fcc6d42a19d2644e9256c4f0cfe24f4df53fb77f2cf277425dfa2e261396b",
+          "actual": "bc7fcc6d42a19d2644e9256c4f0cfe24f4df53fb77f2cf277425dfa2e261396b",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.json",
+          "expected": "202df9f39c0c93773f986f6a7d731979c39f118ae2adf8a63a854b6103b0b4db",
+          "actual": "202df9f39c0c93773f986f6a7d731979c39f118ae2adf8a63a854b6103b0b4db",
+          "matches": true
+        }
+      ],
+      "actual_tree": "1c173006ca19e37eb1b2555df77be3e9065e21cd",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0341-accepted-successor-inventory-20261009",
+    "type": "commit",
+    "object": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "peeled": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "remote_object": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0341-owner-final-acceptance.json",
+      "ap": "AP-034101",
+      "task": "ACI-0341",
+      "candidate": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+      "recorded_tree": "7fcd1f08ceb3bc998bf84ab8e7f7b85ebee11f5f",
+      "validation_report": "VR-034101",
+      "scope": "W02/W24完整接受盘点OWNER_ACCEPTED：23真实接受/30必交/875业务/163控制、154原件与23原WorkItem及本地拒绝重放；不是scope激活、remote CI或生产验收。",
+      "accepted": true,
+      "raw_sha256": "2ff33c3e9165c7cc19e5deb545adf371bbf3d6b4afe7b104e20941f3ac622442",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0341-owner-acceptance-and-next-request.md",
+          "expected": "f0506aff080b117bfb0642ae5bb1516a7d319fc09a895adb983fe653ab4d760d",
+          "actual": "f0506aff080b117bfb0642ae5bb1516a7d319fc09a895adb983fe653ab4d760d",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0341-VR-034101.json",
+          "expected": "53435fff95462be21500a7286510000afd1701391d98ac3206b7d5cbd1295269",
+          "actual": "53435fff95462be21500a7286510000afd1701391d98ac3206b7d5cbd1295269",
+          "matches": true
+        }
+      ],
+      "actual_tree": "7fcd1f08ceb3bc998bf84ab8e7f7b85ebee11f5f",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0342-complete-accepted-scope-20261009",
+    "type": "commit",
+    "object": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "peeled": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "remote_object": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0342-owner-final-acceptance.json",
+      "ap": "AP-034201",
+      "task": "ACI-0342",
+      "candidate": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+      "recorded_tree": "9d2efb96d4b80ec898962cc6c539867e642f8255",
+      "validation_report": "VR-034201",
+      "scope": "W02/W24完整registry OWNER_ACCEPTED：24真实接受/32必交/875业务/163控制、原件/审核工单及scope预检拒绝合同；原candidate尚未激活，不是正式source/远端CI或生产验收。",
+      "accepted": true,
+      "raw_sha256": "622afa46a2c0c7b194e2d171777ecafc85040a069b00296310201f68ca799582",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0342-owner-acceptance-and-next-request.md",
+          "expected": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32",
+          "actual": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0342-VR-034201.json",
+          "expected": "71f185a38c49293f3f18047581f8cc9bc158ff81cbd85d920c9ddbd0ae390e10",
+          "actual": "71f185a38c49293f3f18047581f8cc9bc158ff81cbd85d920c9ddbd0ae390e10",
+          "matches": true
+        }
+      ],
+      "actual_tree": "9d2efb96d4b80ec898962cc6c539867e642f8255",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0343-integrated-source-20261009",
+    "type": "commit",
+    "object": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "peeled": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "remote_object": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "remote_peeled": null,
+    "status": "MATCH",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+      "ap": "AP-034301",
+      "task": "ACI-0343",
+      "candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "recorded_tree": "34890a7ad35c03c62ba244ea11156834a5477d62",
+      "validation_report": "VR-034301",
+      "scope": "W02/W24 scope激活及干净集成源码整包OWNER_ACCEPTED：32义务/875业务/163控制，真实自身AP激活、12拒绝、全本地验证和源码证据恢复；77真实边界未执行，不是生产DB备份或生产发布接受。",
+      "accepted": true,
+      "raw_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-acceptance-and-next-request.md",
+          "expected": "987001c3c296b225a3c09b3cac54bdf3e84fca343622992c5a5b52550f961f30",
+          "actual": "987001c3c296b225a3c09b3cac54bdf3e84fca343622992c5a5b52550f961f30",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.json",
+          "expected": "16415e277ff0ec6354eeffbf1791be644f9355f0fff0a9d1d055e1a4526dfc19",
+          "actual": "16415e277ff0ec6354eeffbf1791be644f9355f0fff0a9d1d055e1a4526dfc19",
+          "matches": true
+        }
+      ],
+      "actual_tree": "34890a7ad35c03c62ba244ea11156834a5477d62",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0344-remote-ci-preflight-20261009",
+    "type": "commit",
+    "object": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "peeled": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0344-owner-final-acceptance.json",
+      "ap": "AP-034401",
+      "task": "ACI-0344",
+      "candidate": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "recorded_tree": "4a58c9388389fc00e6b02ae4020834ec7b23dba1",
+      "validation_report": "VR-034401",
+      "scope": "W02/W24实际远端PR/CI前置OWNER_ACCEPTED：43 metadata路径、69历史归属64原blob/5原缺席、1038原输入不改、32来源义务；不是远端CI绿灯或生产批准。",
+      "accepted": true,
+      "raw_sha256": "8ce6bb323baf30888174c75d38e0d009592d6742e0b514e658250f9126491f9c",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0344-owner-acceptance-and-next-request.md",
+          "expected": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372",
+          "actual": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0344-VR-034401.json",
+          "expected": "43197d02a84fa9cb42b9e942c4bbad341b4a7e62e64ace233d608adba4be1ba2",
+          "actual": "43197d02a84fa9cb42b9e942c4bbad341b4a7e62e64ace233d608adba4be1ba2",
+          "matches": true
+        }
+      ],
+      "actual_tree": "4a58c9388389fc00e6b02ae4020834ec7b23dba1",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0345-controlled-remote-pr-ci-20261009",
+    "type": "commit",
+    "object": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+    "peeled": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0345-owner-final-acceptance.json",
+      "ap": "AP-034501",
+      "task": "ACI-0345",
+      "candidate": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+      "recorded_tree": "cf9bad063a30fcd89768bf4f212a453b8b246730",
+      "validation_report": "VR-034501",
+      "scope": "W02/W24实际已接受b131/27freeze引用原子推送、draftPR3与两个真实CI success回执OWNER_ACCEPTED；本345仅43 metadata路径/源控制0变更，非main合并或部署批准。",
+      "accepted": true,
+      "raw_sha256": "dc6e7e9486c1e05c9b0a93e7efb62537ed35afa899c6cfa947ccd4f543e67649",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-acceptance-and-next-request.md",
+          "expected": "55c6565912fbfc1b8bd6ea5ff017f8e41f5dd23ebb0c5dccc323e15238b13fd6",
+          "actual": "55c6565912fbfc1b8bd6ea5ff017f8e41f5dd23ebb0c5dccc323e15238b13fd6",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0345-VR-034501.json",
+          "expected": "438535eb6537f4bb6ea4eb16765173a517f063d9bda815ac092dff99ca59ad83",
+          "actual": "438535eb6537f4bb6ea4eb16765173a517f063d9bda815ac092dff99ca59ad83",
+          "matches": true
+        }
+      ],
+      "actual_tree": "cf9bad063a30fcd89768bf4f212a453b8b246730",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0346-main-protection-preflight-20261009",
+    "type": "commit",
+    "object": "c9313f0cef1394d023114cbc4369843ea456fad8",
+    "peeled": "c9313f0cef1394d023114cbc4369843ea456fad8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0346-owner-final-acceptance.json",
+      "ap": "AP-034601",
+      "task": "ACI-0346",
+      "candidate": "c9313f0cef1394d023114cbc4369843ea456fad8",
+      "recorded_tree": "328c4142e8163df850e9e97b47ccb22c2b42d241",
+      "validation_report": "VR-034601",
+      "scope": "W02/W24 main管理员保护能力/403根因及具体处理方案OWNER_ACCEPTED：33metadata路径、业务/控制0变化；8项为未来配置验收矩阵未执行，实际保护门禁仍BLOCKED_EXTERNAL_ENTITLEMENT，非规则安装或合并/部署批准。",
+      "accepted": true,
+      "raw_sha256": "b81343dd720951bf1b5a556203f481aa50c053c37fdcbd284c1fc4b7514052dd",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0346-owner-acceptance-and-next-request.md",
+          "expected": "aa6015ab92be6a8e1b0ecf7402b9e55a977039bb5bc0d6aadfe31cd3cae802c3",
+          "actual": "aa6015ab92be6a8e1b0ecf7402b9e55a977039bb5bc0d6aadfe31cd3cae802c3",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0346-VR-034601.json",
+          "expected": "3a16c91237436e0ab99a89191d965209df3ce70a1a277fb3d89c783352a22800",
+          "actual": "3a16c91237436e0ab99a89191d965209df3ce70a1a277fb3d89c783352a22800",
+          "matches": true
+        }
+      ],
+      "actual_tree": "328c4142e8163df850e9e97b47ccb22c2b42d241",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0347-w11-retention-20261009",
+    "type": "commit",
+    "object": "313c19b4a358838ad4567da3c26e7f874d397b49",
+    "peeled": "313c19b4a358838ad4567da3c26e7f874d397b49",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0347-owner-final-acceptance.json",
+      "ap": "AP-034701",
+      "task": "ACI-0347",
+      "candidate": "313c19b4a358838ad4567da3c26e7f874d397b49",
+      "recorded_tree": "e2840789100fe7ce9e2e524369bd7e03de64db5b",
+      "validation_report": "VR-034701",
+      "scope": "W11/B1录音到期删除本地软件后继OWNER_ACCEPTED：24路径，1生产SQL最小绑定修复/1新增PG回归，控制0变更；本地合成PG27与原红测保留，非完整实体phone/ASR/生产验收。",
+      "accepted": true,
+      "raw_sha256": "0b9b1ea4aeed55b889f474cbd5c92226136307f4f4a9e73fd2bf36ecb2e028cc",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0347-owner-acceptance-and-next-request.md",
+          "expected": "24cb0c71a6b0d6329b9da97842995d77be0612baed2f622f91a7bdedf23345af",
+          "actual": "24cb0c71a6b0d6329b9da97842995d77be0612baed2f622f91a7bdedf23345af",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.json",
+          "expected": "6a80254ebb3a71f7f6fda5d190968c3d00e5167699e1847c3e6608abf3fb9782",
+          "actual": "6a80254ebb3a71f7f6fda5d190968c3d00e5167699e1847c3e6608abf3fb9782",
+          "matches": true
+        }
+      ],
+      "actual_tree": "e2840789100fe7ce9e2e524369bd7e03de64db5b",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0348-scribe-successor-inventory-20261009",
+    "type": "commit",
+    "object": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "peeled": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0348-owner-final-acceptance.json",
+      "ap": "AP-034801",
+      "task": "ACI-0348",
+      "candidate": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+      "recorded_tree": "6ac195f461e35bbdde3b0fb56bdcb51ae591517c",
+      "validation_report": "VR-034801",
+      "scope": "W02/W24 W11隐私后继完整接受纳入inventory OWNER_ACCEPTED：66路径/业务控制0改，30真实接受/37义务/876业务/163控制/203原件，原0326保管副本CRLF字节纠正和7拒绝；Pro可选非门禁。非scope激活或生产接受。",
+      "accepted": true,
+      "raw_sha256": "de0e7d3fedaac8177d18d255114713fa070cf4ce0a2bf406098ea0ddb43d02fa",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0348-owner-acceptance-and-next-request.md",
+          "expected": "550806f528357c42f8fb78f91ea17ba0e8081dabced9ab2422e58462f233fab4",
+          "actual": "550806f528357c42f8fb78f91ea17ba0e8081dabced9ab2422e58462f233fab4",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0348-VR-034801.json",
+          "expected": "07b248c291a2288245d9be20fbe0e2ec314f96205ac42968389cbd5df4d0a042",
+          "actual": "07b248c291a2288245d9be20fbe0e2ec314f96205ac42968389cbd5df4d0a042",
+          "matches": true
+        }
+      ],
+      "actual_tree": "6ac195f461e35bbdde3b0fb56bdcb51ae591517c",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0349-scribe-accepted-scope-20261009",
+    "type": "commit",
+    "object": "b7e8a583bc552709641ed50f90d343e42371e31f",
+    "peeled": "b7e8a583bc552709641ed50f90d343e42371e31f",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+      "ap": "AP-034901",
+      "task": "ACI-0349",
+      "candidate": "b7e8a583bc552709641ed50f90d343e42371e31f",
+      "recorded_tree": "c7958831e327b5e29ae9da4e6012a464cb4eec7a",
+      "validation_report": "VR-034901",
+      "scope": "完整清单OWNER_ACCEPTED：258路径、31真实接受/39必交/876业务/163控制保持、190原件/31原审核工单，真实预检/9拒绝与独立122合同。受控激活为后继0350，非后继接受或生产批准。",
+      "accepted": true,
+      "raw_sha256": "9d32dc6ae18966d182b633ba14165060045a60e53dccc1678666d05a0f0a72b7",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0349-owner-acceptance-and-next-request.md",
+          "expected": "8066df04d794035ef73a8e80113be3d5f6b6be73de36dc73fc7f6675206cfad5",
+          "actual": "8066df04d794035ef73a8e80113be3d5f6b6be73de36dc73fc7f6675206cfad5",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.json",
+          "expected": "861a92819ea7e5db57421f8613cc43bb833fb72c669af2fd8c76ed0f10f24183",
+          "actual": "861a92819ea7e5db57421f8613cc43bb833fb72c669af2fd8c76ed0f10f24183",
+          "matches": true
+        }
+      ],
+      "actual_tree": "c7958831e327b5e29ae9da4e6012a464cb4eec7a",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0350-complete-scope-activation-20261009",
+    "type": "commit",
+    "object": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "peeled": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0350-owner-final-acceptance.json",
+      "ap": "AP-035001",
+      "task": "ACI-0350",
+      "candidate": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "recorded_tree": "f0d9a42b53c92f7d3907c7f30bd4ad544cf010df",
+      "validation_report": "VR-035001",
+      "scope": "受控激活OWNER_ACCEPTED：37路径，完整39必交876业务清单自身AP034901本地激活/163控制190原件旧接受链保留，全30任务8批次就绪核对，独立13拒绝与122合同；非后继0351接受或生产批准。",
+      "accepted": true,
+      "raw_sha256": "6cca9bf5e96d08de1da885ab82671985dc9c6845ec80f24e72a5b497e099d0eb",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0350-owner-acceptance-and-next-request.md",
+          "expected": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7",
+          "actual": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0350-VR-035001.json",
+          "expected": "2556d848814cbd59d81cd96c6f5d9033ace7a85ee30b76d1b654f11652d6fce2",
+          "actual": "2556d848814cbd59d81cd96c6f5d9033ace7a85ee30b76d1b654f11652d6fce2",
+          "matches": true
+        }
+      ],
+      "actual_tree": "f0d9a42b53c92f7d3907c7f30bd4ad544cf010df",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0351-build-restore-test-successor-20261009",
+    "type": "commit",
+    "object": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+    "peeled": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0351-owner-final-acceptance.json",
+      "ap": "AP-035101",
+      "task": "ACI-0351",
+      "candidate": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+      "recorded_tree": "3a580f88a45083823af01f98dd46b85d51e026ea",
+      "validation_report": "VR-035101",
+      "scope": "OWNER_ACCEPTED exact0351/65路径：唯一dev测试并发配置maxWorkers2，不改断言/超时；本地精确源构建与离线恢复验证，实施2328PASS/94skip和运行产物字节相同，独立122合同/真实门禁拒绝及实施构建恢复证据核验。非inventory/registry后继接受、生产发布或DB恢复批准。",
+      "accepted": true,
+      "raw_sha256": "db4c07f5f361a38984ae419f71aca11e91f07486d8aad30db459c179457f049a",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0351-owner-acceptance-and-next-request.md",
+          "expected": "4e2251f7ebe414cbee98cb26f72e80690cc9618be2970a46b5424b11a8d40ecd",
+          "actual": "4e2251f7ebe414cbee98cb26f72e80690cc9618be2970a46b5424b11a8d40ecd",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0351-VR-035101.json",
+          "expected": "8c620822c14b0dd93783a6c5fa0ae2484b6c8767ccd6bce9a8064b5877b36ed2",
+          "actual": "8c620822c14b0dd93783a6c5fa0ae2484b6c8767ccd6bce9a8064b5877b36ed2",
+          "matches": true
+        }
+      ],
+      "actual_tree": "3a580f88a45083823af01f98dd46b85d51e026ea",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0352-complete-test-successor-inventory-20261009",
+    "type": "commit",
+    "object": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+    "peeled": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0352-owner-final-acceptance.json",
+      "ap": "AP-035201",
+      "task": "ACI-0352",
+      "candidate": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "recorded_tree": "bb3e9a2aa3b55505b21bb1014f0a68829df4c220",
+      "validation_report": "VR-035201",
+      "scope": "OWNER_ACCEPTED exact0352/77路径：完整接受纳入盘点34接受41义务876业务163控制234原件/34审核工单，唯一已接受0351 dev配置授权，7实际拒绝。非新registry接受、激活或生产发布。",
+      "accepted": true,
+      "raw_sha256": "d07bb505c25bd27b684a3848e74c4f21bfbc2a34094eb688239ad2897e302690",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0352-owner-acceptance-and-next-request.md",
+          "expected": "aa951c012c9637fddb94510f630defd28d43e2e32d67da00f68e6c487111d9a3",
+          "actual": "aa951c012c9637fddb94510f630defd28d43e2e32d67da00f68e6c487111d9a3",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0352-VR-035201.json",
+          "expected": "d881ed9e87991e767eaa1c3367bda77415473d7054c2c2075f17b63855f9c57e",
+          "actual": "d881ed9e87991e767eaa1c3367bda77415473d7054c2c2075f17b63855f9c57e",
+          "matches": true
+        }
+      ],
+      "actual_tree": "bb3e9a2aa3b55505b21bb1014f0a68829df4c220",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0353-complete-scope-restore-20261010",
+    "type": "commit",
+    "object": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+    "peeled": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0353-owner-final-acceptance.json",
+      "ap": "AP-035301",
+      "task": "ACI-0353",
+      "candidate": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+      "recorded_tree": "b70021e94ace6aa7decdc3f84905ff91e4acdd19",
+      "validation_report": "VR-035301",
+      "scope": "OWNER_ACCEPTED exact0353/523路径：完整registry35接受43必交876业务163控制、214门禁原件35审核工单234来源边及本地离线证据恢复准备；独立122合同和实施161/12拒绝分列。受控激活为后继0354，不是后继接受或生产发布。",
+      "accepted": true,
+      "raw_sha256": "8748997f619f699b174c089611a353a017402d75d209c0d5366987ea7560595e",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0353-owner-acceptance-and-next-request.md",
+          "expected": "2bcf23390812d328b8fc445d86b665070a05653b007e0d48ca116d38547cda0e",
+          "actual": "2bcf23390812d328b8fc445d86b665070a05653b007e0d48ca116d38547cda0e",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0353-VR-035301.json",
+          "expected": "08c56809d8f503a25f9939db3c749afa9a40d83f4d3075994ca383dd840ff8e5",
+          "actual": "08c56809d8f503a25f9939db3c749afa9a40d83f4d3075994ca383dd840ff8e5",
+          "matches": true
+        }
+      ],
+      "actual_tree": "b70021e94ace6aa7decdc3f84905ff91e4acdd19",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0354-local-artifact-verification-20261010",
+    "type": "commit",
+    "object": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+    "peeled": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0354-owner-final-acceptance.json",
+      "ap": "AP-035401",
+      "task": "ACI-0354",
+      "candidate": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+      "recorded_tree": "f72c51e0b4b207d9f31573c938a91c1b1f11364b",
+      "validation_report": "VR-035401",
+      "scope": "OWNER_ACCEPTED exact0354/54路径：受控激活43必交876业务、本地完整构建工件与1137文件/73迁移原件绑定及离线恢复；独立122合同与所核实施2328PASS94skip/161合同、首次超时FAIL分列。仅本地源，非正式发布。",
+      "accepted": true,
+      "raw_sha256": "971995e2ee240d5dfe21c7a2f45abdd43dbbd00171bb99ef097629b7ee5688e0",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0354-owner-acceptance-and-next-request.md",
+          "expected": "72980d87ec53d27621d4634f8d08f51a4199fd3cb56459e500357fbf0970449c",
+          "actual": "72980d87ec53d27621d4634f8d08f51a4199fd3cb56459e500357fbf0970449c",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0354-VR-035401.json",
+          "expected": "766a18affd8d847387d2ca4822cc54e113e56f05ee75821b36545ecc392b894f",
+          "actual": "766a18affd8d847387d2ca4822cc54e113e56f05ee75821b36545ecc392b894f",
+          "matches": true
+        }
+      ],
+      "actual_tree": "f72c51e0b4b207d9f31573c938a91c1b1f11364b",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0362-scribe-owner-accepted-20261011",
+    "type": "commit",
+    "object": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "peeled": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+      "ap": "AP-036201",
+      "task": "ACI-0362",
+      "candidate": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+      "recorded_tree": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+      "validation_report": "VR-036202",
+      "scope": "ACI-0362 exact166路径：空/畸形/无来源提炼拒绝、保留转写/UNKNOWN、原文核对审计、失败释放占位、原段重试与新段隔离、并发/撤回晚保存保护；已发布测试站版本；所有者直接报告W11现场复核完成并签收。",
+      "accepted": true,
+      "raw_sha256": "285f84f67d2de6b1093c1388903c5d07ab30a14ee5e71b58778e796cc1cb8cd8",
+      "remote_reachable": true,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0362-owner-acceptance-and-next-request.md",
+          "expected": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f",
+          "actual": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0362-VR-036202.json",
+          "expected": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f",
+          "actual": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-review.json",
+          "expected": "fe3d21a525f8cfec094161404b09404bd462d2f82620dc10a45e6b414fb36f3b",
+          "actual": "fe3d21a525f8cfec094161404b09404bd462d2f82620dc10a45e6b414fb36f3b",
+          "matches": true
+        }
+      ],
+      "actual_tree": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": false,
+    "minimal_need": "PR4_TEXT_REFERENCE_EXISTS"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0365-w04-source-accepted-20261011",
+    "type": "commit",
+    "object": "ee2b502905e63653e98b36e42c1f765b3d198922",
+    "peeled": "ee2b502905e63653e98b36e42c1f765b3d198922",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0365-owner-final-acceptance.json",
+      "ap": "AP-036501",
+      "task": "ACI-0365",
+      "candidate": "ee2b502905e63653e98b36e42c1f765b3d198922",
+      "recorded_tree": "a87ee5464f8689a7c59919ff2731b95dbb8fc996",
+      "validation_report": "VR-036501",
+      "scope": "仅ACI-0365完整2022原件35867行解析、DRAFT pin/预览与失败关闭软件切片；46路径。不是完整W04、临床适用性或激活签收。",
+      "accepted": true,
+      "raw_sha256": "79aab3ebb757373c2d925de76d2cd7a7dabbfe4230544fd89f65192cbcfa66e2",
+      "remote_reachable": false,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0365-owner-acceptance-and-next-request.md",
+          "expected": "a7b26faca98b1f52759c8412117b9f58d5ab360da3df9332c1271f1b5382eaf6",
+          "actual": "a7b26faca98b1f52759c8412117b9f58d5ab360da3df9332c1271f1b5382eaf6",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+          "expected": "32c930fe0848e69808f428447135e079f3787c68799a3e0144b8d900b2f5bcda",
+          "actual": "32c930fe0848e69808f428447135e079f3787c68799a3e0144b8d900b2f5bcda",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0365-owner-acceptance-check.json",
+          "expected": "ff8026823961aa6c307c3f9075867cef0e7d4cc52e7db95d7e04212c5ef29f81",
+          "actual": "ff8026823961aa6c307c3f9075867cef0e7d4cc52e7db95d7e04212c5ef29f81",
+          "matches": true
+        }
+      ],
+      "actual_tree": "a87ee5464f8689a7c59919ff2731b95dbb8fc996",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": false,
+    "push_authorized": false,
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0367-w04-scoped-staged-accepted-20261011",
+    "type": "commit",
+    "object": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "peeled": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0367-owner-final-acceptance.json",
+      "ap": "AP-036701",
+      "task": "ACI-0367",
+      "candidate": "f23d3544096502b1fe9510e394a3090d7595e103",
+      "recorded_tree": "af0c11c355987ad839137e915cc3a113ce0db867",
+      "validation_report": "VR-036701",
+      "scope": "仅ACI-0367 scoped STAGED目录、可信tenant/clinic与资格授权、server来源使用回执校验、显式审核、事务审计/幂等/unknown commit和实际API/runtime软件；51路径。独立35项含10真PG及146回归。不是目录激活、完整W04或真实资料/医师会签接受。",
+      "accepted": true,
+      "raw_sha256": "26e0d565795dd9cabf5a313dbd67204721965e42fe7e8d9497bf56183f01e065",
+      "remote_reachable": false,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0367-owner-acceptance-and-next-request.md",
+          "expected": "df8eb915223a186cb22fe22e81999e0b3121ce6ddddf1e7b35aeb1da1e9a248f",
+          "actual": "df8eb915223a186cb22fe22e81999e0b3121ce6ddddf1e7b35aeb1da1e9a248f",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+          "expected": "7213264e0f9afae15ee76c9f2f21ecaff95a10f3ef612b99e7bf69b8335df2af",
+          "actual": "7213264e0f9afae15ee76c9f2f21ecaff95a10f3ef612b99e7bf69b8335df2af",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0367-owner-acceptance-check.json",
+          "expected": "a67099447ee48bf01aa85721cc227d1f2b81ae8fe927d2d67e41916838151038",
+          "actual": "a67099447ee48bf01aa85721cc227d1f2b81ae8fe927d2d67e41916838151038",
+          "matches": true
+        }
+      ],
+      "actual_tree": "af0c11c355987ad839137e915cc3a113ce0db867",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": false,
+    "push_authorized": false,
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0368-w04-condition-source-guard-accepted-20261011",
+    "type": "commit",
+    "object": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+    "peeled": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0368-owner-final-acceptance.json",
+      "ap": "AP-036801",
+      "task": "ACI-0368",
+      "candidate": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+      "recorded_tree": "6b0a1272871ca785ae3a83cdb69c04eefe53825b",
+      "validation_report": "VR-036801",
+      "scope": "仅Condition与coding未知来源字段严格拒绝、应用与HTTP共用schema和材料收讫记录；54路径、4业务文件，独立174测试0跳过。不是完整W04或真实医师资格/临床纳入。",
+      "accepted": true,
+      "raw_sha256": "6ec8b438adaf6479aeb88dadd4de347fceb4a0592d45fd39ad35cf1c9e5ae809",
+      "remote_reachable": false,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0368-owner-acceptance-and-next-request.md",
+          "expected": "85a0277d0134a9a20ba535be8e73766234b7beb28a3be9c5a8e5678193a1f0ce",
+          "actual": "85a0277d0134a9a20ba535be8e73766234b7beb28a3be9c5a8e5678193a1f0ce",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+          "expected": "91420b32fb4d1774949a4e37715402ebfb788fc0a112c455663b920d2bbe93e6",
+          "actual": "91420b32fb4d1774949a4e37715402ebfb788fc0a112c455663b920d2bbe93e6",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0368-owner-acceptance-check.json",
+          "expected": "104436878fb1c03402d04bb76c9761107b204b305221c3bca074bd08ce7ba97b",
+          "actual": "104436878fb1c03402d04bb76c9761107b204b305221c3bca074bd08ce7ba97b",
+          "matches": true
+        }
+      ],
+      "actual_tree": "6b0a1272871ca785ae3a83cdb69c04eefe53825b",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": false,
+    "push_authorized": false,
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0370-w04-cosign-role-accepted-20261012",
+    "type": "commit",
+    "object": "3879847cc0545f626b802b8841f406da545f1d23",
+    "peeled": "3879847cc0545f626b802b8841f406da545f1d23",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0370-owner-final-acceptance.json",
+      "ap": "AP-037001",
+      "task": "ACI-0370",
+      "candidate": "3879847cc0545f626b802b8841f406da545f1d23",
+      "recorded_tree": "11d8e19d0d1d22bba90a64ce94d373cc107a1847",
+      "validation_report": "VR-037001",
+      "scope": "仅共用准入当前有效医师PractitionerRole绑定与检索/Condition及FHIR前复查返修；51路径、1生产文件和3测试文件；独立355项0跳过含11隔离PG。不是原FAIL整体候选签收、完整W04、选择界面或真实临床材料/FHIR验证。",
+      "accepted": true,
+      "raw_sha256": "14863bfd63f623c8a19f0e5c8b7752ec52f1a9928a5252cb89ffe94bbeed35c2",
+      "remote_reachable": false,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0370-owner-acceptance-and-next-request.md",
+          "expected": "d89ba330b16b300616b380f242e2914870b6129d8ec9069db58dfdda5cc341de",
+          "actual": "d89ba330b16b300616b380f242e2914870b6129d8ec9069db58dfdda5cc341de",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+          "expected": "5195c35f09864d94bd02b779d916461154142f807d2fd805d66e800cf45313d5",
+          "actual": "5195c35f09864d94bd02b779d916461154142f807d2fd805d66e800cf45313d5",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0370-owner-acceptance-check.json",
+          "expected": "0e32392b6b2484db24390021f10494852e8e1ddf12ce5a7868ec5f1a651bcb30",
+          "actual": "0e32392b6b2484db24390021f10494852e8e1ddf12ce5a7868ec5f1a651bcb30",
+          "matches": true
+        }
+      ],
+      "actual_tree": "11d8e19d0d1d22bba90a64ce94d373cc107a1847",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": false,
+    "push_authorized": false,
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/aci-0371-w04-workspace-catalog-accepted-20261012",
+    "type": "commit",
+    "object": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "peeled": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "remote_object": null,
+    "remote_peeled": null,
+    "status": "ABSENT",
+    "approval_record": {
+      "path": ".agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+      "ap": "AP-037101",
+      "task": "ACI-0371",
+      "candidate": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+      "recorded_tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+      "validation_report": "VR-037101",
+      "scope": "仅医生工作台同版目录选择与明确确认软件；61路径、7前端业务文件；独立408项/27文件0跳过及受控合成HTTP桌面手机浏览器。不是完整W04、真实材料/资格会签、真实FHIR/患者E2E或上线。",
+      "accepted": true,
+      "raw_sha256": "082db897233fbb6cd8ad958c59884351e31890507ee62672ffb179909ba7d521",
+      "remote_reachable": false,
+      "chain": [
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0371-owner-acceptance-and-next-request.md",
+          "expected": "02b95a745eaf862eca5915684c15f6b7c3ac56f1bb01e10a1e3dcdbf889a9189",
+          "actual": "02b95a745eaf862eca5915684c15f6b7c3ac56f1bb01e10a1e3dcdbf889a9189",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+          "expected": "bc9733973db71811ec9221a7a287fef5fac57ec681ff64c527a15c7722a20899",
+          "actual": "bc9733973db71811ec9221a7a287fef5fac57ec681ff64c527a15c7722a20899",
+          "matches": true
+        },
+        {
+          "uri": "repo://.agents/work-items/evidence/ACI-0371-owner-acceptance-check.json",
+          "expected": "f962c39452e7cb3d12708087d877a5454e4050c8113b9221c854ed160cc6fbe1",
+          "actual": "f962c39452e7cb3d12708087d877a5454e4050c8113b9221c854ed160cc6fbe1",
+          "matches": true
+        }
+      ],
+      "actual_tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+      "tree_matches": true
+    },
+    "commit_on_pr3_or_pr4_ancestry_before_sync": false,
+    "push_authorized": false,
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  },
+  {
+    "ref": "refs/tags/freeze/drug-import-go-live-20261007",
+    "type": "tag",
+    "object": "b0c4473471033ae7e8f7e628f64e80c3ada23e33",
+    "peeled": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "remote_object": "b0c4473471033ae7e8f7e628f64e80c3ada23e33",
+    "remote_peeled": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "status": "MATCH",
+    "approval_record": null,
+    "commit_on_pr3_or_pr4_ancestry_before_sync": true,
+    "push_authorized": "ALREADY_REMOTE",
+    "minimal_need": "LATER_ACCEPTED_HISTORY_ONLY"
+  }
+]

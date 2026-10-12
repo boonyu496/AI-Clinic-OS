@@ -1,0 +1,709 @@
+[
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/scope.txt",
+    "expected": "2eb336fefaed7178e2d8066c08387d1e8cf853cb88e6fbed85e2c14a80b4cf39",
+    "actual": "2eb336fefaed7178e2d8066c08387d1e8cf853cb88e6fbed85e2c14a80b4cf39",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/catalog-tests.txt",
+    "expected": "b52a65355ba9c6108f106308efb6efc82e2415df9827d3b2e5898964f3b9b00a",
+    "actual": "b52a65355ba9c6108f106308efb6efc82e2415df9827d3b2e5898964f3b9b00a",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/clinical-regression.txt",
+    "expected": "99266ee48bdfe7c7d9a701eace0e0695542fe97c88db2aca36ca9153d74706e0",
+    "actual": "99266ee48bdfe7c7d9a701eace0e0695542fe97c88db2aca36ca9153d74706e0",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/typecheck.txt",
+    "expected": "7a01f5dd489374016afc87c47159401d7cda1bf9fc28f39f8d6d81a67014fdbc",
+    "actual": "7a01f5dd489374016afc87c47159401d7cda1bf9fc28f39f8d6d81a67014fdbc",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/format.txt",
+    "expected": "2901af053c3059d23fd5851d75f3d490d2a43125dc868497545a940d499d5ed7",
+    "actual": "2901af053c3059d23fd5851d75f3d490d2a43125dc868497545a940d499d5ed7",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/governance.txt",
+    "expected": "27655acef855dc60b4cc1fab93c7f8e726b0f873630b30c1835d8a57c747a373",
+    "actual": "27655acef855dc60b4cc1fab93c7f8e726b0f873630b30c1835d8a57c747a373",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/work-items.txt",
+    "expected": "12a3218832c10f704b49164644c9d29699de0e3d9ff0dfee243567683ab83241",
+    "actual": "12a3218832c10f704b49164644c9d29699de0e3d9ff0dfee243567683ab83241",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/handoffs.txt",
+    "expected": "a9c4f9a0e9c0a32043457a3b92aec8a1dad94af2fe3e5c0616889d1a93c4d3a4",
+    "actual": "a9c4f9a0e9c0a32043457a3b92aec8a1dad94af2fe3e5c0616889d1a93c4d3a4",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/ledger.txt",
+    "expected": "6bce6f48ee4ab0eef311ee4b012bfec2692712b6f9f602eedf2190834a1761bd",
+    "actual": "6bce6f48ee4ab0eef311ee4b012bfec2692712b6f9f602eedf2190834a1761bd",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/sensitive.txt",
+    "expected": "4891f7c5a193443999ef30e698f41475cbc31221cde850e1d6cc2d9e1aa0090f",
+    "actual": "4891f7c5a193443999ef30e698f41475cbc31221cde850e1d6cc2d9e1aa0090f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/lint.txt",
+    "expected": "9e5e9af813f92296ea47253afd6e504a7ecb9f210b8ac7301e8631c747dbd8cc",
+    "actual": "9e5e9af813f92296ea47253afd6e504a7ecb9f210b8ac7301e8631c747dbd8cc",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/schema.txt",
+    "expected": "c3665d3e40e38ba18d5cbb86eb2fdc193eb4794cfbdb76d8d86dc3a58196d74c",
+    "actual": "c3665d3e40e38ba18d5cbb86eb2fdc193eb4794cfbdb76d8d86dc3a58196d74c",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/cli-negative.txt",
+    "expected": "0143847decfd892032a4d3d745d20870d31778e15d79a2a7853d18bea62859a5",
+    "actual": "0143847decfd892032a4d3d745d20870d31778e15d79a2a7853d18bea62859a5",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/full-source-verification.json",
+    "expected": "ba874d2a16f9e97d5210389eaf02651d09057df688ffe900b64a85c61cb53dc5",
+    "actual": "ba874d2a16f9e97d5210389eaf02651d09057df688ffe900b64a85c61cb53dc5",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/scope.txt",
+    "expected": "2eb336fefaed7178e2d8066c08387d1e8cf853cb88e6fbed85e2c14a80b4cf39",
+    "actual": "2eb336fefaed7178e2d8066c08387d1e8cf853cb88e6fbed85e2c14a80b4cf39",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/catalog-tests.txt",
+    "expected": "b52a65355ba9c6108f106308efb6efc82e2415df9827d3b2e5898964f3b9b00a",
+    "actual": "b52a65355ba9c6108f106308efb6efc82e2415df9827d3b2e5898964f3b9b00a",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/clinical-regression.txt",
+    "expected": "99266ee48bdfe7c7d9a701eace0e0695542fe97c88db2aca36ca9153d74706e0",
+    "actual": "99266ee48bdfe7c7d9a701eace0e0695542fe97c88db2aca36ca9153d74706e0",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/typecheck.txt",
+    "expected": "7a01f5dd489374016afc87c47159401d7cda1bf9fc28f39f8d6d81a67014fdbc",
+    "actual": "7a01f5dd489374016afc87c47159401d7cda1bf9fc28f39f8d6d81a67014fdbc",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/format.txt",
+    "expected": "2901af053c3059d23fd5851d75f3d490d2a43125dc868497545a940d499d5ed7",
+    "actual": "2901af053c3059d23fd5851d75f3d490d2a43125dc868497545a940d499d5ed7",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/governance.txt",
+    "expected": "27655acef855dc60b4cc1fab93c7f8e726b0f873630b30c1835d8a57c747a373",
+    "actual": "27655acef855dc60b4cc1fab93c7f8e726b0f873630b30c1835d8a57c747a373",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/work-items.txt",
+    "expected": "12a3218832c10f704b49164644c9d29699de0e3d9ff0dfee243567683ab83241",
+    "actual": "12a3218832c10f704b49164644c9d29699de0e3d9ff0dfee243567683ab83241",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/handoffs.txt",
+    "expected": "a9c4f9a0e9c0a32043457a3b92aec8a1dad94af2fe3e5c0616889d1a93c4d3a4",
+    "actual": "a9c4f9a0e9c0a32043457a3b92aec8a1dad94af2fe3e5c0616889d1a93c4d3a4",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/ledger.txt",
+    "expected": "6bce6f48ee4ab0eef311ee4b012bfec2692712b6f9f602eedf2190834a1761bd",
+    "actual": "6bce6f48ee4ab0eef311ee4b012bfec2692712b6f9f602eedf2190834a1761bd",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/sensitive.txt",
+    "expected": "4891f7c5a193443999ef30e698f41475cbc31221cde850e1d6cc2d9e1aa0090f",
+    "actual": "4891f7c5a193443999ef30e698f41475cbc31221cde850e1d6cc2d9e1aa0090f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/lint.txt",
+    "expected": "9e5e9af813f92296ea47253afd6e504a7ecb9f210b8ac7301e8631c747dbd8cc",
+    "actual": "9e5e9af813f92296ea47253afd6e504a7ecb9f210b8ac7301e8631c747dbd8cc",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/schema.txt",
+    "expected": "c3665d3e40e38ba18d5cbb86eb2fdc193eb4794cfbdb76d8d86dc3a58196d74c",
+    "actual": "c3665d3e40e38ba18d5cbb86eb2fdc193eb4794cfbdb76d8d86dc3a58196d74c",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/cli-negative.txt",
+    "expected": "0143847decfd892032a4d3d745d20870d31778e15d79a2a7853d18bea62859a5",
+    "actual": "0143847decfd892032a4d3d745d20870d31778e15d79a2a7853d18bea62859a5",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-VR-036501/full-source-verification.json",
+    "expected": "ba874d2a16f9e97d5210389eaf02651d09057df688ffe900b64a85c61cb53dc5",
+    "actual": "ba874d2a16f9e97d5210389eaf02651d09057df688ffe900b64a85c61cb53dc5",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/scope.txt",
+    "expected": "edfc66526f8c3542eff99eb8bd5668d2f02dce4d2f6e26df2f2586fd1739a8e1",
+    "actual": "edfc66526f8c3542eff99eb8bd5668d2f02dce4d2f6e26df2f2586fd1739a8e1",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/new-tests.txt",
+    "expected": "c6ccd40e373c538f96601e23464d0d3ccd98559201d158998a544348a9f3ec2a",
+    "actual": "c6ccd40e373c538f96601e23464d0d3ccd98559201d158998a544348a9f3ec2a",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/pg-identity.txt",
+    "expected": "9cfa02ce5baa80c3b721643adff2ecaa26f7718591acfdfa092c84e1d9c67c74",
+    "actual": "9cfa02ce5baa80c3b721643adff2ecaa26f7718591acfdfa092c84e1d9c67c74",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/regressions.txt",
+    "expected": "3dc00bd74b41875a45cca4c0f8394d5ae1f9700970d94f22ee1a1937cb652bac",
+    "actual": "3dc00bd74b41875a45cca4c0f8394d5ae1f9700970d94f22ee1a1937cb652bac",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/typecheck.txt",
+    "expected": "8ee07fcc5b86600542cda7c470f405d920e703441c8d34696ac8c833855a438c",
+    "actual": "8ee07fcc5b86600542cda7c470f405d920e703441c8d34696ac8c833855a438c",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/format.txt",
+    "expected": "051b34dea7c6e4acf420b6a7bec4c6ae5018532fe3849b91b071724bf5b37565",
+    "actual": "051b34dea7c6e4acf420b6a7bec4c6ae5018532fe3849b91b071724bf5b37565",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/governance.txt",
+    "expected": "618af5a819cebb8076025b33ea15960cf353d76cc382ddafc762acfa2623cf11",
+    "actual": "618af5a819cebb8076025b33ea15960cf353d76cc382ddafc762acfa2623cf11",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/work-items.txt",
+    "expected": "884f05089d767caa75f4dea013c0b9780eaf2a3f1b9a50817bc4fb1dfab3bf02",
+    "actual": "884f05089d767caa75f4dea013c0b9780eaf2a3f1b9a50817bc4fb1dfab3bf02",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/handoffs.txt",
+    "expected": "fbf7d83d72b7d51b0ba7c05104b9466ec7cfd7353d1f7f65023ce898874250c3",
+    "actual": "fbf7d83d72b7d51b0ba7c05104b9466ec7cfd7353d1f7f65023ce898874250c3",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/ledger.txt",
+    "expected": "a2b7e6ef11c1f29c1f857109f84b1a22b359f44fc95df47512fad7c7300bafef",
+    "actual": "a2b7e6ef11c1f29c1f857109f84b1a22b359f44fc95df47512fad7c7300bafef",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/sensitive.txt",
+    "expected": "8a45f1ff884a4d6a39a14262b59f2fd640ff5549fa0b74daf3ae7e9d40f33323",
+    "actual": "8a45f1ff884a4d6a39a14262b59f2fd640ff5549fa0b74daf3ae7e9d40f33323",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/lint.txt",
+    "expected": "fe267028a26339936179721e24e03b8c50112bf9be486c348ab7823854cc68ee",
+    "actual": "fe267028a26339936179721e24e03b8c50112bf9be486c348ab7823854cc68ee",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/scope.txt",
+    "expected": "edfc66526f8c3542eff99eb8bd5668d2f02dce4d2f6e26df2f2586fd1739a8e1",
+    "actual": "edfc66526f8c3542eff99eb8bd5668d2f02dce4d2f6e26df2f2586fd1739a8e1",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/new-tests.txt",
+    "expected": "c6ccd40e373c538f96601e23464d0d3ccd98559201d158998a544348a9f3ec2a",
+    "actual": "c6ccd40e373c538f96601e23464d0d3ccd98559201d158998a544348a9f3ec2a",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/pg-identity.txt",
+    "expected": "9cfa02ce5baa80c3b721643adff2ecaa26f7718591acfdfa092c84e1d9c67c74",
+    "actual": "9cfa02ce5baa80c3b721643adff2ecaa26f7718591acfdfa092c84e1d9c67c74",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/regressions.txt",
+    "expected": "3dc00bd74b41875a45cca4c0f8394d5ae1f9700970d94f22ee1a1937cb652bac",
+    "actual": "3dc00bd74b41875a45cca4c0f8394d5ae1f9700970d94f22ee1a1937cb652bac",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/typecheck.txt",
+    "expected": "8ee07fcc5b86600542cda7c470f405d920e703441c8d34696ac8c833855a438c",
+    "actual": "8ee07fcc5b86600542cda7c470f405d920e703441c8d34696ac8c833855a438c",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/format.txt",
+    "expected": "051b34dea7c6e4acf420b6a7bec4c6ae5018532fe3849b91b071724bf5b37565",
+    "actual": "051b34dea7c6e4acf420b6a7bec4c6ae5018532fe3849b91b071724bf5b37565",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/governance.txt",
+    "expected": "618af5a819cebb8076025b33ea15960cf353d76cc382ddafc762acfa2623cf11",
+    "actual": "618af5a819cebb8076025b33ea15960cf353d76cc382ddafc762acfa2623cf11",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/work-items.txt",
+    "expected": "884f05089d767caa75f4dea013c0b9780eaf2a3f1b9a50817bc4fb1dfab3bf02",
+    "actual": "884f05089d767caa75f4dea013c0b9780eaf2a3f1b9a50817bc4fb1dfab3bf02",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/handoffs.txt",
+    "expected": "fbf7d83d72b7d51b0ba7c05104b9466ec7cfd7353d1f7f65023ce898874250c3",
+    "actual": "fbf7d83d72b7d51b0ba7c05104b9466ec7cfd7353d1f7f65023ce898874250c3",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/ledger.txt",
+    "expected": "a2b7e6ef11c1f29c1f857109f84b1a22b359f44fc95df47512fad7c7300bafef",
+    "actual": "a2b7e6ef11c1f29c1f857109f84b1a22b359f44fc95df47512fad7c7300bafef",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/sensitive.txt",
+    "expected": "8a45f1ff884a4d6a39a14262b59f2fd640ff5549fa0b74daf3ae7e9d40f33323",
+    "actual": "8a45f1ff884a4d6a39a14262b59f2fd640ff5549fa0b74daf3ae7e9d40f33323",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/lint.txt",
+    "expected": "fe267028a26339936179721e24e03b8c50112bf9be486c348ab7823854cc68ee",
+    "actual": "fe267028a26339936179721e24e03b8c50112bf9be486c348ab7823854cc68ee",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/scope.txt",
+    "expected": "bd1730cd6c08ba8872a971970c9ef976d11073eeb80458a957ce49d107bb1b1e",
+    "actual": "bd1730cd6c08ba8872a971970c9ef976d11073eeb80458a957ce49d107bb1b1e",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/tests.txt",
+    "expected": "6411f502010e1d517d34eaf79c485a515d42d69376e4eb2d99d636bc2e2e1887",
+    "actual": "6411f502010e1d517d34eaf79c485a515d42d69376e4eb2d99d636bc2e2e1887",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/typecheck.txt",
+    "expected": "cba3798d9e7cd5af5378d6a2a274f222286052ef2293a3ab21288630adc10754",
+    "actual": "cba3798d9e7cd5af5378d6a2a274f222286052ef2293a3ab21288630adc10754",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/lint.txt",
+    "expected": "6b2ec45dc5d6ff038781ded41ba48ba35c9b415365eea9feac47e30fa74eddbc",
+    "actual": "6b2ec45dc5d6ff038781ded41ba48ba35c9b415365eea9feac47e30fa74eddbc",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/format.txt",
+    "expected": "e5db8d02ccfa959764323ac055787433008469a6a1c975aa383f51915a35f26f",
+    "actual": "e5db8d02ccfa959764323ac055787433008469a6a1c975aa383f51915a35f26f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/schema.txt",
+    "expected": "e4d046b0e52be8c95226c0bbec080ca7815eceaf48cb2226c9abc9103044c988",
+    "actual": "e4d046b0e52be8c95226c0bbec080ca7815eceaf48cb2226c9abc9103044c988",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/governance.txt",
+    "expected": "60aebbd8db9c032697f0f76ac56da4c93a65157f78b31fe140a9c55ed15f4347",
+    "actual": "60aebbd8db9c032697f0f76ac56da4c93a65157f78b31fe140a9c55ed15f4347",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/work-items.txt",
+    "expected": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d",
+    "actual": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/handoffs.txt",
+    "expected": "9a1ccced9dd172abb4844f0559f1f72702655f9bd8f7430ddf153d04d00b549c",
+    "actual": "9a1ccced9dd172abb4844f0559f1f72702655f9bd8f7430ddf153d04d00b549c",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/sensitive.txt",
+    "expected": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f",
+    "actual": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/ledger.txt",
+    "expected": "45ac876643a2dc3a2b9f96dce2f190ac68c7124c3f57e8ee746350bcedbc2409",
+    "actual": "45ac876643a2dc3a2b9f96dce2f190ac68c7124c3f57e8ee746350bcedbc2409",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/scope.txt",
+    "expected": "bd1730cd6c08ba8872a971970c9ef976d11073eeb80458a957ce49d107bb1b1e",
+    "actual": "bd1730cd6c08ba8872a971970c9ef976d11073eeb80458a957ce49d107bb1b1e",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/tests.txt",
+    "expected": "6411f502010e1d517d34eaf79c485a515d42d69376e4eb2d99d636bc2e2e1887",
+    "actual": "6411f502010e1d517d34eaf79c485a515d42d69376e4eb2d99d636bc2e2e1887",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/typecheck.txt",
+    "expected": "cba3798d9e7cd5af5378d6a2a274f222286052ef2293a3ab21288630adc10754",
+    "actual": "cba3798d9e7cd5af5378d6a2a274f222286052ef2293a3ab21288630adc10754",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/lint.txt",
+    "expected": "6b2ec45dc5d6ff038781ded41ba48ba35c9b415365eea9feac47e30fa74eddbc",
+    "actual": "6b2ec45dc5d6ff038781ded41ba48ba35c9b415365eea9feac47e30fa74eddbc",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/format.txt",
+    "expected": "e5db8d02ccfa959764323ac055787433008469a6a1c975aa383f51915a35f26f",
+    "actual": "e5db8d02ccfa959764323ac055787433008469a6a1c975aa383f51915a35f26f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/schema.txt",
+    "expected": "e4d046b0e52be8c95226c0bbec080ca7815eceaf48cb2226c9abc9103044c988",
+    "actual": "e4d046b0e52be8c95226c0bbec080ca7815eceaf48cb2226c9abc9103044c988",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/governance.txt",
+    "expected": "60aebbd8db9c032697f0f76ac56da4c93a65157f78b31fe140a9c55ed15f4347",
+    "actual": "60aebbd8db9c032697f0f76ac56da4c93a65157f78b31fe140a9c55ed15f4347",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/work-items.txt",
+    "expected": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d",
+    "actual": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/handoffs.txt",
+    "expected": "9a1ccced9dd172abb4844f0559f1f72702655f9bd8f7430ddf153d04d00b549c",
+    "actual": "9a1ccced9dd172abb4844f0559f1f72702655f9bd8f7430ddf153d04d00b549c",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/sensitive.txt",
+    "expected": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f",
+    "actual": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-VR-036801/ledger.txt",
+    "expected": "45ac876643a2dc3a2b9f96dce2f190ac68c7124c3f57e8ee746350bcedbc2409",
+    "actual": "45ac876643a2dc3a2b9f96dce2f190ac68c7124c3f57e8ee746350bcedbc2409",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/scope.txt",
+    "expected": "29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74",
+    "actual": "29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/tests.txt",
+    "expected": "9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0",
+    "actual": "9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/pg-tests.txt",
+    "expected": "835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e",
+    "actual": "835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/typecheck.txt",
+    "expected": "b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051",
+    "actual": "b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/scope.txt",
+    "expected": "29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74",
+    "actual": "29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/tests.txt",
+    "expected": "9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0",
+    "actual": "9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/pg-tests.txt",
+    "expected": "835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e",
+    "actual": "835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/pg-identity.txt",
+    "expected": "02f84109a01305bd96f6862c6ac5dea1a8f582e67dd23dceba8a1b0f4fb85536",
+    "actual": "02f84109a01305bd96f6862c6ac5dea1a8f582e67dd23dceba8a1b0f4fb85536",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/typecheck.txt",
+    "expected": "b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051",
+    "actual": "b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/lint.txt",
+    "expected": "e2249b6d5f0c67595f8f1420670cc6e8ca120469128580337a7318fe8d7f80fa",
+    "actual": "e2249b6d5f0c67595f8f1420670cc6e8ca120469128580337a7318fe8d7f80fa",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/source-lint.txt",
+    "expected": "13353c18c5d5942873473d7e9b45563848952e033059d6f7468cd5c98432566a",
+    "actual": "13353c18c5d5942873473d7e9b45563848952e033059d6f7468cd5c98432566a",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/format.txt",
+    "expected": "02ffd970bba4a1b73f6136adf845f5789ad2f25e177f6fc2140ce8ea4824a96d",
+    "actual": "02ffd970bba4a1b73f6136adf845f5789ad2f25e177f6fc2140ce8ea4824a96d",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/schema.txt",
+    "expected": "fca0d18d4774e536629202c267eeca66bbf685ab8ec70fd91c97231c6332c371",
+    "actual": "fca0d18d4774e536629202c267eeca66bbf685ab8ec70fd91c97231c6332c371",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/governance.txt",
+    "expected": "a25c3c44ec12eeb164d8165c960ff86c54dca69ac2aaf5bc6058f72a01be59da",
+    "actual": "a25c3c44ec12eeb164d8165c960ff86c54dca69ac2aaf5bc6058f72a01be59da",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/work-items.txt",
+    "expected": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d",
+    "actual": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/handoffs.txt",
+    "expected": "6b92cd0aa766b62c7aa96bb715f29cdc3d74639873bdcde52c5e4d1ac2471b65",
+    "actual": "6b92cd0aa766b62c7aa96bb715f29cdc3d74639873bdcde52c5e4d1ac2471b65",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/sensitive.txt",
+    "expected": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f",
+    "actual": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/ledger.txt",
+    "expected": "ce1dd6c2b000f75e15db63cbbdc39770085f9a847283a96ee807125ed491fcb7",
+    "actual": "ce1dd6c2b000f75e15db63cbbdc39770085f9a847283a96ee807125ed491fcb7",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+    "expected": "13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872",
+    "actual": "13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+    "expected": "1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f",
+    "actual": "1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+    "expected": "8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d",
+    "actual": "8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+    "expected": "299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25",
+    "actual": "299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+    "expected": "13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872",
+    "actual": "13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+    "expected": "1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f",
+    "actual": "1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+    "expected": "8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d",
+    "actual": "8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+    "expected": "299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25",
+    "actual": "299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25",
+    "matches": true
+  },
+  {
+    "report": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/typecheck.txt",
+    "expected": "c0a1d7bf4eca0421c28aa6fba52072523a7d1cc7ed555f0e11180eceb29e6213",
+    "actual": "c0a1d7bf4eca0421c28aa6fba52072523a7d1cc7ed555f0e11180eceb29e6213",
+    "matches": true
+  }
+]

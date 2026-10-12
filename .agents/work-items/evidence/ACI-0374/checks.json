@@ -1,0 +1,40 @@
+{
+  "implementation_principal": "codex@host",
+  "status": "INVENTORIED_SOURCE_DELIVERED_CI_FAILED",
+  "source_base": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+  "source_candidate": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "source_tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+  "source_pr": "https://github.com/boonyu496/AI-Clinic-OS/pull/8",
+  "checks": {
+    "acceptance_self_hashes": "10/10",
+    "evidence_hashes": "101/101",
+    "new_reachable_blobs": 360,
+    "source_sensitive_log_gate": "PASS",
+    "source_worktree": "CLEAN",
+    "source_diff_check": "FAIL_FOUR_RAW_LOG_EOF_BLANKS_PRESERVED",
+    "source_remote_readback": "MATCH",
+    "pr8_governance": "FAIL_PRETTIER_7_FILES",
+    "pr8_release": "FAIL_MISSING_0344_TAG",
+    "business_tests_this_turn": "NOT_RUN_ORIGINAL_OBJECT_DELIVERY_ONLY",
+    "independent_review": "AWAITING",
+    "report_schema": "AJV2020_PASS_3_ENVELOPES",
+    "report_self_hash": "3/3",
+    "report_raw_refs": "14/14",
+    "report_governance": "PASS",
+    "report_work_items": "PASS",
+    "report_handoffs": "PASS",
+    "ci_merge_tree_equals_original_candidate": true,
+    "original_custody_git_blob": "11/11 after narrow raw-byte attributes"
+  },
+  "not_claimed": [
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY",
+    "MERGE_READY"
+  ],
+  "initial_failures_preserved": [
+    "Missing local Ajv module resolved with existing bundled Ajv2020",
+    "Strict WorkItem extra ref properties and initial seal corrected; original records unchanged",
+    "Git default CRLF normalization initially matched 6/11 original logs; exact raw attributes added to new metadata successor, never rewrote original records"
+  ]
+}
