@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W02-ACI0379",
+  "work_item_id": "ACI-0379",
+  "implementation_principal": "codex@host",
+  "result": "PASS",
+  "evidence_grade": "IMPLEMENTER_REPAIR_TEST_ONLY",
+  "commands": [
+    "python .agents/scripts/catalog-ci-fixture.test.py:5 PASS",
+    "node --test release-gate.test.mjs accepted-scope-successor.test.mjs scope-freeze-binding.test.mjs:90 PASS/0 skip",
+    "vitest two real diagnosis catalog/material PG suites:22 PASS/0 skip"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/scripts/scope-freeze-binding.mjs",
+      "integrity_sha256": "990582ea6c4dc19b9fc4a37d4543f56f3d4783f1838a2b55232567b6ad7bebc0"
+    },
+    {
+      "uri": "repo://.github/workflows/agent-governance.yml",
+      "integrity_sha256": "72783952c047769f47aab01dd4b7ac555f2555b8356399ac9e9636b65e4c217e"
+    },
+    {
+      "uri": "repo://.agents/scripts/prepare-catalog-ci-fixture.py",
+      "integrity_sha256": "1f244ebb657b97ca4f1ede5e641f252323cda65b6e72cd93b088af0f89c9f05b"
+    }
+  ],
+  "unverified": [
+    "Remote CI and cumulative independent acceptance pending",
+    "Release scope and clinical gates remain withheld"
+  ]
+}

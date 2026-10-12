@@ -1,0 +1,58 @@
+name: Agent Governance
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  agent-governance:
+    name: agent-governance
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable package manager
+        run: corepack enable
+
+      - name: Confirm package manager
+        run: pnpm --version
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate Agent governance schemas and policies
+        run: pnpm validate:agent-governance
+
+      - name: Validate controlled work items and independent evidence declarations
+        run: pnpm validate:work-items
+
+      - name: Test requirement coverage and evidence rejection cases
+        run: pnpm test:request-fulfillment
+
+      - name: Require registered changes and truthful requirement states
+        env:
+          REQUIREMENT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: pnpm validate:request-fulfillment --base "$REQUIREMENT_BASE_SHA"
+
+      - name: Scan first-party source for sensitive ordinary logs
+        run: pnpm scan:sensitive-logs
+
+      - name: Validate TLS, secret, port and recovery controls
+        run: pnpm validate:deployment-security && pnpm test:recovery-drill && pnpm test:migration-lab && pnpm test:p0-rehearsal && pnpm test:pilot-monitor && pnpm test:go-live-decision
+
+      - name: Run repository verification
+        run: pnpm verify

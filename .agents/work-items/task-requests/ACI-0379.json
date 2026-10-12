@@ -1,0 +1,180 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0379",
+  "correlation_id": "d10cab8b-e0a1-448a-813d-0c368fa22d44",
+  "causation_id": "0cf2c911-ad59-4773-8e5e-fac6b69d47aa",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-authorization.md",
+        "integrity_sha256": "ef6ff42993d20b4abf05a889a848522febe11226b276fd95e1a0eaf1bf8cd327",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "0c5737d1eb293d703cc9467438c68d1a024dd9e188a392675e047d9d7ef00b3b"
+    }
+  },
+  "message_id": "032c784d-2587-41b7-98d2-5eaf8b00e29d",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-authorization.md",
+      "integrity_sha256": "ef6ff42993d20b4abf05a889a848522febe11226b276fd95e1a0eaf1bf8cd327",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0379-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0379-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24实际修复CI固定官方原件/隔离PG、scope原AP037301格式，交付完整包含与50继承路径累积审核候选；保留接受原件、拒绝边界和临床门禁。",
+  "non_goals": [
+    "不重做九refs/旧材料UI、不改业务或原tests/AP/VR/tag",
+    "不自独立验收/owner接受、不merge/deploy/临床激活",
+    "不绕过scope/失败门禁、不上传全文/证件/患者/凭据"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/accepted-scope-successor.mjs",
+    ".agents/scripts/build-scope-repair-package.py",
+    ".agents/scripts/catalog-ci-fixture.test.py",
+    ".agents/scripts/prepare-catalog-ci-fixture.py",
+    ".agents/scripts/scope-freeze-binding.mjs",
+    ".agents/scripts/scope-freeze-binding.test.mjs",
+    ".agents/work-items/ACI-0379.json",
+    ".agents/work-items/agent-outputs/ACI-0379.json",
+    ".agents/work-items/evidence/ACI-0379/W00-historical-custody-receipt.json",
+    ".agents/work-items/evidence/ACI-0379/candidate.json",
+    ".agents/work-items/evidence/ACI-0379/checks.json",
+    ".agents/work-items/evidence/ACI-0379/historical-custody/agent-governance.yml",
+    ".agents/work-items/evidence/ACI-0379/implementation-tests.json",
+    ".agents/work-items/evidence/ACI-0379/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0379/scope-repair-package.json",
+    ".agents/work-items/handoffs/ACI-0379.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0379.json",
+    ".gitattributes",
+    ".github/workflows/agent-governance.yml",
+    ".github/workflows/immutable-release.yml",
+    "apps/doctor-web/package.json",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+    "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.tsx",
+    "apps/doctor-web/src/clinical-note/clinic-note-api.test.ts",
+    "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+    "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+    "docs/README.md",
+    "docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "pnpm-lock.yaml",
+    "services/integration/migrations/0076_clinical_scribe_visit_segments.sql",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-repository.ts",
+    "services/integration/src/adapters/diagnosis-code-catalog/README.md",
+    "services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts",
+    "services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-catalog.test.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+    "services/integration/src/application/clinical-record-application-service.ts",
+    "services/integration/src/application/clinical-scribe-application-service.test.ts",
+    "services/integration/src/application/clinical-scribe-application-service.ts",
+    "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+    "services/integration/src/application/clinical-scribe-capture-coordinator.test.ts",
+    "services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts",
+    "services/integration/src/application/diagnosis-catalog-release-service.ts",
+    "services/integration/src/database/clinical-note-correction.postgres.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "services/integration/src/database/clinical-scribe-repository.ts",
+    "services/integration/src/database/clinical-scribe-retention.postgres.test.ts",
+    "services/integration/src/database/diagnosis-catalog-release-repository.pg.test.ts",
+    "services/integration/src/database/diagnosis-catalog-release-repository.ts",
+    "services/integration/src/database/encounter-note-repository.ts",
+    "services/integration/src/domain/clinical-history.ts",
+    "services/integration/src/domain/clinical-note.ts",
+    "services/integration/src/domain/diagnosis-catalog-admission.test.ts",
+    "services/integration/src/domain/diagnosis-catalog-admission.ts",
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+    "services/integration/src/ports/clinical-scribe-repository.ts",
+    "services/integration/src/ports/diagnosis-catalog-release-repository.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/clinical-records.ts",
+    "services/integration/src/routes/clinical-scribe.test.ts",
+    "services/integration/src/routes/clinical-scribe.ts",
+    "services/integration/src/routes/diagnosis-catalog-releases.ts"
+  ],
+  "forbidden_actions": [
+    "不重做九refs/旧材料UI、不改业务或原tests/AP/VR/tag",
+    "不自独立验收/owner接受、不merge/deploy/临床激活",
+    "不绕过scope/失败门禁、不上传全文/证件/患者/凭据"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-authorization.md",
+      "integrity_sha256": "ef6ff42993d20b4abf05a889a848522febe11226b276fd95e1a0eaf1bf8cd327",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
+      "integrity_sha256": "9ac5c4360aa6d35e036cc9cf817d8cf821deaabaa57938ef5b6e4c6532f53bcf",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "原pnpm verify/业务测试保持，固定原件与两类真实隔离PG接线实跑",
+    "0373原无tag/path_bindings可严格校验，其他错绑/未知path/自验收/临床门禁仍拒绝",
+    "937完整业务/55义务/50继承路径byte见证及两历史问题交非实施者复核，不隐去未接受状态",
+    "完整新Candidate/tree绑定，保全共享既有内容并同步真实CI/用户协助步骤"
+  ],
+  "acceptance_criteria": [
+    "原pnpm verify/业务测试保持，固定原件与两类真实隔离PG接线实跑",
+    "0373原无tag/path_bindings可严格校验，其他错绑/未知path/自验收/临床门禁仍拒绝",
+    "937完整业务/55义务/50继承路径byte见证及两历史问题交非实施者复核，不隐去未接受状态",
+    "完整新Candidate/tree绑定，保全共享既有内容并同步真实CI/用户协助步骤"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "5ee006b59bd458f8a9e73ce63959d18f0d98c62a50e7aa53e20c4832fce1be50"
+}

@@ -1,0 +1,46 @@
+{
+  "status": "IMPLEMENTER_TARGETED_CHECKS_PASS_FULL_VERIFY_CI_PENDING",
+  "original_governance_job": 114754578312,
+  "original_log_sha256": "928baf7ce0b63be13b687bfc425b215529b9c1edcdd4db45e666e34ba0a4bd08",
+  "original_failure": "Seven pinned workbook imports plus material draft isolated PostgreSQL missing; 8 failed suites,1985 passed,157 skipped.",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "pinned_fixture_rejection_tests": {
+    "pass": 5,
+    "fail": 0
+  },
+  "release_contract_tests": {
+    "pass": 90,
+    "fail": 0,
+    "skip": 0,
+    "log_sha256": "18170bbb2786e7d1d97c15dfb39879e8b4f2823915e9de2383e7427287fea72e"
+  },
+  "real_postgresql": {
+    "version": "16.15",
+    "pass": 22,
+    "fail": 0,
+    "skip": 0,
+    "log_sha256": "ba1398d659a89f0a91343ebb96b528c080e7421034ac76899b2cc4db1e9b0a2e"
+  },
+  "source_download_probe": {
+    "status": "BLOCKED_LOCAL_TLS_HANDSHAKE_TIMEOUT",
+    "proxy_and_child_direct_both_attempted": true,
+    "existing_official_workbook_local_hash": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623"
+  },
+  "initial_verify": {
+    "status": "LOCAL_NODE_MODULES_LINKAGE_FAILURE",
+    "missing": "packages/ui/node_modules",
+    "repaired_only_isolated_junction": true
+  },
+  "full_verify": "RUNNING_FROM_EXISTING_PINNED_WORKBOOK_AND_FRESH_PG",
+  "business_test_migration_changes": 0,
+  "second_verify": {
+    "status": "INHERITED_FRONTEND_FIXTURE_FAILURE",
+    "integration_pass": 2099,
+    "integration_skip": 136,
+    "frontend_pass": 512,
+    "frontend_fail": 2
+  },
+  "production_business_changes": 0,
+  "test_file_changes": 1
+}

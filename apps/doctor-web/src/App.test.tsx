@@ -21,6 +21,24 @@ function ignoreDeviceMap(
   mock: (url: string, init?: RequestInit) => ReturnType<typeof fetch>,
 ) {
   return (url: string, init?: RequestInit) => {
+    // The accepted material panel also reads on mount. Keep unrelated read-only
+    // page fixtures bound to their own requests rather than consuming their data.
+    if (
+      String(url).includes("/v1/diagnosis-catalog/material-drafts") &&
+      (!init?.method || init.method === "GET")
+    ) {
+      return Promise.resolve(
+        jsonResponse(
+          {
+            error: {
+              code: "DIAGNOSIS_MATERIAL_SOURCE_UNCONFIGURED",
+              message: "资料草稿读取来源尚未配置。",
+            },
+          },
+          false,
+        ),
+      );
+    }
     if (String(url).includes("/v1/clinic-admin/drug-erp-mappings")) {
       return Promise.resolve(jsonResponse({ data: { mappings: [] } }));
     }
@@ -2929,6 +2947,9 @@ describe("Clinic Admin read-only page", () => {
       await screen.findByRole("heading", { name: "诊所管理" }),
     ).toBeInTheDocument();
     expect(screen.getByText("春和诊所")).toBeInTheDocument();
+    expect(
+      await screen.findByText("资料草稿读取来源尚未配置。"),
+    ).toBeInTheDocument();
     expect(screen.getByText("Asia/Shanghai")).toBeInTheDocument();
     expect(screen.getByText("张医生")).toBeInTheDocument();
     expect(screen.getByText("李护士")).toBeInTheDocument();
@@ -2998,6 +3019,9 @@ describe("Clinic Admin read-only page", () => {
     openWorkspaceNav("诊所管理");
 
     expect(await screen.findByText("诊所资料尚未配置")).toBeInTheDocument();
+    expect(
+      await screen.findByText("资料草稿读取来源尚未配置。"),
+    ).toBeInTheDocument();
     expect(screen.getByText("工作人员名单暂不可用")).toBeInTheDocument();
     expect(
       screen.getByText("工作人员名单读取来源尚未配置。"),
