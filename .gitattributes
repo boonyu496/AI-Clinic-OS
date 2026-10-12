@@ -259,3 +259,13 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/**/ACI-0376.* -text -whitespace
 
 .agents/work-items/evidence/ACI-0373-candidate.json -text -whitespace
+
+
+# ACI0378 raw evidence custody; no byte normalization.
+.agents/work-items/evidence/ACI-0378/custody/** -text -whitespace
+
+# ACI0378 metadata references bind original raw bytes.
+.agents/work-items/evidence/ACI-0378/** -text -whitespace
+.agents/work-items/ACI-0378.json -text -whitespace
+.agents/work-items/task-requests/ACI-0378.json -text -whitespace
+.agents/work-items/agent-outputs/ACI-0378.json -text -whitespace

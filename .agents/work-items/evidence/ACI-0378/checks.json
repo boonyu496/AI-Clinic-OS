@@ -1,0 +1,153 @@
+{
+  "checks": [
+    {
+      "check": "negative-cases",
+      "command": [
+        "python",
+        "C:\\Temp\\aci0378\\.agents\\work-items\\evidence\\ACI-0378\\test-inventory-preflight.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.153077,
+      "status": "PASS"
+    },
+    {
+      "check": "schemas",
+      "command": [
+        "node",
+        "C:\\Temp\\aci0378-delivery\\check-schemas.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2234,
+      "status": "PASS"
+    },
+    {
+      "check": "governance",
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "validate:agent-governance"
+      ],
+      "exit_code": 0,
+      "seconds": 0.542084,
+      "status": "PASS"
+    },
+    {
+      "check": "work-items",
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "validate:work-items"
+      ],
+      "exit_code": 0,
+      "seconds": 0.684395,
+      "status": "PASS"
+    },
+    {
+      "check": "sensitive",
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "scan:sensitive-logs"
+      ],
+      "exit_code": 0,
+      "seconds": 1.048729,
+      "status": "PASS"
+    },
+    {
+      "check": "format",
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "format:check"
+      ],
+      "exit_code": 0,
+      "seconds": 15.381031,
+      "status": "PASS"
+    },
+    {
+      "check": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.079571,
+      "status": "PASS"
+    },
+    {
+      "check": "source-gate",
+      "command": [
+        "node",
+        ".agents/scripts/accepted-scope-successor-check.mjs"
+      ],
+      "exit_code": 1,
+      "seconds": 33.239548,
+      "status": "EXPECTED_BLOCKED"
+    },
+    {
+      "check": "handoffs",
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "validate:handoffs"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "requirement",
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs",
+        "--base",
+        "11ffb5f24daf2c90f469166429eccc6a1e23a495"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    }
+  ],
+  "claim": "IMPLEMENTER_CHECKS_NOT_INDEPENDENT_ACCEPTANCE",
+  "coverage": "BLOCKED_50_EXACT_PATH_WITNESSES",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "not_run": [
+    "Full verify/build and clinical suites: no business change, CI original/PG environment unresolved",
+    "Real FHIR/OIDC/browser: no runtime or clinical enablement authorization"
+  ],
+  "five_document_semantics": {
+    "docs/03-FHIR-DATA-MODEL.md": {
+      "previous_sha256": "137ef981e6aeae1182021da35d7bf076da10eb7c08adcbf1740b2d72a5492fd5",
+      "current_sha256": "2c2b289be452842a07af35af7ca2b8070adc03b46d82c2f1b95ea80a2223c134",
+      "text_without_whitespace": "IDENTICAL"
+    },
+    "docs/05-INTEGRATION-CONTRACT.md": {
+      "previous_sha256": "e64bde4528ac7dfc091ba0d51cf2ed4ffe0496b8ef0233f1cef1f3148ed79fc7",
+      "current_sha256": "d6debf8360c7aa1d80a76d82e12bd3fefe3663c61d395ed9cc48576823040feb",
+      "text_without_whitespace": "IDENTICAL"
+    },
+    "docs/09-RBAC-PERMISSIONS.md": {
+      "previous_sha256": "0601cd58c4d94e1c289cb4e7f179c113aeae85f4e8f064c75b25768df628c3fd",
+      "current_sha256": "16a3fff1753ce09f124957b0f5ba65e150162a40ec9a90bf76cfc183bf3186f1",
+      "text_without_whitespace": "IDENTICAL"
+    },
+    "docs/10-AUDIT-SPEC.md": {
+      "previous_sha256": "cb2686271c37b9f1260420ba7d99cbeeea84603a673f52e518eaafa69a5110aa",
+      "current_sha256": "50b0677d97fc2b213c820ae4250df8cb6cb7fbde05da39657d10b859a2ee8244",
+      "text_without_whitespace": "IDENTICAL"
+    },
+    "docs/16-TEST-STRATEGY.md": {
+      "previous_sha256": "23e676d0fe296ae4cf8841a1ecad5bc003d4524c795e5e20a0e457fbdddc151c",
+      "current_sha256": "5f55583317f294a8517ad8cbb051b93aaf6ec21fe1d6a0cc62f2e7496058ccd8",
+      "text_without_whitespace": "IDENTICAL"
+    }
+  },
+  "custody_raw": "163/163 MATCH",
+  "business_and_active_controls_changes": 0,
+  "dependency_install": "Not performed; existing versioned runtime reused, pnpm auto install disabled in child env only.",
+  "bounded_credential_scan": {
+    "paths": 185,
+    "signals": [],
+    "not_a_complete_privacy_guarantee": true
+  }
+}

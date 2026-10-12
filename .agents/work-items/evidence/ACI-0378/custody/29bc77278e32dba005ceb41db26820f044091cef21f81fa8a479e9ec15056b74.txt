@@ -1,0 +1,6 @@
+HEAD=3879847cc0545f626b802b8841f406da545f1d23
+PARENT=2774cc1756a268f19ab40c6266c67c960ec63b38
+TREE=11d8e19d0d1d22bba90a64ce94d373cc107a1847
+pins_equal=true paths=51 mismatch=0 status=CLEAN sql=0
+production_diff=admitted cosign.practitionerRoleReference equals qualification.practitionerReference
+old_vr_conclusion=FAIL

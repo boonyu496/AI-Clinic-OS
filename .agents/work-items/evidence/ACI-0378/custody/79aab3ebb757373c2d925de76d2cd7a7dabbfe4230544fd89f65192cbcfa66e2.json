@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-036501",
+  "work_item_id": "ACI-0365",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-11T12:50:40.925Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "a7b26faca98b1f52759c8412117b9f58d5ab360da3df9332c1271f1b5382eaf6",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA",
+    "note": "Controlled W04 source/preflight evidence."
+  },
+  "accepted_candidate": {
+    "commit_sha": "ee2b502905e63653e98b36e42c1f765b3d198922",
+    "parent_sha": "5ea6167b1cfb79298c0b26feba999852c53a0d33",
+    "review_base_sha": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "tree_sha": "a87ee5464f8689a7c59919ff2731b95dbb8fc996",
+    "validation_report": "VR-036501"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+      "integrity_sha256": "32c930fe0848e69808f428447135e079f3787c68799a3e0144b8d900b2f5bcda",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0365-owner-acceptance-check.json",
+      "integrity_sha256": "ff8026823961aa6c307c3f9075867cef0e7d4cc52e7db95d7e04212c5ef29f81",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    }
+  ],
+  "acceptance_scope": "仅ACI-0365完整2022原件35867行解析、DRAFT pin/预览与失败关闭软件切片；46路径。不是完整W04、临床适用性或激活签收。",
+  "remaining_gates": [
+    "具资格医师对exact目录的适用性确认及诊所范围",
+    "原件用途/使用及必要再分发依据；公开可下载不自动替代文档特定审核",
+    "版本维护tenant/clinic、权限、审计及当前Condition合同接线",
+    "真实PostgreSQL/FHIR/浏览器恢复回归、完整W04独立复核及发布门禁"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "来源软件接受；W04运行接线/临床纳入/正式发布证据待完成。"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "1799987e8cb45b8a692e8e4665d1b8bb1e7083327a5a95933cf467850683e37b"
+}

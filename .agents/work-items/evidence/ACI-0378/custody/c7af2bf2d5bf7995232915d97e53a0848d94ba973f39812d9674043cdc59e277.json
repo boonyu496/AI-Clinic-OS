@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0359",
+  "title": "W11现场停止冲突与同就诊续问诊追加后继",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "ai-copilot",
+  "objective": "现场脱敏日志对齐；停止心跳冲突、新段启动/计时恢复；同Encounter显式续问诊及显式追加至未确认草稿，保留原临床正文、每段AI来源和安全边界。",
+  "non_goals": [
+    "不自动录音/确认/覆盖正式或医生草稿；不改Provider、QR、同意、租户/授权/审计；不部署/写云库/调用真实Provider；旧候选及VR/AP保留。"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "docs/governance/ACI-0359-SCRIBE-CONTINUATION.md",
+    "docs/README.md",
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    ".agents/work-items/ACI-0359.json",
+    ".agents/work-items/task-requests/ACI-0359.json",
+    ".agents/work-items/agent-outputs/ACI-0359.json",
+    ".agents/work-items/handoffs/ACI-0359.md",
+    ".agents/work-items/evidence/ACI-0359-*",
+    ".gitattributes",
+    ".agents/work-items/ACI-0359.json",
+    ".agents/work-items/task-requests/ACI-0359.json",
+    ".agents/work-items/agent-outputs/ACI-0359.json",
+    ".agents/work-items/handoffs/ACI-0359.md",
+    ".agents/work-items/evidence/ACI-0359-*"
+  ],
+  "forbidden_actions": [
+    "不push/merge/deploy，不自终验，不覆盖共享业务，不保存患者文本/音频/秘密。"
+  ],
+  "acceptance_criteria": [
+    "实际运行脱敏日志与文件hash可回查；失败前后证据保留",
+    "新STOP可在旧RECORDING心跳竞争下送达；未来版本/错scope拒绝，真掉线中断保持",
+    "同就诊新session命令版本从1重新处理，计时/片序隔离、旧异步不污染",
+    "续问诊显式启动；新段独立提炼来源保留，医生显式追加到未确认草稿，旧文本不覆盖、重复追加不重复、保存失败可见、切人与正式确认保护",
+    "相称组件/真实PG/类型/构建/治理通过；新候选待不同AI复核和用户实机"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0359-owner-request.md",
+    "integrity_sha256": "822d9e964c7ef6e9d6cb486713004b007e9ba38606a5e05ee8fc1b5e22af6b52"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0359.json",
+    "integrity_sha256": "9b43e3614132d49d23dcf1c507f7e2e63a5dadeb28a3ba86b47821466fec1c95"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0359.json",
+    "integrity_sha256": "08d046d9b7c0e1bcf9cfd869f444dd708c1013ee35d0315a726cf03bc542ab65"
+  },
+  "integrity_sha256": "be4c0ae32d5efa8de057e4ad4eee4ec1b4ce19a68539bd1f06235e7a209a51a8"
+}

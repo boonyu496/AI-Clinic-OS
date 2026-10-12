@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "reviewer": "cursor@host",
+  "method": "independent_openpyxl_against_candidate_cli_preview",
+  "source_sha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
+  "source_bytes": 993594,
+  "preview_content_sha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
+  "usableForFormalDiagnosis": "ABSENT_FIELD_CHECKED_VIA_CLI",
+  "state": "DRAFT",
+  "licenseStatus": "PENDING_REVIEW",
+  "equal_source_rows": 35867,
+  "unique_raw_codes": 35867,
+  "case_folded_duplicate_groups": 0,
+  "whitespace_code_rows": [
+    1594
+  ],
+  "additions": 5,
+  "renames": 2,
+  "identical_code_and_name": 34727,
+  "same_literal_code_name_changed": 2,
+  "new_literal_codes": 1138,
+  "old_literal_codes_not_in_summary": 2560,
+  "old_rows": 37289,
+  "old_retirements": 218,
+  "old_roles": {
+    "PRIMARY": 33575,
+    "PRIMARY_WITH_ADDITIONAL": 1133,
+    "ADDITIONAL_ONLY": 2581
+  },
+  "clinical_activation": false
+}

@@ -1,0 +1,5 @@
+generate_exit=0 rows=35867 contentSha256=d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5 usableForFormalDiagnosis=false seconds=0.74
+overwrite_exit=1 error=DIAGNOSIS_OUTPUT_EXISTS preview_bytes_unchanged=true
+byte_mutation_exit=1 error=DIAGNOSIS_SOURCE_HASH_MISMATCH output_absent=true
+activation_flag_exit=1 error=DIAGNOSIS_PREVIEW_FAILED output_absent=true
+missing_input_exit=1 error=DIAGNOSIS_PREVIEW_FAILED output_absent=true

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-037001",
+  "work_item_id": "ACI-0370",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-11T16:17:38.720Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0370-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "d89ba330b16b300616b380f242e2914870b6129d8ec9069db58dfdda5cc341de"
+  },
+  "accepted_candidate": {
+    "commit_sha": "3879847cc0545f626b802b8841f406da545f1d23",
+    "parent_sha": "2774cc1756a268f19ab40c6266c67c960ec63b38",
+    "review_base_sha": "2774cc1756a268f19ab40c6266c67c960ec63b38",
+    "tree_sha": "11d8e19d0d1d22bba90a64ce94d373cc107a1847",
+    "validation_report": "VR-037001"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+      "integrity_sha256": "5195c35f09864d94bd02b779d916461154142f807d2fd805d66e800cf45313d5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-owner-acceptance-check.json",
+      "integrity_sha256": "0e32392b6b2484db24390021f10494852e8e1ddf12ce5a7868ec5f1a651bcb30"
+    }
+  ],
+  "acceptance_scope": "仅共用准入当前有效医师PractitionerRole绑定与检索/Condition及FHIR前复查返修；51路径、1生产文件和3测试文件；独立355项0跳过含11隔离PG。不是原FAIL整体候选签收、完整W04、选择界面或真实临床材料/FHIR验证。",
+  "remaining_gates": [
+    "实际现行诊所注册/本人exact会签/来源用途审核",
+    "医生工作台选择入口新后继及自身独立复核/owner",
+    "真实FHIR/浏览器临床边界及发布"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "角色绑定返修软件接受；完整W04和临床启用仍待。"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "d8d33898ef2af93e411f1d1d2a7d202b1116df0c52408261bb8ca53d018467b4"
+}

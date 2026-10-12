@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0366",
+  "title": "V1 W04来源签收后的版本维护与当前临床合同差异准备",
+  "construction_phase": "DOMAIN",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "接续AP-036501，完成W04已有版本维护代码与当前冻结合同的差异核查，复用已取得的卫健委/NMPA/GitHub证据，固定不重复开发的最小接线和验证矩阵；本项不实施运行接线或目录激活。",
+  "non_goals": [
+    "不实施运行接线、导库、激活、临床签名/Provider/FHIR/ERP动作",
+    "不重下已取得资料、不编造目录使用/再分发依据或医师资格",
+    "不merge/push/deploy；不覆盖接受候选/历史迁移或共享业务"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0365.json",
+    ".agents/work-items/handoffs/ACI-0365.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0366.json",
+    ".agents/work-items/agent-outputs/ACI-0366.json",
+    ".agents/work-items/approvals/ACI-0365-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/catalog-tests.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/cli-negative.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/clinical-regression.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/format.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/full-source-verification.json",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/governance.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/ledger.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/lint.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/schema.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/scope.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0365-VR-036501/work-items.txt",
+    ".agents/work-items/evidence/ACI-0365-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0365-candidate.json",
+    ".agents/work-items/evidence/ACI-0365-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0365-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0365-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0366/check-governance.mjs.txt",
+    ".agents/work-items/evidence/ACI-0366/check-handoffs.mjs.txt",
+    ".agents/work-items/evidence/ACI-0366/check-request-fulfillment.mjs.txt",
+    ".agents/work-items/evidence/ACI-0366/check-sensitive-logs.mjs.txt",
+    ".agents/work-items/evidence/ACI-0366/check-work-items.mjs.txt",
+    ".agents/work-items/evidence/ACI-0366/checks.json",
+    ".agents/work-items/evidence/ACI-0366/format-scope.json",
+    ".agents/work-items/evidence/ACI-0366/format.txt",
+    ".agents/work-items/evidence/ACI-0366/initial-failures.txt",
+    ".agents/work-items/evidence/ACI-0366/ledger.txt",
+    ".agents/work-items/evidence/ACI-0366/runtime-contract-delta.json",
+    ".agents/work-items/evidence/ACI-0366/schema.txt",
+    ".agents/work-items/evidence/ACI-0366/source-evidence-inventory.json",
+    ".agents/work-items/handoffs/ACI-0366.md",
+    ".agents/work-items/task-requests/ACI-0366.json",
+    ".agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    ".agents/work-items/validation-reports/ACI-0365-VR-036501.md",
+    "docs/governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md",
+    ".agents/work-items/evidence/ACI-0366-candidate.json"
+  ],
+  "forbidden_actions": [
+    "不实施运行接线、导库、激活、临床签名/Provider/FHIR/ERP动作",
+    "不重下已取得资料、不编造目录使用/再分发依据或医师资格",
+    "不merge/push/deploy；不覆盖接受候选/历史迁移或共享业务"
+  ],
+  "acceptance_criteria": [
+    "VR036501与exact46路径/14raw引用一致，仅来源切片签收，完整W04保留PARTIAL",
+    "既有官方/GitHub原件和许可回执复用，医师提名不得变成资格或目录会签",
+    "历史scope/审批/审计/迁移/Condition差异逐项给最小修复和真实边界验证",
+    "冻结业务/旧候选/VR/AP不改，不导库、不激活、不推送合并部署"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0366.json",
+    "integrity_sha256": "20e60913b19b3710123f18619ce4c091eeeb50ffbd4fc2d1fce5ff846196cc60"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "a7b26faca98b1f52759c8412117b9f58d5ab360da3df9332c1271f1b5382eaf6"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0366.json",
+    "integrity_sha256": "921deec4c17826327a986171a558dcc6c6d4daaea34ebba58dde3e980f73f6ff"
+  },
+  "integrity_sha256": "d61af37470e693f05af8ecca5af51b199f15cff6c64475c87511d92826911194"
+}
