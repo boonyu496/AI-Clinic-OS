@@ -1,0 +1,26 @@
+{
+  "accepted_software": [
+    "ACI-0365 source parser/pin",
+    "ACI-0367 scoped staging/review and audit",
+    "ACI-0368 strict input",
+    "ACI-0370 physician-role admission repair",
+    "ACI-0371 UI exact selection/response"
+  ],
+  "existing_fhir_test": "services/integration/src/testing/live/clinical-records.live.test.ts",
+  "existing_lab": [
+    "infra/docker/compose.integration-lab.yml",
+    "infra/docker/prepare-integration-lab.mjs",
+    "infra/docker/bootstrap-integration-lab.mjs"
+  ],
+  "existing_test_gap": "appFor does not configure diagnosisCatalogReleaseRepository, source-use/cosign providers or clinic profile; no catalogSelection test. Running old test alone does not verify 2022 same-release diagnosis.",
+  "future_delta": [
+    "Wire real audited PG release/profile/intent/access repositories and real Medplum gateway into the existing buildApp test app",
+    "Consume separately approved exact scoped material receipts; do not generate real APPROVED decisions from owner nomination or source download",
+    "Select official PRIMARY row from approved formal-codes; assert Condition Coding.version and selection extension plus exact source/row/display",
+    "Replay original SUCCEEDED intent without another Condition; timeout-after-success/unknown audit recovery same key",
+    "Missing/withdrawn/expired/mismatched actor/profile/source material fails before FHIR; nurse/cross-scope denied",
+    "Real Doctor Workspace browser path under isolated synthetic account: refresh/relogin/encounter switch and delayed response"
+  ],
+  "business_code_changed": false,
+  "api_or_migration_changed": false
+}

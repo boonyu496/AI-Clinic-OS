@@ -207,3 +207,5 @@ ACI-0368后继：12个未知来源字段反例覆盖顶层、coding和后续codi
 ACI-0369 DRAFT后继：实际buildApp检索到Condition合同及Medplum transport反例验证同版和来源，合成资格/会签/用途仅测试fixture。原件复用不再下载；私有真PG证明目录存储/审核/用途回执和读审计边界，不能当真实医师/许可或FHIR/browser临床验收。
 
 ACI-0371：64前端+344相关后端=408项/27文件0skip，实际本地组件typed-client/合成HTTP浏览器桌面手机PASS；本次不是PG/真实FHIR/临床E2E，前驱PG证据不复用为本次实测。
+
+ACI-0372准备：现有准入/HTTP合同3文件52/0skip，仅准备与只读观察；Medplum/PG/真实浏览器NOT_RUN，旧ACI0139 live app未接新版catalogSelection，不能冒充同版目录真实验证。

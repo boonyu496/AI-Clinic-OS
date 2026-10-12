@@ -1,0 +1,3 @@
+Read-only local Docker inventory exit=1: Docker Desktop Linux pipe missing. Local Medplum/lab ports absent, .env/.env.integration-lab not found. No Docker restart/install or cloud login attempted.
+Official direct pages returned HTTP 412; search snippets recorded, not bypassed and not promoted into source-use approval.
+Acceptance-clerk template kept obsolete handoff wording and remaining-gate line; original AP/tag preserved, scoped correction appended in ACI-0371-acceptance-clarification.md. No candidate/source/approved behavior changed.

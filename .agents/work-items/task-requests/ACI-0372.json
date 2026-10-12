@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0372",
+  "correlation_id": "1a9916a6-30e5-4115-b7ba-010ecabd1630",
+  "causation_id": "c6834e41-bd71-4dcc-8ead-9b4ca2c19b6f",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0372/owner-authorization.md",
+        "integrity_sha256": "8612659e753f0761c6328275dcd641ab28765f143d56bb5b87b05ec1ef90441d",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "0b9082b58bac298a998b29693b887cb1b97d0242b177a954a9528463a72fd12b"
+    }
+  },
+  "message_id": "6525caa7-8ad3-4a66-b98b-b9d33a51f92f",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/owner-authorization.md",
+      "integrity_sha256": "8612659e753f0761c6328275dcd641ab28765f143d56bb5b87b05ec1ef90441d",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+      "integrity_sha256": "082db897233fbb6cd8ad958c59884351e31890507ee62672ffb179909ba7d521",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0372-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0372-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "objective": "完成W04真实FHIR联调的材料/隔离环境预检与既有测试接线差异，准备可核验矩阵；缺前置时STOP_NO_WRITE，不以mock或旧源码推断真实验证。",
+  "non_goals": [
+    "不生成真实APPROVED用途/资格/本人会签，不配置实际启用，不写实际患者/FHIR/ERP",
+    "不启动或改共享Docker/云服务，不改业务/SQL/迁移/API/依赖，不重复下载原件",
+    "不merge/push/deploy；准备PASS不升级真实FHIR/E2E或完整W04"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0371.json",
+    ".agents/work-items/handoffs/ACI-0371.md",
+    ".agents/work-items/evidence/ACI-0371-candidate.json",
+    ".agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0371-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0371-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0371-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0371-pre-acceptance-work-item.json",
+    ".agents/work-items/validation-reports/ACI-0371-VR-037101.md",
+    ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+    ".agents/work-items/evidence/ACI-0371-VR-037101/typecheck.txt",
+    "docs/governance/ACI-0372-W04-FHIR-PREFLIGHT.md",
+    ".agents/work-items/evidence/ACI-0372/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0372/human-preflight.json",
+    ".agents/work-items/evidence/ACI-0372/local-config-preflight.json",
+    ".agents/work-items/evidence/ACI-0372/source-reuse.json",
+    ".agents/work-items/evidence/ACI-0372/environment-preflight.json",
+    ".agents/work-items/evidence/ACI-0372/reuse-and-delta.json",
+    ".agents/work-items/evidence/ACI-0372/fhir-test-matrix.json",
+    ".agents/work-items/evidence/ACI-0372/preflight-contracts.txt",
+    ".agents/work-items/evidence/ACI-0372/checks.json",
+    ".agents/work-items/evidence/ACI-0372/format.txt",
+    ".agents/work-items/evidence/ACI-0372/schema.txt",
+    ".agents/work-items/evidence/ACI-0372/governance.txt",
+    ".agents/work-items/evidence/ACI-0372/work-items.txt",
+    ".agents/work-items/evidence/ACI-0372/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0372/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0372/ledger.txt",
+    ".agents/work-items/evidence/ACI-0372/initial-failures.txt",
+    ".gitattributes",
+    ".agents/work-items/ACI-0372.json",
+    ".agents/work-items/task-requests/ACI-0372.json",
+    ".agents/work-items/agent-outputs/ACI-0372.json",
+    ".agents/work-items/handoffs/ACI-0372.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/evidence/ACI-0371-acceptance-clarification.md",
+    ".agents/work-items/evidence/ACI-0372/source-use-research.json",
+    "docs/governance/ACI-0372-HUMAN-MATERIAL-TEMPLATE.md"
+  ],
+  "forbidden_actions": [
+    "不生成真实APPROVED用途/资格/本人会签，不配置实际启用，不写实际患者/FHIR/ERP",
+    "不启动或改共享Docker/云服务，不改业务/SQL/迁移/API/依赖，不重复下载原件",
+    "不merge/push/deploy；准备PASS不升级真实FHIR/E2E或完整W04"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/owner-authorization.md",
+      "integrity_sha256": "8612659e753f0761c6328275dcd641ab28765f143d56bb5b87b05ec1ef90441d",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+      "integrity_sha256": "082db897233fbb6cd8ad958c59884351e31890507ee62672ffb179909ba7d521",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "前驱exact签收链及旧FAIL/冻结保全，原件raw SHA复用核验",
+    "真实人类材料逐项状态明确且不泄露证件/身份或代造批准",
+    "本地环境只读核验与云未审边界明确，不改共享运行态",
+    "现有live测试/Compose查重复用、同版目录准入差异与7案例矩阵具备具体执行前置",
+    "缺材料/环境时不运行临床写入；新准备候选治理/需求/证据通过，独立复核待"
+  ],
+  "acceptance_criteria": [
+    "前驱exact签收链及旧FAIL/冻结保全，原件raw SHA复用核验",
+    "真实人类材料逐项状态明确且不泄露证件/身份或代造批准",
+    "本地环境只读核验与云未审边界明确，不改共享运行态",
+    "现有live测试/Compose查重复用、同版目录准入差异与7案例矩阵具备具体执行前置",
+    "缺材料/环境时不运行临床写入；新准备候选治理/需求/证据通过，独立复核待"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "c0e6b7e2c18db7dc3861a5d9825f9f0cff4e4f40d0944b5def3c2c4fcaab74ad"
+}

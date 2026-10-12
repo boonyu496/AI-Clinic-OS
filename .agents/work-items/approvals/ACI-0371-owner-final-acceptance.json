@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-037101",
+  "work_item_id": "ACI-0371",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-12T00:49:43.438Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0371-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "02b95a745eaf862eca5915684c15f6b7c3ac56f1bb01e10a1e3dcdbf889a9189"
+  },
+  "accepted_candidate": {
+    "commit_sha": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "parent_sha": "3879847cc0545f626b802b8841f406da545f1d23",
+    "review_base_sha": "3879847cc0545f626b802b8841f406da545f1d23",
+    "tree_sha": "57645430dfbd2808e82253e822f9624c404e8e92",
+    "validation_report": "VR-037101"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+      "integrity_sha256": "bc9733973db71811ec9221a7a287fef5fac57ec681ff64c527a15c7722a20899"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-owner-acceptance-check.json",
+      "integrity_sha256": "f962c39452e7cb3d12708087d877a5454e4050c8113b9221c854ed160cc6fbe1"
+    }
+  ],
+  "acceptance_scope": "仅医生工作台同版目录选择与明确确认软件；61路径、7前端业务文件；独立408项/27文件0跳过及受控合成HTTP桌面手机浏览器。不是完整W04、真实材料/资格会签、真实FHIR/患者E2E或上线。",
+  "remaining_gates": [
+    "实际现行诊所注册/本人exact会签/来源用途审核",
+    "医生工作台选择入口新后继及自身独立复核/owner",
+    "真实FHIR/浏览器临床边界及发布"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "工作台选择软件接受；完整W04和临床启用仍待。"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "99f2e1ba849eacbad9f2409c393a4b1d0af8e26e1cc1561c9380c34321b41530"
+}

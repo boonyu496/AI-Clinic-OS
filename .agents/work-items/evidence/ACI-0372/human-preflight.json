@@ -1,0 +1,30 @@
+{
+  "classification": "NO_PATIENT_DATA_REDACTED_MATERIAL_PREFLIGHT",
+  "review_mode": "EXISTING_PRIVATE_RECEIPT_STATUS_ONLY_NO_CREDENTIAL_VERIFICATION",
+  "receipts": [
+    {
+      "secure_ref": "secure://local/ACI-0367/human-evidence",
+      "private_receipt_exists": true,
+      "flags": {
+        "qualification.real_qualification_verified": false,
+        "applicability.qualified_physician_exact_cosign_verified": false,
+        "source_use.status": "PENDING_DOCUMENT_SPECIFIC_REVIEW",
+        "independent_review.status": "NOT_YET_REQUESTED_BY_OWNER",
+        "independent_review.work_item_status": "AWAITING_VALIDATION"
+      }
+    },
+    {
+      "secure_ref": "secure://local/ACI-0368/nominated-physician-successor",
+      "private_receipt_exists": true,
+      "flags": {
+        "authenticity_verified": false,
+        "current_clinic_registration_verified": false,
+        "exact_catalog_physician_cosign_verified": false
+      }
+    }
+  ],
+  "real_clinic_qualification_verified": false,
+  "physician_exact_catalog_cosign_verified": false,
+  "document_specific_source_use_approved": false,
+  "private_originals_unchanged": true
+}
