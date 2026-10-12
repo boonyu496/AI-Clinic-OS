@@ -23,7 +23,7 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - name: Test immutable release rejection paths
-        run: node --test .agents/scripts/release-gate.test.mjs .agents/scripts/accepted-scope-successor.test.mjs
+        run: node --test .agents/scripts/release-gate.test.mjs .agents/scripts/accepted-scope-successor.test.mjs .agents/scripts/scope-freeze-binding.test.mjs
       - name: Test external acceptance custody with real POSIX ownership
         run: sudo "$(command -v node)" --test .agents/scripts/source-acceptance-custody.test.mjs
       - name: Validate versioned successor source evidence without activation

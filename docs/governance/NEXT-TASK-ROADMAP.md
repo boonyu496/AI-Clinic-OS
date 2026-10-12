@@ -563,3 +563,5 @@ AP037101接受工作台目录选择；0372复用既有材料/原件/live测试�
 ACI-0373 AP037301接受exact e8134d2976e2778826ccfa4f65635100b8e8a731的软件DRAFT材料/UI范围（VR037301累计99路径）。0372/ADR049和真实临床门禁保持DRAFT。ACI0377按owner指令交付原SHA/签收及脱敏证据、同步多agent待办；0376九tags/新CI须Muse增量核验；受控新accepted-scope/合法隔离CI工作簿与PG前置再收口，不重复旧UI/格式/标签/盘点。
 
 ACI-0378接续0377完成五继承文档格式后继与937/44/53完整范围查缺；50路径exact接受见证、AP0305前驱映射及VR036202保留FAIL处置待非实施者补证，合法CI原件/PG未齐。旧selector/registry/guard和AP/VR冻结，不能说CI全绿；见ACI-0378-FORMAT-AND-SCOPE-PREFLIGHT.md。
+
+ACI-0379接续0378实际修复CI与scope原格式；复核/owner及注册表激活按ACI-0379-CI-AND-SCOPE-REPAIR.md处理，已完成0376九refs不重做。

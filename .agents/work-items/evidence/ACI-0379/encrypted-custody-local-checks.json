@@ -1,0 +1,28 @@
+{
+  "status": "LOCAL_PROPOSAL_VERIFIED_AWAITING_OWNER_TEST_CUSTODY_AUTHORIZATION",
+  "created_at": "2026-10-12T11:58:53.759534+00:00",
+  "source_candidate": "6afc4ce85e4afd03f4fdbd39a1f66423a5ae62eb",
+  "original_bytes": 993594,
+  "original_sha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
+  "cipher_bytes": 993630,
+  "cipher_sha256": "9780fabffcb0681f36078b160f28f0342434b074cac8e8e57665655bc5ea4940",
+  "encryption": "AES-256-GCM with authenticated format header",
+  "key_custody": "User-bound Windows DPAPI only; no plaintext key file",
+  "tests": [
+    "actual_original_roundtrip_PASS",
+    "wrong_key_rejected_PASS",
+    "unconfirmed_use_rejected_PASS",
+    "tamper_rejected_before_publish_PASS",
+    "truncation_rejected_PASS",
+    "existing_destination_preserved_PASS",
+    "wrong_same_size_original_rejected_PASS"
+  ],
+  "original_unchanged": true,
+  "original_retained": true,
+  "private_repo_verified": true,
+  "remote_upload": false,
+  "secret_created": false,
+  "source_workflow_changed": false,
+  "production_or_clinical_activation": false,
+  "real_remote_ci": "NOT_RUN_PROPOSAL_ONLY"
+}

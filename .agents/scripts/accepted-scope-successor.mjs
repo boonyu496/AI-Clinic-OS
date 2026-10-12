@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { canonicalHash } from "./request-fulfillment.mjs";
 import { controlSuccessorScope } from "./control-scope-successor.mjs";
+import { checkScopeFreeze, scopePinEntries } from "./scope-freeze-binding.mjs";
 
 export const selectorPath =
   ".agents/work-items/evidence/accepted-scope-active.json";
@@ -250,20 +251,15 @@ export function validateSuccessorScope(root, source, registryRef, h) {
     ))
       checkStoredRefs(root, source, registry.evidence_root, ref, h);
     const freeze = JSON.parse(h.readRef(custodyRoot, row.freeze_ref));
-    h.requireGate(
-      freeze.work_item_id === row.work_item_id &&
-        freeze.candidate_sha === row.candidate_sha &&
-        freeze.tag &&
+    checkScopeFreeze(freeze, row, ap, {
+      requireGate: h.requireGate,
+      equal,
+      tagCommit: (tag) =>
         h
-          .git(root, "rev-parse", freeze.tag + "^{commit}")
+          .git(root, "rev-parse", tag + "^{commit}")
           .toString()
-          .trim() === row.candidate_sha,
-      "SCOPE_FROZEN_TAG",
-    );
-    h.requireGate(
-      equal(freeze.owner_acceptance_ref, row.acceptance_ref),
-      "SCOPE_FREEZE_ACCEPTANCE",
-    );
+          .trim(),
+    });
     const work = JSON.parse(h.readRef(custodyRoot, row.work_item_ref));
     h.requireGate(
       work.work_item_id === row.work_item_id &&
@@ -376,19 +372,10 @@ export function validateSuccessorScope(root, source, registryRef, h) {
         canonicalHash(pin) === pin.integrity_sha256,
         "SCOPE_PIN_HASH",
       );
-    h.requireGate(
-      pin.candidate_sha === row.candidate_sha &&
-        equal(freeze.candidate_pin_ref, row.pin_ref),
-      "SCOPE_PIN_BINDING",
-    );
-    const entries = pin.paths || pin.files;
-    h.requireGate(entries && typeof entries === "object", "SCOPE_PIN_REQUIRED");
-    const list = Array.isArray(entries)
-      ? entries
-      : Object.entries(entries).map(([file, value]) => ({
-          ...value,
-          path: file,
-        }));
+    const list = scopePinEntries(pin, freeze, row, {
+      requireGate: h.requireGate,
+      equal,
+    });
     h.requireGate(unique(list.map((p) => p.path)), "SCOPE_DUPLICATE_PIN_PATH");
     const checkedPaths = list.filter((p) => business(p.path));
     const hashes = checkedPaths.length

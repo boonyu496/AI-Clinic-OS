@@ -14,6 +14,18 @@ jobs:
     name: agent-governance
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      catalog-test-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_DB: aci0379_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fixture -d aci0379_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 12
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -54,5 +66,39 @@ jobs:
       - name: Validate TLS, secret, port and recovery controls
         run: pnpm validate:deployment-security && pnpm test:recovery-drill && pnpm test:migration-lab && pnpm test:p0-rehearsal && pnpm test:pilot-monitor && pnpm test:go-live-decision
 
+      - name: Test pinned source custody rejection cases
+        run: python3 .agents/scripts/catalog-ci-fixture.test.py
+
+      - name: Test encrypted original custody rejection cases
+        env:
+          CATALOG_CI_FIXTURE_KEY: ${{ secrets.CATALOG_CI_FIXTURE_KEY }}
+        run: |
+          if [ -n "$CATALOG_CI_FIXTURE_KEY" ]; then
+            node --test .agents/scripts/catalog-encrypted-custody.test.mjs
+          fi
+
+      - name: Prepare exact original in ephemeral test custody
+        env:
+          CATALOG_CI_FIXTURE_KEY: ${{ secrets.CATALOG_CI_FIXTURE_KEY }}
+          CATALOG_CI_FIXTURE_URL: ${{ secrets.CATALOG_CI_FIXTURE_URL }}
+          CATALOG_CI_CUSTODY_CONFIRMED: ${{ vars.CATALOG_CI_CUSTODY_CONFIRMED }}
+        run: |
+          if [ -n "$CATALOG_CI_FIXTURE_KEY" ]; then
+            node .agents/scripts/catalog-encrypted-custody.mjs decrypt .agents/private-test-fixtures/catalog-2022.enc "$RUNNER_TEMP/aci0379-catalog.xlsx"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libarchive-tools
+            python3 .agents/scripts/prepare-catalog-ci-fixture.py "$RUNNER_TEMP/aci0379-catalog.xlsx"
+          fi
+
       - name: Run repository verification
+        env:
+          ACI0365_TEST_WORKBOOK_PATH: ${{ runner.temp }}/aci0379-catalog.xlsx
+          DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH: ${{ runner.temp }}/aci0379-catalog.xlsx
+          DIAGNOSIS_CATALOG_TEST_DATABASE_URL: postgresql://fixture@127.0.0.1:5432/aci0379_ci
+          DIAGNOSIS_MATERIAL_TEST_DATABASE_URL: postgresql://fixture@127.0.0.1:5432/aci0379_ci
         run: pnpm verify
+
+      - name: Remove ephemeral original after verification
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/aci0379-catalog.xlsx"

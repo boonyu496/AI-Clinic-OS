@@ -420,3 +420,6 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 
 | [ACI-0378](./ACI-0378.md) | AWAITING_VALIDATION | codex@host | 五格式/937范围盘点，50路径见证待补，不激活 |
+
+
+| [ACI-0379](./ACI-0379.md) | AWAITING_VALIDATION | codex@host | CI原件/PG与scope原格式修复，累积包含待独立 |

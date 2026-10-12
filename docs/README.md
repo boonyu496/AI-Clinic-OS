@@ -283,3 +283,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 [统一协调状态](./governance/ACI-0377-COORDINATION-AND-CLOSEOUT.md)为ASSESSMENT；0373软件AP037301接受与原VR/raw保管，不是临床或发布接受。协作总纲owner补充沿用单锁和增量去重；0377治理增量待独立审核。
 
 [ACI-0378格式与完整范围前置](./governance/ACI-0378-FORMAT-AND-SCOPE-PREFLIGHT.md)：DRAFT / AWAITING_VALIDATION；五继承文档格式后继、937业务/44接受/53必交盘点，50路径接受见证查缺，未激活/发布。
+
+[ACI-0379 CI与范围修复](./governance/ACI-0379-CI-AND-SCOPE-REPAIR.md)：DRAFT / AWAITING_VALIDATION；修复原件/真PG与0373原格式，50累积范围交复核。

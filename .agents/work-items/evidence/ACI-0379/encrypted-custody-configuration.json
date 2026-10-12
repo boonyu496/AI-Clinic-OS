@@ -1,0 +1,17 @@
+{
+  "status": "CONFIGURED_OWNER_AUTHORIZED_CI_TEST_CUSTODY_ONLY",
+  "private_repo_verified": true,
+  "dedicated_secret_name": "CATALOG_CI_FIXTURE_KEY",
+  "secret_created": true,
+  "secret_created_at": "2026-10-12T12:08:28Z",
+  "secret_metadata_readback": true,
+  "variable_name": "CATALOG_CI_CUSTODY_CONFIRMED",
+  "variable_value": "true",
+  "variable_readback": true,
+  "prior_variable_value": null,
+  "configured_at": "2026-10-12T12:08:37.833771+00:00",
+  "plaintext_key_saved_or_printed": false,
+  "plaintext_workbook_uploaded": false,
+  "clinical_or_deployment_authorized": false,
+  "live_ci": "PENDING_SUCCESSOR_PUSH"
+}

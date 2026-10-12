@@ -1,0 +1,94 @@
+{
+  "status": "LOCAL_VERIFY_PASS_REMOTE_SOURCE_NETWORK_BLOCKED_RELEASE_ACCEPTANCE_PENDING",
+  "original_governance_job": 114754578312,
+  "original_log_sha256": "928baf7ce0b63be13b687bfc425b215529b9c1edcdd4db45e666e34ba0a4bd08",
+  "original_failure": "Seven pinned workbook imports plus material draft isolated PostgreSQL missing; 8 failed suites,1985 passed,157 skipped.",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "pinned_fixture_rejection_tests": {
+    "pass": 7,
+    "fail": 0,
+    "skip": 0
+  },
+  "release_contract_tests": {
+    "pass": 90,
+    "fail": 0,
+    "skip": 0,
+    "log_sha256": "18170bbb2786e7d1d97c15dfb39879e8b4f2823915e9de2383e7427287fea72e"
+  },
+  "real_postgresql": {
+    "version": "16.15",
+    "pass": 22,
+    "fail": 0,
+    "skip": 0,
+    "log_sha256": "ba1398d659a89f0a91343ebb96b528c080e7421034ac76899b2cc4db1e9b0a2e"
+  },
+  "source_download_probe": {
+    "status": "BLOCKED_LOCAL_TLS_HANDSHAKE_TIMEOUT",
+    "proxy_and_child_direct_both_attempted": true,
+    "existing_official_workbook_local_hash": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623"
+  },
+  "initial_verify": {
+    "status": "LOCAL_NODE_MODULES_LINKAGE_FAILURE",
+    "missing": "packages/ui/node_modules",
+    "repaired_only_isolated_junction": true
+  },
+  "full_verify": {
+    "status": "PASS",
+    "exit_code": 0,
+    "log_sha256": "51284f19eb8a1a15b5eccd4b1542df2bf7ea1ddf33f7c9d38f677e9aa2ff057b",
+    "integration_pass": 2099,
+    "integration_skipped": 136,
+    "doctor_web_pass": 514,
+    "doctor_web_skipped": 0,
+    "safety_package_pass": 50,
+    "build_typecheck": "PASS",
+    "boundary": "Existing optional external-boundary skips retained; no actual FHIR/OIDC/ERP/clinical/production verification."
+  },
+  "second_verify": {
+    "status": "INHERITED_FRONTEND_FIXTURE_FAILURE",
+    "integration_pass": 2099,
+    "integration_skip": 136,
+    "frontend_pass": 512,
+    "frontend_fail": 2
+  },
+  "production_business_changes": 0,
+  "test_file_changes": 1,
+  "remote_first_candidate": {
+    "candidate": "48f36680f143526e08fb541074e25efc6e3a5437",
+    "governance_run": 38238385850,
+    "governance_job": 114774601150,
+    "raw_log_sha256": "e63f7bef0e616a686dd8a177d200c206589e3d20871d0c0fbdd99d548952afaf",
+    "failure": "CATALOG_CI_ORIGINAL=FAIL URLError",
+    "postgres_service": "PASS",
+    "release_run": 38238385848,
+    "release_status": "FAIL_PENDING_SCOPE_ACCEPTANCE"
+  },
+  "private_custody_live_fetch": "SUPERSEDED_BY_OWNER_AUTHORIZED_ENCRYPTED_REPOSITORY_CUSTODY",
+  "remote_second_candidate": {
+    "candidate": "622a6197c82481ab4f36374efa7418c9c1302016",
+    "governance_run": 38239202006,
+    "governance_job": 114777327353,
+    "governance_failure": "CATALOG_CI_ORIGINAL=FAIL URLError",
+    "governance_raw_log_sha256": "60c2b011d0f0dedcbe9d1d22be7bba5ee0cfb966fde5b67f4fd5dfc35fc0d3e8",
+    "postgres_service": "PASS",
+    "custody_tests": "7 PASS",
+    "verify": "NOT_RUN_PREPARATION_FAILED",
+    "release_run": 38239202035,
+    "release_job": 114777327642,
+    "release_failure": "ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+    "release_raw_log_sha256": "eeae80a06cc73fc4459537d1f4bb506482055a5f4342ae880d37e96c56a5438a"
+  },
+  "encrypted_custody": {
+    "owner_authorized": true,
+    "fixture_cipher_sha256": "9780fabffcb0681f36078b160f28f0342434b074cac8e8e57665655bc5ea4940",
+    "secret_configuration": "CONFIGURED_METADATA_READBACK_PASS",
+    "live_ci": "PENDING_SUCCESSOR_PUSH",
+    "clinical_activation": false,
+    "control_tests": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    }
+  }
+}

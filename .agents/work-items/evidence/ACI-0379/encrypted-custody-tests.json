@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tests": 8,
+  "fail": 0,
+  "skipped": 0,
+  "real_encrypted_original": true,
+  "original_sha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
+  "log_sha256": "2ed2b45bd3ee7c7e9437d2cd5c79c5a212de844426be069cecc2a954171b2e24",
+  "key_or_plaintext_in_log": false,
+  "remote_ci": "NOT_YET_RUN"
+}
