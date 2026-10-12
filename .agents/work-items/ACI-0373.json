@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0373",
   "title": "W04账号材料草稿提交与医生诊断UI改进",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -96,19 +96,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0373.json",
     "integrity_sha256": "1b7856aee77020e4fa0f0568102c48dad040ce7feed062d3e672f59b6d868ef3"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0373/owner-authorization.md",
-    "integrity_sha256": "7a64446ce1a2def33328da9f6c435413a3cfd71c5bdf3c06b71f2c5fe38f3d79"
+    "uri": "repo://.agents/work-items/evidence/ACI-0373-owner-acceptance-and-sync-request.md",
+    "integrity_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0373.json",
     "integrity_sha256": "3837a72a65769ee801e4c12371ead41d06d73cb24c171adacb16de3d2ebd37cd"
   },
-  "integrity_sha256": "dc9f64e11a39ac68e0cb1fb3defc6377bcdcc5f06bb0d2d30cb321c6b545dec1"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0373-VR-037301.json",
+    "integrity_sha256": "d39a9168c1bc051924bada5a7eba3ea735b5a6db755fba269fc378932d796503"
+  },
+  "integrity_sha256": "9df6f33d53c4bd17a9e00e93eda1b8e81008e60283a1f1bf18dee076c31a41dc"
 }

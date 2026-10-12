@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0376",
+  "correlation_id": "35e36f69-a8d0-48f7-855b-7b10d465040e",
+  "causation_id": "c6fc81b0-1a29-4710-840e-efbcaeb08825",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0376/owner-authorization.json",
+        "integrity_sha256": "0891685f6b98d5db322d64af71fc009f6f01b4b17299fff658cfa7638b0cf298",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "0168242cb8c4ab78f07fd587311096a7bb0755a4cef955293d479ddc903460ef"
+    }
+  },
+  "message_id": "14c4b1e7-5dd8-4bda-9855-a02e0754b64a",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0376/owner-authorization.json",
+      "integrity_sha256": "0891685f6b98d5db322d64af71fc009f6f01b4b17299fff658cfa7638b0cf298",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0376-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0376-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24 / Issue6：按直接用户manifest绑定九原ref授权执行、原固定候选CI复跑及新私有工作簿CI缺口取证。",
+  "non_goals": [
+    "不推其他tag/main，不force/mirror/all/tags，不重造标签或改旧AP/VR/源码",
+    "不merge/deploy/临床批准/恢复已关闭Issue10调度器",
+    "不上传私人/未许可全文，不把本机自测或条件PASS冒充CI全绿"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0376.json",
+    ".agents/work-items/task-requests/ACI-0376.json",
+    ".agents/work-items/agent-outputs/ACI-0376.json",
+    ".agents/work-items/handoffs/ACI-0376.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0376/owner-authorization.json",
+    ".agents/work-items/evidence/ACI-0376/exact-manifest-preflight.json",
+    ".agents/work-items/evidence/ACI-0376/execution-checks.json",
+    ".agents/work-items/evidence/ACI-0376/push-result.json",
+    ".agents/work-items/evidence/ACI-0376/remote-readback.json",
+    ".agents/work-items/evidence/ACI-0376/ci-rerun-receipt.json",
+    ".agents/work-items/evidence/ACI-0376/new-governance-failure.json"
+  ],
+  "forbidden_actions": [
+    "不推其他tag/main，不force/mirror/all/tags，不重造标签或改旧AP/VR/源码",
+    "不merge/deploy/临床批准/恢复已关闭Issue10调度器",
+    "不上传私人/未许可全文，不把本机自测或条件PASS冒充CI全绿"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0376/exact-manifest-preflight.json",
+      "integrity_sha256": "94c3d89101d905dbfe9d56447f27594ab94a4cf42d421452d4f110efbe595dc4",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "固定PR9 manifest与本机9原对象/type/peeled/远端缺席或同值一致，不创造或移动对象",
+    "仅指定非force九ref推送，ls-remote+API9/9逐项读回；其余8与旧tags保持",
+    "原固定候选受影响release CI复跑回读真实结果，下一未知tag依赖另行授权",
+    "新测试CI工作簿缺口与Pax条件PASS如实保留，不跳测试/不上传未许可全文，不自验收"
+  ],
+  "acceptance_criteria": [
+    "固定PR9 manifest与本机9原对象/type/peeled/远端缺席或同值一致，不创造或移动对象",
+    "仅指定非force九ref推送，ls-remote+API9/9逐项读回；其余8与旧tags保持",
+    "原固定候选受影响release CI复跑回读真实结果，下一未知tag依赖另行授权",
+    "新测试CI工作簿缺口与Pax条件PASS如实保留，不跳测试/不上传未许可全文，不自验收"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "7224ec635f00f708e6dfe4f6a5e7fe3fc0ab4810bde748259d692b3639627dc8"
+}

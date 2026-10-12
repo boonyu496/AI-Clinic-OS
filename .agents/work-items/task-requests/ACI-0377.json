@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0377",
+  "correlation_id": "673b857f-487c-4ab0-83b9-3b938f00e1d9",
+  "causation_id": "6ccb1183-a618-414c-a565-9da973a32d9b",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0377/owner-authorization.md",
+        "integrity_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "064bc5fe4388c2b47ad5fff607ba28f271368a03436e56d2f44468361d608fff"
+    }
+  },
+  "message_id": "128b1115-280a-4cab-b762-691751ade26c",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0377/owner-authorization.md",
+      "integrity_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0377-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0377-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "objective": "W04/W02/W24按owner既定顺序收口：0373软件签收/原候选及脱敏证据有界同步，0376九refs/新CI增量移交，本地与GitHub多agent统一去重状态。",
+  "non_goals": [
+    "不改原接受源码/AP/VR/raw，不重复已完成UI/测试/格式/九tags",
+    "不merge/deploy/临床激活，不推main或其他历史tags，不上传私人/未许可全文",
+    "不自终验0377或替Muse伪造0376复核，不弱化失败测试/guard"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0373.json",
+    ".agents/work-items/handoffs/ACI-0373.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".gitattributes",
+    "docs/README.md",
+    "docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/ACI-0376.json",
+    ".agents/work-items/agent-outputs/ACI-0376.json",
+    ".agents/work-items/approvals/ACI-0373-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/browser.txt",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/checks.json",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/gates.txt",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/pg-tests.txt",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/scope.txt",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/tests.txt",
+    ".agents/work-items/evidence/ACI-0373-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0373-owner-acceptance-and-sync-request.md",
+    ".agents/work-items/evidence/ACI-0373-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0376/ci-rerun-receipt.json",
+    ".agents/work-items/evidence/ACI-0376/exact-manifest-preflight.json",
+    ".agents/work-items/evidence/ACI-0376/execution-checks.json",
+    ".agents/work-items/evidence/ACI-0376/new-governance-failure.json",
+    ".agents/work-items/evidence/ACI-0376/owner-authorization.json",
+    ".agents/work-items/evidence/ACI-0376/push-result.json",
+    ".agents/work-items/evidence/ACI-0376/remote-readback.json",
+    ".agents/work-items/evidence/ACI-0377/checks.json",
+    ".agents/work-items/evidence/ACI-0377/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0377/preflight.json",
+    ".agents/work-items/handoffs/ACI-0376.md",
+    ".agents/work-items/handoffs/ACI-0377.md",
+    ".agents/work-items/task-requests/ACI-0376.json",
+    ".agents/work-items/validation-reports/ACI-0373-VR-037301.json",
+    ".agents/work-items/validation-reports/ACI-0373-VR-037301.md",
+    "docs/governance/ACI-0377-COORDINATION-AND-CLOSEOUT.md",
+    ".agents/work-items/ACI-0377.json",
+    ".agents/work-items/task-requests/ACI-0377.json",
+    ".agents/work-items/agent-outputs/ACI-0377.json",
+    ".agents/work-items/evidence/ACI-0377/original-byte-custody.json",
+    ".agents/work-items/evidence/ACI-0373-candidate.json"
+  ],
+  "forbidden_actions": [
+    "不改原接受源码/AP/VR/raw，不重复已完成UI/测试/格式/九tags",
+    "不merge/deploy/临床激活，不推main或其他历史tags，不上传私人/未许可全文",
+    "不自终验0377或替Muse伪造0376复核，不弱化失败测试/guard"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0377/owner-authorization.md",
+      "integrity_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0373-VR-037301.json",
+      "integrity_sha256": "d39a9168c1bc051924bada5a7eba3ea735b5a6db755fba269fc378932d796503",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "原0373 exact与VR/raw/pin及owner授权一致，AP仅软件scope接受",
+    "原候选指定ref远端同SHA，治理后继仅allowlist且0业务，原VR/raw字节保管",
+    "本地/GitHub同工单+SHA+报告关联状态，0376只九refs/新CI增量核验不重复",
+    "真实CI与临床/许可/FHIR/发布未闭合如实记录，不伪造PASS"
+  ],
+  "acceptance_criteria": [
+    "原0373 exact与VR/raw/pin及owner授权一致，AP仅软件scope接受",
+    "原候选指定ref远端同SHA，治理后继仅allowlist且0业务，原VR/raw字节保管",
+    "本地/GitHub同工单+SHA+报告关联状态，0376只九refs/新CI增量核验不重复",
+    "真实CI与临床/许可/FHIR/发布未闭合如实记录，不伪造PASS"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "9d6462f1314873bc36d0b4d665e0048ae932ac71388f3fbd13839f90cd2e646c"
+}

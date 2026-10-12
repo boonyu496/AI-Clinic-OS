@@ -1,0 +1,53 @@
+{
+  "remote_ci": {
+    "pr": 11,
+    "sha": "e2bbb7a64edb5c4789a676edaebbb985fb095ecc",
+    "run": 38212512214,
+    "job": 114689643941,
+    "conclusion": "failure",
+    "important_lines": [
+      "2026-10-12T06:26:50.3427653Z $ prettier --check .",
+      "2026-10-12T06:27:13.4876873Z All matched files use Prettier code style!",
+      "2026-10-12T06:29:00.3852596Z services/integration test: \\u001b[2m Test Files \\u001b[22m \\u001b[1m\\u001b[31m7 failed\\u001b[39m\\u001b[22m\\u001b[2m | \\u001b[22m\\u001b[1m\\u001b[32m235 passed\\u001b[39m\\u001b[22m\\u001b[2m | \\u001b[22m\\u001b[33m22 skipped\\u001b[39m\\u001b[90m (264)\\u001b[39m",
+      "2026-10-12T06:29:00.3859306Z services/integration test: ::error file=/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts,title=src/application/clinical-record-catalog.test.ts,line=20,column=9::Error: Pinned official 2022 workbook required; no skipped evidence%0A ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9%0A ❯ src/application/clinical-record-catalog.test.ts:2:1%0A%0A",
+      "2026-10-12T06:29:00.3864432Z services/integration test: ::error file=/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts,title=src/application/diagnosis-catalog-formal-service.test.ts,line=20,column=9::Error: Pinned official 2022 workbook required; no skipped evidence%0A ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9%0A ❯ src/application/diagnosis-catalog-formal-service.test.ts:2:1%0A%0A",
+      "2026-10-12T06:29:00.3869349Z services/integration test: ::error file=/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts,title=src/database/diagnosis-catalog-release-repository.pg.test.ts,line=20,column=9::Error: Pinned official 2022 workbook required; no skipped evidence%0A ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9%0A ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts:22:1%0A%0A",
+      "2026-10-12T06:29:00.3874483Z services/integration test: ::error file=/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts,title=src/domain/diagnosis-catalog-admission.test.ts,line=20,column=9::Error: Pinned official 2022 workbook required; no skipped evidence%0A ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9%0A ❯ src/domain/diagnosis-catalog-admission.test.ts:2:1%0A%0A",
+      "2026-10-12T06:29:00.3879347Z services/integration test: ::error file=/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts,title=src/routes/diagnosis-catalog-formal.test.ts,line=20,column=9::Error: Pinned official 2022 workbook required; no skipped evidence%0A ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9%0A ❯ src/routes/diagnosis-catalog-formal.test.ts:3:1%0A%0A",
+      "2026-10-12T06:29:00.3884004Z services/integration test: ::error file=/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts,title=src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts,line=20,column=9::Error: Pinned official 2022 workbook required; no skipped evidence%0A ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9%0A ❯ src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts:7:1%0A%0A",
+      "2026-10-12T06:29:00.3890219Z services/integration test: ::error file=/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts,title=src/adapters/medplum/medplum-clinical-catalog.test.ts,line=20,column=9::Error: Pinned official 2022 workbook required; no skipped evidence%0A ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9%0A ❯ src/adapters/medplum/medplum-clinical-catalog.test.ts:7:1%0A%0A",
+      "2026-10-12T06:29:00.4651083Z [ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 test: `vitest run`"
+    ]
+  },
+  "cause": "Remote runner has no ACI0365_TEST_WORKBOOK_PATH/authorized real workbook; fixture fails closed at line20. Seven suites fail to load, not seven assertion regressions.",
+  "local_targeted": {
+    "source_sha": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "candidate_business_identical": true,
+    "workbook_expected_raw_sha_verified": true,
+    "suites": [
+      "src/application/clinical-record-catalog.test.ts",
+      "src/application/diagnosis-catalog-formal-service.test.ts",
+      "src/domain/diagnosis-catalog-admission.test.ts",
+      "src/routes/diagnosis-catalog-formal.test.ts",
+      "src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts",
+      "src/adapters/medplum/medplum-clinical-catalog.test.ts"
+    ],
+    "exit_code": 0,
+    "summary": [
+      "Test Files  6 passed (6)",
+      "Tests  82 passed (82)",
+      "Duration  7.15s (transform 2.39s, setup 0ms, import 8.83s, tests 8.34s, environment 1ms)"
+    ],
+    "classification": "Host target regressions with real workbook; clinical/FHIR/Medplum interactions MOCK/controlled, not real integration/production",
+    "not_run": "Seventh PG suite: no fresh authenticated real-PG environment set up in this turn; NOT_RUN, not substituted/skipped as PASS",
+    "sensitive_full_log": "Git-out private custody only",
+    "remote_ci": "BLOCKED_ENVIRONMENT: runner ACI0365_TEST_WORKBOOK_PATH/artifact missing; this local PASS does not clear CI"
+  },
+  "minimum_remediation": [
+    "Preserve failing tests, no skip/mock replacement or fake source",
+    "Decide an authorized source custody/use route for CI: real workbook accessible in approved isolated environment, explicit path, raw SHA validation; do not put restricted full workbook in GitHub",
+    "Run the same seven suites in the authorized environment including real PG prerequisites; retain local-vs-remote evidence levels"
+  ],
+  "no_workbook_uploaded": true,
+  "local_82_is_not_remote_ci_or_e2e": true
+}

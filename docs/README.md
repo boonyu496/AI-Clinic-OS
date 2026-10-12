@@ -262,14 +262,11 @@ AP-036201已签收ad377a6c/VR-036202当前W11软件与测试站版本，owner直
 
 AP-036501接受ee2b5029完整2022 DRAFT预览；[W04运行接线差异准备](governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md)（DRAFT/待独立复核）复用旧版本维护与已取得资料，仅核实际scope/审核/审计/Condition差异。完整W04 PARTIAL，目录未激活，GO_LIVE_WITHHELD。
 
-
 ## ACI-0367 W04范围暂存与审核软件后继
 
 [诊所范围STAGED/显式医师审核/事务审计](governance/ACI-0367-W04-SCOPED-STAGING.md)（DRAFT/AWAITING_VALIDATION）已实施自测，复用已签收来源与现有代码。正式目录不可用、Condition后继及真实医师/使用依据待证，完整W04 PARTIAL。
 
-
 ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PROGRESS；见governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md。
-
 
 [ACI-0369 W04受控同版目录检索与诊断确认](./governance/ACI-0369-W04-FORMAL-CATALOG-BINDING.md)：DRAFT软件后继；复用0365/0367/0368，真实启用/完整W04仍待。
 
@@ -280,3 +277,7 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 [ACI-0372真实FHIR联调准备](governance/ACI-0372-W04-FHIR-PREFLIGHT.md)：DRAFT，AP037101已接受工作台软件；材料/本地环境未齐，真实FHIR不执行。
 
 [ACI0373账号材料草稿/UI](governance/ACI-0373-MATERIAL-DRAFTS-AND-UI.md)与[ADR049](adr/ADR-049-DIAGNOSIS-MATERIAL-DRAFT-INTAKE.md)：DRAFT，新软件不能代替真实核验。
+
+## ACI-0377 本地/GitHub收口与协作状态
+
+[统一协调状态](./governance/ACI-0377-COORDINATION-AND-CLOSEOUT.md)为ASSESSMENT；0373软件AP037301接受与原VR/raw保管，不是临床或发布接受。协作总纲owner补充沿用单锁和增量去重；0377治理增量待独立审核。

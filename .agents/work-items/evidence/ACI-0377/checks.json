@@ -1,0 +1,22 @@
+{
+  "candidate_source": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+  "preflight": "PASS",
+  "business_changes": 0,
+  "new_scope": "governance_only",
+  "source_independent_review": "VR-037301_PASS_REUSED",
+  "source_owner_acceptance": "AP-037301",
+  "independent_governance_review": "AWAITING",
+  "remote_delivery": "PENDING_AT_THIS_SNAPSHOT",
+  "ci": "PENDING_NEW_REAL_RUN",
+  "merge": false,
+  "deploy": false,
+  "go_live": "WITHHELD",
+  "metadata_envelopes": "8 strict schema/self/raw PASS",
+  "original_custody": "19/19 original raw bytes preserved",
+  "initial_handoff_errors_preserved": [
+    "0373 current handoff stale AWAITING_VALIDATION",
+    "0376 missing from index"
+  ],
+  "source_remote_ref": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+  "source_pr": 13
+}

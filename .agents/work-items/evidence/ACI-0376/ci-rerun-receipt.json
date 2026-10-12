@@ -1,0 +1,277 @@
+{
+  "requested": [
+    {
+      "target": {
+        "pr": 4,
+        "sha": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+        "run": 38132511062
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    },
+    {
+      "target": {
+        "pr": 8,
+        "sha": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+        "run": 38207792658
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    },
+    {
+      "target": {
+        "pr": 9,
+        "sha": "582234739078fae0d9dfd27323f75067f390b95a",
+        "run": 38208974295
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    }
+  ],
+  "completed_results": [
+    {
+      "pr": 4,
+      "run": 38132511062,
+      "url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38132511062",
+      "job": {
+        "id": 114694095819,
+        "status": "completed",
+        "conclusion": "failure",
+        "failed_steps": [
+          "Validate versioned successor source evidence without activation"
+        ]
+      },
+      "errors": [
+        "2026-10-12T06:44:02.1153585Z ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH"
+      ],
+      "checkout_sha_candidates": [
+        "987a5eca9dcbb22df1f27d49d3a9a53d59598a0c"
+      ],
+      "checkout_capture_method": "40-hex-only git-log/checkout output in this rerun job; no full logs retained"
+    },
+    {
+      "pr": 8,
+      "run": 38207792658,
+      "url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38207792658",
+      "job": {
+        "id": 114694104332,
+        "status": "completed",
+        "conclusion": "failure",
+        "failed_steps": [
+          "Validate versioned successor source evidence without activation"
+        ]
+      },
+      "errors": [
+        "2026-10-12T06:44:02.4698688Z ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH"
+      ],
+      "checkout_sha_candidates": [
+        "20629aa69544c0f816bba110635cbbe94283f869"
+      ],
+      "checkout_capture_method": "40-hex-only git-log/checkout output in this rerun job; no full logs retained"
+    },
+    {
+      "pr": 9,
+      "run": 38208974295,
+      "url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38208974295",
+      "job": {
+        "id": 114694106830,
+        "status": "completed",
+        "conclusion": "failure",
+        "failed_steps": [
+          "Validate versioned successor source evidence without activation"
+        ]
+      },
+      "errors": [
+        "2026-10-12T06:44:09.0472356Z ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH"
+      ],
+      "checkout_sha_candidates": [
+        "a65e4afa52b9fbb802715c47385db8a054bae7fb"
+      ],
+      "checkout_capture_method": "40-hex-only git-log/checkout output in this rerun job; no full logs retained"
+    }
+  ],
+  "all_release_success": false,
+  "new_failure": "SCOPE_UNKNOWN_BEHAVIOR_PATH, not missing0344 tag",
+  "diagnostics": [
+    {
+      "pr": 4,
+      "source_sha": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+      "registry_path": ".agents/work-items/evidence/ACI-0353-accepted-scope-v2.json",
+      "registry_candidate": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "registry_business_paths": 876,
+      "actual_business_paths": 890,
+      "unregistered_paths": [
+        "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.tsx",
+        "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+        "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.tsx",
+        "apps/doctor-web/src/clinical-note/clinic-note-api.test.ts",
+        "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "services/integration/migrations/0076_clinical_scribe_visit_segments.sql",
+        "services/integration/src/adapters/scribe/openai-compatible-note-draft-generator.empty.test.ts",
+        "services/integration/src/database/clinical-note-correction.postgres.test.ts",
+        "services/integration/src/database/clinical-scribe-transcript.postgres.test.ts",
+        "services/integration/src/domain/clinical-scribe-transcript.empty.test.ts"
+      ],
+      "missing_registered_paths": [],
+      "root_cause": "Current source tree has business paths absent from frozen activated accepted-scope registry; fail-closed check working as designed. No guard weakened.",
+      "minimum_successor": "Build a governed accepted-scope successor inventory with exact original AP/VR/path byte witnesses, independent review and applicable acceptance before activation; preserve current registry and all old gates."
+    },
+    {
+      "pr": 8,
+      "source_sha": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+      "registry_path": ".agents/work-items/evidence/ACI-0353-accepted-scope-v2.json",
+      "registry_candidate": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "registry_business_paths": 876,
+      "actual_business_paths": 924,
+      "unregistered_paths": [
+        "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.tsx",
+        "apps/doctor-web/src/api/diagnosis-catalog-api.test.ts",
+        "apps/doctor-web/src/api/diagnosis-catalog-contract.ts",
+        "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+        "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.tsx",
+        "apps/doctor-web/src/clinical-note/clinic-note-api.test.ts",
+        "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.test.tsx",
+        "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.tsx",
+        "services/integration/migrations/0076_clinical_scribe_visit_segments.sql",
+        "services/integration/migrations/0079_scoped_diagnosis_catalog_staging.sql",
+        "services/integration/src/adapters/diagnosis-code-catalog/README.md",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-2022-preview.test.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-2022-preview.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-icd10-clinical-workbook.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-workbook.test-fixtures.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/source-use-receipt-file.test.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/source-use-receipt-file.ts",
+        "services/integration/src/adapters/medplum/medplum-clinical-catalog.test.ts",
+        "services/integration/src/adapters/scribe/openai-compatible-note-draft-generator.empty.test.ts",
+        "services/integration/src/application/clinical-record-catalog.test.ts",
+        "services/integration/src/application/diagnosis-catalog-formal-service.test.ts",
+        "services/integration/src/application/diagnosis-catalog-formal-service.ts",
+        "services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts",
+        "services/integration/src/application/diagnosis-catalog-release-service.test.ts",
+        "services/integration/src/application/diagnosis-catalog-release-service.ts",
+        "services/integration/src/database/clinical-note-correction.postgres.test.ts",
+        "services/integration/src/database/clinical-scribe-transcript.postgres.test.ts",
+        "services/integration/src/database/diagnosis-catalog-release-repository.pg.test.ts",
+        "services/integration/src/database/diagnosis-catalog-release-repository.ts",
+        "services/integration/src/domain/clinical-scribe-transcript.empty.test.ts",
+        "services/integration/src/domain/diagnosis-catalog-admission.test.ts",
+        "services/integration/src/domain/diagnosis-catalog-admission.ts",
+        "services/integration/src/domain/diagnosis-catalog-release.test.ts",
+        "services/integration/src/domain/diagnosis-catalog-release.ts",
+        "services/integration/src/domain/diagnosis-source-registry-2022.json",
+        "services/integration/src/domain/nhc-clinical-workbook.ts",
+        "services/integration/src/ports/diagnosis-catalog-release-repository.ts",
+        "services/integration/src/routes/diagnosis-catalog-formal.test.ts",
+        "services/integration/src/routes/diagnosis-catalog-releases.test.ts",
+        "services/integration/src/routes/diagnosis-catalog-releases.ts",
+        "services/integration/src/scripts/preview-nhc-2022-catalog.ts"
+      ],
+      "missing_registered_paths": [],
+      "root_cause": "Current source tree has business paths absent from frozen activated accepted-scope registry; fail-closed check working as designed. No guard weakened.",
+      "minimum_successor": "Build a governed accepted-scope successor inventory with exact original AP/VR/path byte witnesses, independent review and applicable acceptance before activation; preserve current registry and all old gates."
+    },
+    {
+      "pr": 9,
+      "source_sha": "582234739078fae0d9dfd27323f75067f390b95a",
+      "registry_path": ".agents/work-items/evidence/ACI-0353-accepted-scope-v2.json",
+      "registry_candidate": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "registry_business_paths": 876,
+      "actual_business_paths": 924,
+      "unregistered_paths": [
+        "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.test.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.tsx",
+        "apps/doctor-web/src/api/diagnosis-catalog-api.test.ts",
+        "apps/doctor-web/src/api/diagnosis-catalog-contract.ts",
+        "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+        "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.tsx",
+        "apps/doctor-web/src/clinical-note/clinic-note-api.test.ts",
+        "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.test.tsx",
+        "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.tsx",
+        "services/integration/migrations/0076_clinical_scribe_visit_segments.sql",
+        "services/integration/migrations/0079_scoped_diagnosis_catalog_staging.sql",
+        "services/integration/src/adapters/diagnosis-code-catalog/README.md",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-2022-preview.test.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-2022-preview.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-icd10-clinical-workbook.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-workbook.test-fixtures.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/source-use-receipt-file.test.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/source-use-receipt-file.ts",
+        "services/integration/src/adapters/medplum/medplum-clinical-catalog.test.ts",
+        "services/integration/src/adapters/scribe/openai-compatible-note-draft-generator.empty.test.ts",
+        "services/integration/src/application/clinical-record-catalog.test.ts",
+        "services/integration/src/application/diagnosis-catalog-formal-service.test.ts",
+        "services/integration/src/application/diagnosis-catalog-formal-service.ts",
+        "services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts",
+        "services/integration/src/application/diagnosis-catalog-release-service.test.ts",
+        "services/integration/src/application/diagnosis-catalog-release-service.ts",
+        "services/integration/src/database/clinical-note-correction.postgres.test.ts",
+        "services/integration/src/database/clinical-scribe-transcript.postgres.test.ts",
+        "services/integration/src/database/diagnosis-catalog-release-repository.pg.test.ts",
+        "services/integration/src/database/diagnosis-catalog-release-repository.ts",
+        "services/integration/src/domain/clinical-scribe-transcript.empty.test.ts",
+        "services/integration/src/domain/diagnosis-catalog-admission.test.ts",
+        "services/integration/src/domain/diagnosis-catalog-admission.ts",
+        "services/integration/src/domain/diagnosis-catalog-release.test.ts",
+        "services/integration/src/domain/diagnosis-catalog-release.ts",
+        "services/integration/src/domain/diagnosis-source-registry-2022.json",
+        "services/integration/src/domain/nhc-clinical-workbook.ts",
+        "services/integration/src/ports/diagnosis-catalog-release-repository.ts",
+        "services/integration/src/routes/diagnosis-catalog-formal.test.ts",
+        "services/integration/src/routes/diagnosis-catalog-releases.test.ts",
+        "services/integration/src/routes/diagnosis-catalog-releases.ts",
+        "services/integration/src/scripts/preview-nhc-2022-catalog.ts"
+      ],
+      "missing_registered_paths": [],
+      "root_cause": "Current source tree has business paths absent from frozen activated accepted-scope registry; fail-closed check working as designed. No guard weakened.",
+      "minimum_successor": "Build a governed accepted-scope successor inventory with exact original AP/VR/path byte witnesses, independent review and applicable acceptance before activation; preserve current registry and all old gates."
+    }
+  ],
+  "minimum_next": "Governed accepted-scope successor inventory with exact AP/VR/path witnesses and independent review; preserve original activated876 registry and safety gates. No extra tags are authorized by this execution."
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0377",
+  "correlation_id": "5900c0f0-433b-4007-aaaa-0d98e7aab692",
+  "causation_id": "128b1115-280a-4cab-b762-691751ade26c",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0377/owner-authorization.md",
+        "integrity_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "064bc5fe4388c2b47ad5fff607ba28f271368a03436e56d2f44468361d608fff"
+    }
+  },
+  "message_id": "12b4d885-c46b-4769-b999-04d522f2cae4",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["verification-release"],
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/ACI-0377-COORDINATION-AND-CLOSEOUT.md",
+      "integrity_sha256": "2f720d36a284e2e5455e3c4899bd0e06fd77790470633f1bfeadbe24033fc42b",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0377/checks.json",
+      "integrity_sha256": "d86214e2af5f1b5a1c7e1fde16d46b2159242edac3475852ef2efde3adfbe004",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0377-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0377-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "0373软件签收与原证据保管、多agent同步去重及0376增量复核移交；本治理后继待独立审核，CI前置未解禁。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0377-COORDINATION-AND-CLOSEOUT.md",
+      "integrity_sha256": "2f720d36a284e2e5455e3c4899bd0e06fd77790470633f1bfeadbe24033fc42b",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0377/checks.json",
+      "integrity_sha256": "d86214e2af5f1b5a1c7e1fde16d46b2159242edac3475852ef2efde3adfbe004",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["LocalGithubCloseoutAndDedup@ACI-0377"],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；原候选接受与同步/整合/临床/发布状态分离。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "原0373 exact与VR/raw/pin及owner授权一致，AP仅软件scope接受",
+      "原候选指定ref远端同SHA，治理后继仅allowlist且0业务，原VR/raw字节保管",
+      "本地/GitHub同工单+SHA+报告关联状态，0376只九refs/新CI增量核验不重复",
+      "真实CI与临床/许可/FHIR/发布未闭合如实记录，不伪造PASS"
+    ],
+    "blocked_by": [
+      "Governance independent review",
+      "0376 incremental review",
+      "Controlled accepted-scope and lawful CI original custody"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0377/checks.json",
+      "integrity_sha256": "d86214e2af5f1b5a1c7e1fde16d46b2159242edac3475852ef2efde3adfbe004",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0377-COORDINATION-AND-CLOSEOUT.md",
+      "integrity_sha256": "2f720d36a284e2e5455e3c4899bd0e06fd77790470633f1bfeadbe24033fc42b",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0377/owner-authorization.md",
+      "integrity_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a0e58627ddc3c5d3795d103fdbd9e32ffa8ef37c177d3e5871cbac744efd2e2b"
+}

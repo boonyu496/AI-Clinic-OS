@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0376",
+  "title": "九原freeze引用精确授权执行与CI复跑",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 / Issue6：按直接用户manifest绑定九原ref授权执行、原固定候选CI复跑及新私有工作簿CI缺口取证。",
+  "non_goals": [
+    "不推其他tag/main，不force/mirror/all/tags，不重造标签或改旧AP/VR/源码",
+    "不merge/deploy/临床批准/恢复已关闭Issue10调度器",
+    "不上传私人/未许可全文，不把本机自测或条件PASS冒充CI全绿"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0376.json",
+    ".agents/work-items/task-requests/ACI-0376.json",
+    ".agents/work-items/agent-outputs/ACI-0376.json",
+    ".agents/work-items/handoffs/ACI-0376.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0376/owner-authorization.json",
+    ".agents/work-items/evidence/ACI-0376/exact-manifest-preflight.json",
+    ".agents/work-items/evidence/ACI-0376/execution-checks.json",
+    ".agents/work-items/evidence/ACI-0376/push-result.json",
+    ".agents/work-items/evidence/ACI-0376/remote-readback.json",
+    ".agents/work-items/evidence/ACI-0376/ci-rerun-receipt.json",
+    ".agents/work-items/evidence/ACI-0376/new-governance-failure.json"
+  ],
+  "forbidden_actions": [
+    "不推其他tag/main，不force/mirror/all/tags，不重造标签或改旧AP/VR/源码",
+    "不merge/deploy/临床批准/恢复已关闭Issue10调度器",
+    "不上传私人/未许可全文，不把本机自测或条件PASS冒充CI全绿"
+  ],
+  "acceptance_criteria": [
+    "固定PR9 manifest与本机9原对象/type/peeled/远端缺席或同值一致，不创造或移动对象",
+    "仅指定非force九ref推送，ls-remote+API9/9逐项读回；其余8与旧tags保持",
+    "原固定候选受影响release CI复跑回读真实结果，下一未知tag依赖另行授权",
+    "新测试CI工作簿缺口与Pax条件PASS如实保留，不跳测试/不上传未许可全文，不自验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "museai@reviewer",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0376.json",
+    "integrity_sha256": "67b10e840a0f5e66d0a026bbdfa29ce7d6d29365bc0fb5ff2416c7bd106d0c82"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0376/owner-authorization.json",
+    "integrity_sha256": "0891685f6b98d5db322d64af71fc009f6f01b4b17299fff658cfa7638b0cf298"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0376.json",
+    "integrity_sha256": "2f1054cd979365981f25084734a79350f78fe249b59c43deec1a74a840cd2c13"
+  },
+  "integrity_sha256": "3c2b0d64ad41a834e42cbbdaae683faf16a6613e150011a94199832c1a866974"
+}

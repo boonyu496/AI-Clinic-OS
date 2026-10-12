@@ -182,3 +182,7 @@
 - 下一步路线图：[`NEXT-TASK-ROADMAP.md`](./NEXT-TASK-ROADMAP.md)
 - 环境与验证命令：[`.clinerules/02-environment-and-commands.md`](../../.clinerules/02-environment-and-commands.md)
 - 角色/工作项治理：[`.agents/README.md`](../../.agents/README.md)
+
+## 2026-10-12 owner补充：本地/GitHub多agent同步
+
+用户明确要求同时对齐本机Antigravity/Cursor/Copilot与GitHub Muse/Pax/Grok bot等协作进展。遵循已有单一本地在岗锁与主体分离；每次开工/交付按工单、完整SHA、报告ID关联两端，区分开发/复核/签收/同步/合并/部署，以增量回执去重。候选/证据变更必须新后继；远端bot仅潜在参与者，不自行新增权限。统一状态和待办见[ACI0377](./ACI-0377-COORDINATION-AND-CLOSEOUT.md)，远端执行入口沿用Issue6，不另建派工主线。
