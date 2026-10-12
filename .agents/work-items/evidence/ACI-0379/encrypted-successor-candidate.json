@@ -1,0 +1,181 @@
+{
+  "candidate": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+  "parent": "6afc4ce85e4afd03f4fdbd39a1f66423a5ae62eb",
+  "review_base": "d5602ac147d8fcd6692afc98da4363ba9f11718c",
+  "tree": "f9642160ea411e02083eeed5c37093c08805f81a",
+  "paths": 33,
+  "production_business_changes": 0,
+  "new_production_changes_vs_parent": 0,
+  "inherited_app_test_fixture_changes": 1,
+  "candidate_clean": true,
+  "bindings": [
+    {
+      "path": ".agents/private-test-fixtures/catalog-2022.enc",
+      "raw_sha256": "9780fabffcb0681f36078b160f28f0342434b074cac8e8e57665655bc5ea4940",
+      "git_blob": "7901f6f8a5ecb9f623a744cd1322fbfda7418358"
+    },
+    {
+      "path": ".agents/private-test-fixtures/catalog-2022.metadata.json",
+      "raw_sha256": "9364cc32c3268cd8027c47f04207beed1db57691311d4d5ddae156264025f83e",
+      "git_blob": "ac36b0937af7804d1e2e0226a554d95060eb1d10"
+    },
+    {
+      "path": ".agents/scripts/accepted-scope-successor.mjs",
+      "raw_sha256": "8698d724631673f1335fb8986ed9902b50159dfe73272ad2283fd83e8d9be75d",
+      "git_blob": "5ce5f32a3a4481d2c5793dd2988a50d3f5185c0c"
+    },
+    {
+      "path": ".agents/scripts/build-scope-repair-package.py",
+      "raw_sha256": "c922d880f877bc23d0c5bffaece6befcc0861ef42df4a6293f62df95401e74f4",
+      "git_blob": "a2fa111db8722b1d3da99b4ae7ceae2ecf1aa589"
+    },
+    {
+      "path": ".agents/scripts/catalog-ci-fixture.test.py",
+      "raw_sha256": "6bc72d07e5ce67f8c99f00388bc3382afb05ee6b97f4321da133829d5eee4c02",
+      "git_blob": "99dd5aa1cb962cb36cddf994ef1d85747e3902af"
+    },
+    {
+      "path": ".agents/scripts/catalog-encrypted-custody.mjs",
+      "raw_sha256": "1dfa74379ae679703412d3b0aaeb0be3ec126f7d7ec76f9806d3078b87972e9d",
+      "git_blob": "61cfceba847c158b77517bf9051f64c533fbec20"
+    },
+    {
+      "path": ".agents/scripts/catalog-encrypted-custody.test.mjs",
+      "raw_sha256": "b5f339bfe0181484fc45418515a7f23026d2d6f428bcdb369c7806a5bc242ab8",
+      "git_blob": "64a283b8db578f8d624b24076f2df8dca1c3db85"
+    },
+    {
+      "path": ".agents/scripts/prepare-catalog-ci-fixture.py",
+      "raw_sha256": "600fc41d3e083d8dd577318d7c470faced9ea4416af500730008e44638d9d556",
+      "git_blob": "0a725d6b71bce32eb356fe21f9adc6a7a0daaf5b"
+    },
+    {
+      "path": ".agents/scripts/scope-freeze-binding.mjs",
+      "raw_sha256": "990582ea6c4dc19b9fc4a37d4543f56f3d4783f1838a2b55232567b6ad7bebc0",
+      "git_blob": "e9469e121e49a7d451c6d581468330a1186208b4"
+    },
+    {
+      "path": ".agents/scripts/scope-freeze-binding.test.mjs",
+      "raw_sha256": "c730c8414d28b1a2ceb1ebd953c108bd4bd309c8a5a03fe69a1e2f2faa6d38eb",
+      "git_blob": "62213b218898c6b37586a0b9f6fbdaaaa9d5e22a"
+    },
+    {
+      "path": ".agents/work-items/ACI-0379.json",
+      "raw_sha256": "c147f4fa9e27e0cdf009f5453854a219dd9d5f1ad1a284c4b8d09e6bf13d7d94",
+      "git_blob": "0b22eab574b43cdc57605b1636b9339162b078cf"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0379.json",
+      "raw_sha256": "b25aa846c11e1a2365497ffbfc4ebaecb3d57af520c025a1646e22882ca83bf5",
+      "git_blob": "f542c871c6eb4176fec83dc129c1edc2168a66d4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/W00-historical-custody-receipt.json",
+      "raw_sha256": "c3d948a67beb652bb2f64c6382f3f24232416d3e3605779bc1f0d5721b6be77f",
+      "git_blob": "2ef398e569da851e143f18885a2f3ba125c225f6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/checks.json",
+      "raw_sha256": "08f2a49cbcd394ae9f82ee197607cbd0871a99dafc01297d6ff4921d04a31822",
+      "git_blob": "958337828edcc7194390b18f3b51df4d496fb2dc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-custody-configuration.json",
+      "raw_sha256": "d7fe68d107eabd50c286ba2c1874cb1d5c363071f2151ad124a19c0b5413c272",
+      "git_blob": "e8412a80a64b29e626de86b1a7696869a30b551a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-custody-local-checks.json",
+      "raw_sha256": "7fc50226822939adef37a9ddbbfde125009632ffd428aebdbb6f7de455540b3e",
+      "git_blob": "0c1ea479b81e5653144b181ee9b1a3586fe92e2c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-custody-tests.json",
+      "raw_sha256": "cfcfd1a154dad85f0fa38d73f3371fc0cfdcd550f88d377af459380e90666fb2",
+      "git_blob": "fc03f3c9acda2d38b1da0ed6fb1e4359d61b1678"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/historical-custody/agent-governance.yml",
+      "raw_sha256": "009df246eba6158d49c7a6eb421d9305b23b0045364f39ed5e15d81ef4d7f01b",
+      "git_blob": "12fc2945120fffdfb121f4debd1990b1cdbe5bde"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/implementation-tests.json",
+      "raw_sha256": "5fdd4b698c6d65cb1ace4ddee4289c4b4d3c85dc76a0ae34034124a785510c4b",
+      "git_blob": "e627cfd723558b06ad8e54695bed648a61dbb7e9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/owner-authorization.md",
+      "raw_sha256": "ef6ff42993d20b4abf05a889a848522febe11226b276fd95e1a0eaf1bf8cd327",
+      "git_blob": "2accae1e5722018d8c6863b4c68883079151ea1f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/owner-ci-custody-authorization.md",
+      "raw_sha256": "a15e039756283956fd2b3d0b7f880889b364caacb39662e6d35118b69799bd45",
+      "git_blob": "79f2cdef5a96adbe784c965060c4c829a3357b77"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/scope-repair-package.json",
+      "raw_sha256": "27cef7cd34b97ad88b13fbac3baa81527fccf2db48e7145e97abd04b9e2fdf8d",
+      "git_blob": "62b23f5f8e33aa4cc56495b61f4e1186a44634a3"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0379.md",
+      "raw_sha256": "7cf5394d15e103dc76f917c3457d6772ba53ddc107a52d44ba4ba158a4b29e34",
+      "git_blob": "efc9f7f6387baba28cfe8144f017f2bce5447592"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_sha256": "5b64921035e214c41e20f3006d0efbe707d81fdf6c8a41b326a6fdc72b25755f",
+      "git_blob": "3c115b8e7feedb829d0e17f7487e0097ce60fc0a"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0379.json",
+      "raw_sha256": "5e43edeb00368abea4e89d03500b0c4a291126a89bce34a57ea40bcdc67cc9d5",
+      "git_blob": "485463a561cda93abb43b88e7b02c05c79a16b7c"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_sha256": "6cb9bbd910a531709cd1567aa5d89e945e4dc2e0bce11ee4e3068937a40cbb40",
+      "git_blob": "ac12ad8645e8720ab02620bd8018aa49af569ea9"
+    },
+    {
+      "path": ".github/workflows/agent-governance.yml",
+      "raw_sha256": "98d555f29313e64c237655b09bf4dfd2ad230f614a19520b43b57695005b9eb1",
+      "git_blob": "e97c5861b2169c0d0b97060109fc5575a07e2e74"
+    },
+    {
+      "path": ".github/workflows/immutable-release.yml",
+      "raw_sha256": "ffa94f70dfe5b113c054d345d3e8cbe8e34869c9555d79a49b2db85980932915",
+      "git_blob": "6aa232a3dac608f5b376d56263e889c3683c7a28"
+    },
+    {
+      "path": "apps/doctor-web/src/App.test.tsx",
+      "raw_sha256": "eac77e6d8fdc10bb682b4cee59ee838c5fb4f7d7703c1bb2ad62350c6cf89d64",
+      "git_blob": "05750877a5fb9622b4ec56b713f184bca74d25db"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_sha256": "dac875e4cac953ed05f492c455ba032e11ffa15173976ae6ead21c36712e32e0",
+      "git_blob": "e4aa0a66a1fc57af56cd8ee1c934046f27f1f1a2"
+    },
+    {
+      "path": "docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
+      "raw_sha256": "c43ea80c76d2d6d48acb7a3ea302763dcaa194990dc746390613df7d457df190",
+      "git_blob": "c68fce54e6a3fd875849aac54aacbc378c8d6aa7"
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "raw_sha256": "15e50ebff62ea32ad98779995cd2010396aa885420a345b9435041aaa18b376b",
+      "git_blob": "aea288cf01d21bbe8d9352d37b23da4f57e187ec"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw_sha256": "14dd3f2f775e5ed9675fbb1037ea198291df5d63307bdcd410d59d51a35dd2d2",
+      "git_blob": "b821f607b9f45cf813dd0aafd162c5c7a1e8b778"
+    }
+  ],
+  "test_custody_authorized": true,
+  "software_acceptance": "PENDING_NON_IMPLEMENTER_AND_OWNER",
+  "go_live": "WITHHELD"
+}

@@ -1,0 +1,180 @@
+{
+  "candidate": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+  "checked_at": "2026-10-12T12:20:06.345611+00:00",
+  "runs": [
+    {
+      "id": 38247772630,
+      "name": "Immutable Release Gates",
+      "head_sha": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38247772630",
+      "jobs": [
+        {
+          "id": 114805904793,
+          "name": "immutable-release-gates",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run corepack enable",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test immutable release rejection paths",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test external acceptance custody with real POSIX ownership",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate versioned successor source evidence without activation",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Verify accepted inclusion and release entry wiring",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38247772672,
+      "name": "Agent Governance",
+      "head_sha": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38247772672",
+      "jobs": [
+        {
+          "id": 114805904536,
+          "name": "agent-governance",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable package manager",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirm package manager",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install locked dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate Agent governance schemas and policies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate controlled work items and independent evidence declarations",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test requirement coverage and evidence rejection cases",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require registered changes and truthful requirement states",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan first-party source for sensitive ordinary logs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate TLS, secret, port and recovery controls",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test pinned source custody rejection cases",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test encrypted original custody rejection cases",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare exact original in ephemeral test custody",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run repository verification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Remove ephemeral original after verification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "all_get": true,
+  "ci_green_claim": false
+}

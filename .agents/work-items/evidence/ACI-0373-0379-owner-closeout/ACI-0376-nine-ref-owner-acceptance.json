@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "OWNER-0376-REF-REPAIR-20261012",
+  "work_item_id": "ACI-0376",
+  "record_type": "OWNER_ACTION_SCOPE_ACCEPTANCE",
+  "accepted_at": "2026-10-12T15:21:37.523395+00:00",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "museai@reviewer",
+  "acceptance_granted": true,
+  "scope": "仅ACI0376授权九原freeze refs精确推送、真实CI复跑并如实移交新阻断的执行结果；无生产业务变更。",
+  "original_work_item_status_preserved": "AWAITING_VALIDATION (historical source record; this receipt closes the nine-ref action scope only)",
+  "source_manifest_commit": "582234739078fae0d9dfd27323f75067f390b95a",
+  "source_manifest_blob": "275ad6a28724384ae0fe9f205c762c90f70504c6",
+  "independent_report": {
+    "report_id": "Pax-review-5487383239",
+    "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/4#pullrequestreview-5487383239",
+    "commit_context": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+    "raw_uri": "repo://.agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0376-Pax-original-review-5487383239.md",
+    "sha256": "510a21daa8c5fbdf7741e4a1b608a92cc0275ada232b9a24f672750eb240cc6e",
+    "scope": "九引用9/9及CI真实失败与守卫合理性；不扩大为全部CI通过"
+  },
+  "owner_authorization_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0373-0379-owner-closeout/owner-authorization.md",
+    "sha256": "22751e9a37e850f7c0c588b202b621c9cab1544d987c06b869e489f66739f90a"
+  },
+  "refs": [
+    {
+      "ref": "refs/tags/freeze/aci-0344-remote-ci-preflight-20261009",
+      "expected_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "actual_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "result": "MATCH"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0345-controlled-remote-pr-ci-20261009",
+      "expected_sha": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+      "actual_sha": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+      "result": "MATCH"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0346-main-protection-preflight-20261009",
+      "expected_sha": "c9313f0cef1394d023114cbc4369843ea456fad8",
+      "actual_sha": "c9313f0cef1394d023114cbc4369843ea456fad8",
+      "result": "MATCH"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0347-w11-retention-20261009",
+      "expected_sha": "313c19b4a358838ad4567da3c26e7f874d397b49",
+      "actual_sha": "313c19b4a358838ad4567da3c26e7f874d397b49",
+      "result": "MATCH"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0348-scribe-successor-inventory-20261009",
+      "expected_sha": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+      "actual_sha": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+      "result": "MATCH"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0349-scribe-accepted-scope-20261009",
+      "expected_sha": "b7e8a583bc552709641ed50f90d343e42371e31f",
+      "actual_sha": "b7e8a583bc552709641ed50f90d343e42371e31f",
+      "result": "MATCH"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0350-complete-scope-activation-20261009",
+      "expected_sha": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "actual_sha": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "result": "MATCH"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0351-build-restore-test-successor-20261009",
+      "expected_sha": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+      "actual_sha": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+      "result": "MATCH"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0352-complete-test-successor-inventory-20261009",
+      "expected_sha": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "actual_sha": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "result": "MATCH"
+    }
+  ],
+  "excluded_scope": [
+    "全部CI绿",
+    "accepted-scope新注册表及激活",
+    "ACI0377/0378/0379独立复核",
+    "临床许可/资格/本人会签/真实FHIR/OIDC/P0现场",
+    "部署或生产就绪"
+  ],
+  "merge_performed": false,
+  "deployment_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "5ade7b811ccddefcd4217ada346b657e4a7ddc74d1d11bf023c3f19fd0ebe75c"
+}

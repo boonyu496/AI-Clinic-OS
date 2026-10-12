@@ -1,0 +1,82 @@
+{
+  "candidate": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+  "checked_at": "2026-10-12T12:21:04.168894+00:00",
+  "records": [
+    {
+      "run": 38247772630,
+      "job": 114805904793,
+      "name": "Immutable Release Gates",
+      "candidate": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+      "conclusion": "failure",
+      "raw_log_sha256": "9aa4f0eb49f9dcfd103dea0fef2cf7ee456b5dd21ccc4cd8ab591441fcc4ac5b",
+      "bytes": 91000,
+      "local_log_file": "release-current.log",
+      "checkouts": [
+        {
+          "commit": "3bf1f2d29a2e5ed9d1415709e438cd40b3315203",
+          "tree": "f9642160ea411e02083eeed5c37093c08805f81a",
+          "candidate_tree_matches": true
+        }
+      ],
+      "evidence_lines": [
+        "2026-10-12T12:15:05.9058977Z # tests 90",
+        "2026-10-12T12:15:05.9060678Z # pass 90",
+        "2026-10-12T12:15:05.9061518Z # fail 0",
+        "2026-10-12T12:15:05.9062992Z # skipped 0",
+        "2026-10-12T12:15:09.5474457Z # tests 39",
+        "2026-10-12T12:15:09.5475115Z # pass 39",
+        "2026-10-12T12:15:09.5475393Z # fail 0",
+        "2026-10-12T12:15:09.5476064Z # skipped 0",
+        "2026-10-12T12:15:11.9133457Z ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+        "2026-10-12T12:15:11.9194823Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run": 38247772672,
+      "job": 114805904536,
+      "name": "Agent Governance",
+      "candidate": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+      "conclusion": "success",
+      "raw_log_sha256": "7055b5b938987d3ded46e59fb7d1da68d268320bd33eb0f32e869e37cc3ffb45",
+      "bytes": 200073,
+      "local_log_file": "governance-current.log",
+      "checkouts": [
+        {
+          "commit": "3bf1f2d29a2e5ed9d1415709e438cd40b3315203",
+          "tree": "f9642160ea411e02083eeed5c37093c08805f81a",
+          "candidate_tree_matches": true
+        }
+      ],
+      "evidence_lines": [
+        "2026-10-12T12:15:07.2246863Z # tests 25",
+        "2026-10-12T12:15:07.2247841Z # pass 25",
+        "2026-10-12T12:15:07.2248349Z # fail 0",
+        "2026-10-12T12:15:07.2249316Z # skipped 0",
+        "2026-10-12T12:15:11.7787517Z # tests 8",
+        "2026-10-12T12:15:11.7788336Z # pass 8",
+        "2026-10-12T12:15:11.7788644Z # fail 0",
+        "2026-10-12T12:15:11.7789276Z # skipped 0",
+        "2026-10-12T12:15:11.8507220Z CATALOG_ENCRYPTED_CUSTODY=PASS operation=decrypt original_sha256=b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623 clinical_activation=false",
+        "2026-10-12T12:15:15.1136025Z # tests 25",
+        "2026-10-12T12:15:15.1136676Z # pass 25",
+        "2026-10-12T12:15:15.1136948Z # fail 0",
+        "2026-10-12T12:15:15.1137554Z # skipped 0",
+        "2026-10-12T12:15:41.3466829Z # tests 11",
+        "2026-10-12T12:15:41.3481496Z # pass 11",
+        "2026-10-12T12:15:41.3485955Z # fail 0",
+        "2026-10-12T12:15:41.3486856Z # skipped 0",
+        "2026-10-12T12:16:19.5230183Z packages/design-tokens test: # tests 4",
+        "2026-10-12T12:16:19.5254675Z packages/design-tokens test: # pass 4",
+        "2026-10-12T12:16:19.5257040Z packages/design-tokens test: # fail 0",
+        "2026-10-12T12:16:19.5286161Z packages/design-tokens test: # skipped 0",
+        "2026-10-12T12:16:20.1656195Z packages/prescription-safety test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m",
+        "2026-10-12T12:16:20.1696317Z packages/prescription-safety test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m50 passed\u001b[39m\u001b[22m\u001b[90m (50)\u001b[39m",
+        "2026-10-12T12:17:52.8820755Z services/integration test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m245 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m22 skipped\u001b[39m\u001b[90m (267)\u001b[39m",
+        "2026-10-12T12:17:52.8846399Z services/integration test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2099 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m136 skipped\u001b[39m\u001b[90m (2235)\u001b[39m",
+        "2026-10-12T12:19:17.4906404Z apps/doctor-web test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m72 passed\u001b[39m\u001b[22m\u001b[90m (72)\u001b[39m",
+        "2026-10-12T12:19:17.4907529Z apps/doctor-web test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m514 passed\u001b[39m\u001b[22m\u001b[90m (514)\u001b[39m"
+      ]
+    }
+  ],
+  "all_get": true
+}

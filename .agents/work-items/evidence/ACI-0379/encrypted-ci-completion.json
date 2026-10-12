@@ -1,0 +1,47 @@
+{
+  "updated_at": "2026-10-12T20:25:07+08:00",
+  "candidate": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+  "tree": "f9642160ea411e02083eeed5c37093c08805f81a",
+  "pr": "https://github.com/boonyu496/AI-Clinic-OS/pull/16",
+  "issue_comment": "https://github.com/boonyu496/AI-Clinic-OS/issues/6#issuecomment-6124215790",
+  "private_repo": true,
+  "dedicated_key_and_confirmation_configured": true,
+  "governance": "SUCCESS",
+  "governance_run": 38247772672,
+  "governance_log_sha256": "7055b5b938987d3ded46e59fb7d1da68d268320bd33eb0f32e869e37cc3ffb45",
+  "encrypted_control_tests": {
+    "pass": 8,
+    "skip": 0
+  },
+  "original_custody_tests": {
+    "pass": 7
+  },
+  "integration": {
+    "pass": 2099,
+    "external_environment_skip": 136
+  },
+  "doctor_web": {
+    "pass": 514,
+    "skip": 0
+  },
+  "fixed_safety": {
+    "pass": 50
+  },
+  "real_pg": {
+    "pass": 22,
+    "skip": 0,
+    "included_in_integration": true,
+    "evidence_lines": [
+      "2026-10-12T12:16:57.1917456Z services/integration test:  ✓ src/database/diagnosis-catalog-release-repository.pg.test.ts (11 tests) 11825ms",
+      "2026-10-12T12:17:05.5860754Z services/integration test:  ✓ src/database/diagnosis-material-draft-repository.pg.test.ts (11 tests) 223ms"
+    ]
+  },
+  "full_typecheck_build_verify": "PASS",
+  "checkout_candidate_tree_matches": true,
+  "release": "FAIL_SAME_SCOPE_UNKNOWN_BEHAVIOR_PATH",
+  "release_run": 38247772630,
+  "release_log_sha256": "9aa4f0eb49f9dcfd103dea0fef2cf7ee456b5dd21ccc4cd8ab591441fcc4ac5b",
+  "acceptance": "PENDING_NON_IMPLEMENTER_AND_OWNER",
+  "clinical_deploy": "WITHHELD",
+  "plaintext_key_or_workbook_uploaded": false
+}

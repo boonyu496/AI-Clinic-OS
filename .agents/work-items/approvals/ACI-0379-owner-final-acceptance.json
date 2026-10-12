@@ -1,0 +1,509 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-037901",
+  "work_item_id": "ACI-0379",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-12T15:37:08.734384+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0373-0379-owner-closeout/owner-authorization.md",
+    "integrity_sha256": "22751e9a37e850f7c0c588b202b621c9cab1544d987c06b869e489f66739f90a"
+  },
+  "owner_exact_confirmation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0379-owner-exact-confirmation.json",
+    "integrity_sha256": "c7d7825985b1cadcad15c4a7af5824395079df55b413cf6de29de9a83fba8050"
+  },
+  "accepted_candidate": {
+    "commit_sha": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+    "parent_sha": "6afc4ce85e4afd03f4fdbd39a1f66423a5ae62eb",
+    "review_base_sha": "d5602ac147d8fcd6692afc98da4363ba9f11718c",
+    "tree_sha": "f9642160ea411e02083eeed5c37093c08805f81a",
+    "validation_report": "VR-037901"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0379-VR-037901.json",
+      "integrity_sha256": "c5363a22b6e4deeba7419f255e11d51737342d78fd4aec92159a0315b8b5fb2a"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0379-VR-037901.md",
+      "integrity_sha256": "78276c648d40eee17bff0ec6946fad94c03807f6084e205a005ac0d8c43a804a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+      "integrity_sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0379-owner-acceptance-check.json",
+      "integrity_sha256": "5b2c9d014f7d1d77b09be44e15e2a38349ad88a360673c4e40f1814aa1223439"
+    }
+  ],
+  "acceptance_scope": "ACI0379相对d5602ac的33路径CI测试环境/固定密文保管/严格0373无tag适配/不弱化测试fixture软件；另接受50累计路径字节见证作为盘点证据。不是50路径新的行为/临床接受，不提升0377/0378整项状态。",
+  "accepted_path_bindings": [
+    {
+      "path": ".agents/private-test-fixtures/catalog-2022.enc",
+      "integrity_sha256": "9780fabffcb0681f36078b160f28f0342434b074cac8e8e57665655bc5ea4940"
+    },
+    {
+      "path": ".agents/private-test-fixtures/catalog-2022.metadata.json",
+      "integrity_sha256": "9364cc32c3268cd8027c47f04207beed1db57691311d4d5ddae156264025f83e"
+    },
+    {
+      "path": ".agents/scripts/accepted-scope-successor.mjs",
+      "integrity_sha256": "8698d724631673f1335fb8986ed9902b50159dfe73272ad2283fd83e8d9be75d"
+    },
+    {
+      "path": ".agents/scripts/build-scope-repair-package.py",
+      "integrity_sha256": "c922d880f877bc23d0c5bffaece6befcc0861ef42df4a6293f62df95401e74f4"
+    },
+    {
+      "path": ".agents/scripts/catalog-ci-fixture.test.py",
+      "integrity_sha256": "6bc72d07e5ce67f8c99f00388bc3382afb05ee6b97f4321da133829d5eee4c02"
+    },
+    {
+      "path": ".agents/scripts/catalog-encrypted-custody.mjs",
+      "integrity_sha256": "1dfa74379ae679703412d3b0aaeb0be3ec126f7d7ec76f9806d3078b87972e9d"
+    },
+    {
+      "path": ".agents/scripts/catalog-encrypted-custody.test.mjs",
+      "integrity_sha256": "b5f339bfe0181484fc45418515a7f23026d2d6f428bcdb369c7806a5bc242ab8"
+    },
+    {
+      "path": ".agents/scripts/prepare-catalog-ci-fixture.py",
+      "integrity_sha256": "600fc41d3e083d8dd577318d7c470faced9ea4416af500730008e44638d9d556"
+    },
+    {
+      "path": ".agents/scripts/scope-freeze-binding.mjs",
+      "integrity_sha256": "990582ea6c4dc19b9fc4a37d4543f56f3d4783f1838a2b55232567b6ad7bebc0"
+    },
+    {
+      "path": ".agents/scripts/scope-freeze-binding.test.mjs",
+      "integrity_sha256": "c730c8414d28b1a2ceb1ebd953c108bd4bd309c8a5a03fe69a1e2f2faa6d38eb"
+    },
+    {
+      "path": ".agents/work-items/ACI-0379.json",
+      "integrity_sha256": "c147f4fa9e27e0cdf009f5453854a219dd9d5f1ad1a284c4b8d09e6bf13d7d94"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0379.json",
+      "integrity_sha256": "b25aa846c11e1a2365497ffbfc4ebaecb3d57af520c025a1646e22882ca83bf5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/W00-historical-custody-receipt.json",
+      "integrity_sha256": "c3d948a67beb652bb2f64c6382f3f24232416d3e3605779bc1f0d5721b6be77f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/checks.json",
+      "integrity_sha256": "08f2a49cbcd394ae9f82ee197607cbd0871a99dafc01297d6ff4921d04a31822"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-custody-configuration.json",
+      "integrity_sha256": "d7fe68d107eabd50c286ba2c1874cb1d5c363071f2151ad124a19c0b5413c272"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-custody-local-checks.json",
+      "integrity_sha256": "7fc50226822939adef37a9ddbbfde125009632ffd428aebdbb6f7de455540b3e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-custody-tests.json",
+      "integrity_sha256": "cfcfd1a154dad85f0fa38d73f3371fc0cfdcd550f88d377af459380e90666fb2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/historical-custody/agent-governance.yml",
+      "integrity_sha256": "009df246eba6158d49c7a6eb421d9305b23b0045364f39ed5e15d81ef4d7f01b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/implementation-tests.json",
+      "integrity_sha256": "5fdd4b698c6d65cb1ace4ddee4289c4b4d3c85dc76a0ae34034124a785510c4b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/owner-authorization.md",
+      "integrity_sha256": "ef6ff42993d20b4abf05a889a848522febe11226b276fd95e1a0eaf1bf8cd327"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/owner-ci-custody-authorization.md",
+      "integrity_sha256": "a15e039756283956fd2b3d0b7f880889b364caacb39662e6d35118b69799bd45"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/scope-repair-package.json",
+      "integrity_sha256": "27cef7cd34b97ad88b13fbac3baa81527fccf2db48e7145e97abd04b9e2fdf8d"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0379.md",
+      "integrity_sha256": "7cf5394d15e103dc76f917c3457d6772ba53ddc107a52d44ba4ba158a4b29e34"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "integrity_sha256": "5b64921035e214c41e20f3006d0efbe707d81fdf6c8a41b326a6fdc72b25755f"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0379.json",
+      "integrity_sha256": "5e43edeb00368abea4e89d03500b0c4a291126a89bce34a57ea40bcdc67cc9d5"
+    },
+    {
+      "path": ".gitattributes",
+      "integrity_sha256": "6cb9bbd910a531709cd1567aa5d89e945e4dc2e0bce11ee4e3068937a40cbb40"
+    },
+    {
+      "path": ".github/workflows/agent-governance.yml",
+      "integrity_sha256": "98d555f29313e64c237655b09bf4dfd2ad230f614a19520b43b57695005b9eb1"
+    },
+    {
+      "path": ".github/workflows/immutable-release.yml",
+      "integrity_sha256": "ffa94f70dfe5b113c054d345d3e8cbe8e34869c9555d79a49b2db85980932915"
+    },
+    {
+      "path": "apps/doctor-web/src/App.test.tsx",
+      "integrity_sha256": "eac77e6d8fdc10bb682b4cee59ee838c5fb4f7d7703c1bb2ad62350c6cf89d64"
+    },
+    {
+      "path": "docs/README.md",
+      "integrity_sha256": "dac875e4cac953ed05f492c455ba032e11ffa15173976ae6ead21c36712e32e0"
+    },
+    {
+      "path": "docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
+      "integrity_sha256": "c43ea80c76d2d6d48acb7a3ea302763dcaa194990dc746390613df7d457df190"
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "integrity_sha256": "15e50ebff62ea32ad98779995cd2010396aa885420a345b9435041aaa18b376b"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "integrity_sha256": "14dd3f2f775e5ed9675fbb1037ea198291df5d63307bdcd410d59d51a35dd2d2"
+    }
+  ],
+  "accepted_byte_witness_paths": [
+    {
+      "path": "apps/doctor-web/package.json",
+      "sha256": "43d1bd8c5331ea3f3b4d21b4f301687593f526cb4f5e96bcc7e1437cebe8d6a3",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
+      "sha256": "daac1f87b2f7847cf3d8dee6cb0a97007dfd87f8ee1d6195f57c6743e93e8377",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "sha256": "e0454522937461cff5b8721cd71750cde66b4d2b2bb585ba9c02be188e0fd32d",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "sha256": "e2bd492bfb0f752143f7015898244bff3ef5ed8818b4b4ad1ca9c9c900a4b265",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+      "sha256": "1748c86c9bf6e1b87a0898b3042027afc2029c8e625af98fb7460a070e0ed690",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+      "sha256": "253614b0ce1674ff7a847110bbd59d2b128533a34a80ea134e6d2bf4ff25a021",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.tsx",
+      "sha256": "1adc2226baf6a72da14bd1b79aa3ae80d5de8944336764e19ca005807d9a93aa",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-note/clinic-note-api.test.ts",
+      "sha256": "06f9cb16bc9bc494af0310beaecc6bb1d8c615553c5e15ec55e788b56d725cb0",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+      "sha256": "36236addd794b3b5fbdfec5ccb54fe0f8f818b15f89e4fcef35e3b27c5f386f1",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+      "sha256": "80e8352452e15c7db32088be95845eebfe78fc651ae20514ee591a847e5753ce",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+      "sha256": "26186d33164caa1f47d1f3087d366dbfb45021d61c644c2deef6433daa9721f9",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+      "sha256": "28d0566506c320d8450f85a12d09e3fd3eb2b23df084eb484bd457c756de975c",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+      "sha256": "7b2ecb47d3f889d51f3909c7fe66d0adb0c28414adc2baa5c748355296dd0428",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+      "sha256": "31f4547ed9cdd979665ebaefb6ac7688f9a2d8f2f0c88ccae6e29b9b70aba28a",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+      "sha256": "a891415e0435c260fea724b884f25b64348ea8961a6a7132b6cd48b2900a8249",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+      "sha256": "431dfcaaf8d8b5209b73fcae2692e957922995f890ecbcff84acc0cb6ea92b75",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "a18390ea6b708b6b0877236bc2561cf08aca33b9c8906288ca6821c8ac1f2d78",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/migrations/0076_clinical_scribe_visit_segments.sql",
+      "sha256": "c2f841845ca380699475b539755b8eda489c775f2a3e7ed9cad30b4d27b4461d",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-clinical-scribe-repository.ts",
+      "sha256": "aaebbff7d9e2e2d9a705245eb64158c167d7845441395ba05e015686ebeeea41",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/adapters/diagnosis-code-catalog/README.md",
+      "sha256": "6702a334b4a3420cd2c1523d48ccf2ea60e7a6cfe8a7df30e01b5a9095da0c42",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts",
+      "sha256": "6c31ea531388894a0bf5dda7bc53ae9b710e68fce59f740f74cc12f2cf6a4a5f",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.ts",
+      "sha256": "88d684d40d89a82e2a44224906fdc3ed163ed4432e28353910ac4147c7087c7c",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/adapters/medplum/medplum-clinical-catalog.test.ts",
+      "sha256": "d28e67a3324fca185bc10d93c0fbeffc59182040828176a3c1445973bad126d6",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "sha256": "a381f25729ac4c7fc0373e8117ac4fed767e0e1a45822b64f7f94456681b6cb2",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/application/clinical-record-application-service.ts",
+      "sha256": "e1df261594d589280d4dda021933922f9a207660d7cab1e9d4be8d2caf8aafaa",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-application-service.test.ts",
+      "sha256": "08a27ae1a6803ce57d11bd354bd947972adaf09c1a5cc15f03e318b32d2d58a5",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-application-service.ts",
+      "sha256": "e0efc5d953005820ae7269efda860f5542722d5cb8e282d80ba36bb848a07cff",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+      "sha256": "65982c7bd8776f36ffb4924eb5484ba82c50f6b3eb9e36003cb3ae7dc7db9816",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-capture-coordinator.test.ts",
+      "sha256": "2070bb3627967edabb862c4fb7408001ebd50b89d9c471295d79ed8053ad9702",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts",
+      "sha256": "6800bd69fb28cd78e74039b94a52602b726d620ac69b9f99fed498e386f7aaba",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/application/diagnosis-catalog-release-service.ts",
+      "sha256": "801913011fa6b40853be6b501ea31daeccfda03a17083412d0fd9661d10b1e83",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/database/clinical-note-correction.postgres.test.ts",
+      "sha256": "2107bb352323188da29a2abf4a4250f86b580aa69a73837c052a62bd559200f4",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+      "sha256": "ba310ac9e2dd38890fc771aa95fe3a6a0ba2c3b38b5198d785ba53f88e192e3b",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-repository.ts",
+      "sha256": "8f01ad4328afadc8bd918b4ed1a4e4fa65cd903ce836a3d13c2ef8052444e0cb",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-retention.postgres.test.ts",
+      "sha256": "f3eb6334fc879ecbf1188962bfbbb17f6ea2d058f8a87c8b0cf8c995e457bc4e",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/database/diagnosis-catalog-release-repository.pg.test.ts",
+      "sha256": "7b8c54419d3c1b3662cc1f4986376e6996dbfd7262917d3fe35f433003cb794a",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/database/diagnosis-catalog-release-repository.ts",
+      "sha256": "032c6ead826300d9dcf05e492bb61cea78168313ab81605a549f27ae9f47d6f1",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/database/encounter-note-repository.ts",
+      "sha256": "3d11fc487c015f2de0b0fe3da4b281443b38ef481a780c09f69a8463e57aef24",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-history.ts",
+      "sha256": "99c4f004c2190407ac52e8d3bf9a6f5ad8e6301cc22426d34a6194c5fa7fc557",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-note.ts",
+      "sha256": "4ed5ede23f73c29c0787884a2b392ad6ae82a1dd85bb6eec3c665d50d4ab4c2e",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/domain/diagnosis-catalog-admission.test.ts",
+      "sha256": "acad21996fba64370bac58016602feef6aad45f0bce8baaee47fa80d98c16deb",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/domain/diagnosis-catalog-admission.ts",
+      "sha256": "0eb279766cc4b33f52651dce6ff97efa1f71014db5eceb5239585f5c836bafcb",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+      "sha256": "c2c12a680abf474b39e18f6dbdc4e6a50ef63282d7e5be348295e08f3c2d0971",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-scribe-repository.ts",
+      "sha256": "7d0d0e888396a4f30e6ca6f7d29acca9a3286af1cf352f3f0f8847bb8ad879fc",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/ports/diagnosis-catalog-release-repository.ts",
+      "sha256": "df08c437d63c6298cd2be9a790d9aeb581b869b747f1a4c50bbfda157fa0d31a",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-notes.ts",
+      "sha256": "ea30478a03ea0ac8c4398e61b4f4d14ed8763dcc9b4c6ead4b5d7d8bd6b783d7",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-records.ts",
+      "sha256": "68c0ea631d39e69883653fefa40549d4cf5a48245377a091f4a813bbf1600e10",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-scribe.test.ts",
+      "sha256": "55f1eefb3dcde175222c1322f945807d922d635abf03c007a28e2c01f2471554",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-scribe.ts",
+      "sha256": "099d509015fff8f2d1fcf3aab76568e1c6b4752e9ba63158a621112e0e876a2b",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    },
+    {
+      "path": "services/integration/src/routes/diagnosis-catalog-releases.ts",
+      "sha256": "73db67a970cf43bcd5f853f3f1e8ec09b1f696c12e25a6485d7a8c0db259359a",
+      "byte_witness": "CONFIRMED",
+      "behaviour_acceptance": "NOT_GRANTED_BY_THIS_AP"
+    }
+  ],
+  "remaining_gates": [
+    "50历史路径行为/接受映射的适用独立复核与owner凭据",
+    "AP030501原占位hash追加校正；旧文件保留",
+    "新scope注册表自身独立复核/签收及受控激活",
+    "Release SCOPE_UNKNOWN_BEHAVIOR_PATH",
+    "0374初审返修/0375原CI条件及0377/0378独立全项收口",
+    "真实FHIR/OIDC/ERP/P0现场、许可/现行资格/医师会签/发布"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "软件范围接受；范围注册/整合/发布门禁未闭合。"
+  },
+  "merge_authorized": true,
+  "push_authorized": true,
+  "deployment_authorized": false,
+  "activation_authorized": false,
+  "clinical_activation_authorized": false,
+  "go_live": "WITHHELD",
+  "merge_conditions": [
+    "All applicable independent review and CI/scope gates must pass",
+    "No production/clinical activation or deployment"
+  ],
+  "integrity_sha256": "648d4a6ef1ede54b647778f84a2e6f901a813fa7d89d116a1e2eebd099d5e2f6"
+}
