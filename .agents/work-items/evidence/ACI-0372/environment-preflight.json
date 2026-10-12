@@ -1,0 +1,22 @@
+{
+  "classification": "READ_ONLY_LOCAL_ENVIRONMENT_PREFLIGHT",
+  "docker_api": "UNAVAILABLE",
+  "error_code": "DOCKER_DESKTOP_LINUX_PIPE_MISSING",
+  "inspected_loopback_ports": [
+    8103,
+    55432,
+    55433,
+    56379,
+    8443
+  ],
+  "listeners_observed": 0,
+  "local_env_integration_lab": "NOT_FOUND",
+  "shared_env": "NOT_FOUND",
+  "medplum_ready": "NOT_VERIFIED",
+  "credentials": "NOT_CONFIGURED_IN_INSPECTED_FILES",
+  "cloud_runtime": "NOT_AUDITED_OR_TOUCHED",
+  "runtime_started": false,
+  "database_connected": false,
+  "patient_or_fhir_written": false,
+  "action_required": "Choose an authorized isolated test environment; restore Docker externally if using local existing lab; inventory exact project/volume/ports and backups before starting anything."
+}

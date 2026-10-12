@@ -222,7 +222,7 @@ export function EncounterDiagnosisPanel({
         : diagnosisUnavailableReason(medicalProfile);
 
   return (
-    <div className="v4-dx-inline" id="visit-section-diagnosis">
+    <div className="v4-dx-inline clinic-diagnosis" id="visit-section-diagnosis">
       {medicalProfile?.unconfiguredBanner && profileReady ? (
         <p className="clinic-admin-notice" role="status">
           {medicalProfile.unconfiguredBanner}
@@ -333,7 +333,7 @@ export function EncounterDiagnosisPanel({
               : isCustom && canConfirm
                 ? `${customDisplay.trim()} (${customCode.trim()})`
                 : selected
-                  ? `${selected.display} (${selected.code})`
+                  ? `签署确认 · ${selected.display} (${selected.code})`
                   : "请先选择诊断"}
           </strong>
         </button>

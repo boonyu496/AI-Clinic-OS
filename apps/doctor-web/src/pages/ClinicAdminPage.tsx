@@ -13,6 +13,7 @@ import {
   type WorkspaceCapabilityScopeReadResult,
 } from "../api/clinic-api";
 import { clinicRoleLabel, errorMessage } from "../workspace/ui-helpers";
+import { DiagnosisMaterialDraftPanel } from "../workspace/DiagnosisMaterialDraftPanel";
 
 export function ClinicAdminPage() {
   const [profileState, setProfileState] = useState<
@@ -244,13 +245,14 @@ export function ClinicAdminPage() {
       </section>
 
       <DrugErpMappingPanel />
+      <DiagnosisMaterialDraftPanel />
 
       <ScribeRuntimePanel />
 
       <OpsDevicesPanel allowWrite />
 
       <p className="clinic-admin-page__notice">
-        除设备角色到通用打印/HID
+        除目录资料草稿收集、设备角色到通用打印/HID
         通道的映射、境内转写密钥代管与诊所医生确认的告知全文登记外，此页面不提供人员创建、邀请、角色管理、资格修改、诊所资料写入或能力范围写入。系统不会代写患者告知全文，也不会把密钥回显到页面。
       </p>
     </section>

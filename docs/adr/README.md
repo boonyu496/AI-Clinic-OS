@@ -30,3 +30,5 @@
 
 ## 迁移、回滚与验证证据
 ```
+
+[ADR-049账号材料草稿](ADR-049-DIAGNOSIS-MATERIAL-DRAFT-INTAKE.md)：DRAFT，Integration工作层、作用域/审计/幂等，草稿不产生批准。

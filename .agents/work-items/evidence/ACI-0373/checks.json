@@ -1,0 +1,48 @@
+{
+  "implementation_principal": "codex@host",
+  "evidence_level": "SELF_TESTED_ACCOUNT_DRAFT_AND_VISUAL_UI",
+  "unit_http_tests": 443,
+  "real_pg_tests": 22,
+  "total_unique_tests": 465,
+  "test_files": 33,
+  "new_tests": 46,
+  "regressions": 419,
+  "skipped": 0,
+  "backend_typecheck": "PASS",
+  "frontend_typecheck": "PASS",
+  "changed_ts_lint": "PASS",
+  "source_lint": "PASS_WITH_EXISTING_FROZEN_BASELINE",
+  "real_pg_material_tests": 11,
+  "existing_catalog_pg_tests": 11,
+  "browser_material_boundary": "Real PG + actual buildApp with synthetic principal",
+  "browser_clinical_boundary": "Mock HTTP, no real FHIR",
+  "browser_runtime_errors": 0,
+  "fonts": [
+    {
+      "id": "standard",
+      "factor": 1
+    },
+    {
+      "id": "large",
+      "factor": 1.1875
+    },
+    {
+      "id": "extra-large",
+      "factor": 1.375
+    }
+  ],
+  "viewports": [
+    "1440x1100",
+    "1280x900",
+    "390x844"
+  ],
+  "doctor_blank_gap_px": 8,
+  "clinical_source_or_qualification_approval_generated": false,
+  "materials_state": "DRAFT_ONLY",
+  "medical_rule_changes": false,
+  "actual_runtime_configuration_changed": false,
+  "actual_material_or_patient_written": false,
+  "whole_w04": "PARTIAL",
+  "go_live": "WITHHELD",
+  "independent_review": false
+}

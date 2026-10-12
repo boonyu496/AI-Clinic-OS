@@ -1,0 +1,3 @@
+services/integration tsc --noEmit PASS
+apps/doctor-web tsc --noEmit PASS
+apps/doctor-web eslint 7 catalog paths PASS

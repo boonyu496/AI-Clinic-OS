@@ -1,0 +1,247 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0373",
+  "correlation_id": "4c4d4cb2-b8cc-4156-8a30-256bcb1d12d9",
+  "causation_id": "d3d87395-1d9f-4b9d-b533-0486834bc0cb",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0373/owner-authorization.md",
+        "integrity_sha256": "7a64446ce1a2def33328da9f6c435413a3cfd71c5bdf3c06b71f2c5fe38f3d79",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "78358f1d6a51d4cbde281d3c092100f7b67dd824bdec73a400c11c02666d783c"
+    }
+  },
+  "message_id": "61cc6fda-5bf7-4cbe-ad84-5bd56560c50b",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["orchestrator"],
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/ACI-0373-MATERIAL-DRAFTS-AND-UI.md",
+      "integrity_sha256": "53ff2f53b03b6a85e87dff2a97c11e9225c7859b3596ff80accc3cfbba229ad9",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/tests.txt",
+      "integrity_sha256": "fa6d47f88887151b4b3dc2c05caa64c699449ec9c13d685e0fba105ce255db31",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/pg-tests.txt",
+      "integrity_sha256": "08e9ea7e7486f4c372b875e5cbadb46efec490399832cb7ca2139bb7a18137f6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/typecheck.txt",
+      "integrity_sha256": "953411ef33962ca2c01d39bfcbaa5e4b7b54c1c407e42eb5b88e42c947be852a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/source-lint.txt",
+      "integrity_sha256": "af6f252451d08e74d7272dc20b6ba0854ac83333baf33757ec29da7ebf89ac94",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/before-after-browser.json",
+      "integrity_sha256": "52a4962436a33f3d102f5485f923833eec92c697e3fe19cb466d3227974da936",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/checks.json",
+      "integrity_sha256": "7584169e3faf187aeb7d7348d16598ae5b1d77ada84e911256e2f22af0aba762",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/material-receipt.json",
+      "integrity_sha256": "b48d2e4cda3d36791d582f5c84f257237df4ff98e4396719dccaa39c1451ade5",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/design-scope.json",
+      "integrity_sha256": "33c14de09515a71fd9d0c7815736bf92fb89e5e2ab44c6fa96e68b8b3759f717",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/pg-identity.json",
+      "integrity_sha256": "1fe1e3230ebb9296591d1eecfa9a421f8f44a8f44b9de1aa1188d3796a7537c7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/pg-stop.txt",
+      "integrity_sha256": "8542aa35c9606e1053b8e85a844489d01b6a195349424d7d3352e00aea3373a8",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0373-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0373-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "账户材料DRAFT持久化/审计/权限/原键恢复与诊断视觉切片已自测465/0skip含22私PG，材料实际PG/buildApp合成身份浏览器与三字号PASS；不解禁临床，累积候选待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0373-MATERIAL-DRAFTS-AND-UI.md",
+      "integrity_sha256": "53ff2f53b03b6a85e87dff2a97c11e9225c7859b3596ff80accc3cfbba229ad9",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/tests.txt",
+      "integrity_sha256": "fa6d47f88887151b4b3dc2c05caa64c699449ec9c13d685e0fba105ce255db31",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/pg-tests.txt",
+      "integrity_sha256": "08e9ea7e7486f4c372b875e5cbadb46efec490399832cb7ca2139bb7a18137f6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/typecheck.txt",
+      "integrity_sha256": "953411ef33962ca2c01d39bfcbaa5e4b7b54c1c407e42eb5b88e42c947be852a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/source-lint.txt",
+      "integrity_sha256": "af6f252451d08e74d7272dc20b6ba0854ac83333baf33757ec29da7ebf89ac94",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/before-after-browser.json",
+      "integrity_sha256": "52a4962436a33f3d102f5485f923833eec92c697e3fe19cb466d3227974da936",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/checks.json",
+      "integrity_sha256": "7584169e3faf187aeb7d7348d16598ae5b1d77ada84e911256e2f22af0aba762",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/material-receipt.json",
+      "integrity_sha256": "b48d2e4cda3d36791d582f5c84f257237df4ff98e4396719dccaa39c1451ade5",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/design-scope.json",
+      "integrity_sha256": "33c14de09515a71fd9d0c7815736bf92fb89e5e2ab44c6fa96e68b8b3759f717",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/pg-identity.json",
+      "integrity_sha256": "1fe1e3230ebb9296591d1eecfa9a421f8f44a8f44b9de1aa1188d3796a7537c7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/pg-stop.txt",
+      "integrity_sha256": "8542aa35c9606e1053b8e85a844489d01b6a195349424d7d3352e00aea3373a8",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["AccountBoundDiagnosisMaterialDraft@ACI-0373"],
+  "risk_and_fallback": "IMPLEMENTED/TESTED，仅草稿工作层；实际角色/可信会签/用途/临床FHIR/发布未验，GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "Doc只读原件保全/私人收据，复选框与可信本人确认缺证不提升",
+      "材料DRAFT_ONLY、服务端actor/scope/source pin，医师说明须当前有效PHYSICIAN/PractitionerRole；护士跨域/伪造actor/status拒绝",
+      "真正PG持久化与append-only审计/幂等/unknown回读和失败关闭；无APPROVED或临床写入消费者",
+      "真实账户路径接入医生目录资料及诊所设置，API缺失/无权/错误显式，不出现假的提交成功；未知结果保留原键",
+      "沿用Clinic Calm/tokens/shared UI、before/after实际截图、桌面/手机与三档字号/键盘/状态/原签署恢复回归通过",
+      "新exact候选独立复核/owner另行；材料提交不替代真实审核或0372门禁"
+    ],
+    "blocked_by": [
+      "Independent preparation review",
+      "Current clinic qualification/exact physician cosign/source-use approval",
+      "Authorized isolated real Medplum/PG environment"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/checks.json",
+      "integrity_sha256": "7584169e3faf187aeb7d7348d16598ae5b1d77ada84e911256e2f22af0aba762",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0373-MATERIAL-DRAFTS-AND-UI.md",
+      "integrity_sha256": "53ff2f53b03b6a85e87dff2a97c11e9225c7859b3596ff80accc3cfbba229ad9",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/owner-authorization.md",
+      "integrity_sha256": "7a64446ce1a2def33328da9f6c435413a3cfd71c5bdf3c06b71f2c5fe38f3d79",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "2c8b9e85ef90a8f93f90796747a1efc5d7324b1df1ff72e27e18fb6f8bbd4a53"
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "gate": "STOP_NO_WRITE",
+  "cases": [
+    {
+      "id": "DX-FHIR-01",
+      "trigger": "approved exact scope and clinician actively confirms selected official row",
+      "expect": "One real Condition with exact Patient/Encounter/asserter, Coding.version and selection provenance; audited exact readback"
+    },
+    {
+      "id": "DX-FHIR-02",
+      "trigger": "Same original key replay after success",
+      "expect": "Same Condition id/version; no second clinical write; read audit exists"
+    },
+    {
+      "id": "DX-FHIR-03",
+      "trigger": "timeout-after-success or success audit fails",
+      "expect": "Original intent unknown; original-key reconciliation only; no auto new-key retry"
+    },
+    {
+      "id": "DX-FHIR-04",
+      "trigger": "Missing/expired/withdrawn source-use or physician cosign at first/second admission",
+      "expect": "No FHIR write; deterministic failure/FAILED or audited unknown as current contract requires"
+    },
+    {
+      "id": "DX-FHIR-05",
+      "trigger": "wrong same-clinic PractitionerRole, nurse, other tenant/clinic, profile or release drift",
+      "expect": "No authorization; no cross-scope read/write; current exact-role binding retained"
+    },
+    {
+      "id": "DX-FHIR-06",
+      "trigger": "altered Condition coding version/selection/row/display on readback",
+      "expect": "Unverified; original operation and key retained, no success label"
+    },
+    {
+      "id": "DX-FHIR-07",
+      "trigger": "refresh/relogin/patient switch and old async response in real workspace",
+      "expect": "No stale selection, no old visit mutation, explicit human selection/confirmation"
+    }
+  ],
+  "required_artifact_chain": [
+    "RUN_ID and exact source/tree",
+    "isolated runtime/image hashes and migrations/config nonsecret version",
+    "scoped release/source/preview/profile/use/cosign pins",
+    "synthetic Patient/Encounter/PractitionerRole protected refs",
+    "original key fingerprint and intent ids",
+    "Condition id/version/coding/selection protected readback refs",
+    "append-only access/write audit refs",
+    "desktop/mobile browser receipts",
+    "targeted cluster/browser stop and preserved audit schemas"
+  ],
+  "real_patient_data_allowed": false
+}

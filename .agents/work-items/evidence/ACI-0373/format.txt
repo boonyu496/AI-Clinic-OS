@@ -1,0 +1,7 @@
+Checking formatting...
+[warn] apps/doctor-web/src/workspace/DiagnosisMaterialDraftPanel.test.tsx
+[warn] packages/ui/src/styles.css
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.
+Checking formatting...
+All matched files use Prettier code style!
+

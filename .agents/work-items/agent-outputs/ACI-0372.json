@@ -1,0 +1,222 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0372",
+  "correlation_id": "1a9916a6-30e5-4115-b7ba-010ecabd1630",
+  "causation_id": "6525caa7-8ad3-4a66-b98b-b9d33a51f92f",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0372/owner-authorization.md",
+        "integrity_sha256": "8612659e753f0761c6328275dcd641ab28765f143d56bb5b87b05ec1ef90441d",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "0b9082b58bac298a998b29693b887cb1b97d0242b177a954a9528463a72fd12b"
+    }
+  },
+  "message_id": "8e88d08c-0743-4f64-83cb-20fcba79f537",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["orchestrator"],
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/ACI-0372-W04-FHIR-PREFLIGHT.md",
+      "integrity_sha256": "6af1eb1ae99a58fdc45a3cae0bd7407ea112d19fb08f8409b61cc05c14f25a22",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/source-reuse.json",
+      "integrity_sha256": "bd1776cfdb5e874366d1f615998f136c99ed3d1e2c24351f683086c6aed6ca05",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/human-preflight.json",
+      "integrity_sha256": "8d21c728a61d9957703b1039faa5692646a352ed693473bb39e18d28d5bba8bf",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/environment-preflight.json",
+      "integrity_sha256": "d9446264e5a5282de400d9e9ac4ccf04e5ecc6cef53203c16c7e492cf1492601",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/local-config-preflight.json",
+      "integrity_sha256": "b69a0dd63772bdf87264dcccad3cd02246196f580d8c53b5de2d74080dae2bc4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/reuse-and-delta.json",
+      "integrity_sha256": "087f35b1969c13da6d2674ebeb28f692d6d5984266b6ae5f76ea090afc22e004",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/fhir-test-matrix.json",
+      "integrity_sha256": "c526ac5aba75e74dbb18001f3940ebca936712c696625be2fa2b4611a846a36b",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/source-use-research.json",
+      "integrity_sha256": "8d4e96a0d1975d4a472d85850a388992c0960264cea8242ad4aacaf18716106c",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/preflight-contracts.txt",
+      "integrity_sha256": "0e485a56d9f708c8c658c1156302854c4706853c2fb81a424962823c91c7d3df",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/checks.json",
+      "integrity_sha256": "de2b4720667aca43b55afe3781b54bcea859f2e13933561dcfc5567f60a420ba",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0372-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0372-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "0372真实FHIR准备完成，原件hash复用/脱敏材料和本地环境查缺/既有测试差异与7案例矩阵，52现有单位HTTP检查0skip；真实材料及环境未齐STOP_NO_WRITE。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0372-W04-FHIR-PREFLIGHT.md",
+      "integrity_sha256": "6af1eb1ae99a58fdc45a3cae0bd7407ea112d19fb08f8409b61cc05c14f25a22",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/source-reuse.json",
+      "integrity_sha256": "bd1776cfdb5e874366d1f615998f136c99ed3d1e2c24351f683086c6aed6ca05",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/human-preflight.json",
+      "integrity_sha256": "8d21c728a61d9957703b1039faa5692646a352ed693473bb39e18d28d5bba8bf",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/environment-preflight.json",
+      "integrity_sha256": "d9446264e5a5282de400d9e9ac4ccf04e5ecc6cef53203c16c7e492cf1492601",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/local-config-preflight.json",
+      "integrity_sha256": "b69a0dd63772bdf87264dcccad3cd02246196f580d8c53b5de2d74080dae2bc4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/reuse-and-delta.json",
+      "integrity_sha256": "087f35b1969c13da6d2674ebeb28f692d6d5984266b6ae5f76ea090afc22e004",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/fhir-test-matrix.json",
+      "integrity_sha256": "c526ac5aba75e74dbb18001f3940ebca936712c696625be2fa2b4611a846a36b",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/source-use-research.json",
+      "integrity_sha256": "8d4e96a0d1975d4a472d85850a388992c0960264cea8242ad4aacaf18716106c",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/preflight-contracts.txt",
+      "integrity_sha256": "0e485a56d9f708c8c658c1156302854c4706853c2fb81a424962823c91c7d3df",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/checks.json",
+      "integrity_sha256": "de2b4720667aca43b55afe3781b54bcea859f2e13933561dcfc5567f60a420ba",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["ScopedRealFhirReadinessPreparation@ACI-0372"],
+  "risk_and_fallback": "PREPARATION_ONLY；无真实Medplum/PG/FHIR/browser或用途/资格会签批准，GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "前驱exact签收链及旧FAIL/冻结保全，原件raw SHA复用核验",
+      "真实人类材料逐项状态明确且不泄露证件/身份或代造批准",
+      "本地环境只读核验与云未审边界明确，不改共享运行态",
+      "现有live测试/Compose查重复用、同版目录准入差异与7案例矩阵具备具体执行前置",
+      "缺材料/环境时不运行临床写入；新准备候选治理/需求/证据通过，独立复核待"
+    ],
+    "blocked_by": [
+      "Independent preparation review",
+      "Current clinic qualification/exact physician cosign/source-use approval",
+      "Authorized isolated real Medplum/PG environment"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/checks.json",
+      "integrity_sha256": "de2b4720667aca43b55afe3781b54bcea859f2e13933561dcfc5567f60a420ba",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0372-W04-FHIR-PREFLIGHT.md",
+      "integrity_sha256": "6af1eb1ae99a58fdc45a3cae0bd7407ea112d19fb08f8409b61cc05c14f25a22",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0372/owner-authorization.md",
+      "integrity_sha256": "8612659e753f0761c6328275dcd641ab28765f143d56bb5b87b05ec1ef90441d",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "5ccb0e2c9913239f9f0d0f854d5ae427186b86171faa01deb3f90af751078816"
+}

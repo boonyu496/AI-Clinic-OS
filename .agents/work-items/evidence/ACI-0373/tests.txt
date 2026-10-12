@@ -1,0 +1,33 @@
+
+backend-new-final.txt
+
+ RUN  v4.1.10 C:/Temp/c373/services/integration
+
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  11:53:57
+   Duration  2.17s (transform 1.21s, setup 0ms, import 1.82s, tests 327ms, environment 0ms)
+
+
+backend-regressions.txt
+
+ RUN  v4.1.10 C:/Temp/c373/services/integration
+
+
+ Test Files  22 passed (22)
+      Tests  344 passed (344)
+   Start at  11:54:04
+   Duration  8.02s (transform 7.93s, setup 0ms, import 17.02s, tests 28.39s, environment 2ms)
+
+
+frontend-tests-final.txt
+
+ RUN  v4.1.10 C:/Temp/c373/apps/doctor-web
+
+
+ Test Files  7 passed (7)
+      Tests  78 passed (78)
+   Start at  11:58:49
+   Duration  10.72s (transform 694ms, setup 2.48s, import 1.01s, tests 3.99s, environment 10.90s)
+

@@ -413,3 +413,7 @@ ACI-0369 | IN_PROGRESS | codex@host | W04受控正式目录同版确认后端 | 
 ACI-0370 | AWAITING_VALIDATION | codex@host | VR036901会签角色绑定返修 | .agents/work-items/handoffs/ACI-0370.md
 
 ACI-0371 | AWAITING_VALIDATION | codex@host | 目录选择入口 | .agents/work-items/handoffs/ACI-0371.md
+
+ACI-0372 | AWAITING_VALIDATION | codex@host | 真实FHIR联调准备 | .agents/work-items/handoffs/ACI-0372.md
+
+ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/work-items/handoffs/ACI-0373.md

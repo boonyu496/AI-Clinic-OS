@@ -91,6 +91,8 @@ import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicMedicalProfileRoutes } from "./routes/clinic-medical-profile.js";
 import { registerPlatformAdminRoutes } from "./routes/platform-admin.js";
 import { registerDiagnosisCatalogReleaseRoutes } from "./routes/diagnosis-catalog-releases.js";
+import { registerDiagnosisMaterialDraftRoutes } from "./routes/diagnosis-material-drafts.js";
+import type { DiagnosisMaterialDraftRepository } from "./ports/diagnosis-material-draft-repository.js";
 import type {
   DiagnosisCatalogReleaseRepository,
   SourceUseReceiptProvider,
@@ -178,6 +180,7 @@ export interface BuildAppOptions {
   knowledgeReferenceCatalogRepository?: KnowledgeReferenceCatalogRepository;
   knowledgeRetrievalChunkRepository?: KnowledgeRetrievalChunkRepository;
   diagnosisCatalogReleaseRepository?: DiagnosisCatalogReleaseRepository;
+  diagnosisMaterialDraftRepository?: DiagnosisMaterialDraftRepository;
   diagnosisSourceUseReceiptProvider?: SourceUseReceiptProvider;
   diagnosisPhysicianCatalogCosignProvider?: PhysicianCatalogCosignProvider;
   knowledgeEmbeddingProvider?: KnowledgeEmbeddingProvider;
@@ -1242,6 +1245,18 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? {
           diagnosisSourceUseReceiptProvider:
             options.diagnosisSourceUseReceiptProvider,
+        }
+      : {}),
+    authorizationService,
+  });
+  registerDiagnosisMaterialDraftRoutes(app, {
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.diagnosisMaterialDraftRepository
+      ? {
+          diagnosisMaterialDraftRepository:
+            options.diagnosisMaterialDraftRepository,
         }
       : {}),
     authorizationService,

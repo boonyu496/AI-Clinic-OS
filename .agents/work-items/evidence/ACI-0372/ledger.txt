@@ -1,0 +1,1 @@
+Precommit validateLedger + verifyChangedPaths: PASS requirements=30 changed_paths=48; base=295b14e59bb26029db4f0e6b03617f58b048e6b8, including this receipt. Postcommit proof external.

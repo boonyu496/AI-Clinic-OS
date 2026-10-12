@@ -9,6 +9,7 @@ import type {
   FormalDiagnosisEntry,
   FormalDiagnosisSearch,
 } from "../api/diagnosis-catalog-contract";
+import { DiagnosisMaterialDraftPanel } from "./DiagnosisMaterialDraftPanel";
 
 export function FormalDiagnosisCatalogPicker({
   disabled,
@@ -27,6 +28,7 @@ export function FormalDiagnosisCatalogPicker({
     "loading" | "idle" | "searching" | "error"
   >("loading");
   const [message, setMessage] = useState("");
+  const [showMaterials, setShowMaterials] = useState(false);
   const epoch = useRef(0);
   const invalidate = useCallback(() => {
     epoch.current += 1;
@@ -102,10 +104,10 @@ export function FormalDiagnosisCatalogPicker({
     }
   }
   return (
-    <details>
+    <details className="clinic-catalog">
       <summary>从完整诊断目录选择</summary>
       <p>请选择已审核版本并检索。选中后仍需医生明确确认签署。</p>
-      <div className="v4-dx-custom">
+      <div className="clinic-catalog__controls">
         <label>
           诊断目录版本
           <select
@@ -127,6 +129,7 @@ export function FormalDiagnosisCatalogPicker({
         <label>
           完整目录名称或编码
           <input
+            placeholder="输入名称或编码后检索"
             type="search"
             maxLength={100}
             value={query}
@@ -144,23 +147,33 @@ export function FormalDiagnosisCatalogPicker({
           />
         </label>
       </div>
-      <Button
-        type="button"
-        disabled={
-          disabled || !releaseId || !query.trim() || state === "searching"
-        }
-        onClick={() => void search()}
-      >
-        检索目录
-      </Button>
-      <Button
-        type="button"
-        variant="secondary"
-        disabled={disabled || state === "loading"}
-        onClick={() => void refresh()}
-      >
-        刷新目录
-      </Button>
+      <div className="clinic-catalog__actions">
+        <Button
+          variant="primary"
+          type="button"
+          disabled={
+            disabled || !releaseId || !query.trim() || state === "searching"
+          }
+          onClick={() => void search()}
+        >
+          检索目录
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={disabled || state === "loading"}
+          onClick={() => void refresh()}
+        >
+          刷新目录
+        </Button>
+        <Button
+          variant="quiet"
+          disabled={disabled}
+          onClick={() => setShowMaterials((v) => !v)}
+        >
+          {showMaterials ? "收起资料填写" : "资料填写"}
+        </Button>
+      </div>
       {state === "loading" || state === "searching" ? (
         <p role="status">
           {state === "loading" ? "正在读取目录版本…" : "正在检索目录…"}
@@ -179,12 +192,12 @@ export function FormalDiagnosisCatalogPicker({
               ? `检索到 ${result.entries.length} 项，请主动选择。`
               : "未找到匹配诊断，请修改检索词。"}
           </p>
-          <ul className="v4-dx-chips">
+          <ul className="clinic-catalog__results">
             {result.entries.map((entry) => (
               <li key={entry.catalogSelection.sourceRow}>
                 <Button
                   type="button"
-                  variant="secondary"
+                  variant="quiet"
                   disabled={disabled}
                   onClick={() => {
                     if (Date.parse(result.validUntil) <= Date.now()) {
@@ -195,12 +208,20 @@ export function FormalDiagnosisCatalogPicker({
                     onSelect(entry);
                   }}
                 >
-                  {entry.display} ({entry.code})
+                  <span>
+                    {entry.display} ({entry.code})
+                  </span>
+                  <span aria-hidden="true">选择诊断 →</span>
                 </Button>
               </li>
             ))}
           </ul>
         </>
+      ) : null}
+      {showMaterials ? (
+        <div className="clinic-catalog__materials">
+          <DiagnosisMaterialDraftPanel />
+        </div>
       ) : null}
     </details>
   );

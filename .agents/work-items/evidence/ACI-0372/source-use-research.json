@@ -1,0 +1,19 @@
+{
+  "classification": "PUBLIC_OFFICIAL_SOURCE_CONTEXT_NOT_LEGAL_OR_CLINICAL_APPROVAL",
+  "retrieval_mode": "SEARCH_SNIPPETS_READABLE_DIRECT_PAGES_412_NOT_BYPASSED",
+  "original_redownloaded": false,
+  "refs": [
+    {
+      "title": "国家卫生健康委2023年度二级和三级公立医院绩效考核工作通知",
+      "url": "https://www.nhc.gov.cn/yzygj/c100068/202310/c2545e5a4d644e7592119160c36b1af0.shtml",
+      "supports": "参加考核医院采用2022汇总版目录的官方用途线索。"
+    },
+    {
+      "title": "门（急）诊诊疗信息页质量管理规定（试行）",
+      "url": "https://www.nhc.gov.cn/yzygj/c100068/202409/a58db40867bf4ea5a34f24a6b0486a9d.shtml",
+      "supports": "医院门急诊诊断采用临床版标准名称的官方线索。"
+    }
+  ],
+  "inference_boundary": "本次只有医院通知用途线索和既有原件，不推定本诊所适用义务、具体使用权或再分发许可，不形成APPROVED回执。",
+  "document_specific_use_approval": "PENDING"
+}

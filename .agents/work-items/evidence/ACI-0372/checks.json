@@ -1,0 +1,23 @@
+{
+  "evidence_level": "PREPARATION_AND_READ_ONLY_PREFLIGHT_PLUS_EXISTING_UNIT_HTTP_CONTRACTS",
+  "predecessor_owner_acceptance": "AP-037101",
+  "original_hash_revalidated": true,
+  "existing_private_receipts_read_with_redaction": true,
+  "source_use_research": "PUBLIC_SEARCH_SNIPPETS_ONLY_DIRECT_PAGES_412",
+  "local_environment_read_only": true,
+  "existing_contract_tests": 52,
+  "test_files": 3,
+  "skipped": 0,
+  "real_fhir": "NOT_RUN",
+  "real_database": "NOT_CONNECTED",
+  "browser_e2e": "NOT_RUN",
+  "real_qualification_or_cosign_verified": false,
+  "approved_use_receipt_generated": false,
+  "clinical_runtime_configured": false,
+  "business_code_changed": false,
+  "sql_api_migrations_dependencies_changed": false,
+  "readiness": "STOP_NO_WRITE",
+  "preparation_status": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
+  "whole_w04": "PARTIAL",
+  "go_live": "WITHHELD"
+}

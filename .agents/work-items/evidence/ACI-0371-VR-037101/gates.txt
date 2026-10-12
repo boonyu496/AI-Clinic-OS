@@ -1,0 +1,8 @@
+prettier 7 UI paths plus ACI-0371 governance doc and 3 contract JSON PASS
+source lint PASS active_files 1508 frozen_files 38 historical_diagnostics 129 original_eslint_exit 1
+governance PASS
+work items PASS
+handoffs PASS tasks 239
+sensitive log scan PASS
+request fulfillment PASS requirements 30 changed_paths 61 base 3879847cc0545f626b802b8841f406da545f1d23
+ACI-0371 work item, task request, agent output: Ajv 2020 schema PASS, canonical self-hash PASS, raw refs PASS

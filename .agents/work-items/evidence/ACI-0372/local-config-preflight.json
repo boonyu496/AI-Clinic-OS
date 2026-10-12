@@ -1,0 +1,14 @@
+{
+  "scope": "LOCAL_WORKSPACE_FILES_ONLY_NOT_CLOUD_RUNTIME",
+  "secrets_read_only_never_output": true,
+  "files": [
+    {
+      "file_category": ".env",
+      "exists": false
+    },
+    {
+      "file_category": ".env.integration-lab",
+      "exists": false
+    }
+  ]
+}

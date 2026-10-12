@@ -34,6 +34,7 @@ import { resolveTodayBoardRuntime } from "./today-board-runtime.js";
 import { BillingProviderReconciliationGateway } from "./adapters/today-board/billing-reconciliation-gateway.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
+import { PostgresDiagnosisMaterialDraftRepository } from "./database/diagnosis-material-draft-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
 import { loadSignedClinicP0CoreRulePack } from "./adapters/safety/signed-clinic-rule-pack-loader.js";
 import { clinicP0CoreV1ContentHash } from "./adapters/safety/clinic-p0-core-rule-pack.js";
@@ -595,6 +596,14 @@ const app = buildApp({
     process.env.CLINICAL_AUDIT_OPERATION_KEY ||
     "managed-clinical-audit-operation-key",
   ...(clinicalWriteIntentRepository ? { clinicalWriteIntentRepository } : {}),
+  ...(databaseDependencies
+    ? {
+        diagnosisMaterialDraftRepository:
+          new PostgresDiagnosisMaterialDraftRepository(
+            databaseDependencies.database,
+          ),
+      }
+    : {}),
   ...(clinicalWriteRuntime
     ? {
         encounterNoteRepository: clinicalWriteRuntime.encounterNoteRepository,

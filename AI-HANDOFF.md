@@ -22236,3 +22236,33 @@ AP037001签收前驱角色返修，14独立raw/51path/selfhash核验，旧FAIL�
 其他AI新exact核7路径/全部治理/冻结链，重跑64+344和本地受控浏览器；PASS交owner，再满足实际材料/真实FHIR与发布门禁。
 ## 更新日志
 - 2026-10-11T16:35:33.714Z codex@host完成授权UI后继软件自测；建议react-best-practices、frontend-testing-debugging及独立复核协议。
+
+# codex@host | 2026-10-12T00:58:55.138Z | AP-037101范围澄清（追加，不改原件）
+
+原AP-037101 SHA256 082db897233fbb6cd8ad958c59884351e31890507ee62672ffb179909ba7d521及freeze保持不改。其acceptance_scope和accepted_candidate明确接受工作台选择/明确确认exact 295b14e59bb26029db4f0e6b03617f58b048e6b8/VR037101。本轮首条签收handoff标题/“会签角色返修”/“继续0371”的模板措辞沿用了前项，实际本轮签收0371工作台软件，后继0372仅材料/隔离环境准备。
+
+AP.remaining_gates第二条“医生工作台选择入口新后继及自身独立复核/owner”保留原始记录；已完成的软件UI由本AP和VR037101接受，不再要求重复开发或签收同一软件。尚未接受的是0372及后继真实运行/完整浏览器边界及其独立复核/owner。其他真实资料/现行资格/本人会签/FHIR/发布门禁仍未满足。此说明不扩大acceptance_scope、不替新后继审批、不覆盖旧FAIL/AP/VR或source/tag。
+
+## codex@host | 2026-10-12T00:58:55.143Z | ACI-0372联调准备
+
+AP037101签收0371 UI exact/61path/5raw/selfhash核验；原FAIL/冻结保全。0372准备已完成：原件hash复用、私人材料脱敏、环境只读查缺、现有live接线差异和7案例工件矩阵，官方用途线索见research/doc；无实际授权推定。
+## 尚未完成与阻塞
+当前诊所资格/本人exact目录会签/用途审核未核；本机Docker/配置不可用，云未审；真实FHIR/完整浏览器NOT_RUN。已询问既有记录位置，未回复不当批准。
+## 验证状态
+现行准入/HTTP3文件52项0skip；准备格式/schema/rawrefs/治理/工单/交接/敏感/需求另见raw。没有新行为/业务/SQL/API/迁移/依赖或实际运行配置；不跑全仓types/build/verify及重复旧408，无Medplum/PG/患者写入。
+## 下一位 Agent 的安全下一步
+其他AI新exact复核准备范围/原件/脱敏状态/只读环境和矩阵，PASS交owner；人补受控真实记录/隔离环境，满足前置后续实际同版FHIR与完整浏览器联调，不把旧live或mock升格。
+## 更新日志
+- 2026-10-12T00:58:55.143Z codex@host完成授权签收及准备，自测非独立终验；建议独立复核制度。
+
+## codex@host | 2026-10-12T04:06:55.093Z | ACI0373账号草稿与UI
+
+私人Doc只读/原件保全、用户确认声明收讫；可信签署/现行资格/用途仍未核。新增账户与诊所绑定DRAFT材料持久化/API/UI/append审计/幂等恢复及0080加法迁移、空表限定回滚；Clinic Calm共享样式与诊断视觉改进。详见本项doc/checks/browser。
+## 尚未完成与阻塞
+累积0372+0373其他AI独立复核/owner；实际材料/角色/本人可信会签、临床准入、真实FHIR/OIDC/发布未验。草稿不产生APPROVED或资格/配置。
+## 验证状态
+465/33files/0skip含22本次PG；类型/17路径ESLint/source-lint、格式/schema/治理另见raw。材料浏览器真实PG/buildApp+合成身份；临床mock非FHIR。三字号/桌面手机/键盘/拒绝/unknown原键PASS；server/browser/PG/桥已停，保留9schema。未全仓verify/build：相称新范围验证，无发布。
+## 下一位 Agent 的安全下一步
+其他AI从最近接受295b14e5按完整pin/累积差异复核，重点DRAFT不解禁/权限actor-scope/审计unknown/迁移回退/视觉原恢复；PASS交owner。真人材料和正式准入/真实FHIR另行。
+## 更新日志
+- 2026-10-12T04:06:55.093Z codex@host完成用户授权切片，自测非最终验收。建议clinic-visual-ui-designer/react-best-practices/frontend-testing-debugging及独立复核制度。

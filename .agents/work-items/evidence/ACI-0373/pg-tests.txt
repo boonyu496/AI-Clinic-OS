@@ -1,0 +1,20 @@
+
+ RUN  v4.1.10 C:/Temp/c373/services/integration
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  11:54:00
+   Duration  2.28s (transform 1.09s, setup 0ms, import 1.58s, tests 506ms, environment 0ms)
+
+
+Existing scoped catalog PG regressions
+
+ RUN  v4.1.10 C:/Temp/c373/services/integration
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  11:58:18
+   Duration  31.98s (transform 1.20s, setup 0ms, import 1.99s, tests 29.78s, environment 0ms)
+

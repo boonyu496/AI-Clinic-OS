@@ -1,0 +1,1 @@
+Precommit controlled changed-path coverage PASS requirements=30 changed_paths=59, including this receipt. Postcommit full cumulative base=295b14e59bb26029db4f0e6b03617f58b048e6b8 proof is external. Parent e4fb4f714980ddcc8f345e2420c3711796e6ac89 preparation unaccepted; clinical gate unchanged.

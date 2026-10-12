@@ -1,0 +1,236 @@
+{
+  "result": "PASS",
+  "material_boundary": "REAL_PG_AND_BUILDAPP_WITH_SYNTHETIC_IDENTITY",
+  "clinical_boundary": "MOCK_HTTP_NOT_REAL_FHIR",
+  "material_same_original_key_and_body": true,
+  "material_requests": 2,
+  "material_writes": 1,
+  "admin_physician_post_status": 403,
+  "account_change_writes": 0,
+  "unconfigured_visible": true,
+  "doctor_original_recovery": true,
+  "doctor_blank_gap_px": 8,
+  "geometry": [
+    {
+      "label": "standard",
+      "factor": "1",
+      "desktop": {
+        "overflow": false,
+        "fields": [
+          {
+            "width": 766.5,
+            "height": 98
+          },
+          {
+            "width": 766.5,
+            "height": 74
+          },
+          {
+            "width": 766.5,
+            "height": 50
+          },
+          {
+            "width": 160,
+            "height": 52
+          }
+        ]
+      },
+      "mobile": {
+        "overflow": false,
+        "fields": [
+          {
+            "width": 324,
+            "height": 98
+          },
+          {
+            "width": 324,
+            "height": 74
+          },
+          {
+            "width": 324,
+            "height": 50
+          },
+          {
+            "width": 160,
+            "height": 52
+          }
+        ]
+      }
+    },
+    {
+      "label": "large",
+      "factor": "1.1875",
+      "desktop": {
+        "overflow": false,
+        "fields": [
+          {
+            "width": 756.9375,
+            "height": 116
+          },
+          {
+            "width": 756.9375,
+            "height": 87.5
+          },
+          {
+            "width": 756.9375,
+            "height": 59
+          },
+          {
+            "width": 187.5,
+            "height": 61
+          }
+        ]
+      },
+      "mobile": {
+        "overflow": false,
+        "fields": [
+          {
+            "width": 316.5,
+            "height": 116
+          },
+          {
+            "width": 316.5,
+            "height": 87.5
+          },
+          {
+            "width": 316.5,
+            "height": 59
+          },
+          {
+            "width": 187.5,
+            "height": 61
+          }
+        ]
+      }
+    },
+    {
+      "label": "extra-large",
+      "factor": "1.375",
+      "desktop": {
+        "overflow": false,
+        "fields": [
+          {
+            "width": 747.375,
+            "height": 134
+          },
+          {
+            "width": 747.375,
+            "height": 101
+          },
+          {
+            "width": 747.375,
+            "height": 68
+          },
+          {
+            "width": 215,
+            "height": 70
+          }
+        ]
+      },
+      "mobile": {
+        "overflow": false,
+        "fields": [
+          {
+            "width": 309,
+            "height": 134
+          },
+          {
+            "width": 309,
+            "height": 101
+          },
+          {
+            "width": 309,
+            "height": 68
+          },
+          {
+            "width": 215,
+            "height": 70
+          }
+        ]
+      }
+    }
+  ],
+  "keyboard_native_controls": true,
+  "page_runtime_errors": [],
+  "viewports": [
+    "1440x1100",
+    "1280x900",
+    "390x844"
+  ],
+  "browser_availability": "Browser skill/plugin unavailable; existing Playwright CLI used",
+  "expected_http_console": [
+    "503 unknown material",
+    "403 unauthorized physician part",
+    "503 unconfigured service",
+    "409 account changed",
+    "503 unknown clinical response"
+  ],
+  "artifacts": [
+    {
+      "path": "C:/Temp/aci0373/doctor-after.png",
+      "sha256": "12f17c85c513c652d2ef5a1fda53e51ce8da31eeebec635c2de8bb5c63819ccd"
+    },
+    {
+      "path": "C:/Temp/aci0373/doctor-before.png",
+      "sha256": "0eb78a9b4a45556eb1ce1cecadad350e5e0c12b31b63a66595ded5cc08078426"
+    },
+    {
+      "path": "C:/Temp/aci0373/doctor-mobile-extra-large.png",
+      "sha256": "f60342cb2b844071b9d35bbf2a0e78bff415e538460901d282710fb239c20622"
+    },
+    {
+      "path": "C:/Temp/aci0373/material-admin.png",
+      "sha256": "9d5e8f3ce93d4cc7e6ba6890848dfe15bbd81f2302d04877bec24723113080f3"
+    },
+    {
+      "path": "C:/Temp/aci0373/material-desktop.png",
+      "sha256": "c2781db7815c9e6e5f580b5918232ef5f52028b080f12e731356fd6d1f7b1842"
+    },
+    {
+      "path": "C:/Temp/aci0373/material-mobile-extra-large.png",
+      "sha256": "7ef8f941d2dba347f7b9f3ddcbc3fc7b7a047c56241f5af5f3436e094a9f94e8"
+    },
+    {
+      "path": "C:/Temp/aci0373/material-mobile-large.png",
+      "sha256": "4fdaff2d9ec900904b52b3c13080cda39d79a1d7b12aca17e8151c7a6764eb0f"
+    },
+    {
+      "path": "C:/Temp/aci0373/material-mobile-standard.png",
+      "sha256": "0f9862b627135473f9b118b9f43c6707a4aac6f1af8d8a9d63a8606a74cfbdfd"
+    },
+    {
+      "path": "C:/Temp/aci0373/material-saved.png",
+      "sha256": "823a76a1f5d4f86f83c717fd2df2f21530d344ef72cd7920adadf7c16e465a6b"
+    },
+    {
+      "path": "C:/Temp/aci0373/material-unavailable.png",
+      "sha256": "7f6152f9f37ef8b0fd9ac67af05be0a186e1d2cb67fe0d3283132df9f2554510"
+    },
+    {
+      "path": "C:/Temp/aci0373/material-unknown.png",
+      "sha256": "97f157cf43419671660d2485bc5805bc9d8fdb48dbca14d75d80310ef2a4a6da"
+    }
+  ],
+  "harness": [
+    {
+      "path": "C:/Temp/aci0373-browser/server.ts",
+      "sha256": "587d91fb927c4d40c04188d6d56770f705f47e54b9f000f08a0ab1706663439d"
+    },
+    {
+      "path": "C:/Temp/aci0373-browser/main.tsx",
+      "sha256": "0c86623a8f3d139f65ff39b68b42d3dec2b7870d01f2746b55cedbe05a19aa6f"
+    },
+    {
+      "path": "C:/Temp/aci0373-browser/index.html",
+      "sha256": "a7bcb29f352ddd59e2865528528332662fbafaf05d49dcf5bdb3388f051fb2f9"
+    },
+    {
+      "path": "C:/Temp/aci0373-browser/driver.js",
+      "sha256": "93590268cfd6afb4208c4ff499e3c426691c5d031d9bc0c7ee445f495fe243e8"
+    },
+    {
+      "path": "C:/Temp/aci0373-browser/package.json",
+      "sha256": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035"
+    }
+  ]
+}
