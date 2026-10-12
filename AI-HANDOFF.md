@@ -22273,3 +22273,9 @@ AP037101签收0371 UI exact/61path/5raw/selfhash核验；原FAIL/冻结保全。
 用户已有签收和符合门禁项合并授权；Cursor原VR037901的self/raw/pins及50/50字节见证核对后接受dfb487ebc5aafcec5bc5c26736b72d2a4682df89，仅33路径软件和盘点见证。原VR/AP/候选/业务/selector/registry保全。变更新AP037901、原VR字节保管、0379状态/交接及收口doc与窄Git字节属性；无业务/API/迁移变化。实际相称schema/self/raw/pins与治理/格式/敏感检查待下方执行回执，不新跑业务测试或自独立复核。37/38不整项签收，50行为、AP0305校正、registry自身审核签收/激活与Release未知范围FAIL仍待；真实临床未验，GO_LIVE_WITHHELD，无merge/deploy。下一步见新closeout报告。建议技能：无新增。
 
 - 本次实际相称检查：VR/WI严格schema2/2、自hash及rawrefs、13原件保管、50/50字节匹配、治理/工单/交接245/敏感/需求31与3格式文档全部PASS。仅签收metadata不重复业务测试；新治理交付尚未通过独立合并审核或Release，未merge/deploy。
+
+## codex@host | 2026-10-13T00:27:52.307413+08:00 | ACI0377/0378治理签收
+
+直接用户已确认Cursor复核通过并先前授权0373至0379逐项签收/适用门禁通过后合并。VR037801原件schema/self/raw与两候选parent/tree核一致，AP037701绑定11ffb5f24daf2c90f469166429eccc6a1e23a495、AP037801绑定d5602ac147d8fcd6692afc98da4363ba9f11718c，仅治理/保管/格式及如实阻断的盘点。原报告JSON/MD/全文逐字节保管，当前metadata ACCEPTED，原AP037301/AP037901/失败/tag/候选不改。50行为pin/new registry/AP030501校正/Release/临床门禁未签。HANDOFF-INDEX仅新后继修报告指出420–422尾随空白。
+
+0374/0375不作伪SUPERSEDED_BY；本机ACI0381直接从e2bbb7a建立新CI返修，原业务/七文档与verify保留，仅固定原件密文/8用例和隔离PG接线。原旧SHA失败保留，须新实际CI及非实施者增量复核。数据归属/权限/审计/临床安全/API/迁移无变化；未跑新业务测试因为此签收交付只有metadata，不代表生产。建议karpathy-guidelines。无merge/deploy，GO_LIVE_WITHHELD。

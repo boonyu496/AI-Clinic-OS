@@ -285,3 +285,10 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0379-VR-037901/** -text -whitespace
 .agents/work-items/evidence/ACI-0373-0379-owner-closeout/** -text -whitespace
 .agents/work-items/evidence/ACI-0379/encrypted-*.json -text -whitespace
+
+# Immutable Cursor VR037801 custody
+.agents/work-items/validation-reports/ACI-0378-VR-037801.json -text -whitespace
+.agents/work-items/validation-reports/ACI-0378-VR-037801.md -text -whitespace
+.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md -text -whitespace
+.agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0377-pre-owner-acceptance.json -text -whitespace
+.agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0378-pre-owner-acceptance.json -text -whitespace

@@ -289,3 +289,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 ## ACI0373至0379 owner签收收口
 
 - [ACI0373至0379收口](governance/ACI-0373-0379-OWNER-CLOSEOUT.md)：DRAFT执行记录；AP037901接受0379软件与字节见证，原Release与临床门禁保留；无merge/deploy。
+
+- [ACI-0377/0378 owner签收](./governance/ACI-0377-0378-OWNER-ACCEPTANCE.md)：ACCEPTED_GOVERNANCE / RELEASE_PENDING；Cursor VR037801原件保管，0374/0375原条件由ACI0381继续返修。
