@@ -344,7 +344,8 @@
         "ACI-0352",
         "ACI-0353",
         "ACI-0354",
-        "ACI-0355"
+        "ACI-0355",
+        "ACI-0375"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -2305,7 +2306,18 @@
         ".agents/work-items/evidence/ACI-0355-implementation-tests.json",
         ".agents/work-items/evidence/ACI-0355-checks.json",
         ".agents/work-items/evidence/ACI-0355-source-preservation.json",
-        ".agents/work-items/evidence/ACI-0355-scope-progress.json"
+        ".agents/work-items/evidence/ACI-0355-scope-progress.json",
+        "docs/03-FHIR-DATA-MODEL.md",
+        "docs/governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md",
+        ".agents/work-items/evidence/ACI-0375/execution-scope.md",
+        ".agents/work-items/evidence/ACI-0375/checks.json",
+        ".agents/work-items/evidence/ACI-0375/review-facts.json",
+        ".agents/work-items/evidence/ACI-0375/scheduler-diagnostic.json",
+        ".agents/work-items/evidence/ACI-0375/format-successor.json",
+        ".agents/work-items/ACI-0375.json",
+        ".agents/work-items/task-requests/ACI-0375.json",
+        ".agents/work-items/agent-outputs/ACI-0375.json",
+        ".agents/work-items/handoffs/ACI-0375.md"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -6564,7 +6576,8 @@
         "ACI-0352",
         "ACI-0353",
         "ACI-0354",
-        "ACI-0355"
+        "ACI-0355",
+        "ACI-0375"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -8603,7 +8616,18 @@
         ".agents/work-items/evidence/ACI-0355-implementation-tests.json",
         ".agents/work-items/evidence/ACI-0355-checks.json",
         ".agents/work-items/evidence/ACI-0355-source-preservation.json",
-        ".agents/work-items/evidence/ACI-0355-scope-progress.json"
+        ".agents/work-items/evidence/ACI-0355-scope-progress.json",
+        "docs/03-FHIR-DATA-MODEL.md",
+        "docs/governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md",
+        ".agents/work-items/evidence/ACI-0375/execution-scope.md",
+        ".agents/work-items/evidence/ACI-0375/checks.json",
+        ".agents/work-items/evidence/ACI-0375/review-facts.json",
+        ".agents/work-items/evidence/ACI-0375/scheduler-diagnostic.json",
+        ".agents/work-items/evidence/ACI-0375/format-successor.json",
+        ".agents/work-items/ACI-0375.json",
+        ".agents/work-items/task-requests/ACI-0375.json",
+        ".agents/work-items/agent-outputs/ACI-0375.json",
+        ".agents/work-items/handoffs/ACI-0375.md"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",

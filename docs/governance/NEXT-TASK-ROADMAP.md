@@ -544,14 +544,11 @@ AP-036201签收ACI-0362 exact ad377a6c/VR-036202及当前测试站版本，owner
 
 AP-036501仅接受来源预览。ACI-0366完成现有代码差异与资料复用准备，待独立复核；下一软件后继复用版本维护，补verified tenant/clinic、scoped STAGED、审计和医师/来源审核合同。正式导库/激活须文档使用与有资格医师exact纳入证据；保持现行Condition精确回读/切人和W06依赖，完整W04 PARTIAL。
 
-
 ## ACI-0367 W04范围暂存/审核软件候选
 
 复用0365已接受解析/pin和历史版本事务，完成scoped STAGED/显式医师审核/使用依据/审计与实际API/runtime，等待不同AI exact独立复核及所有者签收。完整W04 PARTIAL。人按ACI0367文档核资格、目录适用性和实际使用依据；软件后继才接同approved scoped release正式检索/Condition，真实FHIR/浏览器复验。现有来源不得重新获取/另造；无activate，不推进W06/发布。
 
-
 AP036701接受f23d3544的STAGED软件。0368先关闭Condition未知来源字段静默strip缺口，真实纳入和同release正式路径仍后继；不造资格/许可、不激活、不越W06。
-
 
 AP036801已接受fb1f3744；ACI0369接同版正式目录检索与Condition确认后端，实际server材料缺失继续关闭。新候选独立复核再owner，后继补已有Doctor Workspace选择入口/UI及真实FHIR/浏览器；真实诊所资格/本人会签/用途审核分别满足，不越W06。
 

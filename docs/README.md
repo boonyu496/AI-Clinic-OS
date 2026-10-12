@@ -262,14 +262,11 @@ AP-036201已签收ad377a6c/VR-036202当前W11软件与测试站版本，owner直
 
 AP-036501接受ee2b5029完整2022 DRAFT预览；[W04运行接线差异准备](governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md)（DRAFT/待独立复核）复用旧版本维护与已取得资料，仅核实际scope/审核/审计/Condition差异。完整W04 PARTIAL，目录未激活，GO_LIVE_WITHHELD。
 
-
 ## ACI-0367 W04范围暂存与审核软件后继
 
 [诊所范围STAGED/显式医师审核/事务审计](governance/ACI-0367-W04-SCOPED-STAGING.md)（DRAFT/AWAITING_VALIDATION）已实施自测，复用已签收来源与现有代码。正式目录不可用、Condition后继及真实医师/使用依据待证，完整W04 PARTIAL。
 
-
 ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PROGRESS；见governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md。
-
 
 [ACI-0369 W04受控同版目录检索与诊断确认](./governance/ACI-0369-W04-FORMAL-CATALOG-BINDING.md)：DRAFT软件后继；复用0365/0367/0368，真实启用/完整W04仍待。
 
@@ -277,7 +274,8 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 [ACI-0371医生工作台目录选择](governance/ACI-0371-W04-WORKSPACE-CATALOG.md)：DRAFT/IN_PROGRESS；前驱AP037001已接受，新UI独立复核另行。
 
-
 ## 2026-10-12 Issue 6 / ACI-0374
 
 [本地远端对账](governance/LOCAL_REMOTE_RECONCILIATION.md) — DRAFT / AWAITING_VALIDATION；75 worktree、111原本地提交、17缺失freeze原对象清单；PR8原接受源已交审核分支，新CI两项FAIL，GO_LIVE_WITHHELD。
+
+[ACI-0375 Pax核验与七文档格式后继](governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md) — DRAFT / AWAITING_VALIDATION；49路径/101引用统计、来源与remote快照限定；新格式不改原接受字节，CI/临床/发布门禁保持。

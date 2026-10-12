@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "check": "schemas",
+      "command": [
+        "node",
+        "C:\\Temp\\aci0375-pax-repair\\check-schemas.cjs"
+      ],
+      "exit_code": 1,
+      "seconds": 0.278839,
+      "status": "FAIL",
+      "log_local": "schemas.txt"
+    },
+    {
+      "check": "governance",
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.073575,
+      "status": "PASS",
+      "log_local": "governance.txt"
+    },
+    {
+      "check": "work-items",
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.187779,
+      "status": "PASS",
+      "log_local": "work-items.txt"
+    },
+    {
+      "check": "handoffs",
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.332903,
+      "status": "PASS",
+      "log_local": "handoffs.txt"
+    },
+    {
+      "check": "sensitive",
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.569866,
+      "status": "PASS",
+      "log_local": "sensitive.txt"
+    },
+    {
+      "check": "all-format",
+      "command": [
+        "node",
+        "D:\\chengxu\\Clinic Management System\\node_modules\\.pnpm\\prettier@3.9.6\\node_modules\\prettier\\bin\\prettier.cjs",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 36.742377,
+      "status": "PASS",
+      "log_local": "all-format.txt"
+    },
+    {
+      "check": "schemas-corrected",
+      "command": [
+        "node",
+        "C:\\Temp\\aci0375-pax-repair\\check-schemas.cjs"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log_local": "schema-corrected.txt"
+    }
+  ],
+  "status": "LOCAL_CHECKS_PASS_WITH_INITIAL_SCHEMA_FAIL_RETAINED",
+  "not_run": [
+    "Clinical/PG/browser/FHIR/ERP: no business changes",
+    "Release CI: existing missing-tag blocker; new remote CI only after delivery"
+  ],
+  "go_live": "WITHHELD",
+  "claim_level": "DOCUMENT_SUCCESSOR_TESTED_NOT_FINAL_ACCEPTANCE",
+  "initial_failure_retained": "First strict Schema run rejected extra kind/classification on WorkItem pointer refs and scalar AgentOutput consumer. Corrected metadata only; original failure row retained; schemas/tests not changed."
+}

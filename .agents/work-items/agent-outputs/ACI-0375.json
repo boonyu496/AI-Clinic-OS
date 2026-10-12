@@ -1,0 +1,146 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0375",
+  "correlation_id": "3c9c8b80-afc6-418e-bb2e-8bf4b77be205",
+  "causation_id": "272fe16c-1be3-48ce-a6cb-b7cfc6b38421",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0375/execution-scope.md",
+        "integrity_sha256": "7f47d8d05d42f2a912e29338f6ce58bf90a98508cbdd87704525a695f5f49068",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "c717d0825188a200456dcd41c7f1bbaa10c73773f4471332e5a313a8ce3217a8"
+    }
+  },
+  "message_id": "aa57c455-9bfd-4d2e-885d-21ffa6a5930b",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "verification-release"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/execution-scope.md",
+      "integrity_sha256": "7f47d8d05d42f2a912e29338f6ce58bf90a98508cbdd87704525a695f5f49068",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0375-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0375-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "关键核验与格式后继已实施，待相称检查与Muse独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md",
+      "integrity_sha256": "6819e3f1078f557454b1ab91ad511f4ef550bda157275caa8dbce10027d6b568",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/checks.json",
+      "integrity_sha256": "eda908d3d9582dc9a232fea601744402724fffbe00a3dc82d1f31b4f15729b47",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/review-facts.json",
+      "integrity_sha256": "759b00b00f1d4575760549f98d411820d7026840740e49820d54ffea278760de",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/scheduler-diagnostic.json",
+      "integrity_sha256": "de848dbecc5f100a446c1d375a036d7f7d37cb09301adbb9740cd3b9c5296c82",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/format-successor.json",
+      "integrity_sha256": "bfdddfd246804b4e194a38e7badbefa68a8d948aba38ff4b91da990387f769e6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "PaxReviewClarification@ACI-0375"
+  ],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "七Markdown格式在新后继、原始提交和原件保持；业务差异0",
+      "49路径/101rawrefs/前后remote时点与来源证据限定可复算",
+      "新3envelopes严格schema/self/raw和治理/交接/需求范围通过",
+      "缺17freeze与临床/发布门禁保持；Muse独立复核不自验收"
+    ],
+    "blocked_by": [
+      "Independent Muse review",
+      "Specific original freeze ref authorization",
+      "Clinical/source/real FHIR/production gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/checks.json",
+      "integrity_sha256": "eda908d3d9582dc9a232fea601744402724fffbe00a3dc82d1f31b4f15729b47",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md",
+      "integrity_sha256": "6819e3f1078f557454b1ab91ad511f4ef550bda157275caa8dbce10027d6b568",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/execution-scope.md",
+      "integrity_sha256": "7f47d8d05d42f2a912e29338f6ce58bf90a98508cbdd87704525a695f5f49068",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "3da10cccca4cdf14d1c8f1a79c2084e41fad83d3b6a39324fc427b288dd44fb1"
+}

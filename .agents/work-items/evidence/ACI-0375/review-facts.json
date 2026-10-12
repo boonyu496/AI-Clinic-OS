@@ -1,0 +1,99 @@
+{
+  "source_candidate": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "review_base": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+  "review_ids": [
+    5486853768,
+    5486862869,
+    5486954913,
+    5486980127
+  ],
+  "business_paths": 49,
+  "added_business": 34,
+  "modified_business": 15,
+  "accepted_software_scopes": [
+    {
+      "task": "ACI-0365",
+      "candidate": "ee2b502905e63653e98b36e42c1f765b3d198922",
+      "ap": "AP-036501",
+      "ap_path": ".agents/work-items/approvals/ACI-0365-owner-final-acceptance.json",
+      "ap_raw_sha256": "79aab3ebb757373c2d925de76d2cd7a7dabbfe4230544fd89f65192cbcfa66e2",
+      "vr": "VR-036501",
+      "scope": "仅ACI-0365完整2022原件35867行解析、DRAFT pin/预览与失败关闭软件切片；46路径。不是完整W04、临床适用性或激活签收。"
+    },
+    {
+      "task": "ACI-0367",
+      "candidate": "f23d3544096502b1fe9510e394a3090d7595e103",
+      "ap": "AP-036701",
+      "ap_path": ".agents/work-items/approvals/ACI-0367-owner-final-acceptance.json",
+      "ap_raw_sha256": "26e0d565795dd9cabf5a313dbd67204721965e42fe7e8d9497bf56183f01e065",
+      "vr": "VR-036701",
+      "scope": "仅ACI-0367 scoped STAGED目录、可信tenant/clinic与资格授权、server来源使用回执校验、显式审核、事务审计/幂等/unknown commit和实际API/runtime软件；51路径。独立35项含10真PG及146回归。不是目录激活、完整W04或真实资料/医师会签接受。"
+    },
+    {
+      "task": "ACI-0368",
+      "candidate": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+      "ap": "AP-036801",
+      "ap_path": ".agents/work-items/approvals/ACI-0368-owner-final-acceptance.json",
+      "ap_raw_sha256": "6ec8b438adaf6479aeb88dadd4de347fceb4a0592d45fd39ad35cf1c9e5ae809",
+      "vr": "VR-036801",
+      "scope": "仅Condition与coding未知来源字段严格拒绝、应用与HTTP共用schema和材料收讫记录；54路径、4业务文件，独立174测试0跳过。不是完整W04或真实医师资格/临床纳入。"
+    },
+    {
+      "task": "ACI-0370",
+      "candidate": "3879847cc0545f626b802b8841f406da545f1d23",
+      "ap": "AP-037001",
+      "ap_path": ".agents/work-items/approvals/ACI-0370-owner-final-acceptance.json",
+      "ap_raw_sha256": "14863bfd63f623c8a19f0e5c8b7752ec52f1a9928a5252cb89ffe94bbeed35c2",
+      "vr": "VR-037001",
+      "scope": "仅共用准入当前有效医师PractitionerRole绑定与检索/Condition及FHIR前复查返修；51路径、1生产文件和3测试文件；独立355项0跳过含11隔离PG。不是原FAIL整体候选签收、完整W04、选择界面或真实临床材料/FHIR验证。"
+    },
+    {
+      "task": "ACI-0371",
+      "candidate": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+      "ap": "AP-037101",
+      "ap_path": ".agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+      "ap_raw_sha256": "082db897233fbb6cd8ad958c59884351e31890507ee62672ffb179909ba7d521",
+      "vr": "VR-037101",
+      "scope": "仅医生工作台同版目录选择与明确确认软件；61路径、7前端业务文件；独立408项/27文件0跳过及受控合成HTTP桌面手机浏览器。不是完整W04、真实材料/资格会签、真实FHIR/患者E2E或上线。"
+    }
+  ],
+  "original_vr_raw_refs": {
+    "scope": "Five accepted tasks formal VR recursive repo://+integrity_sha256 occurrences; not candidate pin path_bindings",
+    "count": 101,
+    "all_recorded_matches": true,
+    "repro_manifest": "docs/governance/LOCAL_REMOTE_RECONCILIATION_DATA/accepted371-evidence-hashes.json"
+  },
+  "freeze_snapshot_semantics": {
+    "field": "approval_record.remote_reachable",
+    "observed_before_sync": true,
+    "method": "membership in initial remote heads/tags reachable commit set",
+    "post_sync_all_17_reachable": "Pax independent API receipt 5486980127; original snapshot preserved, not falsely rewritten",
+    "five_recent_tasks": [
+      "ACI-0365",
+      "ACI-0367",
+      "ACI-0368",
+      "ACI-0370",
+      "ACI-0371"
+    ]
+  },
+  "source_receipt": {
+    "source_url": "https://doc.hqms.org.cn/mjz/%E9%97%A8%EF%BC%88%E6%80%A5%EF%BC%89%E8%AF%8A%E8%AF%8A%E7%96%97%E4%BF%A1%E6%81%AF%E9%A1%B5%E6%95%B0%E6%8D%AE%E6%8A%A5%E5%91%8A%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99%E5%8C%85.rar",
+    "retrieved_at": "2026-10-11T19:30:43.898248+08:00",
+    "http_status": 200,
+    "expected_bytes": 181072274,
+    "actual_bytes": 181072274,
+    "raw_sha256": "3a876c7dbbb6298ffdee951dcc70e6d382cace0455d7146a8e2918d0fdb8bc4d",
+    "seconds": 4.311999999998079,
+    "source_discovery": "Existing Edge download record for user-provided original RAR; no login/captcha/security bypass.",
+    "catalog_raw_sha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
+    "catalog_rows": 35867,
+    "archive_member": "门（急）诊诊疗信息页数据报告相关资料包(医院）\\疾病分类与代码国家临床版2.0（2022汇总版）.xlsx"
+  },
+  "source_scope": "Codex local provenance attestation, not remote byte verification/licensing/currentness/clinical approval; raw workbook/archive stay outside Git",
+  "classifications": {
+    "C1_source_reversion": "DISPUTED: original commits include business deltas with existing controlled WorkItems/AP/VR; current PR still needs independent review",
+    "C2_original_not_acquired": "DISPUTED: local source recovery happened in ACI0365; remote raw bytes remain UNVERIFIED",
+    "C3_business49": "CONFIRMED, original48 inaccurate",
+    "PR9_current_reachability": "CONFIRMED post-sync, clarify immutable pre-sync snapshot instead of rewriting it"
+  }
+}

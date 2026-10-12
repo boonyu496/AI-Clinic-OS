@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-10-12T06:21:19.247613+00:00",
+  "trigger_this_turn": "Codex desktop thread heartbeat ai-clinic-os-muse, user payload current_time_iso=2026-10-12T06:10:13.919Z",
+  "app_heartbeat": {
+    "id": "ai-clinic-os-muse",
+    "status": "ACTIVE",
+    "interval_minutes": 15,
+    "evidence": "Host automation.toml read + actual delivered heartbeat, prompt executes local tools in this turn"
+  },
+  "windows_matched_scheduled_tasks": 0,
+  "wsl_distro_checked": "Ubuntu-24.04",
+  "wsl_user_cron_matched_entries": 0,
+  "matching_systemd_timers": 0,
+  "codex_processes_observed": 2,
+  "codex_cli_available": true,
+  "gh_cli_available": false,
+  "dispatcher_separate_from_app": "NOT_OBSERVED_IN_SCOPED_READONLY_AUDIT",
+  "aci0374_original_trigger": "UNVERIFIED: direct user execution instruction recorded, no historical process/scheduler trigger receipt retained",
+  "limitations": [
+    "No exhaustive administrator/all-user service forensic audit",
+    "App heartbeat running this turn does not prove 24x7/offline unattended execution",
+    "No installation/start/task scheduling/configuration changes"
+  ],
+  "next": "Issue10 dispatcher design/installation requires separately explicit authorization; this heartbeat already invokes local tools, unlike GitHub Actions CI"
+}
