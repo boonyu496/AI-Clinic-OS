@@ -1,0 +1,19 @@
+{
+  "registryId": "hqms-nhc-clinical-2.0-2022-summary",
+  "datasetVersion": "2.0-2022-summary",
+  "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
+  "publicationDate": null,
+  "sourceUrl": "https://doc.hqms.org.cn/mjz/门（急）诊诊疗信息页数据报告相关资料包.rar",
+  "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
+  "expectedPreviewContentSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
+  "mainSheet": "2.0（2022汇总版）",
+  "expectedRows": 35867,
+  "expectedPrimaryRows": 35867,
+  "expectedAdditionalOnlyRows": 0,
+  "expectedRetirementRows": 0,
+  "retirementData": "NOT_SUPPLIED",
+  "state": "DRAFT",
+  "currentness": "UNVERIFIED",
+  "licenseStatus": "PENDING_REVIEW",
+  "note": "Full original recovered. Publication date not asserted; no retirement mapping inferred. Source preview only; not clinical activation or redistribution approval."
+}

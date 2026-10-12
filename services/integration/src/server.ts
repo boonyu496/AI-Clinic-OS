@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { FilePhysicianCatalogCosignProvider } from "./adapters/diagnosis-code-catalog/physician-cosign-file.js";
+import { FileSourceUseReceiptProvider } from "./adapters/diagnosis-code-catalog/source-use-receipt-file.js";
 import { ErpNextRestDrugImportWriter } from "./adapters/erpnext/erpnext-rest-drug-import-writer.js";
 import { PurchaseDrugIntakeStore } from "./database/purchase-drug-intake-store.js";
 import { Pool } from "pg";
@@ -608,6 +610,29 @@ const app = buildApp({
           clinicalWriteRuntime.knowledgeReferenceCatalogRepository,
         knowledgeRetrievalChunkRepository:
           clinicalWriteRuntime.knowledgeRetrievalChunkRepository,
+        diagnosisCatalogReleaseRepository:
+          clinicalWriteRuntime.diagnosisCatalogReleaseRepository,
+        ...(process.env.DIAGNOSIS_PHYSICIAN_COSIGN_FILE ||
+        process.env.DIAGNOSIS_PHYSICIAN_COSIGN_SHA256
+          ? {
+              diagnosisPhysicianCatalogCosignProvider:
+                new FilePhysicianCatalogCosignProvider(
+                  process.env.DIAGNOSIS_PHYSICIAN_COSIGN_FILE ?? "",
+                  process.env.DIAGNOSIS_PHYSICIAN_COSIGN_SHA256 ?? "",
+                ),
+            }
+          : {}),
+        // A partial/bad configuration blocks catalog approval on use, never manual care startup.
+        ...(process.env.DIAGNOSIS_SOURCE_USE_RECEIPT_FILE ||
+        process.env.DIAGNOSIS_SOURCE_USE_RECEIPT_SHA256
+          ? {
+              diagnosisSourceUseReceiptProvider:
+                new FileSourceUseReceiptProvider(
+                  process.env.DIAGNOSIS_SOURCE_USE_RECEIPT_FILE ?? "",
+                  process.env.DIAGNOSIS_SOURCE_USE_RECEIPT_SHA256 ?? "",
+                ),
+            }
+          : {}),
       }
     : {}),
   ...(patientConfirmationRuntime

@@ -1,0 +1,19 @@
+
+ RUN  v4.1.10 C:/Temp/c371/apps/doctor-web
+
+
+ Test Files  5 passed (5)
+      Tests  64 passed (64)
+   Start at  00:32:53
+   Duration  39.89s (transform 1.01s, setup 14.66s, import 2.12s, tests 3.95s, environment 55.83s)
+
+
+ RUN  v4.1.10 C:/Temp/c371/apps/doctor-web
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  00:36:58
+   Duration  2.74s (transform 115ms, setup 311ms, import 156ms, tests 728ms, environment 1.36s)
+
+

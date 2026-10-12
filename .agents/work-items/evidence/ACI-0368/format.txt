@@ -1,0 +1,4 @@
+docs/governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md 46ms (unchanged)
+docs/governance/REQUEST-FULFILLMENT-LEDGER.json 110ms
+Checking formatting...
+All matched files use Prettier code style!

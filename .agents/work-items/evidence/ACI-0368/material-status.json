@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-10-11T14:33:36.534Z",
+  "physician_nomination": "OWNER_CHANGED_PRIVATE_REFERENCE",
+  "private_reference": "secure://local/ACI-0368/nominated-physician-successor",
+  "credential_images_received": 2,
+  "authenticity_verified": false,
+  "current_clinic_registration_verified": false,
+  "physician_exact_cosign_verified": false,
+  "source_use_review": "PENDING_DOCUMENT_SPECIFIC_REVIEW",
+  "formal_catalog_admission": false,
+  "original_source_reused": true,
+  "runtime_accounts_modified": false
+}

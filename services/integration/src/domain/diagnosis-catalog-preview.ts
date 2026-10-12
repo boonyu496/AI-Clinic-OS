@@ -1,6 +1,17 @@
 import { z } from "zod";
 import { hashCanonicalJson } from "./canonical-json-hash.js";
 import registry from "./diagnosis-source-registry.json" with { type: "json" };
+import registry2022 from "./diagnosis-source-registry-2022.json" with { type: "json" };
+
+const source2022 = z
+  .object({
+    registryId: z.literal(registry2022.registryId),
+    datasetVersion: z.literal(registry2022.datasetVersion),
+    publicationDate: z.null(),
+    sourceUrl: z.literal(registry2022.sourceUrl),
+    sourceSha256: z.literal(registry2022.sourceSha256),
+  })
+  .strict();
 
 const cell = z
   .string()
@@ -31,22 +42,26 @@ const entry = z
 export const diagnosisCatalogPreviewSchema = z
   .object({
     schemaVersion: z.literal("diagnosis-preview-v1"),
-    generatedBy: z.literal(
+    generatedBy: z.enum([
       "tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py",
-    ),
+      "services/integration/src/scripts/preview-nhc-2022-catalog.ts",
+    ]),
     system: z.literal("urn:ai-clinic:nhc-icd10-clinical:2.0"),
     state: z.literal("DRAFT"),
     currentness: z.literal("UNVERIFIED"),
     licenseStatus: z.literal("PENDING_REVIEW"),
-    source: z
-      .object({
-        registryId: z.literal(registry.registryId),
-        datasetVersion: z.literal(registry.datasetVersion),
-        publicationDate: z.literal(registry.publicationDate),
-        sourceUrl: z.literal(registry.sourceUrl),
-        sourceSha256: z.literal(registry.sourceSha256),
-      })
-      .strict(),
+    source: z.union([
+      z
+        .object({
+          registryId: z.literal(registry.registryId),
+          datasetVersion: z.literal(registry.datasetVersion),
+          publicationDate: z.literal(registry.publicationDate),
+          sourceUrl: z.literal(registry.sourceUrl),
+          sourceSha256: z.literal(registry.sourceSha256),
+        })
+        .strict(),
+      source2022,
+    ]),
     entries: z.array(entry).min(1).max(50000),
     retirements: z
       .array(
@@ -68,7 +83,7 @@ export const diagnosisCatalogPreviewSchema = z
       .array(
         z
           .object({
-            sheet: z.enum(["2.0", "停用"]),
+            sheet: z.enum(["2.0", "停用", "2.0（2022汇总版）"]),
             sourceRow: rowNumber,
             field: z.enum([
               "mainCode",
@@ -117,13 +132,22 @@ export function validateDiagnosisCatalogPreview(
   const result = diagnosisCatalogPreviewSchema.safeParse(input);
   if (!result.success) return { ok: false, code: "DIAGNOSIS_PREVIEW_INVALID" };
   const preview = result.data;
+  const pin =
+    preview.source.registryId === registry2022.registryId
+      ? registry2022
+      : registry;
+  const expectedGenerator =
+    pin === registry2022
+      ? "services/integration/src/scripts/preview-nhc-2022-catalog.ts"
+      : "tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py";
+  if (preview.generatedBy !== expectedGenerator)
+    return { ok: false, code: "DIAGNOSIS_PREVIEW_INVALID" };
   const primaryCount = preview.entries.filter((row) => row.mainCode).length;
   if (
-    preview.entries.length !== registry.expectedRows ||
-    primaryCount !== registry.expectedPrimaryRows ||
-    preview.entries.length - primaryCount !==
-      registry.expectedAdditionalOnlyRows ||
-    preview.retirements.length !== registry.expectedRetirementRows
+    preview.entries.length !== pin.expectedRows ||
+    primaryCount !== pin.expectedPrimaryRows ||
+    preview.entries.length - primaryCount !== pin.expectedAdditionalOnlyRows ||
+    preview.retirements.length !== pin.expectedRetirementRows
   )
     return { ok: false, code: "DIAGNOSIS_PREVIEW_COUNT_MISMATCH" };
   const entries = new Set<string>();
@@ -147,7 +171,7 @@ export function validateDiagnosisCatalogPreview(
   }
   const { contentSha256, ...payload } = preview;
   if (
-    contentSha256 !== registry.expectedPreviewContentSha256 ||
+    contentSha256 !== pin.expectedPreviewContentSha256 ||
     hashCanonicalJson(payload) !== contentSha256
   )
     return { ok: false, code: "DIAGNOSIS_PREVIEW_HASH_MISMATCH" };

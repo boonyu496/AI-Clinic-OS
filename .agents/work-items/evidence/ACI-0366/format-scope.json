@@ -1,0 +1,17 @@
+{
+  "method": "Preserve existing docs prefixes; format only appended fragments; replace only REQ-W04 object in ledger",
+  "diagnostics": [
+    {
+      "path": "docs/README.md",
+      "baseline_formatted": true,
+      "new_fragment_formatted": true,
+      "prefix_preserved": true
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "baseline_formatted": true,
+      "new_fragment_formatted": true,
+      "prefix_preserved": true
+    }
+  ]
+}

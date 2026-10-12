@@ -22172,3 +22172,67 @@ Candidate 5ae261d429391dd603a10faf1c7e49f29300b2f7；Parent 5c71110d8aaf75b65c67
 - 检查/变更：新AP/freeze/签收检查、0362当前工单/交接、新0363工单/task/output/evidence/handoff/doc与索引/路线/总账指针。隔离exact ad377基线及本轮源后继治理/工单/交接/需求门禁/敏感/相称format PASS，4个Draft202012 schema与self/raw引用PASS，25治理合同PASS；8117共享原文件/HEAD/index/原tag与append前缀保全。共享原脏树需求门禁FAIL保持（AppPrescriptionPanel历史hash与旧依赖），不以隔离PASS冒充共享绿。原scope glob/夹具标记检查/复制缺VR/格式初FAIL已记录修正。
 - 归属/权限/审计/临床安全：Medplum临床、Integration工作层、ERP经营归属保持；业务/来源pin/API/migration/dependency未改，无Provider/SSH/云端/患者/正式临床动作。纯来源与治理材料没有新临床或E2E测试；W11整卡最终生产结案与旧聚合合同另需证据对账，不能删FAIL或改门禁。GO_LIVE_WITHHELD。
 - 下一步：有权资料提供方按ACI-0363-source-provider-checklist导出完整官方原件/出处说明，不交账户；核全量版本与使用依据，具资格医师纳入后领取最小接线后继。新治理来源候选见0363-candidate外置pin，未独立接受/未merge/push/deploy；建议来源实物审查与适用独立复核协议，业务接线时按模块使用技能。
+
+## codex@host | 2026-10-11T11:56:46.979Z | ACI-0365强制接管与W04完整2022来源复用后继
+
+- 授权/目标：owner明确授权强制接管；保留原0364锁/共享未提交成果，找回的原件直接用于V1 W04受控后继，不重复写已有功能。
+- 结果：完整2022原件35867行与第二阅读器逐行相同、新增5/改名2核对；复用8a5333bc历史解析/检索，修正大小写/空格归一化及首表回退，来源行/hash前置、2022独立pin与既有DRAFT校验/CLI完成。原2021pin/脚本及正式目录/确认保持；原0363未取得原件仅是历史，当前来源阻断已解除。
+- 变更/检查：仅隔离树C:/Temp/clinic-aci0365-w04-2022的W04来源软件和对应工单/证据/文档；目录43和临床回归62通过、Integration类型检查、实际CLI/覆盖/激活参数拒绝、严格Schema/self-hash/raw引用通过；最终checks.json记录实际门禁。原首次登记/lint失败保留，不冒称独立复核。共享HEAD/index和既有status及受保护源字节核对保全。
+- 安全/剩余：DRAFT不可正式诊断，未导入数据库/激活/Provider/FHIR/ERP/发布。Medplum临床、Integration工作层、ERP经营归属和权限/审计/医师确认不改，无API/迁移/依赖变更。完整W04 PARTIAL，医师适用性/使用依据、独立复核及运行接线仍待，GO_LIVE_WITHHELD。
+- 下一步：其他AI复核ACI-0365新exact增量与两真实来源；之后复用已定位版本管理/平台维护，仅补tenant/clinic/审核审计差异，不覆盖旧0045/0046迁移。具体入口见ACI-0365交接/来源后继报告；建议karpathy-guidelines控制范围、来源文件核对用spreadsheets。
+
+
+## codex@host | 2026-10-11T12:50:40.925Z | ACI-0365签收与ACI-0366 W04接线准备
+
+- AP-036501接受exact ee2b502905e63653e98b36e42c1f765b3d198922/VR-036501来源软件切片，freeze freeze/aci-0365-w04-source-accepted-20261011；46路径、14独立raw引用/selfhash、原件hash核验一致。未重跑43+62测试，不把报告核验当自身独立终验。完整W04 PARTIAL，GO_LIVE_WITHHELD。
+- ACI-0366仅准备：9旧文件/7实际差异及最小修复/验证矩阵，既有NMPA36范本与GitHub101资料回执/原件核对复用。用户提名确认人采用本地受控引用，非资格/目录会签；适用使用依据待证。无运行代码/数据库/激活/API/迁移/依赖/Provider/患者/merge/push/deploy动作。
+- Medplum临床/Integration知识工作层/ERP经营归属和权限/审计/显式医师确认保持；候选业务与共享HEAD/index不改。下一不同AI核准备范围；后继scoped STAGED审核软件与正式目录激活分清门禁，不越W06。建议karpathy-guidelines及独立复核协议。
+
+
+## codex@host | 2026-10-11T13:27:39.824Z | ACI-0367 W04范围暂存/审核软件后继
+
+- ACI0365已经AP-036501签收：原件/VR14raw/46path重新核验，旧AP/候选/解析器不改。ACI0367复用已取得原件、全量校验、排名、授权和事务，新增诊所scoped STAGED/医师显式审核/来源使用pin文件/append-only事务审计、幂等/unknown commit核对，实际API/runtime组装；0079加法迁移，不改0045/46或Condition。
+- 35项新测试（10私有PG）和146项目录/临床/授权回归全通过无跳过，typecheck通过；原件35867行往返、跨诊所/租户、并发重试、审计失败回滚/读取阻断、真实PG未知提交回读及实际app端点。首轮环境/登记/校验失败保留，最终日志见evidence/ACI-0367。高风险后继待其他AI exact独立复核，实施自测非最终验收。
+- 变更只在隔离后继工作树；共享脏树业务/HEAD/index和已接受来源保全。Integration知识工作层/Medplum临床/ERP经营归属不变，无患者/FHIR/ERP/Provider操作、真实资料许可/医师签名或merge/push/deploy。
+- 完整W04 PARTIAL、GO_LIVE_WITHHELD；APPROVED仍STAGED、usableForFormalDiagnosis=false，无activate。人按治理文档3步骤核具资格医师、exact目录适用范围和来源实际用途依据；工程由AI整理接线，后继才接同approved scoped release的正式检索/Condition并做真实FHIR/浏览器验证。建议karpathy-guidelines与独立复核协议。
+
+
+## codex@host | 2026-10-11T14:38:33.351Z | ACI-0368 Condition来源字段拒绝软件自测
+
+AP036701接受前驱f23d3544；新候选strict schema与应用入口复验，4业务路径，无新依赖/API/迁移/数据库/患者操作。12反例RED到GREEN，最终174项/11文件全执行无skip与typecheck PASS；前驱冻结/凭证私人保全，真实资格/会签/用途/正式同版目录/FHIR/浏览器仍待。新后继待另一AI独立复核，完整W04 PARTIAL、GO_LIVE_WITHHELD。建议独立复核协议。
+
+## codex@host | 2026-10-11T15:29:23.328Z | ACI-0369正式同版目录后端自测
+
+- 状态：IMPLEMENTED/TESTED，自身AWAITING_VALIDATION；0368 AP036801已接受/冻结，未改旧候选。
+- 范围：复用原件/源码，新增服务端医师exact会签门禁、正式codes和Condition selection绑定，FHIR version/provenance/精确回读；scoped审核/用途/不可变/读取审计和临床写意图沿用。22业务文件，无SQL/依赖/迁移变更。患者事实唯一归Medplum，目录不存患者，无ERP边界变更。
+- 验证：345项/23文件全部PASS、0skip（73新增，272回归；11真PG含1新同版检索测试），typecheck/lint通过，治理/候选封存随后核。PG新空集群已停止，保留审计；初轮连接/fixture/严格时钟问题保留证据，不篡改失败测试。
+- 剩余：本人exact会签/实际用途与当前诊所资格均未核；软件未配置实际启用、UI选择接线/真实FHIR/browser待。新exact需不同AI独立复核，再owner；完整W04 PARTIAL、GO_LIVE_WITHHELD，无merge/push/deploy。建议独立复核制度与karpathy-guidelines。
+
+
+## codex@host | 2026-10-11T15:35:55.109Z | ACI-0369 FHIR边界最后复验
+
+新加FHIR调用前第二次同版准入检查，覆盖遇诊/写意图I/O之后会签撤回和用途到期；无FHIR写的失败记FAILED，不确定审计保留原键恢复。最终18文件300、恢复4文件36、私有PG1文件11，共347/23文件0skip（75新+272回归），typecheck/lint再次通过。未改SQL、实际配置、UI或旧候选；新后继仍待独立复核。
+
+## codex@host | 2026-10-11T16:01:53.823Z | ACI-0370 / ACI-0369返修
+
+VR-036901缺陷CONFIRMED，原76路径/14raw引用/selfhash核验见.agents/work-items/evidence/ACI-0370/prior-review-audit.json。共用admitted绑定会签与当前有效医师PractitionerRole，1生产+3测试文件；详见docs/governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md与checks.json。原候选/pin/FAIL/AP不改。
+## 尚未完成与阻塞
+新exact非实施者独立复验/owner签收；实际现行诊所注册/本人exact会签/来源用途审核、UI/真实FHIR/browser未齐，不配置启用。
+## 验证状态
+355项/23文件0skip：344单位/HTTP/transport和11本次新空库PG16.15；修复前5RED/45PASS，新增8项。类型/4路径ESLint/source-lint通过，治理另见raw证据。私库/桥已停，schema保留。mock不是FHIR/browser；无SQL/迁移/API/依赖变更。全仓verify/build未跑：本项仅权限窄返修，无发布。
+## 下一位 Agent 的安全下一步
+其他AI按新pin完整exact复验，重点异角色检索/确认及FHIR前二次核验、未来/过期和原347无跳过；PASS后owner。未签收前不启用、不写真实FHIR/ERP、不merge/push/deploy。
+## 更新日志
+- 2026-10-11T16:01:53.823Z codex@host完成用户授权返修自测，原独立FAIL保留；建议karpathy-guidelines及独立复核协议。
+
+## codex@host | 2026-10-11T16:35:33.714Z | ACI-0371工作台目录选择软件后继
+
+AP037001签收前驱角色返修，14独立raw/51path/selfhash核验，旧FAIL保留。复用既有工作台/API接正式版本检索/主动选择/同版Condition与响应核验，7业务路径。详见docs/governance/ACI-0371-W04-WORKSPACE-CATALOG.md与checks/browser.json。
+## 尚未完成与阻塞
+本后继其他AI独立exact复核及owner；实际目录用途/医师注册/本人会签/真实FHIR/browser临床边界未齐，不配置启用。
+## 验证状态
+408/27文件0skip（64前端/344后端），类型/7文件ESLint/source-lint；本地实际组件与typed client+合成HTTP桌面/手机PASS。新PG/全仓verify/build未跑：无SQL/后端变化、不作发布；旧11PG不冒充本次实测。首轮夹具错误与修正保留，不削弱测试。
+## 下一位 Agent 的安全下一步
+其他AI新exact核7路径/全部治理/冻结链，重跑64+344和本地受控浏览器；PASS交owner，再满足实际材料/真实FHIR与发布门禁。
+## 更新日志
+- 2026-10-11T16:35:33.714Z codex@host完成授权UI后继软件自测；建议react-best-practices、frontend-testing-debugging及独立复核协议。

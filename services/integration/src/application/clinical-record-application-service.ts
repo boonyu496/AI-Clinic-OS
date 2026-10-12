@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
+import type { AuthenticatedPrincipal } from "../domain/authorization.js";
+import type { DiagnosisCatalogFormalService } from "./diagnosis-catalog-formal-service.js";
+import { hashCanonicalJson } from "../domain/canonical-json-hash.js";
 import {
   clinicalHistoryResourceIds,
+  conditionRecordInputSchema,
   projectClinicalHistory,
   type ClinicalHistoryView,
   type ConditionRecordInput,
@@ -90,6 +94,7 @@ export interface ClinicalRecordApplicationDependencies {
   accessAuditRepository: ClinicalAccessAuditRepository;
   writeIntentRepository: ClinicalWriteIntentRepository;
   clinicMedicalProfileRepository?: ClinicMedicalProfileRepository;
+  diagnosisCatalogFormalService?: DiagnosisCatalogFormalService;
 }
 
 export class ClinicalRecordApplicationService {
@@ -302,6 +307,7 @@ export class ClinicalRecordApplicationService {
     correlationId: string;
     idempotencyKey: string;
     condition: ConditionRecordInput;
+    principal?: AuthenticatedPrincipal;
   }): Promise<ConditionDto> {
     if (input.actor.role !== "DOCTOR") {
       throw new AppError(
@@ -311,6 +317,8 @@ export class ClinicalRecordApplicationService {
         false,
       );
     }
+    // Unsupported catalog provenance must fail, never fall back to legacy coding.
+    const condition = conditionRecordInputSchema.parse(input.condition);
     const medicalProfile = this.dependencies.clinicMedicalProfileRepository
       ? toClinicMedicalProfileView(
           await this.dependencies.clinicMedicalProfileRepository.find(
@@ -318,13 +326,32 @@ export class ClinicalRecordApplicationService {
           ),
         )
       : unconfiguredClinicMedicalProfileView;
-    for (const coding of input.condition.code) {
-      assertDiagnosisCodingAllowed({
-        view: medicalProfile,
-        system: coding.system,
-        code: coding.code,
-      });
-    }
+    if (condition.catalogSelection) {
+      const service = this.dependencies.diagnosisCatalogFormalService;
+      if (!service)
+        throw new AppError(
+          503,
+          "DIAGNOSIS_CATALOG_UNCONFIGURED",
+          "正式诊断目录尚未配置。",
+        );
+      if (!input.principal || input.principal.id !== input.actor.id)
+        throw new AppError(403, "PERMISSION_DENIED", "缺少可信医师身份。");
+      await service.assertSelection(
+        input.principal,
+        input.context,
+        input.correlationId,
+        condition.catalogSelection,
+        condition.code,
+        input.actor.practitionerRoleReference,
+      );
+    } else
+      for (const coding of condition.code) {
+        assertDiagnosisCodingAllowed({
+          view: medicalProfile,
+          system: coding.system,
+          code: coding.code,
+        });
+      }
     const encounter = await this.dependencies.gateway.assertEncounterScope(
       input.context,
       input.encounterId,
@@ -334,7 +361,7 @@ export class ClinicalRecordApplicationService {
       ...input,
       operation,
       patientId: encounter.patientId,
-      payload: input.condition,
+      payload: condition,
     });
     if (intent.status === "SUCCEEDED") {
       return this.readSuccessfulConditionReplay(
@@ -344,6 +371,35 @@ export class ClinicalRecordApplicationService {
       );
     }
     ensureFreshIntent(intent);
+
+    if (condition.catalogSelection) {
+      // Encounter/intent I/O may outlive the first admission check. Recheck immediately
+      // before FHIR; a revoked/expired receipt is a definite no-write failure.
+      try {
+        await this.dependencies.diagnosisCatalogFormalService!.assertSelection(
+          input.principal!,
+          input.context,
+          input.correlationId,
+          condition.catalogSelection,
+          condition.code,
+          input.actor.practitionerRoleReference,
+        );
+      } catch (error) {
+        try {
+          await this.dependencies.writeIntentRepository.recordFailure({
+            intentId: intent.id,
+            errorCode:
+              error instanceof AppError
+                ? error.code
+                : "DIAGNOSIS_CATALOG_UNAVAILABLE",
+            correlationId: input.correlationId,
+          });
+        } catch {
+          throw outcomeUnknown();
+        }
+        throw error;
+      }
+    }
 
     return this.executeWrite(
       intent,
@@ -355,7 +411,7 @@ export class ClinicalRecordApplicationService {
           patientId: encounter.patientId,
           actor: input.actor,
           condition: {
-            ...input.condition,
+            ...condition,
             encounterId: input.encounterId,
           },
           idempotencyReference: intent.idempotencyReference,
@@ -957,6 +1013,14 @@ export class ClinicalRecordApplicationService {
       item.verificationStatus !== "confirmed" ||
       item.clinicalStatus !== input.condition.clinicalStatus ||
       !Array.isArray(item.code) ||
+      (input.condition.catalogSelection &&
+        (hashCanonicalJson(item.catalogSelection ?? null) !==
+          hashCanonicalJson(input.condition.catalogSelection) ||
+          item.code.some(
+            (c) =>
+              c.version !== input.condition.catalogSelection?.datasetVersion ||
+              c.display !== input.condition.code[0]?.display,
+          ))) ||
       JSON.stringify(codingKeys(item.code)) !==
         JSON.stringify(codingKeys(input.condition.code))
     )

@@ -1,0 +1,15 @@
+HEAD=f23d3544096502b1fe9510e394a3090d7595e103
+PARENT=519a8b8030d8da2b0d0eb34d1c411673a061d076
+TREE=af0c11c355987ad839137e915cc3a113ce0db867
+review_base=0bc6337c3c3fb179c9654b0752671639cf4a11c3
+shared_pin_paths=51 raw_and_git_blob_mismatch=0
+pin_inside_commit=false
+implementer_worktree_head=f23d3544096502b1fe9510e394a3090d7595e103 status=CLEAN
+second_pin_copy=NOT_FOUND
+frozen_0365_parser_and_formal_catalog=UNCHANGED
+migrations_changed=0079_only
+w01_server_snapshot_equals_724535d4=true
+ledger_blocked_requirements=10_unchanged_ids
+pg=PostgreSQL 16.15 isolated /tmp/aci0367-review-cursor port 55480 via 127.0.0.1:55991 wire bridge
+review_schemas_before_stop=1
+cluster_stopped=true

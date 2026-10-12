@@ -1034,3 +1034,51 @@ describe("W04 exact confirmed diagnosis replay", () => {
     },
   );
 });
+
+describe("ACI-0368 direct Condition source metadata rejection", () => {
+  it.each(["root", "coding"])(
+    "rejects %s metadata even when an internal caller bypasses HTTP",
+    async (level) => {
+      const clinicalGateway = gateway({
+        createCondition: vi
+          .fn()
+          .mockResolvedValue({ id: "condition-source-guard", version: "1" }),
+      });
+      const repository = intentRepository();
+      const service = new ClinicalRecordApplicationService({
+        gateway: clinicalGateway,
+        accessAuditRepository: { recordRead: vi.fn() },
+        writeIntentRepository: repository,
+      });
+      const coding = {
+        system: "http://hl7.org/fhir/sid/icd-10",
+        code: "J06.9",
+        display: "急性上呼吸道感染",
+      };
+      const condition = {
+        encounterId: "encounter-1",
+        clinicalStatus: "active",
+        verificationStatus: "confirmed",
+        code: [
+          level === "coding"
+            ? { ...coding, catalogVersion: "2022-STAGED" }
+            : coding,
+        ],
+        ...(level === "root" ? { releaseId: "unadmitted-staged-release" } : {}),
+      };
+      await expect(
+        service.confirmCondition({
+          context,
+          actor,
+          encounterId: "encounter-1",
+          correlationId: "corr-source-guard",
+          idempotencyKey: "source-guard-key",
+          condition: condition as never,
+        }),
+      ).rejects.toMatchObject({ name: "ZodError" });
+      expect(clinicalGateway.assertEncounterScope).not.toHaveBeenCalled();
+      expect(repository.begin).not.toHaveBeenCalled();
+      expect(clinicalGateway.createCondition).not.toHaveBeenCalled();
+    },
+  );
+});

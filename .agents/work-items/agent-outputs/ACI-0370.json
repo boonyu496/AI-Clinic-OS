@@ -1,0 +1,233 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0370",
+  "correlation_id": "e2138419-1a20-4987-8752-40f78457d1e1",
+  "causation_id": "a3b72132-2e9d-4967-bbe4-26597eba6741",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0370/owner-authorization.md",
+        "integrity_sha256": "12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "157f3eb7a63f021663a7e7d0fd03a7d8a987da2e909bdac0415ebbb25eca1840"
+    }
+  },
+  "message_id": "883b8477-fd42-4a20-9aeb-34c01e251e04",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["orchestrator"],
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md",
+      "integrity_sha256": "2794f7b6d32a1fd9f11226a842f1be274c719966bccde60381b4a1227bbb90eb",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/prior-review-audit.json",
+      "integrity_sha256": "8c40faee5f9d0df5d6adbf007e68e74d4c4076ede53031f90caf049983afe110",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/checks.json",
+      "integrity_sha256": "7c2e56f7f10b24534bf6880d0c71758e7f6eb9df28dc110a50df852debe84642",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/red-tests.txt",
+      "integrity_sha256": "1cf9efc45ec3daf4552debf7b958973a5b0707946b5135b1c5087974c29feb73",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/tests.txt",
+      "integrity_sha256": "6b9b618ac77c656068116ea8485bd54881eebbbcd323f444869fde13731c109c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/pg-tests.txt",
+      "integrity_sha256": "689f86bcd61e5d08823aa88bbdc3b47583b24c908bd1e10d49c2b6ad92a89e41",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/pg-identity.json",
+      "integrity_sha256": "56dcd6b8f127a3ca0b1d08374fbeb2ee6b90bc847ccf8d2bdc797f92158ee18a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/pg-stop.txt",
+      "integrity_sha256": "f739938cc9ac3c03e7d773e0b91fbb32743df7ad6e5d499f14e31a784297dfaf",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/typecheck.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/source-lint.txt",
+      "integrity_sha256": "ef93b518ddfc1c9a74aea511db89652e6a765348602868017b819e034002ad73",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0370-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0370-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "ACI-0369 VR-036901已最小返修：共用准入绑定当前医师会签角色，原347+新增8=355项/23文件全部PASS、0skip含11本次隔离PG；待独立复验与owner。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md",
+      "integrity_sha256": "2794f7b6d32a1fd9f11226a842f1be274c719966bccde60381b4a1227bbb90eb",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/prior-review-audit.json",
+      "integrity_sha256": "8c40faee5f9d0df5d6adbf007e68e74d4c4076ede53031f90caf049983afe110",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/checks.json",
+      "integrity_sha256": "7c2e56f7f10b24534bf6880d0c71758e7f6eb9df28dc110a50df852debe84642",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/red-tests.txt",
+      "integrity_sha256": "1cf9efc45ec3daf4552debf7b958973a5b0707946b5135b1c5087974c29feb73",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/tests.txt",
+      "integrity_sha256": "6b9b618ac77c656068116ea8485bd54881eebbbcd323f444869fde13731c109c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/pg-tests.txt",
+      "integrity_sha256": "689f86bcd61e5d08823aa88bbdc3b47583b24c908bd1e10d49c2b6ad92a89e41",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/pg-identity.json",
+      "integrity_sha256": "56dcd6b8f127a3ca0b1d08374fbeb2ee6b90bc847ccf8d2bdc797f92158ee18a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/pg-stop.txt",
+      "integrity_sha256": "f739938cc9ac3c03e7d773e0b91fbb32743df7ad6e5d499f14e31a784297dfaf",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/typecheck.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/source-lint.txt",
+      "integrity_sha256": "ef93b518ddfc1c9a74aea511db89652e6a765348602868017b819e034002ad73",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["PhysicianCosignCurrentRoleBinding@ACI-0370"],
+  "risk_and_fallback": "IMPLEMENTED/TESTED，原FAIL保留；自测不是独立验收，真实FHIR/browser/资料配置未验，GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "同诊所异角色会签拒绝检索、选择及HTTP确认，createCondition不得调用",
+      "患者/意图I/O后换会签角色也拒绝并记录FAILED；匹配角色仍成功",
+      "未来会签和过期时间严格拒绝，不增加时间宽容",
+      "原347项全部重跑0skip，包括隔离真PG11项；类型/lint/治理通过",
+      "旧候选/pin/FAIL/AP冻结保留，新exact待非实施者复验及owner签收"
+    ],
+    "blocked_by": [
+      "Independent review",
+      "Actual physician cosign and source-use receipt; FHIR/browser"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/checks.json",
+      "integrity_sha256": "7c2e56f7f10b24534bf6880d0c71758e7f6eb9df28dc110a50df852debe84642",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md",
+      "integrity_sha256": "2794f7b6d32a1fd9f11226a842f1be274c719966bccde60381b4a1227bbb90eb",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/owner-authorization.md",
+      "integrity_sha256": "12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "f7df6a56360675432d7948ae3f6e4ae1f8250c765513feead295bf03f1c536a1"
+}

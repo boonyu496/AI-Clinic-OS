@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Temp/c370/services/integration
+
+
+ Test Files  22 passed (22)
+      Tests  344 passed (344)
+   Start at  23:58:36
+   Duration  5.23s (transform 7.98s, setup 0ms, import 17.36s, tests 16.60s, environment 3ms)
+

@@ -253,3 +253,26 @@ AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./gove
 ## ACI-0362签收与ACI-0363来源前置
 
 AP-036201已签收ad377a6c/VR-036202当前W11软件与测试站版本，owner直接确认现场复核；[W04官方完整目录来源核验](governance/ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md)为DRAFT/BLOCKED_SOURCE_ORIGINAL，未接临床目录或越W06，GO_LIVE_WITHHELD。
+
+## ACI-0365 W04完整2022来源后继
+
+[2022原件恢复及既有解析复用](governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md)为DRAFT/AWAITING_VALIDATION；完整35867行已取得并核对，旧0363未取得记录保留历史。正式目录、医师确认和W06依赖不抬级。
+
+## ACI-0365来源签收与ACI-0366接线准备
+
+AP-036501接受ee2b5029完整2022 DRAFT预览；[W04运行接线差异准备](governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md)（DRAFT/待独立复核）复用旧版本维护与已取得资料，仅核实际scope/审核/审计/Condition差异。完整W04 PARTIAL，目录未激活，GO_LIVE_WITHHELD。
+
+
+## ACI-0367 W04范围暂存与审核软件后继
+
+[诊所范围STAGED/显式医师审核/事务审计](governance/ACI-0367-W04-SCOPED-STAGING.md)（DRAFT/AWAITING_VALIDATION）已实施自测，复用已签收来源与现有代码。正式目录不可用、Condition后继及真实医师/使用依据待证，完整W04 PARTIAL。
+
+
+ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PROGRESS；见governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md。
+
+
+[ACI-0369 W04受控同版目录检索与诊断确认](./governance/ACI-0369-W04-FORMAL-CATALOG-BINDING.md)：DRAFT软件后继；复用0365/0367/0368，真实启用/完整W04仍待。
+
+[ACI-0370目录会签角色返修](governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md)：DRAFT，VR036901 FAIL返修，新后继待独立复验。
+
+[ACI-0371医生工作台目录选择](governance/ACI-0371-W04-WORKSPACE-CATALOG.md)：DRAFT/IN_PROGRESS；前驱AP037001已接受，新UI独立复核另行。

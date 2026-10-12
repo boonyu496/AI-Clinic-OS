@@ -90,7 +90,14 @@ import { registerInventoryReminderRoutes } from "./routes/inventory-reminders.js
 import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicMedicalProfileRoutes } from "./routes/clinic-medical-profile.js";
 import { registerPlatformAdminRoutes } from "./routes/platform-admin.js";
+import { registerDiagnosisCatalogReleaseRoutes } from "./routes/diagnosis-catalog-releases.js";
+import type {
+  DiagnosisCatalogReleaseRepository,
+  SourceUseReceiptProvider,
+} from "./ports/diagnosis-catalog-release-repository.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
+import { DiagnosisCatalogFormalService } from "./application/diagnosis-catalog-formal-service.js";
+import type { PhysicianCatalogCosignProvider } from "./ports/diagnosis-catalog-release-repository.js";
 import { registerClinicalRecordRoutes } from "./routes/clinical-records.js";
 import { registerClinicalScribeRoutes } from "./routes/clinical-scribe.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
@@ -170,6 +177,9 @@ export interface BuildAppOptions {
   knowledgeSourceCatalogRepository?: KnowledgeSourceCatalogRepository;
   knowledgeReferenceCatalogRepository?: KnowledgeReferenceCatalogRepository;
   knowledgeRetrievalChunkRepository?: KnowledgeRetrievalChunkRepository;
+  diagnosisCatalogReleaseRepository?: DiagnosisCatalogReleaseRepository;
+  diagnosisSourceUseReceiptProvider?: SourceUseReceiptProvider;
+  diagnosisPhysicianCatalogCosignProvider?: PhysicianCatalogCosignProvider;
   knowledgeEmbeddingProvider?: KnowledgeEmbeddingProvider;
   medicationCandidateProposer?: MedicationCandidateProposer;
   medicationCandidateRunRepository?: MedicationCandidateRunRepository;
@@ -616,7 +626,17 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.now ? { now: options.now } : {}),
     authorizationService,
   });
+  const diagnosisCatalogFormalService =
+    options.diagnosisCatalogReleaseRepository
+      ? new DiagnosisCatalogFormalService(
+          options.diagnosisCatalogReleaseRepository,
+          options.diagnosisSourceUseReceiptProvider,
+          options.diagnosisPhysicianCatalogCosignProvider,
+          options.clinicMedicalProfileRepository,
+        )
+      : undefined;
   registerClinicalRecordRoutes(app, {
+    ...(diagnosisCatalogFormalService ? { diagnosisCatalogFormalService } : {}),
     ...(options.clinicalRecordGateway
       ? { clinicalRecordGateway: options.clinicalRecordGateway }
       : {}),
@@ -1204,6 +1224,25 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.drugImportErpWriter
       ? { drugImportErpWriter: options.drugImportErpWriter }
+      : {}),
+    authorizationService,
+  });
+  registerDiagnosisCatalogReleaseRoutes(app, {
+    ...(diagnosisCatalogFormalService ? { diagnosisCatalogFormalService } : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.diagnosisCatalogReleaseRepository
+      ? {
+          diagnosisCatalogReleaseRepository:
+            options.diagnosisCatalogReleaseRepository,
+        }
+      : {}),
+    ...(options.diagnosisSourceUseReceiptProvider
+      ? {
+          diagnosisSourceUseReceiptProvider:
+            options.diagnosisSourceUseReceiptProvider,
+        }
       : {}),
     authorizationService,
   });

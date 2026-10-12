@@ -109,3 +109,7 @@ Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参�
 ## ACI-0327 软件后继（DRAFT，待独立复核）
 
 来源可信性、许可用途、说明书独立审核和历史行失败关闭合同；新增迁移0078，不更改事实归属。见 [来源返修合同](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md)。
+
+## ACI-0365国家临床版2022来源后继
+
+新增2022 DRAFT来源pin与操作员预览CLI，复用历史第一方解析、保留原文及来源行，接入既有预览校验；2021来源/停用表保留。原件和全量预览在Git外，无知识发布/患者事实/正式目录激活。版本与缺失退休映射语义见governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md。

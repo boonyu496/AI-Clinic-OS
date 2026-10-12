@@ -1,0 +1,3 @@
+PostgreSQL 16.15 isolated /tmp/aci0370-review-cursor port 55484 via 127.0.0.1:55995
+review_schemas_before_stop=1
+cluster_stopped=true

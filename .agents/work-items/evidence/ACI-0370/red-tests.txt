@@ -1,0 +1,683 @@
+
+ RUN  v4.1.10 C:/Temp/c370/services/integration
+
+ ❯ src/application/clinical-record-catalog.test.ts (17 tests | 2 failed) 2760ms
+   × blocks differentRole cosign before opening a clinical intent or writing FHIR 260ms
+   × rechecks the cosign role after encounter/intent I/O before writing FHIR 266ms
+ ❯ src/routes/diagnosis-catalog-formal.test.ts (9 tests | 2 failed) 1618ms
+   × rejects another role's cosign at the search HTTP boundary 388ms
+   × rejects another role's cosign at the confirm HTTP boundary 307ms
+ ❯ src/application/diagnosis-catalog-formal-service.test.ts (24 tests | 1 failed) 3107ms
+   × blocks differentRole cosign at both search and selection admission 170ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/application/clinical-record-catalog.test.ts > blocks differentRole cosign before opening a clinical intent or writing FHIR
+AssertionError: promise resolved "{ id: 'fixture-condition', …(6) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "catalogSelection": {
++     "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++     "datasetVersion": "2.0-2022-summary",
++     "medicalProfileVersion": 3,
++     "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++     "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++     "releaseVersion": 2,
++     "sourceRow": 15573,
++     "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++   },
++   "clinicalStatus": "active",
++   "code": [
++     {
++       "code": "K04.000",
++       "display": "牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++       "version": "2.0-2022-summary",
++     },
++   ],
++   "encounterId": "fixture-encounter",
++   "id": "fixture-condition",
++   "verificationStatus": "confirmed",
++   "version": "1",
+  }
+
+ ❯ src/application/clinical-record-catalog.test.ts:105:6
+    103|     await expect(
+    104|       f.clinicalService.confirmCondition(f.input),
+    105|     ).rejects.toMatchObject({ code: "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIR…
+       |      ^
+    106|     expect(f.intents.begin).not.toHaveBeenCalled();
+    107|     expect(f.gateway.createCondition).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/application/clinical-record-catalog.test.ts > rechecks the cosign role after encounter/intent I/O before writing FHIR
+AssertionError: promise resolved "{ id: 'fixture-condition', …(6) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "catalogSelection": {
++     "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++     "datasetVersion": "2.0-2022-summary",
++     "medicalProfileVersion": 3,
++     "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++     "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++     "releaseVersion": 2,
++     "sourceRow": 15573,
++     "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++   },
++   "clinicalStatus": "active",
++   "code": [
++     {
++       "code": "K04.000",
++       "display": "牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++       "version": "2.0-2022-summary",
++     },
++   ],
++   "encounterId": "fixture-encounter",
++   "id": "fixture-condition",
++   "verificationStatus": "confirmed",
++   "version": "1",
+  }
+
+ ❯ src/application/clinical-record-catalog.test.ts:118:4
+    116|   await expect(
+    117|     f.clinicalService.confirmCondition(f.input),
+    118|   ).rejects.toMatchObject({ code: "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED…
+       |    ^
+    119|   expect(f.intents.begin).toHaveBeenCalledOnce();
+    120|   expect(f.gateway.createCondition).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/application/diagnosis-catalog-formal-service.test.ts > blocks differentRole cosign at both search and selection admission
+AssertionError: promise resolved "{ entries: [ { …(4) }, …(34) ], …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "datasetVersion": "2.0-2022-summary",
++   "entries": [
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15573,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.000",
++       "display": "牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15587,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.201",
++       "display": "牙髓石",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15580,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.003",
++       "display": "牙髓脓肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15582,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.005",
++       "display": "牙髓息肉",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15583,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.100",
++       "display": "牙髓坏死",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15584,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.101",
++       "display": "牙髓坏疽",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15585,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.200",
++       "display": "牙髓变性",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15586,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.200x003",
++       "display": "牙髓钙化",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15596,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.701",
++       "display": "根尖脓肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15597,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.702",
++       "display": "牙槽脓肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15599,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.800",
++       "display": "牙根囊肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15601,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.801",
++       "display": "根尖囊肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15578,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.001",
++       "display": "急性牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15579,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.002",
++       "display": "慢性牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15592,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.500x001",
++       "display": "牙根肉芽肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15593,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.501",
++       "display": "根尖肉芽肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15602,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.802",
++       "display": "根尖周囊肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15574,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.000x007",
++       "display": "溃疡性牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15575,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.000x008",
++       "display": "增生性牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15576,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.000x011",
++       "display": "可逆性牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15581,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.004",
++       "display": "化脓性牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15590,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.401",
++       "display": "急性根尖周炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15598,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.703",
++       "display": "剩余牙根脓肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15600,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.800x001",
++       "display": "牙-牙槽囊肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15603,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.803",
++       "display": "残余牙根囊肿",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15577,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.000x012",
++       "display": "不可逆性牙髓炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15591,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.500",
++       "display": "慢性根尖牙周炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15607,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.902",
++       "display": "牙周牙髓综合征",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15588,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.300",
++       "display": "牙髓异常硬组织形成",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15594,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.600",
++       "display": "根尖周脓肿伴有窦道",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15595,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.700",
++       "display": "根尖周脓肿不伴有窦道",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15606,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.901",
++       "display": "牙髓和根尖周组织疾病",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15589,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.400",
++       "display": "急性牙髓源性根尖牙周炎",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15605,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.900x001",
++       "display": "牙髓和根尖周组织其他疾病",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++     {
++       "catalogSelection": {
++         "cosignId": "39d2ed3f-7bc4-43c4-9f48-645e1388e7de",
++         "datasetVersion": "2.0-2022-summary",
++         "medicalProfileVersion": 3,
++         "previewSha256": "d3def35801e7184cc1f2766eec84c833b4496ae31cba546a86fabf14a95e9cd5",
++         "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++         "releaseVersion": 2,
++         "sourceRow": 15604,
++         "sourceSha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
++       },
++       "code": "K04.900",
++       "display": "牙髓和根尖周组织其他和未特指的疾病",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++   ],
++   "releaseId": "c0f0852e-23a5-4ae8-b27e-97628f6747d2",
++   "usableForFormalDiagnosis": true,
++   "validUntil": "2026-10-11T16:58:13.504Z",
+  }
+
+ ❯ src/application/diagnosis-catalog-formal-service.test.ts:23:6
+     21|     await expect(
+     22|       f.service.search(principal, scope, "fixture-corr", f.release.id,…
+     23|     ).rejects.toMatchObject({ code: "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIR…
+       |      ^
+     24|     await expect(
+     25|       f.service.assertSelection(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/routes/diagnosis-catalog-formal.test.ts > rejects another role's cosign at the search HTTP boundary
+ FAIL  src/routes/diagnosis-catalog-formal.test.ts > rejects another role's cosign at the confirm HTTP boundary
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ src/routes/diagnosis-catalog-formal.test.ts:81:35
+     79|             },
+     80|       );
+     81|       expect(response.statusCode).toBe(409);
+       |                                   ^
+     82|       expect(response.json().error.code).toBe(
+     83|         "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  5 failed | 45 passed (50)
+   Start at  23:58:12
+   Duration  3.93s (transform 1.57s, setup 0ms, import 3.26s, tests 7.49s, environment 0ms)
+
+undefined
+C:\Temp\c370\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/application/diagnosis-catalog-formal-service.test.ts src/application/clinical-record-catalog.test.ts src/routes/diagnosis-catalog-formal.test.ts

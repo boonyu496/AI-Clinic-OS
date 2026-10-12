@@ -1,5 +1,13 @@
 import { createHash } from "node:crypto";
 import {
+  CONDITION_CATALOG_SELECTION_EXTENSION,
+  diagnosisCatalogSelectionSchema,
+} from "../../domain/diagnosis-catalog-admission.js";
+import {
+  canonicalJson,
+  hashCanonicalJson,
+} from "../../domain/canonical-json-hash.js";
+import {
   isNotFound,
   MedplumClient,
   OperationOutcomeError,
@@ -995,6 +1003,21 @@ function toAllergyDto(allergy: IdentifiedAllergy): AllergyDto {
 }
 
 function toConditionDto(condition: IdentifiedCondition): ConditionDto {
+  const provenance =
+    condition.extension?.filter(
+      (e) => e.url === CONDITION_CATALOG_SELECTION_EXTENSION,
+    ) ?? [];
+  if (provenance.length > 1) return invalidClinicalResponse();
+  let catalogSelection: ConditionDto["catalogSelection"];
+  if (provenance.length) {
+    try {
+      catalogSelection = diagnosisCatalogSelectionSchema.parse(
+        JSON.parse(provenance[0]!.valueString ?? ""),
+      );
+    } catch {
+      return invalidClinicalResponse();
+    }
+  }
   const version = resourceVersion(condition);
   const patientId = referenceId(condition.subject?.reference, "Patient");
   const encounterId = referenceId(condition.encounter?.reference, "Encounter");
@@ -1008,12 +1031,19 @@ function toConditionDto(condition: IdentifiedCondition): ConditionDto {
   );
   const coding = condition.code?.coding
     ?.filter(
-      (item): item is { system: string; code: string; display?: string } =>
-        Boolean(item.system && item.code),
+      (
+        item,
+      ): item is {
+        system: string;
+        code: string;
+        display?: string;
+        version?: string;
+      } => Boolean(item.system && item.code),
     )
     .map((item) => ({
       system: item.system,
       code: item.code,
+      ...(item.version ? { version: item.version } : {}),
       ...(item.display ? { display: item.display } : {}),
     }));
   if (
@@ -1043,6 +1073,7 @@ function toConditionDto(condition: IdentifiedCondition): ConditionDto {
   return {
     id: condition.id,
     version,
+    ...(catalogSelection ? { catalogSelection } : {}),
     ...(encounterId ? { encounterId } : {}),
     ...(clinicalStatus
       ? {
@@ -3118,6 +3149,16 @@ export class MedplumClinicalGateway
   }): Promise<ConditionDto> {
     const condition: Condition = {
       resourceType: "Condition",
+      ...(input.condition.catalogSelection
+        ? {
+            extension: [
+              {
+                url: CONDITION_CATALOG_SELECTION_EXTENSION,
+                valueString: canonicalJson(input.condition.catalogSelection),
+              },
+            ],
+          }
+        : {}),
       meta: { tag: requestTag(input.context, input.idempotencyReference) },
       clinicalStatus: {
         coding: [
@@ -3151,6 +3192,9 @@ export class MedplumClinicalGateway
         coding: input.condition.code.map((item) => ({
           system: item.system,
           code: item.code,
+          ...(input.condition.catalogSelection
+            ? { version: input.condition.catalogSelection.datasetVersion }
+            : {}),
           ...(item.display ? { display: item.display } : {}),
         })),
       },
@@ -3190,6 +3234,14 @@ export class MedplumClinicalGateway
         created.verificationStatus?.coding,
         CONDITION_VERIFICATION_STATUS_SYSTEM,
       ) !== "confirmed" ||
+      (input.condition.catalogSelection &&
+        (hashCanonicalJson(toConditionDto(created).catalogSelection ?? null) !==
+          hashCanonicalJson(input.condition.catalogSelection) ||
+          returnedCoding?.some(
+            (c) =>
+              c.version !== input.condition.catalogSelection?.datasetVersion ||
+              c.display !== input.condition.code[0]?.display,
+          ))) ||
       returnedCoding?.length !== input.condition.code.length ||
       !input.condition.code.every((requested) =>
         returnedCoding?.some(

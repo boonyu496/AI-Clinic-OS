@@ -535,3 +535,26 @@ AP034601接受原c931诊断/方案；下一main规则绑定前新GET仍三个pri
 ## 2026-10-11 当前接续（ACI-0363，优先于旧条目）
 
 AP-036201签收ACI-0362 exact ad377a6c/VR-036202及当前测试站版本，owner报告现场复核完成。接续[V1 W04官方完整目录来源核验](ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md)：6条公开HTTP实际取得尚未获得完整原件；有权资料提供方导出原件和出处说明，核使用依据/具资格医师纳入后才开目录接线。W12真实产品原件资料可按原授权续备，W06/W13/W16不越依赖，全部30卡/8批次保持，GO_LIVE_WITHHELD。
+
+## ACI-0365 W04原件已恢复并复用解析
+
+2022完整原件已在D:/Knowledge/AI-Clinic-OS/reference-data/diagnosis/nhc-2.0-2022-summary/取得；当前SOURCE_ORIGINAL_RECOVERED，旧0363 BLOCKED_SOURCE_ORIGINAL仅保留历史。2022 DRAFT预览/双版本校验后继待其他AIexact增量复核；旧解析/目录版本管理/API/平台维护已定位，不重复下载或重写。运行纳入须核既有tenant/clinic/审核审计合同及医师适用性；完整W04仍PARTIAL，W06依赖保持。见ACI-0365-W04-2022-SOURCE-SUCCESSOR.md。
+
+## ACI-0366 W04受控接线准备
+
+AP-036501仅接受来源预览。ACI-0366完成现有代码差异与资料复用准备，待独立复核；下一软件后继复用版本维护，补verified tenant/clinic、scoped STAGED、审计和医师/来源审核合同。正式导库/激活须文档使用与有资格医师exact纳入证据；保持现行Condition精确回读/切人和W06依赖，完整W04 PARTIAL。
+
+
+## ACI-0367 W04范围暂存/审核软件候选
+
+复用0365已接受解析/pin和历史版本事务，完成scoped STAGED/显式医师审核/使用依据/审计与实际API/runtime，等待不同AI exact独立复核及所有者签收。完整W04 PARTIAL。人按ACI0367文档核资格、目录适用性和实际使用依据；软件后继才接同approved scoped release正式检索/Condition，真实FHIR/浏览器复验。现有来源不得重新获取/另造；无activate，不推进W06/发布。
+
+
+AP036701接受f23d3544的STAGED软件。0368先关闭Condition未知来源字段静默strip缺口，真实纳入和同release正式路径仍后继；不造资格/许可、不激活、不越W06。
+
+
+AP036801已接受fb1f3744；ACI0369接同版正式目录检索与Condition确认后端，实际server材料缺失继续关闭。新候选独立复核再owner，后继补已有Doctor Workspace选择入口/UI及真实FHIR/浏览器；真实诊所资格/本人会签/用途审核分别满足，不越W06。
+
+ACI-0369 VR-036901 FAIL：ACI-0370受控后继绑定当前医师会签角色，完成后独立exact复验及owner门禁；实际启用、UI/FHIR/browser另行满足。
+
+AP037001接受角色返修；0371复用现有DoctorWorkspace接目录选择/同版确认，真实材料/FHIR与新候选门禁保留。

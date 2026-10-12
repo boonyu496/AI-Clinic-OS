@@ -1,0 +1,22 @@
+{
+  "implementer": "codex@host",
+  "phase": "LOCALLY_TESTED_SOURCE_SLICE",
+  "tests": {
+    "catalog_tests": 43,
+    "catalog_skipped": 0,
+    "integration_typecheck": "PASS",
+    "full_row_equality": 35867,
+    "clinical_regression": 62,
+    "strict_schema": "PASS"
+  },
+  "source_original_recovered": true,
+  "scope": "2022 DRAFT extraction, version pin and existing preview contract only",
+  "clinical_activation": false,
+  "database_writes": false,
+  "independent_acceptance": false,
+  "not_run": [
+    "Independent exact candidate review",
+    "Clinical inclusion/source-use review and active catalog wiring",
+    "Real FHIR/E2E/deployment"
+  ]
+}

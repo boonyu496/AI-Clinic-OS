@@ -1,0 +1,5 @@
+.agents/work-items/ACI-0365.json: PASS schema/selfhash/rawrefs
+.agents/work-items/ACI-0366.json: PASS schema/selfhash/rawrefs
+.agents/work-items/task-requests/ACI-0366.json: PASS schema/selfhash/rawrefs
+.agents/work-items/agent-outputs/ACI-0366.json: PASS schema/selfhash/rawrefs
+.agents/work-items/validation-reports/ACI-0365-VR-036501.json: PASS schema/selfhash/rawrefs

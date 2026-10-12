@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  diagnosisCatalogSelectionSchema,
+  type DiagnosisCatalogSelection,
+} from "./diagnosis-catalog-admission.js";
 import type { AllergyDto, VitalSignDto } from "./clinical-records.js";
 
 export const clinicalHistoryAvailabilities = [
@@ -22,19 +26,24 @@ export type ConditionVerificationStatus =
 export type ConditionClinicalStatus =
   "active" | "recurrence" | "relapse" | "inactive" | "remission" | "resolved";
 
-export const conditionCodingSchema = z.object({
-  system: z.string().trim().min(1),
-  code: z.string().trim().min(1),
-  display: z.string().trim().min(1).optional(),
-});
+export const conditionCodingSchema = z
+  .object({
+    system: z.string().trim().min(1),
+    code: z.string().trim().min(1),
+    display: z.string().trim().min(1).optional(),
+  })
+  .strict();
 
-export const conditionRecordInputSchema = z.object({
-  encounterId: z.string().trim().min(1),
-  code: z.array(conditionCodingSchema).min(1),
-  clinicalStatus: z.literal("active").default("active"),
-  verificationStatus: z.literal("confirmed").default("confirmed"),
-  note: z.string().trim().max(1000).optional(),
-});
+export const conditionRecordInputSchema = z
+  .object({
+    encounterId: z.string().trim().min(1),
+    code: z.array(conditionCodingSchema).min(1),
+    clinicalStatus: z.literal("active").default("active"),
+    verificationStatus: z.literal("confirmed").default("confirmed"),
+    note: z.string().trim().max(1000).optional(),
+    catalogSelection: diagnosisCatalogSelectionSchema.optional(),
+  })
+  .strict();
 
 export type ConditionRecordInput = z.infer<typeof conditionRecordInputSchema>;
 
@@ -44,7 +53,13 @@ export interface ConditionDto {
   encounterId?: string;
   clinicalStatus?: ConditionClinicalStatus;
   verificationStatus: ConditionVerificationStatus;
-  code: Array<{ system: string; code: string; display?: string }>;
+  code: Array<{
+    system: string;
+    code: string;
+    display?: string;
+    version?: string;
+  }>;
+  catalogSelection?: DiagnosisCatalogSelection;
   recordedDate?: string;
 }
 

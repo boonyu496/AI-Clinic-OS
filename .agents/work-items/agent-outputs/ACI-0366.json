@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0366",
+  "correlation_id": "ba64ac10-5630-44c0-b832-261009685e7d",
+  "causation_id": "15cfcbfa-0b9a-4fa7-9b1c-b4f8e2c0e09d",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0365-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "a7b26faca98b1f52759c8412117b9f58d5ab360da3df9332c1271f1b5382eaf6",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Controlled W04 source/preflight evidence."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "a3d38cc67ca42110ad1664c541d224a5665f137fe45007eaa182457c178618b5"
+    }
+  },
+  "message_id": "caee8fb8-8ad9-4df7-9d39-e435eddd81f0",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0366/runtime-contract-delta.json",
+      "integrity_sha256": "a30fc87ac9131660b622da37d04947614e76004f22d492e071e076beb4ba4b2f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0366/source-evidence-inventory.json",
+      "integrity_sha256": "25c13accc4ba50368d39ce222592e4077b1e7fe297a0e8cee4ef42f22cd0ec88",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md",
+      "integrity_sha256": "d758ca3f040378133a8ea5138115adf54fcebebb9b4cf46c1267353761efb15f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0366-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0366-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "接续AP-036501，完成W04已有版本维护代码与当前冻结合同的差异核查，复用已取得的卫健委/NMPA/GitHub证据，固定不重复开发的最小接线和验证矩阵；本项不实施运行接线或目录激活。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0366/runtime-contract-delta.json",
+      "integrity_sha256": "a30fc87ac9131660b622da37d04947614e76004f22d492e071e076beb4ba4b2f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0366/source-evidence-inventory.json",
+      "integrity_sha256": "25c13accc4ba50368d39ce222592e4077b1e7fe297a0e8cee4ef42f22cd0ec88",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md",
+      "integrity_sha256": "d758ca3f040378133a8ea5138115adf54fcebebb9b4cf46c1267353761efb15f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    }
+  ],
+  "contracts_produced": [
+    "W04RuntimePreflight@2026-10-11"
+  ],
+  "risk_and_fallback": "准备切片自检不是运行接线或完整W04；医师资格/目录适用性及文档使用审核保持待证，GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "VR036501与exact46路径/14raw引用一致，仅来源切片签收，完整W04保留PARTIAL",
+      "既有官方/GitHub原件和许可回执复用，医师提名不得变成资格或目录会签",
+      "历史scope/审批/审计/迁移/Condition差异逐项给最小修复和真实边界验证",
+      "冻结业务/旧候选/VR/AP不改，不导库、不激活、不推送合并部署"
+    ],
+    "blocked_by": [
+      "Preparation candidate independent review pending",
+      "Exact physician/source-use review before formal activation"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0366/runtime-contract-delta.json",
+      "integrity_sha256": "a30fc87ac9131660b622da37d04947614e76004f22d492e071e076beb4ba4b2f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md",
+      "integrity_sha256": "d758ca3f040378133a8ea5138115adf54fcebebb9b4cf46c1267353761efb15f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0365-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "a7b26faca98b1f52759c8412117b9f58d5ab360da3df9332c1271f1b5382eaf6",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "ea6a4a521f970bdcc581d3edbc8d2cc0e3bed83917774a961806b3e092623512"
+}

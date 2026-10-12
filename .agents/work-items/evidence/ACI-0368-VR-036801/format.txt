@@ -1,0 +1,3 @@
+corepack pnpm exec prettier --check on 4 business paths
+All matched files use Prettier code style!
+PRETTIER_EXIT=0

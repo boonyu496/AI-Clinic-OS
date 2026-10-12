@@ -1,0 +1,140 @@
+{
+  "checked_at": "2026-10-11T12:50:40.925Z",
+  "baseline": "ee2b502905e63653e98b36e42c1f765b3d198922",
+  "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+  "method": "Git blob/source inspection, no database/runtime tests",
+  "historical_inventory": [
+    {
+      "path": "services/integration/migrations/0045_diagnosis_code_system_catalog.sql",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "a3ad4f029a0c01426c0ef284fe07d7c0aeb1422d",
+      "raw_sha256": "6c4e92f2f2d81e09a2529eaa0bd267861fce7fcc701b67665f6f54df6e2ae90b",
+      "current_exists": false,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    },
+    {
+      "path": "services/integration/src/domain/diagnosis-code-catalog.ts",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "9d566f8e0e23e639a2cff931b4c801138ba35c65",
+      "raw_sha256": "2387de5494c18ea93eb9c7421e5a2eab0515f718d03f71bb76a8783f288b2594",
+      "current_exists": true,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    },
+    {
+      "path": "services/integration/src/ports/diagnosis-code-catalog-repository.ts",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "8b757c33a21a94ea2f70ecf430e95ba327b5cb2d",
+      "raw_sha256": "7755d4cde15146932a6f8b087954bd3a2258cb1de054b5366e3273599948b854",
+      "current_exists": false,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    },
+    {
+      "path": "services/integration/src/database/diagnosis-code-catalog-repository.ts",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "c2d59b4a3306a8574b73b84781160b88ec3dee37",
+      "raw_sha256": "0547efd4aff0a2d0bebcd8b6b89fdbbb6a568cdc544b6e08708bb7a66a483916",
+      "current_exists": false,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    },
+    {
+      "path": "services/integration/src/application/diagnosis-code-catalog-application.ts",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "6a1e64e4f5d7fbd3a038a72f5cd80219750cd67b",
+      "raw_sha256": "40b12a2cc2a8f6edc029f6b4dc6990455aef718d270df2258577db8fd77bed3d",
+      "current_exists": false,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    },
+    {
+      "path": "services/integration/src/routes/diagnosis-codes.ts",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "3a1418aad488ac7e54cdecf4007300bbdaeabda2",
+      "raw_sha256": "40fac341ef6f7ed3932b342c4f8d53a5f48ce39ee06eb23e090fc71b7c77d44f",
+      "current_exists": false,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    },
+    {
+      "path": "services/integration/src/routes/platform-admin.ts",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "a19902103f9eedcdfb1eb6d8cdd15a5767f956c8",
+      "raw_sha256": "fd3d3c88d7c6efd83cd4aabfec5ed6a8ee73722500df77e81b75a68f761c8589",
+      "current_exists": true,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    },
+    {
+      "path": "services/integration/src/routes/platform-admin.test.ts",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "2caf3d2d813c7747b22e1e48a03ea0244534a03c",
+      "raw_sha256": "735cc30d93121847be4f3004ef1581bec5559372b6bb674c6cbf6cb0804b21c8",
+      "current_exists": true,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/diagnosis-catalog.ts",
+      "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+      "git_blob": "2e115cf2b6505cb8a728dac084f1e8595da2235a",
+      "raw_sha256": "a3c584dc5f6cbe2b24e75c3a71b2b398737e68454810cd3f08308a014752e94c",
+      "current_exists": false,
+      "action": "REUSE_COMPATIBLE_RESPONSIBILITIES_ONLY_NO_WHOLE_BRANCH_RESTORE"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SCOPE",
+      "risk": "HIGH",
+      "trigger": "old schema/global active index and repository methods omit tenant/clinic; search route validates headers but does not pass verified scope into repository.",
+      "minimum_fix": "Use server-resolved membership scope in all repository keys/queries/uniqueness/audits; no trust in caller headers.",
+      "verification": "Cross-tenant/clinic list/search/import/activate/revoke and ID guessing denied; independent real PG.",
+      "status": "CONFIRMED_SOURCE_INSPECTION_ONLY"
+    },
+    {
+      "id": "REVIEW",
+      "risk": "HIGH",
+      "trigger": "old activate transitions STAGED directly to ACTIVE with PLATFORM_MANAGE alone; no exact source-use or qualified-physician review contract.",
+      "minimum_fix": "Preserve immutable source/preview hashes, version-specific use review and qualified clinician signoff; ordinary admin cannot supply clinical signoff.",
+      "verification": "Missing/expired/mismatched source-use/qualification/hash/reviewer proof fails closed; reject/revoke stays available.",
+      "status": "CONFIRMED_SOURCE_INSPECTION_ONLY"
+    },
+    {
+      "id": "CONTRACT",
+      "risk": "HIGH",
+      "trigger": "historical diagnosis-code-catalog.ts has release/ranking types; accepted current file has formal DiagnosisCodeCatalog and static profile policy.",
+      "minimum_fix": "Extract only compatible first-party version/ranking responsibilities; retain accepted clinical policy and replay contract; use reviewed successor types.",
+      "verification": "Current six-code policy, exact Condition replay and encounter-switch tests remain; chosen exact release matches confirmation.",
+      "status": "CONFIRMED_SOURCE_INSPECTION_ONLY"
+    },
+    {
+      "id": "PROVENANCE",
+      "risk": "HIGH",
+      "trigger": "old import accepts caller versionLabel/codingVersion, parser normalization and release fields omit source row/review receipts.",
+      "minimum_fix": "Use accepted pinned 2022 DRAFT parser unchanged; retain original raw code/display/row/compound warnings and exact dataset version.",
+      "verification": "Raw source rows/hash retained; no truncation, padding, case normalization or inferred retired-code mapping.",
+      "status": "CONFIRMED_SOURCE_INSPECTION_ONLY"
+    },
+    {
+      "id": "MIGRATION",
+      "risk": "HIGH",
+      "trigger": "historical0045/0046 are snapshot contracts, not authorization to replace current migration history.",
+      "minimum_fix": "Add a new migration using current repository convention; preserve historical rows and existing migration bytes, describe rollback and fail-closed reads.",
+      "verification": "Historical unreviewed ACTIVE never gains trusted use by default; no opportunistic schema creation.",
+      "status": "CONFIRMED_SOURCE_INSPECTION_ONLY"
+    },
+    {
+      "id": "AUDIT_RECOVERY",
+      "risk": "HIGH",
+      "trigger": "old mutation audit is transactional but role hardcoded PLATFORM_ADMIN and scope/provenance absent; no explicit timeout-after-success operation identity.",
+      "minimum_fix": "Reuse transaction structure, append actor/verified scope/review/source hashes and operation identity; audit failure rolls back; original-key reconciliation.",
+      "verification": "Audit rejection/transaction rollback/concurrent activation/revoke/unknown commit tested in real private PG.",
+      "status": "CONFIRMED_SOURCE_INSPECTION_ONLY"
+    },
+    {
+      "id": "CLINICAL_CONNECTION",
+      "risk": "HIGH",
+      "trigger": "current confirmCondition consults profile and accepted catalog policy; historical search repository is a separate code path.",
+      "minimum_fix": "Connect lookup and explicit clinician Condition confirmation to the same approved scoped release; keep Medplum sole clinical SoT and exact replay.",
+      "verification": "Structured version/code/display binding; refresh/switch/stale release/revocation races; real FHIR and browser evidence before whole W04 acceptance.",
+      "status": "CONFIRMED_SOURCE_INSPECTION_ONLY"
+    }
+  ],
+  "application_runtime_changed": false,
+  "integrity_sha256": "75418675535b5162a384b24f9124730f7b163bc54746ccd9a721064415ca1c75"
+}

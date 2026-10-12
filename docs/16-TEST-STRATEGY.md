@@ -190,3 +190,20 @@ Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一�
 ## ACI-0347 W11录音到期删除真实PG回归
 
 ACI0347_TEST_DATABASE_URL只指定独立本地合成PG；未设置时17项明确SKIP、不称真实DB通过。clinical-scribe-retention.postgres.test.ts执行现有10份完整迁移和真实session/capture/audio仓储/SqlDatabase/应用清理入口。覆盖到期/并发claim、scope错配、审计真实回滚、删除失败租约重试、终态/切就诊run保留和晚到分片拒绝，原红测8失败/9通过、最小SQL绑定修复后17+原绑定10 PASS/0skip。临床网关禁止调用，非手机/ASR/生产验收。复核人使用新独立schema/数据库重跑；仅删除测试生成schema并停止本任务集群，不触碰Clinic环境。
+
+## ACI-0365完整2022来源校验
+
+真实源测试需设置ACI0365_TEST_WORKBOOK_PATH；2021回归设置ACI0324_TEST_PREVIEW_PATH。除目录单测外逐行与另一阅读器openpyxl核对35867条，覆盖新增/改名、源hash、缺表/重复/源行/重hash篡改、DRAFT抬级、CLI覆盖/激活参数拒绝。实施者交叉阅读器不是独立验收；不替代真实FHIR/E2E。执行回执见work-items/evidence/ACI-0365/checks.json。
+
+
+## ACI-0367 W04范围暂存与审核后继（DRAFT）
+
+新35项含10真实私有PG与实际app端点，原件35867行全量保真/隔离/并发/幂等/immutable/审计fail与unknown commit；现行146项全执行通过。PGsuite明确要求DIAGNOSIS_CATALOG_TEST_DATABASE_URL及DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH；2021/2022回归设置既有ACI0324_TEST_PREVIEW_PATH与ACI0365_TEST_WORKBOOK_PATH，源码材料Git外。 完整合同见[ACI-0367](governance/ACI-0367-W04-SCOPED-STAGING.md)。批准仍STAGED/不可正式诊断，无患者或FHIR/ERP写入；独立验收、真实资料和医师会签、正式启用/E2E待证，GO_LIVE_WITHHELD。
+
+
+ACI-0368后继：12个未知来源字段反例覆盖顶层、coding和后续coding及应用直调；最终174项含真实原件解析全通过0skip。mock gateway的HTTP/应用证据不是FHIR E2E，PG历史证据不冒充本次新测试。
+
+
+ACI-0369 DRAFT后继：实际buildApp检索到Condition合同及Medplum transport反例验证同版和来源，合成资格/会签/用途仅测试fixture。原件复用不再下载；私有真PG证明目录存储/审核/用途回执和读审计边界，不能当真实医师/许可或FHIR/browser临床验收。
+
+ACI-0371：64前端+344相关后端=408项/27文件0skip，实际本地组件typed-client/合成HTTP浏览器桌面手机PASS；本次不是PG/真实FHIR/临床E2E，前驱PG证据不复用为本次实测。

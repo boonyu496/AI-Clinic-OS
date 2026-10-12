@@ -1,0 +1,16 @@
+{
+  "classification": "ISOLATED_EMPTY_TEST_CLUSTER",
+  "data": "/tmp/aci0367-pg-f1860757/data",
+  "runtime": "/tmp/aci0362-pg-bb89169f/runtime",
+  "bin": "/tmp/aci0362-pg-bb89169f/runtime/usr/lib/postgresql/16/bin",
+  "socket": "/tmp/aci0367-pg-f1860757/socket",
+  "port": 55477,
+  "database_url": "postgresql://fixture@127.0.0.1:55477/postgres",
+  "version": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "transport": "existing ACI0362 test-only WSL Unix socket wire bridge selected only for this fixture; no mocked SQL responses",
+  "bridge_sha256": "22a2bd3ed023a6b1df9af69792b4d06b7f66ea26b6996e5e9ca747ce8e911255",
+  "source_path_setting": "DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH",
+  "real_source_receipt": "repo://.agents/work-items/evidence/ACI-0365/source-receipt.json",
+  "source_use": "SYNTHETIC_TEST_ONLY_NOT_A_REAL_LICENSE_OR_PHYSICIAN_SIGNOFF",
+  "live_database_touched": false
+}

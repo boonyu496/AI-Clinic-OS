@@ -1,0 +1,3 @@
+PRECOMMIT_REQUIREMENT_FULFILLMENT=PASS
+base=fb1f3744c87038f5e657fa95750b2274e4a05548
+{"errors":[],"changed_paths":75,"scope":"W04 successor only; shared historical blockers not closed"}

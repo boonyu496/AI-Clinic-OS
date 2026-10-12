@@ -1,0 +1,35 @@
+{
+  "work_item_id": "ACI-0367",
+  "acceptance_id": "AP-036701",
+  "candidate_sha": "f23d3544096502b1fe9510e394a3090d7595e103",
+  "parent_sha": "519a8b8030d8da2b0d0eb34d1c411673a061d076",
+  "review_base_sha": "0bc6337c3c3fb179c9654b0752671639cf4a11c3",
+  "tree_sha": "af0c11c355987ad839137e915cc3a113ce0db867",
+  "tag": "freeze/aci-0367-w04-scoped-staged-accepted-20261011",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0367-owner-final-acceptance.json",
+    "integrity_sha256": "26e0d565795dd9cabf5a313dbd67204721965e42fe7e8d9497bf56183f01e065",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA",
+    "note": "W04 scoped software acceptance; no clinical activation."
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-candidate.json",
+    "integrity_sha256": "f00ec6ab80655a48b1aceed46e63d83576efa4450f774921a2806c2331cdc1a5",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA",
+    "note": "W04 scoped software acceptance; no clinical activation."
+  },
+  "immutable_refs": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+      "integrity_sha256": "7213264e0f9afae15ee76c9f2f21ecaff95a10f3ef612b99e7bf69b8335df2af",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W04 scoped software acceptance; no clinical activation."
+    }
+  ],
+  "release_status": "RELEASE_PENDING",
+  "full_w04_status": "PARTIAL",
+  "integrity_sha256": "2face263f8b129a4efea1d1476e4bcedf3dc1b7327826d73e593c4970a2477b3"
+}

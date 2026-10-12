@@ -1,0 +1,3 @@
+Red test: 5 expected failures (role mismatch); 45 passed. Evidence in red-tests.txt.
+Initial tool-only issues: apply_patch multiple operations same lock path rejected before mutation; corrected with scoped lock write. After private PG stop, bridge stdin already closed; stopped only exact verified aci0370-pg-bridge.mjs Node process. No product test failure after repair; no skipped/removed/weakened assertions.
+Metadata initial strict schema rejected extra kind/classification in WorkItem reference; corrected to existing reference contract. Prettier initial explicit .gitattributes has no parser; excluded raw attributes, original historical README/roadmap prefixes restored. No validation weakened.

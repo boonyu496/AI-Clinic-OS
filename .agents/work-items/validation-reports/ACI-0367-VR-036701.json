@@ -1,0 +1,185 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-036701",
+  "work_item_id": "ACI-0367",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "f23d3544096502b1fe9510e394a3090d7595e103",
+  "commands": [
+    "FRESH cursor@host detached C:/Temp/clinic-aci0367-review-f23d3544; 51 pin paths raw/blob match; diff check clean",
+    "FRESH corepack pnpm install --frozen-lockfile",
+    "FRESH isolated PostgreSQL 16.15 /tmp/aci0367-review-cursor:55480 via 127.0.0.1:55991; vitest 5 catalog files; 35 passed / 0 skipped; seconds=13.46",
+    "FRESH vitest 11 current catalog/auth/clinical files; 146 passed / 0 skipped; seconds=4.43",
+    "FRESH integration tsc --noEmit",
+    "FRESH prettier on changed code and staging doc; governance, work-items, handoffs, ledger --base 0bc6337c, sensitive, source lint"
+  ],
+  "results": [
+    {
+      "command": "exact SHA parent tree and 51 path raw/blob binding",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/scope.txt",
+        "integrity_sha256": "edfc66526f8c3542eff99eb8bd5668d2f02dce4d2f6e26df2f2586fd1739a8e1"
+      }
+    },
+    {
+      "command": "35 new tests including 10 real private PostgreSQL tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/new-tests.txt",
+        "integrity_sha256": "c6ccd40e373c538f96601e23464d0d3ccd98559201d158998a544348a9f3ec2a"
+      }
+    },
+    {
+      "command": "isolated PostgreSQL identity",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/pg-identity.txt",
+        "integrity_sha256": "9cfa02ce5baa80c3b721643adff2ecaa26f7718591acfdfa092c84e1d9c67c74"
+      }
+    },
+    {
+      "command": "146 current regression tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/regressions.txt",
+        "integrity_sha256": "3dc00bd74b41875a45cca4c0f8394d5ae1f9700970d94f22ee1a1937cb652bac"
+      }
+    },
+    {
+      "command": "integration tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/typecheck.txt",
+        "integrity_sha256": "8ee07fcc5b86600542cda7c470f405d920e703441c8d34696ac8c833855a438c"
+      }
+    },
+    {
+      "command": "prettier changed code",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/format.txt",
+        "integrity_sha256": "051b34dea7c6e4acf420b6a7bec4c6ae5018532fe3849b91b071724bf5b37565"
+      }
+    },
+    {
+      "command": "governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/governance.txt",
+        "integrity_sha256": "618af5a819cebb8076025b33ea15960cf353d76cc382ddafc762acfa2623cf11"
+      }
+    },
+    {
+      "command": "work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/work-items.txt",
+        "integrity_sha256": "884f05089d767caa75f4dea013c0b9780eaf2a3f1b9a50817bc4fb1dfab3bf02"
+      }
+    },
+    {
+      "command": "handoffs on candidate tree",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/handoffs.txt",
+        "integrity_sha256": "fbf7d83d72b7d51b0ba7c05104b9466ec7cfd7353d1f7f65023ce898874250c3"
+      }
+    },
+    {
+      "command": "request fulfillment 30/51",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/ledger.txt",
+        "integrity_sha256": "a2b7e6ef11c1f29c1f857109f84b1a22b359f44fc95df47512fad7c7300bafef"
+      }
+    },
+    {
+      "command": "sensitive logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/sensitive.txt",
+        "integrity_sha256": "8a45f1ff884a4d6a39a14262b59f2fd640ff5549fa0b74daf3ae7e9d40f33323"
+      }
+    },
+    {
+      "command": "source lint",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/lint.txt",
+        "integrity_sha256": "fe267028a26339936179721e24e03b8c50112bf9be486c348ab7823854cc68ee"
+      }
+    }
+  ],
+  "coverage": [
+    "Trusted tenant/clinic membership, physician qualification, and server-pinned source-use receipt gate STAGED review",
+    "Audit failure, idempotency conflict, concurrency, and unknown commit keep the original key and do not activate a catalog",
+    "0079 adds scoped tables only; formal six-code catalog, 2021/2022 pins, and Condition confirmation stay unchanged"
+  ],
+  "unverified_items": [
+    "No reviewed internal-use receipt, redistribution license, or real physician cosign; qualification image remains a synthetic sample",
+    "Owner applicability statement is not a source-use receipt and does not activate the catalog",
+    "No FHIR writeback, browser E2E, deployment, or formal Condition binding",
+    "Shared full-ledger integration dependency gaps and the 10 blocked requirements, including W04, remain open; this is not a go-live pass"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/scope.txt",
+      "integrity_sha256": "edfc66526f8c3542eff99eb8bd5668d2f02dce4d2f6e26df2f2586fd1739a8e1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/new-tests.txt",
+      "integrity_sha256": "c6ccd40e373c538f96601e23464d0d3ccd98559201d158998a544348a9f3ec2a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/pg-identity.txt",
+      "integrity_sha256": "9cfa02ce5baa80c3b721643adff2ecaa26f7718591acfdfa092c84e1d9c67c74"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/regressions.txt",
+      "integrity_sha256": "3dc00bd74b41875a45cca4c0f8394d5ae1f9700970d94f22ee1a1937cb652bac"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/typecheck.txt",
+      "integrity_sha256": "8ee07fcc5b86600542cda7c470f405d920e703441c8d34696ac8c833855a438c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/format.txt",
+      "integrity_sha256": "051b34dea7c6e4acf420b6a7bec4c6ae5018532fe3849b91b071724bf5b37565"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/governance.txt",
+      "integrity_sha256": "618af5a819cebb8076025b33ea15960cf353d76cc382ddafc762acfa2623cf11"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/work-items.txt",
+      "integrity_sha256": "884f05089d767caa75f4dea013c0b9780eaf2a3f1b9a50817bc4fb1dfab3bf02"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/handoffs.txt",
+      "integrity_sha256": "fbf7d83d72b7d51b0ba7c05104b9466ec7cfd7353d1f7f65023ce898874250c3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/ledger.txt",
+      "integrity_sha256": "a2b7e6ef11c1f29c1f857109f84b1a22b359f44fc95df47512fad7c7300bafef"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/sensitive.txt",
+      "integrity_sha256": "8a45f1ff884a4d6a39a14262b59f2fd640ff5549fa0b74daf3ae7e9d40f33323"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-VR-036701/lint.txt",
+      "integrity_sha256": "fe267028a26339936179721e24e03b8c50112bf9be486c348ab7823854cc68ee"
+    }
+  ],
+  "integrity_sha256": "58e04a75b857fcfed57d18af853bdf425ddd49984cc6043e40d8d6a65b16f189"
+}

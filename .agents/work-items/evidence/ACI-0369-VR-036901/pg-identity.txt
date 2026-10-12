@@ -1,0 +1,4 @@
+PostgreSQL 16.15 isolated /tmp/aci0369-review-cursor port 55482 via 127.0.0.1:55993
+review_schemas_before_stop=1
+cluster_stopped=true
+hba_trust_added_only_on_this_empty_cluster

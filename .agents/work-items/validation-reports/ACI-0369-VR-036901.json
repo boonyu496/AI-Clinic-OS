@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-036901",
+  "work_item_id": "ACI-0369",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "2774cc1756a268f19ab40c6266c67c960ec63b38",
+  "commands": [
+    "FRESH detached C:/Temp/clinic-aci0369-review-2774cc17; 76 pin paths raw/blob match parent fb1f3744",
+    "FRESH frozen install; vitest 22 files 336 passed 0 skipped; isolated PostgreSQL 16.15 pg test 11 passed 0 skipped",
+    "FRESH tsc, eslint on 21 TS paths, prettier on 22 integration paths, schema and governance gates",
+    "Static admission review of physician cosign role binding"
+  ],
+  "results": [
+    {
+      "command": "exact SHA and 76 path binding",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/scope.txt",
+        "integrity_sha256": "2221fb87a22c3c3d7ee62714e10b038756fc1d79be393bec4fb8f3e878c493d9"
+      }
+    },
+    {
+      "command": "336 current and new non-PG tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/tests.txt",
+        "integrity_sha256": "a3ec81f1fad71bc1411d00cf1f6aba6d92f22ab5fb606a899f88253b003770c7"
+      }
+    },
+    {
+      "command": "11 isolated PostgreSQL tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/pg-tests.txt",
+        "integrity_sha256": "ce90d914999e4665476d3360816ea4ee3563eb1bdc3ffa93e89511df43541433"
+      }
+    },
+    {
+      "command": "physician cosign role is not bound to the current practitioner",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/defect.txt",
+        "integrity_sha256": "4ca1706a2ffdf7573ea66ddd9fdbdcda05c50ce9d60b729eded6f2b89335b365"
+      }
+    },
+    {
+      "command": "typecheck lint format schema governance ledger",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/typecheck.txt",
+        "integrity_sha256": "3e8e5c0cf736cdb136fdee998fc872a9684e080bc78a27709ecde2698a860115"
+      }
+    }
+  ],
+  "coverage": [
+    "Formal search and Condition selection recheck source, preview, profile, saved and current source-use receipts before FHIR",
+    "Unknown fields, compound codes, cross-scope and expiry failures are covered by the executed suite",
+    "The pinned cosign practitioner role is not compared with the acting physician"
+  ],
+  "unverified_items": [
+    "No doctor workspace selection UI, real FHIR writeback, or browser E2E",
+    "No real current-clinic qualification, personal catalog cosign, or source-use approval is configured",
+    "Shared ledger dependency and missing-evidence items remain outside this slice",
+    "Full W04 remains PARTIAL and go-live remains withheld"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/scope.txt",
+      "integrity_sha256": "2221fb87a22c3c3d7ee62714e10b038756fc1d79be393bec4fb8f3e878c493d9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/tests.txt",
+      "integrity_sha256": "a3ec81f1fad71bc1411d00cf1f6aba6d92f22ab5fb606a899f88253b003770c7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/pg-tests.txt",
+      "integrity_sha256": "ce90d914999e4665476d3360816ea4ee3563eb1bdc3ffa93e89511df43541433"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/pg-identity.txt",
+      "integrity_sha256": "fb920ced7956badb20683384c1f29629f7804beec52bb406378f755f7e22542c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/typecheck.txt",
+      "integrity_sha256": "3e8e5c0cf736cdb136fdee998fc872a9684e080bc78a27709ecde2698a860115"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/lint.txt",
+      "integrity_sha256": "1086211ebe902bb5c747c6438f8e002394764a02f7de90e715f1d1847ea6d081"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/format.txt",
+      "integrity_sha256": "9fc66d212f5e7705a43cd2758de9f15889666b9bf96b42aac9c0888326b23da8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/schema.txt",
+      "integrity_sha256": "15091f6648967abb5d9de382594e1f69811656cad1cb425d00b134d20ebbc793"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/governance.txt",
+      "integrity_sha256": "a25c3c44ec12eeb164d8165c960ff86c54dca69ac2aaf5bc6058f72a01be59da"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/work-items.txt",
+      "integrity_sha256": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/handoffs.txt",
+      "integrity_sha256": "6b92cd0aa766b62c7aa96bb715f29cdc3d74639873bdcde52c5e4d1ac2471b65"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/sensitive.txt",
+      "integrity_sha256": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/ledger.txt",
+      "integrity_sha256": "a3fe92430af895c02ecd0c712d2698c237c75ee21369777df3fbbe29e651e867"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369-VR-036901/defect.txt",
+      "integrity_sha256": "4ca1706a2ffdf7573ea66ddd9fdbdcda05c50ce9d60b729eded6f2b89335b365"
+    }
+  ],
+  "integrity_sha256": "40bc84eaa5a3e97892b5f96d5a74dc71ab96f2bddbf280b4f7f60d6be31e78a9"
+}

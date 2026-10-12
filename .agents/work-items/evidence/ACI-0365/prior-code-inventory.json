@@ -1,0 +1,82 @@
+[
+  {
+    "path": "apps/doctor-web/src/workspace/diagnosis-catalog.test.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "apps/doctor-web/src/workspace/diagnosis-catalog.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/adapters/construction/in-memory-diagnosis-code-candidate-run-repository.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/adapters/scribe/openai-compatible-diagnosis-candidate-generator.test.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/adapters/scribe/openai-compatible-diagnosis-candidate-generator.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/application/diagnosis-code-candidate-application.test.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/application/diagnosis-code-candidate-application.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/application/diagnosis-code-catalog-application.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/database/diagnosis-code-candidate-run-repository.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/database/diagnosis-code-catalog-repository.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/domain/diagnosis-code-candidates.test.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/domain/diagnosis-code-candidates.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/ports/diagnosis-code-candidate-generator.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/ports/diagnosis-code-candidate-run-repository.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/routes/diagnosis-candidates.test.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  },
+  {
+    "path": "services/integration/src/routes/diagnosis-candidates.ts",
+    "shared_exists": false,
+    "git_record": "8a5333bc chore: snapshot uncommitted worktree state before Phase 2 gate merge"
+  }
+]

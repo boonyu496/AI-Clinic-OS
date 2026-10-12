@@ -1,0 +1,2 @@
+eslint 4 business TypeScript paths
+ESLINT_EXIT=0

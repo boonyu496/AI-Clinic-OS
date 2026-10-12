@@ -1,0 +1,11 @@
+{
+  "classification": "ISOLATED_EMPTY_TEST_CLUSTER",
+  "version": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "private_empty_cluster_created": true,
+  "production_database_accessed": false,
+  "windows_client_endpoint": "LOOPBACK_PRIVATE_TEST_BRIDGE",
+  "wsl_runtime_reused": true,
+  "source_original_reused": true,
+  "qualification_and_cosign": "SYNTHETIC_FIXTURE_ONLY",
+  "temporal_gate": "STRICT_UNCHANGED; PG fixture clock anchored to persisted review time (WSL clock 164ms ahead)"
+}

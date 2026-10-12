@@ -1,0 +1,15 @@
+{
+  "source_url": "https://doc.hqms.org.cn/mjz/%E9%97%A8%EF%BC%88%E6%80%A5%EF%BC%89%E8%AF%8A%E8%AF%8A%E7%96%97%E4%BF%A1%E6%81%AF%E9%A1%B5%E6%95%B0%E6%8D%AE%E6%8A%A5%E5%91%8A%E7%9B%B8%E5%85%B3%E8%B5%84%E6%96%99%E5%8C%85.rar",
+  "retrieved_at": "2026-10-11T19:30:43.898248+08:00",
+  "http_status": 200,
+  "expected_bytes": 181072274,
+  "actual_bytes": 181072274,
+  "raw_sha256": "3a876c7dbbb6298ffdee951dcc70e6d382cace0455d7146a8e2918d0fdb8bc4d",
+  "local_path": "C:\\Temp\\aci0363-file-recovery\\hqms-source-package.rar",
+  "seconds": 4.311999999998079,
+  "source_discovery": "Existing Edge download record for user-provided original RAR; no login/captcha/security bypass.",
+  "catalog_local_path": "D:\\Knowledge\\AI-Clinic-OS\\reference-data\\diagnosis\\nhc-2.0-2022-summary\\疾病分类与代码国家临床版2.0（2022汇总版）.xlsx",
+  "catalog_raw_sha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
+  "catalog_rows": 35867,
+  "archive_member": "门（急）诊诊疗信息页数据报告相关资料包(医院）\\疾病分类与代码国家临床版2.0（2022汇总版）.xlsx"
+}

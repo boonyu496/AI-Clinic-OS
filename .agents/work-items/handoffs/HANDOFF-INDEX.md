@@ -397,3 +397,19 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 | ACI-0362 发布 | TEST_SITE_PUBLISHED / INDEPENDENT_READBACK_PASS | codex@host + independent reviewer | ad377a6c前后端同步发布；74SQL历史字节兼容；待现场主诉复验 | [交接](ACI-0362.md) |
 
 | ACI-0363 | W04官方全量诊断目录原件取得与核验 | [交接](ACI-0363.md) |
+
+| ACI-0365 | AWAITING_VALIDATION | W04完整2022目录已找回，旧代码复用/43测试 | [交接](ACI-0365.md) |
+
+- 2026-10-11T12:50:40.925Z | codex@host | ACI-0366 | W04接线准备AWAITING_VALIDATION；AP-036501来源接受，完整W04 PARTIAL | .agents/work-items/handoffs/ACI-0366.md
+
+- 2026-10-11T13:27:39.824Z | codex@host | ACI-0367 | W04范围暂存/医师审核/审计软件AWAITING_VALIDATION | .agents/work-items/handoffs/ACI-0367.md
+
+
+ACI-0368 | IN_PROGRESS | codex@host | W04正式确认来源字段拒绝前置 | .agents/work-items/handoffs/ACI-0368.md
+
+
+ACI-0369 | IN_PROGRESS | codex@host | W04受控正式目录同版确认后端 | .agents/work-items/handoffs/ACI-0369.md
+
+ACI-0370 | AWAITING_VALIDATION | codex@host | VR036901会签角色绑定返修 | .agents/work-items/handoffs/ACI-0370.md
+
+ACI-0371 | AWAITING_VALIDATION | codex@host | 目录选择入口 | .agents/work-items/handoffs/ACI-0371.md

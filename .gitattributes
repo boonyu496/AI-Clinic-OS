@@ -225,3 +225,21 @@ output/playwright/aci0361*/** -text -whitespace
 
 # Preserve original independent ACI-0362 review bytes and hashes.
 .agents/work-items/validation-reports/ACI-0362-* -text -whitespace
+
+# ACI-0368: retain new raw test evidence bytes across Git checkout.
+.agents/work-items/evidence/ACI-0368/** -text -whitespace
+
+.agents/work-items/evidence/ACI-0369/** -text -whitespace
+.agents/work-items/evidence/ACI-0368-VR-036801/** -text -whitespace
+
+.agents/work-items/validation-reports/ACI-0368-VR-036801.* -text -whitespace
+
+# ACI-0370: retain raw repair and independent prior-review evidence.
+.agents/work-items/evidence/ACI-0370/** -text -whitespace
+.agents/work-items/evidence/ACI-0369-VR-036901/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0369-VR-036901.* -text -whitespace
+
+# ACI-0371: raw successor and independent acceptance evidence.
+.agents/work-items/evidence/ACI-0371/** -text -whitespace
+.agents/work-items/evidence/ACI-0370-VR-037001/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0370-VR-037001.* -text -whitespace

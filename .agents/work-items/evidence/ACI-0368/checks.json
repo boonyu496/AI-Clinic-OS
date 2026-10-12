@@ -1,0 +1,15 @@
+{
+  "test_level": "UNIT_AND_REAL_HTTP_WITH_MOCK_GATEWAY_PLUS_REAL_OFFICIAL_WORKBOOK",
+  "new_tests": 12,
+  "regression_tests": 162,
+  "total_tests": 174,
+  "skipped": 0,
+  "typecheck": "PASS",
+  "raw_source_red": "HTTP accepted unknown catalog fields as 200 before strict fix",
+  "database_test_rerun": false,
+  "reason": "no SQL/repository/transaction changes",
+  "fhir_or_browser_e2e": false,
+  "independent_review": false,
+  "material_qualification_verified": false,
+  "go_live": "WITHHELD"
+}

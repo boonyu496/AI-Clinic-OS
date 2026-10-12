@@ -1,4 +1,6 @@
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
+import { PostgresDiagnosisCatalogReleaseRepository } from "./database/diagnosis-catalog-release-repository.js";
+import type { DiagnosisCatalogReleaseRepository } from "./ports/diagnosis-catalog-release-repository.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresClinicalDrugErpMappingRepository } from "./database/clinical-drug-erp-mapping-repository.js";
 import { PostgresKnowledgeSourceCatalogRepository } from "./database/knowledge-source-catalog-repository.js";
@@ -18,6 +20,7 @@ import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PrescriptionDraftRepository } from "./ports/prescription-draft-repository.js";
 
 export interface ClinicalWriteRuntime {
+  diagnosisCatalogReleaseRepository: DiagnosisCatalogReleaseRepository;
   encounterNoteRepository: PostgresEncounterNoteRepository;
   prescriptionDraftRepository: PrescriptionDraftRepository;
   drugCatalogReader: DrugCatalogReader;
@@ -34,6 +37,8 @@ export function resolveClinicalWriteRuntime(input: {
   if (!input.database) return undefined;
 
   return {
+    diagnosisCatalogReleaseRepository:
+      new PostgresDiagnosisCatalogReleaseRepository(input.database),
     encounterNoteRepository: new PostgresEncounterNoteRepository(
       input.database,
     ),

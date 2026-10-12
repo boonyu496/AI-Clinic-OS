@@ -678,3 +678,87 @@ describe("ACI-0114 clinical record routes", () => {
     await app.close();
   });
 });
+
+describe("ACI-0368 Condition source metadata rejection", () => {
+  it.each([
+    ["root", "releaseId"],
+    ["root", "catalogReference"],
+    ["root", "sourceUseReceipt"],
+    ["root", "usableForFormalDiagnosis"],
+    ["root", "status"],
+    ["coding", "catalogId"],
+    ["coding", "catalogVersion"],
+    ["coding", "current"],
+    ["coding", "sourceRow"],
+  ])(
+    "rejects unsupported %s field %s before any clinical write",
+    async (level, field) => {
+      const createCondition = vi
+        .fn()
+        .mockResolvedValue({ id: "condition-source-guard", version: "1" });
+      const assertEncounterScope = vi
+        .fn()
+        .mockResolvedValue({ patientId: "patient-1" });
+      const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+        createCondition,
+        assertEncounterScope,
+      });
+      const coding = {
+        system: "http://hl7.org/fhir/sid/icd-10",
+        code: "J06.9",
+        display: "急性上呼吸道感染",
+      };
+      const payload = {
+        encounterId: "encounter-1",
+        code: [level === "coding" ? { ...coding, [field]: "STAGED" } : coding],
+        ...(level === "root" ? { [field]: "STAGED" } : {}),
+      };
+      try {
+        const response = await app.inject({
+          method: "POST",
+          url: "/v1/encounters/encounter-1/conditions",
+          headers,
+          payload,
+        });
+        expect(response.statusCode).toBe(400);
+        expect(response.json().error.code).toBe("VALIDATION_ERROR");
+        expect(assertEncounterScope).not.toHaveBeenCalled();
+        expect(createCondition).not.toHaveBeenCalled();
+      } finally {
+        await app.close();
+      }
+    },
+  );
+
+  it("rejects source metadata on a later coding instead of accepting the first legacy code", async () => {
+    const createCondition = vi
+      .fn()
+      .mockResolvedValue({ id: "condition-source-guard", version: "1" });
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      createCondition,
+    });
+    try {
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-1/conditions",
+        headers,
+        payload: {
+          encounterId: "encounter-1",
+          code: [
+            { system: "http://hl7.org/fhir/sid/icd-10", code: "J06.9" },
+            {
+              system: "http://hl7.org/fhir/sid/icd-10",
+              code: "I10",
+              catalogVersion: "2022-STAGED",
+            },
+          ],
+        },
+      });
+      expect(response.statusCode).toBe(400);
+      expect(response.json().error.code).toBe("VALIDATION_ERROR");
+      expect(createCondition).not.toHaveBeenCalled();
+    } finally {
+      await app.close();
+    }
+  });
+});

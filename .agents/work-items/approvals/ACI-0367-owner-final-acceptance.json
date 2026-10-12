@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-036701",
+  "work_item_id": "ACI-0367",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-11T14:30:05.170Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0367-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "df8eb915223a186cb22fe22e81999e0b3121ce6ddddf1e7b35aeb1da1e9a248f",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA",
+    "note": "W04 scoped software acceptance; no clinical activation."
+  },
+  "accepted_candidate": {
+    "commit_sha": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "parent_sha": "519a8b8030d8da2b0d0eb34d1c411673a061d076",
+    "review_base_sha": "0bc6337c3c3fb179c9654b0752671639cf4a11c3",
+    "tree_sha": "af0c11c355987ad839137e915cc3a113ce0db867",
+    "validation_report": "VR-036701"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+      "integrity_sha256": "7213264e0f9afae15ee76c9f2f21ecaff95a10f3ef612b99e7bf69b8335df2af",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W04 scoped software acceptance; no clinical activation."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367-owner-acceptance-check.json",
+      "integrity_sha256": "a67099447ee48bf01aa85721cc227d1f2b81ae8fe927d2d67e41916838151038",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W04 scoped software acceptance; no clinical activation."
+    }
+  ],
+  "acceptance_scope": "仅ACI-0367 scoped STAGED目录、可信tenant/clinic与资格授权、server来源使用回执校验、显式审核、事务审计/幂等/unknown commit和实际API/runtime软件；51路径。独立35项含10真PG及146回归。不是目录激活、完整W04或真实资料/医师会签接受。",
+  "remaining_gates": [
+    "当前诊所真实资格/执业注册核验与医师exact目录会签；新提名凭证已收到但不自动验证",
+    "资料负责人对exact原件内部诊断编码使用依据的实际审核；再分发另审",
+    "受控正式纳入及同release正式检索/Condition绑定",
+    "真实FHIR/浏览器、完整W04独立验证与发布门禁"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "暂存/审核软件已接受；资料与正式目录接线/发布仍待。"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "4803331f38a732510eba452398a683f3b48254a16468c142510093d7bdc6a289"
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0367",
+  "correlation_id": "a9835739-9ad9-4f4d-9c72-aa64b5b131c2",
+  "causation_id": "b46cc70d-e23c-47b7-a592-ae1566798903",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0367/owner-authorization.md",
+        "integrity_sha256": "4933078179571ea5123a22163d41210045a1e3d0e13d24532da3fa03cd3f6475",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "a77ad43a9feaba022bda6af991fd620fc8d75f2ad39495d1e1c389a571d6a6c6"
+    }
+  },
+  "message_id": "81d13334-a8d4-4de1-b8b3-241b94fb1423",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["orchestrator"],
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/ACI-0367-W04-SCOPED-STAGING.md",
+      "integrity_sha256": "be36601403a7d21e8a25e32265b4e0b92dbcb61cdbb485a01b04d4b7baeb1d96",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/new-tests.txt",
+      "integrity_sha256": "5389d75304076dcf9c59a8a920b91730f9e54139a397b50226a6e288d7a7ee01",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/regressions.txt",
+      "integrity_sha256": "9e22d1a71523690e242a82e2799c7c550257fd3ecc60c9e5ca12cf569a3414fd",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/source-reuse-audit.json",
+      "integrity_sha256": "4b4273b170345ab0411012595637f28ef9ae8e8423da870b676585a1d88f0d2e",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/test-infrastructure.json",
+      "integrity_sha256": "b32edbb15aea77a0d0cd4dea49e759c6f474b77a7a3ba4fbb23a802c04f6f84d",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0367-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0367-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W04诊所范围STAGED版本、具资格医师显式review、server固定来源用途回执和事务审计接入实际API/runtime；35新测试/146回归通过，正式使用仍关闭。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0367-W04-SCOPED-STAGING.md",
+      "integrity_sha256": "be36601403a7d21e8a25e32265b4e0b92dbcb61cdbb485a01b04d4b7baeb1d96",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/new-tests.txt",
+      "integrity_sha256": "5389d75304076dcf9c59a8a920b91730f9e54139a397b50226a6e288d7a7ee01",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/regressions.txt",
+      "integrity_sha256": "9e22d1a71523690e242a82e2799c7c550257fd3ecc60c9e5ca12cf569a3414fd",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/source-reuse-audit.json",
+      "integrity_sha256": "4b4273b170345ab0411012595637f28ef9ae8e8423da870b676585a1d88f0d2e",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/test-infrastructure.json",
+      "integrity_sha256": "b32edbb15aea77a0d0cd4dea49e759c6f474b77a7a3ba4fbb23a802c04f6f84d",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["ScopedDiagnosisCatalogStaging@ACI-0367"],
+  "risk_and_fallback": "IMPLEMENTED/TESTED自测，未独立验收。真实用途/医师会签与正式目录/FHIR/浏览器后继待证，完整W04 PARTIAL，GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "复用0365 parser/pin/真实原件，无重复下载；代码和原始编码/来源行保真",
+      "server scope/membership/action/资格授权；跨tenant/clinic所有读取/写入拒绝",
+      "STAGED版本/原件不可修改；来源使用依据须server pinned file而非caller授予；无审核/过期/错scope/hash失败关闭",
+      "事务审计失败关闭、同key结果核对、并发与unknown commit；真实私有PG验证",
+      "实际API/runtime组装与现行临床/6码/2021回归；没有activate或正式诊断后门",
+      "新exact待其他AI独立复核；完整W04 PARTIAL、GO_LIVE_WITHHELD；医师和资料待办给逐步清单"
+    ],
+    "blocked_by": [
+      "Independent exact software review pending",
+      "Actual physician applicability and source-use evidence before formal activation"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/new-tests.txt",
+      "integrity_sha256": "5389d75304076dcf9c59a8a920b91730f9e54139a397b50226a6e288d7a7ee01",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0367-W04-SCOPED-STAGING.md",
+      "integrity_sha256": "be36601403a7d21e8a25e32265b4e0b92dbcb61cdbb485a01b04d4b7baeb1d96",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/owner-authorization.md",
+      "integrity_sha256": "4933078179571ea5123a22163d41210045a1e3d0e13d24532da3fa03cd3f6475",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "7b810e6f393b1fe68ffa102743f18a72b060066d60aa4e7f0ccd3f1e55a1088f"
+}

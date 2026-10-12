@@ -1,0 +1,11 @@
+{
+  "classification": "ISOLATED_EMPTY_TEST_CLUSTER",
+  "version": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "created_new_empty_cluster": true,
+  "test_schema_retained": true,
+  "private_cluster_stopped": true,
+  "private_bridge_stopped": true,
+  "production_database_accessed": false,
+  "sql_changed": false,
+  "fixture_clock": "Existing strict fixture clock anchored to persisted review time; no production grace added"
+}

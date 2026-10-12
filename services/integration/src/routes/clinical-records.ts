@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
+import type { DiagnosisCatalogFormalService } from "../application/diagnosis-catalog-formal-service.js";
 import { ClinicalRecordApplicationService } from "../application/clinical-record-application-service.js";
 import {
   allergyCorrectionInputSchema,
@@ -54,6 +55,7 @@ export interface ClinicalRecordRouteOptions {
   clinicalAccessAuditRepository?: ClinicalAccessAuditRepository;
   clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
   clinicMedicalProfileRepository?: ClinicMedicalProfileRepository;
+  diagnosisCatalogFormalService?: DiagnosisCatalogFormalService;
   principalResolver?: PrincipalResolver;
   authorizationService: AuthorizationService;
 }
@@ -211,6 +213,9 @@ function buildService(options: ClinicalRecordRouteOptions) {
     gateway,
     accessAuditRepository,
     writeIntentRepository,
+    ...(options.diagnosisCatalogFormalService
+      ? { diagnosisCatalogFormalService: options.diagnosisCatalogFormalService }
+      : {}),
     ...(options.clinicMedicalProfileRepository
       ? {
           clinicMedicalProfileRepository:
@@ -236,6 +241,7 @@ async function authorizedRequest(
   requireAllowed(options.authorizationService, principal, action, context);
   return {
     context,
+    principal,
     actor: clinicalActor(principal, context, physicianRequired),
     service: buildService(options),
   };
@@ -292,6 +298,7 @@ export function registerClinicalRecordRoutes(
       true,
     );
     const item = await authorized.service.confirmCondition({
+      principal: authorized.principal,
       context: authorized.context,
       encounterId: params.encounterId,
       actor: authorized.actor,

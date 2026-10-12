@@ -1,0 +1,141 @@
+{
+  "work_item_id": "ACI-0365",
+  "implementation_principal": "codex@host",
+  "parent": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+  "checks": [
+    {
+      "name": "catalog-tests",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/adapters/diagnosis-code-catalog/nhc-2022-preview.test.ts",
+        "src/domain/diagnosis-catalog-preview.test.ts",
+        "src/domain/diagnosis-code-catalog.test.ts"
+      ],
+      "cwd": "C:\\Temp\\clinic-aci0365-w04-2022\\services\\integration",
+      "exit_code": 0
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "cwd": "C:\\Temp\\clinic-aci0365-w04-2022\\services\\integration",
+      "exit_code": 0
+    },
+    {
+      "name": "clinical-regression",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/application/clinical-record-application-service.test.ts",
+        "src/routes/clinical-notes.test.ts",
+        "src/domain/clinic-medical-profile.test.ts"
+      ],
+      "cwd": "C:\\Temp\\clinic-aci0365-w04-2022\\services\\integration",
+      "exit_code": 0
+    },
+    {
+      "name": "cli-negative",
+      "exit_code": 0
+    },
+    {
+      "name": "governance",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "cwd": "C:/Temp/clinic-aci0365-w04-2022",
+      "exit_code": 0
+    },
+    {
+      "name": "work-items",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "cwd": "C:/Temp/clinic-aci0365-w04-2022",
+      "exit_code": 0
+    },
+    {
+      "name": "handoffs",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "cwd": "C:/Temp/clinic-aci0365-w04-2022",
+      "exit_code": 0
+    },
+    {
+      "name": "ledger",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "cwd": "C:/Temp/clinic-aci0365-w04-2022",
+      "exit_code": 0
+    },
+    {
+      "name": "sensitive",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "cwd": "C:/Temp/clinic-aci0365-w04-2022",
+      "exit_code": 0
+    },
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        ".agents/scripts/check-source-lint.mjs"
+      ],
+      "cwd": "C:/Temp/clinic-aci0365-w04-2022",
+      "exit_code": 0
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+        "docs/16-TEST-STRATEGY.md",
+        "docs/README.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "services/integration/src/domain/diagnosis-catalog-preview.ts",
+        "docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
+        "services/integration/src/adapters/diagnosis-code-catalog/README.md",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-2022-preview.test.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-2022-preview.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-icd10-clinical-workbook.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/nhc-workbook.test-fixtures.ts",
+        "services/integration/src/domain/diagnosis-source-registry-2022.json",
+        "services/integration/src/domain/nhc-clinical-workbook.ts",
+        "services/integration/src/scripts/preview-nhc-2022-catalog.ts"
+      ],
+      "cwd": "C:/Temp/clinic-aci0365-w04-2022",
+      "exit_code": 0
+    },
+    {
+      "name": "schema",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        ".agents/work-items/evidence/ACI-0365/strict-schema.mjs"
+      ],
+      "cwd": "C:/Temp/clinic-aci0365-w04-2022",
+      "exit_code": 0
+    }
+  ],
+  "not_run": [
+    "Independent exact candidate review",
+    "Clinical applicability/source-use inclusion",
+    "Real FHIR/E2E, database import/activation and deployment"
+  ],
+  "full_W04_status": "PARTIAL",
+  "initial_failures_preserved": ".agents/work-items/evidence/ACI-0365/initial-failures.txt"
+}

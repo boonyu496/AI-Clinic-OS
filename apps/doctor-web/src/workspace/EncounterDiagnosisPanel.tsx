@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, StatusBadge } from "@ai-clinic/ui";
 import {
   confirmEncounterCondition,
@@ -12,6 +12,11 @@ import {
   FHIR_ICD10_SYSTEM,
   formalDiagnosisSigningEnabled,
 } from "./clinic-medical-profile";
+import { FormalDiagnosisCatalogPicker } from "./FormalDiagnosisCatalogPicker";
+import {
+  NHC_DIAGNOSIS_SYSTEM,
+  type FormalDiagnosisEntry,
+} from "../api/diagnosis-catalog-contract";
 
 export function EncounterDiagnosisPanel({
   encounterId,
@@ -38,6 +43,17 @@ export function EncounterDiagnosisPanel({
   const signingEnabled =
     profileReady && formalDiagnosisSigningEnabled(medicalProfile);
   const [selectedCode, setSelectedCode] = useState("");
+  const [formalSelected, setFormalSelected] = useState<FormalDiagnosisEntry>();
+  const selectFormal = useCallback(
+    (entry: FormalDiagnosisEntry | undefined) => {
+      setFormalSelected(entry);
+      if (entry) {
+        setIsCustom(false);
+        setSelectedCode("");
+      }
+    },
+    [],
+  );
   const [customDisplay, setCustomDisplay] = useState("");
   const [customCode, setCustomCode] = useState("");
   const [isCustom, setIsCustom] = useState(false);
@@ -59,6 +75,7 @@ export function EncounterDiagnosisPanel({
   useEffect(() => {
     confirmationEpochRef.current += 1;
     setSelectedCode("");
+    setFormalSelected(undefined);
     setIsCustom(false);
     setCustomCode("");
     setCustomDisplay("");
@@ -77,7 +94,8 @@ export function EncounterDiagnosisPanel({
     profileStatus,
   ]);
 
-  const selected = catalog.find((item) => item.code === selectedCode);
+  const selected =
+    formalSelected ?? catalog.find((item) => item.code === selectedCode);
   const operationLocked = status === "saving" || status === "unverifiable";
   const canConfirm =
     signingEnabled &&
@@ -103,7 +121,7 @@ export function EncounterDiagnosisPanel({
         ? originalOperationRef.current.input.code[0]
         : undefined;
     const code =
-      retainedCoding?.code ?? (isCustom ? customCode.trim() : selectedCode);
+      retainedCoding?.code ?? (isCustom ? customCode.trim() : selected?.code);
     const display =
       retainedCoding?.display ??
       (isCustom ? customDisplay.trim() : selected?.display || selectedCode);
@@ -135,7 +153,12 @@ export function EncounterDiagnosisPanel({
         : {
             encounterId,
             key: `cond-${crypto.randomUUID()}`,
-            input: { code: [{ system, code, display }] },
+            input: {
+              code: [{ system, code, display }],
+              ...(formalSelected
+                ? { catalogSelection: formalSelected.catalogSelection }
+                : {}),
+            },
             uncertain: false,
           };
     if (retryOriginal && operation !== retained) return;
@@ -151,6 +174,7 @@ export function EncounterDiagnosisPanel({
       );
       if (epoch !== confirmationEpochRef.current) return;
       originalOperationRef.current = undefined;
+      setFormalSelected(undefined);
       setStatus("success");
       try {
         onConditionConfirmed();
@@ -173,9 +197,17 @@ export function EncounterDiagnosisPanel({
           "DIAGNOSIS_CODE_NOT_IN_CATALOG",
           "DIAGNOSIS_CATALOG_UNAVAILABLE",
           "DIAGNOSIS_SYSTEM_NOT_ENABLED",
+          "DIAGNOSIS_CATALOG_SELECTION_CONFLICT",
+          "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED",
+          "DIAGNOSIS_SOURCE_USE_REQUIRED",
+          "DIAGNOSIS_CATALOG_NOT_ADMITTED",
+          "DIAGNOSIS_PROFILE_CONFLICT",
+          "DIAGNOSIS_PROFILE_REQUIRED",
         ].includes(errorCode ?? "");
       operation.uncertain = !rejectedBeforeWrite;
       if (rejectedBeforeWrite) originalOperationRef.current = undefined;
+      if (rejectedBeforeWrite && operation.input.catalogSelection)
+        setFormalSelected(undefined);
       setStatus(rejectedBeforeWrite ? "error" : "unverifiable");
       setErrorMessage(err instanceof Error ? err.message : "诊断确认签署失败");
     }
@@ -237,6 +269,7 @@ export function EncounterDiagnosisPanel({
             disabled={operationLocked}
             onChange={(e) => {
               setIsCustom(false);
+              setFormalSelected(undefined);
               setSelectedCode(e.target.value);
             }}
             value={selectedCode}
@@ -250,6 +283,16 @@ export function EncounterDiagnosisPanel({
           </select>
         </label>
       ) : null}
+      {profileReady &&
+      medicalProfile?.configured &&
+      medicalProfile.diagnosisSystems.includes(NHC_DIAGNOSIS_SYSTEM) ? (
+        <FormalDiagnosisCatalogPicker
+          key={`${encounterId}:${medicalProfile.version}:${medicalProfile.medicineType}`}
+          disabled={operationLocked}
+          medicalProfileVersion={medicalProfile.version}
+          onSelect={selectFormal}
+        />
+      ) : null}
       <div className="v4-dx-golden-row">
         <div className="v4-dx-golden-search">
           <span className="v4-search-icon" aria-hidden="true">
@@ -260,6 +303,7 @@ export function EncounterDiagnosisPanel({
             onChange={(e) => {
               setCustomDisplay(e.target.value);
               setIsCustom(true);
+              setFormalSelected(undefined);
             }}
             placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
             type="search"
@@ -295,18 +339,30 @@ export function EncounterDiagnosisPanel({
         </button>
       </div>
 
+      {formalSelected ? (
+        <p role="status">
+          已选择完整目录诊断，尚未签署。请医生确认后点击签署。
+        </p>
+      ) : null}
+
       <details>
         <summary>手动输入诊断编码</summary>
         <div className="v4-dx-mode">
           <Button
-            onClick={() => setIsCustom(false)}
+            onClick={() => {
+              setIsCustom(false);
+              setFormalSelected(undefined);
+            }}
             type="button"
             variant={!isCustom ? "primary" : "secondary"}
           >
             常见门诊诊断
           </Button>
           <Button
-            onClick={() => setIsCustom(true)}
+            onClick={() => {
+              setIsCustom(true);
+              setFormalSelected(undefined);
+            }}
             type="button"
             variant={isCustom ? "primary" : "secondary"}
           >

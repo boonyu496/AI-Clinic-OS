@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-10-11T12:52:11.710Z",
+  "checks": [
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "ledger",
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "format",
+      "command": [
+        "node",
+        "C:\\Temp\\clinic-aci0365-w04-2022\\node_modules\\prettier\\bin\\prettier.cjs",
+        "--check",
+        ".agents/work-items/ACI-0365.json",
+        ".agents/work-items/handoffs/ACI-0365.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        "AI-HANDOFF.md",
+        "AI-ONDUTY.md",
+        "docs/README.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/ACI-0366.json",
+        ".agents/work-items/agent-outputs/ACI-0366.json",
+        ".agents/work-items/approvals/ACI-0365-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0365-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0365-candidate.json",
+        ".agents/work-items/evidence/ACI-0365-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0365-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0366/checks.json",
+        ".agents/work-items/evidence/ACI-0366/format-scope.json",
+        ".agents/work-items/evidence/ACI-0366/runtime-contract-delta.json",
+        ".agents/work-items/evidence/ACI-0366/source-evidence-inventory.json",
+        ".agents/work-items/handoffs/ACI-0366.md",
+        ".agents/work-items/task-requests/ACI-0366.json",
+        "docs/governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md"
+      ],
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "schemas",
+      "exit_code": 0,
+      "passed": true,
+      "schemas": 5
+    }
+  ],
+  "application_tests": "NOT_RUN_NO_PRODUCT_CODE_CHANGE",
+  "report_tests": "INHERITED_VR036501_43_CATALOG_AND_62_CLINICAL_NOT_RERUN"
+}
