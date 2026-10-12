@@ -1,0 +1,45 @@
+{
+  "source_candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645",
+  "source_tree": "83f8d47d0e95a1c844d34f5260b6db6c891825c3",
+  "delivery_type": "RAW_EVIDENCE_CUSTODY_ONLY",
+  "all_bytes_unchanged": true,
+  "records": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/initial-local-verify-failure.txt",
+      "sha256": "fc1be5d24a1fd1919a23cc1064a4400b51b1ece0b47329d680244300e3d21fb8",
+      "source_log_file": "initial-local-verify-failure.log",
+      "source_candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/local-build.txt",
+      "sha256": "154035eff1acf68291a5f70e61e046be4d5b24c3fac01274185fd6b7eeac67a0",
+      "source_log_file": "local-build.log",
+      "source_candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/local-custody.txt",
+      "sha256": "fb13db2b548bda6dd7511901f98f93175c9ecf5a9edf3bb4d5869251b123363f",
+      "source_log_file": "local-custody.log",
+      "source_candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/local-frontend.txt",
+      "sha256": "ccb825d5de82fe7bcda0740e758476064eb1fcb25e2687c07d1a4311612194fc",
+      "source_log_file": "local-frontend.log",
+      "source_candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/local-targeted.txt",
+      "sha256": "da0e293f088721fa0c615c7bc41e4f71236fc86f890e6fcf992e5c706446efcf",
+      "source_log_file": "local-targeted.log",
+      "source_candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/local-verify.txt",
+      "sha256": "c6a5315e0e59fe8b006a839e942a391c099096afbbdbac262aad43d563ad385b",
+      "source_log_file": "local-verify.log",
+      "source_candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645"
+    }
+  ],
+  "note": "Original logs are ignored by the existing repo log pattern. Newly named txt copies preserve exact bytes; this delivery is not a new source CI run or acceptance."
+}

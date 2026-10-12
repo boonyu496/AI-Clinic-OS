@@ -46,7 +46,25 @@
     ".agents/work-items/evidence/ACI-0381/local-frontend.log",
     ".agents/work-items/evidence/ACI-0381/local-build.log",
     ".agents/work-items/evidence/ACI-0381/initial-local-verify-failure.log",
-    ".agents/work-items/evidence/ACI-0381/initial-local-checks.json"
+    ".agents/work-items/evidence/ACI-0381/initial-local-checks.json",
+    ".agents/work-items/evidence/ACI-0381/initial-local-verify-failure.txt",
+    ".agents/work-items/evidence/ACI-0381/local-build.txt",
+    ".agents/work-items/evidence/ACI-0381/local-custody.txt",
+    ".agents/work-items/evidence/ACI-0381/local-frontend.txt",
+    ".agents/work-items/evidence/ACI-0381/local-targeted.txt",
+    ".agents/work-items/evidence/ACI-0381/local-verify.txt",
+    ".agents/work-items/evidence/ACI-0381/local-raw-custody.json",
+    ".agents/work-items/evidence/ACI-0381/source-ci-readback.json",
+    ".agents/work-items/evidence/ACI-0381/source-ci-log-receipts.json",
+    ".agents/work-items/evidence/ACI-0381/source-candidate.json",
+    ".agents/work-items/evidence/ACI-0381/source-remote.json",
+    ".agents/work-items/evidence/ACI-0381/release-ci-raw.txt",
+    ".agents/work-items/evidence/ACI-0381/governance-ci-raw.txt",
+    ".agents/work-items/evidence/ACI-0381/acceptance-governance-ci-raw.txt",
+    ".agents/work-items/evidence/ACI-0381/acceptance-release-ci-raw.txt",
+    ".agents/work-items/evidence/ACI-0381/acceptance-ci-log-receipts.json",
+    ".agents/work-items/evidence/ACI-0381/acceptance-ci-readback.json",
+    ".agents/work-items/evidence/ACI-0381/final-status.md"
   ],
   "forbidden_actions": [
     "不修改生产业务/API/迁移/依赖、旧AP/VR/失败或tag",
@@ -75,5 +93,5 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0381.json",
     "integrity_sha256": "03062851e9b1de381b6e3d6c5b5a08823ae27aad4e4b1d60fa1531e9168b5b49"
   },
-  "integrity_sha256": "63cbd43b13d5aa9e994fca8f3d346d9254639924c548bc6ef1620b400115f411"
+  "integrity_sha256": "14627f11380a596c83e654ed7d0dbb6218deab75757720096d9a7e865cc7b831"
 }

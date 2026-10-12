@@ -22244,3 +22244,7 @@ AP037001签收前驱角色返修，14独立raw/51path/selfhash核验，旧FAIL�
 本机8保管用例/25门禁/schema/self/raw/治理/交接/敏感PASS；初ledger映射用例FAIL已恢复原历史映射并保管原日志。完整verify后端2053PASS/3超时/147环境SKIP、原PG不可用FAIL，原日志保留，不虚称full PASS。只用maxWorkers2重跑受影响回归及三超时套件，前端和完整构建另跑PASS，actual计数见原日志/supplemental-checks；真实PG与完整verify接入新CI等待实际回读。非实施者请求见review-request.md，不自行终验或自动发消息。
 
 数据归属/tenant/权限/审计/临床安全/接口与迁移均无变化。0374/0375原失败和附条件PASS不改，不靠其他SHA销项。用户签收/门禁通过项合并授权有效，但独立新返修与Release仍须实际通过；GO_LIVE_WITHHELD，无部署。建议karpathy-guidelines。
+
+## codex@host | 2026-10-13T00:46:03.568425+08:00 | ACI0381新源码实际CI原件保管
+
+source3ff3784/Parent e2bbb7a/PR19原完整Governance38278596597成功，后端2067/136原环境skip、前端500/0skip、安全50、密文8、真实PG11计入后端；两checkout tree与source83f8d47一致。Release38278596694未知行为范围FAIL，86合同/39POSIX通过。所有原始log及回读逐hash保管于evidence/ACI0381，initial本机FAIL保留。新branch仅证据/metadata，未改变干净source，不等于自身源码CI或最终独立接受。后续非实施者按source3ff有界复核再据owner既有授权签收，Release门禁通过才合并。归属/权限/审计/临床/接口/迁移无变化，GO_LIVE_WITHHELD，无merge/deploy。建议karpathy-guidelines，状态AWAITING_VALIDATION，离岗FREE。

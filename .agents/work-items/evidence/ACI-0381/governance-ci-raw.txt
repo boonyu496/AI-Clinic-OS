@@ -1,0 +1,1864 @@
+﻿2026-10-12T16:36:43.3414010Z Current runner version: '2.337.0'
+2026-10-12T16:36:43.3438921Z ##[group]Runner Image Provisioner
+2026-10-12T16:36:43.3439694Z Hosted Compute Agent
+2026-10-12T16:36:43.3440188Z Version: 20261002.596
+2026-10-12T16:36:43.3440776Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
+2026-10-12T16:36:43.3441429Z Build Date: 2026-10-02T22:28:27Z
+2026-10-12T16:36:43.3442061Z Worker ID: {87e35def-94d0-45ae-ae6c-cf1e2347e5a4}
+2026-10-12T16:36:43.3442680Z Region: westus3
+2026-10-12T16:36:43.3443145Z Cloud: Azure
+2026-10-12T16:36:43.3443652Z ##[endgroup]
+2026-10-12T16:36:43.3444759Z ##[group]Operating System
+2026-10-12T16:36:43.3445363Z Ubuntu
+2026-10-12T16:36:43.3445820Z 24.04.5
+2026-10-12T16:36:43.3446267Z LTS
+2026-10-12T16:36:43.3446756Z ##[endgroup]
+2026-10-12T16:36:43.3447408Z ##[group]Runner Image
+2026-10-12T16:36:43.3448022Z Image: ubuntu-24.04
+2026-10-12T16:36:43.3448531Z Version: 20261004.327.1
+2026-10-12T16:36:43.3449671Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261004.327/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-12T16:36:43.3451043Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261004.327
+2026-10-12T16:36:43.3451883Z ##[endgroup]
+2026-10-12T16:36:43.3452849Z ##[group]GITHUB_TOKEN Permissions
+2026-10-12T16:36:43.3454646Z Contents: read
+2026-10-12T16:36:43.3455171Z Metadata: read
+2026-10-12T16:36:43.3455702Z ##[endgroup]
+2026-10-12T16:36:43.3457845Z Secret source: Actions
+2026-10-12T16:36:43.3458658Z Cache mode: write
+2026-10-12T16:36:43.3459338Z Prepare workflow directory
+2026-10-12T16:36:43.5684934Z Prepare all required actions
+2026-10-12T16:36:43.5723896Z Getting action download info
+2026-10-12T16:36:43.8483905Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-10-12T16:36:44.9489531Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-10-12T16:36:46.6974727Z Complete job name: agent-governance
+2026-10-12T16:36:46.7459366Z ##[group]Checking docker version
+2026-10-12T16:36:46.7471075Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-10-12T16:36:47.9002627Z '1.48'
+2026-10-12T16:36:47.9017494Z Docker daemon API version: '1.48'
+2026-10-12T16:36:47.9017896Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-10-12T16:36:47.9180112Z '1.48'
+2026-10-12T16:36:47.9185496Z Docker client API version: '1.48'
+2026-10-12T16:36:47.9192599Z ##[endgroup]
+2026-10-12T16:36:47.9195118Z ##[group]Clean up resources from previous jobs
+2026-10-12T16:36:47.9200759Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=f33346"
+2026-10-12T16:36:47.9380530Z ##[command]/usr/bin/docker network prune --force --filter "label=f33346"
+2026-10-12T16:36:47.9496710Z ##[endgroup]
+2026-10-12T16:36:47.9496994Z ##[group]Create local container network
+2026-10-12T16:36:47.9505399Z ##[command]/usr/bin/docker network create --label f33346 github_network_64e183e39577481a928bcce15fe986d2
+2026-10-12T16:36:49.1468071Z 0c4f9f0ab015e894daeea40f5e842a3fc1e1657448883706390d4060fee92604
+2026-10-12T16:36:49.1482946Z ##[endgroup]
+2026-10-12T16:36:49.1502895Z ##[group]Starting catalog-test-postgres service container
+2026-10-12T16:36:49.1519859Z ##[command]/usr/bin/docker pull postgres:16
+2026-10-12T16:36:50.1923954Z 16: Pulling from library/postgres
+2026-10-12T16:36:50.4361241Z ecc510c1e359: Pulling fs layer
+2026-10-12T16:36:50.4361851Z 79faf13a8736: Pulling fs layer
+2026-10-12T16:36:50.4362318Z 6456bfbf35e7: Pulling fs layer
+2026-10-12T16:36:50.4362665Z b353db459ed1: Pulling fs layer
+2026-10-12T16:36:50.4363135Z 99f49de4fe2b: Pulling fs layer
+2026-10-12T16:36:50.4363462Z 83d1a2a3917c: Pulling fs layer
+2026-10-12T16:36:50.4363948Z 715ea0948cb1: Pulling fs layer
+2026-10-12T16:36:50.4364285Z 486e8305f56f: Pulling fs layer
+2026-10-12T16:36:50.4364813Z e7d675f11ded: Pulling fs layer
+2026-10-12T16:36:50.4365092Z c49864c27f35: Pulling fs layer
+2026-10-12T16:36:50.4365460Z 770ef8b308ea: Pulling fs layer
+2026-10-12T16:36:50.4365733Z 50c25daa0302: Pulling fs layer
+2026-10-12T16:36:50.4366233Z 8309db3ae5b6: Pulling fs layer
+2026-10-12T16:36:50.4366474Z 9731e27f2541: Pulling fs layer
+2026-10-12T16:36:50.4366694Z 99f49de4fe2b: Waiting
+2026-10-12T16:36:50.4366896Z 83d1a2a3917c: Waiting
+2026-10-12T16:36:50.4367252Z 715ea0948cb1: Waiting
+2026-10-12T16:36:50.4367524Z 486e8305f56f: Waiting
+2026-10-12T16:36:50.4367803Z e7d675f11ded: Waiting
+2026-10-12T16:36:50.4368054Z c49864c27f35: Waiting
+2026-10-12T16:36:50.4368233Z 770ef8b308ea: Waiting
+2026-10-12T16:36:50.4368412Z 50c25daa0302: Waiting
+2026-10-12T16:36:50.4368609Z 8309db3ae5b6: Waiting
+2026-10-12T16:36:50.4368786Z 9731e27f2541: Waiting
+2026-10-12T16:36:50.4368966Z b353db459ed1: Waiting
+2026-10-12T16:36:50.6024977Z 79faf13a8736: Verifying Checksum
+2026-10-12T16:36:50.6033762Z 79faf13a8736: Download complete
+2026-10-12T16:36:50.6346013Z 6456bfbf35e7: Verifying Checksum
+2026-10-12T16:36:50.6347960Z 6456bfbf35e7: Download complete
+2026-10-12T16:36:50.7190934Z ecc510c1e359: Verifying Checksum
+2026-10-12T16:36:50.7192206Z ecc510c1e359: Download complete
+2026-10-12T16:36:50.7788571Z b353db459ed1: Verifying Checksum
+2026-10-12T16:36:50.7789931Z b353db459ed1: Download complete
+2026-10-12T16:36:50.8315263Z 99f49de4fe2b: Verifying Checksum
+2026-10-12T16:36:50.8316036Z 99f49de4fe2b: Download complete
+2026-10-12T16:36:50.9145801Z 83d1a2a3917c: Verifying Checksum
+2026-10-12T16:36:50.9147913Z 83d1a2a3917c: Download complete
+2026-10-12T16:36:51.0097238Z 486e8305f56f: Verifying Checksum
+2026-10-12T16:36:51.0099099Z 486e8305f56f: Download complete
+2026-10-12T16:36:51.0102951Z 715ea0948cb1: Verifying Checksum
+2026-10-12T16:36:51.0103513Z 715ea0948cb1: Download complete
+2026-10-12T16:36:51.1851244Z c49864c27f35: Verifying Checksum
+2026-10-12T16:36:51.1852399Z c49864c27f35: Download complete
+2026-10-12T16:36:51.1867698Z 770ef8b308ea: Verifying Checksum
+2026-10-12T16:36:51.1873828Z 770ef8b308ea: Download complete
+2026-10-12T16:36:51.3671796Z 50c25daa0302: Verifying Checksum
+2026-10-12T16:36:51.3673653Z 50c25daa0302: Download complete
+2026-10-12T16:36:51.3713520Z 8309db3ae5b6: Verifying Checksum
+2026-10-12T16:36:51.3719106Z 8309db3ae5b6: Download complete
+2026-10-12T16:36:51.4471550Z e7d675f11ded: Verifying Checksum
+2026-10-12T16:36:51.4471975Z e7d675f11ded: Download complete
+2026-10-12T16:36:51.5352151Z 9731e27f2541: Verifying Checksum
+2026-10-12T16:36:51.5352538Z 9731e27f2541: Download complete
+2026-10-12T16:36:51.8931863Z ecc510c1e359: Pull complete
+2026-10-12T16:36:56.7567823Z 79faf13a8736: Pull complete
+2026-10-12T16:36:57.5587792Z 6456bfbf35e7: Pull complete
+2026-10-12T16:36:57.8347713Z b353db459ed1: Pull complete
+2026-10-12T16:36:58.3871811Z 99f49de4fe2b: Pull complete
+2026-10-12T16:36:58.5424671Z 83d1a2a3917c: Pull complete
+2026-10-12T16:36:58.5508452Z 715ea0948cb1: Pull complete
+2026-10-12T16:36:58.5618985Z 486e8305f56f: Pull complete
+2026-10-12T16:37:04.7779775Z e7d675f11ded: Pull complete
+2026-10-12T16:37:04.7924284Z c49864c27f35: Pull complete
+2026-10-12T16:37:04.8128616Z 770ef8b308ea: Pull complete
+2026-10-12T16:37:04.8833734Z 50c25daa0302: Pull complete
+2026-10-12T16:37:04.9100651Z 8309db3ae5b6: Pull complete
+2026-10-12T16:37:04.9194969Z 9731e27f2541: Pull complete
+2026-10-12T16:37:04.9232422Z Digest: sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+2026-10-12T16:37:04.9242863Z Status: Downloaded newer image for postgres:16
+2026-10-12T16:37:04.9251757Z docker.io/library/postgres:16
+2026-10-12T16:37:04.9323923Z ##[command]/usr/bin/docker create --name e5566fb4c3fd47e08bc888971d66ebcc_postgres16_c5420c --label f33346 --network github_network_64e183e39577481a928bcce15fe986d2 --network-alias catalog-test-postgres -p 127.0.0.1:5432:5432 --health-cmd "pg_isready -U fixture -d aci0381_ci" --health-interval 5s --health-timeout 5s --health-retries 12 -e "POSTGRES_USER=fixture" -e "POSTGRES_DB=aci0381_ci" -e "POSTGRES_HOST_AUTH_METHOD=trust" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-10-12T16:37:04.9818543Z 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:37:04.9840550Z ##[command]/usr/bin/docker start 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:37:06.2904919Z 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:37:06.2924424Z ##[command]/usr/bin/docker ps --all --filter id=7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-10-12T16:37:06.3121076Z 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719 Up 1 second (health: starting)
+2026-10-12T16:37:06.3151118Z ##[command]/usr/bin/docker port 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:37:06.3303076Z 5432/tcp -> 127.0.0.1:5432
+2026-10-12T16:37:06.3362094Z ##[endgroup]
+2026-10-12T16:37:06.3372271Z ##[group]Waiting for all services to be ready
+2026-10-12T16:37:06.3386929Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:37:06.3578414Z starting
+2026-10-12T16:37:06.3602657Z catalog-test-postgres service is starting, waiting 2 seconds before checking again.
+2026-10-12T16:37:08.3601936Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:37:08.3782115Z starting
+2026-10-12T16:37:08.3784816Z catalog-test-postgres service is starting, waiting 4 seconds before checking again.
+2026-10-12T16:37:12.7536965Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:37:12.7667408Z healthy
+2026-10-12T16:37:12.7680126Z catalog-test-postgres service is healthy.
+2026-10-12T16:37:12.7680747Z ##[endgroup]
+2026-10-12T16:37:12.7911479Z ##[group]Run actions/checkout@v4
+2026-10-12T16:37:12.7911895Z with:
+2026-10-12T16:37:12.7912074Z   fetch-depth: 0
+2026-10-12T16:37:12.7912273Z   repository: boonyu496/AI-Clinic-OS
+2026-10-12T16:37:12.7914298Z   token: ***
+2026-10-12T16:37:12.7914489Z   ssh-strict: true
+2026-10-12T16:37:12.7914685Z   ssh-user: git
+2026-10-12T16:37:12.7914870Z   persist-credentials: true
+2026-10-12T16:37:12.7915082Z   clean: true
+2026-10-12T16:37:12.7915277Z   sparse-checkout-cone-mode: true
+2026-10-12T16:37:12.7915493Z   fetch-tags: false
+2026-10-12T16:37:12.7915673Z   show-progress: true
+2026-10-12T16:37:12.7915852Z   lfs: false
+2026-10-12T16:37:12.7916015Z   submodules: false
+2026-10-12T16:37:12.7916196Z   set-safe-directory: true
+2026-10-12T16:37:12.7916418Z   allow-unsafe-pr-checkout: false
+2026-10-12T16:37:12.7916757Z ##[endgroup]
+2026-10-12T16:37:12.8797732Z Syncing repository: boonyu496/AI-Clinic-OS
+2026-10-12T16:37:12.8798850Z ##[group]Getting Git version info
+2026-10-12T16:37:12.8799318Z Working directory is '/home/runner/work/AI-Clinic-OS/AI-Clinic-OS'
+2026-10-12T16:37:12.8800024Z [command]/usr/bin/git version
+2026-10-12T16:37:12.8859838Z git version 2.55.0
+2026-10-12T16:37:12.8876407Z ##[endgroup]
+2026-10-12T16:37:12.8889215Z Temporarily overriding HOME='/home/runner/work/_temp/e36f4f20-1506-4d01-b4a9-962fb3ec95e4' before making global git config changes
+2026-10-12T16:37:12.8891384Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-12T16:37:12.8894260Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AI-Clinic-OS/AI-Clinic-OS
+2026-10-12T16:37:12.8937006Z Deleting the contents of '/home/runner/work/AI-Clinic-OS/AI-Clinic-OS'
+2026-10-12T16:37:12.8949544Z ##[group]Initializing the repository
+2026-10-12T16:37:12.8952189Z [command]/usr/bin/git init /home/runner/work/AI-Clinic-OS/AI-Clinic-OS
+2026-10-12T16:37:12.9020456Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-12T16:37:12.9038785Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-12T16:37:12.9050985Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-12T16:37:12.9057734Z hint: call:
+2026-10-12T16:37:12.9058111Z hint:
+2026-10-12T16:37:12.9058510Z hint: 	git config --global init.defaultBranch <name>
+2026-10-12T16:37:12.9058919Z hint:
+2026-10-12T16:37:12.9059303Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-12T16:37:12.9061698Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-12T16:37:12.9062185Z hint:
+2026-10-12T16:37:12.9062453Z hint: 	git branch -m <name>
+2026-10-12T16:37:12.9062834Z hint:
+2026-10-12T16:37:12.9063202Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-12T16:37:12.9063657Z Initialized empty Git repository in /home/runner/work/AI-Clinic-OS/AI-Clinic-OS/.git/
+2026-10-12T16:37:12.9064481Z [command]/usr/bin/git remote add origin https://github.com/boonyu496/AI-Clinic-OS
+2026-10-12T16:37:12.9082665Z ##[endgroup]
+2026-10-12T16:37:12.9083330Z ##[group]Disabling automatic garbage collection
+2026-10-12T16:37:12.9086212Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-12T16:37:12.9115226Z ##[endgroup]
+2026-10-12T16:37:12.9115953Z ##[group]Setting up auth
+2026-10-12T16:37:12.9121467Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-12T16:37:12.9149108Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-12T16:37:12.9468351Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-12T16:37:12.9478216Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-12T16:37:12.9681852Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-12T16:37:12.9710789Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-12T16:37:12.9907247Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-12T16:37:12.9941083Z ##[endgroup]
+2026-10-12T16:37:12.9942212Z ##[group]Fetching the repository
+2026-10-12T16:37:12.9950014Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +56d506a66601cc6ed89aa38a759cd2dc547b375b:refs/remotes/pull/19/merge
+2026-10-12T16:37:18.1519841Z From https://github.com/boonyu496/AI-Clinic-OS
+2026-10-12T16:37:18.1528840Z  * [new branch]        aci-0114-vitals-allergy-history          -> origin/aci-0114-vitals-allergy-history
+2026-10-12T16:37:18.1530050Z  * [new branch]        antigravity/aci-0109-independent-review  -> origin/antigravity/aci-0109-independent-review
+2026-10-12T16:37:18.1531260Z  * [new branch]        antigravity/aci-0110-independent-review  -> origin/antigravity/aci-0110-independent-review
+2026-10-12T16:37:18.1532346Z  * [new branch]        antigravity/aci-0111-independent-review  -> origin/antigravity/aci-0111-independent-review
+2026-10-12T16:37:18.1533538Z  * [new branch]        antigravity/aci-0114-correction-care-implementation -> origin/antigravity/aci-0114-correction-care-implementation
+2026-10-12T16:37:18.1534769Z  * [new branch]        antigravity/aci-0115-clinical-note-confirmation -> origin/antigravity/aci-0115-clinical-note-confirmation
+2026-10-12T16:37:18.1535914Z  * [new branch]        antigravity/aci-0120-audio-retention-privacy -> origin/antigravity/aci-0120-audio-retention-privacy
+2026-10-12T16:37:18.1537220Z  * [new branch]        antigravity/aci-0175-0177-independent-review -> origin/antigravity/aci-0175-0177-independent-review
+2026-10-12T16:37:18.1538495Z  * [new branch]        antigravity/direction2-cloud-e2e-suite   -> origin/antigravity/direction2-cloud-e2e-suite
+2026-10-12T16:37:18.1539667Z  * [new branch]        antigravity/direction3-condition-rx-safety -> origin/antigravity/direction3-condition-rx-safety
+2026-10-12T16:37:18.1544540Z  * [new branch]        antigravity/direction4-full-encounter-completion -> origin/antigravity/direction4-full-encounter-completion
+2026-10-12T16:37:18.1545856Z  * [new branch]        backup/uncommitted-worktree-20260917-pre-phase2-merge -> origin/backup/uncommitted-worktree-20260917-pre-phase2-merge
+2026-10-12T16:37:18.1546987Z  * [new branch]        candidate/aci-0237-safety-current-medication -> origin/candidate/aci-0237-safety-current-medication
+2026-10-12T16:37:18.1548493Z  * [new branch]        candidate/aci-0238-drug-instruction-review -> origin/candidate/aci-0238-drug-instruction-review
+2026-10-12T16:37:18.1549554Z  * [new branch]        candidate/aci-0239-v1-verification       -> origin/candidate/aci-0239-v1-verification
+2026-10-12T16:37:18.1550456Z  * [new branch]        candidate/aci-0240-s1                    -> origin/candidate/aci-0240-s1
+2026-10-12T16:37:18.1551245Z  * [new branch]        candidate/aci-0241-r1                    -> origin/candidate/aci-0241-r1
+2026-10-12T16:37:18.1552065Z  * [new branch]        candidate/aci-0242-k1                    -> origin/candidate/aci-0242-k1
+2026-10-12T16:37:18.1552918Z  * [new branch]        candidate/aci-0243-e1                    -> origin/candidate/aci-0243-e1
+2026-10-12T16:37:18.1553696Z  * [new branch]        candidate/aci-0244-t1                    -> origin/candidate/aci-0244-t1
+2026-10-12T16:37:18.1554460Z  * [new branch]        candidate/aci-0245-x1                    -> origin/candidate/aci-0245-x1
+2026-10-12T16:37:18.1555249Z  * [new branch]        candidate/aci-0246-p1                    -> origin/candidate/aci-0246-p1
+2026-10-12T16:37:18.1556146Z  * [new branch]        candidate/aci-0271-n3-pre-pilot-gates    -> origin/candidate/aci-0271-n3-pre-pilot-gates
+2026-10-12T16:37:18.1557501Z  * [new branch]        candidate/aci-0272-n3-field-pack-adaptation -> origin/candidate/aci-0272-n3-field-pack-adaptation
+2026-10-12T16:37:18.1558527Z  * [new branch]        candidate/aci-0293-repair                -> origin/candidate/aci-0293-repair
+2026-10-12T16:37:18.1559402Z  * [new branch]        candidate/aci-0293-repair-r2             -> origin/candidate/aci-0293-repair-r2
+2026-10-12T16:37:18.1560268Z  * [new branch]        candidate/aci-0294-today-board           -> origin/candidate/aci-0294-today-board
+2026-10-12T16:37:18.1561151Z  * [new branch]        candidate/clinic-phase4-wp41             -> origin/candidate/clinic-phase4-wp41
+2026-10-12T16:37:18.1562178Z  * [new branch]        candidate/clinic-phase4-wp42             -> origin/candidate/clinic-phase4-wp42
+2026-10-12T16:37:18.1565404Z  * [new branch]        candidate/dec01-pc01-synthetic           -> origin/candidate/dec01-pc01-synthetic
+2026-10-12T16:37:18.1587976Z  * [new branch]        candidate/dec01-ui01-rehearsal-label     -> origin/candidate/dec01-ui01-rehearsal-label
+2026-10-12T16:37:18.1594370Z  * [new branch]        candidate/knowledge-phase1-infra         -> origin/candidate/knowledge-phase1-infra
+2026-10-12T16:37:18.1595547Z  * [new branch]        candidate/knowledge-phase2-wp21          -> origin/candidate/knowledge-phase2-wp21
+2026-10-12T16:37:18.1596645Z  * [new branch]        candidate/knowledge-phase2-wp21-official -> origin/candidate/knowledge-phase2-wp21-official
+2026-10-12T16:37:18.1597834Z  * [new branch]        candidate/knowledge-phase2-wp22          -> origin/candidate/knowledge-phase2-wp22
+2026-10-12T16:37:18.1598825Z  * [new branch]        candidate/knowledge-phase2-wp23          -> origin/candidate/knowledge-phase2-wp23
+2026-10-12T16:37:18.1599890Z  * [new branch]        candidate/knowledge-phase3-wp31          -> origin/candidate/knowledge-phase3-wp31
+2026-10-12T16:37:18.1600836Z  * [new branch]        candidate/knowledge-phase3-wp32          -> origin/candidate/knowledge-phase3-wp32
+2026-10-12T16:37:18.1602410Z  * [new branch]        candidate/knowledge-phase3-wp33          -> origin/candidate/knowledge-phase3-wp33
+2026-10-12T16:37:18.1603354Z  * [new branch]        codex/aci-0114-gate-baseline             -> origin/codex/aci-0114-gate-baseline
+2026-10-12T16:37:18.1604443Z  * [new branch]        codex/aci-0114-implementation            -> origin/codex/aci-0114-implementation
+2026-10-12T16:37:18.1605425Z  * [new branch]        codex/aci-0115-sync-retry-rework         -> origin/codex/aci-0115-sync-retry-rework
+2026-10-12T16:37:18.1606376Z  * [new branch]        codex/aci-0117-recording-consent         -> origin/codex/aci-0117-recording-consent
+2026-10-12T16:37:18.1607568Z  * [new branch]        codex/aci-0118-batch-transcription       -> origin/codex/aci-0118-batch-transcription
+2026-10-12T16:37:18.1608531Z  * [new branch]        codex/aci-0125-erp-fefo                  -> origin/codex/aci-0125-erp-fefo
+2026-10-12T16:37:18.1609440Z  * [new branch]        codex/aci-0134-tls-backup-recovery       -> origin/codex/aci-0134-tls-backup-recovery
+2026-10-12T16:37:18.1610394Z  * [new branch]        codex/aci-0140-allergy-version-contract  -> origin/codex/aci-0140-allergy-version-contract
+2026-10-12T16:37:18.1611462Z  * [new branch]        codex/aci-0141-shared-root-governance    -> origin/codex/aci-0141-shared-root-governance
+2026-10-12T16:37:18.1612549Z  * [new branch]        codex/aci-0143-login-baseline-repair     -> origin/codex/aci-0143-login-baseline-repair
+2026-10-12T16:37:18.1613567Z  * [new branch]        codex/aci-0146-erpnext-stock-posting     -> origin/codex/aci-0146-erpnext-stock-posting
+2026-10-12T16:37:18.1614519Z  * [new branch]        codex/aci-0151-fast-uri-security         -> origin/codex/aci-0151-fast-uri-security
+2026-10-12T16:37:18.1615478Z  * [new branch]        codex/aci-0158-governance-currentness    -> origin/codex/aci-0158-governance-currentness
+2026-10-12T16:37:18.1616557Z  * [new branch]        codex/aci-0175-billing-dispense-task-row -> origin/codex/aci-0175-billing-dispense-task-row
+2026-10-12T16:37:18.1618343Z  * [new branch]        codex/aci-0176-diagnosis-confirmation-status -> origin/codex/aci-0176-diagnosis-confirmation-status
+2026-10-12T16:37:18.1619424Z  * [new branch]        codex/aci-0177-format-gate-repair        -> origin/codex/aci-0177-format-gate-repair
+2026-10-12T16:37:18.1620282Z  * [new branch]        codex/aci-0178-encounter-complete        -> origin/codex/aci-0178-encounter-complete
+2026-10-12T16:37:18.1621295Z  * [new branch]        codex/aci-0179-direction234-sanitized    -> origin/codex/aci-0179-direction234-sanitized
+2026-10-12T16:37:18.1622270Z  * [new branch]        codex/aci-0180-cloud-p0-e2e              -> origin/codex/aci-0180-cloud-p0-e2e
+2026-10-12T16:37:18.1623237Z  * [new branch]        codex/aci-0181-p1-appointment-queue      -> origin/codex/aci-0181-p1-appointment-queue
+2026-10-12T16:37:18.1624368Z  * [new branch]        codex/aci-0182-appointment-lifecycle     -> origin/codex/aci-0182-appointment-lifecycle
+2026-10-12T16:37:18.1625454Z  * [new branch]        codex/aci-0185-governance-closeout       -> origin/codex/aci-0185-governance-closeout
+2026-10-12T16:37:18.1647981Z  * [new branch]        codex/aci-0186-human-decisions           -> origin/codex/aci-0186-human-decisions
+2026-10-12T16:37:18.1665620Z  * [new branch]        codex/aci-0187-t09-reliability           -> origin/codex/aci-0187-t09-reliability
+2026-10-12T16:37:18.1666666Z  * [new branch]        codex/aci-0226-remote-scribe             -> origin/codex/aci-0226-remote-scribe
+2026-10-12T16:37:18.1667846Z  * [new branch]        codex/aci-0270-vr027006-hba              -> origin/codex/aci-0270-vr027006-hba
+2026-10-12T16:37:18.1668864Z  * [new branch]        codex/aci-0278-comprehensive-remediation -> origin/codex/aci-0278-comprehensive-remediation
+2026-10-12T16:37:18.1669908Z  * [new branch]        codex/aci-0278-pre-review-checkpoint     -> origin/codex/aci-0278-pre-review-checkpoint
+2026-10-12T16:37:18.1670889Z  * [new branch]        codex/aci-0278-vr027811-repair           -> origin/codex/aci-0278-vr027811-repair
+2026-10-12T16:37:18.1671872Z  * [new branch]        codex/aci-0278-vr027814-remediation      -> origin/codex/aci-0278-vr027814-remediation
+2026-10-12T16:37:18.1673123Z  * [new branch]        codex/aci-0279-vr027901-remediation      -> origin/codex/aci-0279-vr027901-remediation
+2026-10-12T16:37:18.1674035Z  * [new branch]        codex/aci-0286-repair                    -> origin/codex/aci-0286-repair
+2026-10-12T16:37:18.1674832Z  * [new branch]        codex/aci-0287-r1                        -> origin/codex/aci-0287-r1
+2026-10-12T16:37:18.1675571Z  * [new branch]        codex/aci-0288-r1                        -> origin/codex/aci-0288-r1
+2026-10-12T16:37:18.1676325Z  * [new branch]        codex/aci-0288-r2                        -> origin/codex/aci-0288-r2
+2026-10-12T16:37:18.1677323Z  * [new branch]        codex/aci-0302-r2-repair                 -> origin/codex/aci-0302-r2-repair
+2026-10-12T16:37:18.1678206Z  * [new branch]        codex/aci0278-remediation                -> origin/codex/aci0278-remediation
+2026-10-12T16:37:18.1679067Z  * [new branch]        codex/aci0283-root-repair                -> origin/codex/aci0283-root-repair
+2026-10-12T16:37:18.1679765Z  * [new branch]        codex/aci0283-self-mfa-repair            -> origin/codex/aci0283-self-mfa-repair
+2026-10-12T16:37:18.1680443Z  * [new branch]        codex/aci0285-r3-contract-repair         -> origin/codex/aci0285-r3-contract-repair
+2026-10-12T16:37:18.1681272Z  * [new branch]        codex/aci0292-repair                     -> origin/codex/aci0292-repair
+2026-10-12T16:37:18.1681853Z  * [new branch]        codex/aci0293-review-repair              -> origin/codex/aci0293-review-repair
+2026-10-12T16:37:18.1682503Z  * [new branch]        codex/aci0293-step2-frozen               -> origin/codex/aci0293-step2-frozen
+2026-10-12T16:37:18.1683552Z  * [new branch]        codex/aci0344-remote-ci-integration-preflight -> origin/codex/aci0344-remote-ci-integration-preflight
+2026-10-12T16:37:18.1684901Z  * [new branch]        codex/aci0373-material-drafts-and-ui     -> origin/codex/aci0373-material-drafts-and-ui
+2026-10-12T16:37:18.1685923Z  * [new branch]        codex/aci0375-pax-ci-clarification       -> origin/codex/aci0375-pax-ci-clarification
+2026-10-12T16:37:18.1686954Z  * [new branch]        codex/aci0377-0378-owner-acceptance      -> origin/codex/aci0377-0378-owner-acceptance
+2026-10-12T16:37:18.1688132Z  * [new branch]        codex/aci0377-acceptance-sync            -> origin/codex/aci0377-acceptance-sync
+2026-10-12T16:37:18.1689173Z  * [new branch]        codex/aci0378-format-and-scope-preflight -> origin/codex/aci0378-format-and-scope-preflight
+2026-10-12T16:37:18.1690244Z  * [new branch]        codex/aci0379-ci-environment-repair      -> origin/codex/aci0379-ci-environment-repair
+2026-10-12T16:37:18.1691257Z  * [new branch]        codex/aci0379-owner-acceptance           -> origin/codex/aci0379-owner-acceptance
+2026-10-12T16:37:18.1692202Z  * [new branch]        codex/aci0381-0375-ci-repair             -> origin/codex/aci0381-0375-ci-repair
+2026-10-12T16:37:18.1693185Z  * [new branch]        codex/direction234-review-remediation    -> origin/codex/direction234-review-remediation
+2026-10-12T16:37:18.1694139Z  * [new branch]        codex/g101b-iam-repair                   -> origin/codex/g101b-iam-repair
+2026-10-12T16:37:18.1695152Z  * [new branch]        codex/governance-roadmap-baseline-12f63d9 -> origin/codex/governance-roadmap-baseline-12f63d9
+2026-10-12T16:37:18.1696206Z  * [new branch]        codex/issue6-accepted-w04-aci0371        -> origin/codex/issue6-accepted-w04-aci0371
+2026-10-12T16:37:18.1697349Z  * [new branch]        codex/issue6-reconciliation-evidence     -> origin/codex/issue6-reconciliation-evidence
+2026-10-12T16:37:18.1698339Z  * [new branch]        codex/muse-review-aci0363                -> origin/codex/muse-review-aci0363
+2026-10-12T16:37:18.1699398Z  * [new branch]        codex/muse-review-base-aci0362           -> origin/codex/muse-review-base-aci0362
+2026-10-12T16:37:18.1700482Z  * [new branch]        cursor/aci-0109-internal-workspace-shells -> origin/cursor/aci-0109-internal-workspace-shells
+2026-10-12T16:37:18.1701560Z  * [new branch]        cursor/aci-0110-display-preferences      -> origin/cursor/aci-0110-display-preferences
+2026-10-12T16:37:18.1702744Z  * [new branch]        cursor/aci-0111-login-patient-a11y       -> origin/cursor/aci-0111-login-patient-a11y
+2026-10-12T16:37:18.1703760Z  * [new branch]        cursor/aci-0116-clinical-history         -> origin/cursor/aci-0116-clinical-history
+2026-10-12T16:37:18.1704755Z  * [new branch]        cursor/aci-0118-candidate-review-721f    -> origin/cursor/aci-0118-candidate-review-721f
+2026-10-12T16:37:18.1705833Z  * [new branch]        cursor/aci-0118-independent-review-721f  -> origin/cursor/aci-0118-independent-review-721f
+2026-10-12T16:37:18.1706908Z  * [new branch]        cursor/aci-0119-speaker-label-note-draft -> origin/cursor/aci-0119-speaker-label-note-draft
+2026-10-12T16:37:18.1708128Z  * [new branch]        cursor/aci-0121-drug-dose-model          -> origin/cursor/aci-0121-drug-dose-model
+2026-10-12T16:37:18.1709076Z  * [new branch]        cursor/aci-0122-safety-engine            -> origin/cursor/aci-0122-safety-engine
+2026-10-12T16:37:18.1710053Z  * [new branch]        cursor/aci-0123-prescription-sign        -> origin/cursor/aci-0123-prescription-sign
+2026-10-12T16:37:18.1711067Z  * [new branch]        cursor/aci-0124-prescription-print       -> origin/cursor/aci-0124-prescription-print
+2026-10-12T16:37:18.1712052Z  * [new branch]        cursor/aci-0126-dispense-verify          -> origin/cursor/aci-0126-dispense-verify
+2026-10-12T16:37:18.1712977Z  * [new branch]        cursor/aci-0127-stock-posting            -> origin/cursor/aci-0127-stock-posting
+2026-10-12T16:37:18.1713939Z  * [new branch]        cursor/aci-0128-dispense-label           -> origin/cursor/aci-0128-dispense-label
+2026-10-12T16:37:18.1714890Z  * [new branch]        cursor/aci-0129-billing-payment          -> origin/cursor/aci-0129-billing-payment
+2026-10-12T16:37:18.1716107Z  * [new branch]        cursor/aci-0130-void-refund-daily-close  -> origin/cursor/aci-0130-void-refund-daily-close
+2026-10-12T16:37:18.1717209Z  * [new branch]        cursor/aci-0131-today-board              -> origin/cursor/aci-0131-today-board
+2026-10-12T16:37:18.1718201Z  * [new branch]        cursor/aci-0132-print-scan-opening-ar    -> origin/cursor/aci-0132-print-scan-opening-ar
+2026-10-12T16:37:18.1719317Z  * [new branch]        cursor/aci-0135-migration-reconcile-rollback -> origin/cursor/aci-0135-migration-reconcile-rollback
+2026-10-12T16:37:18.1720599Z  * [new branch]        cursor/aci-0136-synthetic-rehearsal-training -> origin/cursor/aci-0136-synthetic-rehearsal-training
+2026-10-12T16:37:18.1728115Z  * [new branch]        cursor/aci-0137-paper-continuity-pilot-monitor -> origin/cursor/aci-0137-paper-continuity-pilot-monitor
+2026-10-12T16:37:18.1729336Z  * [new branch]        cursor/aci-0138-go-live-rollback-pack    -> origin/cursor/aci-0138-go-live-rollback-pack
+2026-10-12T16:37:18.1730442Z  * [new branch]        cursor/aci-0139-synthetic-integration-lab -> origin/cursor/aci-0139-synthetic-integration-lab
+2026-10-12T16:37:18.1731583Z  * [new branch]        cursor/aci-0142-audit-coverage-log-scan  -> origin/cursor/aci-0142-audit-coverage-log-scan
+2026-10-12T16:37:18.1732641Z  * [new branch]        cursor/aci-0143-independent-review       -> origin/cursor/aci-0143-independent-review
+2026-10-12T16:37:18.1733623Z  * [new branch]        cursor/aci-0144-synthetic-lab            -> origin/cursor/aci-0144-synthetic-lab
+2026-10-12T16:37:18.1734551Z  * [new branch]        cursor/aci-0145-erpnext-lab              -> origin/cursor/aci-0145-erpnext-lab
+2026-10-12T16:37:18.1735489Z  * [new branch]        cursor/aci-0147-erpnext-billing          -> origin/cursor/aci-0147-erpnext-billing
+2026-10-12T16:37:18.1736508Z  * [new branch]        cursor/aci-0148-erpnext-refund           -> origin/cursor/aci-0148-erpnext-refund
+2026-10-12T16:37:18.1737630Z  * [new branch]        cursor/aci-0149-erpnext-daily-close      -> origin/cursor/aci-0149-erpnext-daily-close
+2026-10-12T16:37:18.1738624Z  * [new branch]        cursor/aci-0150-governance-facts         -> origin/cursor/aci-0150-governance-facts
+2026-10-12T16:37:18.1739822Z  * [new branch]        cursor/aci-0151-independent-review       -> origin/cursor/aci-0151-independent-review
+2026-10-12T16:37:18.1740816Z  * [new branch]        cursor/aci-0152-fastify-security         -> origin/cursor/aci-0152-fastify-security
+2026-10-12T16:37:18.1741780Z  * [new branch]        cursor/aci-0153-prettier-format          -> origin/cursor/aci-0153-prettier-format
+2026-10-12T16:37:18.1742771Z  * [new branch]        cursor/aci-0154-browser-login-e2e        -> origin/cursor/aci-0154-browser-login-e2e
+2026-10-12T16:37:18.1743734Z  * [new branch]        cursor/aci-0155-clinic-rule-pack         -> origin/cursor/aci-0155-clinic-rule-pack
+2026-10-12T16:37:18.1744687Z  * [new branch]        cursor/aci-0156-role-workspaces          -> origin/cursor/aci-0156-role-workspaces
+2026-10-12T16:37:18.1745621Z  * [new branch]        cursor/aci-0157-a11y-font-scale          -> origin/cursor/aci-0157-a11y-font-scale
+2026-10-12T16:37:18.1746541Z  * [new branch]        cursor/aci-0160-d02-r2-backup            -> origin/cursor/aci-0160-d02-r2-backup
+2026-10-12T16:37:18.1747681Z  * [new branch]        cursor/aci-0162-cloud-test               -> origin/cursor/aci-0162-cloud-test
+2026-10-12T16:37:18.1748624Z  * [new branch]        cursor/aci-0164-erp-rest-integration     -> origin/cursor/aci-0164-erp-rest-integration
+2026-10-12T16:37:18.1749662Z  * [new branch]        cursor/aci-0165-billing-stock-runtime    -> origin/cursor/aci-0165-billing-stock-runtime
+2026-10-12T16:37:18.1750709Z  * [new branch]        cursor/aci-0166-erp-batch-dispense       -> origin/cursor/aci-0166-erp-batch-dispense
+2026-10-12T16:37:18.1751760Z  * [new branch]        cursor/aci-0167-clinical-write-stores    -> origin/cursor/aci-0167-clinical-write-stores
+2026-10-12T16:37:18.1753157Z  * [new branch]        cursor/aci-0168-durable-patient-confirmation -> origin/cursor/aci-0168-durable-patient-confirmation
+2026-10-12T16:37:18.1754311Z  * [new branch]        cursor/aci-0169-cloud-runtime-catchup    -> origin/cursor/aci-0169-cloud-runtime-catchup
+2026-10-12T16:37:18.1756912Z  * [new branch]        cursor/aci-0170-today-board-runtime      -> origin/cursor/aci-0170-today-board-runtime
+2026-10-12T16:37:18.1758194Z  * [new branch]        cursor/aci-0171-practitioner-role-binding -> origin/cursor/aci-0171-practitioner-role-binding
+2026-10-12T16:37:18.1759377Z  * [new branch]        cursor/aci-0172-identity-confirmation-display -> origin/cursor/aci-0172-identity-confirmation-display
+2026-10-12T16:37:18.1760432Z  * [new branch]        cursor/aci-0173-note-confirm             -> origin/cursor/aci-0173-note-confirm
+2026-10-12T16:37:18.1761419Z  * [new branch]        cursor/aci-0174-prescription-sign        -> origin/cursor/aci-0174-prescription-sign
+2026-10-12T16:37:18.1762442Z  * [new branch]        cursor/aci-0183-today-board-follow-up    -> origin/cursor/aci-0183-today-board-follow-up
+2026-10-12T16:37:18.1763465Z  * [new branch]        cursor/aci-0188-d01-facts                -> origin/cursor/aci-0188-d01-facts
+2026-10-12T16:37:18.1764214Z  * [new branch]        cursor/aci-0189-d01-staffing-model       -> origin/cursor/aci-0189-d01-staffing-model
+2026-10-12T16:37:18.1764865Z  * [new branch]        cursor/aci-0190-d02-ops-model            -> origin/cursor/aci-0190-d02-ops-model
+2026-10-12T16:37:18.1765791Z  * [new branch]        cursor/aci-0191-d04-rule-signoff         -> origin/cursor/aci-0191-d04-rule-signoff
+2026-10-12T16:37:18.1766801Z  * [new branch]        cursor/aci-0192-human-decision-pack-unify -> origin/cursor/aci-0192-human-decision-pack-unify
+2026-10-12T16:37:18.1768090Z  * [new branch]        cursor/aci-0193-d03-scribe-intent        -> origin/cursor/aci-0193-d03-scribe-intent
+2026-10-12T16:37:18.1769062Z  * [new branch]        cursor/aci-0194-d05-clinic-policy        -> origin/cursor/aci-0194-d05-clinic-policy
+2026-10-12T16:37:18.1770041Z  * [new branch]        cursor/aci-0195-d06a-empty-start         -> origin/cursor/aci-0195-d06a-empty-start
+2026-10-12T16:37:18.1771084Z  * [new branch]        cursor/aci-0196-d06b-device-agnostic     -> origin/cursor/aci-0196-d06b-device-agnostic
+2026-10-12T16:37:18.1772514Z  * [new branch]        cursor/aci-0197-d07-pilot-rules          -> origin/cursor/aci-0197-d07-pilot-rules
+2026-10-12T16:37:18.1773450Z  * [new branch]        cursor/aci-0198-t01-identity             -> origin/cursor/aci-0198-t01-identity
+2026-10-12T16:37:18.1774379Z  * [new branch]        cursor/aci-0199-t02-scribe               -> origin/cursor/aci-0199-t02-scribe
+2026-10-12T16:37:18.1775358Z  * [new branch]        cursor/aci-0200-t03-safety               -> origin/cursor/aci-0200-t03-safety
+2026-10-12T16:37:18.1776319Z  * [new branch]        cursor/aci-0201-t04-alert-ops            -> origin/cursor/aci-0201-t04-alert-ops
+2026-10-12T16:37:18.1777378Z  * [new branch]        cursor/aci-0202-t05-restore              -> origin/cursor/aci-0202-t05-restore
+2026-10-12T16:37:18.1778335Z  * [new branch]        cursor/aci-0203-t06-platform             -> origin/cursor/aci-0203-t06-platform
+2026-10-12T16:37:18.1779234Z  * [new branch]        cursor/aci-0204-t07-migrate              -> origin/cursor/aci-0204-t07-migrate
+2026-10-12T16:37:18.1780184Z  * [new branch]        cursor/aci-0205-t08-walkthrough          -> origin/cursor/aci-0205-t08-walkthrough
+2026-10-12T16:37:18.1781166Z  * [new branch]        cursor/aci-0206-t09-live-reliability     -> origin/cursor/aci-0206-t09-live-reliability
+2026-10-12T16:37:18.1782094Z  * [new branch]        cursor/aci-0207-t10-release              -> origin/cursor/aci-0207-t10-release
+2026-10-12T16:37:18.1783063Z  * [new branch]        cursor/aci-0208-preview-billing-dispense -> origin/cursor/aci-0208-preview-billing-dispense
+2026-10-12T16:37:18.1784058Z  * [new branch]        cursor/aci-0209-doctor-pilot-r0          -> origin/cursor/aci-0209-doctor-pilot-r0
+2026-10-12T16:37:18.1785215Z  * [new branch]        cursor/aci-0224-platform-admin-v1        -> origin/cursor/aci-0224-platform-admin-v1
+2026-10-12T16:37:18.1786157Z  * [new branch]        cursor/aci-0285-vr028501-repair          -> origin/cursor/aci-0285-vr028501-repair
+2026-10-12T16:37:18.1787217Z  * [new branch]        cursor/aci-0285-vr028504-repair          -> origin/cursor/aci-0285-vr028504-repair
+2026-10-12T16:37:18.1788114Z  * [new branch]        cursor/aci-0288-r1                       -> origin/cursor/aci-0288-r1
+2026-10-12T16:37:18.1788929Z  * [new branch]        cursor/aci-0288-r3                       -> origin/cursor/aci-0288-r3
+2026-10-12T16:37:18.1789735Z  * [new branch]        cursor/aci-0288-r4                       -> origin/cursor/aci-0288-r4
+2026-10-12T16:37:18.1790596Z  * [new branch]        cursor/aci-0291-vr029102-repair          -> origin/cursor/aci-0291-vr029102-repair
+2026-10-12T16:37:18.1791654Z  * [new branch]        cursor/doctor-web-figma-pilot-20260913   -> origin/cursor/doctor-web-figma-pilot-20260913
+2026-10-12T16:37:18.1792752Z  * [new branch]        cursor/figma-fusion-v2-prototype         -> origin/cursor/figma-fusion-v2-prototype
+2026-10-12T16:37:18.1793768Z  * [new branch]        delivery/dlv00-clean-baseline            -> origin/delivery/dlv00-clean-baseline
+2026-10-12T16:37:18.1794756Z  * [new branch]        delivery/p0-diagnosis-draft              -> origin/delivery/p0-diagnosis-draft
+2026-10-12T16:37:18.1795681Z  * [new branch]        delivery/p0-doctor-workspace             -> origin/delivery/p0-doctor-workspace
+2026-10-12T16:37:18.1796600Z  * [new branch]        delivery/p0-evidence-closure             -> origin/delivery/p0-evidence-closure
+2026-10-12T16:37:18.1797737Z  * [new branch]        delivery/p0-note-draft-recovery          -> origin/delivery/p0-note-draft-recovery
+2026-10-12T16:37:18.1798738Z  * [new branch]        delivery/p0-observability-baseline       -> origin/delivery/p0-observability-baseline
+2026-10-12T16:37:18.1799815Z  * [new branch]        delivery/p0-prescription-draft-safety    -> origin/delivery/p0-prescription-draft-safety
+2026-10-12T16:37:18.1800869Z  * [new branch]        fix/NB-001-doctor-web-test-discovery     -> origin/fix/NB-001-doctor-web-test-discovery
+2026-10-12T16:37:18.1802029Z  * [new branch]        governance/ai-triad-roles-and-sync-20261012 -> origin/governance/ai-triad-roles-and-sync-20261012
+2026-10-12T16:37:18.1803300Z  * [new branch]        governance/dual-ai-alternating-protocol  -> origin/governance/dual-ai-alternating-protocol
+2026-10-12T16:37:18.1804189Z  * [new branch]        main                                     -> origin/main
+2026-10-12T16:37:18.1805173Z  * [new branch]        salvage/aci-0115-clinical-note-confirmation -> origin/salvage/aci-0115-clinical-note-confirmation
+2026-10-12T16:37:18.1806293Z  * [new branch]        salvage/dec01-pc01-patient-confirmation  -> origin/salvage/dec01-pc01-patient-confirmation
+2026-10-12T16:37:18.1807412Z  * [new branch]        salvage/dec01-trial                      -> origin/salvage/dec01-trial
+2026-10-12T16:37:18.1808305Z  * [new branch]        salvage/wp01-authz-drafts                -> origin/salvage/wp01-authz-drafts
+2026-10-12T16:37:18.1809268Z  * [new branch]        worktree-uncommitted-20260906-cursor     -> origin/worktree-uncommitted-20260906-cursor
+2026-10-12T16:37:18.1810216Z  * [new tag]           freeze/aci-0314-w00-20261008             -> freeze/aci-0314-w00-20261008
+2026-10-12T16:37:18.1811005Z  * [new tag]           freeze/aci-0315-w01-20261008             -> freeze/aci-0315-w01-20261008
+2026-10-12T16:37:18.1811827Z  * [new tag]           freeze/aci-0316-w02-20261008             -> freeze/aci-0316-w02-20261008
+2026-10-12T16:37:18.1812651Z  * [new tag]           freeze/aci-0317-w03-20261008             -> freeze/aci-0317-w03-20261008
+2026-10-12T16:37:18.1813451Z  * [new tag]           freeze/aci-0318-w05-20261008             -> freeze/aci-0318-w05-20261008
+2026-10-12T16:37:18.1814258Z  * [new tag]           freeze/aci-0319-w07-20261008             -> freeze/aci-0319-w07-20261008
+2026-10-12T16:37:18.1815263Z  * [new tag]           freeze/aci-0321-w11-20261008             -> freeze/aci-0321-w11-20261008
+2026-10-12T16:37:18.1816148Z  * [new tag]           freeze/aci-0324-w04-source-20261008      -> freeze/aci-0324-w04-source-20261008
+2026-10-12T16:37:18.1817254Z  * [new tag]           freeze/aci-0325-w04-readback-20261008    -> freeze/aci-0325-w04-readback-20261008
+2026-10-12T16:37:18.1818315Z  * [new tag]           freeze/aci-0326-w04-source-preflight-20261008 -> freeze/aci-0326-w04-source-preflight-20261008
+2026-10-12T16:37:18.1819432Z  * [new tag]           freeze/aci-0327-knowledge-provenance-20261008 -> freeze/aci-0327-knowledge-provenance-20261008
+2026-10-12T16:37:18.1820595Z  * [new tag]           freeze/aci-0328-inclusion-preflight-20261008 -> freeze/aci-0328-inclusion-preflight-20261008
+2026-10-12T16:37:18.1821765Z  * [new tag]           freeze/aci-0329-versioned-accepted-scope-20261008 -> freeze/aci-0329-versioned-accepted-scope-20261008
+2026-10-12T16:37:18.1822980Z  * [new tag]           freeze/aci-0330-accepted-scope-activation-20261008 -> freeze/aci-0330-accepted-scope-activation-20261008
+2026-10-12T16:37:18.1824177Z  * [new tag]           freeze/aci-0332-source-acceptance-custody-20261009 -> freeze/aci-0332-source-acceptance-custody-20261009
+2026-10-12T16:37:18.1825353Z  * [new tag]           freeze/aci-0333-control-scope-successor-20261009 -> freeze/aci-0333-control-scope-successor-20261009
+2026-10-12T16:37:18.1826517Z  * [new tag]           freeze/aci-0334-control-scope-activation-20261009 -> freeze/aci-0334-control-scope-activation-20261009
+2026-10-12T16:37:18.1827805Z  * [new tag]           freeze/aci-0335-real-source-custody-20261009 -> freeze/aci-0335-real-source-custody-20261009
+2026-10-12T16:37:18.1828934Z  * [new tag]           freeze/aci-0336-offline-source-restore-20261009 -> freeze/aci-0336-offline-source-restore-20261009
+2026-10-12T16:37:18.1830036Z  * [new tag]           freeze/aci-0337-remote-ci-readonly-20261009 -> freeze/aci-0337-remote-ci-readonly-20261009
+2026-10-12T16:37:18.1831162Z  * [new tag]           freeze/aci-0338-remote-ci-safe-diagnosis-20261009 -> freeze/aci-0338-remote-ci-safe-diagnosis-20261009
+2026-10-12T16:37:18.1832382Z  * [new tag]           freeze/aci-0339-precise-format-remediation-20261009 -> freeze/aci-0339-precise-format-remediation-20261009
+2026-10-12T16:37:18.1833724Z  * [new tag]           freeze/aci-0340-complete-ci-remediation-20261009 -> freeze/aci-0340-complete-ci-remediation-20261009
+2026-10-12T16:37:18.1834959Z  * [new tag]           freeze/aci-0341-accepted-successor-inventory-20261009 -> freeze/aci-0341-accepted-successor-inventory-20261009
+2026-10-12T16:37:18.1836243Z  * [new tag]           freeze/aci-0342-complete-accepted-scope-20261009 -> freeze/aci-0342-complete-accepted-scope-20261009
+2026-10-12T16:37:18.1837562Z  * [new tag]           freeze/aci-0343-integrated-source-20261009 -> freeze/aci-0343-integrated-source-20261009
+2026-10-12T16:37:18.1838644Z  * [new tag]           freeze/aci-0344-remote-ci-preflight-20261009 -> freeze/aci-0344-remote-ci-preflight-20261009
+2026-10-12T16:37:18.1839789Z  * [new tag]           freeze/aci-0345-controlled-remote-pr-ci-20261009 -> freeze/aci-0345-controlled-remote-pr-ci-20261009
+2026-10-12T16:37:18.1841044Z  * [new tag]           freeze/aci-0346-main-protection-preflight-20261009 -> freeze/aci-0346-main-protection-preflight-20261009
+2026-10-12T16:37:18.1842141Z  * [new tag]           freeze/aci-0347-w11-retention-20261009   -> freeze/aci-0347-w11-retention-20261009
+2026-10-12T16:37:18.1843383Z  * [new tag]           freeze/aci-0348-scribe-successor-inventory-20261009 -> freeze/aci-0348-scribe-successor-inventory-20261009
+2026-10-12T16:37:18.1844590Z  * [new tag]           freeze/aci-0349-scribe-accepted-scope-20261009 -> freeze/aci-0349-scribe-accepted-scope-20261009
+2026-10-12T16:37:18.1845785Z  * [new tag]           freeze/aci-0350-complete-scope-activation-20261009 -> freeze/aci-0350-complete-scope-activation-20261009
+2026-10-12T16:37:18.1847029Z  * [new tag]           freeze/aci-0351-build-restore-test-successor-20261009 -> freeze/aci-0351-build-restore-test-successor-20261009
+2026-10-12T16:37:18.1848656Z  * [new tag]           freeze/aci-0352-complete-test-successor-inventory-20261009 -> freeze/aci-0352-complete-test-successor-inventory-20261009
+2026-10-12T16:37:18.1849839Z  * [new tag]           freeze/drug-import-go-live-20261007      -> freeze/drug-import-go-live-20261007
+2026-10-12T16:37:18.1850715Z  * [new tag]           stage02-gate0-rc-366b97b                 -> stage02-gate0-rc-366b97b
+2026-10-12T16:37:18.1851507Z  * [new ref]           56d506a66601cc6ed89aa38a759cd2dc547b375b -> pull/19/merge
+2026-10-12T16:37:18.1853248Z ##[endgroup]
+2026-10-12T16:37:18.1853874Z ##[group]Determining the checkout info
+2026-10-12T16:37:18.1854554Z ##[endgroup]
+2026-10-12T16:37:18.1855013Z [command]/usr/bin/git sparse-checkout disable
+2026-10-12T16:37:18.1856357Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-12T16:37:18.1857980Z ##[group]Checking out the ref
+2026-10-12T16:37:18.1858622Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/19/merge
+2026-10-12T16:37:18.8622426Z Note: switching to 'refs/remotes/pull/19/merge'.
+2026-10-12T16:37:18.8622755Z 
+2026-10-12T16:37:18.8623012Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-12T16:37:18.8623634Z changes and commit them, and you can discard any commits you make in this
+2026-10-12T16:37:18.8624195Z state without impacting any branches by switching back to a branch.
+2026-10-12T16:37:18.8624525Z 
+2026-10-12T16:37:18.8624752Z If you want to create a new branch to retain commits you create, you may
+2026-10-12T16:37:18.8625289Z do so (now or later) by using -c with the switch command. Example:
+2026-10-12T16:37:18.8625575Z 
+2026-10-12T16:37:18.8625708Z   git switch -c <new-branch-name>
+2026-10-12T16:37:18.8625904Z 
+2026-10-12T16:37:18.8626021Z Or undo this operation with:
+2026-10-12T16:37:18.8626202Z 
+2026-10-12T16:37:18.8626296Z   git switch -
+2026-10-12T16:37:18.8626446Z 
+2026-10-12T16:37:18.8626694Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-12T16:37:18.8627022Z 
+2026-10-12T16:37:18.8627642Z HEAD is now at 56d506a6 Merge 3ff3784f4804b49f654fdb6dbb103b6374af8645 into e2bbb7a64edb5c4789a676edaebbb985fb095ecc
+2026-10-12T16:37:18.8659133Z ##[endgroup]
+2026-10-12T16:37:18.8704180Z [command]/usr/bin/git log -1 --format=%H
+2026-10-12T16:37:18.8726532Z 56d506a66601cc6ed89aa38a759cd2dc547b375b
+2026-10-12T16:37:18.8974104Z ##[group]Run actions/setup-node@v4
+2026-10-12T16:37:18.8974344Z with:
+2026-10-12T16:37:18.8974524Z   node-version: 22
+2026-10-12T16:37:18.8974713Z   always-auth: false
+2026-10-12T16:37:18.8974910Z   check-latest: false
+2026-10-12T16:37:18.8976849Z   token: ***
+2026-10-12T16:37:18.8977208Z ##[endgroup]
+2026-10-12T16:37:19.0381612Z Found in cache @ /opt/hostedtoolcache/node/22.23.3/x64
+2026-10-12T16:37:19.0385729Z (node:2397) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-12T16:37:19.0386791Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-12T16:37:19.0388747Z ##[group]Environment details
+2026-10-12T16:37:23.1128220Z node: v22.23.3
+2026-10-12T16:37:23.1138776Z npm: 10.9.9
+2026-10-12T16:37:23.1147923Z yarn: 1.22.22
+2026-10-12T16:37:23.1158941Z ##[endgroup]
+2026-10-12T16:37:23.1272729Z ##[group]Run corepack enable
+2026-10-12T16:37:23.1273018Z [36;1mcorepack enable[0m
+2026-10-12T16:37:23.4897828Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:23.4898151Z ##[endgroup]
+2026-10-12T16:37:23.6604056Z ##[group]Run pnpm --version
+2026-10-12T16:37:23.6604322Z [36;1mpnpm --version[0m
+2026-10-12T16:37:23.6660095Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:23.6660322Z ##[endgroup]
+2026-10-12T16:37:23.7126878Z ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-11.16.0.tgz
+2026-10-12T16:37:25.6835424Z 11.16.0
+2026-10-12T16:37:25.7011528Z ##[group]Run pnpm install --frozen-lockfile
+2026-10-12T16:37:25.7012072Z [36;1mpnpm install --frozen-lockfile[0m
+2026-10-12T16:37:25.7090077Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:25.7090422Z ##[endgroup]
+2026-10-12T16:37:26.0988889Z Scope: all 6 workspace projects
+2026-10-12T16:37:26.4008722Z ? Verifying lockfile against supply-chain policies (375 entries)...
+2026-10-12T16:37:26.4138288Z Lockfile is up to date, resolution step is skipped
+2026-10-12T16:37:26.5091092Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-10-12T16:37:26.5756886Z Packages: +315
+2026-10-12T16:37:26.5770677Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-10-12T16:37:27.5145313Z Progress: resolved 315, reused 0, downloaded 0, added 0
+2026-10-12T16:37:28.5148111Z Progress: resolved 315, reused 0, downloaded 69, added 4
+2026-10-12T16:37:29.5217488Z Progress: resolved 315, reused 0, downloaded 141, added 8
+2026-10-12T16:37:30.2678992Z ✓ Lockfile passes supply-chain policies (375 entries in 3.8s)
+2026-10-12T16:37:30.5227709Z Progress: resolved 315, reused 0, downloaded 191, added 12
+2026-10-12T16:37:31.5227190Z Progress: resolved 315, reused 0, downloaded 314, added 122
+2026-10-12T16:37:32.5221790Z Progress: resolved 315, reused 0, downloaded 315, added 186
+2026-10-12T16:37:32.8168674Z Progress: resolved 315, reused 0, downloaded 315, added 315, done
+2026-10-12T16:37:33.0118453Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2026-10-12T16:37:33.0826942Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2026-10-12T16:37:33.3240597Z 
+2026-10-12T16:37:33.3268036Z devDependencies:
+2026-10-12T16:37:33.3279131Z + @eslint/js 10.0.1
+2026-10-12T16:37:33.3280759Z + eslint 10.8.1
+2026-10-12T16:37:33.3281196Z + globals 16.5.0
+2026-10-12T16:37:33.3281632Z + prettier 3.9.6
+2026-10-12T16:37:33.3282080Z + typescript-eslint 8.67.0
+2026-10-12T16:37:33.3282437Z 
+2026-10-12T16:37:33.4766965Z Done in 7.7s using pnpm v11.16.0
+2026-10-12T16:37:33.7731210Z ##[group]Run pnpm validate:agent-governance
+2026-10-12T16:37:33.7731659Z [36;1mpnpm validate:agent-governance[0m
+2026-10-12T16:37:33.7823719Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:33.7824077Z ##[endgroup]
+2026-10-12T16:37:34.3923947Z $ node .agents/scripts/check-governance.mjs
+2026-10-12T16:37:34.4388237Z AGENT_GOVERNANCE_CONSTRUCTION=PASS
+2026-10-12T16:37:34.4405485Z agents=13
+2026-10-12T16:37:34.4405696Z schemas=5
+2026-10-12T16:37:34.4405962Z mode=CONTROLLED_WORK_ITEMS_AND_CI
+2026-10-12T16:37:34.4406317Z automatic_runtime=DEFERRED
+2026-10-12T16:37:34.4661381Z ##[group]Run pnpm validate:work-items
+2026-10-12T16:37:34.4661830Z [36;1mpnpm validate:work-items[0m
+2026-10-12T16:37:34.4756041Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:34.4756745Z ##[endgroup]
+2026-10-12T16:37:34.8683560Z $ node .agents/scripts/check-work-items.mjs
+2026-10-12T16:37:34.9058497Z CONSTRUCTION_WORK_ITEMS=PASS
+2026-10-12T16:37:34.9068158Z mode=CONTROLLED_WORK_ITEMS_AND_CI
+2026-10-12T16:37:34.9077743Z automatic_runtime=DISABLED
+2026-10-12T16:37:34.9253019Z ##[group]Run pnpm test:request-fulfillment
+2026-10-12T16:37:34.9253474Z [36;1mpnpm test:request-fulfillment[0m
+2026-10-12T16:37:34.9330390Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:34.9330636Z ##[endgroup]
+2026-10-12T16:37:35.3347385Z $ node --test .agents/scripts/request-fulfillment.test.mjs
+2026-10-12T16:37:35.3725353Z TAP version 13
+2026-10-12T16:37:35.9168713Z # Subtest: registered open requirement and complete plan mappings pass
+2026-10-12T16:37:35.9188421Z ok 1 - registered open requirement and complete plan mappings pass
+2026-10-12T16:37:35.9189192Z   ---
+2026-10-12T16:37:35.9193527Z   duration_ms: 6.611957
+2026-10-12T16:37:35.9238183Z   type: 'test'
+2026-10-12T16:37:35.9264518Z   ...
+2026-10-12T16:37:35.9288137Z # Subtest: unregistered changed button/API is rejected; exact registered path passes
+2026-10-12T16:37:35.9289353Z ok 2 - unregistered changed button/API is rejected; exact registered path passes
+2026-10-12T16:37:35.9303937Z   ---
+2026-10-12T16:37:35.9304552Z   duration_ms: 2.756339
+2026-10-12T16:37:35.9305504Z   type: 'test'
+2026-10-12T16:37:35.9306066Z   ...
+2026-10-12T16:37:35.9320480Z # Subtest: no release target or batch is rejected by the actual schema/checker
+2026-10-12T16:37:35.9321486Z ok 3 - no release target or batch is rejected by the actual schema/checker
+2026-10-12T16:37:35.9322181Z   ---
+2026-10-12T16:37:35.9322661Z   duration_ms: 4.801167
+2026-10-12T16:37:35.9323154Z   type: 'test'
+2026-10-12T16:37:35.9323599Z   ...
+2026-10-12T16:37:35.9324200Z # Subtest: fake completion without evidence cannot pass
+2026-10-12T16:37:35.9324991Z ok 4 - fake completion without evidence cannot pass
+2026-10-12T16:37:35.9325585Z   ---
+2026-10-12T16:37:35.9326034Z   duration_ms: 1.852272
+2026-10-12T16:37:35.9326525Z   type: 'test'
+2026-10-12T16:37:35.9327266Z   ...
+2026-10-12T16:37:35.9327932Z # Subtest: unapproved scope exclusion cannot pass
+2026-10-12T16:37:35.9345581Z ok 5 - unapproved scope exclusion cannot pass
+2026-10-12T16:37:35.9346220Z   ---
+2026-10-12T16:37:35.9346834Z   duration_ms: 2.348006
+2026-10-12T16:37:35.9347721Z   type: 'test'
+2026-10-12T16:37:35.9348206Z   ...
+2026-10-12T16:37:35.9348923Z # Subtest: accepted but not released remains open and cannot be closed
+2026-10-12T16:37:35.9349808Z ok 6 - accepted but not released remains open and cannot be closed
+2026-10-12T16:37:35.9350464Z   ---
+2026-10-12T16:37:35.9350877Z   duration_ms: 4.424669
+2026-10-12T16:37:35.9351380Z   type: 'test'
+2026-10-12T16:37:35.9351803Z   ...
+2026-10-12T16:37:35.9352462Z # Subtest: tampering same named PASS bytes is rejected
+2026-10-12T16:37:35.9353191Z ok 7 - tampering same named PASS bytes is rejected
+2026-10-12T16:37:35.9353789Z   ---
+2026-10-12T16:37:35.9354221Z   duration_ms: 2.38476
+2026-10-12T16:37:35.9354698Z   type: 'test'
+2026-10-12T16:37:35.9355157Z   ...
+2026-10-12T16:37:35.9355880Z # Subtest: invented self hash rejected even if raw reference was recomputed
+2026-10-12T16:37:35.9356841Z ok 8 - invented self hash rejected even if raw reference was recomputed
+2026-10-12T16:37:35.9357644Z   ---
+2026-10-12T16:37:35.9358099Z   duration_ms: 3.258704
+2026-10-12T16:37:35.9358553Z   type: 'test'
+2026-10-12T16:37:35.9358994Z   ...
+2026-10-12T16:37:35.9359659Z # Subtest: self review and wrong candidate/scope/approval chain rejected
+2026-10-12T16:37:35.9360530Z ok 9 - self review and wrong candidate/scope/approval chain rejected
+2026-10-12T16:37:35.9361542Z   ---
+2026-10-12T16:37:35.9361931Z   duration_ms: 3.865962
+2026-10-12T16:37:35.9362396Z   type: 'test'
+2026-10-12T16:37:35.9362781Z   ...
+2026-10-12T16:37:35.9363479Z # Subtest: nested evidence byte corruption rejected
+2026-10-12T16:37:35.9364749Z ok 10 - nested evidence byte corruption rejected
+2026-10-12T16:37:35.9365123Z   ---
+2026-10-12T16:37:35.9365367Z   duration_ms: 2.486641
+2026-10-12T16:37:35.9365657Z   type: 'test'
+2026-10-12T16:37:35.9365908Z   ...
+2026-10-12T16:37:35.9366371Z # Subtest: production claims fail closed pending W02 runtime verifier
+2026-10-12T16:37:35.9367480Z ok 11 - production claims fail closed pending W02 runtime verifier
+2026-10-12T16:37:35.9367932Z   ---
+2026-10-12T16:37:35.9368103Z   duration_ms: 2.859102
+2026-10-12T16:37:35.9368296Z   type: 'test'
+2026-10-12T16:37:35.9368470Z   ...
+2026-10-12T16:37:35.9368800Z # Subtest: unknown state, extra property and fake document downgrade rejected
+2026-10-12T16:37:35.9369250Z ok 12 - unknown state, extra property and fake document downgrade rejected
+2026-10-12T16:37:35.9369552Z   ---
+2026-10-12T16:37:35.9369723Z   duration_ms: 2.019929
+2026-10-12T16:37:35.9369917Z   type: 'test'
+2026-10-12T16:37:35.9370084Z   ...
+2026-10-12T16:37:35.9370341Z # Subtest: dependency cycle and missing mapping rejected
+2026-10-12T16:37:35.9370689Z ok 13 - dependency cycle and missing mapping rejected
+2026-10-12T16:37:35.9370952Z   ---
+2026-10-12T16:37:35.9371117Z   duration_ms: 1.5062
+2026-10-12T16:37:35.9371330Z   type: 'test'
+2026-10-12T16:37:35.9371493Z   ...
+2026-10-12T16:37:35.9371804Z # Subtest: scope drop and erased requirement compared to base cannot pass
+2026-10-12T16:37:35.9372240Z ok 14 - scope drop and erased requirement compared to base cannot pass
+2026-10-12T16:37:35.9372540Z   ---
+2026-10-12T16:37:35.9372710Z   duration_ms: 1.196331
+2026-10-12T16:37:35.9372910Z   type: 'test'
+2026-10-12T16:37:35.9373074Z   ...
+2026-10-12T16:37:35.9373367Z # Subtest: accepted status cannot be silently reset after acceptance
+2026-10-12T16:37:35.9373770Z ok 15 - accepted status cannot be silently reset after acceptance
+2026-10-12T16:37:35.9374052Z   ---
+2026-10-12T16:37:35.9374215Z   duration_ms: 2.069323
+2026-10-12T16:37:35.9374398Z   type: 'test'
+2026-10-12T16:37:35.9374560Z   ...
+2026-10-12T16:37:35.9374872Z # Subtest: a fabricated PASS receipt with only a source document is rejected
+2026-10-12T16:37:35.9375305Z ok 16 - a fabricated PASS receipt with only a source document is rejected
+2026-10-12T16:37:35.9375597Z   ---
+2026-10-12T16:37:35.9375763Z   duration_ms: 2.021863
+2026-10-12T16:37:35.9375952Z   type: 'test'
+2026-10-12T16:37:35.9376119Z   ...
+2026-10-12T16:37:35.9376432Z # Subtest: implementation artifact bytes cannot drift after local testing
+2026-10-12T16:37:35.9376855Z ok 17 - implementation artifact bytes cannot drift after local testing
+2026-10-12T16:37:35.9398499Z   ---
+2026-10-12T16:37:35.9398797Z   duration_ms: 2.351841
+2026-10-12T16:37:35.9399113Z   type: 'test'
+2026-10-12T16:37:35.9399377Z   ...
+2026-10-12T16:37:35.9399906Z # Subtest: path traversal and repo escape rejected without reading outside
+2026-10-12T16:37:35.9400655Z ok 18 - path traversal and repo escape rejected without reading outside
+2026-10-12T16:37:35.9401138Z   ---
+2026-10-12T16:37:35.9401423Z   duration_ms: 1.363709
+2026-10-12T16:37:35.9401730Z   type: 'test'
+2026-10-12T16:37:35.9401994Z   ...
+2026-10-12T16:37:35.9402611Z # Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+2026-10-12T16:37:35.9403517Z ok 19 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+2026-10-12T16:37:35.9404091Z   ---
+2026-10-12T16:37:35.9404366Z   duration_ms: 1.553589
+2026-10-12T16:37:35.9404659Z   type: 'test'
+2026-10-12T16:37:35.9404918Z   ...
+2026-10-12T16:37:35.9405535Z # Subtest: new approved requirement can be appended without editing the frozen original plan
+2026-10-12T16:37:35.9406450Z ok 20 - new approved requirement can be appended without editing the frozen original plan
+2026-10-12T16:37:35.9406989Z   ---
+2026-10-12T16:37:35.9407736Z   duration_ms: 2.298853
+2026-10-12T16:37:35.9408076Z   type: 'test'
+2026-10-12T16:37:35.9408339Z   ...
+2026-10-12T16:37:35.9408848Z # Subtest: new requirement decision cannot change its approved release target
+2026-10-12T16:37:35.9409564Z ok 21 - new requirement decision cannot change its approved release target
+2026-10-12T16:37:35.9410020Z   ---
+2026-10-12T16:37:35.9410267Z   duration_ms: 1.636413
+2026-10-12T16:37:35.9410539Z   type: 'test'
+2026-10-12T16:37:35.9410771Z   ...
+2026-10-12T16:37:35.9411192Z # Subtest: real git CLI refuses an unregistered new button commit
+2026-10-12T16:37:35.9411975Z ok 22 - real git CLI refuses an unregistered new button commit
+2026-10-12T16:37:35.9412372Z   ---
+2026-10-12T16:37:35.9412616Z   duration_ms: 88.254715
+2026-10-12T16:37:35.9412899Z   type: 'test'
+2026-10-12T16:37:35.9413145Z   ...
+2026-10-12T16:37:35.9413617Z # Subtest: actual CLI with git base refuses all four contract-negative classes
+2026-10-12T16:37:35.9414294Z ok 23 - actual CLI with git base refuses all four contract-negative classes
+2026-10-12T16:37:35.9414736Z   ---
+2026-10-12T16:37:35.9414981Z   duration_ms: 264.123838
+2026-10-12T16:37:35.9415252Z   type: 'test'
+2026-10-12T16:37:35.9415496Z   ...
+2026-10-12T16:37:35.9416068Z # Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+2026-10-12T16:37:35.9416978Z ok 24 - CI and root verification invoke the same gate, with full checkout and explicit base
+2026-10-12T16:37:35.9418045Z   ---
+2026-10-12T16:37:35.9418297Z   duration_ms: 0.354885
+2026-10-12T16:37:35.9418577Z   type: 'test'
+2026-10-12T16:37:35.9418827Z   ...
+2026-10-12T16:37:35.9419241Z # Subtest: CLI fails closed for missing or invalid diff source
+2026-10-12T16:37:35.9419797Z ok 25 - CLI fails closed for missing or invalid diff source
+2026-10-12T16:37:35.9420176Z   ---
+2026-10-12T16:37:35.9420405Z   duration_ms: 94.501692
+2026-10-12T16:37:35.9420682Z   type: 'test'
+2026-10-12T16:37:35.9420922Z   ...
+2026-10-12T16:37:35.9451346Z 1..25
+2026-10-12T16:37:35.9451832Z # tests 25
+2026-10-12T16:37:35.9452402Z # suites 0
+2026-10-12T16:37:35.9452896Z # pass 25
+2026-10-12T16:37:35.9453320Z # fail 0
+2026-10-12T16:37:35.9453743Z # cancelled 0
+2026-10-12T16:37:35.9454239Z # skipped 0
+2026-10-12T16:37:35.9454671Z # todo 0
+2026-10-12T16:37:35.9455145Z # duration_ms 583.944417
+2026-10-12T16:37:35.9652140Z ##[group]Run pnpm validate:request-fulfillment --base "$REQUIREMENT_BASE_SHA"
+2026-10-12T16:37:35.9652614Z [36;1mpnpm validate:request-fulfillment --base "$REQUIREMENT_BASE_SHA"[0m
+2026-10-12T16:37:35.9708667Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:35.9708889Z env:
+2026-10-12T16:37:35.9709165Z   REQUIREMENT_BASE_SHA: e2bbb7a64edb5c4789a676edaebbb985fb095ecc
+2026-10-12T16:37:35.9709459Z ##[endgroup]
+2026-10-12T16:37:36.3772009Z $ node .agents/scripts/check-request-fulfillment.mjs --base e2bbb7a64edb5c4789a676edaebbb985fb095ecc
+2026-10-12T16:37:36.5902038Z REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=23
+2026-10-12T16:37:36.6105364Z ##[group]Run pnpm scan:sensitive-logs
+2026-10-12T16:37:36.6105798Z [36;1mpnpm scan:sensitive-logs[0m
+2026-10-12T16:37:36.6175003Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:36.6175334Z ##[endgroup]
+2026-10-12T16:37:37.0228752Z $ node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs
+2026-10-12T16:37:37.1082946Z SENSITIVE_LOG_SCAN_SELFTEST=PASS
+2026-10-12T16:37:37.2627962Z SENSITIVE_LOG_SCAN=PASS
+2026-10-12T16:37:37.2822741Z ##[group]Run pnpm validate:deployment-security && pnpm test:recovery-drill && pnpm test:migration-lab && pnpm test:p0-rehearsal && pnpm test:pilot-monitor && pnpm test:go-live-decision
+2026-10-12T16:37:37.2824156Z [36;1mpnpm validate:deployment-security && pnpm test:recovery-drill && pnpm test:migration-lab && pnpm test:p0-rehearsal && pnpm test:pilot-monitor && pnpm test:go-live-decision[0m
+2026-10-12T16:37:37.2900636Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:37.2900976Z ##[endgroup]
+2026-10-12T16:37:37.7085365Z $ node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test
+2026-10-12T16:37:37.7422708Z ACI-0134 / ACI-0296 deployment security validator self-test: PASS
+2026-10-12T16:37:37.7858324Z ACI-0134 deployment security baseline: PASS (development/test scope only)
+2026-10-12T16:37:37.7859682Z ACI-0296 network perimeter validation: PASS (TLSv1.2/1.3, HSTS, port isolation)
+2026-10-12T16:37:37.8121396Z ACI-0134 loopback port scanner self-test: PASS
+2026-10-12T16:37:38.2049773Z $ node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test
+2026-10-12T16:37:38.2378524Z ACI-0302 recovery drill self-test: PASS
+2026-10-12T16:37:38.6236334Z $ node scripts/migration-lab/run-migration-lab.mjs --self-test
+2026-10-12T16:37:38.6598578Z ACI-0135 migration lab self-test: PASS
+2026-10-12T16:37:39.0586449Z $ node testing/rehearsal/run-p0-rehearsal.mjs --self-test
+2026-10-12T16:37:39.0900189Z {
+2026-10-12T16:37:39.0900801Z   "ok": true,
+2026-10-12T16:37:39.0901531Z   "evidenceGrade": "TESTED",
+2026-10-12T16:37:39.0902163Z   "classification": "SYNTHETIC_TEST_ONLY",
+2026-10-12T16:37:39.0902801Z   "correlationId": "4cc37d76-f89f-4b14-a0cc-02cd2f2a6b7f",
+2026-10-12T16:37:39.0903386Z   "soloSteps": 16,
+2026-10-12T16:37:39.0903809Z   "microOk": true,
+2026-10-12T16:37:39.0904221Z   "degradedOk": true,
+2026-10-12T16:37:39.0904685Z   "forbiddenBlocked": 10,
+2026-10-12T16:37:39.0905161Z   "notClaimed": [
+2026-10-12T16:37:39.0905603Z     "INTEGRATION-VERIFIED",
+2026-10-12T16:37:39.0906068Z     "E2E-VERIFIED",
+2026-10-12T16:37:39.0906507Z     "PRODUCTION-READY",
+2026-10-12T16:37:39.0906940Z     "BROWSER_E2E",
+2026-10-12T16:37:39.0907614Z     "REAL_MEDPLUM",
+2026-10-12T16:37:39.0908027Z     "REAL_ERPNEXT"
+2026-10-12T16:37:39.0908427Z   ]
+2026-10-12T16:37:39.0908810Z }
+2026-10-12T16:37:39.4894987Z $ node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test
+2026-10-12T16:37:39.5212131Z {
+2026-10-12T16:37:39.5212713Z   "ok": true,
+2026-10-12T16:37:39.5213063Z   "evidenceGrade": "TESTED",
+2026-10-12T16:37:39.5213490Z   "classification": "SYNTHETIC_TEST_ONLY",
+2026-10-12T16:37:39.5213968Z   "correlationId": "68d38987-72ab-4463-aaba-8db4e75ca927",
+2026-10-12T16:37:39.5214255Z   "paperForms": 5,
+2026-10-12T16:37:39.5214455Z   "monitorSignals": 15,
+2026-10-12T16:37:39.5214682Z   "section131BlockedCount": 5,
+2026-10-12T16:37:39.5214908Z   "notClaimed": [
+2026-10-12T16:37:39.5215122Z     "CONTROLLED_PILOT_READY",
+2026-10-12T16:37:39.5215344Z     "INTEGRATION-VERIFIED",
+2026-10-12T16:37:39.5215553Z     "E2E-VERIFIED",
+2026-10-12T16:37:39.5215750Z     "PRODUCTION-READY"
+2026-10-12T16:37:39.5215937Z   ]
+2026-10-12T16:37:39.5216099Z }
+2026-10-12T16:37:39.9148431Z $ node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test
+2026-10-12T16:37:39.9468643Z {
+2026-10-12T16:37:39.9473552Z   "ok": true,
+2026-10-12T16:37:39.9474073Z   "evidenceGrade": "TESTED",
+2026-10-12T16:37:39.9474729Z   "classification": "SYNTHETIC_TEST_ONLY",
+2026-10-12T16:37:39.9475447Z   "correlationId": "64a49bce-2b47-4880-b03d-f4bc7592a161",
+2026-10-12T16:37:39.9476033Z   "goLiveCriteria": 13,
+2026-10-12T16:37:39.9476446Z   "rollbackActions": 5,
+2026-10-12T16:37:39.9476909Z   "blockedCount": 12,
+2026-10-12T16:37:39.9478273Z   "notClaimed": [
+2026-10-12T16:37:39.9478890Z     "CONTROLLED_PILOT_READY",
+2026-10-12T16:37:39.9479449Z     "INTEGRATION-VERIFIED",
+2026-10-12T16:37:39.9480055Z     "E2E-VERIFIED",
+2026-10-12T16:37:39.9480781Z     "PRODUCTION-READY"
+2026-10-12T16:37:39.9481174Z   ]
+2026-10-12T16:37:39.9481518Z }
+2026-10-12T16:37:40.0131336Z ##[group]Run node --test .agents/scripts/catalog-encrypted-custody.test.mjs
+2026-10-12T16:37:40.0131998Z [36;1mnode --test .agents/scripts/catalog-encrypted-custody.test.mjs[0m
+2026-10-12T16:37:40.0193002Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:40.0193241Z env:
+2026-10-12T16:37:40.0193607Z   CATALOG_CI_FIXTURE_KEY: ***
+2026-10-12T16:37:40.0193826Z ##[endgroup]
+2026-10-12T16:37:40.0735947Z TAP version 13
+2026-10-12T16:37:40.3725708Z # Subtest: the actual encrypted fixture restores the pinned original bytes
+2026-10-12T16:37:40.3734173Z ok 1 - the actual encrypted fixture restores the pinned original bytes
+2026-10-12T16:37:40.3734920Z   ---
+2026-10-12T16:37:40.3735368Z   duration_ms: 35.335123
+2026-10-12T16:37:40.3735839Z   type: 'test'
+2026-10-12T16:37:40.3736267Z   ...
+2026-10-12T16:37:40.3752066Z # Subtest: a wrong key is rejected before creating plaintext
+2026-10-12T16:37:40.3768384Z ok 2 - a wrong key is rejected before creating plaintext
+2026-10-12T16:37:40.3798006Z   ---
+2026-10-12T16:37:40.3825598Z   duration_ms: 32.810236
+2026-10-12T16:37:40.3826638Z   type: 'test'
+2026-10-12T16:37:40.3829334Z   ...
+2026-10-12T16:37:40.3829878Z # Subtest: custody requires explicit confirmation
+2026-10-12T16:37:40.3830467Z ok 3 - custody requires explicit confirmation
+2026-10-12T16:37:40.3830954Z   ---
+2026-10-12T16:37:40.3831360Z   duration_ms: 32.133804
+2026-10-12T16:37:40.3831813Z   type: 'test'
+2026-10-12T16:37:40.3847820Z   ...
+2026-10-12T16:37:40.3868263Z # Subtest: a modified ciphertext fails authentication before publication
+2026-10-12T16:37:40.3878020Z ok 4 - a modified ciphertext fails authentication before publication
+2026-10-12T16:37:40.3887739Z   ---
+2026-10-12T16:37:40.3888215Z   duration_ms: 31.017342
+2026-10-12T16:37:40.3888749Z   type: 'test'
+2026-10-12T16:37:40.3889170Z   ...
+2026-10-12T16:37:40.3889856Z # Subtest: a truncated envelope is rejected before publication
+2026-10-12T16:37:40.3890671Z ok 5 - a truncated envelope is rejected before publication
+2026-10-12T16:37:40.3891294Z   ---
+2026-10-12T16:37:40.3891695Z   duration_ms: 33.498305
+2026-10-12T16:37:40.3892122Z   type: 'test'
+2026-10-12T16:37:40.3892517Z   ...
+2026-10-12T16:37:40.3893048Z # Subtest: a preexisting destination is preserved
+2026-10-12T16:37:40.3893724Z ok 6 - a preexisting destination is preserved
+2026-10-12T16:37:40.3894257Z   ---
+2026-10-12T16:37:40.3894683Z   duration_ms: 32.872588
+2026-10-12T16:37:40.3895128Z   type: 'test'
+2026-10-12T16:37:40.3895540Z   ...
+2026-10-12T16:37:40.3896203Z # Subtest: even authenticated ciphertext must contain the exact original
+2026-10-12T16:37:40.3897236Z ok 7 - even authenticated ciphertext must contain the exact original
+2026-10-12T16:37:40.3898032Z   ---
+2026-10-12T16:37:40.3898452Z   duration_ms: 35.834083
+2026-10-12T16:37:40.3898908Z   type: 'test'
+2026-10-12T16:37:40.3899307Z   ...
+2026-10-12T16:37:40.3899879Z # Subtest: an invalid key encoding cannot create plaintext
+2026-10-12T16:37:40.3900641Z ok 8 - an invalid key encoding cannot create plaintext
+2026-10-12T16:37:40.3901217Z   ---
+2026-10-12T16:37:40.3901637Z   duration_ms: 29.092312
+2026-10-12T16:37:40.3902108Z   type: 'test'
+2026-10-12T16:37:40.3902517Z   ...
+2026-10-12T16:37:40.3902941Z 1..8
+2026-10-12T16:37:40.3903332Z # tests 8
+2026-10-12T16:37:40.3903744Z # suites 0
+2026-10-12T16:37:40.3904143Z # pass 8
+2026-10-12T16:37:40.3904543Z # fail 0
+2026-10-12T16:37:40.3904932Z # cancelled 0
+2026-10-12T16:37:40.3905339Z # skipped 0
+2026-10-12T16:37:40.3905744Z # todo 0
+2026-10-12T16:37:40.3906212Z # duration_ms 325.761994
+2026-10-12T16:37:40.4590893Z ##[group]Run node .agents/scripts/catalog-encrypted-custody.mjs decrypt .agents/private-test-fixtures/catalog-2022.enc "$RUNNER_TEMP/aci0381-catalog.xlsx"
+2026-10-12T16:37:40.4591772Z [36;1mnode .agents/scripts/catalog-encrypted-custody.mjs decrypt .agents/private-test-fixtures/catalog-2022.enc "$RUNNER_TEMP/aci0381-catalog.xlsx"[0m
+2026-10-12T16:37:40.4648868Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:40.4649088Z env:
+2026-10-12T16:37:40.4649448Z   CATALOG_CI_FIXTURE_KEY: ***
+2026-10-12T16:37:40.4649674Z   CATALOG_CI_CUSTODY_CONFIRMED: true
+2026-10-12T16:37:40.4649897Z ##[endgroup]
+2026-10-12T16:37:40.4998974Z CATALOG_ENCRYPTED_CUSTODY=PASS operation=decrypt original_sha256=b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623 clinical_activation=false
+2026-10-12T16:37:40.5187784Z ##[group]Run pnpm verify
+2026-10-12T16:37:40.5188038Z [36;1mpnpm verify[0m
+2026-10-12T16:37:40.5250013Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:37:40.5250363Z env:
+2026-10-12T16:37:40.5250631Z   ACI0365_TEST_WORKBOOK_PATH: /home/runner/work/_temp/aci0381-catalog.xlsx
+2026-10-12T16:37:40.5251046Z   DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH: /home/runner/work/_temp/aci0381-catalog.xlsx
+2026-10-12T16:37:40.5251500Z   DIAGNOSIS_CATALOG_TEST_DATABASE_URL: postgresql://fixture@127.0.0.1:5432/aci0381_ci
+2026-10-12T16:37:40.5251833Z ##[endgroup]
+2026-10-12T16:37:40.9128692Z $ corepack pnpm validate:agent-governance && corepack pnpm validate:request-fulfillment && corepack pnpm test:request-fulfillment && corepack pnpm validate:work-items && corepack pnpm validate:handoffs && corepack pnpm scan:sensitive-logs && corepack pnpm validate:deployment-security && corepack pnpm test:recovery-drill && corepack pnpm test:migration-lab && corepack pnpm test:p0-rehearsal && corepack pnpm test:pilot-monitor && corepack pnpm test:go-live-decision && corepack pnpm audit:dependencies && corepack pnpm format:check && corepack pnpm test:source-lint && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build
+2026-10-12T16:37:41.2843714Z $ node .agents/scripts/check-governance.mjs
+2026-10-12T16:37:41.3175858Z AGENT_GOVERNANCE_CONSTRUCTION=PASS
+2026-10-12T16:37:41.3184914Z agents=13
+2026-10-12T16:37:41.3195008Z schemas=5
+2026-10-12T16:37:41.3195379Z mode=CONTROLLED_WORK_ITEMS_AND_CI
+2026-10-12T16:37:41.3195784Z automatic_runtime=DEFERRED
+2026-10-12T16:37:41.7124450Z $ node .agents/scripts/check-request-fulfillment.mjs
+2026-10-12T16:37:41.9515312Z REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY
+2026-10-12T16:37:42.3344979Z $ node --test .agents/scripts/request-fulfillment.test.mjs
+2026-10-12T16:37:42.3732300Z TAP version 13
+2026-10-12T16:37:44.5658650Z # Subtest: registered open requirement and complete plan mappings pass
+2026-10-12T16:37:44.5678102Z ok 1 - registered open requirement and complete plan mappings pass
+2026-10-12T16:37:44.5697680Z   ---
+2026-10-12T16:37:44.5698195Z   duration_ms: 6.948189
+2026-10-12T16:37:44.5717667Z   type: 'test'
+2026-10-12T16:37:44.5718157Z   ...
+2026-10-12T16:37:44.5718913Z # Subtest: unregistered changed button/API is rejected; exact registered path passes
+2026-10-12T16:37:44.5719960Z ok 2 - unregistered changed button/API is rejected; exact registered path passes
+2026-10-12T16:37:44.5720643Z   ---
+2026-10-12T16:37:44.5721059Z   duration_ms: 2.744564
+2026-10-12T16:37:44.5721516Z   type: 'test'
+2026-10-12T16:37:44.5721930Z   ...
+2026-10-12T16:37:44.5722613Z # Subtest: no release target or batch is rejected by the actual schema/checker
+2026-10-12T16:37:44.5723512Z ok 3 - no release target or batch is rejected by the actual schema/checker
+2026-10-12T16:37:44.5724148Z   ---
+2026-10-12T16:37:44.5724573Z   duration_ms: 2.927265
+2026-10-12T16:37:44.5725019Z   type: 'test'
+2026-10-12T16:37:44.5725429Z   ...
+2026-10-12T16:37:44.5726000Z # Subtest: fake completion without evidence cannot pass
+2026-10-12T16:37:44.5726721Z ok 4 - fake completion without evidence cannot pass
+2026-10-12T16:37:44.5727423Z   ---
+2026-10-12T16:37:44.5727855Z   duration_ms: 2.47209
+2026-10-12T16:37:44.5728290Z   type: 'test'
+2026-10-12T16:37:44.5728716Z   ...
+2026-10-12T16:37:44.5729249Z # Subtest: unapproved scope exclusion cannot pass
+2026-10-12T16:37:44.5729925Z ok 5 - unapproved scope exclusion cannot pass
+2026-10-12T16:37:44.5730464Z   ---
+2026-10-12T16:37:44.5730877Z   duration_ms: 2.218445
+2026-10-12T16:37:44.5731334Z   type: 'test'
+2026-10-12T16:37:44.5731757Z   ...
+2026-10-12T16:37:44.5732406Z # Subtest: accepted but not released remains open and cannot be closed
+2026-10-12T16:37:44.5733256Z ok 6 - accepted but not released remains open and cannot be closed
+2026-10-12T16:37:44.5733855Z   ---
+2026-10-12T16:37:44.5734278Z   duration_ms: 3.873616
+2026-10-12T16:37:44.5734730Z   type: 'test'
+2026-10-12T16:37:44.5735140Z   ...
+2026-10-12T16:37:44.5736097Z # Subtest: tampering same named PASS bytes is rejected
+2026-10-12T16:37:44.5736852Z ok 7 - tampering same named PASS bytes is rejected
+2026-10-12T16:37:44.5737561Z   ---
+2026-10-12T16:37:44.5738167Z   duration_ms: 2.640901
+2026-10-12T16:37:44.5738611Z   type: 'test'
+2026-10-12T16:37:44.5739025Z   ...
+2026-10-12T16:37:44.5775352Z # Subtest: invented self hash rejected even if raw reference was recomputed
+2026-10-12T16:37:44.5797817Z ok 8 - invented self hash rejected even if raw reference was recomputed
+2026-10-12T16:37:44.5798603Z   ---
+2026-10-12T16:37:44.5813611Z   duration_ms: 177.390823
+2026-10-12T16:37:44.5823050Z   type: 'test'
+2026-10-12T16:37:44.5823509Z   ...
+2026-10-12T16:37:44.5824190Z # Subtest: self review and wrong candidate/scope/approval chain rejected
+2026-10-12T16:37:44.5825015Z ok 9 - self review and wrong candidate/scope/approval chain rejected
+2026-10-12T16:37:44.5825588Z   ---
+2026-10-12T16:37:44.5825988Z   duration_ms: 166.470913
+2026-10-12T16:37:44.5826425Z   type: 'test'
+2026-10-12T16:37:44.5826815Z   ...
+2026-10-12T16:37:44.5827507Z # Subtest: nested evidence byte corruption rejected
+2026-10-12T16:37:44.5828208Z ok 10 - nested evidence byte corruption rejected
+2026-10-12T16:37:44.5828755Z   ---
+2026-10-12T16:37:44.5829201Z   duration_ms: 3.703714
+2026-10-12T16:37:44.5829639Z   type: 'test'
+2026-10-12T16:37:44.5830040Z   ...
+2026-10-12T16:37:44.5830751Z # Subtest: production claims fail closed pending W02 runtime verifier
+2026-10-12T16:37:44.5831602Z ok 11 - production claims fail closed pending W02 runtime verifier
+2026-10-12T16:37:44.5832242Z   ---
+2026-10-12T16:37:44.5832669Z   duration_ms: 3.171977
+2026-10-12T16:37:44.5833117Z   type: 'test'
+2026-10-12T16:37:44.5833526Z   ...
+2026-10-12T16:37:44.5834197Z # Subtest: unknown state, extra property and fake document downgrade rejected
+2026-10-12T16:37:44.5835102Z ok 12 - unknown state, extra property and fake document downgrade rejected
+2026-10-12T16:37:44.5835713Z   ---
+2026-10-12T16:37:44.5836127Z   duration_ms: 2.769411
+2026-10-12T16:37:44.5836634Z   type: 'test'
+2026-10-12T16:37:44.5837170Z   ...
+2026-10-12T16:37:44.5837800Z # Subtest: dependency cycle and missing mapping rejected
+2026-10-12T16:37:44.5838568Z ok 13 - dependency cycle and missing mapping rejected
+2026-10-12T16:37:44.5839156Z   ---
+2026-10-12T16:37:44.5839578Z   duration_ms: 1.604405
+2026-10-12T16:37:44.5840015Z   type: 'test'
+2026-10-12T16:37:44.5840379Z   ...
+2026-10-12T16:37:44.5841036Z # Subtest: scope drop and erased requirement compared to base cannot pass
+2026-10-12T16:37:44.5841900Z ok 14 - scope drop and erased requirement compared to base cannot pass
+2026-10-12T16:37:44.5842557Z   ---
+2026-10-12T16:37:44.5842987Z   duration_ms: 1.540892
+2026-10-12T16:37:44.5843417Z   type: 'test'
+2026-10-12T16:37:44.5843843Z   ...
+2026-10-12T16:37:44.5844477Z # Subtest: accepted status cannot be silently reset after acceptance
+2026-10-12T16:37:44.5845299Z ok 15 - accepted status cannot be silently reset after acceptance
+2026-10-12T16:37:44.5845896Z   ---
+2026-10-12T16:37:44.5846300Z   duration_ms: 2.769451
+2026-10-12T16:37:44.5846799Z   type: 'test'
+2026-10-12T16:37:44.5847305Z   ...
+2026-10-12T16:37:44.5847967Z # Subtest: a fabricated PASS receipt with only a source document is rejected
+2026-10-12T16:37:44.5848877Z ok 16 - a fabricated PASS receipt with only a source document is rejected
+2026-10-12T16:37:44.5849514Z   ---
+2026-10-12T16:37:44.5849948Z   duration_ms: 1.574421
+2026-10-12T16:37:44.5850387Z   type: 'test'
+2026-10-12T16:37:44.5850791Z   ...
+2026-10-12T16:37:44.5851464Z # Subtest: implementation artifact bytes cannot drift after local testing
+2026-10-12T16:37:44.5852344Z ok 17 - implementation artifact bytes cannot drift after local testing
+2026-10-12T16:37:44.5852943Z   ---
+2026-10-12T16:37:44.5853331Z   duration_ms: 2.325964
+2026-10-12T16:37:44.5853744Z   type: 'test'
+2026-10-12T16:37:44.5854580Z   ...
+2026-10-12T16:37:44.5856188Z # Subtest: path traversal and repo escape rejected without reading outside
+2026-10-12T16:37:44.5857625Z ok 18 - path traversal and repo escape rejected without reading outside
+2026-10-12T16:37:44.5858245Z   ---
+2026-10-12T16:37:44.5858588Z   duration_ms: 1.370239
+2026-10-12T16:37:44.5858972Z   type: 'test'
+2026-10-12T16:37:44.5859480Z   ...
+2026-10-12T16:37:44.5860154Z # Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+2026-10-12T16:37:44.5861128Z ok 19 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+2026-10-12T16:37:44.5861757Z   ---
+2026-10-12T16:37:44.5862112Z   duration_ms: 1.561372
+2026-10-12T16:37:44.5862507Z   type: 'test'
+2026-10-12T16:37:44.5862855Z   ...
+2026-10-12T16:37:44.5863519Z # Subtest: new approved requirement can be appended without editing the frozen original plan
+2026-10-12T16:37:44.5864436Z ok 20 - new approved requirement can be appended without editing the frozen original plan
+2026-10-12T16:37:44.5865046Z   ---
+2026-10-12T16:37:44.5865412Z   duration_ms: 2.342309
+2026-10-12T16:37:44.5865818Z   type: 'test'
+2026-10-12T16:37:44.5866192Z   ...
+2026-10-12T16:37:44.5866830Z # Subtest: new requirement decision cannot change its approved release target
+2026-10-12T16:37:44.5867951Z ok 21 - new requirement decision cannot change its approved release target
+2026-10-12T16:37:44.5868555Z   ---
+2026-10-12T16:37:44.5868922Z   duration_ms: 1.6408
+2026-10-12T16:37:44.5869328Z   type: 'test'
+2026-10-12T16:37:44.5869700Z   ...
+2026-10-12T16:37:44.5870251Z # Subtest: real git CLI refuses an unregistered new button commit
+2026-10-12T16:37:44.5870970Z ok 22 - real git CLI refuses an unregistered new button commit
+2026-10-12T16:37:44.5871511Z   ---
+2026-10-12T16:37:44.5871887Z   duration_ms: 859.528175
+2026-10-12T16:37:44.5872299Z   type: 'test'
+2026-10-12T16:37:44.5872660Z   ...
+2026-10-12T16:37:44.5873273Z # Subtest: actual CLI with git base refuses all four contract-negative classes
+2026-10-12T16:37:44.5874110Z ok 23 - actual CLI with git base refuses all four contract-negative classes
+2026-10-12T16:37:44.5874768Z   ---
+2026-10-12T16:37:44.5875168Z   duration_ms: 807.652171
+2026-10-12T16:37:44.5875601Z   type: 'test'
+2026-10-12T16:37:44.5875964Z   ...
+2026-10-12T16:37:44.5876639Z # Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+2026-10-12T16:37:44.5877778Z ok 24 - CI and root verification invoke the same gate, with full checkout and explicit base
+2026-10-12T16:37:44.5878430Z   ---
+2026-10-12T16:37:44.5878789Z   duration_ms: 0.315537
+2026-10-12T16:37:44.5879227Z   type: 'test'
+2026-10-12T16:37:44.5879626Z   ...
+2026-10-12T16:37:44.5880164Z # Subtest: CLI fails closed for missing or invalid diff source
+2026-10-12T16:37:44.5880876Z ok 25 - CLI fails closed for missing or invalid diff source
+2026-10-12T16:37:44.5881397Z   ---
+2026-10-12T16:37:44.5881770Z   duration_ms: 91.195463
+2026-10-12T16:37:44.5882174Z   type: 'test'
+2026-10-12T16:37:44.5882538Z   ...
+2026-10-12T16:37:44.5908763Z 1..25
+2026-10-12T16:37:44.5909243Z # tests 25
+2026-10-12T16:37:44.5909818Z # suites 0
+2026-10-12T16:37:44.5910292Z # pass 25
+2026-10-12T16:37:44.5910734Z # fail 0
+2026-10-12T16:37:44.5911165Z # cancelled 0
+2026-10-12T16:37:44.5911622Z # skipped 0
+2026-10-12T16:37:44.5912073Z # todo 0
+2026-10-12T16:37:44.5912539Z # duration_ms 2229.412915
+2026-10-12T16:37:44.9664421Z $ node .agents/scripts/check-work-items.mjs
+2026-10-12T16:37:45.0041192Z CONSTRUCTION_WORK_ITEMS=PASS
+2026-10-12T16:37:45.0042083Z mode=CONTROLLED_WORK_ITEMS_AND_CI
+2026-10-12T16:37:45.0045687Z automatic_runtime=DISABLED
+2026-10-12T16:37:45.3826899Z $ node .agents/scripts/check-handoffs.mjs
+2026-10-12T16:37:45.4298503Z HANDOFF_CONTINUITY=PASS
+2026-10-12T16:37:45.4307931Z tasks=242
+2026-10-12T16:37:45.8053858Z $ node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs
+2026-10-12T16:37:45.8898843Z SENSITIVE_LOG_SCAN_SELFTEST=PASS
+2026-10-12T16:37:46.0279561Z SENSITIVE_LOG_SCAN=PASS
+2026-10-12T16:37:46.4048792Z $ node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test
+2026-10-12T16:37:46.4372625Z ACI-0134 / ACI-0296 deployment security validator self-test: PASS
+2026-10-12T16:37:46.4808961Z ACI-0134 deployment security baseline: PASS (development/test scope only)
+2026-10-12T16:37:46.4810609Z ACI-0296 network perimeter validation: PASS (TLSv1.2/1.3, HSTS, port isolation)
+2026-10-12T16:37:46.5057682Z ACI-0134 loopback port scanner self-test: PASS
+2026-10-12T16:37:46.9137351Z $ node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test
+2026-10-12T16:37:46.9449097Z ACI-0302 recovery drill self-test: PASS
+2026-10-12T16:37:47.3178540Z $ node scripts/migration-lab/run-migration-lab.mjs --self-test
+2026-10-12T16:37:47.3519333Z ACI-0135 migration lab self-test: PASS
+2026-10-12T16:37:47.7255781Z $ node testing/rehearsal/run-p0-rehearsal.mjs --self-test
+2026-10-12T16:37:47.7561007Z {
+2026-10-12T16:37:47.7561558Z   "ok": true,
+2026-10-12T16:37:47.7562094Z   "evidenceGrade": "TESTED",
+2026-10-12T16:37:47.7562769Z   "classification": "SYNTHETIC_TEST_ONLY",
+2026-10-12T16:37:47.7563403Z   "correlationId": "3d829cc6-7fc5-4d71-adf4-f057e89bea26",
+2026-10-12T16:37:47.7563973Z   "soloSteps": 16,
+2026-10-12T16:37:47.7564418Z   "microOk": true,
+2026-10-12T16:37:47.7564837Z   "degradedOk": true,
+2026-10-12T16:37:47.7565282Z   "forbiddenBlocked": 10,
+2026-10-12T16:37:47.7565740Z   "notClaimed": [
+2026-10-12T16:37:47.7566175Z     "INTEGRATION-VERIFIED",
+2026-10-12T16:37:47.7566633Z     "E2E-VERIFIED",
+2026-10-12T16:37:47.7567316Z     "PRODUCTION-READY",
+2026-10-12T16:37:47.7567827Z     "BROWSER_E2E",
+2026-10-12T16:37:47.7568245Z     "REAL_MEDPLUM",
+2026-10-12T16:37:47.7568677Z     "REAL_ERPNEXT"
+2026-10-12T16:37:47.7569089Z   ]
+2026-10-12T16:37:47.7569992Z }
+2026-10-12T16:37:48.1313614Z $ node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test
+2026-10-12T16:37:48.1614716Z {
+2026-10-12T16:37:48.5367845Z $ node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test
+2026-10-12T16:37:48.5368478Z   "ok": true,
+2026-10-12T16:37:48.5368807Z   "evidenceGrade": "TESTED",
+2026-10-12T16:37:48.5369206Z   "classification": "SYNTHETIC_TEST_ONLY",
+2026-10-12T16:37:48.5369676Z   "correlationId": "9a0195a4-710c-49af-9b74-3a2631873c47",
+2026-10-12T16:37:48.5370098Z   "paperForms": 5,
+2026-10-12T16:37:48.5370379Z   "monitorSignals": 15,
+2026-10-12T16:37:48.5370599Z   "section131BlockedCount": 5,
+2026-10-12T16:37:48.5370814Z   "notClaimed": [
+2026-10-12T16:37:48.5371006Z     "CONTROLLED_PILOT_READY",
+2026-10-12T16:37:48.5371227Z     "INTEGRATION-VERIFIED",
+2026-10-12T16:37:48.5371435Z     "E2E-VERIFIED",
+2026-10-12T16:37:48.5371629Z     "PRODUCTION-READY"
+2026-10-12T16:37:48.5371828Z   ]
+2026-10-12T16:37:48.5371990Z }
+2026-10-12T16:37:48.5668340Z {
+2026-10-12T16:37:48.5669041Z   "ok": true,
+2026-10-12T16:37:48.5669588Z   "evidenceGrade": "TESTED",
+2026-10-12T16:37:48.5670236Z   "classification": "SYNTHETIC_TEST_ONLY",
+2026-10-12T16:37:48.5670958Z   "correlationId": "d3f32cbb-5e50-45d5-8cae-2ed780c38d35",
+2026-10-12T16:37:48.5671620Z   "goLiveCriteria": 13,
+2026-10-12T16:37:48.5674030Z   "rollbackActions": 5,
+2026-10-12T16:37:48.5674623Z   "blockedCount": 12,
+2026-10-12T16:37:48.5675044Z   "notClaimed": [
+2026-10-12T16:37:48.5675485Z     "CONTROLLED_PILOT_READY",
+2026-10-12T16:37:48.5675961Z     "INTEGRATION-VERIFIED",
+2026-10-12T16:37:48.5676434Z     "E2E-VERIFIED",
+2026-10-12T16:37:48.5676889Z     "PRODUCTION-READY"
+2026-10-12T16:37:48.5677454Z   ]
+2026-10-12T16:37:48.5677839Z }
+2026-10-12T16:37:48.9432776Z $ corepack pnpm audit --prod --audit-level=high
+2026-10-12T16:37:49.4673229Z 4 vulnerabilities found
+2026-10-12T16:37:49.4673897Z Severity: 4 moderate
+2026-10-12T16:37:49.8499812Z $ prettier --check .
+2026-10-12T16:37:49.9224288Z Checking formatting...
+2026-10-12T16:38:15.0968784Z All matched files use Prettier code style!
+2026-10-12T16:38:15.5176815Z $ node --test .agents/scripts/source-lint.test.mjs
+2026-10-12T16:38:15.5545100Z TAP version 13
+2026-10-12T16:38:15.5999137Z # Subtest: identical frozen evidence diagnostics coexist with error-free active sources
+2026-10-12T16:38:15.6008104Z ok 1 - identical frozen evidence diagnostics coexist with error-free active sources
+2026-10-12T16:38:15.6022091Z   ---
+2026-10-12T16:38:15.6037631Z   duration_ms: 3.248098
+2026-10-12T16:38:15.6058056Z   type: 'test'
+2026-10-12T16:38:15.6059769Z   ...
+2026-10-12T16:38:15.6060297Z # Subtest: rejects new active error
+2026-10-12T16:38:15.6061007Z ok 2 - rejects new active error
+2026-10-12T16:38:15.6061496Z   ---
+2026-10-12T16:38:15.6061920Z   duration_ms: 0.723521
+2026-10-12T16:38:15.6062398Z   type: 'test'
+2026-10-12T16:38:15.6062807Z   ...
+2026-10-12T16:38:15.6063324Z # Subtest: rejects new evidence error
+2026-10-12T16:38:15.6063895Z ok 3 - rejects new evidence error
+2026-10-12T16:38:15.6064395Z   ---
+2026-10-12T16:38:15.6064804Z   duration_ms: 0.285072
+2026-10-12T16:38:15.6065249Z   type: 'test'
+2026-10-12T16:38:15.6065686Z   ...
+2026-10-12T16:38:15.6066228Z # Subtest: rejects changed historical diagnostic
+2026-10-12T16:38:15.6066928Z ok 4 - rejects changed historical diagnostic
+2026-10-12T16:38:15.6067763Z   ---
+2026-10-12T16:38:15.6068250Z   duration_ms: 0.235729
+2026-10-12T16:38:15.6068728Z   type: 'test'
+2026-10-12T16:38:15.6069178Z   ...
+2026-10-12T16:38:15.6069725Z # Subtest: rejects missing historical scan
+2026-10-12T16:38:15.6070320Z ok 5 - rejects missing historical scan
+2026-10-12T16:38:15.6070852Z   ---
+2026-10-12T16:38:15.6071273Z   duration_ms: 0.193687
+2026-10-12T16:38:15.6071818Z   type: 'test'
+2026-10-12T16:38:15.6072235Z   ...
+2026-10-12T16:38:15.6072751Z # Subtest: rejects fatal parser error
+2026-10-12T16:38:15.6073411Z ok 6 - rejects fatal parser error
+2026-10-12T16:38:15.6073910Z   ---
+2026-10-12T16:38:15.6074336Z   duration_ms: 0.180788
+2026-10-12T16:38:15.6074740Z   type: 'test'
+2026-10-12T16:38:15.6075135Z   ...
+2026-10-12T16:38:15.6075575Z # Subtest: rejects duplicate report
+2026-10-12T16:38:15.6076133Z ok 7 - rejects duplicate report
+2026-10-12T16:38:15.6076837Z   ---
+2026-10-12T16:38:15.6077676Z   duration_ms: 0.235509
+2026-10-12T16:38:15.6086040Z   type: 'test'
+2026-10-12T16:38:15.6086440Z   ...
+2026-10-12T16:38:15.6086927Z # Subtest: rejects baseline hash tampering
+2026-10-12T16:38:15.6087690Z ok 8 - rejects baseline hash tampering
+2026-10-12T16:38:15.6088142Z   ---
+2026-10-12T16:38:15.6088516Z   duration_ms: 0.125486
+2026-10-12T16:38:15.6088921Z   type: 'test'
+2026-10-12T16:38:15.6089271Z   ...
+2026-10-12T16:38:15.6089694Z # Subtest: rejects modified archive bytes
+2026-10-12T16:38:15.6090218Z ok 9 - rejects modified archive bytes
+2026-10-12T16:38:15.6090646Z   ---
+2026-10-12T16:38:15.6090992Z   duration_ms: 0.382526
+2026-10-12T16:38:15.6091359Z   type: 'test'
+2026-10-12T16:38:15.6091714Z   ...
+2026-10-12T16:38:15.6092229Z # Subtest: rejects archive bytes not present in accepted source
+2026-10-12T16:38:15.6092909Z ok 10 - rejects archive bytes not present in accepted source
+2026-10-12T16:38:15.6093409Z   ---
+2026-10-12T16:38:15.6093746Z   duration_ms: 0.407113
+2026-10-12T16:38:15.6094119Z   type: 'test'
+2026-10-12T16:38:15.6094446Z   ...
+2026-10-12T16:38:15.6095057Z # Subtest: rejects a resealed baseline attempting to exempt an active source
+2026-10-12T16:38:15.6095861Z ok 11 - rejects a resealed baseline attempting to exempt an active source
+2026-10-12T16:38:15.6096456Z   ---
+2026-10-12T16:38:15.6096822Z   duration_ms: 0.216881
+2026-10-12T16:38:15.6097629Z   type: 'test'
+2026-10-12T16:38:15.6097997Z   ...
+2026-10-12T16:38:15.6130126Z 1..11
+2026-10-12T16:38:15.6137673Z # tests 11
+2026-10-12T16:38:15.6138213Z # suites 0
+2026-10-12T16:38:15.6138683Z # pass 11
+2026-10-12T16:38:15.6139127Z # fail 0
+2026-10-12T16:38:15.6139576Z # cancelled 0
+2026-10-12T16:38:15.6140033Z # skipped 0
+2026-10-12T16:38:15.6140466Z # todo 0
+2026-10-12T16:38:15.6140910Z # duration_ms 68.823007
+2026-10-12T16:38:16.0029277Z $ node .agents/scripts/check-source-lint.mjs
+2026-10-12T16:38:36.1854888Z SOURCE_LINT=PASS {"active_files":1510,"frozen_files":38,"historical_diagnostics":129} original_eslint_exit=1 evidence=FROZEN_BYTES_AND_DIAGNOSTICS no_ignore_or_rule_changes=true
+2026-10-12T16:38:36.5654854Z $ corepack pnpm -r --if-present run typecheck
+2026-10-12T16:38:36.9498587Z Scope: 5 of 6 workspace projects
+2026-10-12T16:38:36.9523836Z packages/prescription-safety typecheck$ node ../../services/integration/node_modules/typescript/bin/tsc --noEmit
+2026-10-12T16:38:36.9530642Z packages/ui typecheck$ tsc --noEmit
+2026-10-12T16:38:37.7664901Z packages/prescription-safety typecheck: Done
+2026-10-12T16:38:37.7738487Z services/integration typecheck$ tsc --noEmit
+2026-10-12T16:38:38.8458309Z packages/ui typecheck: Done
+2026-10-12T16:38:46.4002747Z services/integration typecheck: Done
+2026-10-12T16:38:46.4008142Z apps/doctor-web typecheck$ tsc --noEmit
+2026-10-12T16:38:55.9748366Z apps/doctor-web typecheck: Done
+2026-10-12T16:38:56.3606347Z $ corepack pnpm -r --if-present run test
+2026-10-12T16:38:56.7483581Z Scope: 5 of 6 workspace projects
+2026-10-12T16:38:56.7508726Z packages/design-tokens test$ node --test font-scale.test.mjs
+2026-10-12T16:38:56.7516149Z packages/prescription-safety test$ node ../../services/integration/node_modules/vitest/vitest.mjs run
+2026-10-12T16:38:56.8150912Z packages/design-tokens test: TAP version 13
+2026-10-12T16:38:56.8766667Z packages/design-tokens test: # Subtest: ACI-0110 font scale tokens
+2026-10-12T16:38:56.8768259Z packages/design-tokens test:     # Subtest: freezes the owner-approved three tiers
+2026-10-12T16:38:56.8769630Z packages/design-tokens test:     ok 1 - freezes the owner-approved three tiers
+2026-10-12T16:38:56.8770587Z packages/design-tokens test:       ---
+2026-10-12T16:38:56.8771526Z packages/design-tokens test:       duration_ms: 2.520691
+2026-10-12T16:38:56.8772301Z packages/design-tokens test:       type: 'test'
+2026-10-12T16:38:56.8773237Z packages/design-tokens test:       ...
+2026-10-12T16:38:56.8774296Z packages/design-tokens test:     # Subtest: keeps CSS custom properties aligned with the frozen factors
+2026-10-12T16:38:56.8775856Z packages/design-tokens test:     ok 2 - keeps CSS custom properties aligned with the frozen factors
+2026-10-12T16:38:56.8776858Z packages/design-tokens test:       ---
+2026-10-12T16:38:56.8778144Z packages/design-tokens test:       duration_ms: 0.384539
+2026-10-12T16:38:56.8778896Z packages/design-tokens test:       type: 'test'
+2026-10-12T16:38:56.8779701Z packages/design-tokens test:       ...
+2026-10-12T16:38:56.8782267Z packages/design-tokens test:     # Subtest: locks print media to the standard scale
+2026-10-12T16:38:56.8859140Z packages/design-tokens test:     ok 3 - locks print media to the standard scale
+2026-10-12T16:38:56.8861435Z packages/design-tokens test:       ---
+2026-10-12T16:38:56.8862223Z packages/design-tokens test:       duration_ms: 0.266845
+2026-10-12T16:38:56.8863287Z packages/design-tokens test:       type: 'test'
+2026-10-12T16:38:56.8864021Z packages/design-tokens test:       ...
+2026-10-12T16:38:56.8865181Z packages/design-tokens test:     # Subtest: applies a known scale onto a host element
+2026-10-12T16:38:56.8866373Z packages/design-tokens test:     ok 4 - applies a known scale onto a host element
+2026-10-12T16:38:56.8867787Z packages/design-tokens test:       ---
+2026-10-12T16:38:56.8884961Z packages/design-tokens test:       duration_ms: 0.206305
+2026-10-12T16:38:56.8911606Z packages/design-tokens test:       type: 'test'
+2026-10-12T16:38:56.8927863Z packages/design-tokens test:       ...
+2026-10-12T16:38:56.9014325Z packages/design-tokens test:     1..4
+2026-10-12T16:38:56.9015276Z packages/design-tokens test: ok 1 - ACI-0110 font scale tokens
+2026-10-12T16:38:56.9016415Z packages/design-tokens test:   ---
+2026-10-12T16:38:56.9041662Z packages/design-tokens test:   duration_ms: 4.592478
+2026-10-12T16:38:56.9042613Z packages/design-tokens test:   type: 'suite'
+2026-10-12T16:38:56.9044522Z packages/design-tokens test:   ...
+2026-10-12T16:38:56.9046714Z packages/design-tokens test: 1..1
+2026-10-12T16:38:56.9047428Z packages/design-tokens test: # tests 4
+2026-10-12T16:38:56.9047892Z packages/design-tokens test: # suites 1
+2026-10-12T16:38:56.9048336Z packages/design-tokens test: # pass 4
+2026-10-12T16:38:56.9049092Z packages/design-tokens test: # fail 0
+2026-10-12T16:38:56.9049536Z packages/design-tokens test: # cancelled 0
+2026-10-12T16:38:56.9049989Z packages/design-tokens test: # skipped 0
+2026-10-12T16:38:56.9050651Z packages/design-tokens test: # todo 0
+2026-10-12T16:38:56.9051151Z packages/design-tokens test: # duration_ms 89.003092
+2026-10-12T16:38:56.9051631Z packages/design-tokens test: Done
+2026-10-12T16:38:56.9052055Z services/integration test$ vitest run
+2026-10-12T16:38:57.1322727Z packages/prescription-safety test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/packages/prescription-safety[39m
+2026-10-12T16:38:57.2898788Z services/integration test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/services/integration[39m
+2026-10-12T16:38:57.4533365Z packages/prescription-safety test:  [32m✓[39m src/zero-bypass-safety.test.ts [2m([22m[2m31 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-10-12T16:38:57.6679475Z packages/prescription-safety test:  [32m✓[39m src/three-category-governance.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:38:57.6814125Z packages/prescription-safety test: [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+2026-10-12T16:38:57.6815780Z packages/prescription-safety test: [2m      Tests [22m [1m[32m50 passed[39m[22m[90m (50)[39m
+2026-10-12T16:38:57.6817570Z packages/prescription-safety test: [2m   Start at [22m 16:38:57
+2026-10-12T16:38:57.6820688Z packages/prescription-safety test: [2m   Duration [22m 536ms[2m (transform 124ms, setup 0ms, import 178ms, tests 26ms, environment 0ms)[22m
+2026-10-12T16:38:57.7219000Z packages/prescription-safety test: Done
+2026-10-12T16:39:00.1008823Z services/integration test:  [32m✓[39m src/routes/medication-candidates.test.ts [2m([22m[2m39 tests[22m[2m)[22m[33m 1050[2mms[22m[39m
+2026-10-12T16:39:00.4489664Z services/integration test:  [32m✓[39m src/adapters/medplum/medplum-clinical-gateway.test.ts [2m([22m[2m63 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+2026-10-12T16:39:01.7769342Z services/integration test:  [32m✓[39m src/routes/prescriptions.test.ts [2m([22m[2m39 tests[22m[2m)[22m[33m 829[2mms[22m[39m
+2026-10-12T16:39:03.2402666Z services/integration test:  [32m✓[39m src/routes/dispensing.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 870[2mms[22m[39m
+2026-10-12T16:39:03.6984277Z services/integration test:  [32m✓[39m src/routes/stop-write.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+2026-10-12T16:39:03.9113917Z services/integration test:  [2m[90m↓[39m[22m src/database/clinical-scribe-capture-binding.postgres.test.ts [2m([22m[2m35 tests[22m[2m | [22m[33m35 skipped[39m[2m)[22m
+2026-10-12T16:39:05.2441678Z services/integration test:  [32m✓[39m src/routes/billing.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 878[2mms[22m[39m
+2026-10-12T16:39:05.5569475Z services/integration test:  [32m✓[39m src/domain/clinical-safety-regression.suite.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+2026-10-12T16:39:05.7020187Z services/integration test:  [32m✓[39m src/domain/authorization.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+2026-10-12T16:39:06.9235329Z services/integration test:  [32m✓[39m src/routes/staff-identity.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 730[2mms[22m[39m
+2026-10-12T16:39:08.0540042Z services/integration test:  [32m✓[39m src/routes/stock-posting.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 662[2mms[22m[39m
+2026-10-12T16:39:09.1294811Z services/integration test:  [32m✓[39m src/routes/today-board.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 583[2mms[22m[39m
+2026-10-12T16:39:10.2149442Z services/integration test:  [32m✓[39m src/routes/clinical-notes.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 642[2mms[22m[39m
+2026-10-12T16:39:11.2543866Z services/integration test:  [32m✓[39m src/routes/knowledge-clinic-formulas.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 603[2mms[22m[39m
+2026-10-12T16:39:11.4755054Z services/integration test:  [32m✓[39m src/application/clinical-record-application-service.test.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+2026-10-12T16:39:11.6181188Z services/integration test:  [32m✓[39m src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-10-12T16:39:11.8915982Z services/integration test:  [32m✓[39m src/adapters/erpnext/erpnext-rest-billing-writer.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+2026-10-12T16:39:12.7675633Z services/integration test:  [32m✓[39m src/testing/aci0243-synthetic-closed-loop.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 374[2mms[22m[39m
+2026-10-12T16:39:13.8752604Z services/integration test:  [32m✓[39m src/routes/encounters.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 622[2mms[22m[39m
+2026-10-12T16:39:14.0830945Z services/integration test:  [32m✓[39m src/database/knowledge-reference-catalog-repository.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-10-12T16:39:15.2161803Z services/integration test:  [32m✓[39m src/routes/clinical-records.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 680[2mms[22m[39m
+2026-10-12T16:39:15.4454104Z services/integration test:  [32m✓[39m src/adapters/billing/durable-erp-billing-provider.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+2026-10-12T16:39:15.6880986Z services/integration test:  [32m✓[39m src/domain/safety-fact-snapshot.test.ts [2m([22m[2m55 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+2026-10-12T16:39:16.5689202Z services/integration test:  [32m✓[39m src/routes/knowledge-drug-instructions.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 447[2mms[22m[39m
+2026-10-12T16:39:17.5651693Z services/integration test:  [32m✓[39m src/routes/clinical-scribe-capture.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 526[2mms[22m[39m
+2026-10-12T16:39:17.7162686Z services/integration test:  [32m✓[39m src/database/encounter-note-repository.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-10-12T16:39:17.9288660Z services/integration test:  [32m✓[39m src/domain/billing.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+2026-10-12T16:39:18.8179009Z services/integration test:  [32m✓[39m src/routes/dispense-labels.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 422[2mms[22m[39m
+2026-10-12T16:39:19.0045268Z services/integration test:  [32m✓[39m src/database/knowledge-clinic-formula-persist.test.ts [2m([22m[2m7 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:39:19.2394251Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/drug-import-postgres.live.test.ts [2m([22m[2m0 test[22m[2m)[22m
+2026-10-12T16:39:20.1744211Z services/integration test:  [32m✓[39m src/routes/knowledge-releases.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 470[2mms[22m[39m
+2026-10-12T16:39:20.3696488Z services/integration test:  [32m✓[39m src/application/clinical-scribe-application-service.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+2026-10-12T16:39:20.5283460Z services/integration test:  [32m✓[39m src/database/staff-identity-lifecycle-repository.postgres.test.ts [2m([22m[2m12 tests[22m[2m | [22m[33m11 skipped[39m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:39:20.8002507Z services/integration test:  [32m✓[39m src/domain/medication-candidates.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+2026-10-12T16:39:21.2022617Z services/integration test:  [32m✓[39m src/domain/knowledge-western-import-entry.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 218[2mms[22m[39m
+2026-10-12T16:39:22.2526879Z services/integration test:  [32m✓[39m src/app.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 623[2mms[22m[39m
+2026-10-12T16:39:23.2155198Z services/integration test:  [32m✓[39m src/routes/clinic-admin.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 530[2mms[22m[39m
+2026-10-12T16:39:24.2411278Z services/integration test:  [32m✓[39m src/routes/clinical-scribe.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 526[2mms[22m[39m
+2026-10-12T16:39:24.4338167Z services/integration test:  [2m[90m↓[39m[22m src/database/clinical-scribe-transcript.postgres.test.ts [2m([22m[2m11 tests[22m[2m | [22m[33m11 skipped[39m[2m)[22m
+2026-10-12T16:39:25.3489672Z services/integration test:  [32m✓[39m src/routes/clinic-medical-profile.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 492[2mms[22m[39m
+2026-10-12T16:39:25.5401192Z services/integration test:  [32m✓[39m src/domain/drug-intake-shelf.test.ts [2m([22m[2m27 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+2026-10-12T16:39:25.7229375Z services/integration test:  [2m[90m↓[39m[22m src/database/clinical-scribe-retention.postgres.test.ts [2m([22m[2m17 tests[22m[2m | [22m[33m17 skipped[39m[2m)[22m
+2026-10-12T16:39:40.0405987Z services/integration test:  [32m✓[39m src/database/diagnosis-catalog-release-repository.pg.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 13483[2mms[22m[39m
+2026-10-12T16:39:40.0408503Z services/integration test:    [33m[2m✓[22m[39m ACI0369 reads actual stored use receipt and binds formal search/selection to immutable approved PG release [33m 1852[2mms[22m[39m
+2026-10-12T16:39:40.0428626Z services/integration test:    [33m[2m✓[22m[39m stages every source row and preserves raw codes, version and warnings [33m 860[2mms[22m[39m
+2026-10-12T16:39:40.0430446Z services/integration test:    [33m[2m✓[22m[39m serializes concurrent same keys, distinguishes changed payload/actor and another key [33m 1319[2mms[22m[39m
+2026-10-12T16:39:40.0432234Z services/integration test:    [33m[2m✓[22m[39m separates the same source and key across clinics and hides guessed IDs [33m 1029[2mms[22m[39m
+2026-10-12T16:39:40.0434168Z services/integration test:    [33m[2m✓[22m[39m blocks approval until exact scoped source-use evidence exists [33m 1233[2mms[22m[39m
+2026-10-12T16:39:40.0435855Z services/integration test:    [33m[2m✓[22m[39m records an explicit qualified review while keeping STAGED and replays the original result [33m 1388[2mms[22m[39m
+2026-10-12T16:39:40.0437537Z services/integration test:    [33m[2m✓[22m[39m allows explicit rejection without granting rights, and denies unqualified/admin review [33m 978[2mms[22m[39m
+2026-10-12T16:39:40.0457457Z services/integration test:    [33m[2m✓[22m[39m rolls back stage/review and withholds reads when required audit fails [33m 1545[2mms[22m[39m
+2026-10-12T16:39:40.0458998Z services/integration test:    [33m[2m✓[22m[39m reconciles an unknown commit after real PG success using the original receipt [33m 657[2mms[22m[39m
+2026-10-12T16:39:40.0460628Z services/integration test:    [33m[2m✓[22m[39m returns outcome unknown without a receipt and preserves the key for safe retry [33m 1130[2mms[22m[39m
+2026-10-12T16:39:40.0462196Z services/integration test:    [33m[2m✓[22m[39m runs actual app stage/search/review routes against PG with qualified scope [33m 1191[2mms[22m[39m
+2026-10-12T16:39:40.3719094Z services/integration test:  [32m✓[39m src/domain/tcm-prescription-safety.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+2026-10-12T16:39:40.8354183Z services/integration test:  [2m[90m↓[39m[22m src/testing/aci0239-postgres-vertical.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+2026-10-12T16:39:41.7856057Z services/integration test:  [32m✓[39m src/routes/doctor-workspace.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 501[2mms[22m[39m
+2026-10-12T16:39:42.0606562Z services/integration test:  [32m✓[39m src/domain/knowledge-western-official-import-entry.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+2026-10-12T16:39:42.2527338Z services/integration test:  [32m✓[39m src/database/local-drug-catalog-writer.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+2026-10-12T16:39:42.4659024Z services/integration test:  [32m✓[39m src/domain/dispensing.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+2026-10-12T16:39:43.2279531Z services/integration test:  [32m✓[39m src/routes/clinic-admin-drug-intake.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 257[2mms[22m[39m
+2026-10-12T16:39:43.6882591Z services/integration test:  [2m[90m↓[39m[22m src/testing/aci0243-postgres-closed-loop.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+2026-10-12T16:39:43.9191131Z services/integration test:  [32m✓[39m src/domain/knowledge-western-licensed-import.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+2026-10-12T16:39:44.1079965Z services/integration test:  [32m✓[39m src/domain/prescription-safety.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+2026-10-12T16:39:44.9689286Z services/integration test:  [32m✓[39m src/routes/platform-admin.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 433[2mms[22m[39m
+2026-10-12T16:39:45.6898978Z services/integration test:  [32m✓[39m src/adapters/oidc/oidc-verified-identity-resolver.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 578[2mms[22m[39m
+2026-10-12T16:39:46.1723653Z services/integration test:  [2m[90m↓[39m[22m src/database/knowledge-provenance-postgres.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m
+2026-10-12T16:39:46.3761446Z services/integration test:  [32m✓[39m src/application/clinical-scribe-transcript-application-service.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+2026-10-12T16:39:46.5793870Z services/integration test:  [32m✓[39m src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+2026-10-12T16:39:46.7688408Z services/integration test:  [32m✓[39m src/domain/knowledge-retrieval-entry.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:39:47.3519331Z services/integration test:  [32m✓[39m src/app-stop-write-drill.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 139[2mms[22m[39m
+2026-10-12T16:39:47.4907540Z services/integration test:  [32m✓[39m src/database/patient-confirmation-gate.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-10-12T16:39:47.6396599Z services/integration test:  [32m✓[39m src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+2026-10-12T16:39:47.8447346Z services/integration test:  [32m✓[39m src/adapters/safety/clinic-p0-core-rule-pack.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+2026-10-12T16:39:47.9760859Z services/integration test:  [32m✓[39m src/domain/production-platform-assembly-policy.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:39:48.1519500Z services/integration test:  [2m[90m↓[39m[22m src/database/knowledge-drug-instruction-postgres.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+2026-10-12T16:39:48.6662378Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/clinical-records.live.test.ts [2m([22m[2m0 test[22m[2m)[22m
+2026-10-12T16:39:48.9198860Z services/integration test:  [32m✓[39m src/adapters/stop-write/mapped-formal-paper-evidence-reader.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+2026-10-12T16:39:49.1009319Z services/integration test:  [32m✓[39m src/domain/inventory-batch-read-model.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+2026-10-12T16:39:49.2734831Z services/integration test:  [32m✓[39m src/domain/today-task-board.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+2026-10-12T16:39:50.1398139Z services/integration test:  [32m✓[39m src/routes/follow-ups.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 422[2mms[22m[39m
+2026-10-12T16:39:51.2628331Z services/integration test:  [32m✓[39m src/routes/knowledge-drug-instructions-provenance.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 686[2mms[22m[39m
+2026-10-12T16:39:51.4854438Z services/integration test:  [32m✓[39m src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+2026-10-12T16:39:51.6759784Z services/integration test:  [2m[90m↓[39m[22m src/testing/aci0241-postgres-persist.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+2026-10-12T16:39:51.8499529Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/aci0149-erpnext-daily-close.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+2026-10-12T16:39:52.0269680Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/aci0148-erpnext-refund.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+2026-10-12T16:39:52.4587016Z services/integration test:  [2m[90m↓[39m[22m src/database/identity-display-name.postgres.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+2026-10-12T16:39:52.6531663Z services/integration test:  [32m✓[39m src/domain/dispense-label.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+2026-10-12T16:39:53.4459479Z services/integration test:  [32m✓[39m src/routes/ai-drafts.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 371[2mms[22m[39m
+2026-10-12T16:39:53.6066658Z services/integration test:  [32m✓[39m src/domain/knowledge-review.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:39:54.0870603Z services/integration test:  [2m[90m↓[39m[22m src/testing/aci0242-postgres-licensed.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+2026-10-12T16:39:54.2651256Z services/integration test:  [32m✓[39m src/domain/knowledge-clinic-formula.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-10-12T16:39:54.4440138Z services/integration test:  [32m✓[39m src/domain/prescription.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+2026-10-12T16:39:54.6349065Z services/integration test:  [32m✓[39m src/domain/knowledge-tcm-import-entry.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-10-12T16:39:54.8163162Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/drug-import.live.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+2026-10-12T16:39:55.6110100Z services/integration test:  [32m✓[39m src/routes/clinic-ops-devices.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 360[2mms[22m[39m
+2026-10-12T16:39:55.8052514Z services/integration test:  [32m✓[39m src/domain/medication-candidate-applicability.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+2026-10-12T16:39:56.0163299Z services/integration test:  [32m✓[39m src/database/stage-western-knowledge.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+2026-10-12T16:39:56.7407912Z services/integration test:  [32m✓[39m src/routes/inventory-batches.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 304[2mms[22m[39m
+2026-10-12T16:39:57.7589916Z services/integration test:  [32m✓[39m src/routes/internal-workspaces.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 546[2mms[22m[39m
+2026-10-12T16:39:58.5643610Z services/integration test:  [32m✓[39m src/routes/prescription-safety.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 371[2mms[22m[39m
+2026-10-12T16:40:01.4619006Z services/integration test:  [32m✓[39m src/application/clinical-record-catalog.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 2353[2mms[22m[39m
+2026-10-12T16:40:01.6141303Z services/integration test:  [32m✓[39m src/application/clinical-scribe-binding-safety.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+2026-10-12T16:40:01.7913432Z services/integration test:  [32m✓[39m src/application/today-task-projection.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+2026-10-12T16:40:01.9683546Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/aci0147-erpnext-billing.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+2026-10-12T16:40:02.7546540Z services/integration test:  [32m✓[39m src/routes/inventory-reminders.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 356[2mms[22m[39m
+2026-10-12T16:40:02.8896392Z services/integration test:  [32m✓[39m src/adapters/construction/staff-identity-policy-principal-resolver.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:03.0094894Z services/integration test:  [32m✓[39m src/domain/identity-access.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:03.1284937Z services/integration test:  [32m✓[39m src/application/clinical-write-reconciler.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:03.2661502Z services/integration test:  [32m✓[39m src/adapters/construction/in-memory-identity-domain-repository.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:03.4492751Z services/integration test:  [32m✓[39m src/domain/prescription-print.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+2026-10-12T16:40:03.6197332Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/aci0146-erpnext-stock-posting.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+2026-10-12T16:40:03.7796074Z services/integration test:  [32m✓[39m src/database/clinical-scribe-repository.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-10-12T16:40:03.8965204Z services/integration test:  [32m✓[39m src/domain/knowledge-drug-instruction.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:04.1010759Z services/integration test:  [32m✓[39m src/database/stop-write-repository.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+2026-10-12T16:40:04.2570857Z services/integration test:  [32m✓[39m src/adapters/construction/identity-domain-principal-resolver.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:04.4368446Z services/integration test:  [32m✓[39m src/adapters/scribe/openai-compatible-note-draft-generator.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-10-12T16:40:04.5562249Z services/integration test:  [32m✓[39m src/adapters/construction/in-memory-clinic-medical-profile-repository.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:04.7215812Z services/integration test:  [32m✓[39m src/domain/stop-write-latch.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:04.8919550Z services/integration test:  [32m✓[39m src/domain/clinical-records.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+2026-10-12T16:40:05.0636031Z services/integration test:  [32m✓[39m src/config.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+2026-10-12T16:40:05.2325837Z services/integration test:  [32m✓[39m src/domain/knowledge-western-ingestion.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+2026-10-12T16:40:05.3819625Z services/integration test:  [32m✓[39m src/testing/beijing-dual-host-production-bom.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+2026-10-12T16:40:06.1283406Z services/integration test:  [32m✓[39m src/routes/drug-catalog.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 317[2mms[22m[39m
+2026-10-12T16:40:06.9171756Z services/integration test:  [32m✓[39m src/routes/knowledge-retrieval.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 365[2mms[22m[39m
+2026-10-12T16:40:07.0459177Z services/integration test:  [32m✓[39m src/domain/knowledge-retrieval.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:07.2292351Z services/integration test:  [32m✓[39m src/domain/stock-posting.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:07.3689328Z services/integration test:  [32m✓[39m src/database/clinic-medical-profile-repository.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:07.5350715Z services/integration test:  [32m✓[39m src/domain/diagnosis-catalog-preview.test.ts [2m([22m[2m25 tests[22m[2m | [22m[33m19 skipped[39m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:08.2790371Z services/integration test:  [32m✓[39m src/routes/appointments.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 319[2mms[22m[39m
+2026-10-12T16:40:08.4193922Z services/integration test:  [32m✓[39m src/database/ai-draft-repository.atomic-apply.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:08.6004615Z services/integration test:  [32m✓[39m src/application/encounter-completion-application-service.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:12.0909309Z services/integration test:  [32m✓[39m src/application/diagnosis-catalog-formal-service.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 2995[2mms[22m[39m
+2026-10-12T16:40:12.0920914Z services/integration test:    [33m[2m✓[22m[39m blocks differentRole cosign at both search and selection admission [33m 337[2mms[22m[39m
+2026-10-12T16:40:12.0928596Z services/integration test:    [33m[2m✓[22m[39m requires all raw code/display/row/version fields to match and no mixed legacy coding [33m 347[2mms[22m[39m
+2026-10-12T16:40:12.2259595Z services/integration test:  [2m[90m↓[39m[22m src/database/clinical-note-correction.postgres.test.ts [2m([22m[2m6 tests[22m[2m | [22m[33m6 skipped[39m[2m)[22m
+2026-10-12T16:40:12.4285118Z services/integration test:  [32m✓[39m src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+2026-10-12T16:40:12.6166998Z services/integration test:  [32m✓[39m src/adapters/deepseek/deepseek-provider-adapter.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+2026-10-12T16:40:12.7661620Z services/integration test:  [32m✓[39m src/domain/cross-formulary.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:13.5411301Z services/integration test:  [32m✓[39m src/routes/clinical-drug-erp-mapping.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 348[2mms[22m[39m
+2026-10-12T16:40:13.7064802Z services/integration test:  [32m✓[39m src/domain/clinical-drug-erp-mapping.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-10-12T16:40:13.8286035Z services/integration test:  [32m✓[39m src/database/clinical-write-intent-repository.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:14.5559515Z services/integration test:  [32m✓[39m src/routes/inventory-status.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 288[2mms[22m[39m
+2026-10-12T16:40:16.7642420Z services/integration test:  [32m✓[39m src/routes/diagnosis-catalog-formal.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1418[2mms[22m[39m
+2026-10-12T16:40:16.7643642Z services/integration test:    [33m[2m✓[22m[39m searches and confirms exactly the same official row through real buildApp HTTP [33m 424[2mms[22m[39m
+2026-10-12T16:40:16.9008989Z services/integration test:  [32m✓[39m src/domain/ops-alert-policy.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:17.0679486Z services/integration test:  [32m✓[39m src/adapters/asr/asr-batch-transcription-provider.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+2026-10-12T16:40:17.8288822Z services/integration test:  [32m✓[39m src/routes/display-preferences.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 343[2mms[22m[39m
+2026-10-12T16:40:21.3332944Z services/integration test:  [32m✓[39m src/adapters/diagnosis-code-catalog/nhc-2022-preview.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 3321[2mms[22m[39m
+2026-10-12T16:40:21.3349686Z services/integration test:      [33m[2m✓[22m[39m validates 35867 exact rows and searchable full codes, keeping DRAFT [33m 500[2mms[22m[39m
+2026-10-12T16:40:21.3368366Z services/integration test:      [33m[2m✓[22m[39m rejects tampering even with a recomputed hash: missing [33m 388[2mms[22m[39m
+2026-10-12T16:40:21.3369971Z services/integration test:      [33m[2m✓[22m[39m rejects tampering even with a recomputed hash: duplicate [33m 343[2mms[22m[39m
+2026-10-12T16:40:21.3371564Z services/integration test:      [33m[2m✓[22m[39m rejects tampering even with a recomputed hash: source-row [33m 382[2mms[22m[39m
+2026-10-12T16:40:21.3372976Z services/integration test:      [33m[2m✓[22m[39m rejects tampering even with a recomputed hash: name [33m 353[2mms[22m[39m
+2026-10-12T16:40:21.3374278Z services/integration test:      [33m[2m✓[22m[39m rejects tampering even with a recomputed hash: case [33m 344[2mms[22m[39m
+2026-10-12T16:40:21.3375582Z services/integration test:      [33m[2m✓[22m[39m rejects tampering even with a recomputed hash: version [33m 342[2mms[22m[39m
+2026-10-12T16:40:21.3376904Z services/integration test:      [33m[2m✓[22m[39m rejects tampering even with a recomputed hash: generator [33m 318[2mms[22m[39m
+2026-10-12T16:40:21.3378524Z services/integration test:      [33m[2m✓[22m[39m rejects tampering even with a recomputed hash: promotion [33m 339[2mms[22m[39m
+2026-10-12T16:40:21.4817272Z services/integration test:  [32m✓[39m src/domain/offsite-restore-policy.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:21.6235308Z services/integration test:  [32m✓[39m src/database/clinical-scribe-capture-repository.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-10-12T16:40:21.8363943Z services/integration test:  [32m✓[39m src/database/prescription-draft-repository.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:21.9990258Z services/integration test:  [32m✓[39m src/domain/clinical-scribe.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-10-12T16:40:22.1276926Z services/integration test:  [32m✓[39m src/domain/clinic-medical-profile.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:22.2516047Z services/integration test:  [32m✓[39m src/domain/scribe-runtime-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:22.4014105Z services/integration test:  [32m✓[39m src/domain/tcm-formula-catalog-bind.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:22.5622680Z services/integration test:  [32m✓[39m src/domain/tcm-formula-expansion.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:22.7224936Z services/integration test:  [32m✓[39m src/domain/display-preferences.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:22.8453136Z services/integration test:  [32m✓[39m src/adapters/construction/in-memory-patient-confirmation-gate.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:22.9599319Z services/integration test:  [32m✓[39m src/domain/safety-rule-pack-governance.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:23.1445739Z services/integration test:  [32m✓[39m src/domain/clinic-ops-devices.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-10-12T16:40:23.3107274Z services/integration test:  [32m✓[39m src/domain/clinical-history.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:23.4352420Z services/integration test:  [32m✓[39m src/domain/knowledge-provenance.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:23.5874322Z services/integration test:  [32m✓[39m src/database/local-drug-catalog-provider.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:23.7586597Z services/integration test:  [32m✓[39m src/adapters/medication-candidates/clinic-reviewed-drug-instructions.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-10-12T16:40:23.9259503Z services/integration test:  [32m✓[39m src/adapters/construction/production-principal-resolver-construction.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+2026-10-12T16:40:24.0563692Z services/integration test:  [32m✓[39m src/domain/staff-identity-lifecycle.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:24.6585982Z services/integration test:  [32m✓[39m src/routes/patients.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 152[2mms[22m[39m
+2026-10-12T16:40:24.8049545Z services/integration test:  [32m✓[39m src/adapters/construction/cookie-resume-principal-resolver.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:24.9203727Z services/integration test:  [32m✓[39m src/adapters/construction/audited-principal-resolver.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:25.0502652Z services/integration test:  [32m✓[39m src/application/ai-draft-application-service.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:25.2385643Z services/integration test:  [32m✓[39m src/database/billing-stock-aci0165.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:25.4256864Z services/integration test:  [32m✓[39m src/database/dispense-verification-repository.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:25.6439450Z services/integration test:  [32m✓[39m src/erpnext-runtime.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+2026-10-12T16:40:25.7579928Z services/integration test:  [32m✓[39m src/domain/knowledge-source-catalog.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:25.8920187Z services/integration test:  [32m✓[39m src/domain/clinical-scribe-transcript.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:26.4688859Z services/integration test:  [32m✓[39m src/app.authentication-audit.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 151[2mms[22m[39m
+2026-10-12T16:40:26.5965318Z services/integration test:  [32m✓[39m src/domain/historical-import-policy.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:26.7149224Z services/integration test:  [32m✓[39m src/application/clinical-scribe-capture-coordinator.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:27.4008618Z services/integration test:  [32m✓[39m src/routes/knowledge-sources.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 266[2mms[22m[39m
+2026-10-12T16:40:27.5231363Z services/integration test:  [32m✓[39m src/database/clinical-record-audit-repository.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:27.6345902Z services/integration test:  [32m✓[39m src/database/knowledge-retrieval-chunk-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:27.7688258Z services/integration test:  [32m✓[39m src/adapters/construction/identity-domain-staff-roster-view-reader.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-10-12T16:40:27.9384019Z services/integration test:  [32m✓[39m src/runtime-resolver-selection.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:28.0639137Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/postgres-migrations.live.test.ts [2m([22m[2m0 test[22m[2m)[22m
+2026-10-12T16:40:28.2352184Z services/integration test:  [32m✓[39m src/domain/inventory-reminders.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+2026-10-12T16:40:28.3872388Z services/integration test:  [32m✓[39m src/database/local-inventory-status-provider.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:28.5405835Z services/integration test:  [32m✓[39m src/routes/authorization-guard.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:28.6558932Z services/integration test:  [32m✓[39m src/domain/field-walkthrough-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:28.7721262Z services/integration test:  [32m✓[39m src/domain/release-supply-chain-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:28.9301087Z services/integration test:  [32m✓[39m src/domain/prescription-usage.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:29.0848164Z services/integration test:  [32m✓[39m src/domain/encounter-completion.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:29.1955995Z services/integration test:  [32m✓[39m src/domain/knowledge-reference-scope.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:29.3139539Z services/integration test:  [32m✓[39m src/domain/diagnosis-code-catalog.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:29.5141323Z services/integration test:  [32m✓[39m src/application/clinical-scribe-provider-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+2026-10-12T16:40:29.6544532Z services/integration test:  [32m✓[39m src/database/migration-numbering.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:29.7729538Z services/integration test:  [32m✓[39m src/database/clinical-scribe-transcript-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:29.9379566Z services/integration test:  [32m✓[39m src/domain/cross-check-rule-pack-cosign.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:30.0560577Z services/integration test:  [32m✓[39m src/testing/live/aci0144-oidc.live.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:30.1675967Z services/integration test:  [32m✓[39m src/runtime-resolver-selection.production.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:30.2848324Z services/integration test:  [32m✓[39m src/domain/live-reliability-injection-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:30.3972276Z services/integration test:  [32m✓[39m src/testing/accepted-integration-inclusion.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:30.9729507Z services/integration test:  [32m✓[39m src/adapters/medplum/medplum-clinical-catalog.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+2026-10-12T16:40:31.0860116Z services/integration test:  [32m✓[39m src/database/workspace-access-audit-repository.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:31.2020631Z services/integration test:  [32m✓[39m src/domain/identity-domain.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:31.3571241Z services/integration test:  [32m✓[39m src/adapters/erpnext/validated-erpnext-inventory-reader.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+2026-10-12T16:40:31.4673255Z services/integration test:  [32m✓[39m src/testing/synthetic-identity-fixtures.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:31.6453536Z services/integration test:  [32m✓[39m src/application/custodied-structured-ai-provider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 23[2mms[22m[39m
+2026-10-12T16:40:31.8129874Z services/integration test:  [32m✓[39m src/application/diagnosis-catalog-release-service.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+2026-10-12T16:40:31.9813092Z services/integration test:  [32m✓[39m src/clinic-erp-mapping.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+2026-10-12T16:40:32.1684167Z services/integration test:  [32m✓[39m src/adapters/oidc/platform-admin-bootstrap-proof.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+2026-10-12T16:40:32.3727404Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/aci0164-erpnext-runtime.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+2026-10-12T16:40:32.5660009Z services/integration test:  [32m✓[39m src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+2026-10-12T16:40:32.7379942Z services/integration test:  [32m✓[39m src/adapters/today-board/billing-reconciliation-gateway.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:32.8589345Z services/integration test:  [32m✓[39m src/database/identity-domain-repository.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:33.0459354Z services/integration test:  [32m✓[39m src/clinical-write-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:33.1620238Z services/integration test:  [32m✓[39m src/domain/medication-candidate-apply.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:33.2745561Z services/integration test:  [32m✓[39m src/adapters/construction/in-memory-encrypted-clinical-scribe-storage.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:33.5319382Z services/integration test:  [32m✓[39m src/clinic-erp-http-runtime.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+2026-10-12T16:40:33.6964480Z services/integration test:  [32m✓[39m src/application/today-task-follow-up-overlay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+2026-10-12T16:40:33.8699450Z services/integration test:  [32m✓[39m src/adapters/diagnosis-code-catalog/source-use-receipt-file.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+2026-10-12T16:40:34.4099411Z services/integration test:  [32m✓[39m src/observability/operational-logger.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+2026-10-12T16:40:34.5204453Z services/integration test:  [32m✓[39m src/domain/medication-record.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:34.6694232Z services/integration test:  [32m✓[39m src/database/id-mapping-repository.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:35.2349294Z services/integration test:  [32m✓[39m src/routes/diagnosis-catalog-releases.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 149[2mms[22m[39m
+2026-10-12T16:40:35.3609390Z services/integration test:  [32m✓[39m src/adapters/knowledge/openai-compatible-knowledge-embedding-provider.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:35.4823921Z services/integration test:  [32m✓[39m src/domain/audit-coverage-catalog.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-10-12T16:40:35.6132348Z services/integration test:  [32m✓[39m src/database/encounter-access-audit-repository.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:35.7344019Z services/integration test:  [32m✓[39m src/adapters/safety/clinic-p0-cross-check-rule-pack.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:35.8441343Z services/integration test:  [32m✓[39m src/domain/platform-clinic-lifecycle.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:36.0099458Z services/integration test:  [32m✓[39m src/domain/safety-rule-pack-governance.aci0287.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:36.1629739Z services/integration test:  [32m✓[39m src/database/today-task-projection-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:40:36.5169219Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/aci0145-erpnext.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+2026-10-12T16:40:36.6362347Z services/integration test:  [32m✓[39m src/adapters/scribe/scribe-note-draft-generator.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:37.1673692Z services/integration test:  [32m✓[39m src/app-operational-guard.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 106[2mms[22m[39m
+2026-10-12T16:40:37.3369487Z services/integration test:  [32m✓[39m src/domain/diagnosis-catalog-release.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:37.4516302Z services/integration test:  [32m✓[39m src/database/patient-confirmation-audit-repository.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:37.5638063Z services/integration test:  [32m✓[39m src/domain/clinical-scribe-transcript.empty.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:37.6914375Z services/integration test:  [32m✓[39m src/domain/knowledge-profile.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:37.8042705Z services/integration test:  [32m✓[39m src/testing/cloud-test-practitioner-role-binding.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:37.9536222Z services/integration test:  [32m✓[39m src/domain/follow-up.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:38.1394166Z services/integration test:  [32m✓[39m src/domain/tcm-rule-pack-cosign.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:38.3014169Z services/integration test:  [32m✓[39m src/adapters/scribe/openai-compatible-note-draft-generator.empty.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:38.4234671Z services/integration test:  [32m✓[39m src/adapters/provider/provider-outbound-policy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-10-12T16:40:38.5765244Z services/integration test:  [32m✓[39m src/domain/drug-dose.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-10-12T16:40:38.6890537Z services/integration test:  [32m✓[39m src/domain/clinical-scribe-capture.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:38.8008483Z services/integration test:  [32m✓[39m src/adapters/construction/unconfigured-billing-provider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:39.3222512Z services/integration test:  [32m✓[39m src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+2026-10-12T16:40:39.4343632Z services/integration test:  [32m✓[39m src/domain/authorization-workspace-shell.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:39.5977492Z services/integration test:  [32m✓[39m src/domain/prescription-copied-from.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:39.7399092Z services/integration test:  [32m✓[39m src/testing/aci0241-knowledge-receipt-coverage.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:39.8551926Z services/integration test:  [32m✓[39m src/domain/dispense-leaflet.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:39.9649876Z services/integration test:  [2m[90m↓[39m[22m src/testing/live/oidc-production-verified.live.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+2026-10-12T16:40:40.4869136Z services/integration test:  [32m✓[39m src/domain/diagnosis-catalog-admission.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+2026-10-12T16:40:40.6022336Z services/integration test:  [32m✓[39m src/domain/staff-session-cookie.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:40.7584210Z services/integration test:  [32m✓[39m src/domain/appointment.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-10-12T16:40:40.8651007Z services/integration test:  [32m✓[39m src/domain/workspace-role.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:40.9821800Z services/integration test:  [32m✓[39m src/domain/knowledge-tcm-ingestion.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:41.1290209Z services/integration test:  [32m✓[39m src/adapters/erpnext/erpnext-rest-site-fetch.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 22[2mms[22m[39m
+2026-10-12T16:40:41.2449539Z services/integration test:  [32m✓[39m src/database/inventory-reminder-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:41.3619084Z services/integration test:  [32m✓[39m src/database/today-task-board-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:41.4736510Z services/integration test:  [32m✓[39m src/domain/r8-synthetic-coverage.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:41.5900005Z services/integration test:  [32m✓[39m src/database/appointment-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:41.7067313Z services/integration test:  [32m✓[39m src/database/follow-up-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:41.8175222Z services/integration test:  [32m✓[39m src/adapters/construction/fixed-principal-resolver.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:41.9701227Z services/integration test:  [32m✓[39m src/config.development-write.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-10-12T16:40:42.0813572Z services/integration test:  [32m✓[39m src/testing/production-dex-template.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:42.1941692Z services/integration test:  [32m✓[39m src/domain/sensitive-log-redaction.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:42.3569210Z services/integration test:  [32m✓[39m src/today-board-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:42.4731233Z services/integration test:  [32m✓[39m src/database/clinical-access-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:42.5886339Z services/integration test:  [32m✓[39m src/adapters/construction/mapped-clinic-profile-read-port.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:40:42.7783408Z services/integration test:  [32m✓[39m src/database/stage-tcm-knowledge.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:42.9519621Z services/integration test:  [32m✓[39m src/adapters/safety/local-safety-rule-pack-provider.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-10-12T16:40:43.0642981Z services/integration test:  [32m✓[39m src/patient-confirmation-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+2026-10-12T16:40:43.2117245Z services/integration test:  [32m✓[39m src/adapters/construction/unconfigured-clinic-ops-device-provider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:43.3569635Z services/integration test:  [32m✓[39m src/adapters/construction/unconfigured-today-task-board-provider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:40:43.4713686Z services/integration test:  [32m✓[39m src/adapters/asr/wav-audio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:40:43.5772695Z services/integration test:  [32m✓[39m src/domain/doctor-workspace.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+2026-10-12T16:40:43.5880834Z services/integration test: [2m Test Files [22m [1m[32m242 passed[39m[22m[2m | [22m[33m22 skipped[39m[90m (264)[39m
+2026-10-12T16:40:43.5901573Z services/integration test: [2m      Tests [22m [1m[32m2067 passed[39m[22m[2m | [22m[33m136 skipped[39m[90m (2203)[39m
+2026-10-12T16:40:43.5917921Z services/integration test: [2m   Start at [22m 16:38:57
+2026-10-12T16:40:43.5920521Z services/integration test: [2m   Duration [22m 106.28s[2m (transform 4.44s, setup 0ms, import 32.37s, tests 47.18s, environment 19ms)[22m
+2026-10-12T16:40:43.6571538Z services/integration test: Done
+2026-10-12T16:40:43.6576337Z apps/doctor-web test$ vitest run
+2026-10-12T16:40:43.9169101Z apps/doctor-web test: [1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/home/runner/work/AI-Clinic-OS/AI-Clinic-OS/apps/doctor-web[39m
+2026-10-12T16:40:53.3119165Z apps/doctor-web test:  [32m✓[39m src/AppPrescriptionPanel.test.tsx [2m([22m[2m32 tests[22m[2m)[22m[33m 7384[2mms[22m[39m
+2026-10-12T16:40:53.3169063Z apps/doctor-web test:      [33m[2m✓[22m[39m shows draft copy and keeps save distinct from sign [33m 364[2mms[22m[39m
+2026-10-12T16:40:53.3189453Z apps/doctor-web test:      [33m[2m✓[22m[39m keeps save as a draft write and only signs after the explicit button [33m 840[2mms[22m[39m
+2026-10-12T16:40:53.3207612Z apps/doctor-web test:      [33m[2m✓[22m[39m searches the clinic catalog in Chinese and never types an English drug code [33m 494[2mms[22m[39m
+2026-10-12T16:40:53.3258658Z apps/doctor-web test:      [33m[2m✓[22m[39m clears treatment fields when the selected catalog item changes [33m 515[2mms[22m[39m
+2026-10-12T16:40:53.3288458Z apps/doctor-web test:      [33m[2m✓[22m[39m fills catalog units without copying strength into the patient dose [33m 505[2mms[22m[39m
+2026-10-12T16:40:53.3290012Z apps/doctor-web test:      [33m[2m✓[22m[39m moves catalog highlight with arrow keys and selects only the active option on Enter [33m 478[2mms[22m[39m
+2026-10-12T16:40:53.3328378Z apps/doctor-web test:      [33m[2m✓[22m[39m does not select a catalog item while IME is composing [33m 391[2mms[22m[39m
+2026-10-12T16:40:53.3329836Z apps/doctor-web test:      [33m[2m✓[22m[39m does not sign or invent a drug when Enter is pressed with no catalog matches [33m 347[2mms[22m[39m
+2026-10-12T16:40:53.3331234Z apps/doctor-web test:      [33m[2m✓[22m[39m ignores a stale catalog response after the query has changed [33m 773[2mms[22m[39m
+2026-10-12T16:40:53.3332592Z apps/doctor-web test:      [33m[2m✓[22m[39m ignores a stale catalog response after the query is cleared [33m 400[2mms[22m[39m
+2026-10-12T16:40:59.2336185Z apps/doctor-web test:  [32m✓[39m src/App.test.tsx [2m([22m[2m41 tests[22m[2m)[22m[33m 12167[2mms[22m[39m
+2026-10-12T16:40:59.2338118Z apps/doctor-web test:      [33m[2m✓[22m[39m shows readiness only after the clinical platform probe succeeds [33m 398[2mms[22m[39m
+2026-10-12T16:40:59.2339953Z apps/doctor-web test:      [33m[2m✓[22m[39m requires a human click before starting an existing patient encounter [33m 406[2mms[22m[39m
+2026-10-12T16:40:59.2341866Z apps/doctor-web test:      [33m[2m✓[22m[39m creates a minimal patient and direct encounter when no match exists [33m 441[2mms[22m[39m
+2026-10-12T16:40:59.2343929Z apps/doctor-web test:      [33m[2m✓[22m[39m renders the confirmed workspace safety information, scoped history, and only supported task states [33m 635[2mms[22m[39m
+2026-10-12T16:40:59.2345661Z apps/doctor-web test:      [33m[2m✓[22m[39m allows a doctor to confirm an encounter condition and refreshes diagnosis state [33m 431[2mms[22m[39m
+2026-10-12T16:40:59.2347550Z apps/doctor-web test:      [33m[2m✓[22m[39m shows no-history and workspace error states without retaining patient details [33m 307[2mms[22m[39m
+2026-10-12T16:40:59.2349889Z apps/doctor-web test:      [33m[2m✓[22m[39m clears stale workspace data when the active encounter changes before an earlier read resolves [33m 304[2mms[22m[39m
+2026-10-12T16:40:59.2368437Z apps/doctor-web test:      [33m[2m✓[22m[39m lets a clinician save a manual note draft only after a human-confirmed encounter [33m 590[2mms[22m[39m
+2026-10-12T16:40:59.2377804Z apps/doctor-web test:      [33m[2m✓[22m[39m does not post note-confirm until the doctor explicitly confirms a saved draft [33m 593[2mms[22m[39m
+2026-10-12T16:40:59.2379526Z apps/doctor-web test:      [33m[2m✓[22m[39m loads a signed prescription without posting a new sign request [33m 393[2mms[22m[39m
+2026-10-12T16:40:59.2381159Z apps/doctor-web test:      [33m[2m✓[22m[39m restores paid billing and posted dispense facts in separate encounter task rows [33m 563[2mms[22m[39m
+2026-10-12T16:40:59.2383085Z apps/doctor-web test:      [33m[2m✓[22m[39m allows a doctor to expand the billing panel, create a charge, post and record full cash payment, and complete the encounter [33m 1135[2mms[22m[39m
+2026-10-12T16:40:59.2385006Z apps/doctor-web test:      [33m[2m✓[22m[39m surfaces completion blockers, opens billing immediately, and does not skip missing contracts [33m 586[2mms[22m[39m
+2026-10-12T16:40:59.2394816Z apps/doctor-web test:      [33m[2m✓[22m[39m uses a single AI charting card and does not expose synthetic generation in the daily workspace [33m 345[2mms[22m[39m
+2026-10-12T16:40:59.2396600Z apps/doctor-web test:      [33m[2m✓[22m[39m opens the existing encounter from the today table instead of Quick Visit [33m 464[2mms[22m[39m
+2026-10-12T16:40:59.2398763Z apps/doctor-web test:      [33m[2m✓[22m[39m binds V4 visit chrome to real facts instead of decorative demo content [33m 407[2mms[22m[39m
+2026-10-12T16:40:59.2418695Z apps/doctor-web test:      [33m[2m✓[22m[39m automatically triggers prescription safety evaluation when safety facts are confirmed after draft is loaded [33m 336[2mms[22m[39m
+2026-10-12T16:40:59.2435551Z apps/doctor-web test:      [33m[2m✓[22m[39m automatically triggers prescription safety evaluation when safety facts are confirmed first and draft loads after [33m 337[2mms[22m[39m
+2026-10-12T16:41:04.4989833Z apps/doctor-web test:  [32m✓[39m src/RemoteClinicalScribeCard.test.tsx [2m([22m[2m27 tests[22m[2m)[22m[33m 4197[2mms[22m[39m
+2026-10-12T16:41:04.4993172Z apps/doctor-web test:      [33m[2m✓[22m[39m decodes the QR actually rendered by the connection dialog to this site's exact capture URL [33m 311[2mms[22m[39m
+2026-10-12T16:41:04.4995006Z apps/doctor-web test:      [33m[2m✓[22m[39m clears only an old command timeout when fresh READY and closed session converge [33m 1009[2mms[22m[39m
+2026-10-12T16:41:04.4996468Z apps/doctor-web test:      [33m[2m✓[22m[39m keeps audit failures visible despite a healthy phone [33m 1048[2mms[22m[39m
+2026-10-12T16:41:04.4998009Z apps/doctor-web test:    [33m[2m✓[22m[39m ACI0360 preserves history and permits continuing before adoption [33m 1065[2mms[22m[39m
+2026-10-12T16:41:06.0244266Z apps/doctor-web test:  [32m✓[39m src/workspace/MedicationCandidatesPanel.test.tsx [2m([22m[2m16 tests[22m[2m)[22m[33m 499[2mms[22m[39m
+2026-10-12T16:41:08.6269803Z apps/doctor-web test:  [32m✓[39m src/pages/DrugCatalogPage.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 1664[2mms[22m[39m
+2026-10-12T16:41:08.6308047Z apps/doctor-web test:      [33m[2m✓[22m[39m can reach older receiving drafts beyond the first twenty records [33m 465[2mms[22m[39m
+2026-10-12T16:41:09.5929154Z apps/doctor-web test:  [32m✓[39m src/api/clinic-api.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+2026-10-12T16:41:11.4265346Z apps/doctor-web test:  [32m✓[39m src/AppBillingPanel.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 895[2mms[22m[39m
+2026-10-12T16:41:12.8862420Z apps/doctor-web test:  [32m✓[39m src/workspace/KnowledgeReviewPanel.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 534[2mms[22m[39m
+2026-10-12T16:41:14.5095232Z apps/doctor-web test:  [32m✓[39m src/workspace/PlatformClinicDirectoryPanel.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 674[2mms[22m[39m
+2026-10-12T16:41:15.8749348Z apps/doctor-web test:  [32m✓[39m src/workspace/ClinicFormulaAuthoringPanel.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 380[2mms[22m[39m
+2026-10-12T16:41:17.7740622Z apps/doctor-web test:  [32m✓[39m src/workspace/EncounterDiagnosisPanel.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 945[2mms[22m[39m
+2026-10-12T16:41:17.7745163Z apps/doctor-web test:      [33m[2m✓[22m[39m does not confirm on choice; explicit signature carries exact selection and unknown retry keeps it [33m 344[2mms[22m[39m
+2026-10-12T16:41:19.6716646Z apps/doctor-web test:  [32m✓[39m src/auth/StaffAuthShell.test.tsx [2m([22m[2m14 tests[22m[2m)[22m[33m 790[2mms[22m[39m
+2026-10-12T16:41:23.3399454Z apps/doctor-web test:  [32m✓[39m src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[33m 2599[2mms[22m[39m
+2026-10-12T16:41:23.3403840Z apps/doctor-web test:      [33m[2m✓[22m[39m fills the actual whitespace-only Subjective editor and saves only an unconfirmed draft [33m 469[2mms[22m[39m
+2026-10-12T16:41:23.3405858Z apps/doctor-web test:      [33m[2m✓[22m[39m does not report adoption while the note is still restoring and allows retry once ready [33m 305[2mms[22m[39m
+2026-10-12T16:41:23.3407823Z apps/doctor-web test:      [33m[2m✓[22m[39m ignores an old adoption save after switching encounters and resets the card acknowledgement [33m 312[2mms[22m[39m
+2026-10-12T16:41:24.9039347Z apps/doctor-web test:  [32m✓[39m src/workspace/PaperContinuityPanel.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 546[2mms[22m[39m
+2026-10-12T16:41:26.1491908Z apps/doctor-web test:  [32m✓[39m src/a11y-layout.test.tsx [2m([22m[2m12 tests[22m[2m)[22m[32m 257[2mms[22m[39m
+2026-10-12T16:41:27.7216633Z apps/doctor-web test:  [32m✓[39m src/RemoteClinicalScribeCard.field-flow.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 609[2mms[22m[39m
+2026-10-12T16:41:29.0957899Z apps/doctor-web test:  [32m✓[39m src/AppPlatformProviderSecretsPanel.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 473[2mms[22m[39m
+2026-10-12T16:41:30.4292592Z apps/doctor-web test:  [32m✓[39m src/clinical-note/EncounterNoteCorrectionPanel.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 421[2mms[22m[39m
+2026-10-12T16:41:31.8058848Z apps/doctor-web test:  [32m✓[39m src/workspace/DoctorTodayHome.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 367[2mms[22m[39m
+2026-10-12T16:41:33.2194566Z apps/doctor-web test:  [32m✓[39m src/App.session-restore.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 384[2mms[22m[39m
+2026-10-12T16:41:33.2198629Z apps/doctor-web test:      [33m[2m✓[22m[39m restores a single today-board Encounter without creating another [33m 335[2mms[22m[39m
+2026-10-12T16:41:34.4210541Z apps/doctor-web test:  [32m✓[39m src/workspace/KnowledgeRetrievalPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 221[2mms[22m[39m
+2026-10-12T16:41:35.5372683Z apps/doctor-web test:  [32m✓[39m src/display/FontScaleControl.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 198[2mms[22m[39m
+2026-10-12T16:41:36.7158748Z apps/doctor-web test:  [32m✓[39m src/workspace/VisiblePrescriptionDraftTable.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 200[2mms[22m[39m
+2026-10-12T16:41:38.1399971Z apps/doctor-web test:  [32m✓[39m src/workspace/today-board-visit-headers.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 489[2mms[22m[39m
+2026-10-12T16:41:39.0258066Z apps/doctor-web test:  [32m✓[39m src/api/encounter-draft-write-gate.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:41:40.2569491Z apps/doctor-web test:  [32m✓[39m src/workspace/CrossPanelDraftLock.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 292[2mms[22m[39m
+2026-10-12T16:41:41.4978602Z apps/doctor-web test:  [32m✓[39m src/FollowUpPanel.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 294[2mms[22m[39m
+2026-10-12T16:41:43.0839842Z apps/doctor-web test:  [32m✓[39m src/workspace/MedicalPrescriptionPad.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 666[2mms[22m[39m
+2026-10-12T16:41:43.0868630Z apps/doctor-web test:      [33m[2m✓[22m[39m uses the authorized catalog search terms and requires clinician-entered usage before Enter adds a line [33m 557[2mms[22m[39m
+2026-10-12T16:41:45.4897021Z apps/doctor-web test:  [32m✓[39m src/workspace/FormalDiagnosisCatalogPicker.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 1440[2mms[22m[39m
+2026-10-12T16:41:45.4899247Z apps/doctor-web test:    [33m[2m✓[22m[39m clears the selected row when its server validity window expires [33m 1218[2mms[22m[39m
+2026-10-12T16:41:46.4837732Z apps/doctor-web test:  [32m✓[39m src/workspace/VisitSafetyCheckPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+2026-10-12T16:41:47.3710810Z apps/doctor-web test:  [32m✓[39m src/api/diagnosis-catalog-api.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-10-12T16:41:48.5251933Z apps/doctor-web test:  [32m✓[39m src/AppointmentBookingDialog.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 247[2mms[22m[39m
+2026-10-12T16:41:49.9693506Z apps/doctor-web test: [90mstdout[2m | src/ClinicalScribeCapturePage.test.tsx[2m > [22m[2mR1 microphone lifecycle: delayed reconnect must not stop the stream after START becomes active
+2026-10-12T16:41:49.9718661Z apps/doctor-web test: [22m[39mINDEPENDENT_RECONNECT_RACE { starts: [33m1[39m, oldTrackStops: [33m0[39m }
+2026-10-12T16:41:49.9895182Z apps/doctor-web test: [90mstdout[2m | src/ClinicalScribeCapturePage.test.tsx[2m > [22m[2mR1 microphone lifecycle: late microphone permission after unmount releases its new stream
+2026-10-12T16:41:49.9915556Z apps/doctor-web test: [22m[39mINDEPENDENT_UNMOUNT_LATE_STREAM { trackStops: [33m1[39m }
+2026-10-12T16:41:50.0374419Z apps/doctor-web test:  [32m✓[39m src/clinical-scribe/qr-code-svg.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 572[2mms[22m[39m
+2026-10-12T16:41:51.2316706Z apps/doctor-web test:  [32m✓[39m src/RemoteClinicalScribeCard.transcript-preview.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 269[2mms[22m[39m
+2026-10-12T16:41:52.0109369Z apps/doctor-web test: [90mstdout[2m | src/ClinicalScribeCapturePage.test.tsx[2m > [22m[2mR1 microphone lifecycle: late permission rejection must not hide active recording
+2026-10-12T16:41:52.0148526Z apps/doctor-web test: [22m[39mINDEPENDENT_RECONNECT_RACE { starts: [33m1[39m, oldTrackStops: [33m0[39m }
+2026-10-12T16:41:52.0339307Z apps/doctor-web test: [90mstdout[2m | src/ClinicalScribeCapturePage.test.tsx[2m > [22m[2mR1 microphone lifecycle: overlapping microphone acquisitions are single flight
+2026-10-12T16:41:52.0358290Z apps/doctor-web test: [22m[39mINDEPENDENT_MIC_CONCURRENT_REQUESTS { calls: [33m1[39m }
+2026-10-12T16:41:52.4351963Z apps/doctor-web test:  [32m✓[39m src/workspace/SyntheticAiDraftTool.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 270[2mms[22m[39m
+2026-10-12T16:41:53.5595780Z apps/doctor-web test:  [32m✓[39m src/useFocusTrap.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+2026-10-12T16:41:54.7092866Z apps/doctor-web test:  [32m✓[39m src/AppointmentQueuePanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 235[2mms[22m[39m
+2026-10-12T16:41:55.1416996Z apps/doctor-web test:  [32m✓[39m src/ClinicalScribeCapturePage.test.tsx [2m([22m[2m40 tests[22m[2m)[22m[33m 60309[2mms[22m[39m
+2026-10-12T16:41:55.1477241Z apps/doctor-web test:      [33m[2m✓[22m[39m 2. 接收 START 命令后进入录音状态 [33m 1017[2mms[22m[39m
+2026-10-12T16:41:55.1496890Z apps/doctor-web test:      [33m[2m✓[22m[39m 3. 接收 PAUSE 命令后进入已暂停状态 [33m 2020[2mms[22m[39m
+2026-10-12T16:41:55.1508416Z apps/doctor-web test:      [33m[2m✓[22m[39m 4. 接收 STOP 命令 → 上传分片 + finalize → 显示完成提示 [33m 2020[2mms[22m[39m
+2026-10-12T16:41:55.1528522Z apps/doctor-web test:      [33m[2m✓[22m[39m 5. 接收 WITHDRAW_CONSENT → 同意撤回提示，不上传音频 [33m 2017[2mms[22m[39m
+2026-10-12T16:41:55.1540528Z apps/doctor-web test:      [33m[2m✓[22m[39m 6. 录音中页面隐藏 → state 变为 interrupted [33m 1016[2mms[22m[39m
+2026-10-12T16:41:55.1542048Z apps/doctor-web test:      [33m[2m✓[22m[39m 8. 电脑端切换患者时触发换人 Toast 并无缝漫游切换卡片 [33m 1007[2mms[22m[39m
+2026-10-12T16:41:55.1543451Z apps/doctor-web test:    [33m[2m✓[22m[39m ACI0311: switching encounter with the same masked label stops old recording [33m 1015[2mms[22m[39m
+2026-10-12T16:41:55.1545098Z apps/doctor-web test:    [33m[2m✓[22m[39m waits for deferred old recorder stop and discards its bytes before new START [33m 2023[2mms[22m[39m
+2026-10-12T16:41:55.1546672Z apps/doctor-web test:    [33m[2m✓[22m[39m discards conversion completing after a same-label encounter switch [33m 2014[2mms[22m[39m
+2026-10-12T16:41:55.1548598Z apps/doctor-web test:    [33m[2m✓[22m[39m an in-flight upload retains old identity and cannot advance the next session counters [33m 2020[2mms[22m[39m
+2026-10-12T16:41:55.1551838Z apps/doctor-web test:    [33m[2m✓[22m[39m late finalization cannot reset or overwrite a new patient's recording [33m 2021[2mms[22m[39m
+2026-10-12T16:41:55.1553622Z apps/doctor-web test:    [33m[2m✓[22m[39m does not replace a live microphone stream through reconnect while capture is still active [33m 1015[2mms[22m[39m
+2026-10-12T16:41:55.1555360Z apps/doctor-web test:    [33m[2m✓[22m[39m clearing the binding discards recording and never runs a stale START [33m 1025[2mms[22m[39m
+2026-10-12T16:41:55.1556973Z apps/doctor-web test:    [33m[2m✓[22m[39m label correction in the same encounter does not stop or restart recording [33m 1015[2mms[22m[39m
+2026-10-12T16:41:55.1559314Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 STOP acknowledges actual stop while conversion is pending, never finalizes early [33m 1030[2mms[22m[39m
+2026-10-12T16:41:55.1560989Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 STOP acknowledgement does not wait for the tail upload response [33m 1035[2mms[22m[39m
+2026-10-12T16:41:55.1562647Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 STOP overtakes a PAUSE waiting for conversion without losing the prior tail [33m 2023[2mms[22m[39m
+2026-10-12T16:41:55.1564314Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 empty recorder output remains visible and never requests AI finalization [33m 1045[2mms[22m[39m
+2026-10-12T16:41:55.1566004Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 STOP waits for the physical stop event and drains a superseded PAUSE tail [33m 2090[2mms[22m[39m
+2026-10-12T16:41:55.1567884Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 conversion failure after physical STOP is visible and cannot finalize [33m 2033[2mms[22m[39m
+2026-10-12T16:41:55.1569335Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 upload failure after physical STOP is visible and cannot finalize [33m 2023[2mms[22m[39m
+2026-10-12T16:41:55.1570651Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 successful earlier chunk does not hide a failed resumed tail [33m 3051[2mms[22m[39m
+2026-10-12T16:41:55.1571928Z apps/doctor-web test:    [33m[2m✓[22m[39m W11 rejected STOP acknowledgement never finalizes an uploaded tail [33m 1024[2mms[22m[39m
+2026-10-12T16:41:55.1573482Z apps/doctor-web test:      [33m[2m✓[22m[39m heartbeats and docks on open without microphone permission or another scan [33m 1026[2mms[22m[39m
+2026-10-12T16:41:55.1575028Z apps/doctor-web test:      [33m[2m✓[22m[39m never acknowledges recording from presence alone without a microphone [33m 1018[2mms[22m[39m
+2026-10-12T16:41:55.1576691Z apps/doctor-web test:    [33m[2m✓[22m[39m ACI0359 starts the next segment in the same encounter after finalize without an empty heartbeat [33m 3030[2mms[22m[39m
+2026-10-12T16:41:55.1578612Z apps/doctor-web test:    [33m[2m✓[22m[39m ACI0359 heartbeat echoes do not count the same recording interval twice [33m 3012[2mms[22m[39m
+2026-10-12T16:41:55.1580458Z apps/doctor-web test:    [33m[2m✓[22m[39m ACI0360 hidden page acknowledges interruption after the START command has already cleared [33m 3027[2mms[22m[39m
+2026-10-12T16:41:55.1582285Z apps/doctor-web test:    [33m[2m✓[22m[39m ACI0360 finalization failure preserves the server processing phase instead of acknowledging FAILED [33m 3117[2mms[22m[39m
+2026-10-12T16:41:55.1584337Z apps/doctor-web test:    [33m[2m✓[22m[39m ACI0360 withdrawal freezes already reported duration and discards audio even when capture is interrupted [33m 2029[2mms[22m[39m
+2026-10-12T16:41:55.1586128Z apps/doctor-web test:    [33m[2m✓[22m[39m R1 microphone lifecycle: delayed reconnect must not stop the stream after START becomes active [33m 2020[2mms[22m[39m
+2026-10-12T16:41:55.1587822Z apps/doctor-web test:    [33m[2m✓[22m[39m R1 microphone lifecycle: late permission rejection must not hide active recording [33m 2028[2mms[22m[39m
+2026-10-12T16:41:55.1628416Z apps/doctor-web test:    [33m[2m✓[22m[39m R1 microphone compatibility: initial permission can finish after idle Encounter binding changes [33m 1013[2mms[22m[39m
+2026-10-12T16:41:55.1630675Z apps/doctor-web test:    [33m[2m✓[22m[39m R1 microphone compatibility: an idle replacement ignores the former track ended event [33m 1023[2mms[22m[39m
+2026-10-12T16:41:55.1648822Z apps/doctor-web test:    [33m[2m✓[22m[39m R1 microphone compatibility: double click keeps the first acquisition and a later idle reconnect can proceed [33m 1030[2mms[22m[39m
+2026-10-12T16:41:56.4719194Z apps/doctor-web test:  [32m✓[39m src/AppDrugErpMappingPanel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 625[2mms[22m[39m
+2026-10-12T16:41:56.4748467Z apps/doctor-web test:      [33m[2m✓[22m[39m requires an explicit human confirmation before writing a mapping [33m 623[2mms[22m[39m
+2026-10-12T16:41:56.5389202Z apps/doctor-web test:  [32m✓[39m src/workspace/ui-helpers.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:41:57.7989246Z apps/doctor-web test:  [32m✓[39m src/auth/oidc-client.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+2026-10-12T16:41:58.2652701Z apps/doctor-web test:  [32m✓[39m src/workspace/NurseVitalsPanel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 315[2mms[22m[39m
+2026-10-12T16:41:58.2669215Z apps/doctor-web test:      [33m[2m✓[22m[39m records a temperature through the existing encounter vital-signs contract [33m 313[2mms[22m[39m
+2026-10-12T16:41:59.1509054Z apps/doctor-web test:  [32m✓[39m src/workspace/visit-v4-status.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:41:59.6986492Z apps/doctor-web test:  [32m✓[39m src/workspace/visit-workspace.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:42:00.5508387Z apps/doctor-web test:  [32m✓[39m src/workspace/DispenseVerificationWriteGate.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:42:01.4099194Z apps/doctor-web test:  [32m✓[39m src/workspace/DoctorWorkspaceView.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 262[2mms[22m[39m
+2026-10-12T16:42:02.0209729Z apps/doctor-web test:  [32m✓[39m src/clinical-note/clinic-note-api.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+2026-10-12T16:42:02.8784211Z apps/doctor-web test:  [32m✓[39m src/workspace/KnowledgeSourcesPanel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+2026-10-12T16:42:03.6857840Z apps/doctor-web test:  [32m✓[39m src/workspace/NurseWorkspaceView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 224[2mms[22m[39m
+2026-10-12T16:42:04.2819088Z apps/doctor-web test:  [32m✓[39m src/clinical-scribe/working-note-facts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:42:04.9970303Z apps/doctor-web test:  [32m✓[39m src/workspace/prescription-reuse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:42:05.7029761Z apps/doctor-web test:  [32m✓[39m src/pages/drug-import-document-ocr.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+2026-10-12T16:42:06.3625482Z apps/doctor-web test:  [32m✓[39m src/workspace/prescription-print-window.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+2026-10-12T16:42:07.2185830Z apps/doctor-web test:  [32m✓[39m src/workspace/visit-fact-copy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:42:08.3894209Z apps/doctor-web test:  [32m✓[39m src/pages/drug-import-spreadsheet.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 668[2mms[22m[39m
+2026-10-12T16:42:08.3919209Z apps/doctor-web test:      [33m[2m✓[22m[39m rejects oversized sheet ranges before expanding cells [33m 636[2mms[22m[39m
+2026-10-12T16:42:08.7419240Z apps/doctor-web test:  [32m✓[39m src/workspace/BillingShellPage.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 205[2mms[22m[39m
+2026-10-12T16:42:09.7463414Z apps/doctor-web test:  [32m✓[39m src/workspace/visible-prescription-draft.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:42:10.3698779Z apps/doctor-web test:  [32m✓[39m src/workspace/VisitHistoryCompanionCard.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 222[2mms[22m[39m
+2026-10-12T16:42:11.0914108Z apps/doctor-web test:  [32m✓[39m src/workspace/visit-safety-tone.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-10-12T16:42:12.0489453Z apps/doctor-web test:  [32m✓[39m src/pages/QuickVisit.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 234[2mms[22m[39m
+2026-10-12T16:42:12.8139127Z apps/doctor-web test:  [32m✓[39m src/workspace/PlatformAdminWorkspaceView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 272[2mms[22m[39m
+2026-10-12T16:42:13.4702170Z apps/doctor-web test:  [32m✓[39m src/workspace/clinic-medical-profile.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:42:14.2729067Z apps/doctor-web test:  [32m✓[39m src/workspace/in-progress-encounter.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:42:14.7946234Z apps/doctor-web test:  [32m✓[39m src/workspace/candidate-apply-gate.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-10-12T16:42:15.8003154Z apps/doctor-web test: [90mstdout[2m | src/ClinicalScribeCapturePage.connection.test.tsx[2m > [22m[2mRED: a stalled heartbeat must age standby into a disconnected state without further responses
+2026-10-12T16:42:15.8028374Z apps/doctor-web test: [22m[39mSYNTHETIC_STALLED_HEARTBEAT calls=5 standby_visible=false
+2026-10-12T16:42:15.8048608Z apps/doctor-web test:  [32m✓[39m src/ClinicalScribeCapturePage.connection.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 136[2mms[22m[39m
+2026-10-12T16:42:16.4275536Z apps/doctor-web test:  [32m✓[39m src/AppScribeRuntimePanel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 222[2mms[22m[39m
+2026-10-12T16:42:17.3259775Z apps/doctor-web test:  [32m✓[39m src/workspace/prescription-usage-copy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:42:17.7899317Z apps/doctor-web test:  [32m✓[39m src/clinical-scribe/browser-pcm-wav.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-10-12T16:42:18.6904332Z apps/doctor-web test:  [32m✓[39m src/workspace/local-role-switcher.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-10-12T16:42:19.0104257Z apps/doctor-web test:  [32m✓[39m src/workspace/workspace-model.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+2026-10-12T16:42:19.0162583Z apps/doctor-web test: [2m Test Files [22m [1m[32m70 passed[39m[22m[90m (70)[39m
+2026-10-12T16:42:19.0178483Z apps/doctor-web test: [2m      Tests [22m [1m[32m500 passed[39m[22m[90m (500)[39m
+2026-10-12T16:42:19.0179294Z apps/doctor-web test: [2m   Start at [22m 16:40:43
+2026-10-12T16:42:19.0194650Z apps/doctor-web test: [2m   Duration [22m 95.09s[2m (transform 3.21s, setup 11.12s, import 6.31s, tests 105.40s, environment 56.48s)[22m
+2026-10-12T16:42:19.0687794Z apps/doctor-web test: Done
+2026-10-12T16:42:19.4548113Z $ corepack pnpm -r --if-present run build
+2026-10-12T16:42:19.8387917Z Scope: 5 of 6 workspace projects
+2026-10-12T16:42:19.8411595Z services/integration build$ node -e "fs.rmSync('dist', { recursive: true, force: true })" && tsc -p tsconfig.json
+2026-10-12T16:42:29.5428538Z services/integration build: Done
+2026-10-12T16:42:29.5435541Z apps/doctor-web build$ tsc --noEmit && vite build
+2026-10-12T16:42:39.4636784Z apps/doctor-web build: [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+2026-10-12T16:42:39.4638838Z apps/doctor-web build:   - import "./drug-import-ocr-assets" without a file extension (vite.config.ts:3:37). Add the file extension
+2026-10-12T16:42:39.4640237Z apps/doctor-web build: Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+2026-10-12T16:42:39.4761570Z apps/doctor-web build: [36mvite v8.2.1 [32mbuilding client environment for production...[36m[39m
+2026-10-12T16:42:39.4837258Z apps/doctor-web build: [2K
+2026-10-12T16:42:39.7098558Z apps/doctor-web build: transforming...✓ 160 modules transformed.
+2026-10-12T16:42:39.8052483Z apps/doctor-web build: rendering chunks...
+2026-10-12T16:42:39.9698284Z apps/doctor-web build: computing gzip size...
+2026-10-12T16:42:39.9868619Z apps/doctor-web build: dist/index.html                                       0.45 kB │ gzip:   0.29 kB
+2026-10-12T16:42:39.9876231Z apps/doctor-web build: dist/assets/worker.min-32WLk7pY.js                  111.30 kB
+2026-10-12T16:42:39.9878975Z apps/doctor-web build: dist/assets/pdf.worker.min-CjEcRF4W.mjs           1,264.34 kB
+2026-10-12T16:42:39.9879745Z apps/doctor-web build: dist/drug-import-ocr/v1/chi_sim.traineddata.gz    1,718.76 kB
+2026-10-12T16:42:39.9880475Z apps/doctor-web build: dist/drug-import-ocr/v1/eng.traineddata.gz        2,952.87 kB
+2026-10-12T16:42:39.9881244Z apps/doctor-web build: dist/assets/tesseract-core-lstm.wasm-DhgzXyTR.js  3,896.48 kB
+2026-10-12T16:42:39.9882218Z apps/doctor-web build: dist/assets/index-C9oq7CR3.css                      200.22 kB │ gzip:  29.51 kB
+2026-10-12T16:42:39.9883170Z apps/doctor-web build: dist/assets/src-DkWz2LRr.js                          17.23 kB │ gzip:   7.30 kB
+2026-10-12T16:42:39.9884156Z apps/doctor-web build: dist/assets/pdf-DKuyTmbD.js                         430.88 kB │ gzip: 129.36 kB
+2026-10-12T16:42:39.9885186Z apps/doctor-web build: dist/assets/index-ebMj4FcG.js                     1,058.51 kB │ gzip: 329.52 kB
+2026-10-12T16:42:39.9886098Z apps/doctor-web build: [33m[plugin builtin:vite-reporter] 
+2026-10-12T16:42:39.9886870Z apps/doctor-web build: (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-10-12T16:42:39.9887934Z apps/doctor-web build: - Using dynamic import() to code-split the application
+2026-10-12T16:42:39.9889535Z apps/doctor-web build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+2026-10-12T16:42:39.9890884Z apps/doctor-web build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-10-12T16:42:39.9891933Z apps/doctor-web build: [32m✓ built in 510ms[39m
+2026-10-12T16:42:40.0026250Z apps/doctor-web build: Done
+2026-10-12T16:42:40.0387695Z ##[group]Run rm -f -- "$RUNNER_TEMP/aci0381-catalog.xlsx"
+2026-10-12T16:42:40.0388060Z [36;1mrm -f -- "$RUNNER_TEMP/aci0381-catalog.xlsx"[0m
+2026-10-12T16:42:40.0442868Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:42:40.0443099Z ##[endgroup]
+2026-10-12T16:42:40.0592205Z Post job cleanup.
+2026-10-12T16:42:40.1618268Z (node:7733) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-12T16:42:40.1619242Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-12T16:42:40.1741327Z Post job cleanup.
+2026-10-12T16:42:40.2508006Z [command]/usr/bin/git version
+2026-10-12T16:42:40.2578242Z git version 2.55.0
+2026-10-12T16:42:40.2630516Z Temporarily overriding HOME='/home/runner/work/_temp/ec9fc8c4-98cd-4913-887f-4e3df7d8bc95' before making global git config changes
+2026-10-12T16:42:40.2656223Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-12T16:42:40.2668158Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AI-Clinic-OS/AI-Clinic-OS
+2026-10-12T16:42:40.2695324Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-12T16:42:40.2736828Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-12T16:42:40.2948621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-12T16:42:40.2973723Z http.https://github.com/.extraheader
+2026-10-12T16:42:40.2980230Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-10-12T16:42:40.3011872Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-12T16:42:40.3222396Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-12T16:42:40.3251627Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-12T16:42:40.3563309Z Print service container logs: e5566fb4c3fd47e08bc888971d66ebcc_postgres16_c5420c
+2026-10-12T16:42:40.3567328Z ##[command]/usr/bin/docker logs --details 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:42:40.3689421Z  ********************************************************************************
+2026-10-12T16:42:40.3692137Z  WARNING: POSTGRES_HOST_AUTH_METHOD has been set to "trust". This will allow
+2026-10-12T16:42:40.3692834Z  The files belonging to this database system will be owned by user "postgres".
+2026-10-12T16:42:40.3694180Z           anyone with access to the Postgres port to access your database without
+2026-10-12T16:42:40.3694723Z  This user must also own the server process.
+2026-10-12T16:42:40.3695950Z           a password, even if POSTGRES_PASSWORD is set. See PostgreSQL
+2026-10-12T16:42:40.3698409Z           documentation about "trust":
+2026-10-12T16:42:40.3698879Z           https://www.postgresql.org/docs/current/auth-trust.html
+2026-10-12T16:42:40.3699273Z           In Docker's default configuration, this is effectively any other
+2026-10-12T16:42:40.3699587Z           container on the same system.
+2026-10-12T16:42:40.3699799Z  
+2026-10-12T16:42:40.3700043Z           It is not recommended to use POSTGRES_HOST_AUTH_METHOD=trust. Replace
+2026-10-12T16:42:40.3700425Z           it with "-e POSTGRES_PASSWORD=password" instead to set a password in
+2026-10-12T16:42:40.3700743Z           "docker run".
+2026-10-12T16:42:40.3700965Z  ********************************************************************************
+2026-10-12T16:42:40.3701295Z  initdb: warning: enabling "trust" authentication for local connections
+2026-10-12T16:42:40.3702064Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-10-12T16:42:40.3702796Z  2026-10-12 16:37:08.096 UTC [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-10-12T16:42:40.3703359Z  2026-10-12 16:37:08.096 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-12T16:42:40.3703730Z  2026-10-12 16:37:08.096 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-12T16:42:40.3704126Z  2026-10-12 16:37:08.097 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-12T16:42:40.3704452Z  
+2026-10-12T16:42:40.3704756Z  2026-10-12 16:37:08.099 UTC [64] LOG:  database system was shut down at 2026-10-12 16:37:07 UTC
+2026-10-12T16:42:40.3705160Z  2026-10-12 16:37:08.102 UTC [1] LOG:  database system is ready to accept connections
+2026-10-12T16:42:40.3705511Z  2026-10-12 16:39:34.522 UTC [302] ERROR:  SCOPED_CATALOG_IMMUTABLE
+2026-10-12T16:42:40.3705915Z  2026-10-12 16:39:34.522 UTC [302] CONTEXT:  PL/pgSQL function guard_scoped_diagnosis_release() line 7 at RAISE
+2026-10-12T16:42:40.3706502Z  2026-10-12 16:39:34.522 UTC [302] STATEMENT:  UPDATE scoped_diagnosis_catalog_releases SET status='ACTIVE' WHERE tenant_id=$1 AND clinic_id=$2
+2026-10-12T16:42:40.3706982Z  2026-10-12 16:39:34.524 UTC [292] ERROR:  SCOPED_CATALOG_IMMUTABLE
+2026-10-12T16:42:40.3708071Z  2026-10-12 16:39:34.524 UTC [292] CONTEXT:  PL/pgSQL function guard_scoped_diagnosis_release() line 3 at RAISE
+2026-10-12T16:42:40.3708984Z  2026-10-12 16:39:34.524 UTC [292] STATEMENT:  DELETE FROM scoped_diagnosis_catalog_releases WHERE tenant_id=$1 AND clinic_id=$2
+2026-10-12T16:42:40.3709732Z  2026-10-12 16:39:34.533 UTC [311] ERROR:  SCOPED_CATALOG_AUDIT_APPEND_ONLY
+2026-10-12T16:42:40.3710397Z  2026-10-12 16:39:34.533 UTC [311] CONTEXT:  PL/pgSQL function guard_scoped_diagnosis_audit() line 2 at RAISE
+2026-10-12T16:42:40.3711326Z  2026-10-12 16:39:34.533 UTC [311] STATEMENT:  UPDATE scoped_diagnosis_catalog_audit SET actor_id='changed' WHERE tenant_id=$1 AND clinic_id=$2
+2026-10-12T16:42:40.3712080Z  2026-10-12 16:39:36.759 UTC [312] ERROR:  FIXTURE_AUDIT_FAILURE
+2026-10-12T16:42:40.3712867Z  2026-10-12 16:39:36.759 UTC [312] CONTEXT:  PL/pgSQL function test_audit_failure() line 1 at RAISE
+2026-10-12T16:42:40.3713521Z  2026-10-12 16:39:36.759 UTC [312] STATEMENT:  INSERT INTO scoped_diagnosis_catalog_audit
+2026-10-12T16:42:40.3714333Z  	      (tenant_id,clinic_id,id,actor_id,actor_role,action,release_id,correlation_id,operation_key_hash,fingerprint,result)
+2026-10-12T16:42:40.3715078Z  	      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb)
+2026-10-12T16:42:40.3715522Z  2026-10-12 16:39:36.811 UTC [312] ERROR:  FIXTURE_AUDIT_FAILURE
+2026-10-12T16:42:40.3716120Z  2026-10-12 16:39:36.811 UTC [312] CONTEXT:  PL/pgSQL function test_audit_failure() line 1 at RAISE
+2026-10-12T16:42:40.3716818Z  2026-10-12 16:39:36.811 UTC [312] STATEMENT:  INSERT INTO scoped_diagnosis_catalog_audit
+2026-10-12T16:42:40.3717732Z  	      (tenant_id,clinic_id,id,actor_id,actor_role,action,release_id,correlation_id,operation_key_hash,fingerprint,result)
+2026-10-12T16:42:40.3721165Z  	      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb)
+2026-10-12T16:42:40.3721570Z  2026-10-12 16:39:37.043 UTC [312] ERROR:  FIXTURE_AUDIT_FAILURE
+2026-10-12T16:42:40.3721966Z  2026-10-12 16:39:37.043 UTC [312] CONTEXT:  PL/pgSQL function test_audit_failure() line 1 at RAISE
+2026-10-12T16:42:40.3722394Z  2026-10-12 16:39:37.043 UTC [312] STATEMENT:  INSERT INTO scoped_diagnosis_catalog_audit
+2026-10-12T16:42:40.3722897Z  	      (tenant_id,clinic_id,id,actor_id,actor_role,action,release_id,correlation_id,operation_key_hash,fingerprint,result)
+2026-10-12T16:42:40.3723333Z  	      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb)
+2026-10-12T16:42:40.3723618Z  2026-10-12 16:42:08.198 UTC [62] LOG:  checkpoint starting: time
+2026-10-12T16:42:40.3724089Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-10-12T16:42:40.3724431Z  The default database encoding has accordingly been set to "UTF8".
+2026-10-12T16:42:40.3724769Z  The default text search configuration will be set to "english".
+2026-10-12T16:42:40.3725030Z  
+2026-10-12T16:42:40.3725200Z  Data page checksums are disabled.
+2026-10-12T16:42:40.3725403Z  
+2026-10-12T16:42:40.3725638Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-10-12T16:42:40.3725951Z  creating subdirectories ... ok
+2026-10-12T16:42:40.3726208Z  selecting dynamic shared memory implementation ... posix
+2026-10-12T16:42:40.3726488Z  selecting default max_connections ... 100
+2026-10-12T16:42:40.3726723Z  selecting default shared_buffers ... 128MB
+2026-10-12T16:42:40.3726958Z  selecting default time zone ... Etc/UTC
+2026-10-12T16:42:40.3727468Z  creating configuration files ... ok
+2026-10-12T16:42:40.3727804Z  running bootstrap script ... ok
+2026-10-12T16:42:40.3728172Z  performing post-bootstrap initialization ... ok
+2026-10-12T16:42:40.3728552Z  syncing data to disk ... ok
+2026-10-12T16:42:40.3728832Z  
+2026-10-12T16:42:40.3729041Z  
+2026-10-12T16:42:40.3729319Z  Success. You can now start the database server using:
+2026-10-12T16:42:40.3729688Z  
+2026-10-12T16:42:40.3729981Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-10-12T16:42:40.3730345Z  
+2026-10-12T16:42:40.3731103Z  waiting for server to start....2026-10-12 16:37:07.556 UTC [48] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-10-12T16:42:40.3732149Z  2026-10-12 16:37:07.557 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-12T16:42:40.3732818Z  2026-10-12 16:37:07.559 UTC [51] LOG:  database system was shut down at 2026-10-12 16:37:06 UTC
+2026-10-12T16:42:40.3733418Z  2026-10-12 16:37:07.562 UTC [48] LOG:  database system is ready to accept connections
+2026-10-12T16:42:40.3733842Z   done
+2026-10-12T16:42:40.3734078Z  server started
+2026-10-12T16:42:40.3734326Z  CREATE DATABASE
+2026-10-12T16:42:40.3734565Z  
+2026-10-12T16:42:40.3734776Z  
+2026-10-12T16:42:40.3735163Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-10-12T16:42:40.3735652Z  
+2026-10-12T16:42:40.3745197Z  waiting for server to shut down....2026-10-12 16:37:07.757 UTC [48] LOG:  received fast shutdown request
+2026-10-12T16:42:40.3745899Z  2026-10-12 16:37:07.772 UTC [48] LOG:  aborting any active transactions
+2026-10-12T16:42:40.3746621Z  2026-10-12 16:37:07.774 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-10-12T16:42:40.3747393Z  2026-10-12 16:37:07.775 UTC [49] LOG:  shutting down
+2026-10-12T16:42:40.3747867Z  2026-10-12 16:37:07.775 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-10-12T16:42:40.3749170Z  2026-10-12 16:37:07.957 UTC [49] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.106 s, sync=0.030 s, total=0.183 s; sync files=301, longest=0.019 s, average=0.001 s; distance=4273 kB, estimate=4273 kB; lsn=0/191F058, redo lsn=0/191F058
+2026-10-12T16:42:40.3750049Z  2026-10-12 16:37:07.963 UTC [48] LOG:  database system is shut down
+2026-10-12T16:42:40.3750346Z   done
+2026-10-12T16:42:40.3750511Z  server stopped
+2026-10-12T16:42:40.3750685Z  
+2026-10-12T16:42:40.3750897Z  PostgreSQL init process complete; ready for start up.
+2026-10-12T16:42:40.3751143Z  
+2026-10-12T16:42:40.3755559Z Stop and remove container: e5566fb4c3fd47e08bc888971d66ebcc_postgres16_c5420c
+2026-10-12T16:42:40.3759779Z ##[command]/usr/bin/docker rm --force 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:42:40.8637414Z 7f76af7fbd16b0201c6a42616b0b34a3e430ab8037c64e1902a85e822934f719
+2026-10-12T16:42:40.8659676Z Remove container network: github_network_64e183e39577481a928bcce15fe986d2
+2026-10-12T16:42:40.8663282Z ##[command]/usr/bin/docker network rm github_network_64e183e39577481a928bcce15fe986d2
+2026-10-12T16:42:41.1638021Z github_network_64e183e39577481a928bcce15fe986d2
+2026-10-12T16:42:41.1701605Z Cleaning up orphan processes
+2026-10-12T16:42:41.1944608Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

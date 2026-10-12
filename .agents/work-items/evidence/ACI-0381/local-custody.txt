@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: the actual encrypted fixture restores the pinned original bytes
+ok 1 - the actual encrypted fixture restores the pinned original bytes
+  ---
+  duration_ms: 61.3211
+  ...
+# Subtest: a wrong key is rejected before creating plaintext
+ok 2 - a wrong key is rejected before creating plaintext
+  ---
+  duration_ms: 52.5374
+  ...
+# Subtest: custody requires explicit confirmation
+ok 3 - custody requires explicit confirmation
+  ---
+  duration_ms: 51.0826
+  ...
+# Subtest: a modified ciphertext fails authentication before publication
+ok 4 - a modified ciphertext fails authentication before publication
+  ---
+  duration_ms: 58.0293
+  ...
+# Subtest: a truncated envelope is rejected before publication
+ok 5 - a truncated envelope is rejected before publication
+  ---
+  duration_ms: 50.7107
+  ...
+# Subtest: a preexisting destination is preserved
+ok 6 - a preexisting destination is preserved
+  ---
+  duration_ms: 56.1333
+  ...
+# Subtest: even authenticated ciphertext must contain the exact original
+ok 7 - even authenticated ciphertext must contain the exact original
+  ---
+  duration_ms: 53.9152
+  ...
+# Subtest: an invalid key encoding cannot create plaintext
+ok 8 - an invalid key encoding cannot create plaintext
+  ---
+  duration_ms: 56.664
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 511.285

@@ -1,0 +1,33 @@
+{
+  "candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645",
+  "parent": "e2bbb7a64edb5c4789a676edaebbb985fb095ecc",
+  "tree": "83f8d47d0e95a1c844d34f5260b6db6c891825c3",
+  "paths": [
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".gitattributes",
+    ".github/workflows/agent-governance.yml",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/private-test-fixtures/catalog-2022.enc",
+    ".agents/scripts/catalog-encrypted-custody.mjs",
+    ".agents/scripts/catalog-encrypted-custody.test.mjs",
+    ".agents/work-items/ACI-0381.json",
+    ".agents/work-items/agent-outputs/ACI-0381.json",
+    ".agents/work-items/evidence/ACI-0381/REQ-W00-historical-custody-successor.json",
+    ".agents/work-items/evidence/ACI-0381/checks.json",
+    ".agents/work-items/evidence/ACI-0381/initial-local-checks.json",
+    ".agents/work-items/evidence/ACI-0381/local-checks.json",
+    ".agents/work-items/evidence/ACI-0381/original-agent-governance.yml",
+    ".agents/work-items/evidence/ACI-0381/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0381/review-request.md",
+    ".agents/work-items/evidence/ACI-0381/supplemental-checks.json",
+    ".agents/work-items/handoffs/ACI-0381.md",
+    ".agents/work-items/task-requests/ACI-0381.json",
+    "docs/governance/ACI-0381-0374-0375-CI-REPAIR.md"
+  ],
+  "production_business_paths_changed": 0,
+  "independent_review": "AWAITING",
+  "created_at": "2026-10-13T00:36:09.832542+08:00"
+}

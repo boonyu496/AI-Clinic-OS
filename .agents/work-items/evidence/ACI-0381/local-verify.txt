@@ -1,0 +1,412 @@
+$ corepack pnpm validate:agent-governance && corepack pnpm validate:request-fulfillment && corepack pnpm test:request-fulfillment && corepack pnpm validate:work-items && corepack pnpm validate:handoffs && corepack pnpm scan:sensitive-logs && corepack pnpm validate:deployment-security && corepack pnpm test:recovery-drill && corepack pnpm test:migration-lab && corepack pnpm test:p0-rehearsal && corepack pnpm test:pilot-monitor && corepack pnpm test:go-live-decision && corepack pnpm audit:dependencies && corepack pnpm format:check && corepack pnpm test:source-lint && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build
+$ node .agents/scripts/check-governance.mjs
+AGENT_GOVERNANCE_CONSTRUCTION=PASS
+agents=13
+schemas=5
+mode=CONTROLLED_WORK_ITEMS_AND_CI
+automatic_runtime=DEFERRED
+$ node .agents/scripts/check-request-fulfillment.mjs
+REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY
+$ node --test .agents/scripts/request-fulfillment.test.mjs
+TAP version 13
+# warning: in the working copy of 'apps/doctor-web/src/Unregistered.tsx', LF will be replaced by CRLF the next time Git touches it
+# Subtest: registered open requirement and complete plan mappings pass
+ok 1 - registered open requirement and complete plan mappings pass
+  ---
+  duration_ms: 12.9558
+  ...
+# Subtest: unregistered changed button/API is rejected; exact registered path passes
+ok 2 - unregistered changed button/API is rejected; exact registered path passes
+  ---
+  duration_ms: 7.2778
+  ...
+# Subtest: no release target or batch is rejected by the actual schema/checker
+ok 3 - no release target or batch is rejected by the actual schema/checker
+  ---
+  duration_ms: 5.128
+  ...
+# Subtest: fake completion without evidence cannot pass
+ok 4 - fake completion without evidence cannot pass
+  ---
+  duration_ms: 7.5319
+  ...
+# Subtest: unapproved scope exclusion cannot pass
+ok 5 - unapproved scope exclusion cannot pass
+  ---
+  duration_ms: 9.7284
+  ...
+# Subtest: accepted but not released remains open and cannot be closed
+ok 6 - accepted but not released remains open and cannot be closed
+  ---
+  duration_ms: 37.7331
+  ...
+# Subtest: tampering same named PASS bytes is rejected
+ok 7 - tampering same named PASS bytes is rejected
+  ---
+  duration_ms: 18.61
+  ...
+# Subtest: invented self hash rejected even if raw reference was recomputed
+ok 8 - invented self hash rejected even if raw reference was recomputed
+  ---
+  duration_ms: 19.0244
+  ...
+# Subtest: self review and wrong candidate/scope/approval chain rejected
+ok 9 - self review and wrong candidate/scope/approval chain rejected
+  ---
+  duration_ms: 21.8477
+  ...
+# Subtest: nested evidence byte corruption rejected
+ok 10 - nested evidence byte corruption rejected
+  ---
+  duration_ms: 15.2346
+  ...
+# Subtest: production claims fail closed pending W02 runtime verifier
+ok 11 - production claims fail closed pending W02 runtime verifier
+  ---
+  duration_ms: 19.1321
+  ...
+# Subtest: unknown state, extra property and fake document downgrade rejected
+ok 12 - unknown state, extra property and fake document downgrade rejected
+  ---
+  duration_ms: 4.5988
+  ...
+# Subtest: dependency cycle and missing mapping rejected
+ok 13 - dependency cycle and missing mapping rejected
+  ---
+  duration_ms: 9.1141
+  ...
+# Subtest: scope drop and erased requirement compared to base cannot pass
+ok 14 - scope drop and erased requirement compared to base cannot pass
+  ---
+  duration_ms: 4.3117
+  ...
+# Subtest: accepted status cannot be silently reset after acceptance
+ok 15 - accepted status cannot be silently reset after acceptance
+  ---
+  duration_ms: 13.9216
+  ...
+# Subtest: a fabricated PASS receipt with only a source document is rejected
+ok 16 - a fabricated PASS receipt with only a source document is rejected
+  ---
+  duration_ms: 9.6124
+  ...
+# Subtest: implementation artifact bytes cannot drift after local testing
+ok 17 - implementation artifact bytes cannot drift after local testing
+  ---
+  duration_ms: 18.2344
+  ...
+# Subtest: path traversal and repo escape rejected without reading outside
+ok 18 - path traversal and repo escape rejected without reading outside
+  ---
+  duration_ms: 7.5808
+  ...
+# Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+ok 19 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+  ---
+  duration_ms: 4.7585
+  ...
+# Subtest: new approved requirement can be appended without editing the frozen original plan
+ok 20 - new approved requirement can be appended without editing the frozen original plan
+  ---
+  duration_ms: 18.8526
+  ...
+# Subtest: new requirement decision cannot change its approved release target
+ok 21 - new requirement decision cannot change its approved release target
+  ---
+  duration_ms: 12.0631
+  ...
+# Subtest: real git CLI refuses an unregistered new button commit
+ok 22 - real git CLI refuses an unregistered new button commit
+  ---
+  duration_ms: 1035.4124
+  ...
+# Subtest: actual CLI with git base refuses all four contract-negative classes
+ok 23 - actual CLI with git base refuses all four contract-negative classes
+  ---
+  duration_ms: 2056.3314
+  ...
+# Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+ok 24 - CI and root verification invoke the same gate, with full checkout and explicit base
+  ---
+  duration_ms: 3.2647
+  ...
+# Subtest: CLI fails closed for missing or invalid diff source
+ok 25 - CLI fails closed for missing or invalid diff source
+  ---
+  duration_ms: 285.1327
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3792.974
+$ node .agents/scripts/check-work-items.mjs
+CONSTRUCTION_WORK_ITEMS=PASS
+mode=CONTROLLED_WORK_ITEMS_AND_CI
+automatic_runtime=DISABLED
+$ node .agents/scripts/check-handoffs.mjs
+HANDOFF_CONTINUITY=PASS
+tasks=242
+$ node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs
+SENSITIVE_LOG_SCAN_SELFTEST=PASS
+SENSITIVE_LOG_SCAN=PASS
+$ node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test
+ACI-0134 / ACI-0296 deployment security validator self-test: PASS
+ACI-0134 deployment security baseline: PASS (development/test scope only)
+ACI-0296 network perimeter validation: PASS (TLSv1.2/1.3, HSTS, port isolation)
+ACI-0134 loopback port scanner self-test: PASS
+$ node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test
+ACI-0302 recovery drill self-test: PASS
+$ node scripts/migration-lab/run-migration-lab.mjs --self-test
+ACI-0135 migration lab self-test: PASS
+$ node testing/rehearsal/run-p0-rehearsal.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "98dcdfc8-9741-48f4-bb64-39b2edd35830",
+  "soloSteps": 16,
+  "microOk": true,
+  "degradedOk": true,
+  "forbiddenBlocked": 10,
+  "notClaimed": [
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY",
+    "BROWSER_E2E",
+    "REAL_MEDPLUM",
+    "REAL_ERPNEXT"
+  ]
+}
+$ node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "337e152e-4e72-437a-8637-52e013cb9203",
+  "paperForms": 5,
+  "monitorSignals": 15,
+  "section131BlockedCount": 5,
+  "notClaimed": [
+    "CONTROLLED_PILOT_READY",
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY"
+  ]
+}
+$ node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "620099db-68b1-4ae2-bbdf-b96929ee458c",
+  "goLiveCriteria": 13,
+  "rollbackActions": 5,
+  "blockedCount": 12,
+  "notClaimed": [
+    "CONTROLLED_PILOT_READY",
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY"
+  ]
+}
+$ corepack pnpm audit --prod --audit-level=high
+4 vulnerabilities found
+Severity: 4 moderate
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+$ node --test .agents/scripts/source-lint.test.mjs
+TAP version 13
+# Subtest: identical frozen evidence diagnostics coexist with error-free active sources
+ok 1 - identical frozen evidence diagnostics coexist with error-free active sources
+  ---
+  duration_ms: 1.8356
+  ...
+# Subtest: rejects new active error
+ok 2 - rejects new active error
+  ---
+  duration_ms: 0.5417
+  ...
+# Subtest: rejects new evidence error
+ok 3 - rejects new evidence error
+  ---
+  duration_ms: 0.2604
+  ...
+# Subtest: rejects changed historical diagnostic
+ok 4 - rejects changed historical diagnostic
+  ---
+  duration_ms: 0.2398
+  ...
+# Subtest: rejects missing historical scan
+ok 5 - rejects missing historical scan
+  ---
+  duration_ms: 0.1367
+  ...
+# Subtest: rejects fatal parser error
+ok 6 - rejects fatal parser error
+  ---
+  duration_ms: 0.1482
+  ...
+# Subtest: rejects duplicate report
+ok 7 - rejects duplicate report
+  ---
+  duration_ms: 0.2193
+  ...
+# Subtest: rejects baseline hash tampering
+ok 8 - rejects baseline hash tampering
+  ---
+  duration_ms: 0.1069
+  ...
+# Subtest: rejects modified archive bytes
+ok 9 - rejects modified archive bytes
+  ---
+  duration_ms: 0.332
+  ...
+# Subtest: rejects archive bytes not present in accepted source
+ok 10 - rejects archive bytes not present in accepted source
+  ---
+  duration_ms: 0.4208
+  ...
+# Subtest: rejects a resealed baseline attempting to exempt an active source
+ok 11 - rejects a resealed baseline attempting to exempt an active source
+  ---
+  duration_ms: 0.2
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.812
+$ node .agents/scripts/check-source-lint.mjs
+SOURCE_LINT=PASS {"active_files":1510,"frozen_files":38,"historical_diagnostics":129} original_eslint_exit=1 evidence=FROZEN_BYTES_AND_DIAGNOSTICS no_ignore_or_rule_changes=true
+$ corepack pnpm -r --if-present run typecheck
+Scope: 5 of 6 workspace projects
+packages/prescription-safety typecheck$ node ../../services/integration/node_modules/typescript/bin/tsc --noEmit
+packages/ui typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/prescription-safety typecheck: Done
+packages/ui typecheck: Done
+services/integration typecheck: Done
+apps/doctor-web typecheck$ tsc --noEmit
+apps/doctor-web typecheck: Done
+$ corepack pnpm -r --if-present run test
+Scope: 5 of 6 workspace projects
+packages/design-tokens test$ node --test font-scale.test.mjs
+packages/prescription-safety test$ node ../../services/integration/node_modules/vitest/vitest.mjs run
+services/integration test$ vitest run
+packages/design-tokens test: TAP version 13
+packages/design-tokens test: # Subtest: ACI-0110 font scale tokens
+packages/design-tokens test:     # Subtest: freezes the owner-approved three tiers
+packages/design-tokens test:     ok 1 - freezes the owner-approved three tiers
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 1.0975
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:     ok 2 - keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.2668
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: locks print media to the standard scale
+packages/design-tokens test:     ok 3 - locks print media to the standard scale
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.0922
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: applies a known scale onto a host element
+packages/design-tokens test:     ok 4 - applies a known scale onto a host element
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.1791
+packages/design-tokens test:       ...
+packages/design-tokens test:     1..4
+packages/design-tokens test: ok 1 - ACI-0110 font scale tokens
+packages/design-tokens test:   ---
+packages/design-tokens test:   duration_ms: 2.3573
+packages/design-tokens test:   type: 'suite'
+packages/design-tokens test:   ...
+packages/design-tokens test: 1..1
+packages/design-tokens test: # tests 4
+packages/design-tokens test: # suites 1
+packages/design-tokens test: # pass 4
+packages/design-tokens test: # fail 0
+packages/design-tokens test: # cancelled 0
+packages/design-tokens test: # skipped 0
+packages/design-tokens test: # todo 0
+packages/design-tokens test: # duration_ms 77.8778
+packages/design-tokens test: Done
+packages/prescription-safety test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0381-0375-ci-repair/Clinic Management System/packages/prescription-safety
+services/integration test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0381-0375-ci-repair/Clinic Management System/services/integration
+packages/prescription-safety test:  Test Files  2 passed (2)
+packages/prescription-safety test:       Tests  50 passed (50)
+packages/prescription-safety test:    Start at  00:28:44
+packages/prescription-safety test:    Duration  860ms (transform 234ms, setup 0ms, import 404ms, tests 23ms, environment 0ms)
+packages/prescription-safety test: Done
+services/integration test:  ❯ src/routes/stop-write.test.ts (18 tests | 1 failed) 7003ms
+services/integration test:      × permits Doctor or ClinicAdmin to latch stop-write; rejects Nurse or AI 5105ms
+services/integration test:  ❯ src/testing/aci0243-synthetic-closed-loop.test.ts (6 tests | 1 failed) 8999ms
+services/integration test:      × uses labeled synthetic approved knowledge, apply stays draft-only, then explicit sign creates MedicationRequest 6183ms
+services/integration test:  ❯ src/routes/staff-identity.test.ts (26 tests | 1 failed) 11231ms
+services/integration test:      × issues a single-use invitation for a clinic admin 6446ms
+services/integration test:  ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts (11 tests | 11 skipped) 70ms
+services/integration test: ⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+services/integration test:  FAIL  src/database/diagnosis-catalog-release-repository.pg.test.ts [ src/database/diagnosis-catalog-release-repository.pg.test.ts ]
+services/integration test: Error: Explicit isolated localhost test DB and pinned workbook path required
+services/integration test:  ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts:39:11
+services/integration test:      37|     !["127.0.0.1", "localhost"].includes(new URL(url).hostname)
+services/integration test:      38|   )
+services/integration test:      39|     throw new Error(
+services/integration test:        |           ^
+services/integration test:      40|       "Explicit isolated localhost test DB and pinned workbook path re…
+services/integration test:      41|     );
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+services/integration test:  FAIL  src/routes/staff-identity.test.ts > staff identity lifecycle API > issues a single-use invitation for a clinic admin
+services/integration test: Error: Test timed out in 5000ms.
+services/integration test: If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+services/integration test:  ❯ src/routes/staff-identity.test.ts:273:3
+services/integration test:     271|
+services/integration test:     272| describe("staff identity lifecycle API", () => {
+services/integration test:     273|   it("issues a single-use invitation for a clinic admin", async () => {
+services/integration test:        |   ^
+services/integration test:     274|     const sharedRepository = inMemoryRepository();
+services/integration test:     275|     const app = buildStaffApp({
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+services/integration test:  FAIL  src/routes/stop-write.test.ts > Stop-Write Latch and Paper Continuity Routes > permits Doctor or ClinicAdmin to latch stop-write; rejects Nurse or AI
+services/integration test: Error: Test timed out in 5000ms.
+services/integration test: If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+services/integration test:  ❯ src/routes/stop-write.test.ts:120:3
+services/integration test:     118|   };
+services/integration test:     119|
+services/integration test:     120|   it("permits Doctor or ClinicAdmin to latch stop-write; rejects Nurse…
+services/integration test:        |   ^
+services/integration test:     121|     // 1. Doctor can latch
+services/integration test:     122|     const { app: docApp, audit: docAudit } = buildTestServer(makeDocto…
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+services/integration test:  FAIL  src/testing/aci0243-synthetic-closed-loop.test.ts > ACI-0243 E1 synthetic clinical closed loop > uses labeled synthetic approved knowledge, apply stays draft-only, then explicit sign creates MedicationRequest
+services/integration test: Error: Test timed out in 5000ms.
+services/integration test: If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+services/integration test:  ❯ src/testing/aci0243-synthetic-closed-loop.test.ts:655:3
+services/integration test:     653|
+services/integration test:     654| describe("ACI-0243 E1 synthetic clinical closed loop", () => {
+services/integration test:     655|   it("uses labeled synthetic approved knowledge, apply stays draft-onl…
+services/integration test:        |   ^
+services/integration test:     656|     const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+services/integration test:     657|     await seedSyntheticApproved(catalog);
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+services/integration test:  Test Files  4 failed | 238 passed | 22 skipped (264)
+services/integration test:       Tests  3 failed | 2053 passed | 147 skipped (2203)
+services/integration test:    Start at  00:28:44
+services/integration test:    Duration  42.82s (transform 125.54s, setup 0ms, import 316.34s, tests 314.01s, environment 27ms)
+services/integration test: Failed
+C:\Users\陈雨\.codex\worktrees\aci0381-0375-ci-repair\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 test: `vitest run`
+Exit status 1
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

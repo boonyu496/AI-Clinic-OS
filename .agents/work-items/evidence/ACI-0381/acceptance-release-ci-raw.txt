@@ -1,0 +1,1228 @@
+﻿2026-10-12T16:29:27.1698516Z Current runner version: '2.337.0'
+2026-10-12T16:29:27.1735361Z ##[group]Runner Image Provisioner
+2026-10-12T16:29:27.1736705Z Hosted Compute Agent
+2026-10-12T16:29:27.1737992Z Version: 20261002.596
+2026-10-12T16:29:27.1739388Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
+2026-10-12T16:29:27.1740792Z Build Date: 2026-10-02T22:28:27Z
+2026-10-12T16:29:27.1742169Z Worker ID: {1bda8a7b-dd32-4ab1-99a5-b6ed51e06cae}
+2026-10-12T16:29:27.1743455Z Region: eastus2
+2026-10-12T16:29:27.1744406Z Cloud: Azure
+2026-10-12T16:29:27.1745473Z ##[endgroup]
+2026-10-12T16:29:27.1748215Z ##[group]Operating System
+2026-10-12T16:29:27.1749439Z Ubuntu
+2026-10-12T16:29:27.1750447Z 24.04.5
+2026-10-12T16:29:27.1751367Z LTS
+2026-10-12T16:29:27.1752439Z ##[endgroup]
+2026-10-12T16:29:27.1753440Z ##[group]Runner Image
+2026-10-12T16:29:27.1754635Z Image: ubuntu-24.04
+2026-10-12T16:29:27.1755777Z Version: 20261004.327.1
+2026-10-12T16:29:27.1758419Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261004.327/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-12T16:29:27.1761375Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261004.327
+2026-10-12T16:29:27.1763313Z ##[endgroup]
+2026-10-12T16:29:27.1765384Z ##[group]GITHUB_TOKEN Permissions
+2026-10-12T16:29:27.1768708Z Contents: read
+2026-10-12T16:29:27.1769783Z Metadata: read
+2026-10-12T16:29:27.1770795Z ##[endgroup]
+2026-10-12T16:29:27.1773878Z Secret source: Actions
+2026-10-12T16:29:27.1775699Z Cache mode: write
+2026-10-12T16:29:27.1777417Z Prepare workflow directory
+2026-10-12T16:29:27.2800692Z Prepare all required actions
+2026-10-12T16:29:27.2905504Z Getting action download info
+2026-10-12T16:29:27.5725172Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-10-12T16:29:27.8441365Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-10-12T16:29:28.0517313Z Complete job name: immutable-release-gates
+2026-10-12T16:29:28.1324496Z ##[group]Run actions/checkout@v4
+2026-10-12T16:29:28.1325514Z with:
+2026-10-12T16:29:28.1325962Z   fetch-depth: 0
+2026-10-12T16:29:28.1326459Z   repository: boonyu496/AI-Clinic-OS
+2026-10-12T16:29:28.1330776Z   token: ***
+2026-10-12T16:29:28.1331243Z   ssh-strict: true
+2026-10-12T16:29:28.1331693Z   ssh-user: git
+2026-10-12T16:29:28.1332154Z   persist-credentials: true
+2026-10-12T16:29:28.1332657Z   clean: true
+2026-10-12T16:29:28.1333114Z   sparse-checkout-cone-mode: true
+2026-10-12T16:29:28.1333651Z   fetch-tags: false
+2026-10-12T16:29:28.1334174Z   show-progress: true
+2026-10-12T16:29:28.1334975Z   lfs: false
+2026-10-12T16:29:28.1335446Z   submodules: false
+2026-10-12T16:29:28.1335910Z   set-safe-directory: true
+2026-10-12T16:29:28.1336433Z   allow-unsafe-pr-checkout: false
+2026-10-12T16:29:28.1337328Z ##[endgroup]
+2026-10-12T16:29:28.2516484Z Syncing repository: boonyu496/AI-Clinic-OS
+2026-10-12T16:29:28.2519067Z ##[group]Getting Git version info
+2026-10-12T16:29:28.2520284Z Working directory is '/home/runner/work/AI-Clinic-OS/AI-Clinic-OS'
+2026-10-12T16:29:28.2528479Z [command]/usr/bin/git version
+2026-10-12T16:29:28.2607389Z git version 2.55.0
+2026-10-12T16:29:28.2630396Z ##[endgroup]
+2026-10-12T16:29:28.2648963Z Temporarily overriding HOME='/home/runner/work/_temp/36f47fb3-0931-483b-a7dd-a61812a3956b' before making global git config changes
+2026-10-12T16:29:28.2651365Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-12T16:29:28.2655791Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AI-Clinic-OS/AI-Clinic-OS
+2026-10-12T16:29:28.2715325Z Deleting the contents of '/home/runner/work/AI-Clinic-OS/AI-Clinic-OS'
+2026-10-12T16:29:28.2729796Z ##[group]Initializing the repository
+2026-10-12T16:29:28.2745605Z [command]/usr/bin/git init /home/runner/work/AI-Clinic-OS/AI-Clinic-OS
+2026-10-12T16:29:28.2858667Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-12T16:29:28.2861105Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-12T16:29:28.2865156Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-12T16:29:28.2867240Z hint: call:
+2026-10-12T16:29:28.2869257Z hint:
+2026-10-12T16:29:28.2871763Z hint: 	git config --global init.defaultBranch <name>
+2026-10-12T16:29:28.2873739Z hint:
+2026-10-12T16:29:28.2875162Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-12T16:29:28.2879165Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-12T16:29:28.2882859Z hint:
+2026-10-12T16:29:28.2883607Z hint: 	git branch -m <name>
+2026-10-12T16:29:28.2884440Z hint:
+2026-10-12T16:29:28.2885576Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-12T16:29:28.2887368Z Initialized empty Git repository in /home/runner/work/AI-Clinic-OS/AI-Clinic-OS/.git/
+2026-10-12T16:29:28.2890357Z [command]/usr/bin/git remote add origin https://github.com/boonyu496/AI-Clinic-OS
+2026-10-12T16:29:28.2947855Z ##[endgroup]
+2026-10-12T16:29:28.2968593Z ##[group]Disabling automatic garbage collection
+2026-10-12T16:29:28.2975381Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-12T16:29:28.2981955Z ##[endgroup]
+2026-10-12T16:29:28.2983340Z ##[group]Setting up auth
+2026-10-12T16:29:28.2995543Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-12T16:29:28.3030437Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-12T16:29:28.3430953Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-12T16:29:28.3469409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-12T16:29:28.3718562Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-12T16:29:28.3755112Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-12T16:29:28.4031943Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-12T16:29:28.4073048Z ##[endgroup]
+2026-10-12T16:29:28.4074812Z ##[group]Fetching the repository
+2026-10-12T16:29:28.4084887Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +87e47a83154ea2e3774a0a2758e66979e09b67ac:refs/remotes/pull/18/merge
+2026-10-12T16:29:32.5557343Z From https://github.com/boonyu496/AI-Clinic-OS
+2026-10-12T16:29:32.5579368Z  * [new branch]        aci-0114-vitals-allergy-history          -> origin/aci-0114-vitals-allergy-history
+2026-10-12T16:29:32.5582359Z  * [new branch]        antigravity/aci-0109-independent-review  -> origin/antigravity/aci-0109-independent-review
+2026-10-12T16:29:32.5595857Z  * [new branch]        antigravity/aci-0110-independent-review  -> origin/antigravity/aci-0110-independent-review
+2026-10-12T16:29:32.5597494Z  * [new branch]        antigravity/aci-0111-independent-review  -> origin/antigravity/aci-0111-independent-review
+2026-10-12T16:29:32.5599839Z  * [new branch]        antigravity/aci-0114-correction-care-implementation -> origin/antigravity/aci-0114-correction-care-implementation
+2026-10-12T16:29:32.5601814Z  * [new branch]        antigravity/aci-0115-clinical-note-confirmation -> origin/antigravity/aci-0115-clinical-note-confirmation
+2026-10-12T16:29:32.5624424Z  * [new branch]        antigravity/aci-0120-audio-retention-privacy -> origin/antigravity/aci-0120-audio-retention-privacy
+2026-10-12T16:29:32.5628263Z  * [new branch]        antigravity/aci-0175-0177-independent-review -> origin/antigravity/aci-0175-0177-independent-review
+2026-10-12T16:29:32.5630289Z  * [new branch]        antigravity/direction2-cloud-e2e-suite   -> origin/antigravity/direction2-cloud-e2e-suite
+2026-10-12T16:29:32.5633295Z  * [new branch]        antigravity/direction3-condition-rx-safety -> origin/antigravity/direction3-condition-rx-safety
+2026-10-12T16:29:32.5635621Z  * [new branch]        antigravity/direction4-full-encounter-completion -> origin/antigravity/direction4-full-encounter-completion
+2026-10-12T16:29:32.5638370Z  * [new branch]        backup/uncommitted-worktree-20260917-pre-phase2-merge -> origin/backup/uncommitted-worktree-20260917-pre-phase2-merge
+2026-10-12T16:29:32.5640796Z  * [new branch]        candidate/aci-0237-safety-current-medication -> origin/candidate/aci-0237-safety-current-medication
+2026-10-12T16:29:32.5643416Z  * [new branch]        candidate/aci-0238-drug-instruction-review -> origin/candidate/aci-0238-drug-instruction-review
+2026-10-12T16:29:32.5645462Z  * [new branch]        candidate/aci-0239-v1-verification       -> origin/candidate/aci-0239-v1-verification
+2026-10-12T16:29:32.5647133Z  * [new branch]        candidate/aci-0240-s1                    -> origin/candidate/aci-0240-s1
+2026-10-12T16:29:32.5649043Z  * [new branch]        candidate/aci-0241-r1                    -> origin/candidate/aci-0241-r1
+2026-10-12T16:29:32.5650579Z  * [new branch]        candidate/aci-0242-k1                    -> origin/candidate/aci-0242-k1
+2026-10-12T16:29:32.5653127Z  * [new branch]        candidate/aci-0243-e1                    -> origin/candidate/aci-0243-e1
+2026-10-12T16:29:32.5685130Z  * [new branch]        candidate/aci-0244-t1                    -> origin/candidate/aci-0244-t1
+2026-10-12T16:29:32.5688997Z  * [new branch]        candidate/aci-0245-x1                    -> origin/candidate/aci-0245-x1
+2026-10-12T16:29:32.5692489Z  * [new branch]        candidate/aci-0246-p1                    -> origin/candidate/aci-0246-p1
+2026-10-12T16:29:32.5732850Z  * [new branch]        candidate/aci-0271-n3-pre-pilot-gates    -> origin/candidate/aci-0271-n3-pre-pilot-gates
+2026-10-12T16:29:32.5735171Z  * [new branch]        candidate/aci-0272-n3-field-pack-adaptation -> origin/candidate/aci-0272-n3-field-pack-adaptation
+2026-10-12T16:29:32.5737440Z  * [new branch]        candidate/aci-0293-repair                -> origin/candidate/aci-0293-repair
+2026-10-12T16:29:32.5739156Z  * [new branch]        candidate/aci-0293-repair-r2             -> origin/candidate/aci-0293-repair-r2
+2026-10-12T16:29:32.5740776Z  * [new branch]        candidate/aci-0294-today-board           -> origin/candidate/aci-0294-today-board
+2026-10-12T16:29:32.5781746Z  * [new branch]        candidate/clinic-phase4-wp41             -> origin/candidate/clinic-phase4-wp41
+2026-10-12T16:29:32.5798867Z  * [new branch]        candidate/clinic-phase4-wp42             -> origin/candidate/clinic-phase4-wp42
+2026-10-12T16:29:32.5800366Z  * [new branch]        candidate/dec01-pc01-synthetic           -> origin/candidate/dec01-pc01-synthetic
+2026-10-12T16:29:32.5802022Z  * [new branch]        candidate/dec01-ui01-rehearsal-label     -> origin/candidate/dec01-ui01-rehearsal-label
+2026-10-12T16:29:32.5804272Z  * [new branch]        candidate/knowledge-phase1-infra         -> origin/candidate/knowledge-phase1-infra
+2026-10-12T16:29:32.5805857Z  * [new branch]        candidate/knowledge-phase2-wp21          -> origin/candidate/knowledge-phase2-wp21
+2026-10-12T16:29:32.5808662Z  * [new branch]        candidate/knowledge-phase2-wp21-official -> origin/candidate/knowledge-phase2-wp21-official
+2026-10-12T16:29:32.5839041Z  * [new branch]        candidate/knowledge-phase2-wp22          -> origin/candidate/knowledge-phase2-wp22
+2026-10-12T16:29:32.5849030Z  * [new branch]        candidate/knowledge-phase2-wp23          -> origin/candidate/knowledge-phase2-wp23
+2026-10-12T16:29:32.5850836Z  * [new branch]        candidate/knowledge-phase3-wp31          -> origin/candidate/knowledge-phase3-wp31
+2026-10-12T16:29:32.5852507Z  * [new branch]        candidate/knowledge-phase3-wp32          -> origin/candidate/knowledge-phase3-wp32
+2026-10-12T16:29:32.5854083Z  * [new branch]        candidate/knowledge-phase3-wp33          -> origin/candidate/knowledge-phase3-wp33
+2026-10-12T16:29:32.5856002Z  * [new branch]        codex/aci-0114-gate-baseline             -> origin/codex/aci-0114-gate-baseline
+2026-10-12T16:29:32.5857451Z  * [new branch]        codex/aci-0114-implementation            -> origin/codex/aci-0114-implementation
+2026-10-12T16:29:32.5859263Z  * [new branch]        codex/aci-0115-sync-retry-rework         -> origin/codex/aci-0115-sync-retry-rework
+2026-10-12T16:29:32.5860808Z  * [new branch]        codex/aci-0117-recording-consent         -> origin/codex/aci-0117-recording-consent
+2026-10-12T16:29:32.5862407Z  * [new branch]        codex/aci-0118-batch-transcription       -> origin/codex/aci-0118-batch-transcription
+2026-10-12T16:29:32.5863896Z  * [new branch]        codex/aci-0125-erp-fefo                  -> origin/codex/aci-0125-erp-fefo
+2026-10-12T16:29:32.5865378Z  * [new branch]        codex/aci-0134-tls-backup-recovery       -> origin/codex/aci-0134-tls-backup-recovery
+2026-10-12T16:29:32.5867010Z  * [new branch]        codex/aci-0140-allergy-version-contract  -> origin/codex/aci-0140-allergy-version-contract
+2026-10-12T16:29:32.5869484Z  * [new branch]        codex/aci-0141-shared-root-governance    -> origin/codex/aci-0141-shared-root-governance
+2026-10-12T16:29:32.5871140Z  * [new branch]        codex/aci-0143-login-baseline-repair     -> origin/codex/aci-0143-login-baseline-repair
+2026-10-12T16:29:32.5872763Z  * [new branch]        codex/aci-0146-erpnext-stock-posting     -> origin/codex/aci-0146-erpnext-stock-posting
+2026-10-12T16:29:32.5874330Z  * [new branch]        codex/aci-0151-fast-uri-security         -> origin/codex/aci-0151-fast-uri-security
+2026-10-12T16:29:32.5876712Z  * [new branch]        codex/aci-0158-governance-currentness    -> origin/codex/aci-0158-governance-currentness
+2026-10-12T16:29:32.5878720Z  * [new branch]        codex/aci-0175-billing-dispense-task-row -> origin/codex/aci-0175-billing-dispense-task-row
+2026-10-12T16:29:32.5880804Z  * [new branch]        codex/aci-0176-diagnosis-confirmation-status -> origin/codex/aci-0176-diagnosis-confirmation-status
+2026-10-12T16:29:32.5882569Z  * [new branch]        codex/aci-0177-format-gate-repair        -> origin/codex/aci-0177-format-gate-repair
+2026-10-12T16:29:32.5884109Z  * [new branch]        codex/aci-0178-encounter-complete        -> origin/codex/aci-0178-encounter-complete
+2026-10-12T16:29:32.5885702Z  * [new branch]        codex/aci-0179-direction234-sanitized    -> origin/codex/aci-0179-direction234-sanitized
+2026-10-12T16:29:32.5887244Z  * [new branch]        codex/aci-0180-cloud-p0-e2e              -> origin/codex/aci-0180-cloud-p0-e2e
+2026-10-12T16:29:32.5889125Z  * [new branch]        codex/aci-0181-p1-appointment-queue      -> origin/codex/aci-0181-p1-appointment-queue
+2026-10-12T16:29:32.5890801Z  * [new branch]        codex/aci-0182-appointment-lifecycle     -> origin/codex/aci-0182-appointment-lifecycle
+2026-10-12T16:29:32.5892381Z  * [new branch]        codex/aci-0185-governance-closeout       -> origin/codex/aci-0185-governance-closeout
+2026-10-12T16:29:32.5893903Z  * [new branch]        codex/aci-0186-human-decisions           -> origin/codex/aci-0186-human-decisions
+2026-10-12T16:29:32.5895355Z  * [new branch]        codex/aci-0187-t09-reliability           -> origin/codex/aci-0187-t09-reliability
+2026-10-12T16:29:32.5896787Z  * [new branch]        codex/aci-0226-remote-scribe             -> origin/codex/aci-0226-remote-scribe
+2026-10-12T16:29:32.5898419Z  * [new branch]        codex/aci-0270-vr027006-hba              -> origin/codex/aci-0270-vr027006-hba
+2026-10-12T16:29:32.5899968Z  * [new branch]        codex/aci-0278-comprehensive-remediation -> origin/codex/aci-0278-comprehensive-remediation
+2026-10-12T16:29:32.5901649Z  * [new branch]        codex/aci-0278-pre-review-checkpoint     -> origin/codex/aci-0278-pre-review-checkpoint
+2026-10-12T16:29:32.5903448Z  * [new branch]        codex/aci-0278-vr027811-repair           -> origin/codex/aci-0278-vr027811-repair
+2026-10-12T16:29:32.5904954Z  * [new branch]        codex/aci-0278-vr027814-remediation      -> origin/codex/aci-0278-vr027814-remediation
+2026-10-12T16:29:32.5906798Z  * [new branch]        codex/aci-0279-vr027901-remediation      -> origin/codex/aci-0279-vr027901-remediation
+2026-10-12T16:29:32.5908504Z  * [new branch]        codex/aci-0286-repair                    -> origin/codex/aci-0286-repair
+2026-10-12T16:29:32.5909936Z  * [new branch]        codex/aci-0287-r1                        -> origin/codex/aci-0287-r1
+2026-10-12T16:29:32.5911207Z  * [new branch]        codex/aci-0288-r1                        -> origin/codex/aci-0288-r1
+2026-10-12T16:29:32.5912425Z  * [new branch]        codex/aci-0288-r2                        -> origin/codex/aci-0288-r2
+2026-10-12T16:29:32.5913705Z  * [new branch]        codex/aci-0302-r2-repair                 -> origin/codex/aci-0302-r2-repair
+2026-10-12T16:29:32.5915077Z  * [new branch]        codex/aci0278-remediation                -> origin/codex/aci0278-remediation
+2026-10-12T16:29:32.5916467Z  * [new branch]        codex/aci0283-root-repair                -> origin/codex/aci0283-root-repair
+2026-10-12T16:29:32.5918208Z  * [new branch]        codex/aci0283-self-mfa-repair            -> origin/codex/aci0283-self-mfa-repair
+2026-10-12T16:29:32.5919771Z  * [new branch]        codex/aci0285-r3-contract-repair         -> origin/codex/aci0285-r3-contract-repair
+2026-10-12T16:29:32.5921190Z  * [new branch]        codex/aci0292-repair                     -> origin/codex/aci0292-repair
+2026-10-12T16:29:32.5922637Z  * [new branch]        codex/aci0293-review-repair              -> origin/codex/aci0293-review-repair
+2026-10-12T16:29:32.5923870Z  * [new branch]        codex/aci0293-step2-frozen               -> origin/codex/aci0293-step2-frozen
+2026-10-12T16:29:32.5925350Z  * [new branch]        codex/aci0344-remote-ci-integration-preflight -> origin/codex/aci0344-remote-ci-integration-preflight
+2026-10-12T16:29:32.5927478Z  * [new branch]        codex/aci0373-material-drafts-and-ui     -> origin/codex/aci0373-material-drafts-and-ui
+2026-10-12T16:29:32.5929659Z  * [new branch]        codex/aci0375-pax-ci-clarification       -> origin/codex/aci0375-pax-ci-clarification
+2026-10-12T16:29:32.5931288Z  * [new branch]        codex/aci0377-0378-owner-acceptance      -> origin/codex/aci0377-0378-owner-acceptance
+2026-10-12T16:29:32.5932911Z  * [new branch]        codex/aci0377-acceptance-sync            -> origin/codex/aci0377-acceptance-sync
+2026-10-12T16:29:32.5934638Z  * [new branch]        codex/aci0378-format-and-scope-preflight -> origin/codex/aci0378-format-and-scope-preflight
+2026-10-12T16:29:32.5936434Z  * [new branch]        codex/aci0379-ci-environment-repair      -> origin/codex/aci0379-ci-environment-repair
+2026-10-12T16:29:32.5938457Z  * [new branch]        codex/aci0379-owner-acceptance           -> origin/codex/aci0379-owner-acceptance
+2026-10-12T16:29:32.5940266Z  * [new branch]        codex/direction234-review-remediation    -> origin/codex/direction234-review-remediation
+2026-10-12T16:29:32.5941966Z  * [new branch]        codex/g101b-iam-repair                   -> origin/codex/g101b-iam-repair
+2026-10-12T16:29:32.5943683Z  * [new branch]        codex/governance-roadmap-baseline-12f63d9 -> origin/codex/governance-roadmap-baseline-12f63d9
+2026-10-12T16:29:32.5945571Z  * [new branch]        codex/issue6-accepted-w04-aci0371        -> origin/codex/issue6-accepted-w04-aci0371
+2026-10-12T16:29:32.5947327Z  * [new branch]        codex/issue6-reconciliation-evidence     -> origin/codex/issue6-reconciliation-evidence
+2026-10-12T16:29:32.5949269Z  * [new branch]        codex/muse-review-aci0363                -> origin/codex/muse-review-aci0363
+2026-10-12T16:29:32.5950630Z  * [new branch]        codex/muse-review-base-aci0362           -> origin/codex/muse-review-base-aci0362
+2026-10-12T16:29:32.5968610Z  * [new branch]        cursor/aci-0109-internal-workspace-shells -> origin/cursor/aci-0109-internal-workspace-shells
+2026-10-12T16:29:32.5969488Z  * [new branch]        cursor/aci-0110-display-preferences      -> origin/cursor/aci-0110-display-preferences
+2026-10-12T16:29:32.5970459Z  * [new branch]        cursor/aci-0111-login-patient-a11y       -> origin/cursor/aci-0111-login-patient-a11y
+2026-10-12T16:29:32.5971205Z  * [new branch]        cursor/aci-0116-clinical-history         -> origin/cursor/aci-0116-clinical-history
+2026-10-12T16:29:32.5971976Z  * [new branch]        cursor/aci-0118-candidate-review-721f    -> origin/cursor/aci-0118-candidate-review-721f
+2026-10-12T16:29:32.5972763Z  * [new branch]        cursor/aci-0118-independent-review-721f  -> origin/cursor/aci-0118-independent-review-721f
+2026-10-12T16:29:32.5973558Z  * [new branch]        cursor/aci-0119-speaker-label-note-draft -> origin/cursor/aci-0119-speaker-label-note-draft
+2026-10-12T16:29:32.5974322Z  * [new branch]        cursor/aci-0121-drug-dose-model          -> origin/cursor/aci-0121-drug-dose-model
+2026-10-12T16:29:32.5975023Z  * [new branch]        cursor/aci-0122-safety-engine            -> origin/cursor/aci-0122-safety-engine
+2026-10-12T16:29:32.5975732Z  * [new branch]        cursor/aci-0123-prescription-sign        -> origin/cursor/aci-0123-prescription-sign
+2026-10-12T16:29:32.5976476Z  * [new branch]        cursor/aci-0124-prescription-print       -> origin/cursor/aci-0124-prescription-print
+2026-10-12T16:29:32.5977203Z  * [new branch]        cursor/aci-0126-dispense-verify          -> origin/cursor/aci-0126-dispense-verify
+2026-10-12T16:29:32.5978472Z  * [new branch]        cursor/aci-0127-stock-posting            -> origin/cursor/aci-0127-stock-posting
+2026-10-12T16:29:32.5979764Z  * [new branch]        cursor/aci-0128-dispense-label           -> origin/cursor/aci-0128-dispense-label
+2026-10-12T16:29:32.5981039Z  * [new branch]        cursor/aci-0129-billing-payment          -> origin/cursor/aci-0129-billing-payment
+2026-10-12T16:29:32.5982504Z  * [new branch]        cursor/aci-0130-void-refund-daily-close  -> origin/cursor/aci-0130-void-refund-daily-close
+2026-10-12T16:29:32.5984106Z  * [new branch]        cursor/aci-0131-today-board              -> origin/cursor/aci-0131-today-board
+2026-10-12T16:29:32.5985520Z  * [new branch]        cursor/aci-0132-print-scan-opening-ar    -> origin/cursor/aci-0132-print-scan-opening-ar
+2026-10-12T16:29:32.5987135Z  * [new branch]        cursor/aci-0135-migration-reconcile-rollback -> origin/cursor/aci-0135-migration-reconcile-rollback
+2026-10-12T16:29:32.5989060Z  * [new branch]        cursor/aci-0136-synthetic-rehearsal-training -> origin/cursor/aci-0136-synthetic-rehearsal-training
+2026-10-12T16:29:32.5990824Z  * [new branch]        cursor/aci-0137-paper-continuity-pilot-monitor -> origin/cursor/aci-0137-paper-continuity-pilot-monitor
+2026-10-12T16:29:32.5992479Z  * [new branch]        cursor/aci-0138-go-live-rollback-pack    -> origin/cursor/aci-0138-go-live-rollback-pack
+2026-10-12T16:29:32.6092209Z  * [new branch]        cursor/aci-0139-synthetic-integration-lab -> origin/cursor/aci-0139-synthetic-integration-lab
+2026-10-12T16:29:32.6093921Z  * [new branch]        cursor/aci-0142-audit-coverage-log-scan  -> origin/cursor/aci-0142-audit-coverage-log-scan
+2026-10-12T16:29:32.6095310Z  * [new branch]        cursor/aci-0143-independent-review       -> origin/cursor/aci-0143-independent-review
+2026-10-12T16:29:32.6096544Z  * [new branch]        cursor/aci-0144-synthetic-lab            -> origin/cursor/aci-0144-synthetic-lab
+2026-10-12T16:29:32.6098175Z  * [new branch]        cursor/aci-0145-erpnext-lab              -> origin/cursor/aci-0145-erpnext-lab
+2026-10-12T16:29:32.6099473Z  * [new branch]        cursor/aci-0147-erpnext-billing          -> origin/cursor/aci-0147-erpnext-billing
+2026-10-12T16:29:32.6100781Z  * [new branch]        cursor/aci-0148-erpnext-refund           -> origin/cursor/aci-0148-erpnext-refund
+2026-10-12T16:29:32.6102117Z  * [new branch]        cursor/aci-0149-erpnext-daily-close      -> origin/cursor/aci-0149-erpnext-daily-close
+2026-10-12T16:29:32.6103517Z  * [new branch]        cursor/aci-0150-governance-facts         -> origin/cursor/aci-0150-governance-facts
+2026-10-12T16:29:32.6105204Z  * [new branch]        cursor/aci-0151-independent-review       -> origin/cursor/aci-0151-independent-review
+2026-10-12T16:29:32.6106555Z  * [new branch]        cursor/aci-0152-fastify-security         -> origin/cursor/aci-0152-fastify-security
+2026-10-12T16:29:32.6108365Z  * [new branch]        cursor/aci-0153-prettier-format          -> origin/cursor/aci-0153-prettier-format
+2026-10-12T16:29:32.6109735Z  * [new branch]        cursor/aci-0154-browser-login-e2e        -> origin/cursor/aci-0154-browser-login-e2e
+2026-10-12T16:29:32.6111100Z  * [new branch]        cursor/aci-0155-clinic-rule-pack         -> origin/cursor/aci-0155-clinic-rule-pack
+2026-10-12T16:29:32.6112415Z  * [new branch]        cursor/aci-0156-role-workspaces          -> origin/cursor/aci-0156-role-workspaces
+2026-10-12T16:29:32.6113712Z  * [new branch]        cursor/aci-0157-a11y-font-scale          -> origin/cursor/aci-0157-a11y-font-scale
+2026-10-12T16:29:32.6114993Z  * [new branch]        cursor/aci-0160-d02-r2-backup            -> origin/cursor/aci-0160-d02-r2-backup
+2026-10-12T16:29:32.6116227Z  * [new branch]        cursor/aci-0162-cloud-test               -> origin/cursor/aci-0162-cloud-test
+2026-10-12T16:29:32.6117811Z  * [new branch]        cursor/aci-0164-erp-rest-integration     -> origin/cursor/aci-0164-erp-rest-integration
+2026-10-12T16:29:32.6119461Z  * [new branch]        cursor/aci-0165-billing-stock-runtime    -> origin/cursor/aci-0165-billing-stock-runtime
+2026-10-12T16:29:32.6120921Z  * [new branch]        cursor/aci-0166-erp-batch-dispense       -> origin/cursor/aci-0166-erp-batch-dispense
+2026-10-12T16:29:32.6122372Z  * [new branch]        cursor/aci-0167-clinical-write-stores    -> origin/cursor/aci-0167-clinical-write-stores
+2026-10-12T16:29:32.6123921Z  * [new branch]        cursor/aci-0168-durable-patient-confirmation -> origin/cursor/aci-0168-durable-patient-confirmation
+2026-10-12T16:29:32.6125689Z  * [new branch]        cursor/aci-0169-cloud-runtime-catchup    -> origin/cursor/aci-0169-cloud-runtime-catchup
+2026-10-12T16:29:32.6127144Z  * [new branch]        cursor/aci-0170-today-board-runtime      -> origin/cursor/aci-0170-today-board-runtime
+2026-10-12T16:29:32.6129078Z  * [new branch]        cursor/aci-0171-practitioner-role-binding -> origin/cursor/aci-0171-practitioner-role-binding
+2026-10-12T16:29:32.6130728Z  * [new branch]        cursor/aci-0172-identity-confirmation-display -> origin/cursor/aci-0172-identity-confirmation-display
+2026-10-12T16:29:32.6132200Z  * [new branch]        cursor/aci-0173-note-confirm             -> origin/cursor/aci-0173-note-confirm
+2026-10-12T16:29:32.6133508Z  * [new branch]        cursor/aci-0174-prescription-sign        -> origin/cursor/aci-0174-prescription-sign
+2026-10-12T16:29:32.6134910Z  * [new branch]        cursor/aci-0183-today-board-follow-up    -> origin/cursor/aci-0183-today-board-follow-up
+2026-10-12T16:29:32.6136214Z  * [new branch]        cursor/aci-0188-d01-facts                -> origin/cursor/aci-0188-d01-facts
+2026-10-12T16:29:32.6137491Z  * [new branch]        cursor/aci-0189-d01-staffing-model       -> origin/cursor/aci-0189-d01-staffing-model
+2026-10-12T16:29:32.6139016Z  * [new branch]        cursor/aci-0190-d02-ops-model            -> origin/cursor/aci-0190-d02-ops-model
+2026-10-12T16:29:32.6140299Z  * [new branch]        cursor/aci-0191-d04-rule-signoff         -> origin/cursor/aci-0191-d04-rule-signoff
+2026-10-12T16:29:32.6141748Z  * [new branch]        cursor/aci-0192-human-decision-pack-unify -> origin/cursor/aci-0192-human-decision-pack-unify
+2026-10-12T16:29:32.6143190Z  * [new branch]        cursor/aci-0193-d03-scribe-intent        -> origin/cursor/aci-0193-d03-scribe-intent
+2026-10-12T16:29:32.6144511Z  * [new branch]        cursor/aci-0194-d05-clinic-policy        -> origin/cursor/aci-0194-d05-clinic-policy
+2026-10-12T16:29:32.6145887Z  * [new branch]        cursor/aci-0195-d06a-empty-start         -> origin/cursor/aci-0195-d06a-empty-start
+2026-10-12T16:29:32.6147258Z  * [new branch]        cursor/aci-0196-d06b-device-agnostic     -> origin/cursor/aci-0196-d06b-device-agnostic
+2026-10-12T16:29:32.6149157Z  * [new branch]        cursor/aci-0197-d07-pilot-rules          -> origin/cursor/aci-0197-d07-pilot-rules
+2026-10-12T16:29:32.6150396Z  * [new branch]        cursor/aci-0198-t01-identity             -> origin/cursor/aci-0198-t01-identity
+2026-10-12T16:29:32.6151599Z  * [new branch]        cursor/aci-0199-t02-scribe               -> origin/cursor/aci-0199-t02-scribe
+2026-10-12T16:29:32.6152776Z  * [new branch]        cursor/aci-0200-t03-safety               -> origin/cursor/aci-0200-t03-safety
+2026-10-12T16:29:32.6153970Z  * [new branch]        cursor/aci-0201-t04-alert-ops            -> origin/cursor/aci-0201-t04-alert-ops
+2026-10-12T16:29:32.6155232Z  * [new branch]        cursor/aci-0202-t05-restore              -> origin/cursor/aci-0202-t05-restore
+2026-10-12T16:29:32.6156436Z  * [new branch]        cursor/aci-0203-t06-platform             -> origin/cursor/aci-0203-t06-platform
+2026-10-12T16:29:32.6157883Z  * [new branch]        cursor/aci-0204-t07-migrate              -> origin/cursor/aci-0204-t07-migrate
+2026-10-12T16:29:32.6159169Z  * [new branch]        cursor/aci-0205-t08-walkthrough          -> origin/cursor/aci-0205-t08-walkthrough
+2026-10-12T16:29:32.6160536Z  * [new branch]        cursor/aci-0206-t09-live-reliability     -> origin/cursor/aci-0206-t09-live-reliability
+2026-10-12T16:29:32.6161834Z  * [new branch]        cursor/aci-0207-t10-release              -> origin/cursor/aci-0207-t10-release
+2026-10-12T16:29:32.6163175Z  * [new branch]        cursor/aci-0208-preview-billing-dispense -> origin/cursor/aci-0208-preview-billing-dispense
+2026-10-12T16:29:32.6164572Z  * [new branch]        cursor/aci-0209-doctor-pilot-r0          -> origin/cursor/aci-0209-doctor-pilot-r0
+2026-10-12T16:29:32.6165964Z  * [new branch]        cursor/aci-0224-platform-admin-v1        -> origin/cursor/aci-0224-platform-admin-v1
+2026-10-12T16:29:32.6167476Z  * [new branch]        cursor/aci-0285-vr028501-repair          -> origin/cursor/aci-0285-vr028501-repair
+2026-10-12T16:29:32.6169156Z  * [new branch]        cursor/aci-0285-vr028504-repair          -> origin/cursor/aci-0285-vr028504-repair
+2026-10-12T16:29:32.6170326Z  * [new branch]        cursor/aci-0288-r1                       -> origin/cursor/aci-0288-r1
+2026-10-12T16:29:32.6171371Z  * [new branch]        cursor/aci-0288-r3                       -> origin/cursor/aci-0288-r3
+2026-10-12T16:29:32.6172422Z  * [new branch]        cursor/aci-0288-r4                       -> origin/cursor/aci-0288-r4
+2026-10-12T16:29:32.6173558Z  * [new branch]        cursor/aci-0291-vr029102-repair          -> origin/cursor/aci-0291-vr029102-repair
+2026-10-12T16:29:32.6174921Z  * [new branch]        cursor/doctor-web-figma-pilot-20260913   -> origin/cursor/doctor-web-figma-pilot-20260913
+2026-10-12T16:29:32.6176353Z  * [new branch]        cursor/figma-fusion-v2-prototype         -> origin/cursor/figma-fusion-v2-prototype
+2026-10-12T16:29:32.6177911Z  * [new branch]        delivery/dlv00-clean-baseline            -> origin/delivery/dlv00-clean-baseline
+2026-10-12T16:29:32.6179206Z  * [new branch]        delivery/p0-diagnosis-draft              -> origin/delivery/p0-diagnosis-draft
+2026-10-12T16:29:32.6180458Z  * [new branch]        delivery/p0-doctor-workspace             -> origin/delivery/p0-doctor-workspace
+2026-10-12T16:29:32.6181707Z  * [new branch]        delivery/p0-evidence-closure             -> origin/delivery/p0-evidence-closure
+2026-10-12T16:29:32.6182986Z  * [new branch]        delivery/p0-note-draft-recovery          -> origin/delivery/p0-note-draft-recovery
+2026-10-12T16:29:32.6184333Z  * [new branch]        delivery/p0-observability-baseline       -> origin/delivery/p0-observability-baseline
+2026-10-12T16:29:32.6185764Z  * [new branch]        delivery/p0-prescription-draft-safety    -> origin/delivery/p0-prescription-draft-safety
+2026-10-12T16:29:32.6187217Z  * [new branch]        fix/NB-001-doctor-web-test-discovery     -> origin/fix/NB-001-doctor-web-test-discovery
+2026-10-12T16:29:32.6188981Z  * [new branch]        governance/ai-triad-roles-and-sync-20261012 -> origin/governance/ai-triad-roles-and-sync-20261012
+2026-10-12T16:29:32.6190750Z  * [new branch]        governance/dual-ai-alternating-protocol  -> origin/governance/dual-ai-alternating-protocol
+2026-10-12T16:29:32.6191959Z  * [new branch]        main                                     -> origin/main
+2026-10-12T16:29:32.6193193Z  * [new branch]        salvage/aci-0115-clinical-note-confirmation -> origin/salvage/aci-0115-clinical-note-confirmation
+2026-10-12T16:29:32.6194826Z  * [new branch]        salvage/dec01-pc01-patient-confirmation  -> origin/salvage/dec01-pc01-patient-confirmation
+2026-10-12T16:29:32.6196129Z  * [new branch]        salvage/dec01-trial                      -> origin/salvage/dec01-trial
+2026-10-12T16:29:32.6197300Z  * [new branch]        salvage/wp01-authz-drafts                -> origin/salvage/wp01-authz-drafts
+2026-10-12T16:29:32.6198928Z  * [new branch]        worktree-uncommitted-20260906-cursor     -> origin/worktree-uncommitted-20260906-cursor
+2026-10-12T16:29:32.6200209Z  * [new tag]           freeze/aci-0314-w00-20261008             -> freeze/aci-0314-w00-20261008
+2026-10-12T16:29:32.6201261Z  * [new tag]           freeze/aci-0315-w01-20261008             -> freeze/aci-0315-w01-20261008
+2026-10-12T16:29:32.6202329Z  * [new tag]           freeze/aci-0316-w02-20261008             -> freeze/aci-0316-w02-20261008
+2026-10-12T16:29:32.6203390Z  * [new tag]           freeze/aci-0317-w03-20261008             -> freeze/aci-0317-w03-20261008
+2026-10-12T16:29:32.6204482Z  * [new tag]           freeze/aci-0318-w05-20261008             -> freeze/aci-0318-w05-20261008
+2026-10-12T16:29:32.6205553Z  * [new tag]           freeze/aci-0319-w07-20261008             -> freeze/aci-0319-w07-20261008
+2026-10-12T16:29:32.6206634Z  * [new tag]           freeze/aci-0321-w11-20261008             -> freeze/aci-0321-w11-20261008
+2026-10-12T16:29:32.6208202Z  * [new tag]           freeze/aci-0324-w04-source-20261008      -> freeze/aci-0324-w04-source-20261008
+2026-10-12T16:29:32.6209485Z  * [new tag]           freeze/aci-0325-w04-readback-20261008    -> freeze/aci-0325-w04-readback-20261008
+2026-10-12T16:29:32.6210893Z  * [new tag]           freeze/aci-0326-w04-source-preflight-20261008 -> freeze/aci-0326-w04-source-preflight-20261008
+2026-10-12T16:29:32.6212423Z  * [new tag]           freeze/aci-0327-knowledge-provenance-20261008 -> freeze/aci-0327-knowledge-provenance-20261008
+2026-10-12T16:29:32.6213935Z  * [new tag]           freeze/aci-0328-inclusion-preflight-20261008 -> freeze/aci-0328-inclusion-preflight-20261008
+2026-10-12T16:29:32.6215536Z  * [new tag]           freeze/aci-0329-versioned-accepted-scope-20261008 -> freeze/aci-0329-versioned-accepted-scope-20261008
+2026-10-12T16:29:32.6217228Z  * [new tag]           freeze/aci-0330-accepted-scope-activation-20261008 -> freeze/aci-0330-accepted-scope-activation-20261008
+2026-10-12T16:29:32.6219184Z  * [new tag]           freeze/aci-0332-source-acceptance-custody-20261009 -> freeze/aci-0332-source-acceptance-custody-20261009
+2026-10-12T16:29:32.6220910Z  * [new tag]           freeze/aci-0333-control-scope-successor-20261009 -> freeze/aci-0333-control-scope-successor-20261009
+2026-10-12T16:29:32.6222587Z  * [new tag]           freeze/aci-0334-control-scope-activation-20261009 -> freeze/aci-0334-control-scope-activation-20261009
+2026-10-12T16:29:32.6224197Z  * [new tag]           freeze/aci-0335-real-source-custody-20261009 -> freeze/aci-0335-real-source-custody-20261009
+2026-10-12T16:29:32.6225685Z  * [new tag]           freeze/aci-0336-offline-source-restore-20261009 -> freeze/aci-0336-offline-source-restore-20261009
+2026-10-12T16:29:32.6227171Z  * [new tag]           freeze/aci-0337-remote-ci-readonly-20261009 -> freeze/aci-0337-remote-ci-readonly-20261009
+2026-10-12T16:29:32.6228906Z  * [new tag]           freeze/aci-0338-remote-ci-safe-diagnosis-20261009 -> freeze/aci-0338-remote-ci-safe-diagnosis-20261009
+2026-10-12T16:29:32.6230568Z  * [new tag]           freeze/aci-0339-precise-format-remediation-20261009 -> freeze/aci-0339-precise-format-remediation-20261009
+2026-10-12T16:29:32.6232489Z  * [new tag]           freeze/aci-0340-complete-ci-remediation-20261009 -> freeze/aci-0340-complete-ci-remediation-20261009
+2026-10-12T16:29:32.6234161Z  * [new tag]           freeze/aci-0341-accepted-successor-inventory-20261009 -> freeze/aci-0341-accepted-successor-inventory-20261009
+2026-10-12T16:29:32.6235844Z  * [new tag]           freeze/aci-0342-complete-accepted-scope-20261009 -> freeze/aci-0342-complete-accepted-scope-20261009
+2026-10-12T16:29:32.6237304Z  * [new tag]           freeze/aci-0343-integrated-source-20261009 -> freeze/aci-0343-integrated-source-20261009
+2026-10-12T16:29:32.6238853Z  * [new tag]           freeze/aci-0344-remote-ci-preflight-20261009 -> freeze/aci-0344-remote-ci-preflight-20261009
+2026-10-12T16:29:32.6240298Z  * [new tag]           freeze/aci-0345-controlled-remote-pr-ci-20261009 -> freeze/aci-0345-controlled-remote-pr-ci-20261009
+2026-10-12T16:29:32.6241920Z  * [new tag]           freeze/aci-0346-main-protection-preflight-20261009 -> freeze/aci-0346-main-protection-preflight-20261009
+2026-10-12T16:29:32.6243382Z  * [new tag]           freeze/aci-0347-w11-retention-20261009   -> freeze/aci-0347-w11-retention-20261009
+2026-10-12T16:29:32.6244828Z  * [new tag]           freeze/aci-0348-scribe-successor-inventory-20261009 -> freeze/aci-0348-scribe-successor-inventory-20261009
+2026-10-12T16:29:32.6246487Z  * [new tag]           freeze/aci-0349-scribe-accepted-scope-20261009 -> freeze/aci-0349-scribe-accepted-scope-20261009
+2026-10-12T16:29:32.6248238Z  * [new tag]           freeze/aci-0350-complete-scope-activation-20261009 -> freeze/aci-0350-complete-scope-activation-20261009
+2026-10-12T16:29:32.6249935Z  * [new tag]           freeze/aci-0351-build-restore-test-successor-20261009 -> freeze/aci-0351-build-restore-test-successor-20261009
+2026-10-12T16:29:32.6251961Z  * [new tag]           freeze/aci-0352-complete-test-successor-inventory-20261009 -> freeze/aci-0352-complete-test-successor-inventory-20261009
+2026-10-12T16:29:32.6253583Z  * [new tag]           freeze/drug-import-go-live-20261007      -> freeze/drug-import-go-live-20261007
+2026-10-12T16:29:32.6254739Z  * [new tag]           stage02-gate0-rc-366b97b                 -> stage02-gate0-rc-366b97b
+2026-10-12T16:29:32.6255739Z  * [new ref]           87e47a83154ea2e3774a0a2758e66979e09b67ac -> pull/18/merge
+2026-10-12T16:29:32.6258797Z ##[endgroup]
+2026-10-12T16:29:32.6259674Z ##[group]Determining the checkout info
+2026-10-12T16:29:32.6260616Z ##[endgroup]
+2026-10-12T16:29:32.6261137Z [command]/usr/bin/git sparse-checkout disable
+2026-10-12T16:29:32.6262650Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-12T16:29:32.6264405Z ##[group]Checking out the ref
+2026-10-12T16:29:32.6265175Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/18/merge
+2026-10-12T16:29:33.3295854Z Note: switching to 'refs/remotes/pull/18/merge'.
+2026-10-12T16:29:33.3319125Z 
+2026-10-12T16:29:33.3328945Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-12T16:29:33.3330310Z changes and commit them, and you can discard any commits you make in this
+2026-10-12T16:29:33.3331446Z state without impacting any branches by switching back to a branch.
+2026-10-12T16:29:33.3332428Z 
+2026-10-12T16:29:33.3333016Z If you want to create a new branch to retain commits you create, you may
+2026-10-12T16:29:33.3334038Z do so (now or later) by using -c with the switch command. Example:
+2026-10-12T16:29:33.3334698Z 
+2026-10-12T16:29:33.3335009Z   git switch -c <new-branch-name>
+2026-10-12T16:29:33.3335571Z 
+2026-10-12T16:29:33.3335964Z Or undo this operation with:
+2026-10-12T16:29:33.3336410Z 
+2026-10-12T16:29:33.3336723Z   git switch -
+2026-10-12T16:29:33.3337084Z 
+2026-10-12T16:29:33.3337949Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-12T16:29:33.3339039Z 
+2026-10-12T16:29:33.3340012Z HEAD is now at 87e47a83 Merge 92eb05ace588a1a88d65309220b825c88d17654b into 4c6e1d7b96a6c9ee55ca8e50267b930901061025
+2026-10-12T16:29:33.3343517Z ##[endgroup]
+2026-10-12T16:29:33.3385105Z [command]/usr/bin/git log -1 --format=%H
+2026-10-12T16:29:33.3413935Z 87e47a83154ea2e3774a0a2758e66979e09b67ac
+2026-10-12T16:29:33.3695564Z ##[group]Run actions/setup-node@v4
+2026-10-12T16:29:33.3695874Z with:
+2026-10-12T16:29:33.3696087Z   node-version: 22
+2026-10-12T16:29:33.3696304Z   always-auth: false
+2026-10-12T16:29:33.3696525Z   check-latest: false
+2026-10-12T16:29:33.3699483Z   token: ***
+2026-10-12T16:29:33.3699704Z ##[endgroup]
+2026-10-12T16:29:33.5267202Z Found in cache @ /opt/hostedtoolcache/node/22.23.3/x64
+2026-10-12T16:29:33.5270877Z (node:2060) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-12T16:29:33.5272476Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-12T16:29:33.5274632Z ##[group]Environment details
+2026-10-12T16:29:34.0868776Z node: v22.23.3
+2026-10-12T16:29:34.0873051Z npm: 10.9.9
+2026-10-12T16:29:34.0873770Z yarn: 1.22.22
+2026-10-12T16:29:34.0875626Z ##[endgroup]
+2026-10-12T16:29:34.1069436Z ##[group]Run corepack enable
+2026-10-12T16:29:34.1069785Z [36;1mcorepack enable[0m
+2026-10-12T16:29:34.1374041Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:29:34.1374401Z ##[endgroup]
+2026-10-12T16:29:34.2243539Z ##[group]Run pnpm install --frozen-lockfile
+2026-10-12T16:29:34.2243941Z [36;1mpnpm install --frozen-lockfile[0m
+2026-10-12T16:29:34.2309017Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:29:34.2309293Z ##[endgroup]
+2026-10-12T16:29:34.2894568Z ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-11.16.0.tgz
+2026-10-12T16:29:36.4320107Z Scope: all 6 workspace projects
+2026-10-12T16:29:36.5769327Z ? Verifying lockfile against supply-chain policies (375 entries)...
+2026-10-12T16:29:36.5918895Z Lockfile is up to date, resolution step is skipped
+2026-10-12T16:29:36.7340170Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-10-12T16:29:36.7800959Z Packages: +315
+2026-10-12T16:29:36.7802097Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-10-12T16:29:37.7804414Z Progress: resolved 315, reused 0, downloaded 16, added 0
+2026-10-12T16:29:38.8169298Z Progress: resolved 315, reused 0, downloaded 71, added 4
+2026-10-12T16:29:39.8135368Z Progress: resolved 315, reused 0, downloaded 130, added 8
+2026-10-12T16:29:40.8168336Z Progress: resolved 315, reused 0, downloaded 158, added 8
+2026-10-12T16:29:42.0558988Z ✓ Lockfile passes supply-chain policies (375 entries in 5.4s)
+2026-10-12T16:29:42.0569123Z Progress: resolved 315, reused 0, downloaded 184, added 12
+2026-10-12T16:29:43.0576739Z Progress: resolved 315, reused 0, downloaded 315, added 130
+2026-10-12T16:29:43.6139101Z Progress: resolved 315, reused 0, downloaded 315, added 315, done
+2026-10-12T16:29:43.8576700Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2026-10-12T16:29:43.9259385Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2026-10-12T16:29:44.0647406Z 
+2026-10-12T16:29:44.0653761Z devDependencies:
+2026-10-12T16:29:44.0661347Z + @eslint/js 10.0.1
+2026-10-12T16:29:44.0661950Z + eslint 10.8.1
+2026-10-12T16:29:44.0662497Z + globals 16.5.0
+2026-10-12T16:29:44.0662969Z + prettier 3.9.6
+2026-10-12T16:29:44.0663734Z + typescript-eslint 8.67.0
+2026-10-12T16:29:44.0669571Z 
+2026-10-12T16:29:44.1311117Z Done in 8.3s using pnpm v11.16.0
+2026-10-12T16:29:44.2259160Z ##[group]Run node --test .agents/scripts/release-gate.test.mjs .agents/scripts/accepted-scope-successor.test.mjs .agents/scripts/scope-freeze-binding.test.mjs
+2026-10-12T16:29:44.2260390Z [36;1mnode --test .agents/scripts/release-gate.test.mjs .agents/scripts/accepted-scope-successor.test.mjs .agents/scripts/scope-freeze-binding.test.mjs[0m
+2026-10-12T16:29:44.2328935Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:29:44.2329197Z ##[endgroup]
+2026-10-12T16:29:44.2954607Z TAP version 13
+2026-10-12T16:30:00.9989539Z # Subtest: approved versioned scope preserves nine baseline items, legal changes and additive migration
+2026-10-12T16:30:01.0009267Z ok 1 - approved versioned scope preserves nine baseline items, legal changes and additive migration
+2026-10-12T16:30:01.0010625Z   ---
+2026-10-12T16:30:01.0048475Z   duration_ms: 498.617952
+2026-10-12T16:30:01.0066710Z   type: 'test'
+2026-10-12T16:30:01.0096634Z   ...
+2026-10-12T16:30:01.0138427Z # Subtest: omit accepted item
+2026-10-12T16:30:01.0139521Z ok 2 - omit accepted item
+2026-10-12T16:30:01.0154809Z   ---
+2026-10-12T16:30:01.0181524Z   duration_ms: 240.656045
+2026-10-12T16:30:01.0185988Z   type: 'test'
+2026-10-12T16:30:01.0208216Z   ...
+2026-10-12T16:30:01.0228379Z # Subtest: omit mandatory release item
+2026-10-12T16:30:01.0229236Z ok 3 - omit mandatory release item
+2026-10-12T16:30:01.0268252Z   ---
+2026-10-12T16:30:01.0321080Z   duration_ms: 370.25728
+2026-10-12T16:30:01.0358411Z   type: 'test'
+2026-10-12T16:30:01.0388156Z   ...
+2026-10-12T16:30:01.0408676Z # Subtest: duplicate required item
+2026-10-12T16:30:01.0429675Z ok 4 - duplicate required item
+2026-10-12T16:30:01.0430451Z   ---
+2026-10-12T16:30:01.0431021Z   duration_ms: 364.767286
+2026-10-12T16:30:01.0431650Z   type: 'test'
+2026-10-12T16:30:01.0432198Z   ...
+2026-10-12T16:30:01.0432828Z # Subtest: omit protected path
+2026-10-12T16:30:01.0433487Z ok 5 - omit protected path
+2026-10-12T16:30:01.0434071Z   ---
+2026-10-12T16:30:01.0434922Z   duration_ms: 499.056159
+2026-10-12T16:30:01.0465841Z   type: 'test'
+2026-10-12T16:30:01.0469833Z   ...
+2026-10-12T16:30:01.0470569Z # Subtest: invent original file hash
+2026-10-12T16:30:01.0471421Z ok 6 - invent original file hash
+2026-10-12T16:30:01.0472258Z   ---
+2026-10-12T16:30:01.0472938Z   duration_ms: 498.711953
+2026-10-12T16:30:01.0492982Z   type: 'test'
+2026-10-12T16:30:01.0497261Z   ...
+2026-10-12T16:30:01.0520897Z # Subtest: replace registered candidate
+2026-10-12T16:30:01.0523528Z ok 7 - replace registered candidate
+2026-10-12T16:30:01.0533403Z   ---
+2026-10-12T16:30:01.0534058Z   duration_ms: 327.171771
+2026-10-12T16:30:01.0534701Z   type: 'test'
+2026-10-12T16:30:01.0535228Z   ...
+2026-10-12T16:30:01.0535951Z # Subtest: replace original source tree
+2026-10-12T16:30:01.0536780Z ok 8 - replace original source tree
+2026-10-12T16:30:01.0537484Z   ---
+2026-10-12T16:30:01.0538308Z   duration_ms: 244.987462
+2026-10-12T16:30:01.0538927Z   type: 'test'
+2026-10-12T16:30:01.0539496Z   ...
+2026-10-12T16:30:01.0540151Z # Subtest: unknown schema field
+2026-10-12T16:30:01.0540889Z ok 9 - unknown schema field
+2026-10-12T16:30:01.0541624Z   ---
+2026-10-12T16:30:01.0542153Z   duration_ms: 222.331911
+2026-10-12T16:30:01.0542736Z   type: 'test'
+2026-10-12T16:30:01.0543278Z   ...
+2026-10-12T16:30:01.0543968Z # Subtest: uncommitted selector cannot change scope
+2026-10-12T16:30:01.0544891Z ok 10 - uncommitted selector cannot change scope
+2026-10-12T16:30:01.0545614Z   ---
+2026-10-12T16:30:01.0546140Z   duration_ms: 204.950374
+2026-10-12T16:30:01.0546714Z   type: 'test'
+2026-10-12T16:30:01.0547224Z   ...
+2026-10-12T16:30:01.0548245Z # Subtest: draft scope cannot activate
+2026-10-12T16:30:01.0549084Z ok 11 - draft scope cannot activate
+2026-10-12T16:30:01.0549784Z   ---
+2026-10-12T16:30:01.0550317Z   duration_ms: 395.624997
+2026-10-12T16:30:01.0550903Z   type: 'test'
+2026-10-12T16:30:01.0551435Z   ...
+2026-10-12T16:30:01.0552150Z # Subtest: new unknown migration remains blocked
+2026-10-12T16:30:01.0553037Z ok 12 - new unknown migration remains blocked
+2026-10-12T16:30:01.0554265Z   ---
+2026-10-12T16:30:01.0554879Z   duration_ms: 385.123309
+2026-10-12T16:30:01.0555447Z   type: 'test'
+2026-10-12T16:30:01.0555918Z   ...
+2026-10-12T16:30:01.0556697Z # Subtest: unaccepted change to existing clinical bytes remains blocked
+2026-10-12T16:30:01.0558002Z ok 13 - unaccepted change to existing clinical bytes remains blocked
+2026-10-12T16:30:01.0558890Z   ---
+2026-10-12T16:30:01.0559411Z   duration_ms: 394.76059
+2026-10-12T16:30:01.0560034Z   type: 'test'
+2026-10-12T16:30:01.0560498Z   ...
+2026-10-12T16:30:01.0561250Z # Subtest: raw historical owner evidence cannot be edited
+2026-10-12T16:30:01.0563194Z ok 14 - raw historical owner evidence cannot be edited
+2026-10-12T16:30:01.0564524Z   ---
+2026-10-12T16:30:01.0572208Z   duration_ms: 305.125862
+2026-10-12T16:30:01.0572808Z   type: 'test'
+2026-10-12T16:30:01.0573265Z   ...
+2026-10-12T16:30:01.0573892Z # Subtest: reviewed control program cannot be patched
+2026-10-12T16:30:01.0574795Z ok 15 - reviewed control program cannot be patched
+2026-10-12T16:30:01.0575427Z   ---
+2026-10-12T16:30:01.0575877Z   duration_ms: 420.592383
+2026-10-12T16:30:01.0576368Z   type: 'test'
+2026-10-12T16:30:01.0576803Z   ...
+2026-10-12T16:30:01.0577443Z # Subtest: unknown new control program remains blocked
+2026-10-12T16:30:01.0578628Z ok 16 - unknown new control program remains blocked
+2026-10-12T16:30:01.0588365Z   ---
+2026-10-12T16:30:01.0588935Z   duration_ms: 407.018595
+2026-10-12T16:30:01.0589525Z   type: 'test'
+2026-10-12T16:30:01.0590000Z   ...
+2026-10-12T16:30:01.0590678Z # Subtest: altered synthetic freeze tag is rejected
+2026-10-12T16:30:01.0591481Z ok 17 - altered synthetic freeze tag is rejected
+2026-10-12T16:30:01.0592091Z   ---
+2026-10-12T16:30:01.0592525Z   duration_ms: 315.742831
+2026-10-12T16:30:01.0593025Z   type: 'test'
+2026-10-12T16:30:01.0593497Z   ...
+2026-10-12T16:30:01.0594271Z # Subtest: changed schema registry cannot borrow old control approval
+2026-10-12T16:30:01.0595385Z ok 18 - changed schema registry cannot borrow old control approval
+2026-10-12T16:30:01.0596111Z   ---
+2026-10-12T16:30:01.0596564Z   duration_ms: 396.568983
+2026-10-12T16:30:01.0597093Z   type: 'test'
+2026-10-12T16:30:01.0597773Z   ...
+2026-10-12T16:30:01.0598665Z # Subtest: accepted source outside its authorized WorkItem scope is denied
+2026-10-12T16:30:01.0599821Z ok 19 - accepted source outside its authorized WorkItem scope is denied
+2026-10-12T16:30:01.0600598Z   ---
+2026-10-12T16:30:01.0601102Z   duration_ms: 318.651311
+2026-10-12T16:30:01.0601668Z   type: 'test'
+2026-10-12T16:30:01.0602216Z   ...
+2026-10-12T16:30:01.0603197Z # Subtest: uncommitted activation reviewer evidence cannot grant trust
+2026-10-12T16:30:01.0604486Z ok 20 - uncommitted activation reviewer evidence cannot grant trust
+2026-10-12T16:30:01.0605385Z   ---
+2026-10-12T16:30:01.0605953Z   duration_ms: 379.059775
+2026-10-12T16:30:01.0606609Z   type: 'test'
+2026-10-12T16:30:01.0607145Z   ...
+2026-10-12T16:30:01.0608452Z # Subtest: broadened historical WorkItem must match the original reviewed blob
+2026-10-12T16:30:01.0609893Z ok 21 - broadened historical WorkItem must match the original reviewed blob
+2026-10-12T16:30:01.0610883Z   ---
+2026-10-12T16:30:01.0611534Z   duration_ms: 337.110451
+2026-10-12T16:30:01.0612200Z   type: 'test'
+2026-10-12T16:30:01.0612857Z   ...
+2026-10-12T16:30:01.0613776Z # Subtest: historical independent review raw bytes cannot change
+2026-10-12T16:30:01.0614951Z ok 22 - historical independent review raw bytes cannot change
+2026-10-12T16:30:01.0615802Z   ---
+2026-10-12T16:30:01.0616377Z   duration_ms: 307.17713
+2026-10-12T16:30:01.0617065Z   type: 'test'
+2026-10-12T16:30:01.0618828Z   ...
+2026-10-12T16:30:01.0620113Z # Subtest: cumulative accepted candidate uses original supporting implementation authorization
+2026-10-12T16:30:01.0622256Z ok 23 - cumulative accepted candidate uses original supporting implementation authorization
+2026-10-12T16:30:01.0623470Z   ---
+2026-10-12T16:30:01.0624166Z   duration_ms: 396.105949
+2026-10-12T16:30:01.0624769Z   type: 'test'
+2026-10-12T16:30:01.0625820Z   ...
+2026-10-12T16:30:01.0626905Z # Subtest: missing supporting authorization cannot permit cumulative changes
+2026-10-12T16:30:01.0628480Z ok 24 - missing supporting authorization cannot permit cumulative changes
+2026-10-12T16:30:01.0629540Z   ---
+2026-10-12T16:30:01.0630177Z   duration_ms: 346.781298
+2026-10-12T16:30:01.0630838Z   type: 'test'
+2026-10-12T16:30:01.0631452Z   ...
+2026-10-12T16:30:01.0632495Z # Subtest: supporting WorkItem cannot broaden its original reviewed permissions
+2026-10-12T16:30:01.0633945Z ok 25 - supporting WorkItem cannot broaden its original reviewed permissions
+2026-10-12T16:30:01.0634891Z   ---
+2026-10-12T16:30:01.0635802Z   duration_ms: 351.288308
+2026-10-12T16:30:01.0636431Z   type: 'test'
+2026-10-12T16:30:01.0636990Z   ...
+2026-10-12T16:30:01.0638314Z # Subtest: supporting implementation authorization raw bytes are immutable
+2026-10-12T16:30:01.0639699Z ok 26 - supporting implementation authorization raw bytes are immutable
+2026-10-12T16:30:01.0640577Z   ---
+2026-10-12T16:30:01.0641096Z   duration_ms: 343.651928
+2026-10-12T16:30:01.0641673Z   type: 'test'
+2026-10-12T16:30:01.0642170Z   ...
+2026-10-12T16:30:01.0643165Z # Subtest: selector2 preserves every baseline item and includes accepted control versions
+2026-10-12T16:30:01.0644591Z ok 27 - selector2 preserves every baseline item and includes accepted control versions
+2026-10-12T16:30:01.0645557Z   ---
+2026-10-12T16:30:01.0646085Z   duration_ms: 556.587364
+2026-10-12T16:30:01.0646635Z   type: 'test'
+2026-10-12T16:30:01.0647119Z   ...
+2026-10-12T16:30:01.0648392Z # Subtest: selector2 subsequent controllers retain the preceding controller obligation
+2026-10-12T16:30:01.0649771Z ok 28 - selector2 subsequent controllers retain the preceding controller obligation
+2026-10-12T16:30:01.0650628Z   ---
+2026-10-12T16:30:01.0651313Z   duration_ms: 661.092724
+2026-10-12T16:30:01.0652074Z   type: 'test'
+2026-10-12T16:30:01.0652574Z   ...
+2026-10-12T16:30:01.0653278Z # Subtest: selector2 unaccepted controller stays withheld
+2026-10-12T16:30:01.0654197Z ok 29 - selector2 unaccepted controller stays withheld
+2026-10-12T16:30:01.0654790Z   ---
+2026-10-12T16:30:01.0655234Z   duration_ms: 295.14433
+2026-10-12T16:30:01.0655752Z   type: 'test'
+2026-10-12T16:30:01.0656187Z   ...
+2026-10-12T16:30:01.0656921Z # Subtest: selector2 old F01 AP cannot approve new selector2 code
+2026-10-12T16:30:01.0658169Z ok 30 - selector2 old F01 AP cannot approve new selector2 code
+2026-10-12T16:30:01.0658920Z   ---
+2026-10-12T16:30:01.0659445Z   duration_ms: 509.442398
+2026-10-12T16:30:01.0659994Z   type: 'test'
+2026-10-12T16:30:01.0660491Z   ...
+2026-10-12T16:30:01.0661196Z # Subtest: selector2 omit prior accepted control item
+2026-10-12T16:30:01.0662150Z ok 31 - selector2 omit prior accepted control item
+2026-10-12T16:30:01.0662887Z   ---
+2026-10-12T16:30:01.0663431Z   duration_ms: 501.273893
+2026-10-12T16:30:01.0664025Z   type: 'test'
+2026-10-12T16:30:01.0664560Z   ...
+2026-10-12T16:30:01.0665360Z # Subtest: selector2 duplicate prior accepted control item
+2026-10-12T16:30:01.0666398Z ok 32 - selector2 duplicate prior accepted control item
+2026-10-12T16:30:01.0667221Z   ---
+2026-10-12T16:30:01.0668135Z   duration_ms: 507.142699
+2026-10-12T16:30:01.0668783Z   type: 'test'
+2026-10-12T16:30:01.0669330Z   ...
+2026-10-12T16:30:01.0670195Z # Subtest: selector2 change already accepted business registry
+2026-10-12T16:30:01.0671352Z ok 33 - selector2 change already accepted business registry
+2026-10-12T16:30:01.0672171Z   ---
+2026-10-12T16:30:01.0672726Z   duration_ms: 472.343024
+2026-10-12T16:30:01.0673342Z   type: 'test'
+2026-10-12T16:30:01.0673919Z   ...
+2026-10-12T16:30:01.0674629Z # Subtest: selector2 remove a baseline mandatory item
+2026-10-12T16:30:01.0675590Z ok 34 - selector2 remove a baseline mandatory item
+2026-10-12T16:30:01.0676344Z   ---
+2026-10-12T16:30:01.0676877Z   duration_ms: 433.119384
+2026-10-12T16:30:01.0677481Z   type: 'test'
+2026-10-12T16:30:01.0678314Z   ...
+2026-10-12T16:30:01.0678965Z # Subtest: selector2 unknown new control path
+2026-10-12T16:30:01.0679972Z ok 35 - selector2 unknown new control path
+2026-10-12T16:30:01.0680660Z   ---
+2026-10-12T16:30:01.0681163Z   duration_ms: 500.211298
+2026-10-12T16:30:01.0681691Z   type: 'test'
+2026-10-12T16:30:01.0682134Z   ...
+2026-10-12T16:30:01.0682748Z # Subtest: selector2 change reviewed control bytes
+2026-10-12T16:30:01.0683561Z ok 36 - selector2 change reviewed control bytes
+2026-10-12T16:30:01.0684211Z   ---
+2026-10-12T16:30:01.0684683Z   duration_ms: 513.947004
+2026-10-12T16:30:01.0685307Z   type: 'test'
+2026-10-12T16:30:01.0685767Z   ...
+2026-10-12T16:30:01.0686420Z # Subtest: selector2 new unaccepted business migration
+2026-10-12T16:30:01.0687494Z ok 37 - selector2 new unaccepted business migration
+2026-10-12T16:30:01.0688563Z   ---
+2026-10-12T16:30:01.0689052Z   duration_ms: 450.31721
+2026-10-12T16:30:01.0689568Z   type: 'test'
+2026-10-12T16:30:01.0690026Z   ...
+2026-10-12T16:30:01.0690650Z # Subtest: selector2 change reviewed clinical behavior
+2026-10-12T16:30:01.0691484Z ok 38 - selector2 change reviewed clinical behavior
+2026-10-12T16:30:01.0692115Z   ---
+2026-10-12T16:30:01.0692564Z   duration_ms: 461.168096
+2026-10-12T16:30:01.0693086Z   type: 'test'
+2026-10-12T16:30:01.0693539Z   ...
+2026-10-12T16:30:01.0694234Z # Subtest: selector2 latest control raw approval edit
+2026-10-12T16:30:01.0695082Z ok 39 - selector2 latest control raw approval edit
+2026-10-12T16:30:01.0695767Z   ---
+2026-10-12T16:30:01.0696280Z   duration_ms: 488.931334
+2026-10-12T16:30:01.0696809Z   type: 'test'
+2026-10-12T16:30:01.0697276Z   ...
+2026-10-12T16:30:01.0698183Z # Subtest: selector2 frozen latest control tag drift
+2026-10-12T16:30:01.0699263Z ok 40 - selector2 frozen latest control tag drift
+2026-10-12T16:30:01.0700563Z   ---
+2026-10-12T16:30:01.0701062Z   duration_ms: 506.436818
+2026-10-12T16:30:01.0701601Z   type: 'test'
+2026-10-12T16:30:01.0702101Z   ...
+2026-10-12T16:30:01.0702764Z # Subtest: selector2 missing control freeze receipt
+2026-10-12T16:30:01.0703724Z ok 41 - selector2 missing control freeze receipt
+2026-10-12T16:30:01.0704455Z   ---
+2026-10-12T16:30:01.0704961Z   duration_ms: 508.733544
+2026-10-12T16:30:01.0705521Z   type: 'test'
+2026-10-12T16:30:01.0706001Z   ...
+2026-10-12T16:30:01.5770683Z # Subtest: accepted complete behavior and exact source facts
+2026-10-12T16:30:01.5798506Z ok 42 - accepted complete behavior and exact source facts
+2026-10-12T16:30:01.5800978Z   ---
+2026-10-12T16:30:01.5801686Z   duration_ms: 1.54612
+2026-10-12T16:30:01.5802336Z   type: 'test'
+2026-10-12T16:30:01.5802928Z   ...
+2026-10-12T16:30:01.5803922Z # Subtest: signed synthetic release approval plus exact source AP is accepted
+2026-10-12T16:30:01.5805281Z ok 43 - signed synthetic release approval plus exact source AP is accepted
+2026-10-12T16:30:01.5806194Z   ---
+2026-10-12T16:30:01.5806724Z   duration_ms: 3.102678
+2026-10-12T16:30:01.5807323Z   type: 'test'
+2026-10-12T16:30:01.5808119Z   ...
+2026-10-12T16:30:01.5808927Z # Subtest: runtime readback alone stays DEPLOYED_UNVERIFIED
+2026-10-12T16:30:01.5809978Z ok 44 - runtime readback alone stays DEPLOYED_UNVERIFIED
+2026-10-12T16:30:01.5810706Z   ---
+2026-10-12T16:30:01.5811237Z   duration_ms: 0.671431
+2026-10-12T16:30:01.5811849Z   type: 'test'
+2026-10-12T16:30:01.5812378Z   ...
+2026-10-12T16:30:01.5840143Z # Subtest: independent synthetic signed full evidence can close only the matching manifest
+2026-10-12T16:30:01.5866172Z ok 45 - independent synthetic signed full evidence can close only the matching manifest
+2026-10-12T16:30:01.5888090Z   ---
+2026-10-12T16:30:01.5908291Z   duration_ms: 1.427759
+2026-10-12T16:30:01.5937390Z   type: 'test'
+2026-10-12T16:30:01.5968243Z   ...
+2026-10-12T16:30:01.5969009Z # Subtest: wrong public target
+2026-10-12T16:30:01.5988253Z ok 46 - wrong public target
+2026-10-12T16:30:01.6008155Z   ---
+2026-10-12T16:30:01.6008797Z   duration_ms: 0.755857
+2026-10-12T16:30:01.6012228Z   type: 'test'
+2026-10-12T16:30:01.6012821Z   ...
+2026-10-12T16:30:01.6013549Z # Subtest: missing accepted print item
+2026-10-12T16:30:01.6014411Z ok 47 - missing accepted print item
+2026-10-12T16:30:01.6015535Z   ---
+2026-10-12T16:30:01.6016170Z   duration_ms: 0.389887
+2026-10-12T16:30:01.6016816Z   type: 'test'
+2026-10-12T16:30:01.6017385Z   ...
+2026-10-12T16:30:01.6018516Z # Subtest: unbound marker
+2026-10-12T16:30:01.6019285Z ok 48 - unbound marker
+2026-10-12T16:30:01.6022212Z   ---
+2026-10-12T16:30:01.6022825Z   duration_ms: 0.336567
+2026-10-12T16:30:01.6023476Z   type: 'test'
+2026-10-12T16:30:01.6024063Z   ...
+2026-10-12T16:30:01.6024747Z # Subtest: empty migration list
+2026-10-12T16:30:01.6025501Z ok 49 - empty migration list
+2026-10-12T16:30:01.6026161Z   ---
+2026-10-12T16:30:01.6026737Z   duration_ms: 0.523645
+2026-10-12T16:30:01.6027944Z   type: 'test'
+2026-10-12T16:30:01.6028468Z   ...
+2026-10-12T16:30:01.6029102Z # Subtest: mutable image reference
+2026-10-12T16:30:01.6029840Z ok 50 - mutable image reference
+2026-10-12T16:30:01.6030427Z   ---
+2026-10-12T16:30:01.6030914Z   duration_ms: 0.607982
+2026-10-12T16:30:01.6031542Z   type: 'test'
+2026-10-12T16:30:01.6032030Z   ...
+2026-10-12T16:30:01.6032688Z # Subtest: missing dependency checksum
+2026-10-12T16:30:01.6033494Z ok 51 - missing dependency checksum
+2026-10-12T16:30:01.6034350Z   ---
+2026-10-12T16:30:01.6056741Z   duration_ms: 0.697169
+2026-10-12T16:30:01.6057382Z   type: 'test'
+2026-10-12T16:30:01.6078212Z   ...
+2026-10-12T16:30:01.6082151Z # Subtest: unknown secret-bearing config field
+2026-10-12T16:30:01.6083228Z ok 52 - unknown secret-bearing config field
+2026-10-12T16:30:01.6083931Z   ---
+2026-10-12T16:30:01.6084505Z   duration_ms: 0.398452
+2026-10-12T16:30:01.6085150Z   type: 'test'
+2026-10-12T16:30:01.6085719Z   ...
+2026-10-12T16:30:01.6086615Z # Subtest: missing rule approval version
+2026-10-12T16:30:01.6087534Z ok 53 - missing rule approval version
+2026-10-12T16:30:01.6088525Z   ---
+2026-10-12T16:30:01.6089117Z   duration_ms: 0.454346
+2026-10-12T16:30:01.6089739Z   type: 'test'
+2026-10-12T16:30:01.6090304Z   ...
+2026-10-12T16:30:01.6090913Z # Subtest: unscoped tenant
+2026-10-12T16:30:01.6091622Z ok 54 - unscoped tenant
+2026-10-12T16:30:01.6092257Z   ---
+2026-10-12T16:30:01.6092829Z   duration_ms: 0.78376
+2026-10-12T16:30:01.6093463Z   type: 'test'
+2026-10-12T16:30:01.6094031Z   ...
+2026-10-12T16:30:01.6094707Z # Subtest: path traversal
+2026-10-12T16:30:01.6095385Z ok 55 - path traversal
+2026-10-12T16:30:01.6095998Z   ---
+2026-10-12T16:30:01.6096582Z   duration_ms: 0.636646
+2026-10-12T16:30:01.6097244Z   type: 'test'
+2026-10-12T16:30:01.6098022Z   ...
+2026-10-12T16:30:01.6098787Z # Subtest: same-name manifest edited one byte fails hash
+2026-10-12T16:30:01.6099743Z ok 56 - same-name manifest edited one byte fails hash
+2026-10-12T16:30:01.6100511Z   ---
+2026-10-12T16:30:01.6100981Z   duration_ms: 0.524406
+2026-10-12T16:30:01.6101474Z   type: 'test'
+2026-10-12T16:30:01.6101910Z   ...
+2026-10-12T16:30:01.6102603Z # Subtest: old source-revision with new package
+2026-10-12T16:30:01.6103421Z ok 57 - old source-revision with new package
+2026-10-12T16:30:01.6104024Z   ---
+2026-10-12T16:30:01.6104468Z   duration_ms: 0.559352
+2026-10-12T16:30:01.6104987Z   type: 'test'
+2026-10-12T16:30:01.6105433Z   ...
+2026-10-12T16:30:01.6105897Z # Subtest: wrong image
+2026-10-12T16:30:01.6106416Z ok 58 - wrong image
+2026-10-12T16:30:01.6106873Z   ---
+2026-10-12T16:30:01.6107296Z   duration_ms: 0.426775
+2026-10-12T16:30:01.6108008Z   type: 'test'
+2026-10-12T16:30:01.6108441Z   ...
+2026-10-12T16:30:01.6109066Z # Subtest: dist writable-layer hot patch
+2026-10-12T16:30:01.6109811Z ok 59 - dist writable-layer hot patch
+2026-10-12T16:30:01.6110385Z   ---
+2026-10-12T16:30:01.6110820Z   duration_ms: 0.512564
+2026-10-12T16:30:01.6111308Z   type: 'test'
+2026-10-12T16:30:01.6111745Z   ...
+2026-10-12T16:30:01.6124230Z # Subtest: static bundle hot patch
+2026-10-12T16:30:01.6125070Z ok 60 - static bundle hot patch
+2026-10-12T16:30:01.6125619Z   ---
+2026-10-12T16:30:01.6126067Z   duration_ms: 1.216175
+2026-10-12T16:30:01.6126561Z   type: 'test'
+2026-10-12T16:30:01.6127024Z   ...
+2026-10-12T16:30:01.6127819Z # Subtest: unexpected extra JS
+2026-10-12T16:30:01.6198707Z ok 61 - unexpected extra JS
+2026-10-12T16:30:01.6215429Z   ---
+2026-10-12T16:30:01.6224003Z   duration_ms: 0.432455
+2026-10-12T16:30:01.6298430Z   type: 'test'
+2026-10-12T16:30:01.6298864Z   ...
+2026-10-12T16:30:01.6328665Z # Subtest: missing applied migration
+2026-10-12T16:30:01.6329576Z ok 62 - missing applied migration
+2026-10-12T16:30:01.6330194Z   ---
+2026-10-12T16:30:01.6330625Z   duration_ms: 0.480805
+2026-10-12T16:30:01.6331127Z   type: 'test'
+2026-10-12T16:30:01.6331536Z   ...
+2026-10-12T16:30:01.6332172Z # Subtest: unauthorized configuration version
+2026-10-12T16:30:01.6332938Z ok 63 - unauthorized configuration version
+2026-10-12T16:30:01.6334039Z   ---
+2026-10-12T16:30:01.6334467Z   duration_ms: 0.423679
+2026-10-12T16:30:01.6334974Z   type: 'test'
+2026-10-12T16:30:01.6335382Z   ...
+2026-10-12T16:30:01.6335854Z # Subtest: writable root
+2026-10-12T16:30:01.6336362Z ok 64 - writable root
+2026-10-12T16:30:01.6336848Z   ---
+2026-10-12T16:30:01.6337256Z   duration_ms: 0.475034
+2026-10-12T16:30:01.6338027Z   type: 'test'
+2026-10-12T16:30:01.6338448Z   ...
+2026-10-12T16:30:01.6338940Z # Subtest: dist overlay mount
+2026-10-12T16:30:01.6339493Z ok 65 - dist overlay mount
+2026-10-12T16:30:01.6340002Z   ---
+2026-10-12T16:30:01.6340411Z   duration_ms: 0.446652
+2026-10-12T16:30:01.6341069Z   type: 'test'
+2026-10-12T16:30:01.6342191Z   ...
+2026-10-12T16:30:01.6343106Z # Subtest: missing signed production evidence cannot close on runtime alone
+2026-10-12T16:30:01.6344308Z ok 66 - missing signed production evidence cannot close on runtime alone
+2026-10-12T16:30:01.6345111Z   ---
+2026-10-12T16:30:01.6366877Z   duration_ms: 0.550426
+2026-10-12T16:30:01.6367463Z   type: 'test'
+2026-10-12T16:30:01.6368499Z   ...
+2026-10-12T16:30:01.6369157Z # Subtest: health-only evidence is insufficient
+2026-10-12T16:30:01.6370037Z ok 67 - health-only evidence is insufficient
+2026-10-12T16:30:01.6370834Z   ---
+2026-10-12T16:30:01.6371318Z   duration_ms: 1.360223
+2026-10-12T16:30:01.6371832Z   type: 'test'
+2026-10-12T16:30:01.6372350Z   ...
+2026-10-12T16:30:01.6373221Z # Subtest: deployer cannot independently validate its own receipt
+2026-10-12T16:30:01.6374436Z ok 68 - deployer cannot independently validate its own receipt
+2026-10-12T16:30:01.6375244Z   ---
+2026-10-12T16:30:01.6375813Z   duration_ms: 1.195296
+2026-10-12T16:30:01.6376388Z   type: 'test'
+2026-10-12T16:30:01.6376948Z   ...
+2026-10-12T16:30:01.6378040Z # Subtest: wrong candidate AP is rejected before deployment
+2026-10-12T16:30:01.6379216Z ok 69 - wrong candidate AP is rejected before deployment
+2026-10-12T16:30:01.6379987Z   ---
+2026-10-12T16:30:01.6380573Z   duration_ms: 1.120757
+2026-10-12T16:30:01.6381171Z   type: 'test'
+2026-10-12T16:30:01.6381765Z   ...
+2026-10-12T16:30:01.6382649Z # Subtest: backup without actual restore evidence cannot publish
+2026-10-12T16:30:01.6383955Z ok 70 - backup without actual restore evidence cannot publish
+2026-10-12T16:30:01.6384787Z   ---
+2026-10-12T16:30:01.6385366Z   duration_ms: 2.055208
+2026-10-12T16:30:01.6386039Z   type: 'test'
+2026-10-12T16:30:01.6386619Z   ...
+2026-10-12T16:30:01.6387489Z # Subtest: approval cannot authorize a different configuration
+2026-10-12T16:30:01.6389067Z ok 71 - approval cannot authorize a different configuration
+2026-10-12T16:30:01.6389826Z   ---
+2026-10-12T16:30:01.6390378Z   duration_ms: 1.012035
+2026-10-12T16:30:01.6390926Z   type: 'test'
+2026-10-12T16:30:01.6391451Z   ...
+2026-10-12T16:30:01.6392178Z # Subtest: forged signature with matching hashes fails
+2026-10-12T16:30:01.6393189Z ok 72 - forged signature with matching hashes fails
+2026-10-12T16:30:01.6393888Z   ---
+2026-10-12T16:30:01.6394443Z   duration_ms: 0.585811
+2026-10-12T16:30:01.6395017Z   type: 'test'
+2026-10-12T16:30:01.6395618Z   ...
+2026-10-12T16:30:01.6396241Z # Subtest: expired approval fails
+2026-10-12T16:30:01.6397048Z ok 73 - expired approval fails
+2026-10-12T16:30:01.6397896Z   ---
+2026-10-12T16:30:01.6398489Z   duration_ms: 0.185535
+2026-10-12T16:30:01.6399064Z   type: 'test'
+2026-10-12T16:30:01.6399628Z   ...
+2026-10-12T16:30:01.6400932Z # Subtest: another role's key cannot sign deployment approval
+2026-10-12T16:30:01.6402178Z ok 74 - another role's key cannot sign deployment approval
+2026-10-12T16:30:01.6402950Z   ---
+2026-10-12T16:30:01.6403482Z   duration_ms: 0.16673
+2026-10-12T16:30:01.6404003Z   type: 'test'
+2026-10-12T16:30:01.6404536Z   ...
+2026-10-12T16:30:01.6405487Z # Subtest: tampered external evidence fails actual raw-byte verification
+2026-10-12T16:30:01.6406849Z ok 75 - tampered external evidence fails actual raw-byte verification
+2026-10-12T16:30:01.6407969Z   ---
+2026-10-12T16:30:01.6408529Z   duration_ms: 0.908031
+2026-10-12T16:30:01.6409079Z   type: 'test'
+2026-10-12T16:30:01.6409974Z   ...
+2026-10-12T16:30:01.6410759Z # Subtest: filesystem drift and extra paths are detected
+2026-10-12T16:30:01.6411851Z ok 76 - filesystem drift and extra paths are detected
+2026-10-12T16:30:01.6412472Z   ---
+2026-10-12T16:30:01.6412893Z   duration_ms: 10.060016
+2026-10-12T16:30:01.6413287Z   type: 'test'
+2026-10-12T16:30:01.6413655Z   ...
+2026-10-12T16:30:01.6414474Z # Subtest: real CLI rejects dirty source before Docker or output writes
+2026-10-12T16:30:01.6415504Z ok 77 - real CLI rejects dirty source before Docker or output writes
+2026-10-12T16:30:01.6416192Z   ---
+2026-10-12T16:30:01.6416591Z   duration_ms: 51.127407
+2026-10-12T16:30:01.6417089Z   type: 'test'
+2026-10-12T16:30:01.6417496Z   ...
+2026-10-12T16:30:01.6418377Z # Subtest: real CLI rejects unknown release modes
+2026-10-12T16:30:01.6419214Z ok 78 - real CLI rejects unknown release modes
+2026-10-12T16:30:01.6419913Z   ---
+2026-10-12T16:30:01.6420372Z   duration_ms: 41.497695
+2026-10-12T16:30:01.6420951Z   type: 'test'
+2026-10-12T16:30:01.6421434Z   ...
+2026-10-12T16:30:01.6422291Z # Subtest: missing archive bytes reject an apparently valid bundle
+2026-10-12T16:30:01.6423397Z ok 79 - missing archive bytes reject an apparently valid bundle
+2026-10-12T16:30:01.6424179Z   ---
+2026-10-12T16:30:01.6424655Z   duration_ms: 0.545276
+2026-10-12T16:30:01.6425207Z   type: 'test'
+2026-10-12T16:30:01.6425682Z   ...
+2026-10-12T16:30:01.6426531Z # Subtest: timeout-after-success restores the original application
+2026-10-12T16:30:01.6427869Z ok 80 - timeout-after-success restores the original application
+2026-10-12T16:30:01.6428831Z   ---
+2026-10-12T16:30:01.6429295Z   duration_ms: 0.550325
+2026-10-12T16:30:01.6429832Z   type: 'test'
+2026-10-12T16:30:01.6430326Z   ...
+2026-10-12T16:30:01.6431108Z # Subtest: initial audit failure makes no switch attempt
+2026-10-12T16:30:01.6432115Z ok 81 - initial audit failure makes no switch attempt
+2026-10-12T16:30:01.6432858Z   ---
+2026-10-12T16:30:01.6433332Z   duration_ms: 0.215822
+2026-10-12T16:30:01.6433901Z   type: 'test'
+2026-10-12T16:30:01.6434393Z   ...
+2026-10-12T16:30:01.6435385Z # Subtest: audit failure after switch still attempts and verifies rollback
+2026-10-12T16:30:01.6436608Z ok 82 - audit failure after switch still attempts and verifies rollback
+2026-10-12T16:30:01.6437431Z   ---
+2026-10-12T16:30:01.6438138Z   duration_ms: 0.319827
+2026-10-12T16:30:01.6438707Z   type: 'test'
+2026-10-12T16:30:01.6439171Z   ...
+2026-10-12T16:30:01.6440046Z # Subtest: failed rollback requires visible operator intervention
+2026-10-12T16:30:01.6441181Z ok 83 - failed rollback requires visible operator intervention
+2026-10-12T16:30:01.6441960Z   ---
+2026-10-12T16:30:01.6442393Z   duration_ms: 0.235589
+2026-10-12T16:30:01.6442887Z   type: 'test'
+2026-10-12T16:30:01.6443290Z   ...
+2026-10-12T16:30:01.6444230Z # Subtest: npm scoped-package paths and internal dependency symlinks are fingerprinted
+2026-10-12T16:30:01.6445696Z ok 84 - npm scoped-package paths and internal dependency symlinks are fingerprinted
+2026-10-12T16:30:01.6446605Z   ---
+2026-10-12T16:30:01.6447028Z   duration_ms: 0.538713
+2026-10-12T16:30:01.6450877Z   type: 'test'
+2026-10-12T16:30:01.6451467Z   ...
+2026-10-12T16:30:01.6452364Z # Subtest: accepted snapshot cannot silently omit an old behavior path
+2026-10-12T16:30:01.6453382Z ok 85 - accepted snapshot cannot silently omit an old behavior path
+2026-10-12T16:30:01.6454408Z   ---
+2026-10-12T16:30:01.6454839Z   duration_ms: 15.952849
+2026-10-12T16:30:01.6455331Z   type: 'test'
+2026-10-12T16:30:01.6455725Z   ...
+2026-10-12T16:30:01.6456572Z # Subtest: changing an accepted CSS or proposer requires a reviewed successor
+2026-10-12T16:30:01.6457974Z ok 86 - changing an accepted CSS or proposer requires a reviewed successor
+2026-10-12T16:30:01.6458729Z   ---
+2026-10-12T16:30:01.6459117Z   duration_ms: 56.54431
+2026-10-12T16:30:01.6459599Z   type: 'test'
+2026-10-12T16:30:01.6460016Z   ...
+2026-10-12T16:30:01.6989450Z # Subtest: real immutable AP037301 freeze and pin need no manufactured tag
+2026-10-12T16:30:01.6991104Z ok 87 - real immutable AP037301 freeze and pin need no manufactured tag
+2026-10-12T16:30:01.7001485Z   ---
+2026-10-12T16:30:01.7001979Z   duration_ms: 1.852911
+2026-10-12T16:30:01.7002490Z   type: 'test'
+2026-10-12T16:30:01.7002945Z   ...
+2026-10-12T16:30:01.7003846Z # Subtest: tagless freeze rejects candidate, tree, parent, review, owner-id or safety drift
+2026-10-12T16:30:01.7005000Z ok 88 - tagless freeze rejects candidate, tree, parent, review, owner-id or safety drift
+2026-10-12T16:30:01.7005582Z   ---
+2026-10-12T16:30:01.7006027Z   duration_ms: 0.61743
+2026-10-12T16:30:01.7006493Z   type: 'test'
+2026-10-12T16:30:01.7006914Z   ...
+2026-10-12T16:30:01.7008029Z # Subtest: tagless exception cannot be used by another WorkItem or altered pin
+2026-10-12T16:30:01.7009432Z ok 89 - tagless exception cannot be used by another WorkItem or altered pin
+2026-10-12T16:30:01.7028538Z   ---
+2026-10-12T16:30:01.7029088Z   duration_ms: 0.266626
+2026-10-12T16:30:01.7029665Z   type: 'test'
+2026-10-12T16:30:01.7030141Z   ...
+2026-10-12T16:30:01.7031077Z # Subtest: legacy refs still require original tag and owner/pin binding
+2026-10-12T16:30:01.7032366Z ok 90 - legacy refs still require original tag and owner/pin binding
+2026-10-12T16:30:01.7033204Z   ---
+2026-10-12T16:30:01.7033880Z   duration_ms: 0.351154
+2026-10-12T16:30:01.7036865Z   type: 'test'
+2026-10-12T16:30:01.7037421Z   ...
+2026-10-12T16:30:01.7098834Z 1..90
+2026-10-12T16:30:01.7099341Z # tests 90
+2026-10-12T16:30:01.7099784Z # suites 0
+2026-10-12T16:30:01.7100455Z # pass 90
+2026-10-12T16:30:01.7100883Z # fail 0
+2026-10-12T16:30:01.7101312Z # cancelled 0
+2026-10-12T16:30:01.7101767Z # skipped 0
+2026-10-12T16:30:01.7102192Z # todo 0
+2026-10-12T16:30:01.7102638Z # duration_ms 17431.475357
+2026-10-12T16:30:01.7228386Z ##[group]Run sudo "$(command -v node)" --test .agents/scripts/source-acceptance-custody.test.mjs
+2026-10-12T16:30:01.7229147Z [36;1msudo "$(command -v node)" --test .agents/scripts/source-acceptance-custody.test.mjs[0m
+2026-10-12T16:30:01.7291876Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:30:01.7292201Z ##[endgroup]
+2026-10-12T16:30:01.7876223Z TAP version 13
+2026-10-12T16:30:06.2709674Z # Subtest: F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+2026-10-12T16:30:06.2729547Z ok 1 - F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+2026-10-12T16:30:06.2758466Z   ---
+2026-10-12T16:30:06.2768381Z   duration_ms: 147.348033
+2026-10-12T16:30:06.2788333Z   type: 'test'
+2026-10-12T16:30:06.2808704Z   ...
+2026-10-12T16:30:06.2810115Z # Subtest: missing custody cannot downgrade signed external authority to legacy
+2026-10-12T16:30:06.2811949Z ok 2 - missing custody cannot downgrade signed external authority to legacy
+2026-10-12T16:30:06.2813185Z   ---
+2026-10-12T16:30:06.2813909Z   duration_ms: 132.50114
+2026-10-12T16:30:06.2814702Z   type: 'test'
+2026-10-12T16:30:06.2815549Z   ...
+2026-10-12T16:30:06.2816538Z # Subtest: external custody must be included in owner signature
+2026-10-12T16:30:06.2818187Z ok 3 - external custody must be included in owner signature
+2026-10-12T16:30:06.2819277Z   ---
+2026-10-12T16:30:06.2820070Z   duration_ms: 149.575988
+2026-10-12T16:30:06.2834317Z   type: 'test'
+2026-10-12T16:30:06.2834869Z   ...
+2026-10-12T16:30:06.2835650Z # Subtest: unsigned custody digest edit rejected
+2026-10-12T16:30:06.2858588Z ok 4 - unsigned custody digest edit rejected
+2026-10-12T16:30:06.2859291Z   ---
+2026-10-12T16:30:06.2878281Z   duration_ms: 107.12451
+2026-10-12T16:30:06.2898288Z   type: 'test'
+2026-10-12T16:30:06.2928222Z   ...
+2026-10-12T16:30:06.2952771Z # Subtest: wrong AP URI rejected
+2026-10-12T16:30:06.2968344Z ok 5 - wrong AP URI rejected
+2026-10-12T16:30:06.3028763Z   ---
+2026-10-12T16:30:06.3048528Z   duration_ms: 99.354427
+2026-10-12T16:30:06.3049316Z   type: 'test'
+2026-10-12T16:30:06.3078342Z   ...
+2026-10-12T16:30:06.3079182Z # Subtest: wrong custody source SHA rejected
+2026-10-12T16:30:06.3098449Z ok 6 - wrong custody source SHA rejected
+2026-10-12T16:30:06.3118247Z   ---
+2026-10-12T16:30:06.3138343Z   duration_ms: 102.37868
+2026-10-12T16:30:06.3139124Z   type: 'test'
+2026-10-12T16:30:06.3158289Z   ...
+2026-10-12T16:30:06.3165599Z # Subtest: wrong custody source tree rejected
+2026-10-12T16:30:06.3166525Z ok 7 - wrong custody source tree rejected
+2026-10-12T16:30:06.3167232Z   ---
+2026-10-12T16:30:06.3168127Z   duration_ms: 101.989513
+2026-10-12T16:30:06.3168825Z   type: 'test'
+2026-10-12T16:30:06.3169445Z   ...
+2026-10-12T16:30:06.3170163Z # Subtest: wrong AP source SHA rejected
+2026-10-12T16:30:06.3171052Z ok 8 - wrong AP source SHA rejected
+2026-10-12T16:30:06.3174082Z   ---
+2026-10-12T16:30:06.3174711Z   duration_ms: 101.627553
+2026-10-12T16:30:06.3175603Z   type: 'test'
+2026-10-12T16:30:06.3188547Z   ...
+2026-10-12T16:30:06.3189194Z # Subtest: wrong AP tree rejected
+2026-10-12T16:30:06.3189868Z ok 9 - wrong AP tree rejected
+2026-10-12T16:30:06.3190535Z   ---
+2026-10-12T16:30:06.3191033Z   duration_ms: 103.421432
+2026-10-12T16:30:06.3191627Z   type: 'test'
+2026-10-12T16:30:06.3192140Z   ...
+2026-10-12T16:30:06.3192733Z # Subtest: stale AP self hash rejected
+2026-10-12T16:30:06.3193449Z ok 10 - stale AP self hash rejected
+2026-10-12T16:30:06.3194037Z   ---
+2026-10-12T16:30:06.3194521Z   duration_ms: 102.162878
+2026-10-12T16:30:06.3195056Z   type: 'test'
+2026-10-12T16:30:06.3195552Z   ...
+2026-10-12T16:30:06.3196174Z # Subtest: implementation cannot self-review
+2026-10-12T16:30:06.3196971Z ok 11 - implementation cannot self-review
+2026-10-12T16:30:06.3197844Z   ---
+2026-10-12T16:30:06.3198392Z   duration_ms: 107.75994
+2026-10-12T16:30:06.3198961Z   type: 'test'
+2026-10-12T16:30:06.3199452Z   ...
+2026-10-12T16:30:06.3200056Z # Subtest: wrong owner principal rejected
+2026-10-12T16:30:06.3201369Z ok 12 - wrong owner principal rejected
+2026-10-12T16:30:06.3202000Z   ---
+2026-10-12T16:30:06.3202511Z   duration_ms: 104.619563
+2026-10-12T16:30:06.3203073Z   type: 'test'
+2026-10-12T16:30:06.3203561Z   ...
+2026-10-12T16:30:06.3204190Z # Subtest: wrong independent review source rejected
+2026-10-12T16:30:06.3205000Z ok 13 - wrong independent review source rejected
+2026-10-12T16:30:06.3205613Z   ---
+2026-10-12T16:30:06.3206107Z   duration_ms: 102.672208
+2026-10-12T16:30:06.3206645Z   type: 'test'
+2026-10-12T16:30:06.3207107Z   ...
+2026-10-12T16:30:06.3209321Z # Subtest: failed independent review rejected
+2026-10-12T16:30:06.3210118Z ok 14 - failed independent review rejected
+2026-10-12T16:30:06.3210747Z   ---
+2026-10-12T16:30:06.3211274Z   duration_ms: 102.332622
+2026-10-12T16:30:06.3211850Z   type: 'test'
+2026-10-12T16:30:06.3212460Z   ...
+2026-10-12T16:30:06.3213044Z # Subtest: raw AP edit rejected
+2026-10-12T16:30:06.3213817Z ok 15 - raw AP edit rejected
+2026-10-12T16:30:06.3214412Z   ---
+2026-10-12T16:30:06.3214955Z   duration_ms: 141.027341
+2026-10-12T16:30:06.3215582Z   type: 'test'
+2026-10-12T16:30:06.3216170Z   ...
+2026-10-12T16:30:06.3216893Z # Subtest: raw review evidence edit rejected
+2026-10-12T16:30:06.3218769Z ok 16 - raw review evidence edit rejected
+2026-10-12T16:30:06.3219787Z   ---
+2026-10-12T16:30:06.3220494Z   duration_ms: 203.783422
+2026-10-12T16:30:06.3221196Z   type: 'test'
+2026-10-12T16:30:06.3221827Z   ...
+2026-10-12T16:30:06.3222494Z # Subtest: index path escape rejected
+2026-10-12T16:30:06.3223332Z ok 17 - index path escape rejected
+2026-10-12T16:30:06.3224034Z   ---
+2026-10-12T16:30:06.3224761Z   duration_ms: 99.036181
+2026-10-12T16:30:06.3225417Z   type: 'test'
+2026-10-12T16:30:06.3226007Z   ...
+2026-10-12T16:30:06.3226797Z # Subtest: declared evidence path escape rejected
+2026-10-12T16:30:06.3228075Z ok 18 - declared evidence path escape rejected
+2026-10-12T16:30:06.3228899Z   ---
+2026-10-12T16:30:06.3229471Z   duration_ms: 102.695918
+2026-10-12T16:30:06.3230120Z   type: 'test'
+2026-10-12T16:30:06.3230736Z   ...
+2026-10-12T16:30:06.3231532Z # Subtest: nested AP evidence path escape rejected
+2026-10-12T16:30:06.3232551Z ok 19 - nested AP evidence path escape rejected
+2026-10-12T16:30:06.3233386Z   ---
+2026-10-12T16:30:06.3234002Z   duration_ms: 102.520913
+2026-10-12T16:30:06.3235029Z   type: 'test'
+2026-10-12T16:30:06.3235633Z   ...
+2026-10-12T16:30:06.3236374Z # Subtest: custody cannot overlap the source
+2026-10-12T16:30:06.3237290Z ok 20 - custody cannot overlap the source
+2026-10-12T16:30:06.3238491Z   ---
+2026-10-12T16:30:06.3239102Z   duration_ms: 108.565595
+2026-10-12T16:30:06.3239787Z   type: 'test'
+2026-10-12T16:30:06.3240387Z   ...
+2026-10-12T16:30:06.3241245Z # Subtest: custody cannot contain source as a descendant
+2026-10-12T16:30:06.3242276Z ok 21 - custody cannot contain source as a descendant
+2026-10-12T16:30:06.3243094Z   ---
+2026-10-12T16:30:06.3243700Z   duration_ms: 101.748902
+2026-10-12T16:30:06.3244338Z   type: 'test'
+2026-10-12T16:30:06.3244861Z   ...
+2026-10-12T16:30:06.3245522Z # Subtest: root symlink rejected
+2026-10-12T16:30:06.3246251Z ok 22 - root symlink rejected
+2026-10-12T16:30:06.3246930Z   ---
+2026-10-12T16:30:06.3247523Z   duration_ms: 104.691139
+2026-10-12T16:30:06.3248807Z   type: 'test'
+2026-10-12T16:30:06.3249428Z   ...
+2026-10-12T16:30:06.3250160Z # Subtest: file symlink rejected
+2026-10-12T16:30:06.3250926Z ok 23 - file symlink rejected
+2026-10-12T16:30:06.3251597Z   ---
+2026-10-12T16:30:06.3252213Z   duration_ms: 106.509849
+2026-10-12T16:30:06.3252922Z   type: 'test'
+2026-10-12T16:30:06.3253512Z   ...
+2026-10-12T16:30:06.3254223Z # Subtest: hard link alias rejected
+2026-10-12T16:30:06.3255068Z ok 24 - hard link alias rejected
+2026-10-12T16:30:06.3255767Z   ---
+2026-10-12T16:30:06.3256366Z   duration_ms: 97.82233
+2026-10-12T16:30:06.3257019Z   type: 'test'
+2026-10-12T16:30:06.3257944Z   ...
+2026-10-12T16:30:06.3258705Z # Subtest: writable custody root rejected
+2026-10-12T16:30:06.3259584Z ok 25 - writable custody root rejected
+2026-10-12T16:30:06.3260628Z   ---
+2026-10-12T16:30:06.3261297Z   duration_ms: 97.936199
+2026-10-12T16:30:06.3261970Z   type: 'test'
+2026-10-12T16:30:06.3262595Z   ...
+2026-10-12T16:30:06.3263389Z # Subtest: writable evidence directory rejected
+2026-10-12T16:30:06.3264385Z ok 26 - writable evidence directory rejected
+2026-10-12T16:30:06.3265190Z   ---
+2026-10-12T16:30:06.3265795Z   duration_ms: 97.614301
+2026-10-12T16:30:06.3266431Z   type: 'test'
+2026-10-12T16:30:06.3266972Z   ...
+2026-10-12T16:30:06.3267957Z # Subtest: writable evidence file rejected
+2026-10-12T16:30:06.3269043Z ok 27 - writable evidence file rejected
+2026-10-12T16:30:06.3269968Z   ---
+2026-10-12T16:30:06.3270660Z   duration_ms: 99.711163
+2026-10-12T16:30:06.3271366Z   type: 'test'
+2026-10-12T16:30:06.3272010Z   ...
+2026-10-12T16:30:06.3272775Z # Subtest: non-root evidence owner rejected
+2026-10-12T16:30:06.3273690Z ok 28 - non-root evidence owner rejected
+2026-10-12T16:30:06.3274452Z   ---
+2026-10-12T16:30:06.3275069Z   duration_ms: 98.10721
+2026-10-12T16:30:06.3275773Z   type: 'test'
+2026-10-12T16:30:06.3276354Z   ...
+2026-10-12T16:30:06.3277132Z # Subtest: replaceable custody parent rejected
+2026-10-12T16:30:06.3278395Z ok 29 - replaceable custody parent rejected
+2026-10-12T16:30:06.3279196Z   ---
+2026-10-12T16:30:06.3279765Z   duration_ms: 100.681118
+2026-10-12T16:30:06.3280824Z   type: 'test'
+2026-10-12T16:30:06.3281315Z   ...
+2026-10-12T16:30:06.3281938Z # Subtest: missing evidence rejected
+2026-10-12T16:30:06.3282754Z ok 30 - missing evidence rejected
+2026-10-12T16:30:06.3283452Z   ---
+2026-10-12T16:30:06.3284001Z   duration_ms: 101.088209
+2026-10-12T16:30:06.3284615Z   type: 'test'
+2026-10-12T16:30:06.3285201Z   ...
+2026-10-12T16:30:06.3285831Z # Subtest: unknown file rejected
+2026-10-12T16:30:06.3286517Z ok 31 - unknown file rejected
+2026-10-12T16:30:06.3287187Z   ---
+2026-10-12T16:30:06.3288169Z   duration_ms: 102.741562
+2026-10-12T16:30:06.3288839Z   type: 'test'
+2026-10-12T16:30:06.3289396Z   ...
+2026-10-12T16:30:06.3290186Z # Subtest: unrelated indexed authority file rejected
+2026-10-12T16:30:06.3291207Z ok 32 - unrelated indexed authority file rejected
+2026-10-12T16:30:06.3291994Z   ---
+2026-10-12T16:30:06.3292586Z   duration_ms: 106.802659
+2026-10-12T16:30:06.3293220Z   type: 'test'
+2026-10-12T16:30:06.3293802Z   ...
+2026-10-12T16:30:06.3294837Z # Subtest: unknown descriptor fields rejected
+2026-10-12T16:30:06.3295809Z ok 33 - unknown descriptor fields rejected
+2026-10-12T16:30:06.3296511Z   ---
+2026-10-12T16:30:06.3297090Z   duration_ms: 99.428333
+2026-10-12T16:30:06.3297924Z   type: 'test'
+2026-10-12T16:30:06.3298612Z   ...
+2026-10-12T16:30:06.3299274Z # Subtest: malformed or unreadable index rejected
+2026-10-12T16:30:06.3300261Z ok 34 - malformed or unreadable index rejected
+2026-10-12T16:30:06.3300931Z   ---
+2026-10-12T16:30:06.3301488Z   duration_ms: 101.268015
+2026-10-12T16:30:06.3302043Z   type: 'test'
+2026-10-12T16:30:06.3302544Z   ...
+2026-10-12T16:30:06.3303174Z # Subtest: dirty source remains rejected
+2026-10-12T16:30:06.3303969Z ok 35 - dirty source remains rejected
+2026-10-12T16:30:06.3304928Z   ---
+2026-10-12T16:30:06.3305764Z   duration_ms: 76.652466
+2026-10-12T16:30:06.3306363Z   type: 'test'
+2026-10-12T16:30:06.3306839Z   ...
+2026-10-12T16:30:06.3307390Z # Subtest: wrong source head rejected
+2026-10-12T16:30:06.3308510Z ok 36 - wrong source head rejected
+2026-10-12T16:30:06.3309116Z   ---
+2026-10-12T16:30:06.3309614Z   duration_ms: 82.224867
+2026-10-12T16:30:06.3310179Z   type: 'test'
+2026-10-12T16:30:06.3310625Z   ...
+2026-10-12T16:30:06.3311432Z # Subtest: classified VR references retain raw and independent validation
+2026-10-12T16:30:06.3312628Z ok 37 - classified VR references retain raw and independent validation
+2026-10-12T16:30:06.3313367Z   ---
+2026-10-12T16:30:06.3313831Z   duration_ms: 116.148579
+2026-10-12T16:30:06.3314379Z   type: 'test'
+2026-10-12T16:30:06.3314857Z   ...
+2026-10-12T16:30:06.3315677Z # Subtest: custody read EIO fails closed with no sensitive diagnostic
+2026-10-12T16:30:06.3317135Z ok 38 - custody read EIO fails closed with no sensitive diagnostic
+2026-10-12T16:30:06.3318190Z   ---
+2026-10-12T16:30:06.3318708Z   duration_ms: 103.502482
+2026-10-12T16:30:06.3319331Z   type: 'test'
+2026-10-12T16:30:06.3319817Z   ...
+2026-10-12T16:30:06.3320670Z # Subtest: custody read ETIMEDOUT fails closed with no sensitive diagnostic
+2026-10-12T16:30:06.3321842Z ok 39 - custody read ETIMEDOUT fails closed with no sensitive diagnostic
+2026-10-12T16:30:06.3322630Z   ---
+2026-10-12T16:30:06.3323124Z   duration_ms: 102.161461
+2026-10-12T16:30:06.3323662Z   type: 'test'
+2026-10-12T16:30:06.3324173Z   ...
+2026-10-12T16:30:06.3324624Z 1..39
+2026-10-12T16:30:06.3325091Z # tests 39
+2026-10-12T16:30:06.3325573Z # suites 0
+2026-10-12T16:30:06.3326044Z # pass 39
+2026-10-12T16:30:06.3326511Z # fail 0
+2026-10-12T16:30:06.3326982Z # cancelled 0
+2026-10-12T16:30:06.3327467Z # skipped 0
+2026-10-12T16:30:06.3328227Z # todo 0
+2026-10-12T16:30:06.3328752Z # duration_ms 4552.840653
+2026-10-12T16:30:06.3391506Z ##[group]Run node .agents/scripts/accepted-scope-successor-check.mjs
+2026-10-12T16:30:06.3392048Z [36;1mnode .agents/scripts/accepted-scope-successor-check.mjs[0m
+2026-10-12T16:30:06.3455913Z shell: /usr/bin/bash -e {0}
+2026-10-12T16:30:06.3456363Z ##[endgroup]
+2026-10-12T16:30:09.1249697Z ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH
+2026-10-12T16:30:09.1334290Z ##[error]Process completed with exit code 1.
+2026-10-12T16:30:09.1486076Z Post job cleanup.
+2026-10-12T16:30:09.2476431Z [command]/usr/bin/git version
+2026-10-12T16:30:09.2523635Z git version 2.55.0
+2026-10-12T16:30:09.2567966Z Temporarily overriding HOME='/home/runner/work/_temp/bcb0c4fd-a5b1-4c9f-b7a7-917f8b703870' before making global git config changes
+2026-10-12T16:30:09.2571627Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-12T16:30:09.2574792Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AI-Clinic-OS/AI-Clinic-OS
+2026-10-12T16:30:09.2623220Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-12T16:30:09.2670115Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-12T16:30:09.2938051Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-12T16:30:09.2970089Z http.https://github.com/.extraheader
+2026-10-12T16:30:09.2984423Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-10-12T16:30:09.3025981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-12T16:30:09.3303888Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-12T16:30:09.3346322Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-12T16:30:09.3769077Z Cleaning up orphan processes
+2026-10-12T16:30:09.4232727Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -281,3 +281,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 [ACI-0375 Pax核验与七文档格式后继](governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md) — DRAFT / AWAITING_VALIDATION；49路径/101引用统计、来源与remote快照限定；新格式不改原接受字节，CI/临床/发布门禁保持。
 
 - [ACI-0381 原0374/0375 CI返修](./governance/ACI-0381-0374-0375-CI-REPAIR.md)：DRAFT / IMPLEMENTED_CANDIDATE，本机主开发，原候选/失败保留，新CI和独立复核另记。
+
+- ACI-0381原始证据与实际CI：[final-status](../.agents/work-items/evidence/ACI-0381/final-status.md)，source3ff3784/PR19 Governance PASS，Release FAIL；证据保管后继不是新源码测试/接受。

@@ -1,0 +1,13 @@
+{
+  "candidate": "3ff3784f4804b49f654fdb6dbb103b6374af8645",
+  "tree": "83f8d47d0e95a1c844d34f5260b6db6c891825c3",
+  "branch": "codex/aci0381-0375-ci-repair",
+  "repository_private": true,
+  "ref_matches": true,
+  "tree_matches": true,
+  "pull_request": 19,
+  "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/19",
+  "base": "codex/aci0375-pax-ci-clarification",
+  "merged": false,
+  "checked_at": "2026-10-13T00:36:36.666302+08:00"
+}

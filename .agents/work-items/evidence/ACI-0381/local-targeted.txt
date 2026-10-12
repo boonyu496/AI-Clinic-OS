@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0381-0375-ci-repair/Clinic Management System/services/integration
+
+
+ Test Files  9 passed (9)
+      Tests  132 passed (132)
+   Start at  00:31:48
+   Duration  9.31s (transform 2.73s, setup 0ms, import 6.77s, tests 9.42s, environment 1ms)
+

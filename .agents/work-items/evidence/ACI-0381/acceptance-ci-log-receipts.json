@@ -1,0 +1,90 @@
+{
+  "candidate": "92eb05ace588a1a88d65309220b825c88d17654b",
+  "checked_at": "2026-10-13T00:42:27.599690+08:00",
+  "records": [
+    {
+      "run": 38277738152,
+      "job": 114907239327,
+      "name": "Immutable Release Gates",
+      "conclusion": "failure",
+      "candidate": "92eb05ace588a1a88d65309220b825c88d17654b",
+      "sha256": "ced62babe98ded2c88d57e5bdf331b288e4a289f41823b1d0753c76b2d9cdf11",
+      "bytes": 91286,
+      "filename": "acceptance-38277738152.log",
+      "checkouts": [
+        {
+          "commit": "87e47a83154ea2e3774a0a2758e66979e09b67ac",
+          "tree": "950394a0ee69aa5859436a8b9597be2e71ab9976",
+          "candidate_tree_matches": true
+        }
+      ],
+      "evidence_lines": [
+        "2026-10-12T16:30:01.7099341Z # tests 90",
+        "2026-10-12T16:30:01.7100455Z # pass 90",
+        "2026-10-12T16:30:01.7100883Z # fail 0",
+        "2026-10-12T16:30:01.7101767Z # skipped 0",
+        "2026-10-12T16:30:06.3325091Z # tests 39",
+        "2026-10-12T16:30:06.3326044Z # pass 39",
+        "2026-10-12T16:30:06.3326511Z # fail 0",
+        "2026-10-12T16:30:06.3327467Z # skipped 0",
+        "2026-10-12T16:30:09.1249697Z ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+        "2026-10-12T16:30:09.1334290Z ##[error]Process completed with exit code 1."
+      ],
+      "custody_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0381/acceptance-release-ci-raw.txt",
+        "integrity_sha256": "ced62babe98ded2c88d57e5bdf331b288e4a289f41823b1d0753c76b2d9cdf11"
+      }
+    },
+    {
+      "run": 38277738198,
+      "job": 114907239608,
+      "name": "Agent Governance",
+      "conclusion": "success",
+      "candidate": "92eb05ace588a1a88d65309220b825c88d17654b",
+      "sha256": "bc77c88cc05dbf0ebf4e53ff305e9273fd1010ae02a4a234e2105ecd0dea7b97",
+      "bytes": 207713,
+      "filename": "acceptance-38277738198.log",
+      "checkouts": [
+        {
+          "commit": "87e47a83154ea2e3774a0a2758e66979e09b67ac",
+          "tree": "950394a0ee69aa5859436a8b9597be2e71ab9976",
+          "candidate_tree_matches": true
+        }
+      ],
+      "evidence_lines": [
+        "2026-10-12T16:30:11.7128571Z # tests 25",
+        "2026-10-12T16:30:11.7130313Z # pass 25",
+        "2026-10-12T16:30:11.7130868Z # fail 0",
+        "2026-10-12T16:30:11.7132081Z # skipped 0",
+        "2026-10-12T16:30:17.4820958Z # tests 8",
+        "2026-10-12T16:30:17.4822015Z # pass 8",
+        "2026-10-12T16:30:17.4822504Z # fail 0",
+        "2026-10-12T16:30:17.4823477Z # skipped 0",
+        "2026-10-12T16:30:17.5433878Z CATALOG_ENCRYPTED_CUSTODY=PASS operation=decrypt original_sha256=b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623 clinical_activation=false",
+        "2026-10-12T16:30:20.5942956Z # tests 25",
+        "2026-10-12T16:30:20.5944378Z # pass 25",
+        "2026-10-12T16:30:20.5944967Z # fail 0",
+        "2026-10-12T16:30:20.5946117Z # skipped 0",
+        "2026-10-12T16:30:58.5369481Z # tests 11",
+        "2026-10-12T16:30:58.5370952Z # pass 11",
+        "2026-10-12T16:30:58.5371657Z # fail 0",
+        "2026-10-12T16:30:58.5372899Z # skipped 0",
+        "2026-10-12T16:31:51.2713249Z packages/design-tokens test: # tests 4",
+        "2026-10-12T16:31:51.2715244Z packages/design-tokens test: # pass 4",
+        "2026-10-12T16:31:51.2716057Z packages/design-tokens test: # fail 0",
+        "2026-10-12T16:31:51.2717789Z packages/design-tokens test: # skipped 0",
+        "2026-10-12T16:31:52.3330217Z packages/prescription-safety test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m",
+        "2026-10-12T16:31:52.3360157Z packages/prescription-safety test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m50 passed\u001b[39m\u001b[22m\u001b[90m (50)\u001b[39m",
+        "2026-10-12T16:32:47.6329067Z services/integration test:  \u001b[32m✓\u001b[39m src/database/diagnosis-catalog-release-repository.pg.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 16582\u001b[2mms\u001b[22m\u001b[39m",
+        "2026-10-12T16:34:12.8770512Z services/integration test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m245 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m22 skipped\u001b[39m\u001b[90m (267)\u001b[39m",
+        "2026-10-12T16:34:12.8795569Z services/integration test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2099 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m136 skipped\u001b[39m\u001b[90m (2235)\u001b[39m",
+        "2026-10-12T16:36:18.6697848Z apps/doctor-web test: \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m72 passed\u001b[39m\u001b[22m\u001b[90m (72)\u001b[39m",
+        "2026-10-12T16:36:18.6705670Z apps/doctor-web test: \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m514 passed\u001b[39m\u001b[22m\u001b[90m (514)\u001b[39m"
+      ],
+      "custody_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0381/acceptance-governance-ci-raw.txt",
+        "integrity_sha256": "bc77c88cc05dbf0ebf4e53ff305e9273fd1010ae02a4a234e2105ecd0dea7b97"
+      }
+    }
+  ]
+}
