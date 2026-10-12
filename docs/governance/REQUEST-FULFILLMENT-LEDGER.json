@@ -8754,9 +8754,13 @@
       "depends_on": ["REQ-W00", "REQ-W01"],
       "work_item_ids": ["ACI-0379"],
       "allowed_change_paths": [
+        ".agents/private-test-fixtures/catalog-2022.enc",
+        ".agents/private-test-fixtures/catalog-2022.metadata.json",
         ".agents/scripts/accepted-scope-successor.mjs",
         ".agents/scripts/build-scope-repair-package.py",
         ".agents/scripts/catalog-ci-fixture.test.py",
+        ".agents/scripts/catalog-encrypted-custody.mjs",
+        ".agents/scripts/catalog-encrypted-custody.test.mjs",
         ".agents/scripts/prepare-catalog-ci-fixture.py",
         ".agents/scripts/scope-freeze-binding.mjs",
         ".agents/scripts/scope-freeze-binding.test.mjs",
@@ -8765,9 +8769,13 @@
         ".agents/work-items/evidence/ACI-0379/W00-historical-custody-receipt.json",
         ".agents/work-items/evidence/ACI-0379/candidate.json",
         ".agents/work-items/evidence/ACI-0379/checks.json",
+        ".agents/work-items/evidence/ACI-0379/encrypted-custody-configuration.json",
+        ".agents/work-items/evidence/ACI-0379/encrypted-custody-local-checks.json",
+        ".agents/work-items/evidence/ACI-0379/encrypted-custody-tests.json",
         ".agents/work-items/evidence/ACI-0379/historical-custody/agent-governance.yml",
         ".agents/work-items/evidence/ACI-0379/implementation-tests.json",
         ".agents/work-items/evidence/ACI-0379/owner-authorization.md",
+        ".agents/work-items/evidence/ACI-0379/owner-ci-custody-authorization.md",
         ".agents/work-items/evidence/ACI-0379/scope-repair-package.json",
         ".agents/work-items/handoffs/ACI-0379.md",
         ".agents/work-items/handoffs/HANDOFF-INDEX.md",
@@ -8843,7 +8851,7 @@
       },
       "implementation_evidence_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0379/implementation-tests.json",
-        "integrity_sha256": "e8829a73383b14462750c21006d63ee4d68373562a86159a30690850c7343ec6"
+        "integrity_sha256": "5fdd4b698c6d65cb1ace4ddee4289c4b4d3c85dc76a0ae34034124a785510c4b"
       },
       "candidate_sha": null,
       "validation_ref": null,

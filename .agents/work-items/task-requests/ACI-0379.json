@@ -11,15 +11,15 @@
     "clinic_id": "GLOBAL",
     "authorization_proof": {
       "proof_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-authorization.md",
-        "integrity_sha256": "ef6ff42993d20b4abf05a889a848522febe11226b276fd95e1a0eaf1bf8cd327",
+        "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-ci-custody-authorization.md",
+        "integrity_sha256": "a15e039756283956fd2b3d0b7f880889b364caacb39662e6d35118b69799bd45",
         "kind": "decision",
         "classification": "NO_PATIENT_DATA"
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-19T16:00:00Z",
-      "scope_hash": "0c5737d1eb293d703cc9467438c68d1a024dd9e188a392675e047d9d7ef00b3b"
+      "scope_hash": "ab7c7332ef0c9dbb41af1fd1f245c12c65fe755170e28174c71420eb6b4e3790"
     }
   },
   "message_id": "032c784d-2587-41b7-98d2-5eaf8b00e29d",
@@ -60,16 +60,20 @@
       }
     ]
   },
-  "objective": "W02/W24实际修复CI固定官方原件/隔离PG、scope原AP037301格式，交付完整包含与50继承路径累积审核候选；保留接受原件、拒绝边界和临床门禁。",
+  "objective": "W02/W24实际修复CI固定官方原件/隔离PG、scope原AP037301格式，交付完整包含与50继承路径累积审核候选；保留接受原件、拒绝边界和临床门禁。 本后继按owner新授权使用私有仓库加密固定测试原件，配置专用key并实跑原CI。",
   "non_goals": [
     "不改生产业务/迁移/AP/VR/tag；仅补App.test.tsx夹具并保留全部原断言和测试",
     "不自独立验收/owner接受、不merge/deploy/临床激活",
-    "不绕过scope/失败门禁、不上传全文/证件/患者/凭据"
+    "不绕过scope/失败门禁，不Git/日志/cache/artifact保管原件或密钥明文；仅按owner授权私有CI密文保管"
   ],
   "allowed_paths": [
+    ".agents/private-test-fixtures/catalog-2022.enc",
+    ".agents/private-test-fixtures/catalog-2022.metadata.json",
     ".agents/scripts/accepted-scope-successor.mjs",
     ".agents/scripts/build-scope-repair-package.py",
     ".agents/scripts/catalog-ci-fixture.test.py",
+    ".agents/scripts/catalog-encrypted-custody.mjs",
+    ".agents/scripts/catalog-encrypted-custody.test.mjs",
     ".agents/scripts/prepare-catalog-ci-fixture.py",
     ".agents/scripts/scope-freeze-binding.mjs",
     ".agents/scripts/scope-freeze-binding.test.mjs",
@@ -78,9 +82,13 @@
     ".agents/work-items/evidence/ACI-0379/W00-historical-custody-receipt.json",
     ".agents/work-items/evidence/ACI-0379/candidate.json",
     ".agents/work-items/evidence/ACI-0379/checks.json",
+    ".agents/work-items/evidence/ACI-0379/encrypted-custody-configuration.json",
+    ".agents/work-items/evidence/ACI-0379/encrypted-custody-local-checks.json",
+    ".agents/work-items/evidence/ACI-0379/encrypted-custody-tests.json",
     ".agents/work-items/evidence/ACI-0379/historical-custody/agent-governance.yml",
     ".agents/work-items/evidence/ACI-0379/implementation-tests.json",
     ".agents/work-items/evidence/ACI-0379/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0379/owner-ci-custody-authorization.md",
     ".agents/work-items/evidence/ACI-0379/scope-repair-package.json",
     ".agents/work-items/handoffs/ACI-0379.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
@@ -147,7 +155,7 @@
   "forbidden_actions": [
     "不改生产业务/迁移/AP/VR/tag；仅补App.test.tsx夹具并保留全部原断言和测试",
     "不自独立验收/owner接受、不merge/deploy/临床激活",
-    "不绕过scope/失败门禁、不上传全文/证件/患者/凭据"
+    "不绕过scope/失败门禁，不Git/日志/cache/artifact保管原件或密钥明文；仅按owner授权私有CI密文保管"
   ],
   "inputs": [
     {
@@ -158,7 +166,7 @@
     },
     {
       "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
-      "integrity_sha256": "a591e370c3c6b5a25a3e3efb044dff2c37b4d66e1865748fed99e4e8488ce445",
+      "integrity_sha256": "c43ea80c76d2d6d48acb7a3ea302763dcaa194990dc746390613df7d457df190",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     }
@@ -176,5 +184,5 @@
     "完整新Candidate/tree绑定，保全共享既有内容并同步真实CI/用户协助步骤"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "94d30daa0b95895e2caeeab016a7ef315f468480e3589ecfd8ac6fe8fdd9e260"
+  "integrity_sha256": "22ad342e986de38fa264bfded94352f62916f8b8bd0c303a64c90496d1f76420"
 }

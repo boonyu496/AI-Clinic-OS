@@ -11,8 +11,8 @@
     "clinic_id": "GLOBAL",
     "authorization_proof": {
       "proof_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-authorization.md",
-        "integrity_sha256": "ef6ff42993d20b4abf05a889a848522febe11226b276fd95e1a0eaf1bf8cd327",
+        "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-ci-custody-authorization.md",
+        "integrity_sha256": "a15e039756283956fd2b3d0b7f880889b364caacb39662e6d35118b69799bd45",
         "kind": "decision",
         "classification": "NO_PATIENT_DATA"
       },
@@ -31,13 +31,13 @@
   "evidence": [
     {
       "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
-      "integrity_sha256": "a591e370c3c6b5a25a3e3efb044dff2c37b4d66e1865748fed99e4e8488ce445",
+      "integrity_sha256": "c43ea80c76d2d6d48acb7a3ea302763dcaa194990dc746390613df7d457df190",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "016acc832bca30a572868b18aaef9f89d7d06e31ea686dc72838ba85434326d5",
+      "integrity_sha256": "08f2a49cbcd394ae9f82ee197607cbd0871a99dafc01297d6ff4921d04a31822",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -79,13 +79,13 @@
   "artifacts": [
     {
       "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
-      "integrity_sha256": "a591e370c3c6b5a25a3e3efb044dff2c37b4d66e1865748fed99e4e8488ce445",
+      "integrity_sha256": "c43ea80c76d2d6d48acb7a3ea302763dcaa194990dc746390613df7d457df190",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "016acc832bca30a572868b18aaef9f89d7d06e31ea686dc72838ba85434326d5",
+      "integrity_sha256": "08f2a49cbcd394ae9f82ee197607cbd0871a99dafc01297d6ff4921d04a31822",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -126,13 +126,13 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "016acc832bca30a572868b18aaef9f89d7d06e31ea686dc72838ba85434326d5",
+      "integrity_sha256": "08f2a49cbcd394ae9f82ee197607cbd0871a99dafc01297d6ff4921d04a31822",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
-      "integrity_sha256": "a591e370c3c6b5a25a3e3efb044dff2c37b4d66e1865748fed99e4e8488ce445",
+      "integrity_sha256": "c43ea80c76d2d6d48acb7a3ea302763dcaa194990dc746390613df7d457df190",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
@@ -144,5 +144,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "da9eb16ebc660e9a9f1947d54d50ddfe30ecd3da75b9cacf75206370df3ae01d"
+  "integrity_sha256": "b279689e37bfbc3d5d11d13d22e8b60c41c81ed27bc8485acf097e8d643aeee6"
 }

@@ -69,14 +69,27 @@ jobs:
       - name: Test pinned source custody rejection cases
         run: python3 .agents/scripts/catalog-ci-fixture.test.py
 
-      - name: Prepare exact public original in ephemeral test custody
+      - name: Test encrypted original custody rejection cases
         env:
+          CATALOG_CI_FIXTURE_KEY: ${{ secrets.CATALOG_CI_FIXTURE_KEY }}
+        run: |
+          if [ -n "$CATALOG_CI_FIXTURE_KEY" ]; then
+            node --test .agents/scripts/catalog-encrypted-custody.test.mjs
+          fi
+
+      - name: Prepare exact original in ephemeral test custody
+        env:
+          CATALOG_CI_FIXTURE_KEY: ${{ secrets.CATALOG_CI_FIXTURE_KEY }}
           CATALOG_CI_FIXTURE_URL: ${{ secrets.CATALOG_CI_FIXTURE_URL }}
           CATALOG_CI_CUSTODY_CONFIRMED: ${{ vars.CATALOG_CI_CUSTODY_CONFIRMED }}
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libarchive-tools
-          python3 .agents/scripts/prepare-catalog-ci-fixture.py "$RUNNER_TEMP/aci0379-catalog.xlsx"
+          if [ -n "$CATALOG_CI_FIXTURE_KEY" ]; then
+            node .agents/scripts/catalog-encrypted-custody.mjs decrypt .agents/private-test-fixtures/catalog-2022.enc "$RUNNER_TEMP/aci0379-catalog.xlsx"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libarchive-tools
+            python3 .agents/scripts/prepare-catalog-ci-fixture.py "$RUNNER_TEMP/aci0379-catalog.xlsx"
+          fi
 
       - name: Run repository verification
         env:

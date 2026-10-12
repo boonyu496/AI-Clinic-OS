@@ -48,3 +48,11 @@ PR16首个Governance run38238385850/job114774601150已实跑：PG16容器与外�
 4. 配置完成后在新Candidate对应的Agent Governance运行页点Re-run failed jobs，或告知“两个CI保管配置已完成”，由Codex只复跑该候选并回读原日志。它会核对993594 bytes及固定SHA256，成功才跑原verify；失败或过期不能PASS。Private入口全流程没有读取本机/诊所凭据或写诊所数据；未配置则只尝试原官方来源。
 
 另一个阻断是独立接受/registry激活，不能用以上Secrets解除。先让Muse按本报告提示词复核PR16完整SHA，再由owner对实际PASS范围决定签收。无需用户写代码/改AP/手抄50hash。
+
+## 已授权的私有仓库加密测试保管后继
+
+用户已直接授权“允许，仅供私有 CI 测试保管，由你完成配置”。无需用户找直链/新增存储/runner或手填设置。仓库private状态在执行前重新核验；仅固定原件AES256-GCM密文进入.agents/private-test-fixtures，专用Actions secret CATALOG_CI_FIXTURE_KEY存随机key，CATALOG_CI_CUSTODY_CONFIRMED=true只批准CI临时保管；原件/密钥明文不Git/日志/artifact/cache。7项本机提案验证已完成，受控后继另8项实际密文拒绝/恢复用例纳入CI。
+
+CI优先用专用key解密，认证、993594 bytes及原SHA256校验全部成功才运行原pnpm verify；失败不回退为假原件或跳测试，always清理自己的runner.temp原件。没有key时保留旧官方/私库获取流程。生产业务/API/迁移不改。许可/currentness/医师签署/临床激活状态不改变，GO_LIVE_WITHHELD。历史下载FAIL保留；实际远端是否通过必须按新完整SHA/run/job原日志判定。原50路径累积独立复核、VR036202原FAIL处置及AP030501旧占位hash校正、owner/registry接受仍阻断Release，不由key解除。
+
+加密保管授权见evidence/ACI-0379/owner-ci-custody-authorization.md；实际新控制测试、专用配置metadata与远端回读在交接/本项执行回执，用户不承担配置步骤。回退仅停用/轮换该专用入口/key并保留候选与证据，无诊所数据迁移/服务操作。
