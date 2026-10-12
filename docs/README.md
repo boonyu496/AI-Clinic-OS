@@ -279,3 +279,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 [本地远端对账](governance/LOCAL_REMOTE_RECONCILIATION.md) — DRAFT / AWAITING_VALIDATION；75 worktree、111原本地提交、17缺失freeze原对象清单；PR8原接受源已交审核分支，新CI两项FAIL，GO_LIVE_WITHHELD。
 
 [ACI-0375 Pax核验与七文档格式后继](governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md) — DRAFT / AWAITING_VALIDATION；49路径/101引用统计、来源与remote快照限定；新格式不改原接受字节，CI/临床/发布门禁保持。
+
+- [ACI-0381 原0374/0375 CI返修](./governance/ACI-0381-0374-0375-CI-REPAIR.md)：DRAFT / IMPLEMENTED_CANDIDATE，本机主开发，原候选/失败保留，新CI和独立复核另记。

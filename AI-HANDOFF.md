@@ -22236,3 +22236,11 @@ AP037001签收前驱角色返修，14独立raw/51path/selfhash核验，旧FAIL�
 其他AI新exact核7路径/全部治理/冻结链，重跑64+344和本地受控浏览器；PASS交owner，再满足实际材料/真实FHIR与发布门禁。
 ## 更新日志
 - 2026-10-11T16:35:33.714Z codex@host完成授权UI后继软件自测；建议react-best-practices、frontend-testing-debugging及独立复核协议。
+
+## codex@host | 2026-10-13T00:36:08.299533+08:00 | ACI0381原0374/0375 CI受控返修
+
+用户要求继续解决37/75，直接Parent e2bbb7a64edb5c4789a676edaebbb985fb095ecc建立新后继；仅workflow固定原件/隔离PG接线及复用已获owner私有CI授权、独立PASS的dfb原密文和8用例/helper，不改原业务/API/迁移/依赖/七文档/verify/断言或Release guard。历史W00workflow原bytes新保管，仅新receipt URI迁移，旧AP/VR/候选/失败保持。
+
+本机8保管用例/25门禁/schema/self/raw/治理/交接/敏感PASS；初ledger映射用例FAIL已恢复原历史映射并保管原日志。完整verify后端2053PASS/3超时/147环境SKIP、原PG不可用FAIL，原日志保留，不虚称full PASS。只用maxWorkers2重跑受影响回归及三超时套件，前端和完整构建另跑PASS，actual计数见原日志/supplemental-checks；真实PG与完整verify接入新CI等待实际回读。非实施者请求见review-request.md，不自行终验或自动发消息。
+
+数据归属/tenant/权限/审计/临床安全/接口与迁移均无变化。0374/0375原失败和附条件PASS不改，不靠其他SHA销项。用户签收/门禁通过项合并授权有效，但独立新返修与Release仍须实际通过；GO_LIVE_WITHHELD，无部署。建议karpathy-guidelines。
