@@ -1,0 +1,9 @@
+ACI-0373 POSTGRESQL INTEGRATION TEST RUN
+Cluster: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) private runtime
+Endpoint: postgresql://fixture@127.0.0.1:55993/postgres via bridge
+New Material Draft PG Repository:
+  - src/database/diagnosis-material-draft-repository.pg.test.ts: 11 tests passed, 0 skipped
+Catalog Release PG Regression:
+  - src/database/diagnosis-catalog-release-repository.pg.test.ts: 11 tests passed, 0 skipped
+Total PG tests: 2 files, 22 tests passed, 0 skipped
+Database cleanup: private bridge and PG cluster stopped cleanly; test schemas preserved

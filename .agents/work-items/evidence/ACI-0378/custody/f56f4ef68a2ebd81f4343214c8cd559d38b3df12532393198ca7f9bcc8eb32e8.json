@@ -1,0 +1,33 @@
+{
+  "work_item_id": "ACI-0362",
+  "acceptance_id": "AP-036201",
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "parent_sha": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "review_base_sha": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+  "tree_sha": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+  "tag": "freeze/aci-0362-scribe-owner-accepted-20261011",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+    "integrity_sha256": "285f84f67d2de6b1093c1388903c5d07ab30a14ee5e71b58778e796cc1cb8cd8"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0362-candidate-r2.json",
+    "integrity_sha256": "c1be327b8fb524451f8e55e2c8f6146ce762be83571f0371683d6bb76689b394"
+  },
+  "immutable_refs": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0362-VR-036202.json",
+      "integrity_sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-review.json",
+      "integrity_sha256": "fe3d21a525f8cfec094161404b09404bd462d2f82620dc10a45e6b414fb36f3b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-test-site-publication/publication-completion.json",
+      "integrity_sha256": "0f1e126099b0a5fa5827fab7ce74941d1d9b16e7c8e7e0e4201751c2a66c8028"
+    }
+  ],
+  "release_status": "TEST_SITE_PUBLISHED_FORMAL_RELEASE_PENDING",
+  "integrity_sha256": "89df2c69a30ebe6737b0fd65993e49b18c236cbabbac3c7d2d64f4bbddc8a22f"
+}

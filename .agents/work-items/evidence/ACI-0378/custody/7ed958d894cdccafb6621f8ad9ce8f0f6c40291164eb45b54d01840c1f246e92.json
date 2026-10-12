@@ -1,0 +1,26 @@
+{
+  "work_item_id": "ACI-0368",
+  "acceptance_id": "AP-036801",
+  "candidate_sha": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+  "parent_sha": "0e4ce0aa9bcaac558fb9eaad76010a3e6e41d664",
+  "review_base_sha": "f23d3544096502b1fe9510e394a3090d7595e103",
+  "tree_sha": "6b0a1272871ca785ae3a83cdb69c04eefe53825b",
+  "tag": "freeze/aci-0368-w04-condition-source-guard-accepted-20261011",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0368-owner-final-acceptance.json",
+    "integrity_sha256": "6ec8b438adaf6479aeb88dadd4de347fceb4a0592d45fd39ad35cf1c9e5ae809"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-candidate.json",
+    "integrity_sha256": "708010edfd43ad4183d82f446a837347383da1487e6b26a03e555881719a2354"
+  },
+  "immutable_refs": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+      "integrity_sha256": "91420b32fb4d1774949a4e37715402ebfb788fc0a112c455663b920d2bbe93e6"
+    }
+  ],
+  "release_status": "RELEASE_PENDING",
+  "full_w04_status": "PARTIAL",
+  "integrity_sha256": "f9d5c9a7d1c844feabe6cfc4ecfdcc6442868ba648ac32ad4d351c7839323cc2"
+}

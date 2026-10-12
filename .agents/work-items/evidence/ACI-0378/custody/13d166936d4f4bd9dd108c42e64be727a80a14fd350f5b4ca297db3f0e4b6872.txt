@@ -1,0 +1,22 @@
+ACI-0371 independent scope
+candidate 295b14e59bb26029db4f0e6b03617f58b048e6b8
+parent_review_base 3879847cc0545f626b802b8841f406da545f1d23
+tree 57645430dfbd2808e82253e822f9624c404e8e92
+review_worktree C:/Temp/clinic-aci0371-review-295b14e5
+status porcelain empty
+shared pin equals C:/Temp/aci0371/candidate.json
+bindings 61
+diff_vs_review_base 61
+raw_blob_mismatch 0
+business_paths 7
+apps/doctor-web/src/api/clinic-api.ts
+apps/doctor-web/src/api/diagnosis-catalog-contract.ts
+apps/doctor-web/src/api/diagnosis-catalog-api.test.ts
+apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx
+apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx
+apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.tsx
+apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.test.tsx
+sql_package_lock_diff none
+VR-036901 conclusion FAIL commit 2774cc1756a268f19ab40c6266c67c960ec63b38 unchanged
+AP-037001 freeze candidate 3879847cc0545f626b802b8841f406da545f1d23 full_w04 PARTIAL
+frozen_install pnpm 11.16.0 lockfile up to date packages 315

@@ -1,0 +1,2 @@
+tsc --noEmit produced no diagnostics
+EXIT=0 SECONDS=21.39

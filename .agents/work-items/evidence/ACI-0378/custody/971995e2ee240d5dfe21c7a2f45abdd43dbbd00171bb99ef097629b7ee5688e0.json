@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-035401",
+  "work_item_id": "ACI-0354",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-10T07:53:23.376094+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0354-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "72980d87ec53d27621d4634f8d08f51a4199fd3cb56459e500357fbf0970449c"
+  },
+  "accepted_candidate": {
+    "commit_sha": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+    "parent_sha": "5c71110d8aaf75b65c674a327eedeb0b3930cf37",
+    "review_base_sha": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+    "tree_sha": "f72c51e0b4b207d9f31573c938a91c1b1f11364b",
+    "validation_report": "VR-035401"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0354-VR-035401.json",
+      "integrity_sha256": "766a18affd8d847387d2ca4822cc54e113e56f05ee75821b36545ecc392b894f"
+    }
+  ],
+  "acceptance_scope": "OWNER_ACCEPTED exact0354/54路径：受控激活43必交876业务、本地完整构建工件与1137文件/73迁移原件绑定及离线恢复；独立122合同与所核实施2328PASS94skip/161合同、首次超时FAIL分列。仅本地源，非正式发布。",
+  "remaining_gates": [
+    "本工单仅完成受控激活与本地完整构建工件验证，非正式生产发布批准（deployment_authorized === false）",
+    "本地编译包与工件仅用于构建与恢复验证，不代表正式容器镜像或已签名 release manifest",
+    "73 个数据库迁移 SQL 仅做哈希绑定，未在数据库上执行迁移（migrations_executed: false）",
+    "托管保护后置状态：GitHub Pro 明确为 OPTIONAL_NOT_A_GATE，实际保护状态保持 UNVERIFIED",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W11 物理设备/真实 ASR、W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持"
+  ],
+  "evidence_notes": [
+    "独立VR035401的122合同与构建日志/工件核验不是独立重跑全workspace，也不是临床E2E。",
+    "本地包build checkpoint5c711与final candidate5ae不同，不能将旧包标为从新最终接受SHA生产构建。",
+    "V1完成后再独立复核与签收后继；当前不签未知候选。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Local source/artifact slice accepted; exact final release, approved configuration/knowledge/rules, deployment and runtime evidence pending."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "be065cfb002a74ca0a954f846891ded8006a706eb180c1ed42ce6d94fce9eae7"
+}

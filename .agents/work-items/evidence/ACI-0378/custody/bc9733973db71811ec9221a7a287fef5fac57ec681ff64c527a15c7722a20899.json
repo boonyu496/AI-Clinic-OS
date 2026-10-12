@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-037101",
+  "work_item_id": "ACI-0371",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "commands": [
+    "FRESH detached review of 295b14e5 against parent 3879847c; 61 pin paths raw/blob match",
+    "FRESH Doctor Web vitest 5 files 64 passed and Integration vitest 22 files 344 passed, 0 skipped",
+    "FRESH controlled browser on 127.0.0.1:5197 using the review tree, desktop and mobile",
+    "FRESH tsc, eslint 7 paths, source lint, prettier, schema, governance, request fulfillment 30/61"
+  ],
+  "results": [
+    {
+      "command": "exact SHA and 61 path binding",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+        "integrity_sha256": "13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872"
+      }
+    },
+    {
+      "command": "408 tests across 27 files with no new PostgreSQL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+        "integrity_sha256": "1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f"
+      }
+    },
+    {
+      "command": "controlled browser selection, unknown key, refresh, materials, version, and late response",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+        "integrity_sha256": "8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d"
+      }
+    },
+    {
+      "command": "typecheck lint format schema governance ledger",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+        "integrity_sha256": "299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25"
+      }
+    }
+  ],
+  "coverage": [
+    "Version list is a selection hint; only formal-codes admission can be selected",
+    "Explicit confirm sends the full eight-field catalogSelection and checks code, display, source, row, and Coding.version",
+    "Selection does not write; success clears it; refresh, query, version, encounter, profile, and expiry clear it",
+    "Unknown outcome keeps the original key and payload; a later rejection does not clear unknown; no browser storage"
+  ],
+  "unverified_items": [
+    "No real source-use receipt, current clinic registration, or personal catalog cosign is configured",
+    "Synthetic HTTP is not a real Medplum/FHIR write or a real-patient end-to-end visit",
+    "The prior 11 PostgreSQL tests are predecessor evidence and were not rerun for this UI slice",
+    "Shared ledger dependency and missing-evidence items remain open; full W04 stays PARTIAL and go-live stays withheld"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+      "integrity_sha256": "13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+      "integrity_sha256": "1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+      "integrity_sha256": "8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+      "integrity_sha256": "299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/typecheck.txt",
+      "integrity_sha256": "c0a1d7bf4eca0421c28aa6fba52072523a7d1cc7ed555f0e11180eceb29e6213"
+    }
+  ],
+  "integrity_sha256": "78c87db1fc76eb0de803b646d09471f7410f1b8044cf6920e11362e3ae75b2c2"
+}

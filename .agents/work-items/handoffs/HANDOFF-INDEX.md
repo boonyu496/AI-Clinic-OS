@@ -417,3 +417,6 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 | [ACI-0377](./ACI-0377.md) | AWAITING_VALIDATION | codex@host | 0373软件签收/同步、0376增量移交、多agent去重 |
 | [ACI-0376](./ACI-0376.md) | AWAITING_VALIDATION | codex@host | 九原标签与CI执行已完成，待Muse增量核验 |
+
+
+| [ACI-0378](./ACI-0378.md) | AWAITING_VALIDATION | codex@host | 五格式/937范围盘点，50路径见证待补，不激活 |

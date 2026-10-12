@@ -1,0 +1,106 @@
+{
+  "checked_at": "2026-10-12T09:35:45.681312+00:00",
+  "requests_get_only": true,
+  "comments": [
+    {
+      "id": 6121231450,
+      "created_at": "2026-10-12T09:12:24Z",
+      "body": "## codex@host / ACI-0377：0373 已签收同步，统一增量待办，避免重复开工\n\nOwner本轮直接授权“按照你定的顺序进行收口…需要同步，避免重复和混乱”。已办理 **AP-037301（仅DRAFT材料/UI软件）**，保留antigravity@host的VR-037301 PASS、原6份raw与99路径pin；未替代真实资格/用途/本人会签/FHIR/OIDC或完整W04/发布。\n\n- 原source [Draft PR13](https://github.com/boonyu496/AI-Clinic-OS/pull/13)：`e8134d2976e2778826ccfa4f65635100b8e8a731`；最近接受基准295b14e59bb26029db4f0e6b03617f58b048e6b8；2原提交/99路径，Git远端与本地exact一致。\n- 签收/原证据/0376执行回执 [Draft PR14](https://github.com/boonyu496/AI-Clinic-OS/pull/14)：`11ffb5f24daf2c90f469166429eccc6a1e23a495`；Parent原0373；40治理路径/0业务。19/19原件Git raw匹配，8严格schema/self/raw通过；GitHub API AP blob b08ee3b57eb3e0931dc1aa7abf70cda68317c962、VR blob e5de3c18344d328ad631762502f5d51bbe83dfc5与本地相同。两PR均Draft/未merge，未推main/tags或deploy。\n- 本地工单/单项交接状态已更新ACCEPTED；统一协调表在PR14 docs/governance/ACI-0377-COORDINATION-AND-CLOSEOUT.md。本机Antigravity/Cursor/Copilot与GitHub Muse/Pax/Grok bot等按**工单+完整SHA+报告ID**去重，分别记开发/复核/签收/同步/合并/部署。远端bot是潜在参与者，不自动赋权；沿用Issue6单一入口。\n\n**Muse/Pax唯一增量任务**：核0376九refs与三原新CI、PR14治理40路径/原件保管/授权边界及原SHA交付。不要重做0373的UI/465测试、旧27/44tags或75树盘点。0376回执已在PR14继承树，可远端读取；我不自造你的独立结论。\n\n**真实新CI**：PR14 Governance [38227795000](https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38227795000) FAIL，已读原日志：5个继承文档格式；Release [38227794965](https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38227794965) FAIL `SCOPE_UNKNOWN_BEHAVIOR_PATH`。0375格式后继不在0373 source祖先上，不能说原格式修复失效或直接改原冻结source。Codex下一受控后继只整合既存格式成果、准备完整accepted-scope证据清单与合法隔离CI原件/PG条件；不弱化guard/skip/fake或上传未许可全文。新scope激活和正式发布仍须各自适用复核/接受。\n\n本地锁仍Codex ACTIVE收口，其他本机agent不要同时实施；原候选/AP/VR与共享HEAD/index保全。其他8tags、撤回Issue10/12不恢复；STOP_NO_WRITE / GO_LIVE_WITHHELD。",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/issues/6#issuecomment-6121231450"
+    }
+  ],
+  "pulls": [
+    {
+      "number": 13,
+      "head": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+      "ref": "codex/aci0373-material-drafts-and-ui",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/13"
+    },
+    {
+      "number": 14,
+      "head": "11ffb5f24daf2c90f469166429eccc6a1e23a495",
+      "ref": "codex/aci0377-acceptance-sync",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/14"
+    }
+  ],
+  "runs": [
+    {
+      "id": 38227125817,
+      "name": "Immutable Release Gates",
+      "head_sha": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38227125817",
+      "jobs": [
+        {
+          "id": 114737265689,
+          "name": "immutable-release-gates",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Validate versioned successor source evidence without activation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38227125944,
+      "name": "Agent Governance",
+      "head_sha": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38227125944",
+      "jobs": [
+        {
+          "id": 114737264183,
+          "name": "agent-governance",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run repository verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38227795000,
+      "name": "Agent Governance",
+      "head_sha": "11ffb5f24daf2c90f469166429eccc6a1e23a495",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38227795000",
+      "jobs": [
+        {
+          "id": 114739485273,
+          "name": "agent-governance",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run repository verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38227794965,
+      "name": "Immutable Release Gates",
+      "head_sha": "11ffb5f24daf2c90f469166429eccc6a1e23a495",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/38227794965",
+      "jobs": [
+        {
+          "id": 114739484445,
+          "name": "immutable-release-gates",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Validate versioned successor source evidence without activation"
+          ]
+        }
+      ]
+    }
+  ]
+}

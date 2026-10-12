@@ -1,0 +1,31 @@
+independent controlled browser
+url http://127.0.0.1:5197/
+root C:/Temp/clinic-aci0371-review-295b14e5
+harness C:/Temp/aci0371-review-cursor-browser
+implementer browser.json 4 screenshots and 4 harness files raw hash match 8/8
+playwright session aci0371-cursor fresh
+dialog listener registered once inside driver
+run-code returned at the first native confirm; chain continued
+eval window.__aci0371Evidence after the chain:
+result PASS
+explicit_choice_no_write true
+exact_selection_transmitted true
+original_key_and_payload_retained true
+original_writes 1
+refresh_clears_selection true
+missing_cosign_blocked true
+wrong_version_blocked true
+late_search_isolated true
+late_confirm_isolated true
+mobile_overflow false
+console_errors 0
+viewports 1280x900 and 390x844
+expected fixture HTTP only: 503 conditions, 409 formal-codes, 409 conditions
+page runtime exceptions 0
+screenshots
+desktop-selected.png 63ac0a558716ecfadfae09b21f47b4de6665e972e5a19875400f0c19d462475e
+unknown-blocked.png ed0a5532cdc6f47f6e71fa01458f48e42297d908055dd22f6c4ffb5b68c7e4bb
+mobile-materials-unavailable.png 3e66cc5398438abdce71ee0e303eedccc76fefdafbb3fe9545944119bb3f273d
+mobile-late-response-isolated.png 728eb1899c25345e7046a59de8f3e46f75c0da928e563c748e11ccf7d6c5caea
+evidence_level ACTUAL_COMPONENT_AND_TYPED_CLIENT_WITH_SYNTHETIC_HTTP_NOT_REAL_FHIR
+not full workspace, not Medplum, not real patient E2E

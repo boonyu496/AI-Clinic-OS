@@ -1,0 +1,7 @@
+Checking formatting...
+[warn] docs/03-FHIR-DATA-MODEL.md
+[warn] docs/05-INTEGRATION-CONTRACT.md
+[warn] docs/09-RBAC-PERMISSIONS.md
+[warn] docs/10-AUDIT-SPEC.md
+[warn] docs/16-TEST-STRATEGY.md
+[warn] Code style issues found in 5 files. Run Prettier with --write to fix.

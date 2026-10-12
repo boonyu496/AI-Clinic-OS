@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-12T08:57:56.857Z",
+  "source": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+  "pin_tree": "505fdab67e76fb91d8247125008aed726056bfc0",
+  "review_base": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "review": "VR-037301",
+  "review_principal": "antigravity@host",
+  "report_self_hash": "PASS",
+  "raw_refs": "6/6 PASS",
+  "cumulative_pin_raw_blob": "99/99 PASS",
+  "candidate_clean": true,
+  "software_scope_only": true,
+  "parent_preparation_not_independently_accepted": true,
+  "go_live": "WITHHELD"
+}

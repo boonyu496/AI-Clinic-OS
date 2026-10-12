@@ -1,0 +1,11 @@
+ACI-0373 UNIT AND REGRESSION TEST RUN
+corepack pnpm --filter doctor-web test: 7 files passed, 78 tests passed, 0 skipped
+  - 14 new material draft tests
+  - 64 regression tests
+services/integration new material draft unit: 2 files passed, 21 tests passed, 0 skipped
+  - src/application/diagnosis-material-draft-service.test.ts (15 tests)
+  - src/routes/diagnosis-material-drafts.test.ts (6 tests)
+services/integration regression suite: 22 files passed, 344 tests passed, 0 skipped
+  - pinned official 2022 workbook: D:/Knowledge/AI-Clinic-OS/reference-data/diagnosis/nhc-2.0-2022-summary/疾病分类与代码国家临床版2.0（2022汇总版）.xlsx
+  - preview draft: C:/Temp/aci0324-full-draft-preview.json
+Total unit/regression: 31 files, 443 tests, 0 skipped

@@ -1,0 +1,12 @@
+Doctor Web vitest 5 files 64 passed 0 skipped
+src/api/diagnosis-catalog-api.test.ts
+src/api/clinic-api.test.ts
+src/workspace/FormalDiagnosisCatalogPicker.test.tsx
+src/workspace/EncounterDiagnosisPanel.test.tsx
+src/workspace/clinic-medical-profile.test.ts
+Integration vitest 22 files 344 passed 0 skipped
+workbook ACI0365_TEST_WORKBOOK_PATH and DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH pinned 2022 summary
+preview ACI0324_TEST_PREVIEW_PATH=C:/Temp/aci0324-full-draft-preview.json
+total 408 tests 27 files 0 skipped
+new PostgreSQL not started
+prior 11 PG tests remain predecessor evidence only

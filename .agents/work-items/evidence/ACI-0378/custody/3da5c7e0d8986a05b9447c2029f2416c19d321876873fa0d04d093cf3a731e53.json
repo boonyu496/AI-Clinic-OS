@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0368",
+  "title": "W04正式诊断来源字段静默丢弃拒绝与医师材料核查",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W04正式同版本接线前置：拒绝Condition/coding未知目录来源与授权字段被静默丢弃，应用/HTTP共用strict合同；登记新医师凭证和仍缺的正式纳入证据，不激活目录。",
+  "non_goals": [
+    "不实施新正式2022检索/激活；不伪造现行医师注册或目录本人会签、来源许可",
+    "不改已接受0365/0367候选原件；不改共享业务，不写实际账号/患者/FHIR/ERP/数据库",
+    "不merge/push/deploy、不解除W06依赖或GO_LIVE_WITHHELD"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-history.ts",
+    "services/integration/src/application/clinical-record-application-service.ts",
+    "services/integration/src/application/clinical-record-application-service.test.ts",
+    "services/integration/src/routes/clinical-records.test.ts",
+    ".agents/work-items/ACI-0368.json",
+    ".agents/work-items/task-requests/ACI-0368.json",
+    ".agents/work-items/agent-outputs/ACI-0368.json",
+    ".agents/work-items/handoffs/ACI-0368.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md",
+    ".agents/work-items/evidence/ACI-0368/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0368/red-tests.txt",
+    ".agents/work-items/evidence/ACI-0368/tests.txt",
+    ".agents/work-items/evidence/ACI-0368/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0368/format.txt",
+    ".agents/work-items/evidence/ACI-0368/governance.txt",
+    ".agents/work-items/evidence/ACI-0368/work-items.txt",
+    ".agents/work-items/evidence/ACI-0368/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0368/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0368/source-lint.txt",
+    ".agents/work-items/evidence/ACI-0368/schema.txt",
+    ".agents/work-items/evidence/ACI-0368/checks.json",
+    ".agents/work-items/evidence/ACI-0368/material-status.json",
+    ".agents/work-items/evidence/ACI-0368/initial-failures.txt",
+    ".agents/work-items/evidence/ACI-0368/historical-custody.json",
+    ".agents/work-items/evidence/ACI-0368-candidate.json",
+    ".agents/work-items/ACI-0367.json",
+    ".agents/work-items/handoffs/ACI-0367.md",
+    ".agents/work-items/evidence/ACI-0367-candidate.json",
+    ".agents/work-items/validation-reports/ACI-0367-VR-036701.json",
+    ".agents/work-items/validation-reports/ACI-0367-VR-036701.md",
+    ".agents/work-items/approvals/ACI-0367-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0367-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0367-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0367-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0367-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/scope.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/new-tests.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/pg-identity.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/regressions.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/format.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/governance.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/work-items.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/ledger.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0367-VR-036701/lint.txt",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "不实施新正式2022检索/激活；不伪造现行医师注册或目录本人会签、来源许可",
+    "不改已接受0365/0367候选原件；不改共享业务，不写实际账号/患者/FHIR/ERP/数据库",
+    "不merge/push/deploy、不解除W06依赖或GO_LIVE_WITHHELD"
+  ],
+  "acceptance_criteria": [
+    "两类未知字段在HTTP和应用入口拒绝且不开意图/不调用FHIR；旧合法Condition/成功回读合同保持",
+    "复用原件/解析/STAGED版本和临床schema，无重复获取/第二套目录",
+    "新医师提名及两凭证收讫采用私人受控引用，不伪称当前诊所注册/本人会签",
+    "前驱AP036701/VR036701与候选冻结保全，后继自身须不同AI复核",
+    "相称临床/目录/授权/恢复回归、类型/治理/实际路径覆盖通过，真实FHIR/生产未验证明确保留"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0368.json",
+    "integrity_sha256": "350c1701ad502b36e75057b8e0cf822f7ded87651bf4dabc1b0119ad3ff6391e"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0368-owner-final-acceptance.json",
+    "integrity_sha256": "6ec8b438adaf6479aeb88dadd4de347fceb4a0592d45fd39ad35cf1c9e5ae809"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0368.json",
+    "integrity_sha256": "383bb972ac82a5759fa491e76f24162f235d8354697e580cce47d6a20c79fb90"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "integrity_sha256": "91420b32fb4d1774949a4e37715402ebfb788fc0a112c455663b920d2bbe93e6"
+  },
+  "integrity_sha256": "c6c35fac58fa5e7ef83a591e302480208ea4fdeec8ca13015f5fad29fc5716e9"
+}
