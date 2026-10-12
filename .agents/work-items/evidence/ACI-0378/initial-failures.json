@@ -4,5 +4,9 @@
   "connector": "GitHub connector USER_NOT_LOGGED_IN; existing managed Git credential used in-memory for fixed HTTPS API, no credential printed/saved.",
   "generation": "Initial staging helper missing evidence directory fixed mkdir; subsequent one-line shell quoting error moved to file script. No prior files overwritten.",
   "pnpm": "Automatic install attempts aborted before removal; correct child env pnpm_config_verify_deps_before_run=false then ran same repo commands. No install or shared dependency changes.",
-  "handoffs": "New handoff initially omitted exact Task ID field; added required field, continuity rerun passed."
+  "handoffs": "New handoff initially omitted exact Task ID field; added required field, continuity rerun passed.",
+  "raw_binding": {
+    "initial_local_commit": "43abd71d97c04ee7090cd0ca636e774c8af8750f",
+    "failure": "Git newline normalization changed newly generated 0378 envelope raw bytes. Existing frozen evidence not changed. New successor binds own raw envelopes/evidence via attributes, then checks all committed blobs."
+  }
 }
