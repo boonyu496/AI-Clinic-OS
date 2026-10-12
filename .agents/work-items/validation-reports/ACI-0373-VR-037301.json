@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-037301",
+  "work_item_id": "ACI-0373",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+  "commands": [
+    "FRESH detached review of e8134d29 against review_base 295b14e5; 99 cumulative paths raw/blob match",
+    "FRESH Doctor Web vitest 7 files 78 passed and Integration vitest 24 files 365 passed (21 new unit + 344 regression), 0 skipped",
+    "FRESH PostgreSQL 16.15 private runtime 2 files 22 passed (11 material draft PG + 11 catalog release PG), 0 skipped",
+    "FRESH controlled browser on 127.0.0.1:5198 using review tree with real PG and synthetic principal, 3 font scales, 3 viewports",
+    "FRESH tsc, eslint 17 paths, source lint, prettier, schema, governance, request fulfillment 30/99"
+  ],
+  "results": [
+    {
+      "command": "exact SHA and 99 cumulative path raw/blob binding",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/scope.txt",
+        "integrity_sha256": "766dba25188739dd100b48e588697adc510051807d3d10e2a980d17ca3bbf273"
+      }
+    },
+    {
+      "command": "443 unit and regression tests across 31 files, 0 skipped",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/tests.txt",
+        "integrity_sha256": "52179aa50060e361c132f09fe1769c6c34c68d0592ced6c848a5cbf09725c3b8"
+      }
+    },
+    {
+      "command": "22 PostgreSQL integration tests across 2 files, 0 skipped",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/pg-tests.txt",
+        "integrity_sha256": "713dcd0618e7babd630014bebec512257a0e61948eb4895a2eb8fdf6bdfaee27"
+      }
+    },
+    {
+      "command": "independent controlled browser on 127.0.0.1:5198 with real PG and buildApp",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/browser.txt",
+        "integrity_sha256": "94a1ad79069e32b386f1a8a2a8ae236d9f5f5c9f766eb8851ebd738110cb4d0b"
+      }
+    },
+    {
+      "command": "typecheck, 17-file eslint, source-lint, governance, request-fulfillment 30/99",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/gates.txt",
+        "integrity_sha256": "d7ff824422a5d42e933f6549897433501a0efe7a20fbbe9587ba64436fc8c5af"
+      }
+    }
+  ],
+  "coverage": [
+    "Material drafts are strictly DRAFT_ONLY; usableForFormalDiagnosis=false; no promotion to approved qualification or cosign",
+    "Input strictly limited to kind/statement/limitations/evidenceLocation/recheckAt; actor/tenant/clinic/source derived from server principal",
+    "PHYSICIAN_SUITABILITY requires active PHYSICIAN PractitionerRole and DOCTOR role; admins and nurses strictly forbidden",
+    "Expected actor, tenant, clinic headers validated for equality only; no privilege elevation; stale account writes rejected",
+    "0080 migration additive only; append-only audit in same transaction; fail-closed on audit failure; unknown re-read; original key recovery",
+    "Controlled browser tests on port 5198: 3 font scales (1.0, 1.1875, 1.375), 1440/1280 desktop and 390 mobile, no overflow, touch targets >= 42px",
+    "Doctor workspace blank gap verified reduced to 8px; clinical confirmation recovery verified 2 requests 1 write"
+  ],
+  "unverified_items": [
+    "No real source-use receipt, current clinic registration, or personal catalog cosign is configured; documents remain DRAFT_ONLY",
+    "Synthetic HTTP and synthetic identity fixtures do not constitute real Medplum/FHIR writes or real patient visits",
+    "Parent commit e4fb4f71 (ACI-0372) and ADR-049 remain DRAFT; no approval or relaxation is conferred",
+    "All clinical gates, STOP_NO_WRITE, and GO_LIVE_WITHHELD remain strictly in effect"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/scope.txt",
+      "integrity_sha256": "766dba25188739dd100b48e588697adc510051807d3d10e2a980d17ca3bbf273"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/tests.txt",
+      "integrity_sha256": "52179aa50060e361c132f09fe1769c6c34c68d0592ced6c848a5cbf09725c3b8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/pg-tests.txt",
+      "integrity_sha256": "713dcd0618e7babd630014bebec512257a0e61948eb4895a2eb8fdf6bdfaee27"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/browser.txt",
+      "integrity_sha256": "94a1ad79069e32b386f1a8a2a8ae236d9f5f5c9f766eb8851ebd738110cb4d0b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/gates.txt",
+      "integrity_sha256": "d7ff824422a5d42e933f6549897433501a0efe7a20fbbe9587ba64436fc8c5af"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373-VR-037301/checks.json",
+      "integrity_sha256": "5dbbf742549f3b3ed255b742dc0bb4c4ccaeea6ae9a83fcba2a9601a3d41600e"
+    }
+  ],
+  "integrity_sha256": "68a0e47d3ec33d0f9c921710958ac0ebde65c99d1ee9cddfa8af187505b53881"
+}

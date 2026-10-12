@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-037301",
+  "work_item_id": "ACI-0373",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-12T08:57:56.857Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0373-owner-acceptance-and-sync-request.md",
+    "integrity_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303"
+  },
+  "accepted_candidate": {
+    "commit_sha": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+    "parent_sha": "e4fb4f714980ddcc8f345e2420c3711796e6ac89",
+    "review_base_sha": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+    "tree_sha": "505fdab67e76fb91d8247125008aed726056bfc0",
+    "validation_report": "VR-037301"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0373-VR-037301.json",
+      "integrity_sha256": "d39a9168c1bc051924bada5a7eba3ea735b5a6db755fba269fc378932d796503"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373-owner-acceptance-check.json",
+      "integrity_sha256": "b09a5e74c446e27887f76186813367929d4aabce929239d9b020fea42f86e016"
+    }
+  ],
+  "acceptance_scope": "仅账号/诊所绑定材料DRAFT收集、审计与幂等恢复及医生诊断UI软件；最近接受0371起99路径累计复核，465项/33文件0skip（22真实PG及受控浏览器）。0372准备事实被审阅但父版本/ADR049仍DRAFT；无现行资格/用途/本人会签/真实FHIR/OIDC/完整W04/生产接受。",
+  "remaining_gates": [
+    "真实来源合法用途/现行资格/本人可信会签",
+    "真实FHIR/OIDC和完整P0/W04/W12",
+    "新整合范围清单/受控CI环境/独立审核/发布"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "0373软件范围接受，尚未整合发布；临床准入及发布门禁保留。"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": true,
+  "integrity_sha256": "82f54518899fb0cb5b9b8cd85d80bca64ebf1e0fdfa6ab5e97e35860d434ac9c"
+}

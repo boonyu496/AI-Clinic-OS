@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "ls_remote_matches": 9,
+  "github_api_matches": 9,
+  "api_method": "Connected GitHub commit API resolves each full refs/tags/... selector; local original refs are lightweight commit objects; direct REST post-read TLS failure retained",
+  "refs": [
+    {
+      "ref": "refs/tags/freeze/aci-0344-remote-ci-preflight-20261009",
+      "expected": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "actual": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0345-controlled-remote-pr-ci-20261009",
+      "expected": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+      "actual": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0346-main-protection-preflight-20261009",
+      "expected": "c9313f0cef1394d023114cbc4369843ea456fad8",
+      "actual": "c9313f0cef1394d023114cbc4369843ea456fad8",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0347-w11-retention-20261009",
+      "expected": "313c19b4a358838ad4567da3c26e7f874d397b49",
+      "actual": "313c19b4a358838ad4567da3c26e7f874d397b49",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0348-scribe-successor-inventory-20261009",
+      "expected": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+      "actual": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0349-scribe-accepted-scope-20261009",
+      "expected": "b7e8a583bc552709641ed50f90d343e42371e31f",
+      "actual": "b7e8a583bc552709641ed50f90d343e42371e31f",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0350-complete-scope-activation-20261009",
+      "expected": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "actual": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0351-build-restore-test-successor-20261009",
+      "expected": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+      "actual": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0352-complete-test-successor-inventory-20261009",
+      "expected": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "actual": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "status": "PASS",
+      "method": "GitHub commit API resolving full refs/tags selector"
+    }
+  ],
+  "initial_tls_failure": "SSLEOFError after successful push; no repush; connected API fallback succeeded9/9"
+}

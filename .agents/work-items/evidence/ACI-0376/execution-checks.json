@@ -1,0 +1,15 @@
+{
+  "exact_manifest_blob": "275ad6a28724384ae0fe9f205c762c90f70504c6",
+  "original_ref_type_object_peeled": "9/9 PASS",
+  "ls_remote_readback": "9/9 PASS",
+  "github_api_full_tag_resolution": "9/9 PASS",
+  "source_objects_preexisting_remote": true,
+  "old_shared_head_index_and_local_tags": "PASS",
+  "other_old_remote_freeze_refs": "PASS",
+  "authorization_transcription_error_retained": "0347 secondary table contains39 characters; exact human quote selects original PR9 manifest; used original local40-character object, did not reconstruct tag",
+  "initial_api_failure_retained": "Post-push direct REST SSLEOFError; no mutation retry; purpose-built connected GitHub API succeeded9/9",
+  "release_ci_rerun": "3/3 accepted and completed FAIL with new scope mismatch",
+  "local_affected_regressions": "82 PASS in6 files with matching real workbook; clinical calls controlled/mock; PG suite NOT_RUN",
+  "independent_acceptance": "AWAITING Muse; PR11 prior conditionalPASS does not meet failed CI condition",
+  "go_live": "WITHHELD"
+}

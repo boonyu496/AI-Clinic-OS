@@ -1,0 +1,33 @@
+{
+  "source": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+  "parent": "e4fb4f714980ddcc8f345e2420c3711796e6ac89",
+  "review_base": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "tree": "505fdab67e76fb91d8247125008aed726056bfc0",
+  "vr": "VR-037301",
+  "vr_self_hash": "PASS",
+  "vr_raw_refs": "6/6 PASS",
+  "bound_paths": 99,
+  "pin_failures": [],
+  "source_history_commits": 2,
+  "source_text_blobs": 104,
+  "finite_scan_signals": [
+    {
+      "path": "AI-HANDOFF.md",
+      "blob": "d6686f0105501c884ee6dba48b83fa7164a9f765",
+      "kind": "PHONE",
+      "count": 2
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "blob": "13a2da2afd844bab2f5b4b7576ac9746da5b8f83",
+      "kind": "PHONE",
+      "count": 2
+    }
+  ],
+  "new_scan_signals": [],
+  "inherited_phone_signals": "two prior synthetic walkthrough lines byte-identical to existing remote base; no added phone bytes",
+  "unknown_binary": [],
+  "scope": "bounded signatures plus UTF8/UTF16; not a complete privacy guarantee",
+  "business_tests": "NOT_RUN_EXISTING_INDEPENDENT_465_REUSED",
+  "go_live": "WITHHELD"
+}
