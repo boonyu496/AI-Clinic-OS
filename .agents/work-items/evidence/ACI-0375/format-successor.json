@@ -1,0 +1,56 @@
+{
+  "parent": "582234739078fae0d9dfd27323f75067f390b95a",
+  "files": [
+    {
+      "path": "docs/03-FHIR-DATA-MODEL.md",
+      "parent_raw_sha256": "137ef981e6aeae1182021da35d7bf076da10eb7c08adcbf1740b2d72a5492fd5",
+      "successor_formatted_sha256": "2c2b289be452842a07af35af7ca2b8070adc03b46d82c2f1b95ea80a2223c134",
+      "non_whitespace_bytes_equal": true,
+      "original_commit_unchanged": true
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "parent_raw_sha256": "26fa821eac43b610ae4433e01be1bd4f19607c21cdab8fa5a475b7794e4da894",
+      "successor_formatted_sha256": "413b0d0aba1164fc33d3c4b86de15b140b19dcd49a4c6066ff30a23a004ad65d",
+      "non_whitespace_bytes_equal": true,
+      "original_commit_unchanged": true
+    },
+    {
+      "path": "docs/09-RBAC-PERMISSIONS.md",
+      "parent_raw_sha256": "8cec83655b8fb54bb1fdfa7b54e06d8f41952eff0d6ac6e18f79c0c3719d16b6",
+      "successor_formatted_sha256": "016a4310319f8e22f4b8eedc45aab7208f4f66eff805609defe12a4e4049456f",
+      "non_whitespace_bytes_equal": true,
+      "original_commit_unchanged": true
+    },
+    {
+      "path": "docs/10-AUDIT-SPEC.md",
+      "parent_raw_sha256": "fec8209214f68af94e2c0821d43a4f58d5647c9f23d5fd80267c611e4550d7aa",
+      "successor_formatted_sha256": "e497b1581ccab9eb14b8a5f9c858f1e967598d0e725742ec7aae3211165b8e3d",
+      "non_whitespace_bytes_equal": true,
+      "original_commit_unchanged": true
+    },
+    {
+      "path": "docs/16-TEST-STRATEGY.md",
+      "parent_raw_sha256": "21454e861a44027761097a8512328bb9e2dca2f17d2ae2d4fe6b997ff436533c",
+      "successor_formatted_sha256": "7c3942707f6105a1062683893f6e6b7547753fe9bba94829f765afc544f76509",
+      "non_whitespace_bytes_equal": true,
+      "original_commit_unchanged": true
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "parent_raw_sha256": "b4ac381d0f115e92c32b97b91d80605888e6cfb01ff7e0f85dae6492b35bd80c",
+      "successor_formatted_sha256": "7dbb15b949b2b0ab2ebde9dca8eb13fef7db0afe480ad40c621867cc8cc1c054",
+      "non_whitespace_bytes_equal": true,
+      "original_commit_unchanged": true
+    },
+    {
+      "path": "docs/README.md",
+      "parent_raw_sha256": "0518910f9342dc798a203f032774af784f38f473bd64f9c510dac16ad60f1fda",
+      "successor_formatted_sha256": "49df14ab2ced4819c7247e0448f46868374e147da0c17e277f0897d70663c7e2",
+      "non_whitespace_bytes_equal": true,
+      "original_commit_unchanged": true
+    }
+  ],
+  "scope": "seven inherited Markdown formatting only; original accepted commits and evidence remain immutable; README successor also gains current pointer",
+  "no_business_changes": true
+}

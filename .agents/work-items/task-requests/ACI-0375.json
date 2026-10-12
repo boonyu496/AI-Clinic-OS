@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0375",
+  "correlation_id": "3c9c8b80-afc6-418e-bb2e-8bf4b77be205",
+  "causation_id": "e695ee41-5e3f-40e1-8c16-95b8cc0b7170",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0375/execution-scope.md",
+        "integrity_sha256": "7f47d8d05d42f2a912e29338f6ce58bf90a98508cbdd87704525a695f5f49068",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "c717d0825188a200456dcd41c7f1bbaa10c73773f4471332e5a313a8ce3217a8"
+    }
+  },
+  "message_id": "272fe16c-1be3-48ce-a6cb-b7cfc6b38421",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/execution-scope.md",
+      "integrity_sha256": "7f47d8d05d42f2a912e29338f6ce58bf90a98508cbdd87704525a695f5f49068",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0375-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0375-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24：按Pax新报告有界核验并执行七文档格式与证据口径后继，不改变临床或历史原件。",
+  "non_goals": [
+    "不改业务/API/迁移/依赖或旧AP/VR/tag/原盘点快照",
+    "不推未授权refs/main、merge/deploy/安装计划任务或传私人/未许可全文",
+    "不把格式或本机hash核验当临床或生产接受"
+  ],
+  "allowed_paths": [
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "docs/governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md",
+    ".agents/work-items/evidence/ACI-0375/execution-scope.md",
+    ".agents/work-items/evidence/ACI-0375/checks.json",
+    ".agents/work-items/evidence/ACI-0375/review-facts.json",
+    ".agents/work-items/evidence/ACI-0375/scheduler-diagnostic.json",
+    ".agents/work-items/evidence/ACI-0375/format-successor.json",
+    ".agents/work-items/ACI-0375.json",
+    ".agents/work-items/task-requests/ACI-0375.json",
+    ".agents/work-items/agent-outputs/ACI-0375.json",
+    ".agents/work-items/handoffs/ACI-0375.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改业务/API/迁移/依赖或旧AP/VR/tag/原盘点快照",
+    "不推未授权refs/main、merge/deploy/安装计划任务或传私人/未许可全文",
+    "不把格式或本机hash核验当临床或生产接受"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0375/execution-scope.md",
+      "integrity_sha256": "7f47d8d05d42f2a912e29338f6ce58bf90a98508cbdd87704525a695f5f49068",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "七Markdown格式在新后继、原始提交和原件保持；业务差异0",
+    "49路径/101rawrefs/前后remote时点与来源证据限定可复算",
+    "新3envelopes严格schema/self/raw和治理/交接/需求范围通过",
+    "缺17freeze与临床/发布门禁保持；Muse独立复核不自验收"
+  ],
+  "acceptance_criteria": [
+    "七Markdown格式在新后继、原始提交和原件保持；业务差异0",
+    "49路径/101rawrefs/前后remote时点与来源证据限定可复算",
+    "新3envelopes严格schema/self/raw和治理/交接/需求范围通过",
+    "缺17freeze与临床/发布门禁保持；Muse独立复核不自验收"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "6a6d1aebec26065dc91bcf92c87adde6b8c262e1c879def2bbe47936874198d5"
+}

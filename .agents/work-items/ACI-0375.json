@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0375",
+  "title": "Pax复核事实澄清与七文档受控格式后继",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24：按Pax新报告有界核验并执行七文档格式与证据口径后继，不改变临床或历史原件。",
+  "non_goals": [
+    "不改业务/API/迁移/依赖或旧AP/VR/tag/原盘点快照",
+    "不推未授权refs/main、merge/deploy/安装计划任务或传私人/未许可全文",
+    "不把格式或本机hash核验当临床或生产接受"
+  ],
+  "allowed_paths": [
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "docs/governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md",
+    ".agents/work-items/evidence/ACI-0375/execution-scope.md",
+    ".agents/work-items/evidence/ACI-0375/checks.json",
+    ".agents/work-items/evidence/ACI-0375/review-facts.json",
+    ".agents/work-items/evidence/ACI-0375/scheduler-diagnostic.json",
+    ".agents/work-items/evidence/ACI-0375/format-successor.json",
+    ".agents/work-items/ACI-0375.json",
+    ".agents/work-items/task-requests/ACI-0375.json",
+    ".agents/work-items/agent-outputs/ACI-0375.json",
+    ".agents/work-items/handoffs/ACI-0375.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改业务/API/迁移/依赖或旧AP/VR/tag/原盘点快照",
+    "不推未授权refs/main、merge/deploy/安装计划任务或传私人/未许可全文",
+    "不把格式或本机hash核验当临床或生产接受"
+  ],
+  "acceptance_criteria": [
+    "七Markdown格式在新后继、原始提交和原件保持；业务差异0",
+    "49路径/101rawrefs/前后remote时点与来源证据限定可复算",
+    "新3envelopes严格schema/self/raw和治理/交接/需求范围通过",
+    "缺17freeze与临床/发布门禁保持；Muse独立复核不自验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0375.json",
+    "integrity_sha256": "e7b456c43aca126160f79597e06dbe19dd8c5ded5a054cf1dc77384039c726ba"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0375/execution-scope.md",
+    "integrity_sha256": "7f47d8d05d42f2a912e29338f6ce58bf90a98508cbdd87704525a695f5f49068"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0375.json",
+    "integrity_sha256": "7b827669e1d586600b512920d57f78a0168be978b47780eeaeff104545e7e005"
+  },
+  "integrity_sha256": "fb52d25e56a0f6dd19b3d35b6c5fef894c79bc86cfc9a9f4feaa01401b1328ae"
+}
