@@ -1,0 +1,37 @@
+{
+  "head_sha": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "ci_merge_sha": "20629aa69544c0f816bba110635cbbe94283f869",
+  "merge_tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+  "runs": [
+    {
+      "id": 38207792665,
+      "workflow": "Agent Governance",
+      "conclusion": "failure",
+      "job": 114675037511,
+      "cause": "Prettier 7 inherited Markdown paths"
+    },
+    {
+      "id": 38207792658,
+      "workflow": "Immutable Release Gates",
+      "conclusion": "failure",
+      "job": 114675037602,
+      "cause": "Missing freeze/aci-0344-remote-ci-preflight-20261009 ref"
+    }
+  ],
+  "release_excerpt": [
+    "2026-10-12T05:24:31.3799403Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +20629aa69544c0f816bba110635cbbe94283f869:refs/remotes/pull/8/merge",
+    "2026-10-12T05:25:13.8611320Z ACCEPTED_SCOPE_PREFLIGHT=FAIL Command failed: git rev-parse freeze/aci-0344-remote-ci-preflight-20261009^{commit}",
+    "2026-10-12T05:25:13.8613800Z fatal: ambiguous argument 'freeze/aci-0344-remote-ci-preflight-20261009^{commit}': unknown revision or path not in the working tree."
+  ],
+  "governance_excerpt": [
+    "2026-10-12T05:25:13.1335060Z [\u001b[33mwarn\u001b[39m] docs/03-FHIR-DATA-MODEL.md",
+    "2026-10-12T05:25:13.3449274Z [\u001b[33mwarn\u001b[39m] docs/05-INTEGRATION-CONTRACT.md",
+    "2026-10-12T05:25:13.4376766Z [\u001b[33mwarn\u001b[39m] docs/09-RBAC-PERMISSIONS.md",
+    "2026-10-12T05:25:13.4876527Z [\u001b[33mwarn\u001b[39m] docs/10-AUDIT-SPEC.md",
+    "2026-10-12T05:25:13.6413139Z [\u001b[33mwarn\u001b[39m] docs/16-TEST-STRATEGY.md",
+    "2026-10-12T05:25:16.0506268Z [\u001b[33mwarn\u001b[39m] docs/governance/NEXT-TASK-ROADMAP.md",
+    "2026-10-12T05:25:16.4908551Z [\u001b[33mwarn\u001b[39m] docs/README.md",
+    "2026-10-12T05:25:27.5839052Z [\u001b[33mwarn\u001b[39m] Code style issues found in 7 files. Run Prettier with --write to fix.",
+    "2026-10-12T05:25:27.6914104Z ##[error]Process completed with exit code 1."
+  ]
+}

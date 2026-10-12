@@ -1,0 +1,57 @@
+[
+  {
+    "path": ".agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+    "sha256": "082db897233fbb6cd8ad958c59884351e31890507ee62672ffb179909ba7d521",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "sha256": "bc9733973db71811ec9221a7a287fef5fac57ec681ff64c527a15c7722a20899",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/validation-reports/ACI-0371-VR-037101.md",
+    "sha256": "93848e44398652bcebf7958a152acaa8cadfcf682b8fd5088f87e2db528ac048",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-owner-acceptance-and-next-request.md",
+    "sha256": "02b95a745eaf862eca5915684c15f6b7c3ac56f1bb01e10a1e3dcdbf889a9189",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-owner-acceptance-check.json",
+    "sha256": "f962c39452e7cb3d12708087d877a5454e4050c8113b9221c854ed160cc6fbe1",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-acceptance-clarification.md",
+    "sha256": "69266e9bbb953c7609d9f3cee45d406b61821c0a594861b55236d9b140bc3e6a",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+    "sha256": "8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+    "sha256": "299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+    "sha256": "13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+    "sha256": "1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f",
+    "preserve_raw_bytes": true
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/typecheck.txt",
+    "sha256": "c0a1d7bf4eca0421c28aa6fba52072523a7d1cc7ed555f0e11180eceb29e6213",
+    "preserve_raw_bytes": true
+  }
+]

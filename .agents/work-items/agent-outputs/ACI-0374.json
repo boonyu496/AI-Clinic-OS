@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0374",
+  "correlation_id": "e024877b-35aa-4969-b79d-12adf4f8ce86",
+  "causation_id": "abab63d6-7cbc-45d7-8d75-d273880870af",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0374/owner-authorization.md",
+        "integrity_sha256": "c76a091950b26628b7357d07bec93a38ba528195c6049c51c51235127b7f49c9",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "de54ce9c04eec615fca9b7423e277fab2da29c5649c9297a4823010591636cee"
+    }
+  },
+  "message_id": "cc24affc-ff09-4be7-9faf-fd2e7545f727",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["orchestrator"],
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/LOCAL_REMOTE_RECONCILIATION.md",
+      "integrity_sha256": "8dede4defd090c948b6c6ab8611fd74044bba1a675e220ef0a705e5011e0eb2a",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0374/checks.json",
+      "integrity_sha256": "040984201132a8f8ab5044574cbbbbf74eaa415702e0e4b16793616631d43618",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0374-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0374-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "Issue6盘点与已接受原SHA有界交付完成；PR8双CI真实FAIL保留，17tag未授权未推，待Muse独立审核。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/LOCAL_REMOTE_RECONCILIATION.md",
+      "integrity_sha256": "8dede4defd090c948b6c6ab8611fd74044bba1a675e220ef0a705e5011e0eb2a",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0374/checks.json",
+      "integrity_sha256": "040984201132a8f8ab5044574cbbbbf74eaa415702e0e4b16793616631d43618",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["LocalRemoteBoundedSyncEvidence@ACI-0374"],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "每个拟交对象绑定原SHA及接受/来源/有限敏感预检，远端指定ref回读一致",
+      "main/旧PR/tag/共享业务与全部未知资产保全，无受限全文或秘密上传",
+      "完整差异/未验证归属和原freeze对象清单及必要性可复核",
+      "新CI失败及NOT_RUN边界如实登记，Muse独立复核且不自签最终验收"
+    ],
+    "blocked_by": [
+      "Muse independent inventory/review",
+      "Specific original freeze ref authorization",
+      "Seven-document controlled formatting successor and required CI"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0374/checks.json",
+      "integrity_sha256": "040984201132a8f8ab5044574cbbbbf74eaa415702e0e4b16793616631d43618",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/LOCAL_REMOTE_RECONCILIATION.md",
+      "integrity_sha256": "8dede4defd090c948b6c6ab8611fd74044bba1a675e220ef0a705e5011e0eb2a",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0374/owner-authorization.md",
+      "integrity_sha256": "c76a091950b26628b7357d07bec93a38ba528195c6049c51c51235127b7f49c9",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "5fb78aceb001fac6089b0673430115a8674e1ed2e911daf4905dc2c138ec6bf8"
+}

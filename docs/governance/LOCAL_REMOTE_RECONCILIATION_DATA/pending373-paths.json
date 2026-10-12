@@ -1,0 +1,1179 @@
+[
+  {
+    "path": ".agents/work-items/ACI-0371.json",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "87c50c3509f6e4ae8a5cc5ba0f1ad62579677cac"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8e275ef7e655eba3027c75850323365ddc161db1"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/ACI-0372.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "24b64647de7399f205502d5713f69b4be1132fa9"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/ACI-0373.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "11a929bafaaafb8d812047d3bd6b6c06b5077fb0"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/agent-outputs/ACI-0372.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "de72800bd1cdf5b221538dffd856f24b6eaefc36"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/agent-outputs/ACI-0373.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "69657456770bab0404e288fc18824191086507c8"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/approvals/ACI-0371-owner-final-acceptance.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a480a62a70f3008bfa810af9eea223a282b206ce"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "68240636fcce66068e8591fdb720575f08a76195"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "55bd84168639df8be20afbb44f746291940803e9"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1beb82b4bf7c139ce0a2cd2b3b73f372630d71b"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b0b313bf4d028d95239e34b011d583d89f363ac7"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-VR-037101/typecheck.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bf411902411f61e07188c68c5df640cf545f0e19"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-acceptance-clarification.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "63745cb3e46cd726e6a685613247de1861f456e2"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-accepted-freeze.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "686dfbb144c6bf24a5ee9cbdb1f14deba2a67851"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-candidate.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a5433769d1798c8dcae4d82487ab9a501a70f196"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-owner-acceptance-and-next-request.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d7ab287c1141361280056e6ae009cb9da499ba19"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-owner-acceptance-check.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0bb6ee55a767c95b042a952f8d70b9005ae36c39"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0371-pre-acceptance-work-item.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "87c50c3509f6e4ae8a5cc5ba0f1ad62579677cac"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/checks.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5f79c627a6add23e1cfc673f8d80aac20a280981"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/environment-preflight.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c0db143efa403d953d23cf489a302ba5479a60cc"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/fhir-test-matrix.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "00c22ef96d51a35eb17abe5b6bfbf9fd367444a8"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/format.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8bd88548b1f53ae8837325bfd8b859dbe57b4a24"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/governance.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f0b6f9eae08cb3d4b288dc0da1a16cff151fa7a0"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/handoffs.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "02587d1fa37eeb1e0b2866d900fabaaf033d5478"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/human-preflight.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "596c377592a05aac3110343334c87c061eea4a96"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/initial-failures.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ec05be83155e2c273ddbff41948f956083a834f6"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/ledger.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b85c7dd277179610f7fd1bc9aa69ec407bb0214"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/local-config-preflight.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "13cc7e908483438d66a004758e9f070bab760b25"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/owner-authorization.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1cb91a868e62822bc7fc46389e896fc99ea77e2f"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/preflight-contracts.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "53a30c155a1ca99fe3cc2203978ef5fadb005b19"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/reuse-and-delta.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6847ef4f3f56be16ad6bd2041708e52c24c8c873"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/schema.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "164ddd541e4903f50ed015a29b1c67d911e0759b"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/sensitive.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f1d35309e1d82a00ba0c1f4341b50368268e0741"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/source-reuse.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ded68ec38d566553a7be76bc8cea461898a9ddc2"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/source-use-research.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4a8e81fe13d140ba56c5efba4891b1ea062a90d1"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0372/work-items.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6056e0ad0880c09b54f1fe3ee55dd9ef24b88c40"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/before-after-browser.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "55a3472156c94f3688f60bfe131af4ea953aac09"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/checks.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "504014173344a1c110f5eae858cb3af68088703c"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/design-scope.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a5279576a6220d9229ff36c46832198109d11c2e"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/format.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3c114e9b19ca0195d02c40bbaf5e93300957430e"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/governance.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f0b6f9eae08cb3d4b288dc0da1a16cff151fa7a0"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/handoffs.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c19b641f728910ace7b62d8db8d0e3345d598088"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/initial-failures.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0da386f66739e53b3682c9ec4cab299e63b0586d"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/ledger.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4c92201f5e435d8d77382a34e9b627a51d8f28a8"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/lint.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/material-receipt.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4d18b3518fb71e57fcde9fb6e7cd70b4836be1e2"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/owner-authorization.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7532777c5f5670bf2b6964e223b36d2e6ce83dcb"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/pg-identity.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "96599eef92d11907063eaf4468b23222c4ab84ee"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/pg-stop.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b15a10f3b27d48f06ff0df45cda4a6797dbc364e"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/pg-tests.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e66b91f54b609a272608f00c3274f793e52b05fe"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/schema.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eacd2c9640dcc20317523702ce99dd67c9e8cc2c"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/sensitive.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f1d35309e1d82a00ba0c1f4341b50368268e0741"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/source-lint.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4377c1ad0897d0b9ab206bb5c526debf226344c2"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/tests.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "772c2152a9388b6bf705e054804f5be313f3bd36"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/typecheck.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "451d23d2e2646f13eaaeab53a0c647c44c0553f0"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0373/work-items.txt",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6056e0ad0880c09b54f1fe3ee55dd9ef24b88c40"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/handoffs/ACI-0371.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7245f6ef3b4c9f04ea60fb806c7effa2ea24fdc1"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "53b59c6b31005aa1cb0caa2af879b141dd62b7a7"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/handoffs/ACI-0372.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "80c89bd8c763f71a23f2ea011c332f469b22deb1"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/handoffs/ACI-0373.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8366cdeb7e5dd0bc47c12149eeb5e0e12e9bc2d4"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9a068d918f038e8e5bbd67ed55262d3665e345a0"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6e84c8bf6c621323a61612d7fba8ce6f8acecfa7"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/task-requests/ACI-0372.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b3fd8117c64d54b5f63b29ed8f78d2de5d844f6e"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/task-requests/ACI-0373.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ee970f6bb47cc0e11b9d4dfbc9c2ff245a7134f5"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/validation-reports/ACI-0371-VR-037101.json",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c16dfc13af8e2cbcb58ca0e2b4bb02c2d4dd47c6"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".agents/work-items/validation-reports/ACI-0371-VR-037101.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "60a717baa4421f5c863e122bcebca9996c2816af"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": ".gitattributes",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "faa5de3bedd11708002468a35b034413a08d3fc4"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2ac6a59c27ba9b27606b557995ce632e2e99bb8b"
+    },
+    "category": "OTHER_REQUIRES_OWNERSHIP_REVIEW"
+  },
+  {
+    "path": "AI-HANDOFF.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8a382d6564f45f1d9700d158cb42f9a191422744"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "13a2da2afd844bab2f5b4b7576ac9746da5b8f83"
+    },
+    "category": "OTHER_REQUIRES_OWNERSHIP_REVIEW"
+  },
+  {
+    "path": "AI-ONDUTY.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a143fc4f1feaf78fd493adac094d7cc783316bb4"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a923582613730836e31d32d56508e61ad6c3e4bb"
+    },
+    "category": "OTHER_REQUIRES_OWNERSHIP_REVIEW"
+  },
+  {
+    "path": "apps/doctor-web/src/api/clinic-api.ts",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6fea84eb1671f1512dceeaf8014af65ffcf7b1c9"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "20bbcc63f15337c168d6101a7c4f9b0c867a46d6"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "apps/doctor-web/src/api/diagnosis-material-api.test.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ea15e712e37364e912d802029c5d13f1b4c429fb"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "apps/doctor-web/src/pages/ClinicAdminPage.tsx",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0385f57ebc6724daa4c5799c18fd708cf43cc7ac"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0756337a2d4f2036f9f7ab9c4630b715ba15f3c9"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "apps/doctor-web/src/workspace/DiagnosisMaterialDraftPanel.test.tsx",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a99787a9ee55fb9a431f1f0791b78cd8cac3dec9"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "apps/doctor-web/src/workspace/DiagnosisMaterialDraftPanel.tsx",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b4da56f62f107236b8abe62870734b5f8d645fe1"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "00e0ab77dfded405cc43135cc2664b8bb45290d5"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "298560b37a9a9606006ff0f3b0d72dc0df2837cd"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.tsx",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5b45205dbee14cb17938f4af7d1076055429af85"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4962fd7dd9d1912d041b9b718360d99429ffd707"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "docs/05-INTEGRATION-CONTRACT.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bd749f128224f399230a8b446e6f9faa320a76bf"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ccddae0974cf2d1f2fa82e4b0be161f769ac4a9a"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/09-RBAC-PERMISSIONS.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7b717579f0fac371d2fe1a07bf2b9bd389077cd4"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bf7a8ae81a5eb9577ceb2b0d03818006074da993"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/10-AUDIT-SPEC.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ed4711cfa05b48a8386c94788bf4a7378d223eae"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "45c9dab41b087d9f11b09ac0612fc9a842192dae"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/16-TEST-STRATEGY.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3506efbfc2060866c869a77d358b0850a7d1b0f9"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5324e559a3a95aff487970ad4adf30d91c154d48"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/README.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d7ee48d9ca31676409e7a849b8d9f07ec172ad77"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e2971310b4aacd4a51d7e0c05e608342b0f6b3da"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/adr/ADR-049-DIAGNOSIS-MATERIAL-DRAFT-INTAKE.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "74b4c8ede108f3b2565a13a1aa9d1b38b05693f2"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/adr/ADR-INDEX.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5e1bf1bb35a13d11ccb211d73de71b8b13b732eb"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fe9adf99c931734c7ca302936949f0c72131c37e"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/adr/README.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "04325293f5735e34ee6aa0a744be3ec46537e39b"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "99566a2f1777bc5ee65ddcd88599f3db2367d8bf"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/governance/ACI-0372-HUMAN-MATERIAL-TEMPLATE.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e58f43122371ecf400b727b9917e8893e2e32070"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/governance/ACI-0372-W04-FHIR-PREFLIGHT.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e2054fcc5522054c78de2127fdb784d7daf85739"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/governance/ACI-0373-MATERIAL-DRAFTS-AND-UI.md",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "da87340a2bc451b8689e725826ffccc694fd3d4e"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "959c708b15b48119f9af34a4efd8c8585f99d0f4"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "24f4d2b56036050914de8b966fae1e1db86f77f0"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9358e32e63d7f131851ed46b4937a4b0c4eecd29"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bbbdcdc79d4bb5a7df977136441094ba48c49c1c"
+    },
+    "category": "GOVERNANCE_EVIDENCE_REQUIRES_PROVENANCE"
+  },
+  {
+    "path": "packages/ui/src/styles.css",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "aac48b8e791768a183267203a116b625e765b14a"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dfe939cfb10deeb003d616332bed537968b4b662"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/migrations/0080_diagnosis_material_drafts.sql",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c0becc9f1dadb22182cc4f6c7096809a650d4c1f"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/migrations/rollback/0080_diagnosis_material_drafts.sql",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c82c65b53a6339e2e8a4a8cc52856dc26646eb28"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/app.ts",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e954726a8812cd5a25ba493330abd93abc2b4a68"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f58ee90e577ecf05e101e49736764ec764558150"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/application/diagnosis-material-draft-service.test.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2e8f83916b0a0a27c9bb3e199036586525dffa9a"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/application/diagnosis-material-draft-service.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3cd1e05a99c702c6458423b68d6e8f97845a4085"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/database/diagnosis-material-draft-repository.pg.test.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "81d40dac6d5de71229e9dc56b4717e5c1c716919"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/database/diagnosis-material-draft-repository.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b8db0ad4e44342d2265067fe32c291e3b4c545ad"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/domain/diagnosis-material-draft.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b54e4cb24df17cdc7ec3d7d4039a60f1153c8999"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/ports/diagnosis-material-draft-repository.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "234af0a67ab15f25fcaccacf7675f46d47d4ec7c"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/routes/diagnosis-material-drafts.test.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d8602eca6af500bff9acc1b49c5cf13f088a2f33"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/routes/diagnosis-material-drafts.ts",
+    "change": "A",
+    "base": null,
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "851a1516b160c7d1f2d7e098f7df6581d31764f6"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  },
+  {
+    "path": "services/integration/src/server.ts",
+    "change": "M",
+    "base": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "212ac04820f5723fb7a3ef6c15317be991633d76"
+    },
+    "candidate": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2b9867a8643b730e78b05d3d7e0839e57de30aac"
+    },
+    "category": "BUSINESS_CODE_REQUIRES_SCOPE_REVIEW"
+  }
+]

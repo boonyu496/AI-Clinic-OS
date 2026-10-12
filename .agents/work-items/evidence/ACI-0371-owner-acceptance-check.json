@@ -1,0 +1,405 @@
+{
+  "checked_at": "2026-10-12T00:49:43.438Z",
+  "candidate": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "report_id": "VR-037101",
+  "conclusion": "PASS",
+  "pin_selfhash": true,
+  "report_selfhash": true,
+  "parent": "3879847cc0545f626b802b8841f406da545f1d23",
+  "tree": "57645430dfbd2808e82253e822f9624c404e8e92",
+  "refs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/scope.txt",
+      "pass": true
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/tests.txt",
+      "pass": true
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/browser.txt",
+      "pass": true
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/gates.txt",
+      "pass": true
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0371-VR-037101/typecheck.txt",
+      "pass": true
+    }
+  ],
+  "bindings": [
+    {
+      "path": ".agents/work-items/ACI-0370.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/ACI-0371.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0371.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0370-owner-final-acceptance.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/format.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/governance.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/handoffs.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/ledger.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/lint.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/pg-identity.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/pg-tests.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/schema.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/scope.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/sensitive.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/source-lint.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/tests.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/typecheck.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/work-items.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-accepted-freeze.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-candidate.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-owner-acceptance-and-next-request.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-owner-acceptance-check.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-pre-acceptance-work-item.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/backend-tests.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/browser.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/checks.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/format.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/governance.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/handoffs.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/initial-failures.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/ledger.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/lint.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/owner-authorization.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/schema.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/sensitive.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/source-lint.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/tests.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/typecheck.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/work-items.txt",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0370.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0371.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0371.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0370-VR-037001.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": ".gitattributes",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "apps/doctor-web/src/api/diagnosis-catalog-api.test.ts",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "apps/doctor-web/src/api/diagnosis-catalog-contract.ts",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.test.tsx",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.tsx",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "docs/16-TEST-STRATEGY.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "docs/README.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "docs/governance/ACI-0371-W04-WORKSPACE-CATALOG.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw": true,
+      "git_raw": true,
+      "blob": true
+    }
+  ],
+  "path_match": true,
+  "old_clean": true,
+  "verification_kind": "EVIDENCE_AUDIT_NOT_INDEPENDENT_RETEST",
+  "confirmed": true,
+  "integrity_sha256": "a4cae5606cf13e1fb984487cef7ad398ad562200a0fe704022ccab678e984057"
+}

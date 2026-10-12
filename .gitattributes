@@ -243,3 +243,7 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0371/** -text -whitespace
 .agents/work-items/evidence/ACI-0370-VR-037001/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0370-VR-037001.* -text -whitespace
+
+# ACI-0374: preserve the original accepted 0371 review custody bytes.
+.agents/work-items/evidence/ACI-0371-VR-037101/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0371-VR-037101.* -text -whitespace
