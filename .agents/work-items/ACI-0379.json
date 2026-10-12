@@ -13,7 +13,7 @@
   "owner_agent": "verification-release",
   "objective": "W02/W24实际修复CI固定官方原件/隔离PG、scope原AP037301格式，交付完整包含与50继承路径累积审核候选；保留接受原件、拒绝边界和临床门禁。",
   "non_goals": [
-    "不重做九refs/旧材料UI、不改业务或原tests/AP/VR/tag",
+    "不改生产业务/迁移/AP/VR/tag；仅补App.test.tsx夹具并保留全部原断言和测试",
     "不自独立验收/owner接受、不merge/deploy/临床激活",
     "不绕过scope/失败门禁、不上传全文/证件/患者/凭据"
   ],
@@ -96,7 +96,7 @@
     "services/integration/src/routes/diagnosis-catalog-releases.ts"
   ],
   "forbidden_actions": [
-    "不重做九refs/旧材料UI、不改业务或原tests/AP/VR/tag",
+    "不改生产业务/迁移/AP/VR/tag；仅补App.test.tsx夹具并保留全部原断言和测试",
     "不自独立验收/owner接受、不merge/deploy/临床激活",
     "不绕过scope/失败门禁、不上传全文/证件/患者/凭据"
   ],
@@ -112,7 +112,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0379.json",
-    "integrity_sha256": "5e916c2de4de9da9d834a68016b14b473102ea1c73947a676f411abb8cfce6ed"
+    "integrity_sha256": "458900a4b1467096463d18f83ef4d626127874cddd8b5d1000ebffd146e4316c"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-authorization.md",
@@ -120,7 +120,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0379.json",
-    "integrity_sha256": "6540d6dc2da1ea9f1307c93c40dcdedaa41ec9eba84beb142f45f5a959a20962"
+    "integrity_sha256": "937690a3ba825622cc15ccbd97763db243ba973f3ae9724df67ec2a4fd651202"
   },
-  "integrity_sha256": "67c789e479e24d7b0647284544410f2c94e22d2b559d2f0bdfb2857b79e6de4e"
+  "integrity_sha256": "1366505abc91befd8b55c8f10f2ab76ce6c0c90372432a54802b2991591ea22b"
 }

@@ -45,7 +45,6 @@
     "build_typecheck": "PASS",
     "boundary": "Existing optional external-boundary skips retained; no actual FHIR/OIDC/ERP/clinical/production verification."
   },
-  "business_test_migration_changes": 0,
   "second_verify": {
     "status": "INHERITED_FRONTEND_FIXTURE_FAILURE",
     "integration_pass": 2099,
@@ -65,5 +64,19 @@
     "release_run": 38238385848,
     "release_status": "FAIL_PENDING_SCOPE_ACCEPTANCE"
   },
-  "private_custody_live_fetch": "NOT_RUN_SECRET_AND_OWNER_CONFIRMATION_REQUIRED"
+  "private_custody_live_fetch": "NOT_RUN_SECRET_AND_OWNER_CONFIRMATION_REQUIRED",
+  "remote_second_candidate": {
+    "candidate": "622a6197c82481ab4f36374efa7418c9c1302016",
+    "governance_run": 38239202006,
+    "governance_job": 114777327353,
+    "governance_failure": "CATALOG_CI_ORIGINAL=FAIL URLError",
+    "governance_raw_log_sha256": "60c2b011d0f0dedcbe9d1d22be7bba5ee0cfb966fde5b67f4fd5dfc35fc0d3e8",
+    "postgres_service": "PASS",
+    "custody_tests": "7 PASS",
+    "verify": "NOT_RUN_PREPARATION_FAILED",
+    "release_run": 38239202035,
+    "release_job": 114777327642,
+    "release_failure": "ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+    "release_raw_log_sha256": "eeae80a06cc73fc4459537d1f4bb506482055a5f4342ae880d37e96c56a5438a"
+  }
 }

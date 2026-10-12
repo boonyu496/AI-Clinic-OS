@@ -62,7 +62,7 @@
   },
   "objective": "W02/W24实际修复CI固定官方原件/隔离PG、scope原AP037301格式，交付完整包含与50继承路径累积审核候选；保留接受原件、拒绝边界和临床门禁。",
   "non_goals": [
-    "不重做九refs/旧材料UI、不改业务或原tests/AP/VR/tag",
+    "不改生产业务/迁移/AP/VR/tag；仅补App.test.tsx夹具并保留全部原断言和测试",
     "不自独立验收/owner接受、不merge/deploy/临床激活",
     "不绕过scope/失败门禁、不上传全文/证件/患者/凭据"
   ],
@@ -145,7 +145,7 @@
     "services/integration/src/routes/diagnosis-catalog-releases.ts"
   ],
   "forbidden_actions": [
-    "不重做九refs/旧材料UI、不改业务或原tests/AP/VR/tag",
+    "不改生产业务/迁移/AP/VR/tag；仅补App.test.tsx夹具并保留全部原断言和测试",
     "不自独立验收/owner接受、不merge/deploy/临床激活",
     "不绕过scope/失败门禁、不上传全文/证件/患者/凭据"
   ],
@@ -176,5 +176,5 @@
     "完整新Candidate/tree绑定，保全共享既有内容并同步真实CI/用户协助步骤"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "68d1d0dc0cc7844e7ecbc0f17aec25c89d73b96049a0a627434dc15d41cd1e00"
+  "integrity_sha256": "94d30daa0b95895e2caeeab016a7ef315f468480e3589ecfd8ac6fe8fdd9e260"
 }

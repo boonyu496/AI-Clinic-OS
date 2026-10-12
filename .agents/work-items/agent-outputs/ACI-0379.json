@@ -37,7 +37,7 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "47c0161fc53aca730a584781e16cf78619fa068354b8a55d3709660ed3a45ad9",
+      "integrity_sha256": "016acc832bca30a572868b18aaef9f89d7d06e31ea686dc72838ba85434326d5",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -85,7 +85,7 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "47c0161fc53aca730a584781e16cf78619fa068354b8a55d3709660ed3a45ad9",
+      "integrity_sha256": "016acc832bca30a572868b18aaef9f89d7d06e31ea686dc72838ba85434326d5",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -126,7 +126,7 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "47c0161fc53aca730a584781e16cf78619fa068354b8a55d3709660ed3a45ad9",
+      "integrity_sha256": "016acc832bca30a572868b18aaef9f89d7d06e31ea686dc72838ba85434326d5",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -144,5 +144,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "f02978e446ec3d82e2c5c64f44b582e06cbd9bf822b0896287308c03060ef851"
+  "integrity_sha256": "da9eb16ebc660e9a9f1947d54d50ddfe30ecd3da75b9cacf75206370df3ae01d"
 }
