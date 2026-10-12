@@ -191,3 +191,7 @@ AP-034201接受e59dceb5完整registry；[范围激活与干净源码整包](./go
 ## ACI-0343签收与ACI-0344实际主线CI前置
 
 AP-034301接受c620整包；[实际主线与PR-CI集成前置](./governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md)（DRAFT/实施中），只读remote并在隔离后继预检，保留全部已接受版本；具体remote操作另授权。
+
+## 2026-10-12 三方协作与本地远程同步（待独立审核）
+
+- [Codex、Muse/Pax 与 GPT-6 职责及本地—GitHub 安全同步](./governance/AI-TRIAD-RESPONSIBILITIES-AND-SYNC.md) — **DRAFT**；所有者协调委托与受控同步方法，不替代既有 `BASELINE`、独立复核、人类临床/上线门禁。执行入口：[Issue #6](https://github.com/boonyu496/AI-Clinic-OS/issues/6)。
