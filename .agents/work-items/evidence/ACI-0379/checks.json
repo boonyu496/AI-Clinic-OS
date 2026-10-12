@@ -1,13 +1,14 @@
 {
-  "status": "IMPLEMENTER_TARGETED_CHECKS_PASS_FULL_VERIFY_CI_PENDING",
+  "status": "LOCAL_VERIFY_PASS_REMOTE_SOURCE_NETWORK_BLOCKED_RELEASE_ACCEPTANCE_PENDING",
   "original_governance_job": 114754578312,
   "original_log_sha256": "928baf7ce0b63be13b687bfc425b215529b9c1edcdd4db45e666e34ba0a4bd08",
   "original_failure": "Seven pinned workbook imports plus material draft isolated PostgreSQL missing; 8 failed suites,1985 passed,157 skipped.",
   "activation_authorized": false,
   "go_live": "WITHHELD",
   "pinned_fixture_rejection_tests": {
-    "pass": 5,
-    "fail": 0
+    "pass": 7,
+    "fail": 0,
+    "skip": 0
   },
   "release_contract_tests": {
     "pass": 90,
@@ -32,7 +33,18 @@
     "missing": "packages/ui/node_modules",
     "repaired_only_isolated_junction": true
   },
-  "full_verify": "RUNNING_FROM_EXISTING_PINNED_WORKBOOK_AND_FRESH_PG",
+  "full_verify": {
+    "status": "PASS",
+    "exit_code": 0,
+    "log_sha256": "51284f19eb8a1a15b5eccd4b1542df2bf7ea1ddf33f7c9d38f677e9aa2ff057b",
+    "integration_pass": 2099,
+    "integration_skipped": 136,
+    "doctor_web_pass": 514,
+    "doctor_web_skipped": 0,
+    "safety_package_pass": 50,
+    "build_typecheck": "PASS",
+    "boundary": "Existing optional external-boundary skips retained; no actual FHIR/OIDC/ERP/clinical/production verification."
+  },
   "business_test_migration_changes": 0,
   "second_verify": {
     "status": "INHERITED_FRONTEND_FIXTURE_FAILURE",
@@ -42,5 +54,16 @@
     "frontend_fail": 2
   },
   "production_business_changes": 0,
-  "test_file_changes": 1
+  "test_file_changes": 1,
+  "remote_first_candidate": {
+    "candidate": "48f36680f143526e08fb541074e25efc6e3a5437",
+    "governance_run": 38238385850,
+    "governance_job": 114774601150,
+    "raw_log_sha256": "e63f7bef0e616a686dd8a177d200c206589e3d20871d0c0fbdd99d548952afaf",
+    "failure": "CATALOG_CI_ORIGINAL=FAIL URLError",
+    "postgres_service": "PASS",
+    "release_run": 38238385848,
+    "release_status": "FAIL_PENDING_SCOPE_ACCEPTANCE"
+  },
+  "private_custody_live_fetch": "NOT_RUN_SECRET_AND_OWNER_CONFIRMATION_REQUIRED"
 }

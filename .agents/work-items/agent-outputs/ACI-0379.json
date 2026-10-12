@@ -31,13 +31,13 @@
   "evidence": [
     {
       "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
-      "integrity_sha256": "9ac5c4360aa6d35e036cc9cf817d8cf821deaabaa57938ef5b6e4c6532f53bcf",
+      "integrity_sha256": "a591e370c3c6b5a25a3e3efb044dff2c37b4d66e1865748fed99e4e8488ce445",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "434bca8b65bfb3ec46fb24aafa6a44fed52ea497d4d914bf57cb611da6ea82dd",
+      "integrity_sha256": "47c0161fc53aca730a584781e16cf78619fa068354b8a55d3709660ed3a45ad9",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -79,13 +79,13 @@
   "artifacts": [
     {
       "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
-      "integrity_sha256": "9ac5c4360aa6d35e036cc9cf817d8cf821deaabaa57938ef5b6e4c6532f53bcf",
+      "integrity_sha256": "a591e370c3c6b5a25a3e3efb044dff2c37b4d66e1865748fed99e4e8488ce445",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "434bca8b65bfb3ec46fb24aafa6a44fed52ea497d4d914bf57cb611da6ea82dd",
+      "integrity_sha256": "47c0161fc53aca730a584781e16cf78619fa068354b8a55d3709660ed3a45ad9",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -126,13 +126,13 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0379/checks.json",
-      "integrity_sha256": "434bca8b65bfb3ec46fb24aafa6a44fed52ea497d4d914bf57cb611da6ea82dd",
+      "integrity_sha256": "47c0161fc53aca730a584781e16cf78619fa068354b8a55d3709660ed3a45ad9",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
-      "integrity_sha256": "9ac5c4360aa6d35e036cc9cf817d8cf821deaabaa57938ef5b6e4c6532f53bcf",
+      "integrity_sha256": "a591e370c3c6b5a25a3e3efb044dff2c37b4d66e1865748fed99e4e8488ce445",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
@@ -144,5 +144,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "e3ea26e8b4ad194e25e6b16125ae1d0cf6179b96605aac8f876506f153ec6715"
+  "integrity_sha256": "f02978e446ec3d82e2c5c64f44b582e06cbd9bf822b0896287308c03060ef851"
 }

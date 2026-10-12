@@ -17,11 +17,11 @@
     },
     {
       "uri": "repo://.github/workflows/agent-governance.yml",
-      "integrity_sha256": "72783952c047769f47aab01dd4b7ac555f2555b8356399ac9e9636b65e4c217e"
+      "integrity_sha256": "708c99a14403f86e883d7807d2ce3ee8221fe014757549f60e39d0977b59c9de"
     },
     {
       "uri": "repo://.agents/scripts/prepare-catalog-ci-fixture.py",
-      "integrity_sha256": "1f244ebb657b97ca4f1ede5e641f252323cda65b6e72cd93b088af0f89c9f05b"
+      "integrity_sha256": "600fc41d3e083d8dd577318d7c470faced9ea4416af500730008e44638d9d556"
     }
   ],
   "unverified": [

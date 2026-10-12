@@ -35,3 +35,16 @@ CI原件读取不产生实际诊所用途许可或医师会签。要解除W04临
 ## 实际验证与回退
 
 见本项checks.json及独立handoff的实际命令/结果，保留失败后继历史。本项不改生产业务/迁移/API；仅补齐一个App测试fixture且保留原断言，也不声称真实临床/E2E/生产就绪。回退是停用本CI/guard新版本，保留接受原件；无共享服务操作或生产数据回退。
+
+## 固定原件网络阻断的可执行协助步骤
+
+PR16首个Governance run38238385850/job114774601150已实跑：PG16容器与外层治理/需求/敏感/七类控制均PASS，官方原件获取URLError失败，verify未执行。不是PG接线失败。本机代理/仅子进程直连均TLS握手超时；已有原件仍可用且本地完整verify实际PASS。原远端FAIL保留。
+
+后继已提供私有受控保管入口，全部原哈希/大小/测试保留，没有换假文件或跳测试。需要资料/仓库所有者执行：
+
+1. 使用已有固定文件 `D:/Knowledge/AI-Clinic-OS/reference-data/diagnosis/nhc-2.0-2022-summary/疾病分类与代码国家临床版2.0（2022汇总版）.xlsx`，不用重新下载。可在PowerShell执行 `Get-FileHash -Algorithm SHA256 -LiteralPath 'D:\Knowledge\AI-Clinic-OS\reference-data\diagnosis\nhc-2.0-2022-summary\疾病分类与代码国家临床版2.0（2022汇总版）.xlsx'`，应为b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623。
+2. 仅在确认获准供CI临时测试读取后，将它放在你现有的私有保管位置，取得带到期/只读权限的HTTPS文件直链。链接必须直接返回xlsx，不是登录页面、网页预览或跨站跳转。不要上传公开仓库/Issue/Release，不把直链或凭据发给AI聊天。没有现有私有保管位置时，不要求新建存储服务；反馈选择本机保管测试方案，由后继配置受控本地runner/回执，当前托管CI仍保留阻断。
+3. 在GitHub仓库 Settings → Secrets and variables → Actions → Secrets，新建repository secret `CATALOG_CI_FIXTURE_URL`，值为上述私有直链；在Variables中新建 `CATALOG_CI_CUSTODY_CONFIRMED`，值为 `true`（仅表示已批准这个固定原件的CI临时保管用途，不批准临床使用）。可在仓库设置[Actions secrets](https://github.com/boonyu496/AI-Clinic-OS/settings/secrets/actions)与[Actions variables](https://github.com/boonyu496/AI-Clinic-OS/settings/variables/actions)配置。
+4. 配置完成后在新Candidate对应的Agent Governance运行页点Re-run failed jobs，或告知“两个CI保管配置已完成”，由Codex只复跑该候选并回读原日志。它会核对993594 bytes及固定SHA256，成功才跑原verify；失败或过期不能PASS。Private入口全流程没有读取本机/诊所凭据或写诊所数据；未配置则只尝试原官方来源。
+
+另一个阻断是独立接受/registry激活，不能用以上Secrets解除。先让Muse按本报告提示词复核PR16完整SHA，再由owner对实际PASS范围决定签收。无需用户写代码/改AP/手抄50hash。

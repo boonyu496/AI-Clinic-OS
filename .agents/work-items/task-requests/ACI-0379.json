@@ -158,7 +158,7 @@
     },
     {
       "uri": "repo://docs/governance/ACI-0379-CI-AND-SCOPE-REPAIR.md",
-      "integrity_sha256": "9ac5c4360aa6d35e036cc9cf817d8cf821deaabaa57938ef5b6e4c6532f53bcf",
+      "integrity_sha256": "a591e370c3c6b5a25a3e3efb044dff2c37b4d66e1865748fed99e4e8488ce445",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     }
@@ -176,5 +176,5 @@
     "完整新Candidate/tree绑定，保全共享既有内容并同步真实CI/用户协助步骤"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "5ee006b59bd458f8a9e73ce63959d18f0d98c62a50e7aa53e20c4832fce1be50"
+  "integrity_sha256": "68d1d0dc0cc7844e7ecbc0f17aec25c89d73b96049a0a627434dc15d41cd1e00"
 }

@@ -8843,7 +8843,7 @@
       },
       "implementation_evidence_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0379/implementation-tests.json",
-        "integrity_sha256": "71b2779fdc94b20cd52fdef5e24ab6fe2c218d7db946a14c621eb5ee9bfe5a9a"
+        "integrity_sha256": "e8829a73383b14462750c21006d63ee4d68373562a86159a30690850c7343ec6"
       },
       "candidate_sha": null,
       "validation_ref": null,

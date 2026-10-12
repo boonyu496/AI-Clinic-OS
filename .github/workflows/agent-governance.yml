@@ -70,6 +70,9 @@ jobs:
         run: python3 .agents/scripts/catalog-ci-fixture.test.py
 
       - name: Prepare exact public original in ephemeral test custody
+        env:
+          CATALOG_CI_FIXTURE_URL: ${{ secrets.CATALOG_CI_FIXTURE_URL }}
+          CATALOG_CI_CUSTODY_CONFIRMED: ${{ vars.CATALOG_CI_CUSTODY_CONFIRMED }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libarchive-tools

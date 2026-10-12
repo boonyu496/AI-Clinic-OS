@@ -18,9 +18,13 @@ MEMBER = '门（急）诊诊疗信息页数据报告相关资料包(医院）/�
 
 
 class OfficialRedirects(urllib.request.HTTPRedirectHandler):
+    def __init__(self, host='doc.hqms.org.cn'):
+        super().__init__()
+        self.host = host
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         target = urllib.parse.urlparse(newurl)
-        if target.scheme != 'https' or target.hostname != 'doc.hqms.org.cn':
+        if target.scheme != 'https' or target.hostname != self.host or target.username or target.password:
             raise ValueError('CATALOG_SOURCE_REDIRECT_REJECTED')
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
@@ -55,6 +59,16 @@ def prepare(destination):
     if destination.exists() or destination.is_symlink():
         raise ValueError('CATALOG_DESTINATION_EXISTS')
     destination.parent.mkdir(parents=True, exist_ok=True)
+    custody_url = os.environ.get('CATALOG_CI_FIXTURE_URL')
+    if custody_url:
+        target = validate_custody_url(custody_url, os.environ.get('CATALOG_CI_CUSTODY_CONFIRMED'))
+        with urllib.request.build_opener(OfficialRedirects(target.hostname)).open(custody_url, timeout=60) as response:
+            if response.status != 200:
+                raise ValueError('CATALOG_CUSTODY_HTTP_STATUS')
+            copy_verified(response, destination, WORKBOOK_BYTES, WORKBOOK_SHA256)
+        os.chmod(destination, 0o600)
+        print('CATALOG_CI_ORIGINAL=PASS source=APPROVED_PRIVATE_TEST_CUSTODY sha256=' + WORKBOOK_SHA256 + ' license_status=PENDING_REVIEW clinical_activation=false')
+        return
     with tempfile.TemporaryDirectory(prefix='catalog-ci-', dir=destination.parent) as folder:
         archive, workbook = Path(folder) / 'source.rar', Path(folder) / 'catalog.xlsx'
         request = urllib.request.Request(SOURCE, headers={'User-Agent': 'AI-Clinic-OS-pinned-source-test'})
@@ -71,6 +85,15 @@ def prepare(destination):
             copy_verified(original, destination, WORKBOOK_BYTES, WORKBOOK_SHA256)
     os.chmod(destination, 0o600)
     print('CATALOG_CI_ORIGINAL=PASS sha256=' + WORKBOOK_SHA256 + ' bytes=' + str(WORKBOOK_BYTES) + ' license_status=PENDING_REVIEW clinical_activation=false')
+
+
+def validate_custody_url(url, confirmed):
+    target = urllib.parse.urlparse(url)
+    if confirmed != 'true':
+        raise ValueError('CATALOG_TEST_CUSTODY_OWNER_CONFIRMATION_REQUIRED')
+    if target.scheme != 'https' or not target.hostname or target.username or target.password or target.fragment or target.hostname in ('localhost', '127.0.0.1', '::1'):
+        raise ValueError('CATALOG_TEST_CUSTODY_URL_REJECTED')
+    return target
 
 
 if __name__ == '__main__':

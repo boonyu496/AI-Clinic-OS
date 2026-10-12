@@ -45,6 +45,18 @@ class CustodyTests(unittest.TestCase):
         request = fixture.OfficialRedirects().redirect_request(urllib.request.Request(fixture.SOURCE), None, 302, 'redirect', {}, 'https://doc.hqms.org.cn/file')
         self.assertEqual(request.full_url, 'https://doc.hqms.org.cn/file')
 
+    def test_private_custody_requires_explicit_test_use_and_secure_url(self):
+        with self.assertRaises(ValueError):
+            fixture.validate_custody_url('https://custody.example.invalid/file', None)
+        for url in ['http://custody.example.invalid/file', 'https://user:password@custody.example.invalid/file', 'https://127.0.0.1/file', 'https://custody.example.invalid/file#fragment']:
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                fixture.validate_custody_url(url, 'true')
+        self.assertEqual(fixture.validate_custody_url('https://custody.example.invalid/file?temporary=synthetic', 'true').hostname, 'custody.example.invalid')
+
+    def test_private_custody_redirect_cannot_send_link_to_another_host(self):
+        with self.assertRaises(ValueError):
+            fixture.OfficialRedirects('custody.example.invalid').redirect_request(urllib.request.Request('https://custody.example.invalid/file'), None, 302, 'redirect', {}, 'https://example.com/file')
+
 
 if __name__ == '__main__':
     unittest.main()
