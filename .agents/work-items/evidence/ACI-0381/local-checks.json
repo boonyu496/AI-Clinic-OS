@@ -1,0 +1,14 @@
+{
+  "work_item_id": "ACI-0381",
+  "checked_at": "2026-10-13T00:29:28.401860+08:00",
+  "custody_tests_exit_code": 0,
+  "custody_tests": 8,
+  "custody_tests_skipped": 0,
+  "custody_log_sha256": "fb13db2b548bda6dd7511901f98f93175c9ecf5a9edf3bb4d5869251b123363f",
+  "original_sha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
+  "verify_exit_code": 1,
+  "verify_log_sha256": "c6a5315e0e59fe8b006a839e942a391c099096afbbdbac262aad43d563ad385b",
+  "local_pg": "NOT_PROVISIONED; original PG suite remains skipped here; real PG wired for CI",
+  "independent_review": "AWAITING",
+  "production_ready": false
+}

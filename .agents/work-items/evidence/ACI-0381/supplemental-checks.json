@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "name": "local-targeted",
+      "exit_code": 0,
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "--maxWorkers=2",
+        "src\\adapters\\diagnosis-code-catalog\\physician-cosign-file.test.ts",
+        "src\\application\\clinical-record-catalog.test.ts",
+        "src\\adapters\\medplum\\medplum-clinical-catalog.test.ts",
+        "src\\application\\diagnosis-catalog-formal-service.test.ts",
+        "src\\routes\\diagnosis-catalog-formal.test.ts",
+        "src\\domain\\diagnosis-catalog-admission.test.ts",
+        "src/routes/staff-identity.test.ts",
+        "src/routes/stop-write.test.ts",
+        "src/testing/aci0243-synthetic-closed-loop.test.ts"
+      ],
+      "log_sha256": "da0e293f088721fa0c615c7bc41e4f71236fc86f890e6fcf992e5c706446efcf",
+      "checked_at": "2026-10-13T00:31:57.928167+08:00"
+    },
+    {
+      "name": "local-frontend",
+      "exit_code": 0,
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "test"
+      ],
+      "log_sha256": "ccb825d5de82fe7bcda0740e758476064eb1fcb25e2687c07d1a4311612194fc",
+      "checked_at": "2026-10-13T00:34:48.901434+08:00"
+    },
+    {
+      "name": "local-build",
+      "exit_code": 0,
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "build"
+      ],
+      "log_sha256": "154035eff1acf68291a5f70e61e046be4d5b24c3fac01274185fd6b7eeac67a0",
+      "checked_at": "2026-10-13T00:35:19.113157+08:00"
+    }
+  ],
+  "original_tests_or_timeouts_modified": false,
+  "max_workers_local_only": 2,
+  "local_postgresql": "Docker daemon unavailable; actual isolated PostgreSQL16 suite wired in GitHub CI",
+  "independent_review": "AWAITING",
+  "go_live": "WITHHELD"
+}

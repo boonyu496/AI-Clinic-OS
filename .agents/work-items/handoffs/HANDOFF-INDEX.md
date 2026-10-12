@@ -418,3 +418,5 @@ ACI-0371 | AWAITING_VALIDATION | codex@host | 目录选择入口 | .agents/work-
 | [ACI-0374](./ACI-0374.md) | AWAITING_VALIDATION | codex@host | Issue6本地远端安全对账，PR8源交付/CI FAIL，待Muse |
 
 - [ACI-0375](ACI-0375.md) - Pax facts and seven-document formatting successor; AWAITING_VALIDATION.
+
+- ACI-0381：0374/0375固定原件与真实PG CI返修后继，AWAITING_VALIDATION。

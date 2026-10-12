@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0381",
+  "correlation_id": "f5eb6ebe-dc1a-4e3a-b8ee-7e586af304ce",
+  "causation_id": "3f9fd2d9-f540-44a5-b03c-0bc54c6a0415",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0381/owner-authorization.md",
+        "integrity_sha256": "d86c7dbcb62689ceadfd99a217558526eff4dd665e93434186dbe34eaac08dad",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "8d2be624e3710d8c47fe01175b96b961ef28dda60122838fbd5cca1251023dba"
+    }
+  },
+  "message_id": "481ca6bf-7b87-4782-85bf-0f392264de36",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0381/owner-authorization.md",
+      "integrity_sha256": "d86c7dbcb62689ceadfd99a217558526eff4dd665e93434186dbe34eaac08dad",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0381-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0381-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24：实际解决0375原CI测试原件缺失，保留原审查/候选并交新独立复核。",
+  "non_goals": [
+    "不修改生产业务/API/迁移/依赖、旧AP/VR/失败或tag",
+    "不修改发布guard/selector/registry、伪称旧CI成功或临床启用",
+    "不自行最终验收，不部署，不上传明文原件或key"
+  ],
+  "allowed_paths": [
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "docs/governance/ACI-0375-PAX-REVIEW-CLARIFICATION.md",
+    ".agents/work-items/evidence/ACI-0375/execution-scope.md",
+    ".agents/work-items/evidence/ACI-0375/checks.json",
+    ".agents/work-items/evidence/ACI-0375/review-facts.json",
+    ".agents/work-items/evidence/ACI-0375/scheduler-diagnostic.json",
+    ".agents/work-items/evidence/ACI-0375/format-successor.json",
+    ".agents/work-items/ACI-0375.json",
+    ".agents/work-items/task-requests/ACI-0375.json",
+    ".agents/work-items/agent-outputs/ACI-0375.json",
+    ".agents/work-items/handoffs/ACI-0375.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改业务/API/迁移/依赖或旧AP/VR/tag/原盘点快照",
+    "不推未授权refs/main、merge/deploy/安装计划任务或传私人/未许可全文",
+    "不把格式或本机hash核验当临床或生产接受"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0381/owner-authorization.md",
+      "integrity_sha256": "d86c7dbcb62689ceadfd99a217558526eff4dd665e93434186dbe34eaac08dad",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "直接Parent为e2bbb7a，原37/75候选/AP/VR/tag保持，生产业务/API/迁移/依赖和七原文档diff为0",
+    "固定密文与已接受0379工具逐hash一致，缺批准/错key/篡改拒绝，临时原件清理",
+    "原完整verify接入真实工作簿与隔离PG，不删除/skip/弱化原断言；实际新CI状态逐SHA回读",
+    "新schema/self/raw、范围/交接/敏感扫描通过，独立复核及Release门禁未完成如实保持"
+  ],
+  "acceptance_criteria": [
+    "直接Parent为e2bbb7a，原37/75候选/AP/VR/tag保持，生产业务/API/迁移/依赖和七原文档diff为0",
+    "固定密文与已接受0379工具逐hash一致，缺批准/错key/篡改拒绝，临时原件清理",
+    "原完整verify接入真实工作簿与隔离PG，不删除/skip/弱化原断言；实际新CI状态逐SHA回读",
+    "新schema/self/raw、范围/交接/敏感扫描通过，独立复核及Release门禁未完成如实保持"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "d7cc4c03a9798ee3613f744e3ebdc0f321bae63a468de6368e8733a9c3c5ab28"
+}

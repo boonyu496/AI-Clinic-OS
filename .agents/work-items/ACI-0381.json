@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0381",
+  "title": "0374/0375原候选的固定原件与隔离PG CI返修后继",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24：实际解决0375原CI测试原件缺失，保留原审查/候选并交新独立复核。",
+  "non_goals": [
+    "不修改生产业务/API/迁移/依赖、旧AP/VR/失败或tag",
+    "不修改发布guard/selector/registry、伪称旧CI成功或临床启用",
+    "不自行最终验收，不部署，不上传明文原件或key"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".github/workflows/agent-governance.yml",
+    ".agents/scripts/catalog-encrypted-custody.mjs",
+    ".agents/scripts/catalog-encrypted-custody.test.mjs",
+    ".agents/private-test-fixtures/catalog-2022.enc",
+    ".gitattributes",
+    ".agents/work-items/ACI-0381.json",
+    ".agents/work-items/task-requests/ACI-0381.json",
+    ".agents/work-items/agent-outputs/ACI-0381.json",
+    ".agents/work-items/handoffs/ACI-0381.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0381-0374-0375-CI-REPAIR.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/evidence/ACI-0381/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0381/checks.json",
+    ".agents/work-items/evidence/ACI-0381/original-agent-governance.yml",
+    ".agents/work-items/evidence/ACI-0381/local-checks.json",
+    ".agents/work-items/evidence/ACI-0381/local-verify.log",
+    ".agents/work-items/evidence/ACI-0381/local-custody.log",
+    ".agents/work-items/evidence/ACI-0381/review-request.md",
+    ".agents/work-items/evidence/ACI-0381/REQ-W00-historical-custody-successor.json",
+    ".agents/work-items/evidence/ACI-0381/supplemental-checks.json",
+    ".agents/work-items/evidence/ACI-0381/local-targeted.log",
+    ".agents/work-items/evidence/ACI-0381/local-frontend.log",
+    ".agents/work-items/evidence/ACI-0381/local-build.log",
+    ".agents/work-items/evidence/ACI-0381/initial-local-verify-failure.log",
+    ".agents/work-items/evidence/ACI-0381/initial-local-checks.json"
+  ],
+  "forbidden_actions": [
+    "不修改生产业务/API/迁移/依赖、旧AP/VR/失败或tag",
+    "不修改发布guard/selector/registry、伪称旧CI成功或临床启用",
+    "不自行最终验收，不部署，不上传明文原件或key"
+  ],
+  "acceptance_criteria": [
+    "直接Parent为e2bbb7a，原37/75候选/AP/VR/tag保持，生产业务/API/迁移/依赖和七原文档diff为0",
+    "固定密文与已接受0379工具逐hash一致，缺批准/错key/篡改拒绝，临时原件清理",
+    "原完整verify接入真实工作簿与隔离PG，不删除/skip/弱化原断言；实际新CI状态逐SHA回读",
+    "新schema/self/raw、范围/交接/敏感扫描通过，独立复核及Release门禁未完成如实保持"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0381.json",
+    "integrity_sha256": "3c032cafb2b22cf4b31e517de65d9e57c9c7b9bdc29225564b2227b2424e2341"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0381/owner-authorization.md",
+    "integrity_sha256": "d86c7dbcb62689ceadfd99a217558526eff4dd665e93434186dbe34eaac08dad"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0381.json",
+    "integrity_sha256": "03062851e9b1de381b6e3d6c5b5a08823ae27aad4e4b1d60fa1531e9168b5b49"
+  },
+  "integrity_sha256": "63cbd43b13d5aa9e994fca8f3d346d9254639924c548bc6ef1620b400115f411"
+}
