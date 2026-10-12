@@ -2,8 +2,8 @@
 
 - 在岗状态：FREE
 - 在岗主体：codex@host
-- 最后活动时间：2026-10-12T15:37:08.734384+00:00
-- 当前主线任务：ACI0379 owner软件签收与0373至0379逐项收口（W02/W24）
-- 允许修改路径：本后继仅新AP/原独立报告字节保管/0379当前metadata/收口报告/索引/锁交接；原dfb候选/AP旧原件/业务/registry/selector保持。
-- 起始 SHA：dfb487ebc5aafcec5bc5c26736b72d2a4682df89
-- 下一步：0379软件和字节见证已签收；未接受50行为或0377/78全项。完成适用独立范围/新registry自身复核接受与Release门禁后执行已有授权合并，GO_LIVE_WITHHELD，无部署。
+- 最后活动时间：2026-10-13T00:28:13.139603+08:00
+- 当前主线任务：ACI-0381 W02/W24，0374/0375原CI条件返修；既有owner授权签收0377/0378。
+- 允许修改路径：本机隔离返修工作树新0381工单/task/output/evidence/handoff、原治理workflow测试环境接线、固定密文和原helper；隔离签收树新AP037701/AP037801与Cursor原报告字节保管、当前0377/0378状态；必要新索引/ledger/root锁与追加交接。共享仅新收据/索引/状态/交接。不改业务源码/旧AP/VR/tag/selector/registry/原失败记录。
+- 起始 SHA：返修e2bbb7a64edb5c4789a676edaebbb985fb095ecc；治理4c6e1d7b96a6c9ee55ca8e50267b930901061025；共享35428b94278d3ad40f4ddd38a4dfc4691f713ee5。
+- 下一步：按新工单交付原CI返修并真实执行，非实施者复核后才可签收返修；合并须实际全部适用CI通过。GO_LIVE_WITHHELD，无部署授权。参阅AI-HANDOFF末条。

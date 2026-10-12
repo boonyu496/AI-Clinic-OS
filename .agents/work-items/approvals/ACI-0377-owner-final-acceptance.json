@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-037701",
+  "work_item_id": "ACI-0377",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "accepted_at": "2026-10-13T00:24:48.815428+08:00",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0373-0379-owner-closeout/0377-0378-owner-confirmation.md",
+    "integrity_sha256": "6ec1c388ab58fd7d54a12fc62aed8d74e045b9eed5956fb1fd49e7db2b36210d"
+  },
+  "accepted_candidate": {
+    "commit_sha": "11ffb5f24daf2c90f469166429eccc6a1e23a495",
+    "parent_sha": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+    "review_base_sha": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+    "tree_sha": "b412dbd80b6c22862023c63cf88a3ec660df095b",
+    "validation_report": "VR-037801"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0378-VR-037801.json",
+      "integrity_sha256": "05dc4aa02ffe4ba4a242ecaf2aef284049c193f565af50dd452d0c6b3e7d604f"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0378-VR-037801.md",
+      "integrity_sha256": "c2ef7f0fa49918c79a61e765360f33c44c98aaf824908816bf28583759059895"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+      "integrity_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+    }
+  ],
+  "accepted_scope": "Governance/custody/format and truthful blocked inventory only; no new business acceptance or registry activation",
+  "pending_50_behaviour_pins": "NOT_GRANTED_BY_THIS_AP; byte containment in prior PASS trees preserved",
+  "historical_disposition": {
+    "VR-036202": "initial probe FAIL and corrected PASS both retained",
+    "AP-030501": "original invalid placeholder unchanged; corrective owner receipt unsigned",
+    "ACI-0374/0375": "original FAIL and unmet conditional PASS remain; ACI-0381 actual repair successor required"
+  },
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "Release actual scope/check gates not closed"
+  },
+  "merge_authorized": true,
+  "merge_conditions": [
+    "All actual applicable CI and scope gates pass"
+  ],
+  "deployment_authorized": false,
+  "clinical_activation_authorized": false,
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "f549c3fbeff06f2e79a7d82e358025ede0496134b130de0b78a389ff665e9e3e"
+}

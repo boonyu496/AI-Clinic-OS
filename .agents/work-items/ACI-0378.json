@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0378",
   "title": "五文档格式后继与完整接受范围前置",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -202,7 +202,21 @@
     "docs/README.md",
     "docs/governance/ACI-0378-FORMAT-AND-SCOPE-PREFLIGHT.md",
     "docs/governance/NEXT-TASK-ROADMAP.md",
-    ".agents/work-items/evidence/ACI-0378/test-inventory-preflight.py"
+    ".agents/work-items/evidence/ACI-0378/test-inventory-preflight.py",
+    ".agents/work-items/validation-reports/ACI-0378-VR-037801.json",
+    ".agents/work-items/validation-reports/ACI-0378-VR-037801.md",
+    ".agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+    ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/0377-0378-owner-confirmation.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/approvals/ACI-0377-owner-final-acceptance.json",
+    ".agents/work-items/ACI-0377.json",
+    ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0377-pre-owner-acceptance.json",
+    ".agents/work-items/handoffs/ACI-0377.md",
+    ".agents/work-items/approvals/ACI-0378-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0378-pre-owner-acceptance.json",
+    "docs/governance/ACI-0377-0378-OWNER-ACCEPTANCE.md"
   ],
   "forbidden_actions": [
     "不改接受源码/AP/VR/tag/旧selector/registry/guard，不实现新业务",
@@ -217,19 +231,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "museai@reviewer",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0378.json",
     "integrity_sha256": "69e1ad221302b0da93491d63819a439b0c18eeef5771b3d4b8f9456bfb353796"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0378/owner-authorization.md",
-    "integrity_sha256": "18ed07a93b30b7b7a2c684c72bd3c89ee90aa52d306234b909df3ab13723c5b0"
+    "uri": "repo://.agents/work-items/approvals/ACI-0378-owner-final-acceptance.json",
+    "integrity_sha256": "44e36fcc344354cea04d487f9e92307e1ed60a97e95afdb7c1578932c1044f2d"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0378.json",
     "integrity_sha256": "36a24c7643e53dc91fbcc34645c31284376f0378c4937d716a3479b9a4a6319c"
   },
-  "integrity_sha256": "3170050d9c26c2b067ff74cbacbfff9350f49be3d6b0dc04d9b83d7f24e8d2bf"
+  "integrity_sha256": "b8f56bbc2c3403dae8751b74a76f8ecbd7ffb3916ea71b4f61e27111a7c500dc",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0378-VR-037801.json",
+    "integrity_sha256": "05dc4aa02ffe4ba4a242ecaf2aef284049c193f565af50dd452d0c6b3e7d604f"
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0377",
+  "title": "0373软件签收与多agent本地GitHub同步收口",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W04/W02/W24按owner既定顺序收口：0373软件签收/原候选及脱敏证据有界同步，0376九refs/新CI增量移交，本地与GitHub多agent统一去重状态。",
+  "non_goals": [
+    "不改原接受源码/AP/VR/raw，不重复已完成UI/测试/格式/九tags",
+    "不merge/deploy/临床激活，不推main或其他历史tags，不上传私人/未许可全文",
+    "不自终验0377或替Muse伪造0376复核，不弱化失败测试/guard"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0373.json",
+    ".agents/work-items/handoffs/ACI-0373.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".gitattributes",
+    "docs/README.md",
+    "docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/ACI-0376.json",
+    ".agents/work-items/agent-outputs/ACI-0376.json",
+    ".agents/work-items/approvals/ACI-0373-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/browser.txt",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/checks.json",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/gates.txt",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/pg-tests.txt",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/scope.txt",
+    ".agents/work-items/evidence/ACI-0373-VR-037301/tests.txt",
+    ".agents/work-items/evidence/ACI-0373-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0373-owner-acceptance-and-sync-request.md",
+    ".agents/work-items/evidence/ACI-0373-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0376/ci-rerun-receipt.json",
+    ".agents/work-items/evidence/ACI-0376/exact-manifest-preflight.json",
+    ".agents/work-items/evidence/ACI-0376/execution-checks.json",
+    ".agents/work-items/evidence/ACI-0376/new-governance-failure.json",
+    ".agents/work-items/evidence/ACI-0376/owner-authorization.json",
+    ".agents/work-items/evidence/ACI-0376/push-result.json",
+    ".agents/work-items/evidence/ACI-0376/remote-readback.json",
+    ".agents/work-items/evidence/ACI-0377/checks.json",
+    ".agents/work-items/evidence/ACI-0377/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0377/preflight.json",
+    ".agents/work-items/handoffs/ACI-0376.md",
+    ".agents/work-items/handoffs/ACI-0377.md",
+    ".agents/work-items/task-requests/ACI-0376.json",
+    ".agents/work-items/validation-reports/ACI-0373-VR-037301.json",
+    ".agents/work-items/validation-reports/ACI-0373-VR-037301.md",
+    "docs/governance/ACI-0377-COORDINATION-AND-CLOSEOUT.md",
+    ".agents/work-items/ACI-0377.json",
+    ".agents/work-items/task-requests/ACI-0377.json",
+    ".agents/work-items/agent-outputs/ACI-0377.json",
+    ".agents/work-items/evidence/ACI-0377/original-byte-custody.json",
+    ".agents/work-items/evidence/ACI-0373-candidate.json"
+  ],
+  "forbidden_actions": [
+    "不改原接受源码/AP/VR/raw，不重复已完成UI/测试/格式/九tags",
+    "不merge/deploy/临床激活，不推main或其他历史tags，不上传私人/未许可全文",
+    "不自终验0377或替Muse伪造0376复核，不弱化失败测试/guard"
+  ],
+  "acceptance_criteria": [
+    "原0373 exact与VR/raw/pin及owner授权一致，AP仅软件scope接受",
+    "原候选指定ref远端同SHA，治理后继仅allowlist且0业务，原VR/raw字节保管",
+    "本地/GitHub同工单+SHA+报告关联状态，0376只九refs/新CI增量核验不重复",
+    "真实CI与临床/许可/FHIR/发布未闭合如实记录，不伪造PASS"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "museai@reviewer",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0377.json",
+    "integrity_sha256": "e80eea1e4225a26f577c6989ef8d37556f3341a6d531046ee8b7cdc8d31612e6"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0377/owner-authorization.md",
+    "integrity_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0377.json",
+    "integrity_sha256": "137f3b83a920c3548624437516d74c28c3c459b87b34a685570db33ad69b0828"
+  },
+  "integrity_sha256": "40b23db78ac5a73eb78269d47d4cbe8d9367be1f31383b2691c4a2b39503362e"
+}
