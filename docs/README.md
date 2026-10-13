@@ -306,3 +306,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0387原0305校正与发布前置接线](./governance/ACI-0387-HISTORICAL-CORRECTION-ENTRY.md)：DRAFT / AWAITING_VALIDATION；AP038601观察签收、owner另纸校正记录已追加；软件70自测PASS待独立，新接线/selector/实际Release与临床保持门禁。
+
+
+- [ACI-0388正式scope与控制版本兼容](./governance/ACI-0388-FORMAL-SCOPE-COMPATIBILITY.md)：DRAFT / AWAITING_VALIDATION；AP038701签收、216自测，新v3实际源937/66核对通过；隔离selector null、388独立/owner与actualRelease/临床保持门禁。

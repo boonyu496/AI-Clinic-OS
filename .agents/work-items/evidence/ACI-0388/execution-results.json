@@ -1,0 +1,59 @@
+{
+  "compatibility-tests": {
+    "command": [
+      "node",
+      "--test",
+      ".agents/scripts/formal-scope-compatibility.test.mjs"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "6acec9bc4ea91d7b867fbf9eb701ab5cd202039caea202febeb7cc2ee10c54b9"
+  },
+  "source-preflight": {
+    "command": [
+      "node",
+      ".agents/scripts/accepted-scope-successor-check.mjs"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "d511969d3c14032fe786b495b73950bebbc4b7cdc58827917e4e7d17151d000b"
+  },
+  "entry-contract": {
+    "command": [
+      "node",
+      ".agents/scripts/formal-release-entry.mjs",
+      "--validate-contract"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "ffe4af9089c10f3b3d90e70b548b5e93858ef7771e72b64cec0738f5138f3ebe"
+  },
+  "entry-preflight": {
+    "command": [
+      "node",
+      ".agents/scripts/formal-release-entry.mjs",
+      "--preflight"
+    ],
+    "exit_code": 1,
+    "raw_sha256": "a72dfa26a54c2edba6b101ea17806903ca26c1aeb933fae058c6ec2c480390d9"
+  },
+  "accepted-release-block": {
+    "command": [
+      "node",
+      ".agents/scripts/check-release-gate.mjs"
+    ],
+    "exit_code": 1,
+    "raw_sha256": "1591d1aaf2048f23e02202f74bcab1a4aaad1bf4042d36bcb929b0ef1d90303a"
+  },
+  "posix-custody": {
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-24.04",
+      "-u",
+      "root",
+      "--",
+      "bash",
+      "/mnt/c/Temp/aci0388-posix.sh"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "789c35365f8e04c4f0f6702ad5822b0f56ac8f16b9be07463c65e09a62dfa26b"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "work_item_id": "ACI-0388",
+  "capture_kind": "SELF_REPORTED_FROM_COMPLETED_PTY_TOOL_RESULTS_NOT_INDEPENDENT_VALIDATION",
+  "windows_node": "22.14.0",
+  "linux_posix_node": "24.20.0",
+  "legacy_contracts": {
+    "command": "node --test release-gate.test.mjs accepted-scope-successor.test.mjs scope-freeze-binding.test.mjs historical-acceptance-correction.test.mjs request-fulfillment.test.mjs under .agents/scripts",
+    "pass": 132,
+    "fail": 0,
+    "skip": 0,
+    "completed_tool_chunk": "d4bcf0"
+  },
+  "formal_entry": {
+    "pass": 28,
+    "fail": 0,
+    "skip": 0,
+    "completed_tool_chunk": "fbdf22"
+  },
+  "expanded_business_control_mutation_case": {
+    "pass": 1,
+    "fail": 0,
+    "skip": 0,
+    "completed_tool_chunk": "8a253c",
+    "counts_as_case_already_in_17": true
+  },
+  "initial_entry_failure": {
+    "pass": 27,
+    "fail": 1,
+    "cause": "v3 requires the deleted AP038401 as prior control authority; typed missing-reference rejection added, existing test updated per frozen v3 contract and full28 rerun"
+  },
+  "setup_failure": "WSL root PATH lacked node; existing /home/chenyu/.local/lib/nodejs/node-v24.20.0-linux-x64/bin/node located and used. Docker daemon unavailable on read-only inventory; no start or change was performed.",
+  "new17_and_posix39_full_raw": "see execution-results.json",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "298521ae79aaab60002bd80d4c22524c77b77690cb352e0a4b13d162e6294710"
+}

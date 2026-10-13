@@ -269,6 +269,50 @@ test("synthetic metadata activation passes real selector dispatch but grants no 
       () => acceptedScope(f.temp, altered),
       /FORMAL_COMPAT_UNAUTHORIZED_CONTROL_PATH/,
     );
+    command(f.temp, "rm", "--", poison);
+    command(f.temp, "commit", "-m", "Remove synthetic poison only");
+    const changedControl = ".agents/scripts/release-gate.mjs";
+    const controlBytes = fs.readFileSync(
+      path.join(f.temp, changedControl),
+      "utf8",
+    );
+    f.write(
+      changedControl,
+      controlBytes + "\n// SYNTHETIC_UNACCEPTED_CONTROL_MUTATION\n",
+    );
+    const changed = f.commit([changedControl]);
+    assert.throws(
+      () => acceptedScope(f.temp, changed),
+      /FORMAL_COMPAT_UNACCEPTED_CONTROLLER_SUCCESSOR/,
+    );
+    f.write(changedControl, controlBytes);
+    f.commit([changedControl]);
+    const unknownBusiness =
+      "services/integration/src/synthetic-unregistered-business.ts";
+    f.write(unknownBusiness, "export const fixtureOnly=true;\n");
+    const added = f.commit([unknownBusiness]);
+    assert.throws(
+      () => acceptedScope(f.temp, added),
+      /FORMAL_COMPAT_UNKNOWN_BUSINESS_PATH/,
+    );
+    command(f.temp, "rm", "--", unknownBusiness);
+    command(f.temp, "commit", "-m", "Remove synthetic business only");
+    const businessPath = "services/integration/src/routes/prescriptions.ts";
+    const originalBytes = execFileSync(
+      "git",
+      ["show", source + ":" + businessPath],
+      { cwd: root },
+    );
+    f.write(
+      businessPath,
+      originalBytes.toString("utf8") +
+        "\n// SYNTHETIC_UNACCEPTED_BUSINESS_BYTES\n",
+    );
+    const edited = f.commit([businessPath]);
+    assert.throws(
+      () => acceptedScope(f.temp, edited),
+      /FORMAL_COMPAT_UNACCEPTED_BUSINESS_BYTES/,
+    );
   }));
 test("synthetic activation cannot reuse wrong scope or omit signed evidence", () =>
   fixture((f) => {

@@ -1,0 +1,99 @@
+{
+  "work_item_id": "ACI-0388",
+  "checks": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "6641ff2d33e2637a5c7dab5e13e946a3e7a35f2c9fe7e0b773b5110638948bb8"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/eslint/bin/eslint.js",
+        "--config",
+        "C:/Temp/aci0379/eslint.config.mjs",
+        ".agents/scripts/formal-scope-compatibility.mjs",
+        ".agents/scripts/formal-scope-compatibility.test.mjs",
+        ".agents/scripts/accepted-scope-successor.mjs",
+        ".agents/scripts/release-gate.mjs",
+        ".agents/scripts/accepted-scope-successor-check.mjs",
+        ".agents/scripts/formal-release-entry.mjs",
+        ".agents/scripts/formal-release-entry.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        ".agents/scripts/formal-scope-compatibility.mjs",
+        ".agents/scripts/formal-scope-compatibility.test.mjs",
+        ".agents/scripts/accepted-scope-successor.mjs",
+        ".agents/scripts/release-gate.mjs",
+        ".agents/scripts/accepted-scope-successor-check.mjs",
+        ".agents/scripts/formal-release-entry.mjs",
+        ".agents/scripts/formal-release-entry.test.mjs",
+        ".github/workflows/immutable-release.yml",
+        "docs/governance/ACI-0388-FORMAL-SCOPE-COMPATIBILITY.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "strict_schemas": 5,
+  "canonical_raw_refs": "PASS",
+  "original_registry_AP_VR_hash_FAIL_correction_custody": "UNCHANGED",
+  "old_CI_commands": "PRESERVED",
+  "selector_activation_ref": null,
+  "independent_software_review": "AWAITING",
+  "actualRelease": "BLOCKED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "b933cf5858d912fc3115bd038a3d269afa59f1af83f5594b90b27d620e8d8705"
+}

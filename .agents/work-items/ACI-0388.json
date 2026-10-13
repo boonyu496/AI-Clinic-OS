@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0388",
   "title": "正式scope与控制链兼容及受控selector候选",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -70,5 +70,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0388/owner-authorization.md",
     "integrity_sha256": "ffb17de97866222134e641500d0a6a21d21aae45fb8758ae26ff8a05080bf3fa"
   },
-  "integrity_sha256": "af0fc541fab29f2fadd3b3c1f10f48d54ae38ab090aa8f96733f1667529b0376"
+  "integrity_sha256": "48a47323a2a07826205d59a27813e6d2ae5e3437f75d0e9999cb226f3311393b",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0388.json",
+    "integrity_sha256": "db6df394e11d95cd2aa7757bc75ed9a22c061566c939e78f552df475ef76c17b"
+  }
 }

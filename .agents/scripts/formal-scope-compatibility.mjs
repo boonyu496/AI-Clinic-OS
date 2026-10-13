@@ -62,7 +62,14 @@ function paths(root, source) {
     .filter(Boolean);
 }
 function trackedRef(root, source, ref, controlled = false) {
-  const bytes = readRef(root, ref);
+  let bytes;
+  try {
+    bytes = readRef(root, ref);
+  } catch (error) {
+    if (error.code === "ENOENT")
+      throw new Error("FORMAL_COMPAT_REFERENCE_MISSING", { cause: error });
+    throw error;
+  }
   requireGate(
     sha256(git(root, "show", source + ":" + ref.uri.slice(7))) ===
       sha256(bytes),

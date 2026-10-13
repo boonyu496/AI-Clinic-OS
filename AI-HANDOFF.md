@@ -22326,3 +22326,10 @@ AP038501签收原2287/VR03850142路径限定入口识别返修；旧源/FAIL/tag
 AP038601只签原b513/VR038601V1观察48source；原FAIL/45旧记录与整V1退出不关闭。owner本轮对具象0305草案明确答复同意另纸校正，新增绑定原答复/facts/hash/UTC的AP030501-CORRECTION-ACI0387，原草案/原件/哈希与VR503FAIL/NOT_RUN保全，累计antigravity/R4doccodex作为两层记录解释，宿主集成未升级独立已验。
 
 387新helper+actualformalentry/CI仅追加contract，17新+28entry+25req共70在签前及真实签后均PASS/0skip，actualowner binding通过、preflight由3缺项到自身接线接受/selector2阻断仍exit1，旧guard仍SCOPE_UNKNOWN。具体changed paths/schema/raw/治理/测试见本项checks/verification；source随后candidate绑定。无业务/API/迁移/依赖/旧guard/registry/selector/临床或云端写入；Medplum临床ERP经营、GLOBAL/GLOBAL、权限审计本人确认不变；无newremoteCI/fullverify/业务临床套件/PGFHIRERP/设备/Provider/build/merge/deploy。下一Cursor exact复核387软件后owner接受，再controlledselector/control与actualRelease，不重复取0305责任/全V1表/registry准备/旧CI。GO_LIVE_WITHHELD；karpathy-guidelines。
+
+
+## codex@host | 2026-10-13T16:34:37.137760+08:00 ACI0387签收 / ACI0388正式scope/controller兼容候选
+
+AP038701签原806f/VR38754source，只接线范围；原FAIL/45旧记录/真实V1退出保持，0305已有owner校正不再重问。388复用formal937/184custody/50见证与61原义务、383-387实际控制增量，新增v3selector仅隔离activation=null，共66义务；原v1/v2检查保留。actualsource-only937/66 PASS且control_review separate，实际acceptedScope/formalentry/check-release-gate仍缺388激活接受拒绝，无actualRelease。previewf711仅为测试committedsource的本地步骤，最终source另绑candidate。216测试/0fail/0skip、realLinux/root39、schema/self/raw/治理/范围见checks/verification；初missingAP27/1稳定拒绝修复后28重跑，未删skip。rootPATH无node setup失败后用既有Node24，WindowsNode22/无remoteCI差异保留，没安装或启停Docker/Clinic。
+
+本项改动仅治理compatibility/隔离候选selector/CI新test与metadata；无业务/API/迁移/依赖/患者Provider/云端/priv平台写入，Medplum临床ERP经营、GLOBAL/GLOBAL治理、权限审计/医师确认不变。未业务临床套件/PGFHIRERP/设备/fullverify/build/merge/deploy。下一Cursor finalexact复核新388源码及原门禁保全，PASS交owner适用软件/本地scope-selector接受；再metadata补专用APref，接受code不变，实际release/clinical另门禁。不要重造registry/V1表/旧功能；GO_LIVE_WITHHELD，karpathy-guidelines。

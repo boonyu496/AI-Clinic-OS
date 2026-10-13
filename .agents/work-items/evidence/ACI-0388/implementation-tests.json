@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0388",
+  "implementation_principal": "codex@host",
+  "claim": "FORMAL_SCOPE_CONTROL_COMPATIBILITY_SELF_TESTED_ONLY",
+  "checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0388/checks.json",
+    "integrity_sha256": "7d76d70bf494531384d4d631159be442ba4c531ad75e85e8c3b6351f7b3ec5d5"
+  },
+  "business_changes": 0,
+  "not_run": [
+    "clinical/provider/PGFHIRERP/old business suites",
+    "remoteCI/fullverify/build/actualRelease/deployment"
+  ],
+  "reason": "Only source/controller compatibility and isolated pending selector changed; real POSIX contract ran, synthetic future approvals do not prove actual activation or clinical safety",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "5c33efeea951f7029bd2bdbae26b4655e7f31ef3b43a0b984ca84d981a814a90"
+}

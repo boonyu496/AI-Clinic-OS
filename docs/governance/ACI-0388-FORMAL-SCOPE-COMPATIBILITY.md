@@ -1,0 +1,37 @@
+# ACI-0388 正式scope/controller兼容及隔离selector候选
+
+状态：IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION，W02/W24。codex@host实施；新增兼容软件待cursor@host独立复核。GO_LIVE_WITHHELD。
+
+## ACI0387签收
+
+AP038701接受Cursor VR038701覆盖的原source806f077a9d028ab6f7a8802a01e47184a361341c / parent-review_baseddfb8b19e3a4d85cb85859a238d91294163cb1c9 / treecc7e1ced3f37ed7b78efbcd2d0ba8742889cfe06。54原路径逐Git/raw/原件绑定。仅0305另纸校正与入口接线，不关闭45旧记录、V1退出/实际Release；原FAIL保留。0305批准已经有真实owner另纸记录，不再取责任材料或重复索要这份批准。
+
+## 本项只补兼容
+
+复用原formal registry文件、937业务/184custody/50见证与原61必交，不再生成新的业务注册表。selector新增schema3.0.0，仅在本隔离candidate改动；新activation_acceptance_ref=null。共享工作树的活动selector保持原件，没有运行环境激活。
+
+formal-scope-compatibility.mjs绑定原AP038301与原registry Git blob及全部原验证；逐AP038401/038501/038601/038701核报告canonical/raw、原tree/tag/pin和54等scoped路径；仅已有该版接受pin覆盖的控制增量可继承。历史基线来自冻结formal construction数据，不能把该数据快照当运行验收。最新388控制增量只准本WorkItem确切路径，新增未知控制、删除控制或新增/改写业务字节全部拒绝。所有实际source业务paths/hashes必须与原937注册表相等。66必交为原61加现行控制版本及388自身，原功能/记录不遗漏。
+
+原scopeSelector/acceptedScope/source-only CLI与formalentry新增v3分支；原v1/v2算法与失败条件保留，原tests未删/skip/换假断言。新candidate实际source-only preflight通过并明确controller_review=SEPARATE_GATE、no_build/no_deploy；这证明声明/已有业务字节与控制增量授权，不证明新控制代码已被接受。
+
+actual acceptedScope/check-release-gate及formalentry仍因FORMAL_SCOPE_AWAITING_ACTIVATION_ACCEPTANCE拒绝，release_authorized=false。它已不再误把已接受937范围当未知876旧范围，也不再缺少AP038701接线软件接受；这不关闭actualRelease、临床或V1退出。
+
+## 激活合同与旧版本保护
+
+将来388独立PASS与owner适用接受后，只有绑定该code candidate/tree及明确local_scope_activation_authorized的AP038801能用于新的metadata激活后继。原被审selector必须是null；后继只可补activation_acceptance_ref，其他registry/控制refs/校正和声明必须与被审原件相等。控制程序/路径必须与388接受Git树完全同字节，184原件custody、tag/tree/owner/报告不能漂移。另一个AP、construction-only签收、同主体自审、任意安全FAIL、错source、未追踪/local假文件均拒绝。
+
+本地source gate通过也不代表部署授权。不能从这份兼容PASS批准真实发布/合并/临床启用。未来activation AP须记录本软件与本地scope选择器适用范围；新软件自己的批准缺失不能由AP038701或0305校正替代。当前没有AP038801，更未执行该激活动作。
+
+## 验证及证据等级
+
+新增17兼容合同，28原formalentry，132原v1/v2/发布/需求/校正/freeze合同，以及39 Linux/root真实POSIX custody合同共216独立用例，0fail/0skip。新增合成激活仅在临时clone内使用明显标注的fake声明；它证明绑定与拒绝契约，不是repo实际审批/临床验收。实际null候选另有原件与CLI检查。控制byte drift、未知控制路径、未知业务path和既有业务byte修改均有专门负例。
+
+入口初次27/1失败：旧缺少AP038401用例在v3也是缺控制链必需原件，故新分支必须硬拒绝。保留原v1缺项行为，新v3稳定REFERENCE_MISSING错误码与直接拒绝已补测并完整28重跑。没有通过跳过测试造绿。Windows Node22执行常规合同；Linux/root使用已有node-v24.20.0原POSIX39合同，不能称远端Node22CI已跑。WSL root初始PATH无node的setup failure已记录，随后定位现有安装成功，没有安装依赖或启停Docker/Clinic服务。
+
+为验证“只信committed source”先建立本地preview f7111f76dc9176cb8008ecdbab4262c3e1009686，未对外发布、不是最终review source；其后有稳定错误码/test增量和交付metadata。最终source/tree/raw绑定只认candidate.json。实际测试与CLI/provenance以checks为准；未重跑医疗核心suite/PGFHIRERP/设备/Provider/E2E/fullverify/build/远端CI，业务没改且不触发患者/云端操作。原业务/registry/历史AP/VR/FAIL/tag保全。
+
+## 下一步
+
+Cursor按新exact完整复核兼容代码、旧门禁保留、五版实际控制链/937业务/66必交、null激活拒绝与临时合成声明等级，产VR038801。PASS交owner适用接受388软件与本地source-scope选择器范围；再用受控metadata后继填专用APref，保持全部接受code字节。实际build/Release/配置/知识规则/临床/回滚与生产复验另门禁，45旧记录依386原清单逐项，不再开新的全V1/registry准备或重做旧功能。
+
+临床事实Medplum/FHIR、经营ERP、知识Knowledge所有权，GLOBAL/GLOBAL治理、租户权限/审计/本人医生确认不变。没有新服务/依赖/API/迁移/临床写入。共享原17账本FAIL仍不用于build，隔离candidate和共享metadata分开。GO_LIVE_WITHHELD。

@@ -449,3 +449,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0386：AP038601接受原b513/VR038601复用观察。
 - [ACI-0387](ACI-0387.md)：AWAITING_VALIDATION，0305真实owner另纸校正与entry/CI纳入70合同，actualRelease仍阻断。
+
+
+- ACI-0387：AP038701接受原806f/VR038701接线范围。
+- [ACI-0388](ACI-0388.md)：AWAITING_VALIDATION，formal/controller兼容及隔离nullselector，216合同自测、实际source937/66通过但激活/Release拒绝。

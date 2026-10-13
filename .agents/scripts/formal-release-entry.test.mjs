@@ -330,12 +330,6 @@ function isolatedApprovals(run) {
 test("missing actual own receipt restores missing-acceptance blocker", () =>
   isolatedApprovals((sandbox) => {
     fs.unlinkSync(path.join(sandbox, original.expected_entry_acceptance_path));
-    const proof = validateReleaseEntry(sandbox, original);
-    assert.ok(
-      proof.blockers.includes(
-        "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
-      ),
-    );
     const selector = JSON.parse(
       fs.readFileSync(
         path.join(
@@ -345,15 +339,23 @@ test("missing actual own receipt restores missing-acceptance blocker", () =>
       ),
     );
     if (selector.schema_version === "3.0.0") {
-      assert.deepEqual(proof.blockers, [
-        "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
-        "FORMAL_SCOPE_AWAITING_ACTIVATION_ACCEPTANCE",
-      ]);
-    } else
-      assert.equal(
-        proof.blockers.length,
-        historicalCorrectionPreflight(sandbox).blockers.length + 2,
+      // The v3 control chain additionally requires this exact prior authority.
+      assert.throws(
+        () => validateReleaseEntry(sandbox, original),
+        /FORMAL_COMPAT_REFERENCE_MISSING/,
       );
+      return;
+    }
+    const proof = validateReleaseEntry(sandbox, original);
+    assert.ok(
+      proof.blockers.includes(
+        "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
+      ),
+    );
+    assert.equal(
+      proof.blockers.length,
+      historicalCorrectionPreflight(sandbox).blockers.length + 2,
+    );
     assert.equal(proof.release_authorized, false);
   }));
 test("actual own AP hash tampering is rejected", () =>
