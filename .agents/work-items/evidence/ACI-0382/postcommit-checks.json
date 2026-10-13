@@ -1,0 +1,10 @@
+{
+  "source_candidate": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+  "source_tree": "fe1dee23e12412ece320883823a1d3623e42afb2",
+  "review_base": "92eb05ace588a1a88d65309220b825c88d17654b",
+  "clean_before_receipt": true,
+  "raw_bindings_verified": 214,
+  "business_and_original_authorities_unchanged": true,
+  "requirement_gate": "PASS requirements=31 changed_paths=214",
+  "metadata_followup_only": true
+}

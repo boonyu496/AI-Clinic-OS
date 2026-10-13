@@ -1,0 +1,874 @@
+{
+  "work_item_id": "ACI-0382",
+  "candidate_sha": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+  "parent_sha": "55e1aeb9457bb5efaa84f26f542b2f0863c2a8ae",
+  "review_base_sha": "92eb05ace588a1a88d65309220b825c88d17654b",
+  "tree_sha": "fe1dee23e12412ece320883823a1d3623e42afb2",
+  "source_baseline_sha": "92eb05ace588a1a88d65309220b825c88d17654b",
+  "worktree": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0382-scope-evidence\\Clinic Management System",
+  "changed_paths": 214,
+  "business_paths": 0,
+  "path_bindings": [
+    {
+      "path": ".agents/scripts/scope-evidence-package.py",
+      "raw_sha256": "4aaf2dc13da35caf67d5c20bae344cec25db3be2f2d48c1779b5bac508efa356"
+    },
+    {
+      "path": ".agents/scripts/scope-evidence-package.test.py",
+      "raw_sha256": "a34af3b01ca4fe9fddec31b871839a609908253996098213a93ed2fb29172648"
+    },
+    {
+      "path": ".agents/work-items/ACI-0382.json",
+      "raw_sha256": "075ec797edd4e64ce26074d68ff4874f80a772ef27346e5ca7ef60bcb156f873"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0382.json",
+      "raw_sha256": "ca7c5664aa9a0feb021b35534fe6c01f9d1a88233567fd67b34b159fd88f5e34"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/AP-030501-correction-draft.json",
+      "raw_sha256": "aa0050d95766f3d0eae104bff60b01bdbd1cf66807792cdb02f79fb9f27dfe73"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/authorization-rejection.txt",
+      "raw_sha256": "0ba12c6c87c7ac224c30697b407084cc39cd01f47b6a9dafc3001da3cca50322"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/checks.json",
+      "raw_sha256": "114922e355cdfbfcef55440d5292e0e1977be556ef33bb1512fe70904d11717a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/0143847decfd892032a4d3d745d20870d31778e15d79a2a7853d18bea62859a5.txt",
+      "raw_sha256": "0143847decfd892032a4d3d745d20870d31778e15d79a2a7853d18bea62859a5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/04b3e2f70aa702531c116fc3a302d6531186a955621ea4955bfcf67111b38fff.json",
+      "raw_sha256": "04b3e2f70aa702531c116fc3a302d6531186a955621ea4955bfcf67111b38fff"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/051b34dea7c6e4acf420b6a7bec4c6ae5018532fe3849b91b071724bf5b37565.txt",
+      "raw_sha256": "051b34dea7c6e4acf420b6a7bec4c6ae5018532fe3849b91b071724bf5b37565"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/05dc4aa02ffe4ba4a242ecaf2aef284049c193f565af50dd452d0c6b3e7d604f.json",
+      "raw_sha256": "05dc4aa02ffe4ba4a242ecaf2aef284049c193f565af50dd452d0c6b3e7d604f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/076fe7c6516dde92037252c8a58c14ba315123b2f3c49923361566fe74ae044a.json",
+      "raw_sha256": "076fe7c6516dde92037252c8a58c14ba315123b2f3c49923361566fe74ae044a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/082db897233fbb6cd8ad958c59884351e31890507ee62672ffb179909ba7d521.json",
+      "raw_sha256": "082db897233fbb6cd8ad958c59884351e31890507ee62672ffb179909ba7d521"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/08c56809d8f503a25f9939db3c749afa9a40d83f4d3075994ca383dd840ff8e5.json",
+      "raw_sha256": "08c56809d8f503a25f9939db3c749afa9a40d83f4d3075994ca383dd840ff8e5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/0a493e1b3deae36ada5d4451b0043c90a43d2d78ed66f9c72d8e19509d2c69b9.md",
+      "raw_sha256": "0a493e1b3deae36ada5d4451b0043c90a43d2d78ed66f9c72d8e19509d2c69b9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/0e32392b6b2484db24390021f10494852e8e1ddf12ce5a7868ec5f1a651bcb30.json",
+      "raw_sha256": "0e32392b6b2484db24390021f10494852e8e1ddf12ce5a7868ec5f1a651bcb30"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/0f5db6cd1f2806f0713cac6030aa87150a3a074b1825b3a1809c0cde371f939d.json",
+      "raw_sha256": "0f5db6cd1f2806f0713cac6030aa87150a3a074b1825b3a1809c0cde371f939d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/104436878fb1c03402d04bb76c9761107b204b305221c3bca074bd08ce7ba97b.json",
+      "raw_sha256": "104436878fb1c03402d04bb76c9761107b204b305221c3bca074bd08ce7ba97b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/12a3218832c10f704b49164644c9d29699de0e3d9ff0dfee243567683ab83241.txt",
+      "raw_sha256": "12a3218832c10f704b49164644c9d29699de0e3d9ff0dfee243567683ab83241"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0.md",
+      "raw_sha256": "12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872.txt",
+      "raw_sha256": "13d166936d4f4bd9dd108c42e64be727a80a14fd350f5b4ca297db3f0e4b6872"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/14863bfd63f623c8a19f0e5c8b7752ec52f1a9928a5252cb89ffe94bbeed35c2.json",
+      "raw_sha256": "14863bfd63f623c8a19f0e5c8b7752ec52f1a9928a5252cb89ffe94bbeed35c2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/1905af445391f22cf47a47960f2d52b890d933fca7496be4ceee612aa3514c07.json",
+      "raw_sha256": "1905af445391f22cf47a47960f2d52b890d933fca7496be4ceee612aa3514c07"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/19e072c0b203e3c980ef1cf7a4fe2d849d877e8e58458a076c7e7f2e78b270ec.txt",
+      "raw_sha256": "19e072c0b203e3c980ef1cf7a4fe2d849d877e8e58458a076c7e7f2e78b270ec"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f.txt",
+      "raw_sha256": "1cddd4f007457e4956f690dd3733e1625706ec73141bfe13fb0b1ddd6b86212f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/1d66faad74f5e8709353f7288592866bd3a9095da1174a916e7aa632949971e2.txt",
+      "raw_sha256": "1d66faad74f5e8709353f7288592866bd3a9095da1174a916e7aa632949971e2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/1fd6bfd2109b721aa7564182f501931be5a4b0be7b75d2779fe6d6955d7bc83b.txt",
+      "raw_sha256": "1fd6bfd2109b721aa7564182f501931be5a4b0be7b75d2779fe6d6955d7bc83b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/22751e9a37e850f7c0c588b202b621c9cab1544d987c06b869e489f66739f90a.md",
+      "raw_sha256": "22751e9a37e850f7c0c588b202b621c9cab1544d987c06b869e489f66739f90a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/26e0d565795dd9cabf5a313dbd67204721965e42fe7e8d9497bf56183f01e065.json",
+      "raw_sha256": "26e0d565795dd9cabf5a313dbd67204721965e42fe7e8d9497bf56183f01e065"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/27655acef855dc60b4cc1fab93c7f8e726b0f873630b30c1835d8a57c747a373.txt",
+      "raw_sha256": "27655acef855dc60b4cc1fab93c7f8e726b0f873630b30c1835d8a57c747a373"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/285f84f67d2de6b1093c1388903c5d07ab30a14ee5e71b58778e796cc1cb8cd8.json",
+      "raw_sha256": "285f84f67d2de6b1093c1388903c5d07ab30a14ee5e71b58778e796cc1cb8cd8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/2901af053c3059d23fd5851d75f3d490d2a43125dc868497545a940d499d5ed7.txt",
+      "raw_sha256": "2901af053c3059d23fd5851d75f3d490d2a43125dc868497545a940d499d5ed7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25.txt",
+      "raw_sha256": "299845cd9de14fdb85677b7cc731956cb869abf4475c689fcd4fa078d553ee25"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74.txt",
+      "raw_sha256": "29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/2bcf23390812d328b8fc445d86b665070a05653b007e0d48ca116d38547cda0e.md",
+      "raw_sha256": "2bcf23390812d328b8fc445d86b665070a05653b007e0d48ca116d38547cda0e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/2df7092911a35e21774f18e1a13d4a6c7778266c8f7825c6c5c196911a5491ca.json",
+      "raw_sha256": "2df7092911a35e21774f18e1a13d4a6c7778266c8f7825c6c5c196911a5491ca"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/2e210bbed9c6c923506b2f1325570bae57256a8845cec457ca75b044ed816b0f.json",
+      "raw_sha256": "2e210bbed9c6c923506b2f1325570bae57256a8845cec457ca75b044ed816b0f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/2eb336fefaed7178e2d8066c08387d1e8cf853cb88e6fbed85e2c14a80b4cf39.txt",
+      "raw_sha256": "2eb336fefaed7178e2d8066c08387d1e8cf853cb88e6fbed85e2c14a80b4cf39"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184.md",
+      "raw_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/2f27c735498999ec26fcf2f7a075243441739e62ccaaa5dade28b20fd71a52bf.json",
+      "raw_sha256": "2f27c735498999ec26fcf2f7a075243441739e62ccaaa5dade28b20fd71a52bf"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/308b34a346d869c505c0b1f8efbb1dedb59dbd0d7cec4232649457c4735691fe.md",
+      "raw_sha256": "308b34a346d869c505c0b1f8efbb1dedb59dbd0d7cec4232649457c4735691fe"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/32c930fe0848e69808f428447135e079f3787c68799a3e0144b8d900b2f5bcda.json",
+      "raw_sha256": "32c930fe0848e69808f428447135e079f3787c68799a3e0144b8d900b2f5bcda"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/347883ac170c424e8a096e041a0bf370399bf68f39eb82d6254e5b4effd48e9a.txt",
+      "raw_sha256": "347883ac170c424e8a096e041a0bf370399bf68f39eb82d6254e5b4effd48e9a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/3857f7623c44cc0888ab655c114575a61308eea59659553901a5628cf470b259.json",
+      "raw_sha256": "3857f7623c44cc0888ab655c114575a61308eea59659553901a5628cf470b259"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/3d7a0605b6adc6e5148cfb88765da535cca76fdc757ecb86c5ee574615772fa5.json",
+      "raw_sha256": "3d7a0605b6adc6e5148cfb88765da535cca76fdc757ecb86c5ee574615772fa5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/3da5c7e0d8986a05b9447c2029f2416c19d321876873fa0d04d093cf3a731e53.json",
+      "raw_sha256": "3da5c7e0d8986a05b9447c2029f2416c19d321876873fa0d04d093cf3a731e53"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/3dc00bd74b41875a45cca4c0f8394d5ae1f9700970d94f22ee1a1937cb652bac.txt",
+      "raw_sha256": "3dc00bd74b41875a45cca4c0f8394d5ae1f9700970d94f22ee1a1937cb652bac"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/405216d5be3d15180fcd15ed1839709bfe039c76fd8005676e2588305dde993d.md",
+      "raw_sha256": "405216d5be3d15180fcd15ed1839709bfe039c76fd8005676e2588305dde993d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/44e36fcc344354cea04d487f9e92307e1ed60a97e95afdb7c1578932c1044f2d.json",
+      "raw_sha256": "44e36fcc344354cea04d487f9e92307e1ed60a97e95afdb7c1578932c1044f2d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/457b67ddbff1e6099c049f011597f2c64db7568e0d6e2eced2a34ef55189583b.json",
+      "raw_sha256": "457b67ddbff1e6099c049f011597f2c64db7568e0d6e2eced2a34ef55189583b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/45ac876643a2dc3a2b9f96dce2f190ac68c7124c3f57e8ee746350bcedbc2409.txt",
+      "raw_sha256": "45ac876643a2dc3a2b9f96dce2f190ac68c7124c3f57e8ee746350bcedbc2409"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/4891f7c5a193443999ef30e698f41475cbc31221cde850e1d6cc2d9e1aa0090f.txt",
+      "raw_sha256": "4891f7c5a193443999ef30e698f41475cbc31221cde850e1d6cc2d9e1aa0090f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/4933078179571ea5123a22163d41210045a1e3d0e13d24532da3fa03cd3f6475.md",
+      "raw_sha256": "4933078179571ea5123a22163d41210045a1e3d0e13d24532da3fa03cd3f6475"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/4b5ee7fa3ef269638199e0380812ec877af3f21a4171b754c6dc0d2573d0ca6d.json",
+      "raw_sha256": "4b5ee7fa3ef269638199e0380812ec877af3f21a4171b754c6dc0d2573d0ca6d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/4d9d3527c3c114a5008eb9dfad9144602c0e959f2bb405191dcd4f95c08b1469.json",
+      "raw_sha256": "4d9d3527c3c114a5008eb9dfad9144602c0e959f2bb405191dcd4f95c08b1469"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/4db99c6cbffcac7472fd9abff97958d62c4cfb167ca32c6437ef2a8f6e2fda86.md",
+      "raw_sha256": "4db99c6cbffcac7472fd9abff97958d62c4cfb167ca32c6437ef2a8f6e2fda86"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/4f7804cd63b0a460fea008b73088556e154c74bbc4e7a070e86557f26df0e63e.json",
+      "raw_sha256": "4f7804cd63b0a460fea008b73088556e154c74bbc4e7a070e86557f26df0e63e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/5040149f279c05995b311605b7adbf32ce155d4b8ecf0fde042dc4d9b2329fc0.md",
+      "raw_sha256": "5040149f279c05995b311605b7adbf32ce155d4b8ecf0fde042dc4d9b2329fc0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/5195c35f09864d94bd02b779d916461154142f807d2fd805d66e800cf45313d5.json",
+      "raw_sha256": "5195c35f09864d94bd02b779d916461154142f807d2fd805d66e800cf45313d5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/52179aa50060e361c132f09fe1769c6c34c68d0592ced6c848a5cbf09725c3b8.txt",
+      "raw_sha256": "52179aa50060e361c132f09fe1769c6c34c68d0592ced6c848a5cbf09725c3b8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f.md",
+      "raw_sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/5b2c9d014f7d1d77b09be44e15e2a38349ad88a360673c4e40f1814aa1223439.json",
+      "raw_sha256": "5b2c9d014f7d1d77b09be44e15e2a38349ad88a360673c4e40f1814aa1223439"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/5cedc140dcc4df4325d991f99c6a0f8f5a4a0a9a5c3f10d4d013dd541aa895ae.json",
+      "raw_sha256": "5cedc140dcc4df4325d991f99c6a0f8f5a4a0a9a5c3f10d4d013dd541aa895ae"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/60aebbd8db9c032697f0f76ac56da4c93a65157f78b31fe140a9c55ed15f4347.txt",
+      "raw_sha256": "60aebbd8db9c032697f0f76ac56da4c93a65157f78b31fe140a9c55ed15f4347"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/618af5a819cebb8076025b33ea15960cf353d76cc382ddafc762acfa2623cf11.txt",
+      "raw_sha256": "618af5a819cebb8076025b33ea15960cf353d76cc382ddafc762acfa2623cf11"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/6210697a9845a55062653a36b09128dec62ab577169bdf5d959e266ba05ffb06.json",
+      "raw_sha256": "6210697a9845a55062653a36b09128dec62ab577169bdf5d959e266ba05ffb06"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/6411f502010e1d517d34eaf79c485a515d42d69376e4eb2d99d636bc2e2e1887.txt",
+      "raw_sha256": "6411f502010e1d517d34eaf79c485a515d42d69376e4eb2d99d636bc2e2e1887"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/6b2ec45dc5d6ff038781ded41ba48ba35c9b415365eea9feac47e30fa74eddbc.txt",
+      "raw_sha256": "6b2ec45dc5d6ff038781ded41ba48ba35c9b415365eea9feac47e30fa74eddbc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/6bce6f48ee4ab0eef311ee4b012bfec2692712b6f9f602eedf2190834a1761bd.txt",
+      "raw_sha256": "6bce6f48ee4ab0eef311ee4b012bfec2692712b6f9f602eedf2190834a1761bd"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/6cf16bbaa957200a2ddfe67852706b6af1ab846373c0227f60b774919ecaf1a0.json",
+      "raw_sha256": "6cf16bbaa957200a2ddfe67852706b6af1ab846373c0227f60b774919ecaf1a0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/6ec1c388ab58fd7d54a12fc62aed8d74e045b9eed5956fb1fd49e7db2b36210d.md",
+      "raw_sha256": "6ec1c388ab58fd7d54a12fc62aed8d74e045b9eed5956fb1fd49e7db2b36210d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/6ec8b438adaf6479aeb88dadd4de347fceb4a0592d45fd39ad35cf1c9e5ae809.json",
+      "raw_sha256": "6ec8b438adaf6479aeb88dadd4de347fceb4a0592d45fd39ad35cf1c9e5ae809"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/708010edfd43ad4183d82f446a837347383da1487e6b26a03e555881719a2354.json",
+      "raw_sha256": "708010edfd43ad4183d82f446a837347383da1487e6b26a03e555881719a2354"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/70d43807be0cffc24a215ae4aba0cab21f580560e876ddf231309bf17279bd99.md",
+      "raw_sha256": "70d43807be0cffc24a215ae4aba0cab21f580560e876ddf231309bf17279bd99"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/713dcd0618e7babd630014bebec512257a0e61948eb4895a2eb8fdf6bdfaee27.txt",
+      "raw_sha256": "713dcd0618e7babd630014bebec512257a0e61948eb4895a2eb8fdf6bdfaee27"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/7213264e0f9afae15ee76c9f2f21ecaff95a10f3ef612b99e7bf69b8335df2af.json",
+      "raw_sha256": "7213264e0f9afae15ee76c9f2f21ecaff95a10f3ef612b99e7bf69b8335df2af"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/72980d87ec53d27621d4634f8d08f51a4199fd3cb56459e500357fbf0970449c.md",
+      "raw_sha256": "72980d87ec53d27621d4634f8d08f51a4199fd3cb56459e500357fbf0970449c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/72d8f676554d31a2d9897f738778163303972cb004177103216e5409aa9967fa.json",
+      "raw_sha256": "72d8f676554d31a2d9897f738778163303972cb004177103216e5409aa9967fa"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/766a18affd8d847387d2ca4822cc54e113e56f05ee75821b36545ecc392b894f.json",
+      "raw_sha256": "766a18affd8d847387d2ca4822cc54e113e56f05ee75821b36545ecc392b894f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/766dba25188739dd100b48e588697adc510051807d3d10e2a980d17ca3bbf273.txt",
+      "raw_sha256": "766dba25188739dd100b48e588697adc510051807d3d10e2a980d17ca3bbf273"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/77a45c945f90c2f4e42fdfe4041afed0822010421a086b6c8fc1423d239de26b.md",
+      "raw_sha256": "77a45c945f90c2f4e42fdfe4041afed0822010421a086b6c8fc1423d239de26b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/78276c648d40eee17bff0ec6946fad94c03807f6084e205a005ac0d8c43a804a.md",
+      "raw_sha256": "78276c648d40eee17bff0ec6946fad94c03807f6084e205a005ac0d8c43a804a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/79aab3ebb757373c2d925de76d2cd7a7dabbfe4230544fd89f65192cbcfa66e2.json",
+      "raw_sha256": "79aab3ebb757373c2d925de76d2cd7a7dabbfe4230544fd89f65192cbcfa66e2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/7a01f5dd489374016afc87c47159401d7cda1bf9fc28f39f8d6d81a67014fdbc.txt",
+      "raw_sha256": "7a01f5dd489374016afc87c47159401d7cda1bf9fc28f39f8d6d81a67014fdbc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/7a64446ce1a2def33328da9f6c435413a3cfd71c5bdf3c06b71f2c5fe38f3d79.md",
+      "raw_sha256": "7a64446ce1a2def33328da9f6c435413a3cfd71c5bdf3c06b71f2c5fe38f3d79"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/7ad28a5e67aeab4686c78c0995014f1cc91891081f3f95b81fdc90b7226f60b7.json",
+      "raw_sha256": "7ad28a5e67aeab4686c78c0995014f1cc91891081f3f95b81fdc90b7226f60b7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/7ed958d894cdccafb6621f8ad9ce8f0f6c40291164eb45b54d01840c1f246e92.json",
+      "raw_sha256": "7ed958d894cdccafb6621f8ad9ce8f0f6c40291164eb45b54d01840c1f246e92"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/822d9e964c7ef6e9d6cb486713004b007e9ba38606a5e05ee8fc1b5e22af6b52.md",
+      "raw_sha256": "822d9e964c7ef6e9d6cb486713004b007e9ba38606a5e05ee8fc1b5e22af6b52"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e.txt",
+      "raw_sha256": "835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/83bacbaa9813b80a2f61b4f29bc4b504c4cf3282e26a621a2793be5d99b9773d.json",
+      "raw_sha256": "83bacbaa9813b80a2f61b4f29bc4b504c4cf3282e26a621a2793be5d99b9773d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/8462df91ac123f2dcda712a4e97783004a4abd95f59c332fc6e65d5079f5eece.txt",
+      "raw_sha256": "8462df91ac123f2dcda712a4e97783004a4abd95f59c332fc6e65d5079f5eece"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/8612659e753f0761c6328275dcd641ab28765f143d56bb5b87b05ec1ef90441d.md",
+      "raw_sha256": "8612659e753f0761c6328275dcd641ab28765f143d56bb5b87b05ec1ef90441d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/86612916afc6037aaa01c56289b48b2cd79dcdb63ebc865b0f46e1877211ec66.json",
+      "raw_sha256": "86612916afc6037aaa01c56289b48b2cd79dcdb63ebc865b0f46e1877211ec66"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/86a9c119df4a20de5aeeebaa8e9a7b99d46c2a7ba16bc214b4d79c0270eb17d7.md",
+      "raw_sha256": "86a9c119df4a20de5aeeebaa8e9a7b99d46c2a7ba16bc214b4d79c0270eb17d7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/87347d1168c815f9f418658ef0add70eff29b769293cb375b539751bfb1221e2.json",
+      "raw_sha256": "87347d1168c815f9f418658ef0add70eff29b769293cb375b539751bfb1221e2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/8748997f619f699b174c089611a353a017402d75d209c0d5366987ea7560595e.json",
+      "raw_sha256": "8748997f619f699b174c089611a353a017402d75d209c0d5366987ea7560595e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382.txt",
+      "raw_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/884f05089d767caa75f4dea013c0b9780eaf2a3f1b9a50817bc4fb1dfab3bf02.txt",
+      "raw_sha256": "884f05089d767caa75f4dea013c0b9780eaf2a3f1b9a50817bc4fb1dfab3bf02"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/8a046f7ee54809e4953ee5c6b59fc353147a0f3fd6f10238437a63a542f5f46b.json",
+      "raw_sha256": "8a046f7ee54809e4953ee5c6b59fc353147a0f3fd6f10238437a63a542f5f46b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d.txt",
+      "raw_sha256": "8a3de1be443b2256be058ef3beccfb68e9437ff92a8424db4d1903512c9c6e9d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/8a45f1ff884a4d6a39a14262b59f2fd640ff5549fa0b74daf3ae7e9d40f33323.txt",
+      "raw_sha256": "8a45f1ff884a4d6a39a14262b59f2fd640ff5549fa0b74daf3ae7e9d40f33323"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/8ee07fcc5b86600542cda7c470f405d920e703441c8d34696ac8c833855a438c.txt",
+      "raw_sha256": "8ee07fcc5b86600542cda7c470f405d920e703441c8d34696ac8c833855a438c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/90a7768dc3ff4188bf2ff4c06a621dd95a33b969ab1711981e2084bdb8360216.txt",
+      "raw_sha256": "90a7768dc3ff4188bf2ff4c06a621dd95a33b969ab1711981e2084bdb8360216"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/91420b32fb4d1774949a4e37715402ebfb788fc0a112c455663b920d2bbe93e6.json",
+      "raw_sha256": "91420b32fb4d1774949a4e37715402ebfb788fc0a112c455663b920d2bbe93e6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0.txt",
+      "raw_sha256": "9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/94a1ad79069e32b386f1a8a2a8ae236d9f5f5c9f766eb8851ebd738110cb4d0b.txt",
+      "raw_sha256": "94a1ad79069e32b386f1a8a2a8ae236d9f5f5c9f766eb8851ebd738110cb4d0b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/94d86a8ad255a78b8c5d294f5f8f256cef4f6080b930c9fc0d7325be41a74030.txt",
+      "raw_sha256": "94d86a8ad255a78b8c5d294f5f8f256cef4f6080b930c9fc0d7325be41a74030"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/95d05902ea4e0d46edd7f73a1a9367beadab8fe895b5c6a3022bf2efa676cb51.json",
+      "raw_sha256": "95d05902ea4e0d46edd7f73a1a9367beadab8fe895b5c6a3022bf2efa676cb51"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/9616a1f71dba71d41a9fb2c4dd717d956bcca7697cc8678de1a9bd42f5546200.md",
+      "raw_sha256": "9616a1f71dba71d41a9fb2c4dd717d956bcca7697cc8678de1a9bd42f5546200"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/97196c6e684ef792ad0085ecccbe62a7b56a78caacb3587113d9549436134575.json",
+      "raw_sha256": "97196c6e684ef792ad0085ecccbe62a7b56a78caacb3587113d9549436134575"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/971995e2ee240d5dfe21c7a2f45abdd43dbbd00171bb99ef097629b7ee5688e0.json",
+      "raw_sha256": "971995e2ee240d5dfe21c7a2f45abdd43dbbd00171bb99ef097629b7ee5688e0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/99266ee48bdfe7c7d9a701eace0e0695542fe97c88db2aca36ca9153d74706e0.txt",
+      "raw_sha256": "99266ee48bdfe7c7d9a701eace0e0695542fe97c88db2aca36ca9153d74706e0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/9a1ccced9dd172abb4844f0559f1f72702655f9bd8f7430ddf153d04d00b549c.txt",
+      "raw_sha256": "9a1ccced9dd172abb4844f0559f1f72702655f9bd8f7430ddf153d04d00b549c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/9aef1bc107803b19f2467daa631ab6354c3a67bc3ff80e7b19d3b27a59393586.json",
+      "raw_sha256": "9aef1bc107803b19f2467daa631ab6354c3a67bc3ff80e7b19d3b27a59393586"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/9cfa02ce5baa80c3b721643adff2ecaa26f7718591acfdfa092c84e1d9c67c74.txt",
+      "raw_sha256": "9cfa02ce5baa80c3b721643adff2ecaa26f7718591acfdfa092c84e1d9c67c74"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/9dd4f64a0f1df0a453a8396ab04abdae9d274acf6b1b108ba984cfa070e6e7fe.json",
+      "raw_sha256": "9dd4f64a0f1df0a453a8396ab04abdae9d274acf6b1b108ba984cfa070e6e7fe"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/9e5e9af813f92296ea47253afd6e504a7ecb9f210b8ac7301e8631c747dbd8cc.txt",
+      "raw_sha256": "9e5e9af813f92296ea47253afd6e504a7ecb9f210b8ac7301e8631c747dbd8cc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/9e90da99f2fc59ad639e929888fe0e70207b3d158fe7ae83a73d9e752e1199ef.json",
+      "raw_sha256": "9e90da99f2fc59ad639e929888fe0e70207b3d158fe7ae83a73d9e752e1199ef"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a17ad87f29c736cece8f9602cdb76e5533c3c600049933c827bd890781e4d826.json",
+      "raw_sha256": "a17ad87f29c736cece8f9602cdb76e5533c3c600049933c827bd890781e4d826"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a1eb6fb2f672d1d0cf4fc4800cf46ab4852604f8654a8f997d5c3bd209abc62f.txt",
+      "raw_sha256": "a1eb6fb2f672d1d0cf4fc4800cf46ab4852604f8654a8f997d5c3bd209abc62f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a2974d9e7ec4b89d38a010fbdc039c2b638cd7d0430879f14353f8f401dcf1a4.json",
+      "raw_sha256": "a2974d9e7ec4b89d38a010fbdc039c2b638cd7d0430879f14353f8f401dcf1a4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a2b7e6ef11c1f29c1f857109f84b1a22b359f44fc95df47512fad7c7300bafef.txt",
+      "raw_sha256": "a2b7e6ef11c1f29c1f857109f84b1a22b359f44fc95df47512fad7c7300bafef"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a384c3fbe8f7e3bf5513889a2896a491a4e7c62f64187586962693fb4ff46b90.txt",
+      "raw_sha256": "a384c3fbe8f7e3bf5513889a2896a491a4e7c62f64187586962693fb4ff46b90"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a38d4c8354da39441393759236f63fc9a829bc292ffdd3ce007f1455d84b806f.json",
+      "raw_sha256": "a38d4c8354da39441393759236f63fc9a829bc292ffdd3ce007f1455d84b806f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a40c6ff5c13990c2e07846f2a342d23b4bb9ed413c93827c2a2d9ca1dfdad9cc.md",
+      "raw_sha256": "a40c6ff5c13990c2e07846f2a342d23b4bb9ed413c93827c2a2d9ca1dfdad9cc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a5c5c9d80ae51b881dfad22d20eac5fcadc3c8077a9639b6ab23c26e5ab15c78.json",
+      "raw_sha256": "a5c5c9d80ae51b881dfad22d20eac5fcadc3c8077a9639b6ab23c26e5ab15c78"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a67099447ee48bf01aa85721cc227d1f2b81ae8fe927d2d67e41916838151038.json",
+      "raw_sha256": "a67099447ee48bf01aa85721cc227d1f2b81ae8fe927d2d67e41916838151038"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a7b26faca98b1f52759c8412117b9f58d5ab360da3df9332c1271f1b5382eaf6.md",
+      "raw_sha256": "a7b26faca98b1f52759c8412117b9f58d5ab360da3df9332c1271f1b5382eaf6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a916df89cc560472fd66ab786129e857ddf96b38b0d0aa42fc003dcafe7487e4.json",
+      "raw_sha256": "a916df89cc560472fd66ab786129e857ddf96b38b0d0aa42fc003dcafe7487e4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/a9c4f9a0e9c0a32043457a3b92aec8a1dad94af2fe3e5c0616889d1a93c4d3a4.txt",
+      "raw_sha256": "a9c4f9a0e9c0a32043457a3b92aec8a1dad94af2fe3e5c0616889d1a93c4d3a4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/aa380fc5f06a30b3b095bf85755d769227c7c287297db51e30354356e147bdfc.json",
+      "raw_sha256": "aa380fc5f06a30b3b095bf85755d769227c7c287297db51e30354356e147bdfc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/aa951c012c9637fddb94510f630defd28d43e2e32d67da00f68e6c487111d9a3.md",
+      "raw_sha256": "aa951c012c9637fddb94510f630defd28d43e2e32d67da00f68e6c487111d9a3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/aba5344d0db5092c9904bf097986e6161a741f3f6808d72db3a68f7a7b7b47c9.json",
+      "raw_sha256": "aba5344d0db5092c9904bf097986e6161a741f3f6808d72db3a68f7a7b7b47c9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/abe8ab2aeeee4f80a716f32e00a8a2b7dbd5b2f740485263c8138ebbc8eb8331.json",
+      "raw_sha256": "abe8ab2aeeee4f80a716f32e00a8a2b7dbd5b2f740485263c8138ebbc8eb8331"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/b09a5e74c446e27887f76186813367929d4aabce929239d9b020fea42f86e016.json",
+      "raw_sha256": "b09a5e74c446e27887f76186813367929d4aabce929239d9b020fea42f86e016"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/b1910152fced50b769e42a8eb0edd0b1d0f776e0e10325bf782b2234ffefe8e1.txt",
+      "raw_sha256": "b1910152fced50b769e42a8eb0edd0b1d0f776e0e10325bf782b2234ffefe8e1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051.txt",
+      "raw_sha256": "b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06.md",
+      "raw_sha256": "b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/b52a65355ba9c6108f106308efb6efc82e2415df9827d3b2e5898964f3b9b00a.txt",
+      "raw_sha256": "b52a65355ba9c6108f106308efb6efc82e2415df9827d3b2e5898964f3b9b00a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/b5d9000c85ba30e1c0222243d0205c4d38efa09a7183eedd6f37494ca2f8acc4.md",
+      "raw_sha256": "b5d9000c85ba30e1c0222243d0205c4d38efa09a7183eedd6f37494ca2f8acc4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/b7b13e5a1e6bda4d084dd2e439fdaeb741a2a4b7648155025990e348ffd5b6b5.json",
+      "raw_sha256": "b7b13e5a1e6bda4d084dd2e439fdaeb741a2a4b7648155025990e348ffd5b6b5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/b9d3eab6dd22cd2a3dfa2de5153460a90f71d725b8bb54b5a16f9b7eb4f15d5a.json",
+      "raw_sha256": "b9d3eab6dd22cd2a3dfa2de5153460a90f71d725b8bb54b5a16f9b7eb4f15d5a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/ba874d2a16f9e97d5210389eaf02651d09057df688ffe900b64a85c61cb53dc5.json",
+      "raw_sha256": "ba874d2a16f9e97d5210389eaf02651d09057df688ffe900b64a85c61cb53dc5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/bc9733973db71811ec9221a7a287fef5fac57ec681ff64c527a15c7722a20899.json",
+      "raw_sha256": "bc9733973db71811ec9221a7a287fef5fac57ec681ff64c527a15c7722a20899"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/bd1730cd6c08ba8872a971970c9ef976d11073eeb80458a957ce49d107bb1b1e.txt",
+      "raw_sha256": "bd1730cd6c08ba8872a971970c9ef976d11073eeb80458a957ce49d107bb1b1e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/bda35f4abc8768b261b6a547793057af8959f9a25cc35c0003a1df31cc154860.json",
+      "raw_sha256": "bda35f4abc8768b261b6a547793057af8959f9a25cc35c0003a1df31cc154860"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c1be327b8fb524451f8e55e2c8f6146ce762be83571f0371683d6bb76689b394.json",
+      "raw_sha256": "c1be327b8fb524451f8e55e2c8f6146ce762be83571f0371683d6bb76689b394"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f.txt",
+      "raw_sha256": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c2ef7f0fa49918c79a61e765360f33c44c98aaf824908816bf28583759059895.md",
+      "raw_sha256": "c2ef7f0fa49918c79a61e765360f33c44c98aaf824908816bf28583759059895"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c3665d3e40e38ba18d5cbb86eb2fdc193eb4794cfbdb76d8d86dc3a58196d74c.txt",
+      "raw_sha256": "c3665d3e40e38ba18d5cbb86eb2fdc193eb4794cfbdb76d8d86dc3a58196d74c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c5363a22b6e4deeba7419f255e11d51737342d78fd4aec92159a0315b8b5fb2a.json",
+      "raw_sha256": "c5363a22b6e4deeba7419f255e11d51737342d78fd4aec92159a0315b8b5fb2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d.txt",
+      "raw_sha256": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c6ccd40e373c538f96601e23464d0d3ccd98559201d158998a544348a9f3ec2a.txt",
+      "raw_sha256": "c6ccd40e373c538f96601e23464d0d3ccd98559201d158998a544348a9f3ec2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c7af2bf2d5bf7995232915d97e53a0848d94ba973f39812d9674043cdc59e277.json",
+      "raw_sha256": "c7af2bf2d5bf7995232915d97e53a0848d94ba973f39812d9674043cdc59e277"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c7cecdb1d745ed5bc1b38b59236a53b11c8c52f9b04deed208b30c3e742ae06d.json",
+      "raw_sha256": "c7cecdb1d745ed5bc1b38b59236a53b11c8c52f9b04deed208b30c3e742ae06d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/c943543a5b5deea48a3894d27ee7af4df11facb0834debf372197daa264209a5.json",
+      "raw_sha256": "c943543a5b5deea48a3894d27ee7af4df11facb0834debf372197daa264209a5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/ca13feb7304285584451bedebcd27974f04ebb1627b22d026efb47aa9b752f45.txt",
+      "raw_sha256": "ca13feb7304285584451bedebcd27974f04ebb1627b22d026efb47aa9b752f45"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/cba3798d9e7cd5af5378d6a2a274f222286052ef2293a3ab21288630adc10754.txt",
+      "raw_sha256": "cba3798d9e7cd5af5378d6a2a274f222286052ef2293a3ab21288630adc10754"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/d07bb505c25bd27b684a3848e74c4f21bfbc2a34094eb688239ad2897e302690.json",
+      "raw_sha256": "d07bb505c25bd27b684a3848e74c4f21bfbc2a34094eb688239ad2897e302690"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/d087c8fa72299712f1a50363dd06dcb1c034ad6b8a52d78758a2c13de832b215.json",
+      "raw_sha256": "d087c8fa72299712f1a50363dd06dcb1c034ad6b8a52d78758a2c13de832b215"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/d2b3071a25a872050f639dbb48c060395edcc30a1016a6ab4b215e05a694506b.json",
+      "raw_sha256": "d2b3071a25a872050f639dbb48c060395edcc30a1016a6ab4b215e05a694506b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/d39a9168c1bc051924bada5a7eba3ea735b5a6db755fba269fc378932d796503.json",
+      "raw_sha256": "d39a9168c1bc051924bada5a7eba3ea735b5a6db755fba269fc378932d796503"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70.md",
+      "raw_sha256": "d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/d7ff824422a5d42e933f6549897433501a0efe7a20fbbe9587ba64436fc8c5af.txt",
+      "raw_sha256": "d7ff824422a5d42e933f6549897433501a0efe7a20fbbe9587ba64436fc8c5af"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/da50040f038221526362c8b499876e50142d148b17bbaae60f26362824d8f66e.md",
+      "raw_sha256": "da50040f038221526362c8b499876e50142d148b17bbaae60f26362824d8f66e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/da6d1c66fb4ed4952a07e978899cd505337450ed55273f65b6770f08df9a06ea.json",
+      "raw_sha256": "da6d1c66fb4ed4952a07e978899cd505337450ed55273f65b6770f08df9a06ea"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2.txt",
+      "raw_sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/db75cb8fe5246dcb202a0a07bb127b184b41520f0283dc5a73b592ec86dd456d.json",
+      "raw_sha256": "db75cb8fe5246dcb202a0a07bb127b184b41520f0283dc5a73b592ec86dd456d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/dcf8b7f80c36f51f472530661441580039558e57d47ee07e1ff5794dd68b6c7f.json",
+      "raw_sha256": "dcf8b7f80c36f51f472530661441580039558e57d47ee07e1ff5794dd68b6c7f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/dd465ac03ace3a3f7f922d5927e87382449a2486aa1f321490c5d70b3754e236.md",
+      "raw_sha256": "dd465ac03ace3a3f7f922d5927e87382449a2486aa1f321490c5d70b3754e236"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f.json",
+      "raw_sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/e46d83abd75de59397ccace5a7a6fcd2ee80740b428b174d6fd2160de81899e1.json",
+      "raw_sha256": "e46d83abd75de59397ccace5a7a6fcd2ee80740b428b174d6fd2160de81899e1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/e4d046b0e52be8c95226c0bbec080ca7815eceaf48cb2226c9abc9103044c988.txt",
+      "raw_sha256": "e4d046b0e52be8c95226c0bbec080ca7815eceaf48cb2226c9abc9103044c988"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/e5db8d02ccfa959764323ac055787433008469a6a1c975aa383f51915a35f26f.txt",
+      "raw_sha256": "e5db8d02ccfa959764323ac055787433008469a6a1c975aa383f51915a35f26f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/e5f913c67650bb37e3a8bf1d25977a2bc9509bd8f59e8310fbf3a148589bd4ce.json",
+      "raw_sha256": "e5f913c67650bb37e3a8bf1d25977a2bc9509bd8f59e8310fbf3a148589bd4ce"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/e8202e7d42965e002b05941c76544e95b676444da9b3ee23c486edaffa90bbb1.json",
+      "raw_sha256": "e8202e7d42965e002b05941c76544e95b676444da9b3ee23c486edaffa90bbb1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/edfc66526f8c3542eff99eb8bd5668d2f02dce4d2f6e26df2f2586fd1739a8e1.txt",
+      "raw_sha256": "edfc66526f8c3542eff99eb8bd5668d2f02dce4d2f6e26df2f2586fd1739a8e1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303.md",
+      "raw_sha256": "ef5560823525f31d4f02c38114decc8b3006adcc819350ab36bc1a0df03c1303"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f00ec6ab80655a48b1aceed46e63d83576efa4450f774921a2806c2331cdc1a5.json",
+      "raw_sha256": "f00ec6ab80655a48b1aceed46e63d83576efa4450f774921a2806c2331cdc1a5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a.txt",
+      "raw_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f2215925b4467cfd9d40363de77c670938a97a14449b322ab7f9d02f7737a725.json",
+      "raw_sha256": "f2215925b4467cfd9d40363de77c670938a97a14449b322ab7f9d02f7737a725"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a.md",
+      "raw_sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f56f4ef68a2ebd81f4343214c8cd559d38b3df12532393198ca7f9bcc8eb32e8.json",
+      "raw_sha256": "f56f4ef68a2ebd81f4343214c8cd559d38b3df12532393198ca7f9bcc8eb32e8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f89148864eaf70c7ab2960602d92688db411b044232e0d51fff047ada33f42c4.md",
+      "raw_sha256": "f89148864eaf70c7ab2960602d92688db411b044232e0d51fff047ada33f42c4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f8e1e0ace6a6dd5d1f33258da815b172aa6064c9e35c7b1e04d4334dbf1af4ce.txt",
+      "raw_sha256": "f8e1e0ace6a6dd5d1f33258da815b172aa6064c9e35c7b1e04d4334dbf1af4ce"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f962c39452e7cb3d12708087d877a5454e4050c8113b9221c854ed160cc6fbe1.json",
+      "raw_sha256": "f962c39452e7cb3d12708087d877a5454e4050c8113b9221c854ed160cc6fbe1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/f9a94aefd95c600faddaaa9b59e29cf7011ff430cdcf32adb44c7d70d3dab917.json",
+      "raw_sha256": "f9a94aefd95c600faddaaa9b59e29cf7011ff430cdcf32adb44c7d70d3dab917"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/fbf7d83d72b7d51b0ba7c05104b9466ec7cfd7353d1f7f65023ce898874250c3.txt",
+      "raw_sha256": "fbf7d83d72b7d51b0ba7c05104b9466ec7cfd7353d1f7f65023ce898874250c3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/fe267028a26339936179721e24e03b8c50112bf9be486c348ab7823854cc68ee.txt",
+      "raw_sha256": "fe267028a26339936179721e24e03b8c50112bf9be486c348ab7823854cc68ee"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/fe3d21a525f8cfec094161404b09404bd462d2f82620dc10a45e6b414fb36f3b.json",
+      "raw_sha256": "fe3d21a525f8cfec094161404b09404bd462d2f82620dc10a45e6b414fb36f3b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/custody/ff8026823961aa6c307c3f9075867cef0e7d4cc52e7db95d7e04212c5ef29f81.json",
+      "raw_sha256": "ff8026823961aa6c307c3f9075867cef0e7d4cc52e7db95d7e04212c5ef29f81"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/evidence-check.txt",
+      "raw_sha256": "1030a1a3d5b01989e2d824e3e3a950021ed61197ee9e76fa0d01832b9c8d4679"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/evidence-mutation-tests.txt",
+      "raw_sha256": "1b5097e0daa83c3826fa75074c6188cabbff1a34ccc8ee4cdef3198f714a9b07"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/implementation-tests.json",
+      "raw_sha256": "cc6b4c46af853f0a6b07ca3eaff799041d122bbd1e46b005b6300e93d08c0a35"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/initial-extended-evidence-failure.txt",
+      "raw_sha256": "de097f73aac7de6caf9e680a02b97a2351f6e9b600e9df394b5cb503768a82e1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/initial-nine-evidence-tests.txt",
+      "raw_sha256": "83e484d876b76eafffb75f8f4468d08bc24bd24cace64992ffb50703545730cf"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/initial-requirement-contract-failure.txt",
+      "raw_sha256": "22478443df39fa491c935ce4c47afe3704139164b820b0c88bb6d71220a17d2c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/original-release-rejection.txt",
+      "raw_sha256": "52fb7d2004eb3f5f602b8e1b102efe7c330dff2e916c99dcb798f3f270b019a3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/original-scope-contract-tests.txt",
+      "raw_sha256": "4962aae611237a4ea0e41b0d4bc30a9ac422d91f0ee3e5374eaf4e8c7a93f70f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/owner-authorization.md",
+      "raw_sha256": "b390d5578361351fd4fe609209d89904b456bb7ddb4b51639bd3b91ec3ceba26"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/preparation-failures.md",
+      "raw_sha256": "a057526c61b7d407db0938dfbf4455fb22cf2c5427188f39e308e3ba71f1362c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/prepare-scope-evidence.py",
+      "raw_sha256": "7fda048d1c696857fa03df0a0c54228dde0cf39a4782d9c28b02c3419a210277"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/registry-preparation.json",
+      "raw_sha256": "457dff2f698cd9c7891a970e784e15f5279096bab02a5d7b5a4be08b96108b49"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/requirement-contract-tests.txt",
+      "raw_sha256": "13e9c3673ce1a2c7ab9f20afec4e946cf06d1e1ce792a170056de424c9ddad3e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/所有者校正核对单.md",
+      "raw_sha256": "f8426479bcc0139ae591138d3f1d5e5aaf53c0aebe9dc2c22c43e4835df5b7d9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0382/给Cursor的复核提示词.md",
+      "raw_sha256": "d59bf26f6a394094654987cf977d2e1171f9362f74d4106c54e771a6c426949b"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0382.md",
+      "raw_sha256": "590b073c345bfd2e8712ee019dddc2634cf061e51e6d4784afe9cadc564b34b0"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_sha256": "220a130baccabad450edd4a888e428eea54a16a1500c1539020c293c10a689a0"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0382.json",
+      "raw_sha256": "2269307b7cf70b6b72ee8d54cc0577102f20b7dc431ad34b7252a7a648197230"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_sha256": "3d99a89e846cd782afd30ebe78519659685d67be0257195d732465b22a246d88"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "raw_sha256": "b7085a8f53ebaff4d59521f72cf3282bf5d9f2b82492f7dc252f8d7ec49b75d9"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_sha256": "1185b46c086905c465234e0d56a06944e461be5ae9a3c1bd818840b800077c58"
+    },
+    {
+      "path": "docs/governance/ACI-0382-SCOPE-EVIDENCE-AND-REGISTRY-PREPARATION.md",
+      "raw_sha256": "31117273f9718a9a304b35f7000bd6ddda76ba0c1c6347e35b37f65a07ccb97c"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw_sha256": "36175c49492611bdb809f3022ae84a9a5c903705f8ef66c5f5475d4b7156e94f"
+    }
+  ],
+  "independent_review": "AWAITING",
+  "owner_corrective_signature": "NOT_GRANTED",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "47f36cd3a5b865edc6552f186c5d1e3058800dc14028442a743464c2dbc528bb"
+}
