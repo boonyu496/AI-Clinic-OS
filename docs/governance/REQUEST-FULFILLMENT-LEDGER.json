@@ -6233,7 +6233,9 @@
         ".agents/work-items/evidence/ACI-0394/verification-4.txt",
         ".agents/work-items/evidence/ACI-0394/verification-5.txt",
         ".agents/work-items/evidence/ACI-0394/verification-6.txt",
-        ".agents/work-items/evidence/ACI-0394/verification-7.txt"
+        ".agents/work-items/evidence/ACI-0394/verification-7.txt",
+        ".agents/work-items/evidence/ACI-0394/source-preview-candidate.json",
+        ".agents/work-items/evidence/ACI-0394/source-preview-postcommit.json"
       ],
       "release_batch_id": "B3",
       "target_environment": "https://clinic.boonai.cn/",

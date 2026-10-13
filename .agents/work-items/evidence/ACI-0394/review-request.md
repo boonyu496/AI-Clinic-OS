@@ -9,3 +9,6 @@
 发药preview/confirm对mapping version/base再比；行block则NOT_READY，确认409并不保存核验。原FEFO/stock posting/医生签方与manual clinical路径不放宽。3旧分数和31原draft保持，0真实ERP/stock/患者写入、不改stock_uom。维持实际库存基准迁移门禁。
 
 运行verification内161 tests、typecheck、9文件ESLint/格式和治理/strict/raw/full scope。inject/mock证据不能签成PG/FHIR/ERP/E2E或production PASS；没有UI接线/真实单位表登记、临床资料、远端CI/build/merge/deploy。独立报告VR039401后交owner，本软件待接受及accepted-scope inclusion，不自动部署。保留393历史handback转义损伤原字节，actual VR JSON/MD及pin一致，不重写原日志。
+
+
+合同源绑定按final candidate中docs/04、05路径/rawSHA读取，不能在共享混合树做raw引用验证。77827fb8/source-preview-*是内部预览范围，新的finalsource全累计范围包含9源，不能只复核末metadata commit。

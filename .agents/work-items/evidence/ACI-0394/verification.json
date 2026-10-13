@@ -126,5 +126,6 @@
   "real_erp_pg_fhir_e2e": "NOT_RUN_MOCK_ONLY",
   "own_independent_review": "AWAITING",
   "go_live": "WITHHELD",
-  "integrity_sha256": "8a1de780a0b615dee197f6315c61526adb549a87963d9b0485758e50ac3d4a74"
+  "integrity_sha256": "2408413bf72b54a47f9505116b6fb59ffb48c651d87f62a8a5ce06094cad401a",
+  "source_reference_boundary": "API/ERP contracts bound by source path/rawSHA in final source pin, not raw repo:// references that would resolve to shared dirty documents. Original source preview receipts archived,9 code bytes and completed161 tests unchanged."
 }

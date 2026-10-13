@@ -73,7 +73,7 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0394/implementation-checks.json",
-      "integrity_sha256": "b04287aab12c8f31b324f6681f2ee9d0adf37adb273710e01ac45b058873312e",
+      "integrity_sha256": "4c05c08c409cac632fed50c3cfb45f9e4cd087d5c10bd41cdd34429f0881c496",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -115,7 +115,7 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0394/implementation-checks.json",
-      "integrity_sha256": "b04287aab12c8f31b324f6681f2ee9d0adf37adb273710e01ac45b058873312e",
+      "integrity_sha256": "4c05c08c409cac632fed50c3cfb45f9e4cd087d5c10bd41cdd34429f0881c496",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -133,5 +133,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "50655e51fe9e8d67a20f793c52e7cae2d692bb0b241b7b86a0eb6c9cb1625500"
+  "integrity_sha256": "5497e638ac80aa8ea3a3b66bf77f90c43556b02ed66f7b13c16beb69a1c3d4ee"
 }

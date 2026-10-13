@@ -22,14 +22,6 @@
     "services/integration/src/routes/dispensing.test.ts",
     "services/integration/src/app.ts"
   ],
-  "api_contract_ref": {
-    "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
-    "integrity_sha256": "7391b567dc787b736bc8fe005c01bd5650de164a260d826feb35101a31f9affe"
-  },
-  "erp_contract_ref": {
-    "uri": "repo://docs/04-ERPNEXT-DATA-MODEL.md",
-    "integrity_sha256": "98285c2f7d17f24b2d11105725bb6af108dd7f1e57c0e1429b8668d1ea446680"
-  },
   "data_ownership": "Medplum clinical, ERP operational, Knowledge knowledge unchanged; no privileged new connection",
   "migration": "NONE; old stock_uom/uoms/balances/mapping records not rewritten",
   "actual_erp_or_clinical_writes": 0,
@@ -37,5 +29,17 @@
   "accepted_source_reuse": "Old393 tool/private/owner4 preserved;9 source paths authorized successor only",
   "setup_failures_retained": "Default pnpm tried dependency install but nonTTY guard refused; no CI/purge enabled, no install. Used existing pinned modules with command-local verify-deps-before-run=false. First scoped ESLint found orphan old type after change; removed own unused import. First two preview tests exposed unconditional READY, fixed source rather than weaken tests.",
   "go_live": "WITHHELD",
-  "integrity_sha256": "f3b4ea9cd789531db5b331e5dec96c07cc7893213a8e83cccad3937b36113179"
+  "integrity_sha256": "e1e5cdb55c22048e25468ddf5a4059a61e7e9e9e2efed3a64dfebe81cc137823",
+  "source_contract_bindings": [
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "raw_sha256": "7391b567dc787b736bc8fe005c01bd5650de164a260d826feb35101a31f9affe",
+      "resolution_boundary": "clean exact reviewed source in final candidate path_bindings; shared dirty documents are not the source"
+    },
+    {
+      "path": "docs/04-ERPNEXT-DATA-MODEL.md",
+      "raw_sha256": "98285c2f7d17f24b2d11105725bb6af108dd7f1e57c0e1429b8668d1ea446680",
+      "resolution_boundary": "clean exact reviewed source in final candidate path_bindings; shared dirty documents are not the source"
+    }
+  ]
 }
