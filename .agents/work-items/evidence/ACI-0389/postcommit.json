@@ -1,0 +1,53 @@
+{
+  "work_item_id": "ACI-0389",
+  "candidate_sha": "aee3f7109c4bd77cbfc150d673777f4171639441",
+  "parent_sha": "1da8b49c050c2885ecdc6e46a884bb5f0b20fb01",
+  "review_base_sha": "62c7f8be1f0983e5e7583819703ed0b863225db3",
+  "tree_sha": "1c8e833caaa0ee0df28df755fde360ab43099fcf",
+  "source_raw_bindings": 41,
+  "results": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/formal-release-entry.mjs",
+        "--preflight"
+      ],
+      "exit_code": 1,
+      "expected": 1,
+      "captured_output": "FORMAL_RELEASE_ENTRY=FAIL FORMAL_RELEASE_BLOCKED \n",
+      "raw_sha256": "6fdb4376ac3367f1457c571b860fa388af1220642c28f1437698d0a4f5be9daf"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-release-gate.mjs"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "captured_output": "RELEASE_GATE=PASS accepted_items=66 evidence=LOCAL_SOURCE_ONLY no_deploy=true\n",
+      "raw_sha256": "c0acfa7b51f8876e309a32ba28d6bdba5986c994576f33452c34deb6686c9ec4"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs",
+        "--base",
+        "62c7f8be1f0983e5e7583819703ed0b863225db3"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "captured_output": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=41\n",
+      "raw_sha256": "89dde9bb8b2b1ebea3a7a635d8aab69354f57ec9592a52ec4075059bb98284e7"
+    }
+  ],
+  "required_items": 66,
+  "business_paths": 937,
+  "custody_files": 184,
+  "control_code_changes": 0,
+  "source_only": true,
+  "actual_release_authorized": false,
+  "own_independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "evidence_successor_note": "candidate/postcommit/CLI logs and handoff append are evidence only; all code and metadata selector remain source-identical",
+  "integrity_sha256": "aea0926527c171b5bd11b55b398614187a01b1f164d4031a8373bae6c87506cc"
+}
