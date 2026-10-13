@@ -1,0 +1,35 @@
+{
+  "work_item_id": "ACI-0392",
+  "implementation_principal": "codex@host",
+  "verification_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0392/sanitized-contract-unit-verification.json",
+    "integrity_sha256": "d4d1ff26fe0b0c8342007764596e8393ebac9bec398f737d191c7d5eae42c4c4"
+  },
+  "actual_operator_read_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0392/operator-read-session.json",
+    "integrity_sha256": "93ea79f1fc4e5de6682ecd69158e44c5ba1abb405b33e670e5661e239f46e856"
+  },
+  "owner_business_workflow_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0392/owner-dispensing-workflow.md",
+    "integrity_sha256": "6637caa1f10b6eacd816e53445c0ebe454f1dee3b05d291d1c2103870e1d3011"
+  },
+  "existing_source_module_hashes": {
+    "services/integration/src/domain/drug-intake-shelf.ts": "c840805924e6eba4fd9a2bd8756eeec4b94f437b520eda214f6dcb788a0cf47f",
+    "services/integration/src/domain/drug-dose.ts": "5061acd4302e6a046d1719cc520f62f3d5b66756ed5dc34cb2015c01c6cb6341",
+    "services/integration/src/domain/clinical-drug-erp-mapping.ts": "144f41dd1e6a3c24e0259b50dc045612861f46fbcc0728599ae19b1fc4a0bdc3",
+    "services/integration/src/domain/inventory-batch-read-model.ts": "07eae7c117f372c6b1771c402c3236aaee4f11b815d4daa13750271fe76714a6"
+  },
+  "test_boundary": "Existing unchanged local domain parser/schema and decimal converter on actual input/saved actual UOM data; not real API write/permission/audit/stock/clinical E2E verification",
+  "private_script_hashes": {
+    "aci0392_read_units.py": "52dc23301fce84e7f1a2d46ca4b3071e5417cd7eefb3f1b6e1044b03638a2b47",
+    "aci0392_contracts.mjs": "399eb517ddabc2d08fc045caf0ddc31de9c52557b94b90ba20b3d7f689277640",
+    "aci0392_review.py": "a9809b4ead5fd8107637f86602a1c5b20868c9346ff662db06c3c2ae11e3a5e1"
+  },
+  "setup_errors_retained": "Initial sign helper source-location key differed; reviewer copies kept, corrected exact originals then reverified entire37 before AP. Initial offline converter used wrong evaluatedAt parameter and failed schema; corrected to actual contract ISO field and all final checks completed. Runtime parser module lookup empty; used unchanged local source with existing pinned TypeScript6.0.3/Zod4.4.3 instead, no runtime parser claim.",
+  "private_product_or_financial_data_in_git": false,
+  "accepted_390_391_private_materials_changed": false,
+  "business_or_clinical_write_count": 0,
+  "clinical_or_release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "8c10abf5fcaf21de7875902c6de110e611f5c74adaa4362e216058eb31d4ebc5"
+}

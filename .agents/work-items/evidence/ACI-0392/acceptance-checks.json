@@ -1,0 +1,14 @@
+{
+  "work_item_id": "ACI-0391",
+  "source": "afb6e38d1eae55c8a3056e1d57dbe7e82fae39cd",
+  "parent": "89aaf98a09badd11df7f6651599764179b906ceb",
+  "review_base": "89aaf98a09badd11df7f6651599764179b906ceb",
+  "tree": "2e2918d9b8662996191f7461f900182241073869",
+  "source_raw_bindings": 37,
+  "private_material_hashes": "PASS unchanged originals/intake/workbook",
+  "scope": "ACTUAL_ERP_READBACK_OBSERVATION_ONLY",
+  "scoped_out_failure_count": 1,
+  "local_or_clinical_activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "280fed066e164e4b84bdb36003fe376afd391e769c190f221be18469b6dcf540"
+}

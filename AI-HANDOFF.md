@@ -22356,3 +22356,12 @@ AP039001接受Cursor390最终a0ce全35及两原采购/privateJSON/Excelhash，�
 public原件抓取未完成、厂家5mg摘要不匹配20mg采购，不冒充同版说明书/许可/医师纳入；一次诊断SSL62不降TLS，direct ERP hostSSHbanner失败但旧链ERPGET200不当服务故障。实际31/15code/16safe drafts/3公式15-16-0/4本地拒绝变体与390接受产物不变通过，visual两页核对；strict/schema/raw/治理/25合同/范围见verification。负变体非ERPserver权限测试，operatorread非应用临床审计，运行image/source未当最新接受发布候选。0业务API写入/code/CI/infra/schema/迁移/依赖/selector/FHIR患者Provider或build/push/merge/deploy；Medplum临床ERP经营Knowledge知识与医师确认/权限审计保持。
 
 下一Cursor按391review-request/candidate/private-review独立核actualERP/codes/scope层级，VR039101后owner签本核证；工程沿现有受控create/mapping与unit conversion处理后续16draft/15已有Item，不让医生编技术码，不自动mapping/入库或改余额。W12/W04完整资料/45旧工单/V1/实际release临床门禁保持；不重造来源/编码/推荐器或registry。GO_LIVE_WITHHELD；spreadsheets、karpathy-guidelines。
+
+
+## codex@host | 2026-10-13T20:59:08.722371+08:00 ACI0391签收 / ACI0392既有建档与实际单位核证
+
+AP039101接受Cursor VR039101原afb6e38d1eae55c8a3056e1d57dbe7e82fae39cd/完整37及原private哈希，原scope外FAIL保持。392沿既有parser/schema执行31真实输入，16未确认建档/15既有code映射核对数据与31行私人实物HTML，不重复原机制。actual CLINIC15 Item GET200的uoms均盒瓶支1:1，中央离线15采购转换PASS/105临床枚举缺单位拒绝；31未确认create/15不完整map拒绝。owner整包装为主个别拆零只流程输入，不能造逐项确认/转换比例。私人原390/391材料和四冻结domain模块bytes不变。
+
+392工单/task/output/evidence/doc及REQ-W12窄增量，源与全部raw路径见candidate；实施自验、待Cursor独立复核与owner。strict5/self/raw/治理/工单/交接/敏感/格式/25需求0fail0skip/private全31回比/完整scope通过。初定位运行parser未找到，明确使用本地冻结模块；helper来源key/转换evaluatedAt/交接heading/WIref extra字段错误已定位修正并最终核证。0业务代码/schema/API/迁移/依赖/selector或正式ERP写入，没把本地合同当云端权限/审计/临床E2E。无Provider/FHIR/临床suite/build/remoteCI/merge/deploy，因业务代码未改。
+
+Medplum临床、ERP经营、Knowledge知识及tenant权限/审计/医师确认不变。PROJECT metadata与手工CLINIC读取分开，无造scope别名或业务票据。下一Cursor按392review-request/candidate/private-review核实际UOM及31现有合同；后继逐项确认包装/拆零例外与可信staff现有建档/映射流程。说明书/用途/本人纳入、W04旧资格/会签/同版FHIR、45历史记录/V1真实退出仍缺。GO_LIVE_WITHHELD；karpathy-guidelines。

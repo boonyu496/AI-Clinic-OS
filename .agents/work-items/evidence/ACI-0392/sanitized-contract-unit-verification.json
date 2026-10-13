@@ -1,0 +1,44 @@
+{
+  "product_rows": 31,
+  "new_item_drafts": 16,
+  "existing_mapping_field_drafts": 15,
+  "existing_parser_field_contract_valid": 31,
+  "unconfirmed_create_rejected": 31,
+  "incomplete_unconfirmed_mapping_rejected": 15,
+  "actual_erp_item_reads_200": 15,
+  "actual_erp_unit_rows": 15,
+  "erp_stock_unit_identity_factor_only": 15,
+  "offline_purchase_identity_conversions_pass": 15,
+  "offline_clinical_enum_unit_missing_rejections": 105,
+  "clinical_conversion_basis_verified": 0,
+  "original_identity_issue_rows": 4,
+  "non_drug_identifier_rows": 1,
+  "no_approval_or_code_fabrication": true,
+  "private_review_page_rows": 31,
+  "private_scripts_not_runtime_deployed": true,
+  "writes": 0,
+  "go_live": "WITHHELD",
+  "recorded_at": "2026-10-13T12:50:30.638470+00:00",
+  "source_module_hashes": {
+    "services/integration/src/domain/drug-intake-shelf.ts": "c840805924e6eba4fd9a2bd8756eeec4b94f437b520eda214f6dcb788a0cf47f",
+    "services/integration/src/domain/drug-dose.ts": "5061acd4302e6a046d1719cc520f62f3d5b66756ed5dc34cb2015c01c6cb6341",
+    "services/integration/src/domain/clinical-drug-erp-mapping.ts": "144f41dd1e6a3c24e0259b50dc045612861f46fbcc0728599ae19b1fc4a0bdc3",
+    "services/integration/src/domain/inventory-batch-read-model.ts": "07eae7c117f372c6b1771c402c3236aaee4f11b815d4daa13750271fe76714a6"
+  },
+  "actual_operator_read_correlation_id": "ACI0392-2751714f-dff9-4577-8bbc-0c2b8aa7cbb3",
+  "scope": {
+    "tenant": "CLN-PROD-001",
+    "clinic": "CLN-MAIN-001"
+  },
+  "private_hashes": {
+    "erp-item-uoms-private.json": "4ea8222f507602d61867bb401290b1c55b6e990549b534007a2f22c06fbfa678",
+    "existing-flow-contracts-private.json": "0eb74a718a140cbfbd186dc8da2b38518d1fcbb574e2119de5d99b92f5e1bbd7",
+    "诊所产品与单位核对.html": "fd510803d0e7373fd15af85f44ad190146c3f5a6a7e3cd2421768bc4e1b0ce59"
+  },
+  "private_material_ref": "secure://local/ACI-0392/existing-flow-contracts-private.json",
+  "private_review_ref": "secure://local/ACI-0392/product-unit-review.html",
+  "test_boundary": "Existing unchanged local domain parser/schema and decimal converter on actual input/saved actual UOM data; not real API write/permission/audit/stock/clinical E2E verification",
+  "runtime_parser_module_not_found": true,
+  "runtime_parser_run_claimed": false,
+  "integrity_sha256": "6535c9346290e3e531ed558146c6025dce1044d799fcf8aa97533cd3bd3f9cf9"
+}

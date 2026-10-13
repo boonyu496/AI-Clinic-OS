@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-039101",
+  "work_item_id": "ACI-0391",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "afb6e38d1eae55c8a3056e1d57dbe7e82fae39cd",
+  "commands": [
+    "detached checkout of final source afb6e38d parent and review_base 89aaf98a tree 2e2918d9; evidence HEAD 2ad89c60 was not the review source",
+    "independent binding of cumulative 37 paths, AP-039001, and unchanged ACI-0390 private hashes",
+    "read-only recount of saved ERP and catalog snapshots against 31 products and the existing DI code formula",
+    "in-memory cross-scope, duplicate, wrong-code, and manufacturer-drift rejections on the saved snapshot",
+    "independent recalculation of three workbook summary formulas",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 89aaf98a09badd11df7f6651599764179b906ceb",
+    "node --test .agents/scripts/request-fulfillment.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "Final source afb6e38d review_base 89aaf98a tree 2e2918d9: cumulative 37 bindings match; AP-039001 binds a0ce155a, VR-039001, and 35 paths while retaining the original FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0391-VR-039101/conclusion.md",
+        "integrity_sha256": "cb46da31b5d87d9237ea054c64469ee10457ee1b0f23fb8a37038ad417aed85e"
+      }
+    },
+    {
+      "command": "Saved scoped ERP GET has 15 items and the read-only catalog has 16 rows plus one mapping; 15 products reuse unique existing codes and 16 drafts stay unconfirmed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0391-VR-039101/conclusion.md",
+        "integrity_sha256": "cb46da31b5d87d9237ea054c64469ee10457ee1b0f23fb8a37038ad417aed85e"
+      }
+    },
+    {
+      "command": "The 15 codes match the existing server DI formula, active clinical mappings for the 31 products are zero, and four local snapshot variants each lose one exact match",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0391-VR-039101/conclusion.md",
+        "integrity_sha256": "cb46da31b5d87d9237ea054c64469ee10457ee1b0f23fb8a37038ad417aed85e"
+      }
+    },
+    {
+      "command": "Workbook formulas recalculate to 15, 16, and 0; governance, 37-path scope, and 25 requirement contracts pass; public source bodies were not acquired",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0391-VR-039101/conclusion.md",
+        "integrity_sha256": "cb46da31b5d87d9237ea054c64469ee10457ee1b0f23fb8a37038ad417aed85e"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0391-VR-039101/conclusion.md",
+        "integrity_sha256": "cb46da31b5d87d9237ea054c64469ee10457ee1b0f23fb8a37038ad417aed85e"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate afb6e38d1eae55c8a3056e1d57dbe7e82fae39cd parent 89aaf98a09badd11df7f6651599764179b906ceb review_base 89aaf98a09badd11df7f6651599764179b906ceb tree 2e2918d9b8662996191f7461f900182241073869",
+    "Evidence commit 2ad89c6088b9f2cd27a71f4c6da75fa6e9f2a0ee is not the reviewed source",
+    "Limited prior acceptance AP-039001 of a0ce155a91f113366c70d05860832726bac5e7f8 and VR-039001",
+    "PROJECT metadata is separate from the recorded clinic read receipt; no new production session was opened"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0391 was not granted and was not signed by this review",
+    "Sixteen create-item drafts and thirty-one clinical mappings still require the existing permission, confirmation, and audit workflow",
+    "Same-version instructions, use basis, and physician admission remain unverified",
+    "The four local negatives are not a server cross-tenant permission test, and the narrated SSL diagnosis was not re-executed",
+    "Native Excel, clinical suites, PG, FHIR, provider calls, remote CI, build, merge, and deployment were not run",
+    "The 45 non-accepted historical records and V1 real exits were not re-reviewed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0391-VR-039101/conclusion.md",
+      "integrity_sha256": "cb46da31b5d87d9237ea054c64469ee10457ee1b0f23fb8a37038ad417aed85e"
+    }
+  ],
+  "integrity_sha256": "8c7b3b016bfb9d6c215ff22bf232e13093378e64e414fb66b2a02418dcf0f41d"
+}

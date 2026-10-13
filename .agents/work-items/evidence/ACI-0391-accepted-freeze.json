@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0391",
+  "acceptance_id": "AP-039101",
+  "candidate_sha": "afb6e38d1eae55c8a3056e1d57dbe7e82fae39cd",
+  "parent_sha": "89aaf98a09badd11df7f6651599764179b906ceb",
+  "review_base_sha": "89aaf98a09badd11df7f6651599764179b906ceb",
+  "tree_sha": "2e2918d9b8662996191f7461f900182241073869",
+  "tag": "freeze/aci-0390-erp-readback-accepted-20261013",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0391-owner-final-acceptance.json",
+    "integrity_sha256": "318f8cd6fb3582096415cc8c1a598d094b65b44709eb6686e0041c27bb13084c"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0391/candidate.json",
+    "integrity_sha256": "b749640b4ef8cda7c374ee782323d4592beca747ebe4de2edc77f5529a411173"
+  },
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "a7d9f24c8976e5edacab2830cff47ed87dd14f70aae9a66ae0efe537ac7f1f5e"
+}

@@ -343,3 +343,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0391/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0390-VR-039001.* -text -whitespace
 .agents/work-items/evidence/ACI-0390-VR-039001/** -text -whitespace
+
+
+# ACI0392 sanitized existing-flow and unit verification
+.agents/work-items/evidence/ACI-0392/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0391-VR-039101.* -text -whitespace
+.agents/work-items/evidence/ACI-0391-VR-039101/** -text -whitespace

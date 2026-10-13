@@ -1,0 +1,14 @@
+{
+  "work_item_id": "ACI-0392",
+  "existing_module_raw_hashes_against_frozen_base": "PASS4",
+  "all31_original_product_fields_ids_issues_source_rows_old_codes_preserved": "PASS",
+  "all15_scope_unit_rows_original_factor_one_only": "PASS",
+  "central15_purchase105_missing_clinical_unit_outcomes": "PASS",
+  "private_raw_hashes": "PASS3",
+  "accepted_390_391_private_raw_unchanged": "PASS",
+  "AP039101_full37_original_scope_FAIL_preserved": "PASS",
+  "separate_operator_clinic_and_project_metadata": "NOT_BUSINESS_EXECUTION_TICKET",
+  "own_independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "5b4b09f64afc7988cbe7b6072968f72d1088521564dd1716e1222d7b0cbd25a6"
+}

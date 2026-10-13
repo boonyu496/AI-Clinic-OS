@@ -1,0 +1,33 @@
+{
+  "record_kind": "OWNER_AUTHORIZED_MANUAL_OPERATOR_READ_RECEIPT_NOT_AUTOMATED_AGENT_TICKET",
+  "recorded_at": "2026-10-13T20:55:57.897397+08:00",
+  "recorded_after_reads": true,
+  "operator_principal": "codex@host",
+  "owner_authority_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0392/owner-authorization.md",
+    "integrity_sha256": "922109922fa1d7061f377fe3dd15ea0040384f0d75c2ad842823cc2e905af149"
+  },
+  "scope": {
+    "scope_type": "CLINIC",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001"
+  },
+  "scope_origin": "same actual runtime configuration as391 and each successful Item response custom scope verified",
+  "operations": [
+    {
+      "kind": "ERP_HTTP_GET_15_EXISTING_ITEM_UOMS",
+      "correlation_id": "ACI0392-2751714f-dff9-4577-8bbc-0c2b8aa7cbb3",
+      "http_200_count": 15,
+      "server_inventory_api_authentication_used": true,
+      "response_scope_exact": true,
+      "uom_fields_only_saved": true
+    }
+  ],
+  "writes": 0,
+  "automated_agent_runtime_authorized": false,
+  "clinical_application_audit_claimed": false,
+  "server_cross_tenant_permission_test_claimed": false,
+  "current_task_scope": "PROJECT sanitized observation only; actual CLN identifiers not substituted to ten/cli aliases; operator receipt not business execution ticket",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "2e911071528ef023a4d50def706fd0e8ab2b1df9b37389e8715b838687c48218"
+}

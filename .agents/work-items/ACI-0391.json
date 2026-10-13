@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0391",
   "title": "W12实际ERP既有编码回读与产品来源同版核对",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,12 +65,16 @@
     "integrity_sha256": "8bbf0b817ff2c0483c51a8d7842c47fda94602dcbac518d1de5d925008708aae"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0391/owner-authorization.md",
-    "integrity_sha256": "ff103ddb62f5ae04a8952ac4d02fb56cb881d7fbe7f94eb08318d913a0fa8266"
+    "uri": "repo://.agents/work-items/approvals/ACI-0391-owner-final-acceptance.json",
+    "integrity_sha256": "318f8cd6fb3582096415cc8c1a598d094b65b44709eb6686e0041c27bb13084c"
   },
-  "integrity_sha256": "478447645d576b32109835a067eede495d002a31d8a2c5b067c458bdb33b07c1",
+  "integrity_sha256": "eb201b1750b8ef783f219656acac3903d1a31dbfc26b699cd28bddb784e8bf28",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0391.json",
     "integrity_sha256": "93dbe56c9c013e77b8179803dc4464a44eb5b52ed3e51a902d36453096d5d681"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0391-VR-039101.json",
+    "integrity_sha256": "f0daec1375cc258cf788c21b453cd116d04ca553a839b579869219485391cc9e"
   }
 }
