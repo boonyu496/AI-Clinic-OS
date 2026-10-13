@@ -1,0 +1,19 @@
+{
+  "work_item_id": "ACI-0387",
+  "candidate_sha": "806f077a9d028ab6f7a8802a01e47184a361341c",
+  "tree_sha": "cc7e1ced3f37ed7b78efbcd2d0ba8742889cfe06",
+  "source_raw_bindings": 54,
+  "scope_check_stdout": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=54\n",
+  "contracts": {
+    "pass": 70,
+    "fail": 0,
+    "skip": 0
+  },
+  "real_owner_correction": "CHECKED_AND_RECORDED",
+  "real_preflight": "exit1: successor own acceptance and active formal selector withheld",
+  "original_guard": "SCOPE_UNKNOWN_BEHAVIOR_PATH_RETAINED",
+  "evidence_successor_note": "Only source pin/postcommit and handoff append follow reviewed source; no source code/doc/ledger changes",
+  "independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "da18261a4af099a5d2546c3c7c5055de0bd706e3c28b1c44c694208165a1fb89"
+}
