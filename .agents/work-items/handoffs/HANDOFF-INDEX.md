@@ -461,3 +461,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0389：AP038901接受aee3/VR038901全41本地metadata。
 - [ACI-0390](ACI-0390.md)：AWAITING_VALIDATION，两实际采购单32行整理31产品DRAFT，旧软件复用，原件/许可/本人纳入/ERP待核。
+
+
+- ACI-0390：AP039001接受a0ce/VR039001实际整理全35与private hash。
+- [ACI-0391](ACI-0391.md)：AWAITING_VALIDATION，actual31中15已有ERPcode回读、16未找到草稿、31临床绑定0；CLINIC operator trace与PROJECT metadata分层，来源未核。

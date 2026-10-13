@@ -1,0 +1,64 @@
+{
+  "classification": "NO_PATIENT_DATA_SANITIZED_ACTUAL_ERP_SCOPE_RECONCILIATION",
+  "recorded_at": "2026-10-13T12:06:07.728221+00:00",
+  "scope": {
+    "tenant": "CLN-PROD-001",
+    "clinic": "CLN-MAIN-001"
+  },
+  "source_intake_count": 31,
+  "actual_erp_items": 15,
+  "actual_catalog_rows": 16,
+  "actual_mapping_rows_in_scope": 1,
+  "exact_existing_erp_and_catalog_code_matches": 15,
+  "not_found_product_candidates": 16,
+  "ambiguous_or_code_mismatched_candidates": 0,
+  "active_clinical_mapping_matches_for31": 0,
+  "server_existing_code_formula_matches": 15,
+  "new_item_drafts": 16,
+  "new_item_drafts_human_confirmed": false,
+  "confirmed_drug_registration_identities": 0,
+  "same_version_full_instructions_verified": 0,
+  "use_approvals_granted": 0,
+  "writes": 0,
+  "negative_checks": [
+    {
+      "case": "cross-tenant",
+      "outcome": "REJECTED_AS_EXACT_MATCH",
+      "unique_exact_after": 14
+    },
+    {
+      "case": "duplicate-item",
+      "outcome": "REJECTED_AS_EXACT_MATCH",
+      "unique_exact_after": 14
+    },
+    {
+      "case": "wrong-code",
+      "outcome": "REJECTED_AS_EXACT_MATCH",
+      "unique_exact_after": 14
+    },
+    {
+      "case": "manufacturer-drift",
+      "outcome": "REJECTED_AS_EXACT_MATCH",
+      "unique_exact_after": 14
+    }
+  ],
+  "operator_reads": [
+    "ERP_HTTP_GET_SCOPED_ITEMS",
+    "INTEGRATION_READ_ONLY_CATALOG_MAPPING_TRANSACTION"
+  ],
+  "credential_values_recorded": false,
+  "application_clinical_audit_or_e2e_not_claimed": true,
+  "erp_correlation_id": "ACI0391-21d79183-c517-42b8-a629-2ce6ca0dae4f",
+  "catalog_correlation_id": "ACI0391-07d40780-74c8-4929-bcc7-ed345541f239",
+  "private_reconciliation_ref": "secure://local/ACI-0391/product-reconciliation-private.json",
+  "private_sources_ref": "secure://local/ACI-0391/public-source-probes-private.json",
+  "private_hashes": {
+    "erp-scoped-items-private.json": "26819d1f2149ff9ea95e3c375cd168ad80b93cece164c98642f02b5f42811770",
+    "catalog-mappings-private.json": "a88a065832e619fcd22a73d89e1609036228eb4203fdf6d283f82a688ee83e32",
+    "product-reconciliation-private.json": "4d4d1cd81c3e0349e17ae6420abda90285c49a0df884d2a1b6433bfd3b7cf33a",
+    "public-source-probes-private.json": "56f6e5051bcd68d2ba6586c61d87a8c3fd3dabe8b0ff33c6c9fcc17de33dba01"
+  },
+  "accepted_390_private_files_unchanged": true,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "bc7f958ef7544f42224279f25a0ee94e94261c89c6fff917495e07812cde8463"
+}

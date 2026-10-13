@@ -22347,3 +22347,12 @@ AP038701签原806f/VR38754source，只接线范围；原FAIL/45旧记录/真实V
 AP038901接受Cursor最终aee3/全41本地metadata，原FAIL保持；390不再推进selector/registry，按owner新给两真实进货单实际只读整理。32原行/31产品/1重复/4字段待核/1非药品标识；私人Excel两页与逐行中间资料仅本地，Git去标识hash/count/secure refs，经营金额/公司未上传。逐31身份/32原行、Decimal数量、64日期/出库时间和4汇总公式、两页渲染通过，最初日期格式空白修复后全回比。复用已接受0327全22服务/迁移/测试bytes及0370一个角色生产文件，独立227/13PGskip与实施240/0分开，原0369FAIL/0322状态不改。W04用户明确无新增、旧材料继续复用未升格资格/本人会签/用途；采购单不能当说明书/许可/本人纳入/ERP当前库存，W12/W04仍PARTIAL。
 
 0源码/CI/infra/schema/API/迁移/依赖/selector、患者Provider/FHIR/ERP/云端写入或build/push/merge/deploy。Medplum临床/ERP经营/Knowledge知识、GLOBAL/GLOBAL治理与tenant权限审计/医师确认保持。新390metadata与私人产物待不同AI复核，下一按candidate/review-request/private-review核实际32→31与原件/接受软件范围，再交owner；后继沿这份真实清单核4身份/1非药品、ERP映射和对应说明书/用途/医师纳入，不重写旧来源/推荐器或重复registry。45旧记录/V130卡/8发布批次仍逐真实退出闭环，GO_LIVE_WITHHELD；spreadsheets与karpathy-guidelines。
+
+
+## codex@host | 2026-10-13T20:17:32.727902+08:00 ACI0390签收 / ACI0391实际ERP既有编码回读
+
+AP039001接受Cursor390最终a0ce全35及两原采购/privateJSON/Excelhash，仅实际整理，原FAIL不改。owner强调工程自行核ERP，不要求普通医生提供item_code。391 actual配置和scope过滤ERPGET200/15、Integration只读catalog16/mapping1；31中15唯一ERP+目录sourcecode相等/原DI机制吻合、16未找到、31临床ACTIVE绑定0。既有编码复用，16仅no-call draft humanConfirmedfalse且不填code。原4身份问题/1非药品保留，仅检索词清字符不写回。私人输出、实际ERPdata/目录/现有map、查询脚本仅本地新391目录，Git仅去标识counts/hashes/trace。owner授权CLINIC手工read scope真实CLN独立归档，PROJECT/GLOBAL391只核去标识metadata；初模板描述混合已分开并保留原draft，不造ten/cli别名或放宽schema，正式自动业务票据不授权。
+
+public原件抓取未完成、厂家5mg摘要不匹配20mg采购，不冒充同版说明书/许可/医师纳入；一次诊断SSL62不降TLS，direct ERP hostSSHbanner失败但旧链ERPGET200不当服务故障。实际31/15code/16safe drafts/3公式15-16-0/4本地拒绝变体与390接受产物不变通过，visual两页核对；strict/schema/raw/治理/25合同/范围见verification。负变体非ERPserver权限测试，operatorread非应用临床审计，运行image/source未当最新接受发布候选。0业务API写入/code/CI/infra/schema/迁移/依赖/selector/FHIR患者Provider或build/push/merge/deploy；Medplum临床ERP经营Knowledge知识与医师确认/权限审计保持。
+
+下一Cursor按391review-request/candidate/private-review独立核actualERP/codes/scope层级，VR039101后owner签本核证；工程沿现有受控create/mapping与unit conversion处理后续16draft/15已有Item，不让医生编技术码，不自动mapping/入库或改余额。W12/W04完整资料/45旧工单/V1/实际release临床门禁保持；不重造来源/编码/推荐器或registry。GO_LIVE_WITHHELD；spreadsheets、karpathy-guidelines。

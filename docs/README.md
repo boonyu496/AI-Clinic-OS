@@ -315,3 +315,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0390 W12实际采购产品整理](./governance/ACI-0390-W12-ACTUAL-PRODUCT-INTAKE.md)：DRAFT / AWAITING_VALIDATION；两实际原件32行→31候选，本地Excel全量回比通过；实际产品输入已取得，完整说明书/使用依据/本人纳入/ERP映射未通过，原W04材料状态保持。
+
+
+- [ACI-0391 W12实际ERP编码与来源核对](./governance/ACI-0391-W12-ERP-AND-SOURCE-RECONCILIATION.md)：DRAFT / AWAITING_VALIDATION；actualERP GET15/目录16，31中15原code复用、16未找到安全草稿、31临床绑定0；不由医生填技术码，原件/许可/本人纳入及实际业务确认未齐。

@@ -1,0 +1,40 @@
+{
+  "record_kind": "OWNER_AUTHORIZED_MANUAL_OPERATOR_READ_RECEIPT_NOT_AUTOMATED_AGENT_TICKET",
+  "recorded_at": "2026-10-13T20:12:42.712281+08:00",
+  "recorded_after_reads": true,
+  "operator_principal": "codex@host",
+  "owner_authority_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0391/owner-authorization.md",
+    "integrity_sha256": "ff103ddb62f5ae04a8952ac4d02fb56cb881d7fbe7f94eb08318d913a0fa8266"
+  },
+  "scope": {
+    "scope_type": "CLINIC",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001"
+  },
+  "scope_origin": "Actual running server configuration and successful scoped ERP inventory-account GET; never invented ten_/cli_ aliases",
+  "operations": [
+    {
+      "kind": "ERP_HTTP_GET_ITEM",
+      "http_status": 200,
+      "correlation_id": "ACI0391-21d79183-c517-42b8-a629-2ce6ca0dae4f",
+      "server_inventory_api_authentication_used": true,
+      "request_filters_and_response_fields_same_scope": true
+    },
+    {
+      "kind": "OPERATOR_INTEGRATION_CATALOG_MAPPING_READ_ONLY_TRANSACTION",
+      "correlation_id": "ACI0391-07d40780-74c8-4929-bcc7-ed345541f239",
+      "statement_scope_filters_exact": true,
+      "transaction": "BEGIN READ ONLY"
+    }
+  ],
+  "credential_values_recorded": false,
+  "writes": 0,
+  "automated_agent_runtime_authorized": false,
+  "clinical_application_audit_claimed": false,
+  "server_cross_tenant_permission_test_claimed": false,
+  "receipt_scope_NOT_global": true,
+  "scope_schema_limitation": "Current Task/WorkItem schemas permit ten_/cli_ business identifiers only, actual legacy runtime CLN identifiers not substituted or schema loosened. PROJECT391 is sanitized metadata observation only; this operator receipt is separately scoped and is not a new runtime token or a signed business execution ticket",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "787595d92d06ad046d6b790a88c3bfaefe66d8e311c2a1ca0d3af9366ff79c0b"
+}

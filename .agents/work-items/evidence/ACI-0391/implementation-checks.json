@@ -1,0 +1,39 @@
+{
+  "work_item_id": "ACI-0391",
+  "implementation_principal": "codex@host",
+  "actual_reconciliation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0391/sanitized-reconciliation.json",
+    "integrity_sha256": "e87a6f0ff374560f5c7569351aa7026e1d8cf8c416279e89e412d7a4451e0431"
+  },
+  "export_verification_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0391/sanitized-export-verification.json",
+    "integrity_sha256": "1a35fea71bea901e10980c429d096d50e580707f017ff8510f5823299531a736"
+  },
+  "actual_clinic_manual_read_receipt": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0391/operator-read-session.json",
+    "integrity_sha256": "8082e7eeb44a2149a64ef93a879748e00365f51c3a78b408b50813ee432eeecc"
+  },
+  "source_grade": "ACTUAL_SCOPED_OPERATOR_READ_SELF_VERIFIED_NOT_CLINICAL_E2E",
+  "products": 31,
+  "exact_existing_codes": 15,
+  "not_found_under_exact_fields": 16,
+  "confirmed_clinical_mapping_matches": 0,
+  "local_negative_checks": 4,
+  "negative_scope_note": "offline mutations of real readback only; not server cross-tenant permission proof",
+  "private_script_hashes": {
+    "aci0391_reconcile.py": "95fddd56084c70282b18acb8dcdc2543cecab02a5b3cb15f4276379150f84375",
+    "aci0391_verify_private.py": "21eb4fe869513aa786bd486c1386ec6cdf8dcab777748d9285826ab6eadb03c6",
+    "aci0391_read_erp.py": "e94322c80f9644b6842121c676c21de7d22b6c38dc213a5dea5bd5050788a31f",
+    "aci0391_read_catalog.py": "98af63c76b7b4b47f2c9fe4297d62fee5b91e2b1bf8a4b7b4d6c8b36f58a29be",
+    "aci0391_sources.py": "34fb430147870279d9965b9a16d96720705a363aa2751306b82e051b27eb0230",
+    "build.mjs": "ef1fc8cb90300c7223d01ca4f29004f64098a7b03d2706c4f121e9337a8e9fea"
+  },
+  "source_reads": "3 initial primary URL fetches URLError; public cached search candidate only, full same-version original not acquired. Manufacturer one follow-up diagnosis SSL hostname verification code62; no TLS disable, captcha or rate bypass.",
+  "direct_erp_host_ssh_probe": "banner timeout; no host changes, existing integration-to-ERP GET succeeded200",
+  "clinical_application_audit_claimed": false,
+  "original_390_private_files_unchanged": true,
+  "formal_API_calls_or_stock_writes": 0,
+  "clinical_use_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "9e0717c40e0588c71fb0492b25ce8122a7a6d358208649ec58d1132cecff946d"
+}

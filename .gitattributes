@@ -337,3 +337,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0390/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0389-VR-038901.* -text -whitespace
 .agents/work-items/evidence/ACI-0389-VR-038901/** -text -whitespace
+
+
+# ACI0391 sanitized actual ERP/source evidence
+.agents/work-items/evidence/ACI-0391/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0390-VR-039001.* -text -whitespace
+.agents/work-items/evidence/ACI-0390-VR-039001/** -text -whitespace

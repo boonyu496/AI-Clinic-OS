@@ -1,0 +1,42 @@
+{
+  "classification": "NO_PATIENT_DATA_SANITIZED_RECONCILIATION_EXPORT_CHECK",
+  "checked_product_rows": 31,
+  "existing_codes15_copied_without_mutation": true,
+  "unmatched16_no_codes_invented": true,
+  "clinical_active_mapping_matches": 0,
+  "new_item_drafts16_no_human_confirmation_or_api_call": true,
+  "four_rejection_cases": [
+    {
+      "case": "cross-tenant",
+      "outcome": "REJECTED_AS_EXACT_MATCH",
+      "unique_exact_after": 14
+    },
+    {
+      "case": "duplicate-item",
+      "outcome": "REJECTED_AS_EXACT_MATCH",
+      "unique_exact_after": 14
+    },
+    {
+      "case": "wrong-code",
+      "outcome": "REJECTED_AS_EXACT_MATCH",
+      "unique_exact_after": 14
+    },
+    {
+      "case": "manufacturer-drift",
+      "outcome": "REJECTED_AS_EXACT_MATCH",
+      "unique_exact_after": 14
+    }
+  ],
+  "accepted390_workbook_unchanged": true,
+  "output_workbook_sha256": "73888112fdecf74f331fc9dbd6a36b47b685bbc14f01121a0601a8077430046b",
+  "summary_formulas_recalculated": [
+    15,
+    16,
+    0
+  ],
+  "native_excel_application_not_run": true,
+  "source_copy_or_current_registration_not_claimed": true,
+  "writes": 0,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "704c0036a2d609a302a92080fe73f5e885ce9b58747c32ac3f4f0d81491405bd"
+}

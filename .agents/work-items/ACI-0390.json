@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0390",
   "title": "W12实际进货单产品清单整理与来源边界",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,12 +61,16 @@
     "integrity_sha256": "58a3c4ffdf82dc8d3cba97a1bc0e127fb4aa76e97c0ea673d8f9c9e226816a82"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0390/owner-authorization.md",
-    "integrity_sha256": "51d246e866cf3f92cc7448e00154144edac110f96bfb815c9571ae590025f597"
+    "uri": "repo://.agents/work-items/approvals/ACI-0390-owner-final-acceptance.json",
+    "integrity_sha256": "96af4c553a81ea987d3efa34a6159b7dfb9f9404312e7404c5591d51f663cfd1"
   },
-  "integrity_sha256": "7210f9e6c8fc20e7b807eb1217eeefb27e98188d557904cd5e9236e6e652f279",
+  "integrity_sha256": "b78b9d5fd7f60d053b63d423da38e36b87ab35fef5ece155bcf6ee326e84fa0f",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0390.json",
     "integrity_sha256": "a32dd8de10565f211426ef4532b74b17fae67b26facbf387d2f229f04ae6e16f"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0390-VR-039001.json",
+    "integrity_sha256": "3f6d3a0cdff1205b9ad6c97e392fcf534c2fd5ad64c42021c0988c0f4b558e20"
   }
 }
