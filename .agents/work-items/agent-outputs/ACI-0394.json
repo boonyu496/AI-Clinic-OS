@@ -121,7 +121,7 @@
     },
     "validation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0394/review-request.md",
-      "integrity_sha256": "9da16c6fd327a1fe55d3eec7f2ac5c50869e212115adc7aa95c387eb9c9db463",
+      "integrity_sha256": "46f1687df9778e7be696843ef83bd42e1147f1cb2d1707a8e7dfa742538c936b",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
@@ -133,5 +133,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "5497e638ac80aa8ea3a3b66bf77f90c43556b02ed66f7b13c16beb69a1c3d4ee"
+  "integrity_sha256": "cb4924471066c39647dec5747dd7fa766e3353e540b1b8e8f57fa6cf395be63d"
 }
