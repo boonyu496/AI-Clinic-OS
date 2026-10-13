@@ -1,0 +1,20 @@
+{
+  "candidate_sha": "8df8383e3c4f4eed90c108fe2ddd2815e147f1d2",
+  "source_raw_bindings": 83,
+  "business_raw_bindings": 5,
+  "source_tree": "979ca0403111b801af68eeaa73842b7a2d22e117",
+  "stage_scope_exit": 0,
+  "stage_scope_raw_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0395/stage-scope.txt",
+    "integrity_sha256": "4325bf1af56dd3cc8a7cd9cd4c828a5b8f8a58aac68e6df76208d5447e686124"
+  },
+  "staging_checks_completed_before_commit": true,
+  "raw_files_equal_git_blobs": true,
+  "source_worktree_clean_before_evidence": true,
+  "source_matches_tested_and_final_visual_bytes": true,
+  "originalglobalW01style": "UNCHANGED",
+  "scope": "PROJECT softwaredevelopment; no actualERP/clinical/stockwrites",
+  "migration_deploy_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "61b87b75cf8ccfdb8655756dc4c265ded9416bf0b1f9000c70e8e97892afe767"
+}
