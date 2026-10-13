@@ -1,0 +1,26 @@
+{
+  "work_item_id": "ACI-0392",
+  "candidate_sha": "eeebff23567ab331fcd5723a4544459715438506",
+  "parent_sha": "964eaafbf1a3a87c3b2f40400715fd8f9dcc0198",
+  "review_base_sha": "2ad89c6088b9f2cd27a71f4c6da75fa6e9f2a0ee",
+  "tree_sha": "5d309d55cbb85f4802a7a8964d4c346632be69bb",
+  "source_raw_bindings": 36,
+  "source_scope_command": {
+    "command": [
+      "node",
+      ".agents/scripts/check-request-fulfillment.mjs",
+      "--base",
+      "2ad89c6088b9f2cd27a71f4c6da75fa6e9f2a0ee"
+    ],
+    "exit_code": 0,
+    "captured_output": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=36\n"
+  },
+  "stage_check_completion": "Both staging scope commands completed PASS before their dependent source commits; complete36 raw/Git/clean verified before pin",
+  "existing_accepted_code": "All4 raw source hashes unchanged; zero business code/schema/selector diffs",
+  "scope": "PROJECT sanitized metadata only; owner-authorized actual manual CLINIC receipt distinct, not business ticket",
+  "api_writes": 0,
+  "go_live": "WITHHELD",
+  "own_independent_review": "AWAITING",
+  "evidence_successor_note": "Only pin/postcommit/handoff append follow source; actual data/code/metadata unchanged",
+  "integrity_sha256": "7b828a2ac63e2835a4064771b44d72a841629fe9cb6077b884e39bceb9cce113"
+}
