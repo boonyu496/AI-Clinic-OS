@@ -1,0 +1,17 @@
+{
+  "candidate_sha": "52cde58c171980655c8627b437904730a999576f",
+  "source_raw_bindings": 43,
+  "source_tree": "fb39af74e97050a5f7f7caf1a66cfd3faf4df73a",
+  "stage_scope_exit": 0,
+  "stage_scope_raw_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/stage-scope.txt",
+    "integrity_sha256": "4325bf1af56dd3cc8a7cd9cd4c828a5b8f8a58aac68e6df76208d5447e686124"
+  },
+  "staging_checks_completed_before_commit": true,
+  "raw_files_equal_git_blobs": true,
+  "source_worktree_clean_before_evidence": true,
+  "scope": "PROJECT sanitized extraction anddraft design, no business execution ticket",
+  "browser_visual": "NOT_RUN_POLICY_REFUSAL",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "15fa87d16dbbff06b8ff7b6d672e60ff427c06c0bfb1eba2b91dc646968a57e3"
+}
