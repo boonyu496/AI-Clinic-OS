@@ -67,7 +67,7 @@
   "artifacts": [
     {
       "uri": "repo://docs/governance/ACI-0382-SCOPE-EVIDENCE-AND-REGISTRY-PREPARATION.md",
-      "integrity_sha256": "ad1b9286f287665f327efc01cda2d1e8e64c1058b745b88e41b259b270660987",
+      "integrity_sha256": "31117273f9718a9a304b35f7000bd6ddda76ba0c1c6347e35b37f65a07ccb97c",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
@@ -85,19 +85,19 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0382/implementation-tests.json",
-      "integrity_sha256": "8ebd8d3440e318e15afcf5bcd933a9beba1eed70c7205e93712f2fb04bb4eaf2",
+      "integrity_sha256": "cc6b4c46af853f0a6b07ca3eaff799041d122bbd1e46b005b6300e93d08c0a35",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0382/checks.json",
-      "integrity_sha256": "5dca5cf6fe8d6284c3d5f60061f28576d89cc1e695ae252e99391d2ed53c88a0",
+      "integrity_sha256": "114922e355cdfbfcef55440d5292e0e1977be556ef33bb1512fe70904d11717a",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     }
   ],
   "contracts_produced": [
-    "ACI0375CIRepairSuccessor@ACI-0381"
+    "AcceptedScopeEvidencePreparation@ACI-0382"
   ],
   "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
   "handoff": {
@@ -105,15 +105,16 @@
       "verification-release"
     ],
     "acceptance_conditions": [
-      "直接Parent为e2bbb7a，原37/75候选/AP/VR/tag保持，生产业务/API/迁移/依赖和七原文档diff为0",
-      "固定密文与已接受0379工具逐hash一致，缺批准/错key/篡改拒绝，临时原件清理",
-      "原完整verify接入真实工作簿与隔离PG，不删除/skip/弱化原断言；实际新CI状态逐SHA回读",
-      "新schema/self/raw、范围/交接/敏感扫描通过，独立复核及Release门禁未完成如实保持"
+      "50路径按当前Git blob与原独立PASS候选逐项映射，34/16分组及原AP/VR/raw明确，缺失/漂移拒绝",
+      "AP030501原raw/占位/复算hash/完整candidate-parent-tree/VR与授权只追加草案，原件保全且未代签",
+      "完整937业务与全部已接受必交版本均保留；其他分支有明确纳入或待集成处置，新registry未注册未激活",
+      "严格schema/self/raw与治理/范围/交接检查、真实字节负例通过，原Release仍fail closed；新exact待非实施者独立"
     ],
     "blocked_by": [
-      "New exact CI run and independent review",
-      "Release accepted inclusion gates",
-      "Clinical/production gates"
+      "Independent review of ACI0382 exact evidence/checker",
+      "Original VR030504 self-hash/principal independent reconciliation, then owner correction signature",
+      "Registry source acceptance and own independent acceptance before activation",
+      "Actual Release and clinical/production gates"
     ]
   },
   "approval_status": {
@@ -123,24 +124,24 @@
   },
   "segregation_attestation": {
     "implementation_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0381/checks.json",
-      "integrity_sha256": "b6f7ca4afac07bc950029ed9f9c45b65298db84f0d456c39abfd9de38710e9bd",
+      "uri": "repo://.agents/work-items/evidence/ACI-0382/checks.json",
+      "integrity_sha256": "114922e355cdfbfcef55440d5292e0e1977be556ef33bb1512fe70904d11717a",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
-      "uri": "repo://docs/governance/ACI-0381-0374-0375-CI-REPAIR.md",
-      "integrity_sha256": "c00d8b1cab458701471c1f09db30505fbd0aec258b55a08f3bc17e314291a972",
+      "uri": "repo://.agents/work-items/evidence/ACI-0382/给Cursor的复核提示词.md",
+      "integrity_sha256": "d59bf26f6a394094654987cf977d2e1171f9362f74d4106c54e771a6c426949b",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     "approval_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0381/owner-authorization.md",
-      "integrity_sha256": "d86c7dbcb62689ceadfd99a217558526eff4dd665e93434186dbe34eaac08dad",
+      "uri": "repo://.agents/work-items/evidence/ACI-0382/owner-authorization.md",
+      "integrity_sha256": "b390d5578361351fd4fe609209d89904b456bb7ddb4b51639bd3b91ec3ceba26",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "1de865c1b401940100af35bdad59e9da65377627fe18279935a1520af75eb022"
+  "integrity_sha256": "b419a80f02a9acf97720f4ff253bbec2602b1e2e98b1b888aa1bebb9b47bdc4e"
 }

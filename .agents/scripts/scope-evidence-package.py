@@ -45,10 +45,16 @@ def validate(package, root=ROOT):
         require(package['controls'] == store.hashes(package['source_sha'], original.controls), 'CONTROL_BYTES')
         materials = {r['sha256']: r for r in package['authority_materials']}
         require(len(materials) == len(package['authority_materials']), 'DUPLICATE_CUSTODY')
+        for retained in inventory['authority_materials']:
+            require(retained['sha256'] in materials, 'ORIGINAL_CUSTODY_GRADE_CHANGED')
+            if retained['origin']['kind'] == 'HOST_CUSTODY_ORIGINAL':
+                require(materials[retained['sha256']]['origin'] == retained['origin'], 'ORIGINAL_CUSTODY_GRADE_CHANGED')
         for entry in materials.values():
             relative = entry['custody_filename']
             require(Path(relative).name == relative and relative.startswith(entry['sha256']), 'CUSTODY_ESCAPE')
             require(sha((root / '.agents/work-items/evidence/ACI-0382/custody' / relative).read_bytes()) == entry['sha256'], 'CUSTODY_BYTES')
+            if entry['origin']['kind'] == 'HOST_CUSTODY_ORIGINAL':
+                require(entry['origin']['remote_original_independence'] == 'UNVERIFIED', 'HOST_CUSTODY_GRADE')
         def read(ref):
             require(ref['integrity_sha256'] in materials, 'UNBOUND_AUTHORITY_REF')
             entry = materials[ref['integrity_sha256']]
@@ -58,6 +64,18 @@ def validate(package, root=ROOT):
             require(ap['acceptance_granted'] is True and ap['acceptance_principal'] == 'project_owner@ai-clinic-os', 'OWNER_ACCEPTANCE')
             require(vr['conclusion'] == 'PASS' and ap['accepted_candidate']['commit_sha'] == candidate == vr['commit_or_tree_ref'], 'EXACT_REVIEW_CANDIDATE')
             require(ap['implementation_principal'] == vr['implementation_principal'] and ap['validation_principal'] == vr['validation_principal'] != vr['implementation_principal'], 'INDEPENDENT_PRINCIPALS')
+        added = package['additional_accepted_records']
+        require(len(added) == 5 and {r['work_item_id'] for r in added} == {'ACI-0376', 'ACI-0377', 'ACI-0378', 'ACI-0379', 'ACI-0381'}, 'ADDITIONAL_ACCEPTED_RECORD_OMISSION')
+        for row in added:
+            ap = read(row['acceptance_ref'])
+            require(ap['work_item_id'] == row['work_item_id'] and ap['acceptance_granted'] is True, 'ADDITIONAL_ACCEPTANCE_BINDING')
+            require(canonical(ap) == ap['integrity_sha256'], 'ADDITIONAL_ACCEPTANCE_SELF_HASH')
+            if row['work_item_id'] == 'ACI-0376':
+                require(ap['record_type'] == 'OWNER_ACTION_SCOPE_ACCEPTANCE' and row['accepted_scope'] == ap['scope'], 'ACTION_SCOPE_EXPANSION')
+            else:
+                require(ap['accepted_candidate']['commit_sha'] == row['candidate_sha'] and row['accepted_scope'] == ap.get('acceptance_scope', ap.get('accepted_scope')), 'ADDITIONAL_CANDIDATE_SCOPE')
+            if row['work_item_id'] == 'ACI-0381':
+                require(row['inclusion'] == 'PARALLEL_CI_REPAIR_ACCEPTED_EVIDENCE_ONLY; no source merge into current line', 'PARALLEL_BRANCH_FALSE_MERGE')
         witnesses = package['supplemental_path_witnesses']
         missing = json.loads(store.at(package['source_sha'], '.agents/work-items/evidence/ACI-0379/scope-repair-package.json'))['cumulative_review_paths']
         require(len(witnesses) == len(missing) == 50 and {w['path'] for w in witnesses} == {w['path'] for w in missing}, 'SUPPLEMENTAL_PATH_OMISSION')

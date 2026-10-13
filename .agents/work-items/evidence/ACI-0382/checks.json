@@ -1,6 +1,6 @@
 {
   "work_item_id": "ACI-0382",
-  "checked_at": "2026-10-13T09:25:30.066299+08:00",
+  "checked_at": "2026-10-13T09:32:25.939257+08:00",
   "source_sha": "92eb05ace588a1a88d65309220b825c88d17654b",
   "business_paths": 937,
   "supplemental_paths": 50,
@@ -9,12 +9,12 @@
   "required_items": 60,
   "authority_materials": 184,
   "evidence_mutation_tests": {
-    "pass": 9,
+    "pass": 12,
     "fail": 0,
     "skip": 0,
     "log_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0382/evidence-mutation-tests.txt",
-      "integrity_sha256": "83e484d876b76eafffb75f8f4468d08bc24bd24cace64992ffb50703545730cf"
+      "integrity_sha256": "1b5097e0daa83c3826fa75074c6188cabbff1a34ccc8ee4cdef3198f714a9b07"
     }
   },
   "requirement_contracts": {
@@ -33,5 +33,31 @@
   "activation_authorized": false,
   "clinical_activation_authorized": false,
   "go_live": "WITHHELD",
-  "integrity_sha256": "90a6ab06473335a89310665db1eac82e0d410371a8f3732b99f48c36f98387d7"
+  "original_scope_contracts": {
+    "pass": 45,
+    "fail": 0,
+    "skip": 0,
+    "kind": "Existing disposable Git/explicit synthetic decision contracts only; not clinical/production integration",
+    "log_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0382/original-scope-contract-tests.txt",
+      "integrity_sha256": "4962aae611237a4ea0e41b0d4bc30a9ac422d91f0ee3e5374eaf4e8c7a93f70f"
+    }
+  },
+  "total_tests": {
+    "pass": 82,
+    "fail": 0,
+    "skip": 0
+  },
+  "governance_checks": {
+    "agent_governance": "PASS",
+    "work_items": "PASS",
+    "handoffs": "PASS tasks=246",
+    "sensitive": "PASS",
+    "ledger": "PASS requirements=31",
+    "scoped_prettier": "PASS",
+    "git_diff_check": "PASS",
+    "schemas_and_self_hashes": "PASS",
+    "accepted_source_and_active_guard_unchanged": "PASS"
+  },
+  "integrity_sha256": "363ebd252a7437cfb0bc958c9cb0b98c6827f4a54fc238787d454ab122075a05"
 }

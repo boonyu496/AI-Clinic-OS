@@ -11,7 +11,7 @@
 - 当前 `App.test.tsx` 相对 0378 盘点的变化单独绑定 AP037901 已接受测试后继，937 路径没有被旧盘点错误覆盖。
 - 184 份 hash-named 原件保管。HOST_CUSTODY_ORIGINAL 的历史来源等级保留，不提升为远端独立原件。VR036202 初探针 FAIL 与修正 PASS 都保留，处置绑定 Cursor VR037801。
 - [AP030501校正草案](../../.agents/work-items/evidence/ACI-0382/AP-030501-correction-draft.json)及[所有者核对单](../../.agents/work-items/evidence/ACI-0382/所有者校正核对单.md)。仅追加，未签署，不覆盖旧 AP/VR。
-- 新静态检查器 `.agents/scripts/scope-evidence-package.py` 和 9 个真实 Git/原件驱动的负例回归。它只验证证据包；`--require-authorized` 必须拒绝未签收包，不被任何发布入口调用。
+- 新静态检查器 `.agents/scripts/scope-evidence-package.py` 和 12 个真实 Git/原件驱动的负例回归。它只验证证据包；`--require-authorized` 必须拒绝未签收包，不被任何发布入口调用。
 
 ## ACI-0305新增查缺
 

@@ -4,6 +4,9 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+import sys
+
+sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('scope_evidence', ROOT / '.agents/scripts/scope-evidence-package.py')
@@ -48,6 +51,18 @@ class ScopeEvidenceTests(unittest.TestCase):
 
     def test_custody_cannot_escape_into_another_directory(self):
         self.rejected(lambda p:p['authority_materials'][0].update({'custody_filename':'../original.json'}), 'CUSTODY_ESCAPE')
+
+    def test_accepted_record_cannot_be_omitted_while_keeping_denominator(self):
+        self.rejected(lambda p:p['additional_accepted_records'].pop(), 'ADDITIONAL_ACCEPTED_RECORD_OMISSION')
+
+    def test_parallel_sha_cannot_be_reported_as_already_merged(self):
+        self.rejected(lambda p:next(r for r in p['additional_accepted_records'] if r['work_item_id']=='ACI-0381').update({'inclusion':'MERGED'}), 'PARALLEL_BRANCH_FALSE_MERGE')
+
+    def test_host_custody_cannot_be_relabelled_independently_verified(self):
+        def mutate(value):
+            entry = next(e for e in value['authority_materials'] if e['origin']['kind']=='HOST_CUSTODY_ORIGINAL')
+            entry['origin']['remote_original_independence'] = 'VERIFIED'
+        self.rejected(mutate, 'ORIGINAL_CUSTODY_GRADE_CHANGED|HOST_CUSTODY_GRADE')
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,102 @@
+FE.FFF..F..F
+======================================================================
+ERROR: test_actual_package_binds_real_git_and_retains_authority_boundary (__main__.ScopeEvidenceTests.test_actual_package_binds_real_git_and_retains_authority_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 23, in test_actual_package_binds_real_git_and_retains_authority_boundary
+    result = module.validate(PACKAGE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.py", line 49, in validate
+    require(retained['sha256'] in materials and materials[retained['sha256']]['origin'] == retained['origin'], 'ORIGINAL_CUSTODY_GRADE_CHANGED')
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.py", line 24, in require
+    raise ValueError(code)
+ValueError: ORIGINAL_CUSTODY_GRADE_CHANGED
+
+======================================================================
+FAIL: test_accepted_record_cannot_be_omitted_while_keeping_denominator (__main__.ScopeEvidenceTests.test_accepted_record_cannot_be_omitted_while_keeping_denominator)
+----------------------------------------------------------------------
+ValueError: ORIGINAL_CUSTODY_GRADE_CHANGED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 53, in test_accepted_record_cannot_be_omitted_while_keeping_denominator
+    self.rejected(lambda p:p['additional_accepted_records'].pop(), 'ADDITIONAL_ACCEPTED_RECORD_OMISSION')
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 19, in rejected
+    with self.assertRaisesRegex(ValueError, error):
+AssertionError: "ADDITIONAL_ACCEPTED_RECORD_OMISSION" does not match "ORIGINAL_CUSTODY_GRADE_CHANGED"
+
+======================================================================
+FAIL: test_byte_mapping_cannot_claim_new_acceptance (__main__.ScopeEvidenceTests.test_byte_mapping_cannot_claim_new_acceptance)
+----------------------------------------------------------------------
+ValueError: ORIGINAL_CUSTODY_GRADE_CHANGED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 44, in test_byte_mapping_cannot_claim_new_acceptance
+    self.rejected(lambda p:p['supplemental_path_witnesses'][0].update({'supplemental_status':'ACCEPTED'}), 'WITNESS_CANNOT_SELF_ACCEPT')
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 19, in rejected
+    with self.assertRaisesRegex(ValueError, error):
+AssertionError: "WITNESS_CANNOT_SELF_ACCEPT" does not match "ORIGINAL_CUSTODY_GRADE_CHANGED"
+
+======================================================================
+FAIL: test_custody_cannot_escape_into_another_directory (__main__.ScopeEvidenceTests.test_custody_cannot_escape_into_another_directory)
+----------------------------------------------------------------------
+ValueError: ORIGINAL_CUSTODY_GRADE_CHANGED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 50, in test_custody_cannot_escape_into_another_directory
+    self.rejected(lambda p:p['authority_materials'][0].update({'custody_filename':'../original.json'}), 'CUSTODY_ESCAPE')
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 19, in rejected
+    with self.assertRaisesRegex(ValueError, error):
+AssertionError: "CUSTODY_ESCAPE" does not match "ORIGINAL_CUSTODY_GRADE_CHANGED"
+
+======================================================================
+FAIL: test_hash_of_a_different_accepted_tree_is_not_a_path_witness (__main__.ScopeEvidenceTests.test_hash_of_a_different_accepted_tree_is_not_a_path_witness)
+----------------------------------------------------------------------
+ValueError: ORIGINAL_CUSTODY_GRADE_CHANGED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 41, in test_hash_of_a_different_accepted_tree_is_not_a_path_witness
+    self.rejected(lambda p:p['supplemental_path_witnesses'][0].update({'accepted_candidate':'3879847cc0545f626b802b8841f406da545f1d23'}), 'EXACT_REVIEW_CANDIDATE')
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 19, in rejected
+    with self.assertRaisesRegex(ValueError, error):
+AssertionError: "EXACT_REVIEW_CANDIDATE" does not match "ORIGINAL_CUSTODY_GRADE_CHANGED"
+
+======================================================================
+FAIL: test_parallel_sha_cannot_be_reported_as_already_merged (__main__.ScopeEvidenceTests.test_parallel_sha_cannot_be_reported_as_already_merged)
+----------------------------------------------------------------------
+ValueError: ORIGINAL_CUSTODY_GRADE_CHANGED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 56, in test_parallel_sha_cannot_be_reported_as_already_merged
+    self.rejected(lambda p:next(r for r in p['additional_accepted_records'] if r['work_item_id']=='ACI-0381').update({'inclusion':'MERGED'}), 'PARALLEL_BRANCH_FALSE_MERGE')
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 19, in rejected
+    with self.assertRaisesRegex(ValueError, error):
+AssertionError: "PARALLEL_BRANCH_FALSE_MERGE" does not match "ORIGINAL_CUSTODY_GRADE_CHANGED"
+
+======================================================================
+FAIL: test_supplemental_path_cannot_be_omitted (__main__.ScopeEvidenceTests.test_supplemental_path_cannot_be_omitted)
+----------------------------------------------------------------------
+ValueError: ORIGINAL_CUSTODY_GRADE_CHANGED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 38, in test_supplemental_path_cannot_be_omitted
+    self.rejected(lambda p:p['supplemental_path_witnesses'].pop(), 'SUPPLEMENTAL_PATH_OMISSION')
+  File "C:\Users\陈雨\.codex\worktrees\aci0382-scope-evidence\Clinic Management System\.agents\scripts\scope-evidence-package.test.py", line 19, in rejected
+    with self.assertRaisesRegex(ValueError, error):
+AssertionError: "SUPPLEMENTAL_PATH_OMISSION" does not match "ORIGINAL_CUSTODY_GRADE_CHANGED"
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.247s
+
+FAILED (failures=6, errors=1)

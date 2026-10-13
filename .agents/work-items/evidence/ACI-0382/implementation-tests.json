@@ -5,7 +5,7 @@
   "claim": "SOURCE_EVIDENCE_PREPARATION_SELF_TESTED_ONLY",
   "checks_ref": {
     "uri": "repo://.agents/work-items/evidence/ACI-0382/checks.json",
-    "integrity_sha256": "5dca5cf6fe8d6284c3d5f60061f28576d89cc1e695ae252e99391d2ed53c88a0"
+    "integrity_sha256": "114922e355cdfbfcef55440d5292e0e1977be556ef33bb1512fe70904d11717a"
   },
   "production_business_changes": 0,
   "not_run": [
@@ -16,5 +16,5 @@
   "reason": "Only governed source evidence and offline checker additions; old failures and real-boundary unverified conditions preserved",
   "independent_acceptance": false,
   "go_live": "WITHHELD",
-  "integrity_sha256": "d955ad74c3c39f14e66354f90dc4f0e0a726523ff8e6d94af0f1c0850961944a"
+  "integrity_sha256": "ce4612e99e98382bd605480e4b16b3055827c937db17d60865e6d1db51dfcd40"
 }

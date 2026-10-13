@@ -22287,3 +22287,5 @@ W02/W24实施后继Parent92eb05ace588a1a88d65309220b825c88d17654b，50补充映�
 新增发现AP030501与VR030504均占位自hash、AP/候选WI实施主体antigravity而VR记codex；VR原件d087与Git副本00ee仅CRLF/LF差异，raw保管和HOST等级保留。新校正草案未签；须非实施者原始证据补审再owner。表为注册表准备，不是活动v2registry；旧selector/registry/guard全部不动。API/迁移/租户权限审计/Medplum临床ERP经营/医师确认均无变化，无患者Provider/云写入、merge/deploy或临床激活，GO_LIVE_WITHHELD。
 
 下一：其他AI按给Cursor复核提示词绑定本项candidate.json新exact独立核证（无需重做373/九refs/379/381原切片）；通过后owner适用接受与校正，新正式registry自身复核签收后才可受控激活/实际Release。实施者不终验。建议karpathy-guidelines。
+
+- 2026-10-13T09:32:25.939257+08:00 codex@host ACI0382最新验证：追加3负例后12证据/25需求/45原scope共82 PASS/0skip；初生成/格式/schema/交接/扩展checker失败及修正raw保留，未弱化旧断言。治理/schema/self/raw/格式/敏感通过，原Release和无授权激活拒绝。最终状态AWAITING_VALIDATION。

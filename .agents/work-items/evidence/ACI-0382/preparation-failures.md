@@ -9,3 +9,7 @@
 新REQ-W02登记初次把ledger误当controlled envelope添加自hash且加入wildcard，原schema拒绝，引起25合同中的17失败。已移除不允许字段/wildcard，保留原schema/断言，仅按既有合同登记两个新checker的精确路径；初FAIL raw保留。
 
 交接初检因模板字段写为“更新时间”而缺固定“最后更新”拒绝；已仅修正本项新交接字段，原checker/旧交接保持。
+
+扩展保管等级负例初版对同hash的GIT来源commit/path也要求完全相同，合法Git原件保管位置变化被过度拒绝。修正为原hash必须齐全，HOST等级/来源声明保持，GIT原件允许同hash的真实Git位置；12原负例断言保持，初FAIL和前9成功日志均保留。
+
+封存阶段范围校验因本次Python导入自动生成的pyc缓存拒绝，但随后提交命令继续执行，导致第一笔55e1aeb9提交的是此前已暂存版本。该提交保留，不amend/reset；清理仅本次生成的具体cache文件，测试入口禁止写bytecode，另作追加提交收纳最终12测试/45合同/当前主体refs及raw日志，再核最终候选字节。该失误没有改业务/旧AP/VR/guard或活动registry。
