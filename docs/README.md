@@ -309,3 +309,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0388正式scope与控制版本兼容](./governance/ACI-0388-FORMAL-SCOPE-COMPATIBILITY.md)：DRAFT / AWAITING_VALIDATION；AP038701签收、216自测，新v3实际源937/66核对通过；隔离selector null、388独立/owner与actualRelease/临床保持门禁。
+
+
+- [ACI-0389已接受正式scope本地metadata接线](./governance/ACI-0389-FORMAL-SCOPE-METADATA-ACTIVATION.md)：DRAFT / AWAITING_VALIDATION；AP038801签收388全51兼容软件与本地selector，真实source scope66/937PASS，新metadata待独立；实际Release/临床保持门禁。

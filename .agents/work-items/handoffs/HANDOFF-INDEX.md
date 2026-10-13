@@ -453,3 +453,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0387：AP038701接受原806f/VR038701接线范围。
 - [ACI-0388](ACI-0388.md)：AWAITING_VALIDATION，formal/controller兼容及隔离nullselector，216合同自测、实际source937/66通过但激活/Release拒绝。
+
+
+- ACI-0388：AP038801接受d6a2/VR038801全51软件与本地scope范围。
+- [ACI-0389](ACI-0389.md)：AWAITING_VALIDATION；真实AP metadata接线、实际local source-only66/937PASS，actualRelease拒绝。

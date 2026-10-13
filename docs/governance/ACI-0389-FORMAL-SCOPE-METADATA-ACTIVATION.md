@@ -1,0 +1,17 @@
+# ACI-0389 已接受正式scope本地metadata接线
+
+状态：DRAFT / IMPLEMENTED / LOCAL_SOURCE_SCOPE_TESTED / AWAITING_VALIDATION。W02/W24，codex@host实施，cursor@host独立复核后再交owner。GO_LIVE_WITHHELD。
+
+AP038801按owner本轮“ACI-0388复核通过，请签收，继续执行下一项任务”签收Cursor VR038801覆盖的最终d6a2adc7a088684889864f96155a11cc744a85bb，全51累计路径；actual parent f7111f76dc9176cb8008ecdbab4262c3e1009686、review_base 5e5b594153af30a9d1e5b20501b65ff22742401b、tree fac935e2cdcfe86682252d325b2e517f6802ae97。原VR范围外FAIL逐字保留，真实Release/临床门禁另行满足。
+
+本项复用已接受388软件，不改代码/CI/infra/schema/业务/API/迁移或依赖。在隔离aci0389的schema3 selector只补activation_acceptance_ref真实AP038801 raw引用；scope_work_item_id仍为ACI0388，其余六项原声明与原selector相等。不是新registry，不将389偷偷加进原66必交。937业务、全部控制与184 custody由真实Git source检查同bytes，历史AP/VR/冻结tag/失败保持。
+
+初始受控接线source 1da8b49c050c2885ecdc6e46a884bb5f0b20fb01 已实际执行acceptedScope、source preflight、formal contract和check-release-gate。acceptedScope全66及937实际业务通过，四个基于真实source的内存变体（缺AP、错误APraw、错AP路径、registry raw漂移）均拒绝，没有伪造owner。原入口日志activation/controller_review=SEPARATE_GATE是既有CLI标签，实际proof已由真实AP核证，不为改变文案修改已接受代码。正式入口contract通过，--preflight仍exit1且release_authorized=false；剩余实际Release签名/临床等blockers见原始日志。check-release-gate是LOCAL_SOURCE_ONLY/no_deploy，不是生产许可。
+
+最后交付candidate.json固定final source/tree/review_base和全部增量路径；postcommit核final门禁。该源与上述初始接线source均不得混称，389独立复核覆盖从62c7f8be1f0983e5e7583819703ed0b863225db3开始的完整metadata增量。治理、严格schema/self/raw、交接/需求范围和25需求合同见verification。本项控制及业务未改，216原合同已有VR038801独立证据，不重复旧临床套件、Linux/POSIX、PGFHIRERP、远端CI或全verify/build。
+
+共享D盘只同步389元数据/388签收和REQ-W02本项增量，4772项其他脏资产按开工hash核保全；共享selector开工缺失，继续缺失，源码不覆盖、HEAD35428保持，旧账本17FAIL不当成合格发布源。本地激活只描述此隔离source，没有运行环境/网站/患者写入。
+
+Medplum/FHIR临床、ERPNext经营和Knowledge知识归属、GLOBAL/GLOBAL治理、tenant权限/审计/医师确认不变。45旧未接受记录、W04实际同版FHIR/用途/本人资格、W12实际产品原件许可/临床纳入及W06依赖保持，不能拿最新软件签收关闭旧工单。
+
+下一位按review-request与candidate独立复核新metadata及真实AP绑定。复核通过由owner签收本项。随后按V1旧记录/实际退出证据逐项闭环，优先处理已有材料对应的W04/W12依赖；不再重复scope/registry准备或旧功能开发。实际构建/发布必须另有明确批准及发布/临床/配置/规则/恢复门禁。

@@ -22333,3 +22333,10 @@ AP038601只签原b513/VR038601V1观察48source；原FAIL/45旧记录与整V1退�
 AP038701签原806f/VR38754source，只接线范围；原FAIL/45旧记录/真实V1退出保持，0305已有owner校正不再重问。388复用formal937/184custody/50见证与61原义务、383-387实际控制增量，新增v3selector仅隔离activation=null，共66义务；原v1/v2检查保留。actualsource-only937/66 PASS且control_review separate，实际acceptedScope/formalentry/check-release-gate仍缺388激活接受拒绝，无actualRelease。previewf711仅为测试committedsource的本地步骤，最终source另绑candidate。216测试/0fail/0skip、realLinux/root39、schema/self/raw/治理/范围见checks/verification；初missingAP27/1稳定拒绝修复后28重跑，未删skip。rootPATH无node setup失败后用既有Node24，WindowsNode22/无remoteCI差异保留，没安装或启停Docker/Clinic。
 
 本项改动仅治理compatibility/隔离候选selector/CI新test与metadata；无业务/API/迁移/依赖/患者Provider/云端/priv平台写入，Medplum临床ERP经营、GLOBAL/GLOBAL治理、权限审计/医师确认不变。未业务临床套件/PGFHIRERP/设备/fullverify/build/merge/deploy。下一Cursor finalexact复核新388源码及原门禁保全，PASS交owner适用软件/本地scope-selector接受；再metadata补专用APref，接受code不变，实际release/clinical另门禁。不要重造registry/V1表/旧功能；GO_LIVE_WITHHELD，karpathy-guidelines。
+
+
+## codex@host | 2026-10-13T17:29:28.377400+08:00 ACI0388签收 / ACI0389真实AP metadata接线
+
+按owner本轮授权AP038801签收Cursor VR038801最终d6a2/parentf711/review_base5e5b/treefac全51，原FAIL不改，仅兼容软件和本地selector。389只在隔离aci0389填真实AP引用，其余原selector六项保持；code/CI/infra/schema/937业务/184custody全bytes保持。initial source 1da8b49c050c2885ecdc6e46a884bb5f0b20fb01实际acceptedScope66与source-preflight/contract/check-release-gate本地PASS，four真实source selector非法变体拒绝；formal --preflight仍exit1/releasefalse。final exact见candidate/postcommit，新metadata待独立，不自终验。原216已由Cursor388独立跑过，无代码变动不重复全量。
+
+共享仅metadata/签收/REQ-W02增量，4772其他脏资产及HEAD35428保护；共享selector缺失保持缺失，不用于发布。Medplum临床/ERP经营/Knowledge知识、GLOBAL/GLOBAL治理、tenant权限审计/医生确认不变，无患者Provider/云端/priv平台写入、API迁移依赖或build/push/merge/deploy/临床启用。45旧记录与V1真实退出、W04/W12→W06依赖仍须逐项通过。下一Cursor按389review-request/candidate复核metadata实际APref与旧门禁；PASS后owner签收，再按现有材料逐真实工单闭环，不重造registry/V1表/旧功能。GO_LIVE_WITHHELD；karpathy-guidelines。

@@ -1,0 +1,25 @@
+{
+  "work_item_id": "ACI-0389",
+  "checked_at": "2026-10-13T17:29:28.377400+08:00",
+  "implementation_principal": "codex@host",
+  "claim": "LOCAL_SOURCE_SCOPE_METADATA_SELF_VERIFIED_NOT_RELEASE",
+  "initial_committed_source": "1da8b49c050c2885ecdc6e46a884bb5f0b20fb01",
+  "probes_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0389/initial-probes.json",
+    "integrity_sha256": "1fffb2923449d34bf41c10a9317a2d2f32d34f691c970b3a14d80540822b8510"
+  },
+  "actual_scope_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0389/initial-actual-scope.json",
+    "integrity_sha256": "59113e03288691d2c51632c642dac9ca12646090b7df284aacbcd3202badc1c2"
+  },
+  "business_paths": 937,
+  "custody_files": 184,
+  "required_items": 66,
+  "source_controls": "EXACT_ACCEPTED_D6A2_BYTES",
+  "selector_change": "activation_acceptance_ref ONLY",
+  "real_owner_ap": "AP-038801",
+  "negative_checks": 4,
+  "actual_release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "11e2f7ac8c3d0ff06aca2c8cfcc23f0b4a72d124c6d65d066257118b11d58e70"
+}

@@ -1,0 +1,64 @@
+{
+  "work_item_id": "ACI-0389",
+  "source": "1da8b49c050c2885ecdc6e46a884bb5f0b20fb01",
+  "phase": "initial",
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/accepted-scope-successor-check.mjs"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0389/initial-source-preflight.txt",
+        "integrity_sha256": "d511969d3c14032fe786b495b73950bebbc4b7cdc58827917e4e7d17151d000b"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/formal-release-entry.mjs",
+        "--validate-contract"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0389/initial-formal-contract.txt",
+        "integrity_sha256": "52da9af30757416ddc1edbec11184190454f3d2a3f36d6dbf2a77c4b52e9e657"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/formal-release-entry.mjs",
+        "--preflight"
+      ],
+      "exit_code": 1,
+      "expected": 1,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0389/initial-formal-preflight.txt",
+        "integrity_sha256": "6fdb4376ac3367f1457c571b860fa388af1220642c28f1437698d0a4f5be9daf"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-release-gate.mjs"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0389/initial-release-gate.txt",
+        "integrity_sha256": "c0acfa7b51f8876e309a32ba28d6bdba5986c994576f33452c34deb6686c9ec4"
+      }
+    }
+  ],
+  "actual_scope_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0389/initial-actual-scope.json",
+    "integrity_sha256": "59113e03288691d2c51632c642dac9ca12646090b7df284aacbcd3202badc1c2"
+  },
+  "release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "d2789037b060863b1fe459b3a263884266e9d5f0e31455f2e9015bafeae65505"
+}

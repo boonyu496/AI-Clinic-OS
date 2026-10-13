@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0389",
   "title": "已接受正式scope本地metadata激活与实际门禁",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,5 +62,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0389/owner-authorization.md",
     "integrity_sha256": "92e13922493fdf43c9361618a23c6947da1b96e20e08b7bb7c17093f3b6c13dc"
   },
-  "integrity_sha256": "2a459b498bbfa85eda29fb7d95494840f45a4d3c706f3b7927735e56435c0f6d"
+  "integrity_sha256": "d3f81067cb16013ad3dc8005259f1cb99d2c9890d159e2c8bf1469ddbb3d5fb1",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0389.json",
+    "integrity_sha256": "3b28291cff2905072e09c390fc859f8640149d5ce7552eceee66fb2905e5e1fe"
+  }
 }
