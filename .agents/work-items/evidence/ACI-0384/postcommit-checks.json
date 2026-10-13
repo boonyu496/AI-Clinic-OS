@@ -1,0 +1,8 @@
+{
+  "candidate": "8653d0e3bb028aa212f83115f0bdc0c6eb81b737",
+  "tree": "bd7e7b8625f35e9cbb3eb28b53423e135216ec9e",
+  "raw_bound_paths": 36,
+  "old_business_guard_selector_unchanged": true,
+  "requirement_gate": "PASS requirements=31 changed_paths=36",
+  "metadata_followup_only": true
+}
