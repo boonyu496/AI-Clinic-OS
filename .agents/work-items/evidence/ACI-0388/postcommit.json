@@ -1,0 +1,48 @@
+{
+  "work_item_id": "ACI-0388",
+  "candidate_sha": "d6a2adc7a088684889864f96155a11cc744a85bb",
+  "tree_sha": "fac935e2cdcfe86682252d325b2e517f6802ae97",
+  "source_raw_bindings": 51,
+  "commands": {
+    "scope": {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs",
+        "--base",
+        "5e5b594153af30a9d1e5b20501b65ff22742401b"
+      ],
+      "exit_code": 0,
+      "stdout": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=51\n",
+      "stderr": ""
+    },
+    "source_preflight": {
+      "command": [
+        "node",
+        ".agents/scripts/accepted-scope-successor-check.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "ACCEPTED_SCOPE_PREFLIGHT=PASS source_paths=937 required_items=66 activation=SEPARATE_GATE no_build=true no_deploy=true controller_review=SEPARATE_GATE pending_control_paths=8\n",
+      "stderr": ""
+    },
+    "entry_preflight": {
+      "command": [
+        "node",
+        ".agents/scripts/formal-release-entry.mjs",
+        "--preflight"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "FORMAL_RELEASE_ENTRY=FAIL FORMAL_RELEASE_BLOCKED FORMAL_SCOPE_AWAITING_ACTIVATION_ACCEPTANCE\n"
+    }
+  },
+  "contracts": {
+    "pass": 216,
+    "fail": 0,
+    "skip": 0
+  },
+  "selector_activation_ref": null,
+  "evidence_successor_note": "Only source pin/postcommit and handoff append follow final code candidate; no source code/selector/doc/ledger changes",
+  "independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "3561a05a620b406fed51ad3d5da4578929285b27220597f965a4e5f0a91f920e"
+}

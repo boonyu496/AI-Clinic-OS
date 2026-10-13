@@ -1,0 +1,222 @@
+{
+  "work_item_id": "ACI-0388",
+  "candidate_sha": "d6a2adc7a088684889864f96155a11cc744a85bb",
+  "parent_sha": "f7111f76dc9176cb8008ecdbab4262c3e1009686",
+  "review_base_sha": "5e5b594153af30a9d1e5b20501b65ff22742401b",
+  "tree_sha": "fac935e2cdcfe86682252d325b2e517f6802ae97",
+  "worktree": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0388\\Clinic Management System",
+  "branch": "codex/aci0388-formal-scope-compatibility",
+  "changed_paths": 51,
+  "business_paths": 0,
+  "path_bindings": [
+    {
+      "path": ".agents/scripts/accepted-scope-successor-check.mjs",
+      "raw_sha256": "35127a478a9f49784af98d01e6c82f2ba54330f6df3a8ae5daade3b1c7ccc67e"
+    },
+    {
+      "path": ".agents/scripts/accepted-scope-successor.mjs",
+      "raw_sha256": "1b40fee7eea284881c3dc8983c1088430ef5f293381364a70c1d8a60fff2f5a7"
+    },
+    {
+      "path": ".agents/scripts/formal-release-entry.mjs",
+      "raw_sha256": "2deae6de8b13bad75f423b521ac299e0a89938a6ec54eaec5c320e1e012624d2"
+    },
+    {
+      "path": ".agents/scripts/formal-release-entry.test.mjs",
+      "raw_sha256": "10606129014f8079b2795153eb81ae9a85a40956fbee8e96b33fa96d3b233720"
+    },
+    {
+      "path": ".agents/scripts/formal-scope-compatibility.mjs",
+      "raw_sha256": "19556ac102304f9a528ae7fb581b650ec64dd4eb5b47f1b1cfbe6f6b3924473d"
+    },
+    {
+      "path": ".agents/scripts/formal-scope-compatibility.test.mjs",
+      "raw_sha256": "7f5e2ca85b9e741e663dbf18846ba9086a36fecaada0ae5bbfa3e58d9be7592e"
+    },
+    {
+      "path": ".agents/scripts/release-gate.mjs",
+      "raw_sha256": "aa1ee4352d115584e521fdf6129d76922823153b3c4f33143f00881feca36789"
+    },
+    {
+      "path": ".agents/work-items/ACI-0387.json",
+      "raw_sha256": "fe89c179791234145584749e978287e5cdef69505ff23a64c0335e25777b1e2d"
+    },
+    {
+      "path": ".agents/work-items/ACI-0388.json",
+      "raw_sha256": "92fffdc2791199b1ed2bd1a01354a318033325a4f733a25f62e8b704813164d5"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0388.json",
+      "raw_sha256": "db6df394e11d95cd2aa7757bc75ed9a22c061566c939e78f552df475ef76c17b"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0387-owner-final-acceptance.json",
+      "raw_sha256": "f5887e4d3c3fe15a521fa3b6448433ff8c8ed3df380b94fec9024b84eb286725"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0387-VR-038701/conclusion.md",
+      "raw_sha256": "ed656faec5915879a098f95d08773788ba9a28a708b83f8be7c80179fa97c3db"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0387-accepted-freeze.json",
+      "raw_sha256": "97c989a9529557b2db8868abf8475ef35dbc070f3163986d6f654d3395c6aa64"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/acceptance-checks.json",
+      "raw_sha256": "c9f763d0a645ea7c97c5f1087d27ef01a56f36a44655742f1ad3483620553270"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/accepted-release-block.txt",
+      "raw_sha256": "1591d1aaf2048f23e02202f74bcab1a4aaad1bf4042d36bcb929b0ef1d90303a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/checks.json",
+      "raw_sha256": "7d76d70bf494531384d4d631159be442ba4c531ad75e85e8c3b6351f7b3ec5d5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/compatibility-tests.txt",
+      "raw_sha256": "6acec9bc4ea91d7b867fbf9eb701ab5cd202039caea202febeb7cc2ee10c54b9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/entry-contract.txt",
+      "raw_sha256": "ffe4af9089c10f3b3d90e70b548b5e93858ef7771e72b64cec0738f5138f3ebe"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/entry-preflight.txt",
+      "raw_sha256": "a72dfa26a54c2edba6b101ea17806903ca26c1aeb933fae058c6ec2c480390d9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/execution-context.json",
+      "raw_sha256": "8de22b8a024d454052c3b8ab219379e7ec67c65e9d90bd026ccbd90fdf8f8399"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/execution-results.json",
+      "raw_sha256": "c425f4389c6155308b85c4b2147bb321bb2cabaec385d0f9333d7e22da23e1fa"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/implementation-tests.json",
+      "raw_sha256": "9c839349f03c484101db313013f139cf6ec519cd70fad75e774b4a8e79a4a976"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/original-active-selector.json",
+      "raw_sha256": "a8f68d1869244ceb55181c420d2906ba1de614a68a94c6229d2d72be8c784e4b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/original-work-item-0387-shared.json",
+      "raw_sha256": "21c47b220d63cb96bc3c397af6d779aa6c81dcffbbd659569c3b1717de3d50b3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/owner-authorization.md",
+      "raw_sha256": "ffb17de97866222134e641500d0a6a21d21aae45fb8758ae26ff8a05080bf3fa"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/posix-custody.txt",
+      "raw_sha256": "789c35365f8e04c4f0f6702ad5822b0f56ac8f16b9be07463c65e09a62dfa26b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/review-request.md",
+      "raw_sha256": "89f7f9ed46146bfc25af855dcd8730456892a16d1255f95ee4c54414ef1cdcc7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/source-preflight.txt",
+      "raw_sha256": "d511969d3c14032fe786b495b73950bebbc4b7cdc58827917e4e7d17151d000b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/tool-execution-observations.json",
+      "raw_sha256": "aed8a1330b1ba8ae11b1040fc92f12319083b0b7179a87e2745ac564b6bafe02"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification-0.txt",
+      "raw_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification-1.txt",
+      "raw_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification-2.txt",
+      "raw_sha256": "6641ff2d33e2637a5c7dab5e13e946a3e7a35f2c9fe7e0b773b5110638948bb8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification-3.txt",
+      "raw_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification-4.txt",
+      "raw_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification-5.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification-6.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification-7.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0388/verification.json",
+      "raw_sha256": "e8422ee4c3a7e2eb632d6fdf119cb33bfdc6c37a7296b184679963760874e2c6"
+    },
+    {
+      "path": ".agents/work-items/evidence/accepted-scope-active.json",
+      "raw_sha256": "3d8535126006ea86450de45a2274861ef85c8538b3a6b27b5c3b51e0259e29ec"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0387.md",
+      "raw_sha256": "1ab83e7e40a4148ca0c24bbf5814186c7318561a6a5f74540440ebf4b47fd4b9"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0388.md",
+      "raw_sha256": "9e88945b8a3b96e708d85df766ed11626eec738d6e73b08038f7eb077855fefd"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_sha256": "3d03676f95bcea75f0d36a8df30ddc5b56a5723bd2bc98621d94d5b881fffdf2"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0388.json",
+      "raw_sha256": "622a5f897ae6e9aa92c09c3505c3179981157335533d9f06aa60a4f21ff20fde"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0387-VR-038701.json",
+      "raw_sha256": "e8d0224c775980b40033761b859ba133876ac86e95ac24885953140eeefe2597"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0387-VR-038701.md",
+      "raw_sha256": "64bdad1bfd3b012aa7c8b95910f27e6e0d62845c910cae9851fb8f0231bc1c92"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_sha256": "7329f5d75f36ac4ce31b1e4d5fe9c3f54be6fff8eefb74db73ed1018c68231b8"
+    },
+    {
+      "path": ".github/workflows/immutable-release.yml",
+      "raw_sha256": "1fc077c29cff65d72474795ba667ac87078e483cc4a0def52c3fcc29d5eb38a0"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "raw_sha256": "d22f45178c7c8a2748c9aea13f9ebf393fd5a07370dc5d4b473e64860f76fbbe"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_sha256": "8f353f56a35ff12d09ba14fd656c941c0bdc8afa4d579c2ac4ed3e4767690023"
+    },
+    {
+      "path": "docs/governance/ACI-0388-FORMAL-SCOPE-COMPATIBILITY.md",
+      "raw_sha256": "6f28caf90eab7b629160b307d56da4ab45da07b6a397e4835dc613a7e42d77c3"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw_sha256": "07e3c6751b53f93755e5ac75ff45867f11db3ef8e094cf8e1b601be480e6a880"
+    }
+  ],
+  "preview_note": "Parent f711 is unaccepted local testing preview. Review all cumulative51 from original 5e5b; do not review only final metadata delta.",
+  "own_independent_review": "AWAITING",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "51973f48561818191dbf0bde28e6637522c3753e8bc2a3bb14665898d0be8d86"
+}
