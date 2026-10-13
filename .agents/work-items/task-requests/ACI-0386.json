@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0386",
+  "correlation_id": "b8c7f079-a665-44b9-af46-6e00c1ae7a31",
+  "causation_id": "be559c2f-47f6-455c-8a87-fe5c87cf52a9",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0386/owner-authorization.md",
+        "integrity_sha256": "45afe66e3d8badf3fdcfc0b07ac456e1b8db80dedd783b9fcf4014a29551b4da",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "1e708e521247ae42473ac732c342f8f78e832e019b612242bcc73324d4804c4b"
+    }
+  },
+  "message_id": "eb819181-61e6-400d-bc38-7e047fda9246",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/owner-authorization.md",
+      "integrity_sha256": "45afe66e3d8badf3fdcfc0b07ac456e1b8db80dedd783b9fcf4014a29551b4da",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0386-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0386-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W00/W24：按所有者新要求冻结V1全30卡/55发现/57scope/8批次与全部现存工单，核真实已有代码与接受切片，划分复用、缺项及须真实验证的边界；原ACI0305范围与责任增量取证交独立核证。",
+  "non_goals": [
+    "不重复旧软件实现/937路径registry准备/旧CI或临床回归",
+    "不改原卡范围/旧AP-VR-tag-FAIL/业务/selector/guard或临床政策",
+    "不将代码存在/状态标签/测试或本文档当整卡或上线PASS，不代签0305",
+    "不省略任何工单；原失败须关联有证据的接受后继或明确保持未闭环"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0386.json",
+    ".agents/work-items/task-requests/ACI-0386.json",
+    ".agents/work-items/agent-outputs/ACI-0386.json",
+    ".agents/work-items/handoffs/ACI-0386.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0386/*",
+    ".agents/work-items/ACI-0385.json",
+    ".agents/work-items/handoffs/ACI-0385.md",
+    ".agents/work-items/approvals/ACI-0385-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0385-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0385-VR-038501.json",
+    ".agents/work-items/validation-reports/ACI-0385-VR-038501.md",
+    ".agents/work-items/evidence/ACI-0385-VR-038501/*",
+    "docs/governance/ACI-0386-V1-REUSE-AND-CLOSURE-BOUNDARY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不重复旧软件实现/937路径registry准备/旧CI或临床回归",
+    "不改原卡范围/旧AP-VR-tag-FAIL/业务/selector/guard或临床政策",
+    "不将代码存在/状态标签/测试或本文档当整卡或上线PASS，不代签0305",
+    "不省略任何工单；原失败须关联有证据的接受后继或明确保持未闭环"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/owner-authorization.md",
+      "integrity_sha256": "45afe66e3d8badf3fdcfc0b07ac456e1b8db80dedd783b9fcf4014a29551b4da",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "全30卡/55发现/57scope/8批次不遗漏；源码复用点绑定实际Git blob和现存测试而非凭功能名",
+    "全部现存工单按原bytes冻结，状态/selfhash/VR/AP缺口列具体路径和最小处理；不凭标签全通过",
+    "0305累积业务实施与R4文档返修分别按原commit/WorkItem/报告取证，争议留给非实施者",
+    "既有接受版本保全、必交与真实上线门禁保持，metadata候选严格schema/raw/治理/交接/范围检查通过"
+  ],
+  "acceptance_criteria": [
+    "全30卡/55发现/57scope/8批次不遗漏；源码复用点绑定实际Git blob和现存测试而非凭功能名",
+    "全部现存工单按原bytes冻结，状态/selfhash/VR/AP缺口列具体路径和最小处理；不凭标签全通过",
+    "0305累积业务实施与R4文档返修分别按原commit/WorkItem/报告取证，争议留给非实施者",
+    "既有接受版本保全、必交与真实上线门禁保持，metadata候选严格schema/raw/治理/交接/范围检查通过"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "1e4bf9ba382cd70116b45b3a62e0edd495817c640c466bcd9c83d6cf383b2b3d"
+}

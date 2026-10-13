@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030504",
+  "work_item_id": "ACI-0305",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "5241d38daf69911cfe85b287cb1ff542851daf74",
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse HEAD^",
+    "git diff --name-only 192b209dfd6917a3b2e0471c3a758bd34539666a..5241d38daf69911cfe85b287cb1ff542851daf74",
+    "git diff --check 192b209dfd6917a3b2e0471c3a758bd34539666a..5241d38daf69911cfe85b287cb1ff542851daf74",
+    "corepack pnpm exec prettier --check docs/governance/LIVE-DOCTOR-WALKTHROUGH-TOOTHACHE-REPORT-2026-10-05.md",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm validate:agent-governance",
+    "code test/typecheck results from unchanged 192b209dfd6917a3b2e0471c3a758bd34539666a tree"
+  ],
+  "results": [
+    {
+      "command": "Candidate exact SHA, Parent SHA, clean detached checkout, single-file manifest, and diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.md",
+        "integrity_sha256": "0a493e1b3deae36ada5d4451b0043c90a43d2d78ed66f9c72d8e19509d2c69b9"
+      }
+    },
+    {
+      "command": "walkthrough evidence wording, implementer attribution, and integration-grade downgrade review",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.md",
+        "integrity_sha256": "0a493e1b3deae36ada5d4451b0043c90a43d2d78ed66f9c72d8e19509d2c69b9"
+      }
+    },
+    {
+      "command": "target-document Prettier, git diff --check, and work-item/handoff/agent-governance checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.md",
+        "integrity_sha256": "0a493e1b3deae36ada5d4451b0043c90a43d2d78ed66f9c72d8e19509d2c69b9"
+      }
+    },
+    {
+      "command": "code tests/typechecks on the exact document-only Candidate SHA",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.md",
+        "integrity_sha256": "0a493e1b3deae36ada5d4451b0043c90a43d2d78ed66f9c72d8e19509d2c69b9"
+      }
+    },
+    {
+      "command": "independent live Medplum/ERPNext/audit readback and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.md",
+        "integrity_sha256": "0a493e1b3deae36ada5d4451b0043c90a43d2d78ed66f9c72d8e19509d2c69b9"
+      }
+    }
+  ],
+  "coverage": [
+    "VR-030503-F01 evidence-grade issue re-reviewed on the exact documentation candidate.",
+    "All described patient, encounter, billing, stock, and audit readbacks are explicitly attributed to the implementer and not independently verified.",
+    "ASR fallback and unimplemented acupuncture Procedure write path remain explicit; no E2E or integration pass is claimed.",
+    "The candidate changes only the walkthrough report; code tests previously passed independently on unchanged parent code SHA 192b209dfd6917a3b2e0471c3a758bd34539666a."
+  ],
+  "unverified_items": [
+    "No browser E2E was run for the stepper drawer or complete clinic flow.",
+    "No independent Medplum, ERPNext, deployment-artifact, or audit readback was performed.",
+    "This report only validates the documentation evidence-grade correction; it does not confer INTEGRATION-VERIFIED, E2E-VERIFIED, or PRODUCTION-READY status.",
+    "Project owner UI/process acceptance remains required; GO_LIVE_WITHHELD remains in effect."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.md",
+      "integrity_sha256": "0a493e1b3deae36ada5d4451b0043c90a43d2d78ed66f9c72d8e19509d2c69b9"
+    }
+  ],
+  "integrity_sha256": "0305b00400000000000000000000000000000000000000000000000000000001"
+}

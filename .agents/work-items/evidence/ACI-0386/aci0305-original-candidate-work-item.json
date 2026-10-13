@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0305",
+  "title": "老医生实操走查缺陷治理、发药安全交互顺畅化与过期录音死代码清理",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "antigravity@host",
+  "objective": "针对真实接诊走查暴露的 6 项交互断层与死代码问题执行严密修复：1. 彻底清理已在 ACI-0226 被远程扫码采音取代的历史遗留 AppClinicalScribePanel 组件及废弃测试与孤立资源，消除重复误修与认知污染；2. 解决 .v4-stepper-drawer 接诊向导抽屉被顶部患者胶囊横条遮挡导致的点击穿透；3. 重排 AppPrescriptionPanel 发药视图操作动线，将条形码扫描与二次核对复选框前置于核验发药主按钮上方；4. 建立 DoctorWorkspacePanel 安全事实核实与处方安全评估自动重算的联动机制；5. 优化 FEFO 多批次库存技术报错为直观友好的操作指导；6. 弱化移动端采音屏幕常亮 API 降级提示，避免非致命提示引起误报恐慌。",
+  "non_goals": [
+    "不降低、不绕过任何确定性安全引擎（Safety Engine）校验规则",
+    "不修改 Medplum 或 ERPNext 的持久化数据契约与接口协议",
+    "不改变当前已验证的远程手机 H5 采音技术架构（RemoteClinicalScribeCard）",
+    "不引入未经论证的外部库或进行过度治理"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md",
+    ".agents/work-items/**",
+    "apps/doctor-web/**",
+    "services/integration/**",
+    "docs/governance/**"
+  ],
+  "forbidden_actions": [
+    "禁止自动签署处方（必须由合法执业医师显式触发）",
+    "禁止在未验证条码或无库存时放行发药",
+    "禁止误删活跃生产使用的远程录音或运行时组件"
+  ],
+  "acceptance_criteria": [
+    "WP-01: 彻底清理 AppClinicalScribePanel 废弃代码与孤立切图，确保全局 0 引用且不留陈旧认知陷阱，同时保证无障碍测试通过",
+    "WP-02: 修复 .v4-stepper-drawer 边距、层叠与点击穿透，使接诊向导抽屉展开/收起触控无阻断",
+    "WP-03: 发药视图实现自上而下单向动线，条码核验与二次核对清晰位于发药主按钮之前",
+    "WP-04: 医生核实过敏及特殊风险提交后，未签署处方自动触发确定性安全重新评估，点亮合规签署通路",
+    "WP-05: FEFO 批次不足时提供明确的分单或补充批次指导文案",
+    "WP-06: 移动端 H5 录音无唤醒锁时平滑降级，不阻断录音流程",
+    "WP-07: 全量单元测试（doctor-web 53 套件 288 项用例、integration 215 套件 1647 项用例）与类型检查 100% 通过"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0305.json",
+    "integrity_sha256": "acae4dfb0c57ae20a0153247ba89ece338c5684b869fcc1228d6b3258c0afd27"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0305.json",
+    "integrity_sha256": "4ba88abdfbed3231f63174e1056b920b1079963f3fcbe241ff1e00d4a9d8fd91"
+  },
+  "integrity_sha256": "a305e40d48a2706fb6c1e447b608cf052c8d899d16fbf0a64df3ecdf542229ab"
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-038501",
+  "work_item_id": "ACI-0385",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "2287ff85410cda5a4f36f075658904f6f38e92dd",
+  "commands": [
+    "detached checkout of source 2287ff85 parent 04ef81f tree 64e87a33; evidence HEAD 69498838 was not the review source",
+    "independent binding of AP-038401, canonical VR-038401, freeze tag, pin, and raw evidence",
+    "node --test .agents/scripts/formal-release-entry.test.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/formal-release-entry.mjs --preflight",
+    "node .agents/scripts/accepted-scope-successor-check.mjs"
+  ],
+  "results": [
+    {
+      "command": "Source 2287ff85 parent 04ef81f tree 64e87a33: 42 bindings match; 0 business, workflow, old guard, or selector changes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0385-VR-038501/conclusion.md",
+        "integrity_sha256": "a6ea6dcd16b0248703cea4ce0d5699e446bf3f48bae7154f0661d8c7cd2793ff"
+      }
+    },
+    {
+      "command": "Successor recognizes exact AP-038401 and canonical VR-038401; extra safety FAIL and rewriting the original FAIL cannot pass",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0385-VR-038501/conclusion.md",
+        "integrity_sha256": "a6ea6dcd16b0248703cea4ce0d5699e446bf3f48bae7154f0661d8c7cd2793ff"
+      }
+    },
+    {
+      "command": "Freeze, tag, pin, entry bytes, and two raw evidence refs bind to 8653d0e3; 28 entry tests and 25 requirement contracts pass on the source checkout",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0385-VR-038501/conclusion.md",
+        "integrity_sha256": "a6ea6dcd16b0248703cea4ce0d5699e446bf3f48bae7154f0661d8c7cd2793ff"
+      }
+    },
+    {
+      "command": "Preflight exit 1 retains exactly three blockers; old successor check still FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0385-VR-038501/conclusion.md",
+        "integrity_sha256": "a6ea6dcd16b0248703cea4ce0d5699e446bf3f48bae7154f0661d8c7cd2793ff"
+      }
+    },
+    {
+      "command": "ACI-0305 remains DISPUTED and unsigned; actual Release and clinical gates stay closed; this repair PASS does not sign ACI-0385",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0385-VR-038501/conclusion.md",
+        "integrity_sha256": "a6ea6dcd16b0248703cea4ce0d5699e446bf3f48bae7154f0661d8c7cd2793ff"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 2287ff85410cda5a4f36f075658904f6f38e92dd parent 04ef81f19889a4ff9553e8cfaa0653478860d7b2 tree 64e87a33c9c49cffbfa4ecf18123124bb034b931",
+    "Evidence commit 69498838ce242741110779161b48ed84f40ce255 is not the reviewed source",
+    "Limited prior acceptance AP-038401 of 8653d0e3 and VR-038401 canonical d52d9955edd2d49cda50190dc3c8a63986503c741ba59cd59cfc34b934b8704c",
+    "Remaining blockers: historical principal disputed, owner correction required, formal registry not in the active selector"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0385 itself was not granted and was not signed by this review",
+    "ACI-0305 implementation principal remains DISPUTED and the corrective signature is absent",
+    "Active selector wiring, control-chain compatibility, and actual Release were not performed",
+    "Clinical, source-license, and qualification gates remain closed",
+    "Prior accepted behavior of ACI-0384 source 8653d0e3 was not re-reviewed",
+    "No patient, provider, or deployment action was executed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0385-VR-038501/conclusion.md",
+      "integrity_sha256": "a6ea6dcd16b0248703cea4ce0d5699e446bf3f48bae7154f0661d8c7cd2793ff"
+    }
+  ],
+  "integrity_sha256": "1aaaec6a1798d16f8a162e4e62cfff3beac3e027df5007f775daac67c5ba5916"
+}

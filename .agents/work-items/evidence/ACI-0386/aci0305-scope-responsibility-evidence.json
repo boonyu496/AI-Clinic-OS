@@ -1,0 +1,202 @@
+{
+  "work_item_id": "ACI-0386",
+  "historical_work_item": "ACI-0305",
+  "original_business_frame": {
+    "baseline": "97a734c615b9440aafc01fecb75cb0ebd204b450",
+    "candidate": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+    "paths": 24
+  },
+  "r4_document_frame": {
+    "parent": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+    "candidate": "5241d38daf69911cfe85b287cb1ff542851daf74",
+    "changed_paths": [
+      "docs/governance/LIVE-DOCTOR-WALKTHROUGH-TOOTHACHE-REPORT-2026-10-05.md"
+    ],
+    "business_changes": 0
+  },
+  "preserved_paths": [
+    {
+      "path": ".agents/work-items/ACI-0305.json",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "e1edbf2f0ca86c8349f06d5c8d21278b21f7de10e2cea54352e88f6c46ce88db"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0305.json",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "f11a093dc971434e1b1be473d3ea6ccc8a064af7c3b487496ffc144f877b95f1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0305-candidate-scope.md",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "6cb05f56e322678e083df205c2e656ba49c0164845a80b84c796a8aefb106760"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0305-implementation-plan.md",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "abe1b26cccb6a389893a1698823746f7ef6f45a5f695bd25ae243708e169a0cc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0305-test-receipt.md",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "44088bb900e147511c2f54b232ac17cc003bde4c0a8098dd7fe7cada75e6a49e"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0305.md",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "41eaeaa5987bc798417548b89ceea29649574106f1743770c2426f8c6282c237"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "c238d29af78c83206037a7e43f7bd7d5e09b342631de1453e58873c95975b316"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0305.json",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "acae4dfb0c57ae20a0153247ba89ece338c5684b869fcc1228d6b3258c0afd27"
+    },
+    {
+      "path": "apps/doctor-web/src/App.test.tsx",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "92809abeb768c2d91c7d0bcb37ca9ade888a193cf9397617bfaf9b5e46dd5857"
+    },
+    {
+      "path": "apps/doctor-web/src/AppClinicalScribePanel.test.tsx",
+      "state": "ABSENT_IN_BOTH",
+      "base_commit": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+      "successor_commit": "5241d38daf69911cfe85b287cb1ff542851daf74"
+    },
+    {
+      "path": "apps/doctor-web/src/AppClinicalScribePanel.tsx",
+      "state": "ABSENT_IN_BOTH",
+      "base_commit": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+      "successor_commit": "5241d38daf69911cfe85b287cb1ff542851daf74"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "e82aa6d9846b34c3266ef683592212d85a0c40060dfaa9a7295d8015ab584a79"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "d5fc97b3d47425bff41437b14fd288583e105b1de6c39998d92f620b361910ca"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe-capture-marks.tsx",
+      "state": "ABSENT_IN_BOTH",
+      "base_commit": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+      "successor_commit": "5241d38daf69911cfe85b287cb1ff542851daf74"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/artifact-idempotency.test.ts",
+      "state": "ABSENT_IN_BOTH",
+      "base_commit": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+      "successor_commit": "5241d38daf69911cfe85b287cb1ff542851daf74"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/artifact-idempotency.ts",
+      "state": "ABSENT_IN_BOTH",
+      "base_commit": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+      "successor_commit": "5241d38daf69911cfe85b287cb1ff542851daf74"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "44ff1c592926fee628ec5d957fc4b5943b2be830bfae0336fc7d1c4ca444383d"
+    },
+    {
+      "path": "apps/doctor-web/src/styles.css",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "47e353e6f6e7f63b96daa64a8ff3b6c413f33d31629d8a560903fba6db0dbdc0"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/prescription-usage-copy.ts",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "70e8f79364cb0fdf776e3cfa656579480140c15fb4887c8b512e8b4a4e8731ee"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-v4-status.ts",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "8cc298d66d35e9a637b3f1f548725c2ca6e5e5e33c52af7137e3957861fc422e"
+    },
+    {
+      "path": "services/integration/src/domain/dispensing.ts",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "027f3b71aecf0bf5435a6d3f0f761eb0748dfa4fe2e5033c7aa556bc0dec9795"
+    },
+    {
+      "path": "services/integration/src/testing/beijing-dual-host-production-bom.test.ts",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "a68006cc7ebd83813d47b551ba1878805d04e67ef21da245bc522a5839e3bf6e"
+    },
+    {
+      "path": "services/integration/src/testing/production-dex-template.test.ts",
+      "state": "EXACT_BYTES_IDENTICAL",
+      "raw_sha256": "90c568f42dca153e3790936cf12bab7901dfb891be1f4904e1eca5ed8124f98e"
+    }
+  ],
+  "originals": [
+    {
+      "source_sha": "5241d38daf69911cfe85b287cb1ff542851daf74",
+      "source_path": ".agents/work-items/ACI-0305.json",
+      "raw_sha256": "e1edbf2f0ca86c8349f06d5c8d21278b21f7de10e2cea54352e88f6c46ce88db",
+      "custody_file": "aci0305-original-candidate-work-item.json"
+    },
+    {
+      "source_sha": "5241d38daf69911cfe85b287cb1ff542851daf74",
+      "source_path": ".agents/work-items/agent-outputs/ACI-0305.json",
+      "raw_sha256": "f11a093dc971434e1b1be473d3ea6ccc8a064af7c3b487496ffc144f877b95f1",
+      "custody_file": "aci0305-original-candidate-agent-output.json"
+    },
+    {
+      "source_sha": "5241d38daf69911cfe85b287cb1ff542851daf74",
+      "source_path": ".agents/work-items/handoffs/ACI-0305.md",
+      "raw_sha256": "41eaeaa5987bc798417548b89ceea29649574106f1743770c2426f8c6282c237",
+      "custody_file": "aci0305-original-candidate-handoff.md"
+    },
+    {
+      "observed_shared_path": ".agents/work-items/handoffs/ACI-0305.md",
+      "shared_head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+      "raw_sha256": "7900c415342c47eb3c91b0823f0d57032fc3079398fcf48373b1bf839a9d9780",
+      "custody_file": "aci0305-shared-responsibility-handoff.md",
+      "source_level": "UNCOMMITTED_SHARED_ORIGINAL; not asserted to be the old commit blob"
+    },
+    {
+      "observed_shared_path": ".agents/work-items/validation-reports/ACI-0305-VR-030503.json",
+      "shared_head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+      "raw_sha256": "1b68d84ea5b751a3d32186a9163f704da970682f7038406d3634ab24534f4c19",
+      "custody_file": "aci0305-original-vr030503.json",
+      "source_level": "UNCOMMITTED_SHARED_ORIGINAL; not asserted to be the old commit blob"
+    },
+    {
+      "observed_shared_path": ".agents/work-items/validation-reports/ACI-0305-VR-030504.json",
+      "shared_head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+      "raw_sha256": "d087c8fa72299712f1a50363dd06dcb1c034ad6b8a52d78758a2c13de832b215",
+      "custody_file": "aci0305-original-vr030504.json",
+      "source_level": "UNCOMMITTED_SHARED_ORIGINAL; not asserted to be the old commit blob"
+    },
+    {
+      "observed_shared_path": ".agents/work-items/approvals/ACI-0305-owner-final-acceptance.json",
+      "shared_head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+      "raw_sha256": "e8202e7d42965e002b05941c76544e95b676444da9b3ee23c486edaffa90bbb1",
+      "custody_file": "aci0305-original-ap030501.json",
+      "source_level": "UNCOMMITTED_SHARED_ORIGINAL; not asserted to be the old commit blob"
+    }
+  ],
+  "recorded_roles": {
+    "original_work_item_implementation": "antigravity@host",
+    "original_agent_output_producer": "antigravity@host",
+    "vr030503_implementation": "antigravity@host",
+    "vr030504_implementation": "codex@host",
+    "vr030503_validator": "copilot@host",
+    "vr030504_validator": "copilot@host"
+  },
+  "proposed_scope_interpretation": "Cumulative UI/business implementation recorded antigravity; R4 one-document evidence-grade correction recorded codex. Ask a non-implementer to verify whether the original AP intended the cumulative scope and VR030504 only the R4 increment. Do not select a principal or overwrite either record from this proposal.",
+  "independent_responsibility_reconciliation": "AWAITING",
+  "historical_principal_status": "DISPUTED",
+  "owner_correction_granted": false,
+  "release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "6be59a46eac8fbe38c5e1cdbb8e82803f5ceff97070c2860bc80d5893a8b163e"
+}

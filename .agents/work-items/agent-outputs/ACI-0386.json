@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0386",
+  "correlation_id": "b8c7f079-a665-44b9-af46-6e00c1ae7a31",
+  "causation_id": "eb819181-61e6-400d-bc38-7e047fda9246",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0386/owner-authorization.md",
+        "integrity_sha256": "45afe66e3d8badf3fdcfc0b07ac456e1b8db80dedd783b9fcf4014a29551b4da",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "1e708e521247ae42473ac732c342f8f78e832e019b612242bcc73324d4804c4b"
+    }
+  },
+  "message_id": "83ad168f-d237-4ae4-91b9-1aef96f1bb4f",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "verification-release"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/owner-authorization.md",
+      "integrity_sha256": "45afe66e3d8badf3fdcfc0b07ac456e1b8db80dedd783b9fcf4014a29551b4da",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0386-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0386-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP038501限定签收；386冻结全30卡/55发现/57scope/8批次、255事前工单/902原件/52source复用点和0305责任增量frame，25原合同及核证自检通过，待独立；整体未通过/未发布。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0386-V1-REUSE-AND-CLOSURE-BOUNDARY.md",
+      "integrity_sha256": "83b969c0b5386ada9841068c5468be0329121c0fe6c57d2e5d35bf634ea02c2c",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/v1-reuse-matrix.json",
+      "integrity_sha256": "94aa5f162f51f0298a2f372c9b8c74cb2adb146896d7c052f8ab9659165fa65c",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/work-item-audit.json",
+      "integrity_sha256": "d060127cc917ec93c1ccc2023445a31c3bb0f983c834e22b67f840168ed52daa",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/observed-governance-records.zip",
+      "integrity_sha256": "68634a8d204ff03249f8f12d4d5004c852f2b33e82daa7c515a5f4bd1d32f484",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/aci0305-scope-responsibility-evidence.json",
+      "integrity_sha256": "e886848819ddb1d09973d56bf2eead3bed6720b5bdb70682fcc50a17d58b44b6",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/checks.json",
+      "integrity_sha256": "cf59a33360eb0b6299a3d2d2dc558d580412b703f3862ab490c482e40e8eaf29",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "V1ExistingSourceReuseAndWorkItemClosureBoundary@ACI-0386"
+  ],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "全30卡/55发现/57scope/8批次不遗漏；源码复用点绑定实际Git blob和现存测试而非凭功能名",
+      "全部现存工单按原bytes冻结，状态/selfhash/VR/AP缺口列具体路径和最小处理；不凭标签全通过",
+      "0305累积业务实施与R4文档返修分别按原commit/WorkItem/报告取证，争议留给非实施者",
+      "既有接受版本保全、必交与真实上线门禁保持，metadata候选严格schema/raw/治理/交接/范围检查通过"
+    ],
+    "blocked_by": [
+      "386 independent review and owner applicability acceptance",
+      "ACI0305 independent responsibility reconciliation and specific owner correction",
+      "45 old nonaccepted records plus all V1 real exit/release obligations remain",
+      "W04/W12 applicable human/material/integration gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/checks.json",
+      "integrity_sha256": "cf59a33360eb0b6299a3d2d2dc558d580412b703f3862ab490c482e40e8eaf29",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/review-request.md",
+      "integrity_sha256": "26fe60f84e888ede952a6e73a09d66a1e977610835f492e057d9af3a34692898",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/owner-authorization.md",
+      "integrity_sha256": "45afe66e3d8badf3fdcfc0b07ac456e1b8db80dedd783b9fcf4014a29551b4da",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "5f3bf69f1df320034994a3a2ce33adebb0f24d1acb819ed9371f32e5f28fec7a"
+}

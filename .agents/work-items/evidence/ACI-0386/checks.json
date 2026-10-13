@@ -1,0 +1,32 @@
+{
+  "work_item_id": "ACI-0386",
+  "checked_at": "2026-10-13T13:47:51.828326+08:00",
+  "implementation_principal": "codex@host",
+  "boundary_check": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0386/boundary-check.txt",
+    "integrity_sha256": "5233c788e9150f15168b6a29c7a09edd16a473e708a430325d9831abcaf290ce"
+  },
+  "original_requirement_contracts": {
+    "pass": 25,
+    "fail": 0,
+    "skip": 0,
+    "ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386/original-requirement-contracts.txt",
+      "integrity_sha256": "dc6b84945ccbd9987643c92c6b05ebde6322291304146040b5c67ef642114ea8"
+    }
+  },
+  "cards": 30,
+  "findings": 55,
+  "original_scopes": 57,
+  "batches": 8,
+  "observed_preexisting_workitems": 255,
+  "governance_raw_originals": 902,
+  "source_reuse_anchors": 52,
+  "business_paths_changed": 0,
+  "independent_review": "AWAITING",
+  "all_workitems_passed": false,
+  "historical_principal": "DISPUTED",
+  "release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "01fdee953234c1f1db4d1aafa8745952ff470eb4ba836ce8fb1fad9b55a4198e"
+}

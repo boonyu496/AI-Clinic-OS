@@ -1,0 +1,13 @@
+{
+  "work_item_id": "ACI-0385",
+  "source": "2287ff85410cda5a4f36f075658904f6f38e92dd",
+  "parent": "04ef81f19889a4ff9553e8cfaa0653478860d7b2",
+  "tree": "64e87a33c9c49cffbfa4ecf18123124bb034b931",
+  "source_raw_bindings": 42,
+  "schema_and_canonical_and_raw": "PASS",
+  "scoped_out_failure_count": 1,
+  "acceptance_scope": "FORMAL_RELEASE_ENTRY_OWN_ACCEPTANCE_REPAIR_ONLY",
+  "historical_principal": "DISPUTED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "ab9a2005916478acdba0eff6c28e685e1b90d9b1eab6af51caa140761bcd506e"
+}

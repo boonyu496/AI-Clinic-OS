@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0386",
+  "implementation_principal": "codex@host",
+  "claim": "REUSE_AND_EVIDENCE_CLOSURE_AUDIT_SELF_CHECKED_ONLY",
+  "checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0386/checks.json",
+    "integrity_sha256": "cf59a33360eb0b6299a3d2d2dc558d580412b703f3862ab490c482e40e8eaf29"
+  },
+  "not_run": [
+    "original clinical/provider/PG/FHIR/ERP suites",
+    "remoteCI/fullverify/actualRelease/deployment"
+  ],
+  "reason": "Only evidence custody and declared reuse/closure boundaries changed; clinical tests remain their original evidence and are not repeated or promoted",
+  "release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "da2fed70a2f2a3e2e83d891f1572ec2d738d723a298a9721bea04a4b8e30461e"
+}

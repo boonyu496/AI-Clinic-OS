@@ -22312,3 +22312,10 @@ ACI0384 W02/W24新entry descriptor/checker与真实immutable-release.yml前置�
 ## codex@host | 2026-10-13T12:48:02.618833+08:00 ACI0384签收 / ACI0385最小后继
 
 AP038401按owner直接授权签收原8653/VR038401，仅发布前置与site公开只读范围；36源blob与raw/self/schema绑定回执见385/acceptance-checks。385受控隔离后继修复真实本签收误拒绝，不重写原FAIL/旧源；测试/治理实际结果见385/checks，source exact随后绑定candidate.json。变更文件见allowlist/candidate；无业务/API/迁移/依赖/跨系统或患者操作。GLOBAL/GLOBAL治理、独立复核/owner和临床审计/确认保持。剩余ACI0305 DISPUTED/未签校正、selector/control与actualRelease；无新remoteCI/merge/deploy，GO_LIVE_WITHHELD。下一Cursor exact复核385，责任核证另按原证据处理，不重复准备。建议karpathy-guidelines。
+
+
+## codex@host | 2026-10-13T13:47:51.828326+08:00 ACI0385签收与ACI0386全V1复用核证
+
+AP038501签收原2287/VR03850142路径限定入口识别返修；旧源/FAIL/tag保全。386按新owner要求固定30卡/55发现/57scope/8批次、255事前工单/902治理原件、52既有source锚点及0305累计业务24/R4单doc1与23路径相等。新doc/matrix/audit列已做复用、实际缺口、45旧非ACCEPTED和最小证据/返修路径，没有减少分母或把代码存在当整体PASS。25需求合同/0fail/0skip与核证自检通过，严格schema/治理/raw/范围检查见本项verification；source exact随后绑定candidate。
+
+新候选只metadata/原件核证/边界doc，无业务/API/迁移/依赖/guard/selector/registry/workflow变化，无患者Provider/云端动作。Medplum临床ERP经营、GLOBAL/GLOBAL治理、权限审计医师确认不变。未重跑旧临床/CI或新remoteCI/全verify/部署/整体验收；GO_LIVE_WITHHELD。下一非实施者按386review-request核完整边界与0305新责任证据，具体owner校正另门禁；复用原实现逐记录闭环，W04/W12前置齐后W06。技能karpathy-guidelines。

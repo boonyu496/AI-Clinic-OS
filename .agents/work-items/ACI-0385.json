@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0385",
   "title": "发布入口自身限定签收识别返修",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,12 +60,16 @@
     "integrity_sha256": "9a9c28a371ca8500de6a9dcbe11b982ac28d61208533a943e1fe2ac38f816a12"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0385/owner-authorization.md",
-    "integrity_sha256": "908524c9b60c6e78d402a306dc25dcc66740300a5be33ae42842289d1ac62595"
+    "uri": "repo://.agents/work-items/approvals/ACI-0385-owner-final-acceptance.json",
+    "integrity_sha256": "d1ab78f8d7b63e1540da82bedc7fb811e76c8489c8d289ccf83a7e772553ea91"
   },
-  "integrity_sha256": "2bccc7ae88050425acd21c6162c1be278d591bc571ff79aac900e6ade6e64e49",
+  "integrity_sha256": "2ea75eb8ff750da4e0dd29da3abc7402932c52c8d415ac2a87226eb57447bd1f",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0385.json",
     "integrity_sha256": "08f279c3abf5024ece61134976dc6b8d3c074e75367eed7ab8e5c4895886f52c"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0385-VR-038501.json",
+    "integrity_sha256": "5d7f878e7f434c84958fdab9c8d0cfbaa07018a9c48b3d306db65da0381ec9f1"
   }
 }

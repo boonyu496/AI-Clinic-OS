@@ -300,3 +300,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0385发布入口自身签收识别返修](./governance/ACI-0385-ENTRY-ACCEPTANCE-REPAIR.md)：DRAFT / AWAITING_VALIDATION；384限定签收已记录，385新后继移除已满足签收缺项，历史/selector/Release继续阻断。
+
+
+- [ACI-0386 V1既有实现复用与全工单闭环边界](./governance/ACI-0386-V1-REUSE-AND-CLOSURE-BOUNDARY.md)：DRAFT / AWAITING_VALIDATION；全30卡/55发现/57scope/8批次、255原工单和902治理原件/52source锚点固定，原实现复用、全范围闭环保持；不是整系统PASS。

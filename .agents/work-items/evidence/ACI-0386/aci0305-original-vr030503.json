@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030503",
+  "work_item_id": "ACI-0305",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse HEAD^",
+    "git diff --name-only 97a734c615b9440aafc01fecb75cb0ebd204b450..192b209dfd6917a3b2e0471c3a758bd34539666a",
+    "git diff --check 97a734c615b9440aafc01fecb75cb0ebd204b450..192b209dfd6917a3b2e0471c3a758bd34539666a",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm exec eslint <existing changed TypeScript files>",
+    "corepack pnpm exec prettier --check <existing candidate changed files>",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm scan:sensitive-logs"
+  ],
+  "results": [
+    {
+      "command": "Candidate exact SHA, Parent SHA, clean detached checkout, 24-path manifest, and git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    },
+    {
+      "command": "both package typechecks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    },
+    {
+      "command": "candidate existing changed-file ESLint and Prettier checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    },
+    {
+      "command": "work-item, handoff, agent-governance, and sensitive-log validations",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    },
+    {
+      "command": "independent validation of host Medplum/ERPNext integration evidence",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    },
+    {
+      "command": "host integration claim in walkthrough report supported by candidate-bound evidence",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+        "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+      }
+    }
+  ],
+  "coverage": [
+    "VR-030501 F01 typecheck defect rechecked and closed.",
+    "VR-030501 F02 diagnosis duplication regression rechecked and closed.",
+    "VR-030502 F01 safety re-evaluation race and three targeted failure/order tests independently inspected.",
+    "VR-030502 F02 WP-07 and exact-candidate test inventory aligned to 53 files and 288 tests.",
+    "WP-02 DOM and CSS layering statically inspected; no targeted browser interaction test was run."
+  ],
+  "unverified_items": [
+    "No browser E2E was run for the stepper drawer, dispensing workflow, or mobile capture device.",
+    "No independent live Medplum, ERPNext, or audit readback was performed; the walkthrough's SQL results remain implementer-reported.",
+    "The walkthrough references scripts/screenshots outside the exact candidate tree; no independent test-host deployment SHA/digest binding was verified.",
+    "No clinical or financial writes were performed by the reviewer; GO_LIVE_WITHHELD remains in effect."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030503.md",
+      "integrity_sha256": "0ab3be9adf97bb7fa49a090a771294dbe7e8cd4aa3b31ccb30526e6839d3b875"
+    }
+  ],
+  "integrity_sha256": "0305b00300000000000000000000000000000000000000000000000000000001"
+}

@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-10-13T13:33:24.101482+08:00",
+  "source_parent": "69498838ce242741110779161b48ed84f40ce255",
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0386.json",
+    ".agents/work-items/task-requests/ACI-0386.json",
+    ".agents/work-items/agent-outputs/ACI-0386.json",
+    ".agents/work-items/handoffs/ACI-0386.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0386/*",
+    ".agents/work-items/ACI-0385.json",
+    ".agents/work-items/handoffs/ACI-0385.md",
+    ".agents/work-items/approvals/ACI-0385-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0385-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0385-VR-038501.json",
+    ".agents/work-items/validation-reports/ACI-0385-VR-038501.md",
+    ".agents/work-items/evidence/ACI-0385-VR-038501/*",
+    "docs/governance/ACI-0386-V1-REUSE-AND-CLOSURE-BOUNDARY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "criteria": [
+    "全30卡/55发现/57scope/8批次不遗漏；源码复用点绑定实际Git blob和现存测试而非凭功能名",
+    "全部现存工单按原bytes冻结，状态/selfhash/VR/AP缺口列具体路径和最小处理；不凭标签全通过",
+    "0305累积业务实施与R4文档返修分别按原commit/WorkItem/报告取证，争议留给非实施者",
+    "既有接受版本保全、必交与真实上线门禁保持，metadata候选严格schema/raw/治理/交接/范围检查通过"
+  ],
+  "correlation_id": "b8c7f079-a665-44b9-af46-6e00c1ae7a31",
+  "causation_id": "eb819181-61e6-400d-bc38-7e047fda9246",
+  "integrity_sha256": "83ccb2e5bfb4f36c79c07c62bd15f9aa878b6b01d9fb855a403631f32b289c85"
+}
