@@ -1,0 +1,120 @@
+{
+  "work_item_id": "ACI-0390",
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0390/verification-0.txt",
+        "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+      },
+      "reused_completed_pass_from_previous_tool_execution": true
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0390/verification-1.txt",
+        "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+      },
+      "reused_completed_pass_from_previous_tool_execution": true
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0390/verification-2.txt",
+        "integrity_sha256": "9eb1de3786f7d11f645d5e42581c810c2eda7ebf7a998aac34149e1afaeb6753"
+      },
+      "reused_completed_pass_from_previous_tool_execution": true
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0390/verification-3.txt",
+        "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+      },
+      "reused_completed_pass_from_previous_tool_execution": true
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0390/verification-4.txt",
+        "integrity_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+      },
+      "reused_completed_pass_from_previous_tool_execution": true
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0390/verification-5.txt",
+        "integrity_sha256": "0ab70a221674108722c6d9ceee593e27068a979fc2869f8067154e91d36a4867"
+      },
+      "reused_completed_pass_from_previous_tool_execution": true
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/governance/ACI-0390-W12-ACTUAL-PRODUCT-INTAKE.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0390/verification-6.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "reused_completed_pass_from_previous_tool_execution": true
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0390/verification-7.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reused_completed_pass_from_previous_tool_execution": true
+    }
+  ],
+  "strict_schemas": 5,
+  "schema_self_raw": "PASS",
+  "request_contracts": 25,
+  "fail": 0,
+  "skip": 0,
+  "sanitized_private_marker_scan": "PASS_ON_NEW_CONTENT",
+  "initial_scan_note": "Whole AI-HANDOFF history matched an existing source marker; changed-only additions and new files were then checked, old history not edited. All8 earlier executed checks PASS preserved rather than rerun.",
+  "business_control_selector_paths_changed": 0,
+  "source_intake_and_saved_file": "31 products and32 original rows, exact quantities/date/fields and4 formula checks",
+  "accepted_reuse": "22 W12 plus1 W04 production path same bytes",
+  "old_0322_0369_AP_VR_FAIL": "PRESERVED; not relabelled",
+  "go_live": "WITHHELD",
+  "own_independent_review": "AWAITING",
+  "integrity_sha256": "5f211b8d4d0066ef1dcb00162fa4d19d475020943e6ec1cbc35be3c1283e3617"
+}

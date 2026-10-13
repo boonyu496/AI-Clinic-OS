@@ -22340,3 +22340,10 @@ AP038701签原806f/VR38754source，只接线范围；原FAIL/45旧记录/真实V
 按owner本轮授权AP038801签收Cursor VR038801最终d6a2/parentf711/review_base5e5b/treefac全51，原FAIL不改，仅兼容软件和本地selector。389只在隔离aci0389填真实AP引用，其余原selector六项保持；code/CI/infra/schema/937业务/184custody全bytes保持。initial source 1da8b49c050c2885ecdc6e46a884bb5f0b20fb01实际acceptedScope66与source-preflight/contract/check-release-gate本地PASS，four真实source selector非法变体拒绝；formal --preflight仍exit1/releasefalse。final exact见candidate/postcommit，新metadata待独立，不自终验。原216已由Cursor388独立跑过，无代码变动不重复全量。
 
 共享仅metadata/签收/REQ-W02增量，4772其他脏资产及HEAD35428保护；共享selector缺失保持缺失，不用于发布。Medplum临床/ERP经营/Knowledge知识、GLOBAL/GLOBAL治理、tenant权限审计/医生确认不变，无患者Provider/云端/priv平台写入、API迁移依赖或build/push/merge/deploy/临床启用。45旧记录与V1真实退出、W04/W12→W06依赖仍须逐项通过。下一Cursor按389review-request/candidate复核metadata实际APref与旧门禁；PASS后owner签收，再按现有材料逐真实工单闭环，不重造registry/V1表/旧功能。GO_LIVE_WITHHELD；karpathy-guidelines。
+
+
+## codex@host | 2026-10-13T19:19:35.977907+08:00 ACI0389签收 / ACI0390真实W12产品输入整理
+
+AP038901接受Cursor最终aee3/全41本地metadata，原FAIL保持；390不再推进selector/registry，按owner新给两真实进货单实际只读整理。32原行/31产品/1重复/4字段待核/1非药品标识；私人Excel两页与逐行中间资料仅本地，Git去标识hash/count/secure refs，经营金额/公司未上传。逐31身份/32原行、Decimal数量、64日期/出库时间和4汇总公式、两页渲染通过，最初日期格式空白修复后全回比。复用已接受0327全22服务/迁移/测试bytes及0370一个角色生产文件，独立227/13PGskip与实施240/0分开，原0369FAIL/0322状态不改。W04用户明确无新增、旧材料继续复用未升格资格/本人会签/用途；采购单不能当说明书/许可/本人纳入/ERP当前库存，W12/W04仍PARTIAL。
+
+0源码/CI/infra/schema/API/迁移/依赖/selector、患者Provider/FHIR/ERP/云端写入或build/push/merge/deploy。Medplum临床/ERP经营/Knowledge知识、GLOBAL/GLOBAL治理与tenant权限审计/医师确认保持。新390metadata与私人产物待不同AI复核，下一按candidate/review-request/private-review核实际32→31与原件/接受软件范围，再交owner；后继沿这份真实清单核4身份/1非药品、ERP映射和对应说明书/用途/医师纳入，不重写旧来源/推荐器或重复registry。45旧记录/V130卡/8发布批次仍逐真实退出闭环，GO_LIVE_WITHHELD；spreadsheets与karpathy-guidelines。

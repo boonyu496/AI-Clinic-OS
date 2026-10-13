@@ -331,3 +331,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0389/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0388-VR-038801.* -text -whitespace
 .agents/work-items/evidence/ACI-0388-VR-038801/** -text -whitespace
+
+
+# ACI0390 private intake sanitized evidence and independent originals
+.agents/work-items/evidence/ACI-0390/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0389-VR-038901.* -text -whitespace
+.agents/work-items/evidence/ACI-0389-VR-038901/** -text -whitespace

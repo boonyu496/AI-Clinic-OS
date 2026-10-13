@@ -1,0 +1,20 @@
+{
+  "classification": "NO_PATIENT_DATA_SANITIZED_EXPORT_VERIFICATION",
+  "exported_rows_verified": {
+    "products": 31,
+    "purchase_source_rows": 32
+  },
+  "identity_fields_exact_originals": true,
+  "all_purchase_quantity_decimal_reconciled": true,
+  "all_batch_dates_and_times_preserved": true,
+  "four_summary_formulas_cached_and_recalculated": true,
+  "unexpected_formula_errors": 0,
+  "source_hashes_unchanged": true,
+  "sheet_tables_and_frozen_headers": 2,
+  "output_workbook_sha256": "85901f879c4721191f430193ee6fb775ca57fda7b9fc4576714766d47ed26956",
+  "clinical_use_authorized": false,
+  "excel_native_application_not_run": true,
+  "initial_date_render_failure": "Date-only strings initially rendered blank; explicit local midnight parser fixed and all64 dates checked. Earlier render was not final.",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "7da7cf4b93ea0d608e08c3aebd530cef545e68461535ba7670b9d68b82db92b6"
+}

@@ -1,0 +1,40 @@
+{
+  "classification": "NO_PATIENT_DATA_SANITIZED_PRIVATE_PROCUREMENT_INTAKE",
+  "source_count": 2,
+  "sources": [
+    {
+      "secure_ref": "secure://local/ACI-0390/purchase-sheet-1",
+      "raw_sha256": "ada921e1b4c93416fa99b424a9df6a06ffc8bdfa21fcd29f4a9df96cf3fcc77e",
+      "sheet_rows": 22,
+      "header_row": 2,
+      "product_rows": 17,
+      "unchanged": true
+    },
+    {
+      "secure_ref": "secure://local/ACI-0390/purchase-sheet-2",
+      "raw_sha256": "f778112a8c177659e674618bcbca9277c2085d0ceebe489fad578122552d5615",
+      "sheet_rows": 20,
+      "header_row": 2,
+      "product_rows": 15,
+      "unchanged": true
+    }
+  ],
+  "source_product_rows": 32,
+  "unique_exact_product_candidates": 31,
+  "duplicate_source_rows_merged": 1,
+  "repeated_candidates": 1,
+  "non_drug_identifier_candidates": 1,
+  "flagged_identity_candidates": 4,
+  "missing_independent_dosage_form": 31,
+  "instruction_originals_received": 0,
+  "source_use_approvals_verified": 0,
+  "physician_admissions_verified": 0,
+  "erp_mappings_verified": 0,
+  "originals_unchanged": true,
+  "clinical_use_authorized": false,
+  "purchase_quantities_are_current_stock": false,
+  "private_data_ref": "secure://local/ACI-0390/purchase-products-private.json",
+  "workbook_ref": "secure://local/ACI-0390/actual-product-draft-workbook",
+  "private_data_sha256": "94d15d4b00012dcac190fc593c35affca6a7d18c822ed561ddbbf069aa5ca739",
+  "integrity_sha256": "c5e8973d9780f835460c613c41766668f24415b9778836710ca85ec2ee813865"
+}

@@ -1,0 +1,14 @@
+{
+  "work_item_id": "ACI-0389",
+  "source": "aee3f7109c4bd77cbfc150d673777f4171639441",
+  "parent": "1da8b49c050c2885ecdc6e46a884bb5f0b20fb01",
+  "review_base": "62c7f8be1f0983e5e7583819703ed0b863225db3",
+  "tree": "1c8e833caaa0ee0df28df755fde360ab43099fcf",
+  "source_raw_bindings": 41,
+  "vr_canonical_raw": "PASS",
+  "scope": "FORMAL_SCOPE_METADATA_WIRING_ONLY",
+  "scoped_out_failure_count": 1,
+  "additional_activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "7f63a2046940e33cce863f700e8ae860d0e0ab30a1a0b7b7dfb6462793b3d50d"
+}

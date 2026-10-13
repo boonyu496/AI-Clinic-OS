@@ -1,0 +1,33 @@
+{
+  "work_item_id": "ACI-0390",
+  "implementation_principal": "codex@host",
+  "intake_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0390/sanitized-intake.json",
+    "integrity_sha256": "34f78e9eabe8498f16ee883c84512cfd8edde59827f0b89c751968524e51ad35"
+  },
+  "export_verification_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0390/sanitized-export-verification.json",
+    "integrity_sha256": "7bf37314a3598c85765d108cf987922a58822f1ce2ec14492f9ae686a7431844"
+  },
+  "accepted_software_reuse_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0390/accepted-software-reuse.json",
+    "integrity_sha256": "f0c5776ecfd4544fcbd2c5ccfee2a34d1445b85fa89d07e761c1e04ac6e5ec43"
+  },
+  "originals_read_only": true,
+  "all31_product_identities_and32_source_rows_verified": true,
+  "all_quantity_decimal_and_date_provenance_checked": true,
+  "rendered_four_ranges_two_sheets": "VISUALLY_REVIEWED; date-only initial blanks corrected before final all64 dates validation",
+  "original_w12_pg_evidence": "Independent227/13skip distinct from implementation240/0; not rerun",
+  "private_scripts_sha256": {
+    "aci0390_extract.py": "506cda17f876fc1c64ad52b749e00ed9d896d88a8f3c47c136bf1c2e2ee92d9e",
+    "aci0390_validate_workbook.py": "769712cddb651c1250034efc8dce454ba4af23ce3e45b68d373fa1be5b3a2d57",
+    "build.mjs": "9809241e94003970297110342ce005de414e07ae98cabc1ae89bcff03c03f458"
+  },
+  "not_run": [
+    "Native Excel application",
+    "Business/clinical fixed safety/fullverify/remote CI/PGFHIRERP/Provider/build/deploy"
+  ],
+  "reason": "Only actual material intake spreadsheet and governance; accepted software exact bytes unchanged, clinical licenses and physician gates unavailable",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "5fc80024c37cc355c95a0cdd33e5691cac2ab795463b8798c71ac2cc1ec4e8db"
+}

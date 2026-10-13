@@ -1,0 +1,200 @@
+{
+  "work_item_id": "ACI-0390",
+  "source_baseline": "d78c6d6460cb3799b414d9b5b3cd7d153d96182d",
+  "authority_checks": [
+    {
+      "work_item_id": "ACI-0327",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0327-owner-final-acceptance.json",
+        "integrity_sha256": "e2831fb4a838d21c354a1caa450e76101ffdc17f658ff6613f0af503fe6c3640"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.json",
+        "integrity_sha256": "81e9bc1b68722ec974108c24140d9247624107a31e8c7425df040ab18718dfb7"
+      },
+      "source": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+      "acceptance_scope": "W12 F01-F04来源边界软件返修OWNER_ACCEPTED；完整W12/W04仍PARTIAL，非真实资料/临床纳入/生产批准。",
+      "remaining_gates": [
+        "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+        "真实生产数据库/Provider/FHIR/真实患者或内容 ACTIVE 发布未执行",
+        "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持"
+      ],
+      "accepted_independent_evidence": "227 PASS / 13 PG SKIP; implementer 240 PASS / 0 SKIP separately",
+      "current_clinical_use_authorized": false
+    },
+    {
+      "work_item_id": "ACI-0370",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0370-owner-final-acceptance.json",
+        "integrity_sha256": "14863bfd63f623c8a19f0e5c8b7752ec52f1a9928a5252cb89ffe94bbeed35c2"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+        "integrity_sha256": "5195c35f09864d94bd02b779d916461154142f807d2fd805d66e800cf45313d5"
+      },
+      "source": "3879847cc0545f626b802b8841f406da545f1d23",
+      "acceptance_scope": "仅共用准入当前有效医师PractitionerRole绑定与检索/Condition及FHIR前复查返修；51路径、1生产文件和3测试文件；独立355项0跳过含11隔离PG。不是原FAIL整体候选签收、完整W04、选择界面或真实临床材料/FHIR验证。",
+      "remaining_gates": [
+        "实际现行诊所注册/本人exact会签/来源用途审核",
+        "医生工作台选择入口新后继及自身独立复核/owner",
+        "真实FHIR/浏览器临床边界及发布"
+      ],
+      "accepted_independent_evidence": "344 PASS + 11 isolated PG / 0 SKIP",
+      "current_clinical_use_authorized": false
+    }
+  ],
+  "exact_source_bindings": [
+    {
+      "path": "services/integration/migrations/0078_knowledge_release_provenance.sql",
+      "accepted_source_sha256": "d8f24a33eed2e6865f93d0829dfba63aa6f04cc5d9ba814dc43df6f494a06b99",
+      "current_source_sha256": "d8f24a33eed2e6865f93d0829dfba63aa6f04cc5d9ba814dc43df6f494a06b99",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+      "accepted_source_sha256": "568a7c7758f4a11f36dd039ab0b225b4313b376cb975b1e2bf9d3c9c619f5c2f",
+      "current_source_sha256": "568a7c7758f4a11f36dd039ab0b225b4313b376cb975b1e2bf9d3c9c619f5c2f",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/database/knowledge-drug-instruction-postgres.test.ts",
+      "accepted_source_sha256": "1a640352d60d9331bdccbe0659630ea97c3088141c79ece69216d538f2d9c36e",
+      "current_source_sha256": "1a640352d60d9331bdccbe0659630ea97c3088141c79ece69216d538f2d9c36e",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/database/knowledge-provenance-postgres.test.ts",
+      "accepted_source_sha256": "7fdb8f444fe6418752b3d2a4ed3c72db59bc3a4e6a4f2ddf1d4a66ef0134c90e",
+      "current_source_sha256": "7fdb8f444fe6418752b3d2a4ed3c72db59bc3a4e6a4f2ddf1d4a66ef0134c90e",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/database/knowledge-reference-catalog-repository.test.ts",
+      "accepted_source_sha256": "8fb3c68847b85ec9f8a95fb958d122698506aeece057eaa5353715011d5cfc06",
+      "current_source_sha256": "8fb3c68847b85ec9f8a95fb958d122698506aeece057eaa5353715011d5cfc06",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+      "accepted_source_sha256": "121c221a6b4fde8ee4bd130f08dedc4427d0c0ebc69c09f84f43a29763b46e9e",
+      "current_source_sha256": "121c221a6b4fde8ee4bd130f08dedc4427d0c0ebc69c09f84f43a29763b46e9e",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/database/knowledge-source-catalog-repository.ts",
+      "accepted_source_sha256": "fabc5d7ab3968d0da319e94cc1e55969efd5aa54bee6e0adb0d6b585d92bdebc",
+      "current_source_sha256": "fabc5d7ab3968d0da319e94cc1e55969efd5aa54bee6e0adb0d6b585d92bdebc",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-drug-instruction.ts",
+      "accepted_source_sha256": "8731fc7bc44adc45e434946d54c546849f88505f668c880d943cf320f89d3112",
+      "current_source_sha256": "8731fc7bc44adc45e434946d54c546849f88505f668c880d943cf320f89d3112",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-provenance.test.ts",
+      "accepted_source_sha256": "d6103096b1329d1d99bd0c732fdac97047bc145d3cfc1dc8fdc3463ecdd49121",
+      "current_source_sha256": "d6103096b1329d1d99bd0c732fdac97047bc145d3cfc1dc8fdc3463ecdd49121",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-provenance.ts",
+      "accepted_source_sha256": "0e1b6cfc68cdd73e33676e64929abe4dfee2fb7ff36e3e3176a20b5470f71db5",
+      "current_source_sha256": "0e1b6cfc68cdd73e33676e64929abe4dfee2fb7ff36e3e3176a20b5470f71db5",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval-entry.test.ts",
+      "accepted_source_sha256": "cf7f8ec63167af572eb2b27cb3d76cb409baa90aaa3313f1a35c6ddf917170c6",
+      "current_source_sha256": "cf7f8ec63167af572eb2b27cb3d76cb409baa90aaa3313f1a35c6ddf917170c6",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval-entry.ts",
+      "accepted_source_sha256": "aa678810811b1b01fc7aa3ea135b483c045306f408692d872037ebc7371c253c",
+      "current_source_sha256": "aa678810811b1b01fc7aa3ea135b483c045306f408692d872037ebc7371c253c",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval.test.ts",
+      "accepted_source_sha256": "f1c19f8774a192285dba2c646a0e9a45cfdebe78df41a70b54c25ae31d9f7efe",
+      "current_source_sha256": "f1c19f8774a192285dba2c646a0e9a45cfdebe78df41a70b54c25ae31d9f7efe",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval.ts",
+      "accepted_source_sha256": "1b82c46fe7167b9c62897bd9c0a391f50afe6791b31b4a0a4868d04c9f1041a9",
+      "current_source_sha256": "1b82c46fe7167b9c62897bd9c0a391f50afe6791b31b4a0a4868d04c9f1041a9",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-review.ts",
+      "accepted_source_sha256": "dccb1b6e0cf283f22cad65798278d97b4529e487bde51dd18f5271f7916f7594",
+      "current_source_sha256": "dccb1b6e0cf283f22cad65798278d97b4529e487bde51dd18f5271f7916f7594",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-source-catalog.test.ts",
+      "accepted_source_sha256": "846caefc40d957d32a37bf86420cbb9d8417716617c7e07df03786edccf9dbe4",
+      "current_source_sha256": "846caefc40d957d32a37bf86420cbb9d8417716617c7e07df03786edccf9dbe4",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-source-catalog.ts",
+      "accepted_source_sha256": "19f2df94bda6b2b88ee67c81582f1169964a4e1c99c26ee7eb69948e6a182254",
+      "current_source_sha256": "19f2df94bda6b2b88ee67c81582f1169964a4e1c99c26ee7eb69948e6a182254",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-import-entry.ts",
+      "accepted_source_sha256": "852985150e53786f1b30c12943c24367cf0958ecd314142469b2849cb570c1ec",
+      "current_source_sha256": "852985150e53786f1b30c12943c24367cf0958ecd314142469b2849cb570c1ec",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-ingestion.ts",
+      "accepted_source_sha256": "fd71fdc697bfe5fde9f83e6b79012298213df4c0f83541c191ba0aafd89d4c1c",
+      "current_source_sha256": "fd71fdc697bfe5fde9f83e6b79012298213df4c0f83541c191ba0aafd89d4c1c",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-drug-instructions-provenance.test.ts",
+      "accepted_source_sha256": "3505d6fa27266f914fcf198e28b8f7b9a592b0c61cc97a4d7b9d9ea1d4da95b8",
+      "current_source_sha256": "3505d6fa27266f914fcf198e28b8f7b9a592b0c61cc97a4d7b9d9ea1d4da95b8",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-drug-instructions.test.ts",
+      "accepted_source_sha256": "1532d2ce716e5d90bfde8794a175c1233bf5de1a6ded2be9277647024456faf2",
+      "current_source_sha256": "1532d2ce716e5d90bfde8794a175c1233bf5de1a6ded2be9277647024456faf2",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-drug-instructions.ts",
+      "accepted_source_sha256": "51b5adf4ff4418096d0b09d9d9c66766daa62a1ef30c26a91bc987b13e3507f5",
+      "current_source_sha256": "51b5adf4ff4418096d0b09d9d9c66766daa62a1ef30c26a91bc987b13e3507f5",
+      "equal": true
+    },
+    {
+      "path": "services/integration/src/application/diagnosis-catalog-formal-service.ts",
+      "accepted_source_sha256": "d6830c123702d32975e288f32d11cf1057992218d1123ebdbd6e78671eacff34",
+      "current_source_sha256": "d6830c123702d32975e288f32d11cf1057992218d1123ebdbd6e78671eacff34",
+      "equal": true,
+      "scope": "Current physician role equality defect only, not whole ACI0369 acceptance"
+    }
+  ],
+  "w12_findings": [
+    "F01",
+    "F02",
+    "F03",
+    "F04"
+  ],
+  "w12_disposition": "REUSE_ACCEPTED_SOFTWARE_0327; NEW_ACTUAL_PRODUCT_INTAKE_NOT_LICENSE_OR_INSTRUCTIONS",
+  "w04_disposition": "ROLE_DEFECT_ACCEPTED_0370_ONLY; ACI0369 original FAIL and whole scope remain open",
+  "old_0322_status": "AWAITING_VALIDATION; no existing owner-final AP found; do not forge or sign via AP038901",
+  "old_records_relabelled": false,
+  "old_full_work_items_closed": 0,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "c6388f1729e96366fa444fe80dffda78541a65d85fa602f0c794115b01e0e400"
+}

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0389",
   "title": "已接受正式scope本地metadata激活与实际门禁",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -59,12 +59,16 @@
     "integrity_sha256": "18a8a5f9a3d618d12477d75e9b227622f3774c08187fcf6f8749fc47605ec758"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0389/owner-authorization.md",
-    "integrity_sha256": "92e13922493fdf43c9361618a23c6947da1b96e20e08b7bb7c17093f3b6c13dc"
+    "uri": "repo://.agents/work-items/approvals/ACI-0389-owner-final-acceptance.json",
+    "integrity_sha256": "2b127b3fe30face0379cbabee707a3ab4e4b81d249b38b0e27939a822f915aa8"
   },
-  "integrity_sha256": "d3f81067cb16013ad3dc8005259f1cb99d2c9890d159e2c8bf1469ddbb3d5fb1",
+  "integrity_sha256": "447c2c90bfbe18d57a7b02b52c3720b0597cbefc98eaa0f399e6fe38856c45f6",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0389.json",
     "integrity_sha256": "3b28291cff2905072e09c390fc859f8640149d5ce7552eceee66fb2905e5e1fe"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0389-VR-038901.json",
+    "integrity_sha256": "aad676b0f9fe3d4a0d39c42aca8c406778756ea8005ff82ddab1e1f989b54e3e"
   }
 }
