@@ -1,0 +1,17 @@
+{
+  "work_item_id": "ACI-0386",
+  "candidate_sha": "b5131cd386eca0730c872c4f009caa9b84bc92d9",
+  "tree_sha": "8a9a07096a75022711d4067e4330cfb345c9f7fd",
+  "source_raw_bindings": 48,
+  "scope_check_stdout": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=48\n",
+  "original_requirement_contracts": {
+    "pass": 25,
+    "fail": 0,
+    "skip": 0
+  },
+  "boundary_check": "30/55/57/8/255/902/52 raw+source PASS, no clinical verdict",
+  "evidence_successor_note": "Only source pin/postcommit and handoff append follow reviewed source; no source code/doc/ledger changes",
+  "independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "b12ba0a98c0e33f3697deff63b4c5b0b26054e6f811a9fc01b2096fccc6d9d48"
+}
