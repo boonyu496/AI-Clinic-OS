@@ -1,0 +1,14 @@
+ACI-0373 GATES AND COMPLIANCE VERIFICATION
+typecheck integration: tsc --noEmit PASS
+typecheck doctor-web: tsc --noEmit PASS
+eslint: 17 changed TypeScript files PASS (0 warning, 0 error)
+check-source-lint: PASS (frozen baseline preserved, no ignored rules)
+source-lint.test.mjs: 11/11 tests pass
+check-governance.mjs: PASS
+check-work-items.mjs: PASS
+check-handoffs.mjs: PASS
+check-request-fulfillment: 30/99 requirements pass against review_base 295b14e59bb26029db4f0e6b03617f58b048e6b8
+request-fulfillment.test.mjs: 25/25 tests pass
+check-sensitive-logs.mjs: PASS (no unredacted secrets or patient data)
+Metadata validation: 3 Ajv schemas PASS, canonical selfhash PASS, rawrefs PASS
+Total tests executed: 465 passed across 33 files, 0 skipped

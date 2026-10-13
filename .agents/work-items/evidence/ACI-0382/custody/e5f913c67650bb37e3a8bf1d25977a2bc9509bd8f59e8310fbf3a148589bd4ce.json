@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0358",
+  "title": "W11 PC手机presence与BUSY恢复后继",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "ai-copilot",
+  "objective": "V1 W11：修复残留BUSY与presence心跳/PC状态恢复/自动当前就诊对接；保持既有临床/录音安全和QR、转写、提炼、采纳边界。",
+  "non_goals": [
+    "不自动录音/恢复/提炼/采纳/确认，不放宽核患者/同意/授权/租户/审计/不完整音频规则",
+    "不修改QR/ASR/LLM/采纳业务或旧候选/VR/AP/迁移/依赖；不覆盖共享脏树",
+    "不push/merge/deploy/SSH/生产DB/Provider/真实患者；实施者不自终验"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+    "services/integration/src/testing/clinical-scribe-presence.test.ts",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "services/integration/src/domain/clinical-scribe-capture.ts",
+    "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+    ".agents/work-items/ACI-0358.json",
+    ".agents/work-items/task-requests/ACI-0358.json",
+    ".agents/work-items/agent-outputs/ACI-0358.json",
+    ".agents/work-items/evidence/ACI-0358-*",
+    ".agents/work-items/handoffs/ACI-0358.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0358-SCRIBE-PRESENCE-RECOVERY.md",
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts"
+  ],
+  "forbidden_actions": [
+    "不自动录音/恢复/提炼/采纳/确认，不放宽核患者/同意/授权/租户/审计/不完整音频规则",
+    "不修改QR/ASR/LLM/采纳业务或旧候选/VR/AP/迁移/依赖；不覆盖共享脏树",
+    "不push/merge/deploy/SSH/生产DB/Provider/真实患者；实施者不自终验"
+  ],
+  "acceptance_criteria": [
+    "手机进入采音页无需再次扫码/启用即可持续presence心跳，10秒内PC待命；启动前仍需麦克风授权、核患者和版本化同意",
+    "真实PostgreSQL持久BUSY无活跃run可自愈，超时旧指令不可重放；有效录音/暂停/上传/提炼不得误释放，撤回/绑定fence/审计保持",
+    "PC当前Encounter安全CAS自动对接，心跳恢复清除旧连接/超时UI错误，开始按钮在既有安全条件满足后可点",
+    "QR/转写/提炼/采纳回填及旧接受证据保持；相称组件/真实PG/并发/授权回归与typecheck/build/lint/治理通过，新exact候选由反重力独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0358.json",
+    "integrity_sha256": "bf7e7f7ec1346d9c9849f172f5a51eb59de07cd22e022c46570ebbbac647c5be"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0358-owner-request.md",
+    "integrity_sha256": "308b34a346d869c505c0b1f8efbb1dedb59dbd0d7cec4232649457c4735691fe"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0358.json",
+    "integrity_sha256": "09b2522cabf3d90177d0f828eeaaabdefed62e223852464db81fe806d43c246b"
+  },
+  "integrity_sha256": "4e3a861ec906e80776becebd48a17cda1c0f953a8112c190d376cfeaad01c04f"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-036801",
+  "work_item_id": "ACI-0368",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-11T15:03:22.489Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0368-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "85a0277d0134a9a20ba535be8e73766234b7beb28a3be9c5a8e5678193a1f0ce"
+  },
+  "accepted_candidate": {
+    "commit_sha": "fb1f3744c87038f5e657fa95750b2274e4a05548",
+    "parent_sha": "0e4ce0aa9bcaac558fb9eaad76010a3e6e41d664",
+    "review_base_sha": "f23d3544096502b1fe9510e394a3090d7595e103",
+    "tree_sha": "6b0a1272871ca785ae3a83cdb69c04eefe53825b",
+    "validation_report": "VR-036801"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+      "integrity_sha256": "91420b32fb4d1774949a4e37715402ebfb788fc0a112c455663b920d2bbe93e6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368-owner-acceptance-check.json",
+      "integrity_sha256": "104436878fb1c03402d04bb76c9761107b204b305221c3bca074bd08ce7ba97b"
+    }
+  ],
+  "acceptance_scope": "仅Condition与coding未知来源字段严格拒绝、应用与HTTP共用schema和材料收讫记录；54路径、4业务文件，独立174测试0跳过。不是完整W04或真实医师资格/临床纳入。",
+  "remaining_gates": [
+    "实际医师现行诊所注册及本人exact目录会签",
+    "实际来源内部诊断编码用途审核",
+    "新受控同版正式目录准入/检索/Condition接线及自身独立复核",
+    "真实FHIR和浏览器、发布门禁"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "来源字段拒绝软件已接受，完整W04和临床启用仍待。"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "eb0e26841f9ada2cd9dd38db0db21bc8f11307536dd9f461d4a17925ec53cb35"
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-037901",
+  "work_item_id": "ACI-0379",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+  "commands": [
+    "Detached review of dfb487eb parent 6afc4ce review_base d5602ac tree f9642160; 33 paths inside allowed_paths; business delta only App.test.tsx",
+    "node --test catalog-encrypted-custody.test.mjs with existing DPAPI key: 8 pass / 0 fail",
+    "python catalog-ci-fixture.test.py: 7 pass / 0 fail",
+    "node --test scope-freeze-binding.test.mjs accepted-scope-successor.test.mjs release-gate.test.mjs: 90 pass / 0 fail / 0 skip",
+    "Rehash preserved Governance log 7055b5b9 and Release log 9aa4f0eb; 50-path bytes match at base and HEAD"
+  ],
+  "results": [
+    {
+      "command": "0379 delta from 0378 base d5602ac: 33 paths, package 937/55/163, old AP/VR/tag/selector/registry unchanged",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+        "integrity_sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+      }
+    },
+    {
+      "command": "50 cumulative paths byte witness at review base and candidate; acceptance remains PENDING",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+        "integrity_sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+      }
+    },
+    {
+      "command": "Release SCOPE_UNKNOWN_BEHAVIOR_PATH retained; contract 90 and POSIX 39 passed before the scope block",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+        "integrity_sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+      }
+    },
+    {
+      "command": "Encrypted custody, public-source rejection, tagless 0373 adapter, and 90 release/successor rejection tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+        "integrity_sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+      }
+    },
+    {
+      "command": "VR-036202 initial FAIL retained beside corrected PASS; AP-030501 placeholder self-hash preserved and invalid",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+        "integrity_sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+      }
+    }
+  ],
+  "coverage": [
+    "ACI-0377/0378 governance increment is the frozen review base d5602ac and is not reopened or rewritten by this VR",
+    "50 cumulative scribe/catalog paths are byte-confirmed and remain owner_acceptance PENDING",
+    "Original Release block SCOPE_UNKNOWN_BEHAVIOR_PATH stays in force and is not cleared by this PASS",
+    "ACI-0373 tagless freeze adapter rejects other work items, drifted SHAs, and missing legacy tags",
+    "Pinned workbook custody fails closed on wrong key, missing confirmation, tamper, truncation, and preexisting destination"
+  ],
+  "unverified_items": [
+    "Full pnpm verify was not re-run locally; Governance success is from a rehashed preserved log, not a fresh GitHub download",
+    "The 50 inherited paths are not accepted by this report",
+    "Real FHIR, OIDC, ERP, on-site care, and deployment were not verified",
+    "GO_LIVE_WITHHELD remains; this report is not owner acceptance, registry activation, merge, or deploy"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+      "integrity_sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+    }
+  ],
+  "integrity_sha256": "6e5f16485ed7b2233a4f1fd0569a80b88f5a4fd6e9995c254d32a64e79b96eb8"
+}

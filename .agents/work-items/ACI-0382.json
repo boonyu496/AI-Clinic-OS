@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0382",
+  "title": "发布范围50路径接受映射、历史凭据校正与完整注册表准备",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24：补齐50当前路径的原接受树/AP/VR/pin映射、保留历史FAIL、准备AP030501另纸校正与完整新范围注册表候选；不赋予接受/激活/部署权限。",
+  "non_goals": [
+    "不改业务/API/迁移/依赖、旧AP/VR/tag/候选/失败",
+    "不改旧registry/selector/guard；不自终验、合并、部署或临床启用",
+    "不伪造校正签署、不把累计树字节包含当新行为接受、不遗漏已接受必交范围"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/scope-evidence-package.py",
+    ".agents/scripts/scope-evidence-package.test.py",
+    ".agents/work-items/ACI-0382.json",
+    ".agents/work-items/task-requests/ACI-0382.json",
+    ".agents/work-items/agent-outputs/ACI-0382.json",
+    ".agents/work-items/handoffs/ACI-0382.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0382/*",
+    "docs/governance/ACI-0382-SCOPE-EVIDENCE-AND-REGISTRY-PREPARATION.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/README.md"
+  ],
+  "forbidden_actions": [
+    "不改业务/API/迁移/依赖、旧AP/VR/tag/候选/失败",
+    "不改旧registry/selector/guard；不自终验、合并、部署或临床启用",
+    "不伪造校正签署、不把累计树字节包含当新行为接受、不遗漏已接受必交范围"
+  ],
+  "acceptance_criteria": [
+    "50路径按当前Git blob与原独立PASS候选逐项映射，34/16分组及原AP/VR/raw明确，缺失/漂移拒绝",
+    "AP030501原raw/占位/复算hash/完整candidate-parent-tree/VR与授权只追加草案，原件保全且未代签",
+    "完整937业务与全部已接受必交版本均保留；其他分支有明确纳入或待集成处置，新registry未注册未激活",
+    "严格schema/self/raw与治理/范围/交接检查、真实字节负例通过，原Release仍fail closed；新exact待非实施者独立"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0382.json",
+    "integrity_sha256": "2269307b7cf70b6b72ee8d54cc0577102f20b7dc431ad34b7252a7a648197230"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0382/owner-authorization.md",
+    "integrity_sha256": "b390d5578361351fd4fe609209d89904b456bb7ddb4b51639bd3b91ec3ceba26"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0382.json",
+    "integrity_sha256": "4bdca84ef813f30efeaab4603253585c7076bfe8d6c6661a820062beccb964ab"
+  },
+  "integrity_sha256": "b20b46c1d51e79c71d873b29dcd83a12821f1bc1c8cc22bf383ed246756b93cf"
+}

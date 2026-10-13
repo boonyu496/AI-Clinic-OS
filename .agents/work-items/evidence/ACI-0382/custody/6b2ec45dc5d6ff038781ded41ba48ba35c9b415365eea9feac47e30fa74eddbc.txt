@@ -1,0 +1,2 @@
+corepack pnpm exec eslint on 4 business paths
+ESLINT_EXIT=0

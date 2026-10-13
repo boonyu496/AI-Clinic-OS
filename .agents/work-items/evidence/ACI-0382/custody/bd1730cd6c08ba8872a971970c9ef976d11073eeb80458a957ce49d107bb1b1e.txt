@@ -1,0 +1,12 @@
+HEAD=fb1f3744c87038f5e657fa95750b2274e4a05548
+PARENT=0e4ce0aa9bcaac558fb9eaad76010a3e6e41d664
+TREE=6b0a1272871ca785ae3a83cdb69c04eefe53825b
+review_base=f23d3544096502b1fe9510e394a3090d7595e103
+shared_and_external_pin_equal=true self_hash=true
+paths=54 raw_and_git_blob_mismatch=0 extra=0 missing=0 sql=0
+status=CLEAN
+parent_only_diff=governance_raw_evidence_and_gitattributes_not_business
+gitattributes_appended_ACI-0368_raw_rule_only
+freeze_AP-036701 candidate=f23d3544096502b1fe9510e394a3090d7595e103 full_w04=PARTIAL
+pg=NOT_STARTED no_sql_change
+first_ledger_invocation_with_extra_double_dash=FAIL_USAGE; exact --base rerun=PASS

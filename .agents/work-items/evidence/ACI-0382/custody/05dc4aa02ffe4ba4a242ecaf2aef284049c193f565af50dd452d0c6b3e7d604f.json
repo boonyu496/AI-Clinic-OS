@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-037801",
+  "work_item_id": "ACI-0378",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d5602ac147d8fcd6692afc98da4363ba9f11718c",
+  "commands": [
+    "git diff --name-only --stat --check e8134d2976e2778826ccfa4f65635100b8e8a731 11ffb5f24daf2c90f469166429eccc6a1e23a495",
+    "git diff --name-only --check 11ffb5f24daf2c90f469166429eccc6a1e23a495 d5602ac147d8fcd6692afc98da4363ba9f11718c",
+    "node compare 0377 custody hashes, allowlist, 0378 five-document whitespace, 163 custody hashes, 50 blobs against VR-036202 and VR-037001",
+    "node canonicalHash ACI-0305-owner-final-acceptance.json and hash VR-036202 probe files at dfb487eb"
+  ],
+  "results": [
+    {
+      "command": "ACI-0377 governance increment 11ffb5f2 vs e8134d29: 40 paths, 0 business, 19/19 custody",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+        "integrity_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+      }
+    },
+    {
+      "command": "ACI-0378 governance increment 11ffb5f2..d5602ac: 185 paths, 0 business, five docs whitespace-only, 163/163 custody, scope stays blocked",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+        "integrity_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+      }
+    },
+    {
+      "command": "50 cumulative paths: current bytes match prior independent PASS trees; accepted pins remain absent",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+        "integrity_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+      }
+    },
+    {
+      "command": "VR-036202 retain initial probe FAIL and corrected PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+        "integrity_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+      }
+    },
+    {
+      "command": "AP-030501 placeholder integrity is invalid; correction receipt listed, original file not overwritten",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+        "integrity_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+      }
+    },
+    {
+      "command": "ACI-0374/0375: SUPERSEDED_BY byte equivalence is not available; e2bbb7a CI condition remains unmet",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+        "integrity_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+      }
+    }
+  ],
+  "coverage": [
+    "ACI-0377 11ffb5f24daf2c90f469166429eccc6a1e23a495 parent e8134d2976e2778826ccfa4f65635100b8e8a731 tree b412dbd80b6c22862023c63cf88a3ec660df095b",
+    "ACI-0378 d5602ac147d8fcd6692afc98da4363ba9f11718c parent 43abd71d97c04ee7090cd0ca636e774c8af8750f base 11ffb5f24daf2c90f469166429eccc6a1e23a495 tree b43c20ac341334a514f0d255003fa3c1894fb331",
+    "50 paths bound to dfb487eb scope-repair-package raw 27cef7cd34b97ad88b13fbac3baa81527fccf2db48e7145e97abd04b9e2fdf8d",
+    "34 scribe paths unchanged inside VR-036202 ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "15 catalog paths plus medplum-clinical-gateway.ts unchanged from 2774cc17 into VR-037001 3879847cc0545f626b802b8841f406da545f1d23",
+    "PR17 4c6e1d7b96a6c9ee55ca8e50267b930901061025 is acceptance custody, not this validation"
+  ],
+  "unverified_items": [
+    "GitHub API was not re-downloaded; Pax text comes from preflight raw 8ef16e7990e52aea2f6281b44c235a8cfe0e89c9ac43c6329ada33602753b54d",
+    "No new business, PostgreSQL, FHIR, browser, or full verify run",
+    "50 accepted pins were not created; registry was not written or activated",
+    "Release was not rerun; SCOPE_UNKNOWN_BEHAVIOR_PATH remains",
+    "AP-030501 correction receipt is not signed and the original approval was not edited",
+    "HANDOFF-INDEX.md lines 420-422 trailing whitespace remains",
+    "HOST_CUSTODY_ORIGINAL independence stays UNVERIFIED",
+    "Clinical, license, qualification, cosign, FHIR, OIDC, ERP, and site gates stay withheld"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0378-VR-037801/conclusion.md",
+      "integrity_sha256": "2f13db7a3c8315645e4f583efb36b3eae7df74eccc8aaeae5aa1c7d3777bd184"
+    }
+  ],
+  "integrity_sha256": "dc49c1ec6a0aa643aec23752c1e63a95a5925c818be959133a984ba96697e615"
+}

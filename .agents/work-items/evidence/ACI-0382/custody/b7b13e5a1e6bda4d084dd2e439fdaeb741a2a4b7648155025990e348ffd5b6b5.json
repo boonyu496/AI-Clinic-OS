@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-038101",
+  "work_item_id": "ACI-0381",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "3ff3784f4804b49f654fdb6dbb103b6374af8645",
+  "commands": [
+    "git rev-parse HEAD/parent/tree and git status in the clean ACI-0381 worktree",
+    "git diff --name-only --check e2bbb7a64edb5c4789a676edaebbb985fb095ecc 3ff3784f4804b49f654fdb6dbb103b6374af8645",
+    "compare catalog ciphertext and two helpers to dfb487eb and six original documents to e2bbb7a",
+    "hash governance-ci-raw.txt and release-ci-raw.txt and read checkout, counts, decrypt, and release failure lines"
+  ],
+  "results": [
+    {
+      "command": "Direct successor 3ff3784f parent e2bbb7a tree 83f8d47d: 23 paths, 0 business/API/migration/dependency",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0381-VR-038101/conclusion.md",
+        "integrity_sha256": "b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06"
+      }
+    },
+    {
+      "command": "Ciphertext and two helpers byte-equal to independently passed dfb487eb; decrypt and always-cleanup remain",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0381-VR-038101/conclusion.md",
+        "integrity_sha256": "b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06"
+      }
+    },
+    {
+      "command": "Governance run 38278596597 on the new SHA: 2067/136 skip, frontend 500, safety 50, custody 8, PG file 11",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0381-VR-038101/conclusion.md",
+        "integrity_sha256": "b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06"
+      }
+    },
+    {
+      "command": "0375 unmet Governance condition is closed by this successor; e2bbb7a run 38212512214 stays failed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0381-VR-038101/conclusion.md",
+        "integrity_sha256": "b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06"
+      }
+    },
+    {
+      "command": "Release run 38278596694 remains SCOPE_UNKNOWN_BEHAVIOR_PATH; not mergeable or go-live",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0381-VR-038101/conclusion.md",
+        "integrity_sha256": "b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 3ff3784f4804b49f654fdb6dbb103b6374af8645 parent e2bbb7a64edb5c4789a676edaebbb985fb095ecc tree 83f8d47d0e95a1c844d34f5260b6db6c891825c3",
+    "Checkout merge 56d506a66601cc6ed89aa38a759cd2dc547b375b merges 3ff3784f into e2bbb7a",
+    "Governance log sha256 24284362106ecf301f4e165ac19df372b024f899fa3e8715eb21244c2ec19410",
+    "Release log sha256 c7a170be3c19fd431e16578b54435cbf369ebdb2066f9ca90159c17e9261ed53",
+    "Evidence custody 29c3ff86e28be3fdba83bde6c29f3ad24e18d15c is not the source CI candidate"
+  ],
+  "unverified_items": [
+    "Merge object 56d506a is not in the local object database; tree equality is inferred from the direct-parent merge",
+    "GitHub API was not re-downloaded; counts come from the preserved raw logs",
+    "Local full verify remains failed and was not rerun",
+    "docs/README.md is an index append, not byte-identical to e2bbb7a",
+    "Release scope, registry activation, AP-030501 correction, and clinical gates remain open"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0381-VR-038101/conclusion.md",
+      "integrity_sha256": "b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06"
+    }
+  ],
+  "integrity_sha256": "d6c1f0d77b486b4ffef5495973146c3a83c3985bb3cf0e3348e15d2c1c7f242b"
+}

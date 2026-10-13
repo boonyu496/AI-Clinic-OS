@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-038101",
+  "work_item_id": "ACI-0381",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "accepted_at": "2026-10-13T08:05:25.210612+08:00",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0381-owner-acceptance/owner-confirmation.md",
+    "integrity_sha256": "77a45c945f90c2f4e42fdfe4041afed0822010421a086b6c8fc1423d239de26b"
+  },
+  "accepted_candidate": {
+    "commit_sha": "3ff3784f4804b49f654fdb6dbb103b6374af8645",
+    "parent_sha": "e2bbb7a64edb5c4789a676edaebbb985fb095ecc",
+    "review_base_sha": "e2bbb7a64edb5c4789a676edaebbb985fb095ecc",
+    "tree_sha": "83f8d47d0e95a1c844d34f5260b6db6c891825c3",
+    "validation_report": "VR-038101"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0381-VR-038101.json",
+      "integrity_sha256": "b7b13e5a1e6bda4d084dd2e439fdaeb741a2a4b7648155025990e348ffd5b6b5"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0381-VR-038101.md",
+      "integrity_sha256": "4db99c6cbffcac7472fd9abff97958d62c4cfb167ca32c6437ef2a8f6e2fda86"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0381-VR-038101/conclusion.md",
+      "integrity_sha256": "b449d523a590967d483b7a68fcd912b0cc2a78fe223086b87f06cb5a22e2da06"
+    }
+  ],
+  "accepted_scope": "23路径CI固定密文/原helper与真实隔离PG环境返修；0374/0375文档澄清与未满足Governance条件仅由本新后继闭合。不是旧SHA成功或Release/临床接受。",
+  "accepted_path_bindings": [
+    {
+      "path": ".agents/private-test-fixtures/catalog-2022.enc",
+      "integrity_sha256": "9780fabffcb0681f36078b160f28f0342434b074cac8e8e57665655bc5ea4940"
+    },
+    {
+      "path": ".agents/scripts/catalog-encrypted-custody.mjs",
+      "integrity_sha256": "1dfa74379ae679703412d3b0aaeb0be3ec126f7d7ec76f9806d3078b87972e9d"
+    },
+    {
+      "path": ".agents/scripts/catalog-encrypted-custody.test.mjs",
+      "integrity_sha256": "b5f339bfe0181484fc45418515a7f23026d2d6f428bcdb369c7806a5bc242ab8"
+    },
+    {
+      "path": ".agents/work-items/ACI-0381.json",
+      "integrity_sha256": "beee84bb2f62e6ae3445dc94449f63a5c83db8a29d86aaf8785dc8baedd24bc9"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0381.json",
+      "integrity_sha256": "03062851e9b1de381b6e3d6c5b5a08823ae27aad4e4b1d60fa1531e9168b5b49"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/REQ-W00-historical-custody-successor.json",
+      "integrity_sha256": "4c971403c03ff3cf617d45c8877ce9f6a67f47bcfc62730f5d861d578372ff60"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/checks.json",
+      "integrity_sha256": "b6f7ca4afac07bc950029ed9f9c45b65298db84f0d456c39abfd9de38710e9bd"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/initial-local-checks.json",
+      "integrity_sha256": "eeaba3f3e01dad90c21fe4f6e9a47ce1218dbdf0265be64893dfee35fedae099"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/local-checks.json",
+      "integrity_sha256": "cb0e3d60ed7b491618609b3ef8179b28064ce6f109df59b7f6ec1d04e911d46b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/original-agent-governance.yml",
+      "integrity_sha256": "009df246eba6158d49c7a6eb421d9305b23b0045364f39ed5e15d81ef4d7f01b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/owner-authorization.md",
+      "integrity_sha256": "d86c7dbcb62689ceadfd99a217558526eff4dd665e93434186dbe34eaac08dad"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/review-request.md",
+      "integrity_sha256": "c769c837fd7b8ef2b9ea03b55a0eb1603eab21a9f0547c836cfaaed74e6275ce"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0381/supplemental-checks.json",
+      "integrity_sha256": "9591d6194976d1b65b0374901598e51736aa4df150e7734c609fe6ac4aa03f3c"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0381.md",
+      "integrity_sha256": "a03e87ae579259386f034f629c3ab10f35ac5bd610a155951b71339f6385e5a9"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "integrity_sha256": "dd95c18e56999012825388a80480b4be687ff83524f5d3d5c2dc63cfedca1c75"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0381.json",
+      "integrity_sha256": "3c032cafb2b22cf4b31e517de65d9e57c9c7b9bdc29225564b2227b2424e2341"
+    },
+    {
+      "path": ".gitattributes",
+      "integrity_sha256": "4b5f26de50dbaadcd2b87ac20e0bbb818c9423590009491d564a4a4807edf38b"
+    },
+    {
+      "path": ".github/workflows/agent-governance.yml",
+      "integrity_sha256": "bec9c5c70948c8a5ca23c46408e3d1f6bb1ccfaeb1d6eeca5ff14bb307aa6a8e"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "integrity_sha256": "0179d66bee875be1dea2965b2b8f3854f234e23e051c861465e7e2226eca9ef5"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "integrity_sha256": "c1f139e03880044cc528c46dcf14331cb84cc28f4b623b8ec8850e4009c2bc39"
+    },
+    {
+      "path": "docs/README.md",
+      "integrity_sha256": "ed68aaf26e59d3b0307e83066809b2a2cf4c096d17086dca18643894bb2661eb"
+    },
+    {
+      "path": "docs/governance/ACI-0381-0374-0375-CI-REPAIR.md",
+      "integrity_sha256": "c00d8b1cab458701471c1f09db30505fbd0aec258b55a08f3bc17e314291a972"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "integrity_sha256": "6f5626d386695b03a0b18f7b19046992b45b8fe5b1a8a2510c81622fd77733d4"
+    }
+  ],
+  "historical_disposition": {
+    "ACI-0374/ACI-0375": "GOVERNANCE_REPAIR_CLOSED_BY_AP-038101; original candidates/reviews/failed runs immutable",
+    "old_governance_run_38212512214": "FAIL_PRESERVED",
+    "AP-030501": "INVALID_PLACEHOLDER_CORRECTIVE_OWNER_RECEIPT_PENDING"
+  },
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "SCOPE_UNKNOWN_BEHAVIOR_PATH; 50行为pin/历史AP校正/new registry自身复核签收激活未闭合"
+  },
+  "remaining_gates": [
+    "Release范围齐套与actual CI",
+    "AP-030501追加校正",
+    "50行为接受映射pin",
+    "新registry自身独立复核/签收/受控激活",
+    "真实FHIR/OIDC/ERP/许可/会签/现场及适用临床门禁"
+  ],
+  "deployment_authorized": false,
+  "activation_authorized": false,
+  "clinical_activation_authorized": false,
+  "merge_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "beca446c42e279a56bb9bccecc786bf3c14ba7bc91cc2df9c221cf3f4c65b5be"
+}

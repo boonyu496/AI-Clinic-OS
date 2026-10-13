@@ -1,0 +1,1 @@
+SCOPE_EVIDENCE_PACKAGE=PASS {"paths": 937, "witnesses": 50, "required_items": 60, "custody": 184, "release_authorized": false}

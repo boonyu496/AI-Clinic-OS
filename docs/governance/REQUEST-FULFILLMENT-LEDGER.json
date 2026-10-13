@@ -346,7 +346,8 @@
         "ACI-0354",
         "ACI-0355",
         "ACI-0377",
-        "ACI-0378"
+        "ACI-0378",
+        "ACI-0382"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -2320,7 +2321,14 @@
         ".agents/work-items/ACI-0378.json",
         ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0378-pre-owner-acceptance.json",
         ".agents/work-items/handoffs/ACI-0378.md",
-        "docs/governance/ACI-0377-0378-OWNER-ACCEPTANCE.md"
+        "docs/governance/ACI-0377-0378-OWNER-ACCEPTANCE.md",
+        ".agents/scripts/scope-evidence-package.py",
+        ".agents/scripts/scope-evidence-package.test.py",
+        ".agents/work-items/ACI-0382.json",
+        ".agents/work-items/task-requests/ACI-0382.json",
+        ".agents/work-items/agent-outputs/ACI-0382.json",
+        ".agents/work-items/handoffs/ACI-0382.md",
+        "docs/governance/ACI-0382-SCOPE-EVIDENCE-AND-REGISTRY-PREPARATION.md"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",

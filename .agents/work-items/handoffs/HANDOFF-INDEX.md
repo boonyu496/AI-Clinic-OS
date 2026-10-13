@@ -431,3 +431,5 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 - ACI-0376：九原refs行动范围owner receipt已签收；不声明全CI绿。0373原软件签收保持。0374/75/77/78未满足范围保留，见新closeout报告。
 
 - ACI-0377 / ACI-0378：Cursor VR037801 PASS，AP037701/AP037801签收治理范围；Release与新registry/临床门禁保持。
+
+- [ACI-0382](ACI-0382.md)：AWAITING_VALIDATION，W02/W24接受映射与registry准备。

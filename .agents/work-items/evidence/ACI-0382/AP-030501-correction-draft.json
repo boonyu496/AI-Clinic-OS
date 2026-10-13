@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "AP-030501-CORRECTION-DRAFT-ACI0382",
+  "status": "DRAFT_AWAITING_OWNER_SIGNATURE",
+  "original_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0305-owner-final-acceptance.json",
+    "integrity_sha256": "e8202e7d42965e002b05941c76544e95b676444da9b3ee23c486edaffa90bbb1"
+  },
+  "original_acceptance_id": "AP-030501",
+  "supplied_invalid_self_hash": "0305e00100000000000000000000000000000000000000000000000000000001",
+  "recomputed_original_self_hash": "c30d2bc355d4a261d98d79d08dac4dcc64bae2b3a8673711e3ee289d808abd10",
+  "original_candidate": {
+    "commit_sha": "5241d38daf69911cfe85b287cb1ff542851daf74",
+    "parent_sha": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+    "validation_report": "VR-030504",
+    "note": "Owner final acceptance AP-030501 granted upon independent technical validation VR-030504 (PASS). Stale scribe dead code elimination, stepper drawer decoupling, dispensing workflow reorganization, prescription safety re-evaluation anti-race condition linkage, friendly FEFO messages, and H5 wake-lock graceful degradation accepted.",
+    "tree_sha": "f8dc2c25cf1c07080b51800911ad6e49709cfaff"
+  },
+  "original_validation_ref": {
+    "report_id": "VR-030504",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.json",
+    "integrity_sha256": "d087c8fa72299712f1a50363dd06dcb1c034ad6b8a52d78758a2c13de832b215",
+    "conclusion": "PASS",
+    "note": "Independent technical validation confirming evidence grade documentation alignment, candidate scope exact match, and governance checks pass."
+  },
+  "original_owner_authorization": "Direct owner instruction: 同意签收 ACI-0305，请生成所有者验收凭据 AP-030501 并合入交付基线，并且上线服务器，",
+  "proposed_correction": "Confirm only the additional correct canonical digest and original byte identity; preserve AP-030501 acceptance object/scope/decision and all history. No new clinical or release authorization.",
+  "recording_clerk": "codex@host",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "owner_signed_at": null,
+  "owner_signature_ref": null,
+  "acceptance_granted": false,
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "validation_reconciliation": {
+    "declared_original_raw_hash": "d087c8fa72299712f1a50363dd06dcb1c034ad6b8a52d78758a2c13de832b215",
+    "tracked_copy_raw_hash": "00ee23de64650709691fed8f95f091ec4c717a4a404623b339e6d3e89f9708be",
+    "tracked_copy_diff": "CRLF_LF_ONLY; semantic JSON identical",
+    "supplied_validation_self_hash": "0305b00400000000000000000000000000000000000000000000000000000001",
+    "recomputed_validation_self_hash": "8433e0dc85e502f35a538ad7e3fac66d40bbe19484cdd545dad40a4d83e20036",
+    "validation_self_hash_valid": false,
+    "acceptance_implementation_principal": "antigravity@host",
+    "validation_implementation_principal": "codex@host",
+    "candidate_work_item_implementation_principal": "antigravity@host",
+    "required_action": "Non-implementer append a raw-bound reconciliation for report self hash and principal conflict before owner signs the corrective receipt. Preserve originals; do not replace old report."
+  },
+  "integrity_sha256": "bdf84eea58609e33726983e83ccca9b3342fb2cefa92f7d74b48815bbb260753"
+}

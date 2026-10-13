@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0382",
+  "implementation_principal": "codex@host",
+  "claim": "SOURCE_EVIDENCE_PREPARATION_SELF_TESTED_ONLY",
+  "checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0382/checks.json",
+    "integrity_sha256": "5dca5cf6fe8d6284c3d5f60061f28576d89cc1e695ae252e99391d2ed53c88a0"
+  },
+  "production_business_changes": 0,
+  "not_run": [
+    "business tests",
+    "PostgreSQL/FHIR/OIDC/ERP/browser/full verify",
+    "new remote CI"
+  ],
+  "reason": "Only governed source evidence and offline checker additions; old failures and real-boundary unverified conditions preserved",
+  "independent_acceptance": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "d955ad74c3c39f14e66354f90dc4f0e0a726523ff8e6d94af0f1c0850961944a"
+}

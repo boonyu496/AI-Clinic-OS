@@ -22279,3 +22279,11 @@ AP037101签收0371 UI exact/61path/5raw/selfhash核验；原FAIL/冻结保全。
 直接用户已确认Cursor复核通过并先前授权0373至0379逐项签收/适用门禁通过后合并。VR037801原件schema/self/raw与两候选parent/tree核一致，AP037701绑定11ffb5f24daf2c90f469166429eccc6a1e23a495、AP037801绑定d5602ac147d8fcd6692afc98da4363ba9f11718c，仅治理/保管/格式及如实阻断的盘点。原报告JSON/MD/全文逐字节保管，当前metadata ACCEPTED，原AP037301/AP037901/失败/tag/候选不改。50行为pin/new registry/AP030501校正/Release/临床门禁未签。HANDOFF-INDEX仅新后继修报告指出420–422尾随空白。
 
 0374/0375不作伪SUPERSEDED_BY；本机ACI0381直接从e2bbb7a建立新CI返修，原业务/七文档与verify保留，仅固定原件密文/8用例和隔离PG接线。原旧SHA失败保留，须新实际CI及非实施者增量复核。数据归属/权限/审计/临床安全/API/迁移无变化；未跑新业务测试因为此签收交付只有metadata，不代表生产。建议karpathy-guidelines。无merge/deploy，GO_LIVE_WITHHELD。
+
+## codex@host | 2026-10-13T09:27:41.342500+08:00 | ACI0382接受范围证据/校正草案与新registry准备
+
+W02/W24实施后继Parent92eb05ace588a1a88d65309220b825c88d17654b，50补充映射（34录音/16目录）绑定原AP/VR/freeze/pin/当前blob；完整937业务/44原记录+5追加/60必交、184原件保管。未改原AP/VR/失败或已接受业务。新增离线checker与9真实Git/原件负例PASS、25原需求合同PASS，授权探针与原Release均明确拒绝；其余治理和原scope合同实际结果见本项checks/日志，不把自测称独立接受。
+
+新增发现AP030501与VR030504均占位自hash、AP/候选WI实施主体antigravity而VR记codex；VR原件d087与Git副本00ee仅CRLF/LF差异，raw保管和HOST等级保留。新校正草案未签；须非实施者原始证据补审再owner。表为注册表准备，不是活动v2registry；旧selector/registry/guard全部不动。API/迁移/租户权限审计/Medplum临床ERP经营/医师确认均无变化，无患者Provider/云写入、merge/deploy或临床激活，GO_LIVE_WITHHELD。
+
+下一：其他AI按给Cursor复核提示词绑定本项candidate.json新exact独立核证（无需重做373/九refs/379/381原切片）；通过后owner适用接受与校正，新正式registry自身复核签收后才可受控激活/实际Release。实施者不终验。建议karpathy-guidelines。

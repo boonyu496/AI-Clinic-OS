@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0356",
+  "title": "W11采纳回填与提炼空态来源文案返修",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "ai-copilot",
+  "objective": "严格V1 W11/SCOPE-SCRIBE-04：依据VR035501 2.2修复采纳回填、提炼空态、来源片段提示三个前端缺陷；保存原未确认/手工文本/隔离与正式确认边界，提交可独立复核后继候选。",
+  "non_goals": [
+    "不改后端/API/迁移/依赖/规则/旧VR/AP/接受scope或selector",
+    "不覆盖医师已写文本或已确认病历，不虚构来源/转写/确认",
+    "不自验最终通过，不部署/push/merge/DB/Provider/真实患者"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    ".agents/work-items/ACI-0356.json",
+    ".agents/work-items/task-requests/ACI-0356.json",
+    ".agents/work-items/agent-outputs/ACI-0356.json",
+    ".agents/work-items/evidence/ACI-0356-*",
+    ".agents/work-items/handoffs/ACI-0356.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0356-SCRIBE-ADOPTION-REPAIR.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改后端/API/迁移/依赖/规则/旧VR/AP/接受scope或selector",
+    "不覆盖医师已写文本或已确认病历，不虚构来源/转写/确认",
+    "不自验最终通过，不部署/push/merge/DB/Provider/真实患者"
+  ],
+  "acceptance_criteria": [
+    "DEFECT01实际Card→工作台→ManualNoteDraft回填/dirty及确认结果一致；恢复加载、重复采纳、保存失败/期间编辑和切Encounter/只读场景覆盖，不能假成功或覆盖手工/正式记录",
+    "DEFECT02已提炼空内容显式提示且不假采纳；加载/未录音状态分开",
+    "DEFECT03无sourceSpan时不显示未提供或伪造全段来源；真实片段/不确定性保留",
+    "Doctor Web单测、全typecheck/相关build、治理/工单/交接/覆盖/格式/lint/敏感日志及共享源/index/旧标签保全通过；完整候选待不同AI复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0356.json",
+    "integrity_sha256": "ce537f946e71bbb0d0fd3c136f88c82fbd8606803cf36705209a6570d8f7cb7b"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0356-owner-repair-request.md",
+    "integrity_sha256": "d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0356.json",
+    "integrity_sha256": "acd9fd4f9b77028fbe50a7f2b7005d851a535065093ef020d185dc1dd70d7fe0"
+  },
+  "integrity_sha256": "1a04e85f29f4e5625393a46f538e61bf29921f971ade93954de95b9b7b12b863"
+}

@@ -1,0 +1,14 @@
+{
+  "work_item_id": "ACI-0373",
+  "acceptance_id": "AP-037301",
+  "candidate_sha": "e8134d2976e2778826ccfa4f65635100b8e8a731",
+  "parent_sha": "e4fb4f714980ddcc8f345e2420c3711796e6ac89",
+  "review_base_sha": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "tree_sha": "505fdab67e76fb91d8247125008aed726056bfc0",
+  "review": "VR-037301",
+  "frozen_source": "C:/Temp/c373",
+  "local_tag_created": false,
+  "original_candidate_unchanged": true,
+  "release": "PENDING",
+  "go_live": "WITHHELD"
+}

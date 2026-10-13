@@ -1,0 +1,323 @@
+{
+  "work_item_id": "ACI-0371",
+  "predecessor_work_item": "ACI-0370",
+  "accepted_predecessor": "3879847cc0545f626b802b8841f406da545f1d23",
+  "owner_acceptance": "AP-037001",
+  "candidate_sha": "295b14e59bb26029db4f0e6b03617f58b048e6b8",
+  "parent_sha": "3879847cc0545f626b802b8841f406da545f1d23",
+  "review_base_sha": "3879847cc0545f626b802b8841f406da545f1d23",
+  "tree_sha": "57645430dfbd2808e82253e822f9624c404e8e92",
+  "worktree": "C:/Temp/c371",
+  "branch": "codex/aci0371-w04-workspace-catalog",
+  "changed_paths": 61,
+  "business_paths": 7,
+  "path_bindings": [
+    {
+      "path": ".agents/work-items/ACI-0370.json",
+      "raw_sha256": "076fe7c6516dde92037252c8a58c14ba315123b2f3c49923361566fe74ae044a",
+      "git_blob": "38dc16c3aa8693becb1ab40292597918ffc073d0"
+    },
+    {
+      "path": ".agents/work-items/ACI-0371.json",
+      "raw_sha256": "2e210bbed9c6c923506b2f1325570bae57256a8845cec457ca75b044ed816b0f",
+      "git_blob": "87c50c3509f6e4ae8a5cc5ba0f1ad62579677cac"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0371.json",
+      "raw_sha256": "db75506a598ed405636a4753c9a62eb33ec6006706f7413a7006ac1149ba90fa",
+      "git_blob": "da4836e5b34f9c648f899de90775640159ec13e8"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0370-owner-final-acceptance.json",
+      "raw_sha256": "14863bfd63f623c8a19f0e5c8b7752ec52f1a9928a5252cb89ffe94bbeed35c2",
+      "git_blob": "dcea86ab786ddca3187e04001b3e316411081845"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/format.txt",
+      "raw_sha256": "02ffd970bba4a1b73f6136adf845f5789ad2f25e177f6fc2140ce8ea4824a96d",
+      "git_blob": "feac1dd53673c1b1dc84b6b0c1e2f805889dfe0b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/governance.txt",
+      "raw_sha256": "a25c3c44ec12eeb164d8165c960ff86c54dca69ac2aaf5bc6058f72a01be59da",
+      "git_blob": "e0aa834ea74ef00ab25b0f920b39bfe643dda4ab"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/handoffs.txt",
+      "raw_sha256": "6b92cd0aa766b62c7aa96bb715f29cdc3d74639873bdcde52c5e4d1ac2471b65",
+      "git_blob": "a3ae0a6761e2d3a5fb5effe6c1fb86f5c4df4fe5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/ledger.txt",
+      "raw_sha256": "ce1dd6c2b000f75e15db63cbbdc39770085f9a847283a96ee807125ed491fcb7",
+      "git_blob": "6ef3dd599f62e5d540390b58ac54bb6fb803a389"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/lint.txt",
+      "raw_sha256": "e2249b6d5f0c67595f8f1420670cc6e8ca120469128580337a7318fe8d7f80fa",
+      "git_blob": "ef3a3786440da6b95ccc0df1ac6ac53159aee51f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/pg-identity.txt",
+      "raw_sha256": "02f84109a01305bd96f6862c6ac5dea1a8f582e67dd23dceba8a1b0f4fb85536",
+      "git_blob": "2e536f1699529772634f8218b5b48200c3c35f89"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/pg-tests.txt",
+      "raw_sha256": "835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e",
+      "git_blob": "84071809e4eaa5bcd1b316cc5b78e1f7b6fb3129"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/schema.txt",
+      "raw_sha256": "fca0d18d4774e536629202c267eeca66bbf685ab8ec70fd91c97231c6332c371",
+      "git_blob": "5f7f5f6a9bc86653dc42072fb9ac9fa2043787ba"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/scope.txt",
+      "raw_sha256": "29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74",
+      "git_blob": "d15a3fae720237706b70173f5d359975c822387c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/sensitive.txt",
+      "raw_sha256": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f",
+      "git_blob": "a57d14b4bdad0aa3876a8887ead4db8616acf2b6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/source-lint.txt",
+      "raw_sha256": "13353c18c5d5942873473d7e9b45563848952e033059d6f7468cd5c98432566a",
+      "git_blob": "aff1d0eec370dd5b97d07dfbd8fa714f4744bb43"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/tests.txt",
+      "raw_sha256": "9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0",
+      "git_blob": "dd804238685cc83a58feb113e93a82f356c0fc4a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/typecheck.txt",
+      "raw_sha256": "b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051",
+      "git_blob": "3c943ab36158b0f33da19872e2d5163ad3a2bd49"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-VR-037001/work-items.txt",
+      "raw_sha256": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d",
+      "git_blob": "d7f7d69c8140c632f9833dc9faff80a56837cadb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-accepted-freeze.json",
+      "raw_sha256": "8a046f7ee54809e4953ee5c6b59fc353147a0f3fd6f10238437a63a542f5f46b",
+      "git_blob": "4aa2aa386ed6f9cc852feda504132d20c2443c98"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-candidate.json",
+      "raw_sha256": "04b3e2f70aa702531c116fc3a302d6531186a955621ea4955bfcf67111b38fff",
+      "git_blob": "3e43f7399836d53bbb4e0df8f3b821cdffffa650"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-owner-acceptance-and-next-request.md",
+      "raw_sha256": "d89ba330b16b300616b380f242e2914870b6129d8ec9069db58dfdda5cc341de",
+      "git_blob": "967e202eb392de50f82de3d2aea2c0a0434a3971"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-owner-acceptance-check.json",
+      "raw_sha256": "0e32392b6b2484db24390021f10494852e8e1ddf12ce5a7868ec5f1a651bcb30",
+      "git_blob": "151928fd18a2ff8bda2e0f06f1ea72baf71351f9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0370-pre-acceptance-work-item.json",
+      "raw_sha256": "97196c6e684ef792ad0085ecccbe62a7b56a78caacb3587113d9549436134575",
+      "git_blob": "e25a0bac2f5a34cef54ea06ca73226f519062518"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/backend-tests.txt",
+      "raw_sha256": "2604b76d3c41509728ecfe35d6769a168d83dfedefa41d3046906e264290fea6",
+      "git_blob": "3b18edacafaac6bf403cb87af3d0abb1f7bed2fe"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/browser.json",
+      "raw_sha256": "cedf6dc03a4d0b378516cdb059da6180dfbf0df4cb51eec6ca09885d51e4b3ae",
+      "git_blob": "6df56724792f6eda0f013d1c9256a16f359e68fc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/checks.json",
+      "raw_sha256": "e95b86a1709c47f4026abbb85f2363154f7c5d85ff135f255f0584d31caa1bb5",
+      "git_blob": "1c162691427b79ac6ada54c8f9fe9161219964fc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/format.txt",
+      "raw_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+      "git_blob": "8bd88548b1f53ae8837325bfd8b859dbe57b4a24"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/governance.txt",
+      "raw_sha256": "fe9f60a7450bc4d6e975c96f6af1c167d5efae9f0822c832c118600d9419f6e5",
+      "git_blob": "f0b6f9eae08cb3d4b288dc0da1a16cff151fa7a0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/handoffs.txt",
+      "raw_sha256": "8c7045e533a2d44f67b58153112b50fbab4c8bfd563d1f885c090a1ec05ebe0f",
+      "git_blob": "816c42bc8b943d155aa056d8d97619f554047e6f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/initial-failures.txt",
+      "raw_sha256": "2d6faa65dc87c49aeea85dd41acf419e2e17321abc460a197a174de2ccbf6534",
+      "git_blob": "d50d6baabc484ff2d3e36c04dfcc86b73b53a404"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/ledger.txt",
+      "raw_sha256": "4384fc67cea33753d71ba609538c08fd82731ac562e3bc2dfe694d7980dda651",
+      "git_blob": "199ab1689e8b5ce2d05d1563a890ef6a5aa5fecb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/lint.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/owner-authorization.md",
+      "raw_sha256": "5040149f279c05995b311605b7adbf32ce155d4b8ecf0fde042dc4d9b2329fc0",
+      "git_blob": "862cdf3f8516ed867a44ca7d56253709de8764cc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/schema.txt",
+      "raw_sha256": "5ae1b59cf0177ce629072e237b18ea4520b625bbc4f8324a03c91276db233149",
+      "git_blob": "cfa304f7319ddb9a6407e1d69e77a5fb97945b02"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/sensitive.txt",
+      "raw_sha256": "d00fc77f2ea207daabdb4cfe941d7414a939f42aea55bc0984c336d9ad6d2278",
+      "git_blob": "f1d35309e1d82a00ba0c1f4341b50368268e0741"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/source-lint.txt",
+      "raw_sha256": "b43b32faf739d116c1edda7d4f38dfd7a8bdc556c2e62f1fe69165486b5d5ee4",
+      "git_blob": "723dd67a6dc8d2d6df05e9cafd2081d7e66fd880"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/tests.txt",
+      "raw_sha256": "cfc5ce9eef0bd01caf0d2dc266777e1699d17723ccaca26e54808cbee50539c8",
+      "git_blob": "144b47a3a1d679ac9f17df2fcca0fb84e078535c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/typecheck.txt",
+      "raw_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9",
+      "git_blob": "65a3cea1e1d3dcdf347f390f0b2fff4019a52c64"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0371/work-items.txt",
+      "raw_sha256": "8cd2c93103b770474cf0b84285ad6d9a1ce6ba0e303bd2a04ccde08f677fc603",
+      "git_blob": "6056e0ad0880c09b54f1fe3ee55dd9ef24b88c40"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0370.md",
+      "raw_sha256": "77da5838731ad23369ce28a31ae56a178b414e78de7eafb06d3ac804bc185b1a",
+      "git_blob": "029cc3771def2740110a00a32b4125cbd7405f1e"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0371.md",
+      "raw_sha256": "22af8bb00956d669fc02ad9f5c375460db859462b6b5ccd14b68fc3912478a9d",
+      "git_blob": "7245f6ef3b4c9f04ea60fb806c7effa2ea24fdc1"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_sha256": "ccba7a7b75c59dba9d79684950a451fc7f3664b13a3604a14adfc818f3500c18",
+      "git_blob": "9a068d918f038e8e5bbd67ed55262d3665e345a0"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0371.json",
+      "raw_sha256": "57ce7bffcba04d694a6611786570cf646b3686a43c0bb0f8f8195c47642506b6",
+      "git_blob": "269f404da18fd8fe6950a657ddfa41ddcbf37240"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+      "raw_sha256": "5195c35f09864d94bd02b779d916461154142f807d2fd805d66e800cf45313d5",
+      "git_blob": "28672587314b892b982dcf1f38b8b9e8226a2a87"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0370-VR-037001.md",
+      "raw_sha256": "64737b7b1f1dc38e2974ff01e992d9e5777fc0dfcdf833fdfb7618b7dbd45f4c",
+      "git_blob": "50e5421797d1f8989ae455d0de0c3975e5460af1"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_sha256": "56b723d12e60e58dbb0ada1b331df515c6618f6437db3114cb49916f1a2dc9e3",
+      "git_blob": "faa5de3bedd11708002468a35b034413a08d3fc4"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "raw_sha256": "d20f2d9db442ab4c896a561760a4404ba37f93d33a7fc4533871f7de79037406",
+      "git_blob": "8a382d6564f45f1d9700d158cb42f9a191422744"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "raw_sha256": "c208c20c665c6fe92c89065bfbf05d5def1ffc7f2ecaa4e99c8bc1174ea9e53f",
+      "git_blob": "a143fc4f1feaf78fd493adac094d7cc783316bb4"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "raw_sha256": "e61ef286e246f0a28f36f19187fe8c372c1d419b767a4be6f5f87a97320f46a5",
+      "git_blob": "6fea84eb1671f1512dceeaf8014af65ffcf7b1c9"
+    },
+    {
+      "path": "apps/doctor-web/src/api/diagnosis-catalog-api.test.ts",
+      "raw_sha256": "533b7b132e1d7bf0b0eea14984ad62ef924ce2eb4c0b16d02e2eaa4373b4d8ac",
+      "git_blob": "be4e31dab6013f54514b402557cecc298f406b54"
+    },
+    {
+      "path": "apps/doctor-web/src/api/diagnosis-catalog-contract.ts",
+      "raw_sha256": "8b4bc0066d3a50fe490d9fd55101f49db83e992b7eaf1fe5c1543baf7c72f917",
+      "git_blob": "ae61ba9b8b53e16035e6c9f5892d4feab1b91b43"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+      "raw_sha256": "9c03e9dc15322ddb821154e1ce867c43960f8c1863342ce48edce0149044894b",
+      "git_blob": "dcd7c936b154aa86dd12a85d2f355ab391ff7e42"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+      "raw_sha256": "d4fceedd79d550589fb4968a9e8e144199ceea376de36e9a0c1e84ea1cafc950",
+      "git_blob": "00e0ab77dfded405cc43135cc2664b8bb45290d5"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.test.tsx",
+      "raw_sha256": "c2c0f7961878f45d4bb1ac3f6698d6f9c0465f5fea3e178f74580c0893438860",
+      "git_blob": "f54955c2ebb59246fa5126707625f332ff258998"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.tsx",
+      "raw_sha256": "d4b9f5c53d233b3b54957f923c035627fd2ba2bd1038e216f378efa2804082d3",
+      "git_blob": "5b45205dbee14cb17938f4af7d1076055429af85"
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "raw_sha256": "26fa821eac43b610ae4433e01be1bd4f19607c21cdab8fa5a475b7794e4da894",
+      "git_blob": "bd749f128224f399230a8b446e6f9faa320a76bf"
+    },
+    {
+      "path": "docs/16-TEST-STRATEGY.md",
+      "raw_sha256": "21454e861a44027761097a8512328bb9e2dca2f17d2ae2d4fe6b997ff436533c",
+      "git_blob": "3506efbfc2060866c869a77d358b0850a7d1b0f9"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_sha256": "a980a2e63c07535f8d3664286ac0e91c75e7af907dbdb5db8aecfc812d9787ad",
+      "git_blob": "d7ee48d9ca31676409e7a849b8d9f07ec172ad77"
+    },
+    {
+      "path": "docs/governance/ACI-0371-W04-WORKSPACE-CATALOG.md",
+      "raw_sha256": "439fbe9694a7e8a2c7a0fbef96205a6dc18681f2335130305867fb8e827b9ee1",
+      "git_blob": "10ea92aae2167c6db0042051cd530dbd5bafc0cf"
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "raw_sha256": "b4ac381d0f115e92c32b97b91d80605888e6cfb01ff7e0f85dae6492b35bd80c",
+      "git_blob": "959c708b15b48119f9af34a4efd8c8585f99d0f4"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw_sha256": "5149f062c9cd3e24cef0dfe5b1c7b6b33a44d2ef197d2eceed1a7e8b261b4ac1",
+      "git_blob": "9358e32e63d7f131851ed46b4937a4b0c4eecd29"
+    }
+  ],
+  "acceptance_boundary": "UI self-tested 408/0skip and local synthetic-browser desktop/mobile; independent review/owner pending. Predecessor AP037001 only; original FAIL preserved. No real FHIR/patient E2E, enablement, merge/push/deploy.",
+  "integrity_sha256": "3118e7629b4bf57cfd9cf015575e7adae83bd67cc8245b7cc416d6169234d5f4"
+}
