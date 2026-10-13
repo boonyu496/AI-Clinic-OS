@@ -1,0 +1,27 @@
+{
+  "work_item_id": "ACI-0391",
+  "candidate_sha": "afb6e38d1eae55c8a3056e1d57dbe7e82fae39cd",
+  "parent_sha": "89aaf98a09badd11df7f6651599764179b906ceb",
+  "review_base_sha": "89aaf98a09badd11df7f6651599764179b906ceb",
+  "tree_sha": "2e2918d9b8662996191f7461f900182241073869",
+  "source_raw_bindings": 37,
+  "source_scope_command": {
+    "command": [
+      "node",
+      ".agents/scripts/check-request-fulfillment.mjs",
+      "--base",
+      "89aaf98a09badd11df7f6651599764179b906ceb"
+    ],
+    "exit_code": 0,
+    "captured_output": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=37\n"
+  },
+  "stage_check_completion": "Prior staging scope command had yielded while local commit completed; awaited its final PASS before source pin; no mutation followed source, clean state/raw37 checked again",
+  "private_workbook_sha256": "73888112fdecf74f331fc9dbd6a36b47b685bbc14f01121a0601a8077430046b",
+  "old_code_and_selector": "NO_CHANGE",
+  "scope": "PROJECT sanitized observation only; actual manual CLINIC receipt distinct and not business execution ticket",
+  "api_writes": 0,
+  "go_live": "WITHHELD",
+  "own_independent_review": "AWAITING",
+  "evidence_successor_note": "Only pin/postcommit/handoff append follow source; code/metadata selector/private actual output not changed",
+  "integrity_sha256": "0001901d0429dc58576f2937273e9bd3029da77aad5619ae09ec38f7a78f9f61"
+}
