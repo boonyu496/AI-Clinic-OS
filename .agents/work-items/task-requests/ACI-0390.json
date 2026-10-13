@@ -25,7 +25,7 @@
   "message_id": "803cb879-7082-49a2-975e-63ccb0cbc4a7",
   "message_type": "TASK_REQUEST",
   "producer": "orchestrator",
-  "consumer": "verification-release",
+  "consumer": "clinical-domain-data",
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0390/owner-authorization.md",
@@ -117,5 +117,5 @@
     "schema/self/raw/治理/需求范围与相称提取/导出验证通过，新390待独立复核"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "1f1b05836a8952807d090488437c8b353a77a48616930cc83248c3085feebe44"
+  "integrity_sha256": "e1dc7d90a179b9ce8118036c4a17e3557eed9e5e6a72e5f06487dfff5edf2f3a"
 }

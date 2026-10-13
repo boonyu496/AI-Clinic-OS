@@ -24,7 +24,7 @@
   },
   "message_id": "9d7a81f5-9052-4c65-aa28-db23de076c14",
   "message_type": "AGENT_OUTPUT",
-  "producer": "verification-release",
+  "producer": "clinical-domain-data",
   "consumer": [
     "verification-release"
   ],
@@ -137,5 +137,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "d25b2da0124164a3a46fbfd5f6a651d6663e55821db0b4a5d5e34c6d0089caea"
+  "integrity_sha256": "57071e3a89f2e32ed282324b75d2ca41f023a6ccbc1627bb7ef7296c9d33ac49"
 }

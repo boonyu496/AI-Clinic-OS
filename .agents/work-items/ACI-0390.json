@@ -10,7 +10,7 @@
     "tenant_id": "GLOBAL",
     "clinic_id": "GLOBAL"
   },
-  "owner_agent": "verification-release",
+  "owner_agent": "clinical-domain-data",
   "objective": "W12/KNOW-01：从owner提供的两份真实进货单只读整理实际产品与来源行，严格区分重复/不同规格厂家/非药品和未核验字段；复用0327既有F01-F04软件，不导入库存或制造许可/说明书/医师纳入。W04无新增沿用旧材料待核验。",
   "non_goals": [
     "不改任何接受代码/CI/infra/schema/业务/旧AP-VR-hash-tag或selector，不重造来源校验/推荐器",
@@ -58,15 +58,15 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0390.json",
-    "integrity_sha256": "09a94e554d679c324cb655bb1e955f5636bfdbe4b9e67d55570c20554eefd19b"
+    "integrity_sha256": "58a3c4ffdf82dc8d3cba97a1bc0e127fb4aa76e97c0ea673d8f9c9e226816a82"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0390/owner-authorization.md",
     "integrity_sha256": "51d246e866cf3f92cc7448e00154144edac110f96bfb815c9571ae590025f597"
   },
-  "integrity_sha256": "e23933af8492370c0ddca772459f5ecbf7320f06629ea4c94c0bd8db14aceb28",
+  "integrity_sha256": "7210f9e6c8fc20e7b807eb1217eeefb27e98188d557904cd5e9236e6e652f279",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0390.json",
-    "integrity_sha256": "b3e1f7b84b143296097274ad96d202c2bc8d8056a49c5ca95c68d0a824f2c0ed"
+    "integrity_sha256": "a32dd8de10565f211426ef4532b74b17fae67b26facbf387d2f229f04ae6e16f"
   }
 }
