@@ -1,0 +1,10 @@
+
+ RUN  v4.1.10 C:/Temp/c395/apps/doctor-web
+
+
+ Test Files  3 passed (3)
+      Tests  74 passed (74)
+   Start at  23:38:26
+   Duration  9.75s (transform 1.18s, setup 1.06s, import 1.58s, tests 6.29s, environment 5.30s)
+
+$ vitest run "src/AppDrugErpMappingPanel.test.tsx" "src/api/clinic-api.unit-basis.test.ts" "src/api/clinic-api.test.ts"

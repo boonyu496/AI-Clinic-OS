@@ -1,0 +1,80 @@
+{
+  "work_item_id": "ACI-0395",
+  "execution_principal": "codex@host",
+  "level": "SYNTHETIC_COMPONENT_BROWSER_OBSERVATION",
+  "browser": "Codex IAB via cua_repl",
+  "url": "http://127.0.0.1:18595/",
+  "observed_at": "2026-10-13T23:32:07.752831+08:00",
+  "source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "e88399966af3f01e306787b77d6c205f6a789765258fba4ce17c75f57fd238cf",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "123894a62e6250b1a1fe2ca8024e571bf4325c05ec431e7f9424b71bf624beda",
+    "apps/doctor-web/src/api/clinic-api.ts": "5b6122d807697bd31303417d0676e637ac44a4a385bf3443f70996588e4dee1a",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "57178cc14ec2dda54b1f71838a9a58249762e87c19b94e309d8705cb27c1d7e2",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "95413b6dddda5460edd3043458cf4e6a3d99762e36e0793017214047dbde0e2f"
+  },
+  "screenshots": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/final-desktop-extra-large.jpg",
+      "integrity_sha256": "e9743e85897f952c3bf08c4f6f5c0d7f9f42ffe7f6cccf8c19f59303f237dfbd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/final-desktop-large.jpg",
+      "integrity_sha256": "8f5d9cf3496f4543fcf8286fd3f0f92ad75bc5c22c395b5ec310a1face5b8721"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/final-desktop-standard.jpg",
+      "integrity_sha256": "cf0da04d18682ba08ea7bff5fd9ffa71c9ccf268e17db0b73e8ddc64feed42da"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/final-narrow-extra-large.jpg",
+      "integrity_sha256": "79b1d66362ad3cbc433b92325758bfa9141c7a9d29f841caff0b94da28aaf7de"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/final-narrow-large.jpg",
+      "integrity_sha256": "b6da3870bdbb65f51ccc88a02853f17cb5d284e51443845f6ca2f689fb061e4e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/final-narrow-standard.jpg",
+      "integrity_sha256": "0d85dd2429cd00b802a5bc49b7d3a2646dec304fb38b533d993cd20b7ff764da"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/final-narrow-technical-keyboard.jpg",
+      "integrity_sha256": "d0d148280f2f3f030ea558a77fac1112141ffdaee1be86e8ec4cae3b2ddc43ff"
+    }
+  ],
+  "all_screenshots_opened_and_visually_inspected": true,
+  "matrix": "Desktop requested1280x900 andnarrow390x844; standard/large/extra-large actualtoken switch. Narrowreported innerWidth391/scrollWidth391 (backend rounding); all6 combinations real screenshots.",
+  "states": [
+    "list loading",
+    "basis loading",
+    "empty search",
+    "read dependency failure",
+    "missing clinical profile",
+    "server version drift",
+    "saved with list refresh failure",
+    "unknown save outcome",
+    "ready withcollapsed/expanded long technical identifiers",
+    "unchecked/checked andkeyboard focus"
+  ],
+  "keyboard": "Narrowlarge: Space oncheckbox changed unchecked=>checked; Tab moved to enabled confirmation button; read-only DOM activeElement text=确认映射 andoutlineStyle=solid; screenshot keyboard-confirm-focus.jpg.",
+  "geometry_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0395/final-geometry.json",
+    "integrity_sha256": "0ad4d19ddef02495c2768688724cf032814c470f3f65d6529a70e3ed07936b7c"
+  },
+  "before": "50382899 Git panel andCSS bytes reproduced outside repository with path imports only, isolated synthetic empty GET; screenshot before-desktop.jpg. API helper iscurrent but no write performed.",
+  "observations": "Current rendered states: no overlap or horizontal overflow seen. Native single-line specification input isscrolled/truncated as expected; complete adjacent规格核对 text wraps. Technical UUID/version collapsedbydefault andwrapswhenexpanded. Checkbox left alignedwithlabel; longlabel andactionsremainreachablebyscroll.",
+  "limitations": [
+    "NotactualfullClinicadminpage/authentication/realERP/PG/FHIR/E2E",
+    "Notallstate*viewport*fontcrossproduct; all6 ready combinations pluslistedstates",
+    "No formal accessibility certification, screenreaderor200%zoomnotrun",
+    "Unknownoutcome blockscurrentmount; reload recoveryisnotdurableandneedsoperatorreconciliation, noreplaypolicyadded",
+    "3recurringinventoryratiosand31actualproductclinicalprofilesstillgated"
+  ],
+  "go_live": "WITHHELD",
+  "integrity_sha256": "caee66d18305c3ffdb55dace413c43da2cb340a36cc553b0ee6231f1650e500a",
+  "initial_visual_source_and_screenshots_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0395/initial-visual-verification.json",
+    "integrity_sha256": "8126265ea0974e79d10adbc4f7a688775351b968be6f442f4b214727b2e7e885"
+  },
+  "final_css_recheck": "All6 readyviewport/fontcombinations andlongtechnical/keyboard/geometry re-observed afterCSScolocation; initialanomalystate screenshots remain explicitlyboundtoinitialsource ininitial_visual_source_and_screenshots_ref. Originalglobalstyles.css equals reviewbasebytes; CSScontentmovedunchangedexceptform specificity."
+}

@@ -1,0 +1,86 @@
+{
+  "work_item_id": "ACI-0395",
+  "commands": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\corepack.cmd",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/AppDrugErpMappingPanel.test.tsx",
+        "src/api/clinic-api.unit-basis.test.ts",
+        "src/api/clinic-api.test.ts"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395/code-check-0.txt",
+        "integrity_sha256": "e9c1c3cd0520270c6fa9c1e8d66eaba115831a504a8f24388847d21c29c14882"
+      }
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\corepack.cmd",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395/code-check-1.txt",
+        "integrity_sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+      }
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\corepack.cmd",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "exec",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+        "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+        "apps/doctor-web/src/api/clinic-api.ts",
+        "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395/code-check-2.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+        "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+        "apps/doctor-web/src/api/clinic-api.ts",
+        "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+        "apps/doctor-web/src/AppDrugErpMappingPanel.css"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395/code-check-3.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    }
+  ],
+  "business_paths": [
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css"
+  ],
+  "boundary": "Mock fetch and synthetic component only; no actual ERP/PG/FHIR/E2E",
+  "dependency_mode": "Existing pinned dependency junctions; no install; command-local verify-deps-before-run=false",
+  "all_checks_pass": true,
+  "integrity_sha256": "25f3decf4e174f636bad9e238520271655da0ced3be22fb29ee397ea7dfe7529"
+}

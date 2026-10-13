@@ -1,0 +1,2 @@
+REQUEST_FULFILLMENT=FAIL
+REQ-W01 implementation artifacts: evidence raw hash mismatch: apps/doctor-web/src/styles.css

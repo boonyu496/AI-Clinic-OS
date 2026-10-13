@@ -1,0 +1,111 @@
+{
+  "work_item_id": "ACI-0395",
+  "execution_principal": "codex@host",
+  "level": "SYNTHETIC_COMPONENT_BROWSER_OBSERVATION",
+  "browser": "Codex IAB via cua_repl",
+  "url": "http://127.0.0.1:18595/",
+  "observed_at": "2026-10-13T23:32:07.752831+08:00",
+  "source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "2a05dcba82771a76fcb4083cda564f9b2a5a4a3c1ef4ae9258f5cc5aec4b1361",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "123894a62e6250b1a1fe2ca8024e571bf4325c05ec431e7f9424b71bf624beda",
+    "apps/doctor-web/src/api/clinic-api.ts": "5b6122d807697bd31303417d0676e637ac44a4a385bf3443f70996588e4dee1a",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "57178cc14ec2dda54b1f71838a9a58249762e87c19b94e309d8705cb27c1d7e2",
+    "apps/doctor-web/src/styles.css": "2afbc25d828b4c492d97edb17598b7736fb15d1dc346b5edf26acc733769e2ff"
+  },
+  "screenshots": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/basis-loading.jpg",
+      "integrity_sha256": "0647b0f608af44d615c9bac75c98b5f5a3d23f834806f4b8e574d1cead254684"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/before-desktop.jpg",
+      "integrity_sha256": "ef26f41e2b9eb0c88f81c9b3283c0e51325c471a0c30119349074dd8ba9c3532"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/desktop-extra-large.jpg",
+      "integrity_sha256": "3116054e65dfeff759a22c161a007facd99f8c3ef128cf8f914db04767eace89"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/desktop-large-technical.jpg",
+      "integrity_sha256": "85e026ac17ffe66f4d0a51384f0a1994283ebf348a86f9e8cb937a0941a8a53e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/desktop-standard-ready.jpg",
+      "integrity_sha256": "0e33e9a705ae1d44600e98099c62307b7e7fbd263ff063cb6e1f142137832c4b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/drift-rejected.jpg",
+      "integrity_sha256": "1e9f6340292ffa748e30d50b00a10ccb8f760b181889bfbe0a13b49c550d6e33"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/empty-search.jpg",
+      "integrity_sha256": "f35757d7a18e417aef8c25724bb9b918fff0bddc61dfb3a21624a769fd9c825c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/keyboard-confirm-focus.jpg",
+      "integrity_sha256": "bd170cc643ecc2f8095f9e28d92bfd18a431ff669298cf85e0cec368666f95c8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/list-loading.jpg",
+      "integrity_sha256": "c52b0d8f1b3159780711c81b0dfe0476108128fa2768597485f38c1e8d18c5ef"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/missing-profile-blocked.jpg",
+      "integrity_sha256": "2fa506b8ac296cb2aebc1ecccddc59752623e799b0861e47de601f723d5ee9f7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/narrow-extra-large-technical.jpg",
+      "integrity_sha256": "556291bbeefcfbde648965ccc1218d8051ccfbaec4fab9790843eb3290b932e5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/narrow-large-ready.jpg",
+      "integrity_sha256": "61f38cfee8d6f7af6f39dd33990e5ce75349569ab7e212aff24b5db12595e772"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/narrow-standard-ready.jpg",
+      "integrity_sha256": "580f93cc45466ed495c9a1dab9a19deb25dbdfc37cb96f7554a37e5881f4e1ee"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/outcome-unknown.jpg",
+      "integrity_sha256": "dcce0feccf5ce0f11ff6883a3b6d51865144c8ab47bfcee4ce61d9f76f48e0f2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/read-failure.jpg",
+      "integrity_sha256": "d23a9650a52b24e7e6c533b2ab49722f2e81abb2c5ae9251bf5744437219129d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395/saved-refresh-failure.jpg",
+      "integrity_sha256": "d153fa8149720e89cdf53e594cde7e91efb6d9e86b625570de61d0fd81048ced"
+    }
+  ],
+  "all_screenshots_opened_and_visually_inspected": true,
+  "matrix": "Desktop requested1280x900 andnarrow390x844; standard/large/extra-large actualtoken switch. Narrowreported innerWidth391/scrollWidth391 (backend rounding); all6 combinations real screenshots.",
+  "states": [
+    "list loading",
+    "basis loading",
+    "empty search",
+    "read dependency failure",
+    "missing clinical profile",
+    "server version drift",
+    "saved with list refresh failure",
+    "unknown save outcome",
+    "ready withcollapsed/expanded long technical identifiers",
+    "unchecked/checked andkeyboard focus"
+  ],
+  "keyboard": "Narrowlarge: Space oncheckbox changed unchecked=>checked; Tab moved to enabled confirmation button; read-only DOM activeElement text=确认映射 andoutlineStyle=solid; screenshot keyboard-confirm-focus.jpg.",
+  "geometry_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0395/narrow-geometry.json",
+    "integrity_sha256": "07d154880ae14d2209f004dfc189ffc9c3aa5292f3e16339a26f5e64e2cffea7"
+  },
+  "before": "50382899 Git panel andCSS bytes reproduced outside repository with path imports only, isolated synthetic empty GET; screenshot before-desktop.jpg. API helper iscurrent but no write performed.",
+  "observations": "Current rendered states: no overlap or horizontal overflow seen. Native single-line specification input isscrolled/truncated as expected; complete adjacent规格核对 text wraps. Technical UUID/version collapsedbydefault andwrapswhenexpanded. Checkbox left alignedwithlabel; longlabel andactionsremainreachablebyscroll.",
+  "limitations": [
+    "NotactualfullClinicadminpage/authentication/realERP/PG/FHIR/E2E",
+    "Notallstate*viewport*fontcrossproduct; all6 ready combinations pluslistedstates",
+    "No formal accessibility certification, screenreaderor200%zoomnotrun",
+    "Unknownoutcome blockscurrentmount; reload recoveryisnotdurableandneedsoperatorreconciliation, noreplaypolicyadded",
+    "3recurringinventoryratiosand31actualproductclinicalprofilesstillgated"
+  ],
+  "go_live": "WITHHELD",
+  "integrity_sha256": "24b48385af9b9e92d55f28924c1640a30f55cec0126d833f7ec9412123eac3f6"
+}

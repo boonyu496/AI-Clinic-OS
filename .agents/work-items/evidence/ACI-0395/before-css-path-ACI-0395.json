@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0395",
+  "title": "W12单位依据前端接线与视觉阻断修复",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12前端垂直切片：复用已接受394单位basis API，在既有mapping panel选择本诊所目录、复用已有SKU、读取只读库存/临床单位和版本、显式人工确认；切项/技术字段变化立即失效并拒绝迟到响应，加载/错误/缺资料/版本漂移有可读恢复，不视觉遮挡，保留服务端正式门禁。",
+  "non_goals": [
+    "不重设计全站/造页面设计系统或重造31表/商品码/临床与ERP连接",
+    "不改394已接受server/schema/权限/审计/临床确认/3循环比例，不写真实ERP/患者/stock",
+    "不把合成component/mock截图称真实ERP/PG/FHIR/E2E/生产验收",
+    "不自验收，不改旧AP/VR/hash/tag/selector，不build/push/merge/deploy/临床启用"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0394.json",
+    ".agents/work-items/handoffs/ACI-0394.md",
+    ".agents/work-items/approvals/ACI-0394-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0394-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0394-VR-039401.*",
+    ".agents/work-items/evidence/ACI-0394-VR-039401/*",
+    ".agents/work-items/ACI-0395.json",
+    ".agents/work-items/task-requests/ACI-0395.json",
+    ".agents/work-items/agent-outputs/ACI-0395.json",
+    ".agents/work-items/handoffs/ACI-0395.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0395/*",
+    "docs/governance/ACI-0395-UNIT-BASIS-UI-AND-VISUAL-QA.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+    "apps/doctor-web/src/styles.css"
+  ],
+  "forbidden_actions": [
+    "不重设计全站/造页面设计系统或重造31表/商品码/临床与ERP连接",
+    "不改394已接受server/schema/权限/审计/临床确认/3循环比例，不写真实ERP/患者/stock",
+    "不把合成component/mock截图称真实ERP/PG/FHIR/E2E/生产验收",
+    "不自验收，不改旧AP/VR/hash/tag/selector，不build/push/merge/deploy/临床启用"
+  ],
+  "acceptance_criteria": [
+    "AP039401 exact55/raw/VR039401/原scopeFAIL核证与旧源保持",
+    "typed basis response拒绝错SKU/缺字段/非法单位/数量/假confirmation标志，UI不手填单位/版本，不预勾确认",
+    "读取、选择切换/race、失败/漂移/重试、成功但列表刷新失败区分；任何旧依据不允许确认，实际权限仍server",
+    "桌面/窄屏/标准大号特大、长字段、加载空错误阻断、checkbox/keyboard/focus和主要动作截图实看无视觉阻断；合成组件范围明确",
+    "前端相称测试/API/类型/窄lint/format与治理strict/raw/fullscope通过，新395独立审核/owner另走"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0395.json",
+    "integrity_sha256": "af088c6e10453f5c40a81931cff9226a8a5cf21563a88c5c56ee9d0e0c2f6d5e"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0395/owner-authorization.md",
+    "integrity_sha256": "adba8981718dedde4579993968b71d17d1451ab5ed568bd343f90e3fad42a1d3"
+  },
+  "integrity_sha256": "70daff73813e5882395404e30118b3a78a788b49b6e1f5ae41f8c87385dedd8b",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0395.json",
+    "integrity_sha256": "62df0acf44bd0da16adf24d5ab190cb9a9a1a4632fd5031c89e06ae53abf719e"
+  }
+}

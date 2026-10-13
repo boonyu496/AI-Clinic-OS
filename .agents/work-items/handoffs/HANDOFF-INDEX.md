@@ -477,3 +477,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0393：AP039301接受52cde/VR039301全43包装来源与DRAFT设计。
 - [ACI-0394](ACI-0394.md)：AWAITING_VALIDATION；可信ERP单位版本与mapping/dispensing漂移软件门禁，161本地合同测试；0真实ERP写入/库存迁移。
+
+
+- ACI-0394：AP039401接受57b3921b/VR039401全55单位guard软件，真实门禁保持。
+- [ACI-0395](ACI-0395.md)：AWAITING_VALIDATION；单位basis前端/显式确认与视觉走查，74前端合同+合成截图，待独立。

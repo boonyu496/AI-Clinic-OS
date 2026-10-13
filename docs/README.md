@@ -327,3 +327,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0394可信ERP单位版本与映射漂移门禁](./governance/ACI-0394-ERP-UNIT-VERSION-AND-MAPPING-GUARD.md)：DRAFT / AWAITING_VALIDATION；隔离九源路径内容版本/basis GET/PUT再读/dispense drift守卫，161本地mock合同；0真实单位表登记/库存迁移或临床启用。
+
+
+- [ACI-0395单位依据前端与视觉走查](./governance/ACI-0395-UNIT-BASIS-UI-AND-VISUAL-QA.md)：DRAFT / AWAITING_VALIDATION；5前端路径、74合同与6视口字号组合合成截图，真实ERP/完整E2E/发布未验。

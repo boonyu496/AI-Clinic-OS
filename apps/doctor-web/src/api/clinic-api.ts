@@ -956,6 +956,26 @@ export interface DrugErpMappingReadResult {
   message: string;
 }
 
+function isDrugErpMapping(value: unknown): value is DrugErpMapping {
+  if (!value || typeof value !== "object") return false;
+  const data = value as Partial<DrugErpMapping>;
+  return (
+    [
+      data.id,
+      data.catalogItemId,
+      data.erpItemCode,
+      data.specification,
+      data.baseStockUnit,
+      data.dispensingUnit,
+      data.unitConversionVersion,
+      data.confirmedAt,
+    ].every((v) => typeof v === "string" && v.trim().length > 0) &&
+    (data.status === "ACTIVE" || data.status === "INACTIVE") &&
+    Number.isSafeInteger(data.mappingVersion) &&
+    (data.mappingVersion ?? 0) > 0
+  );
+}
+
 export async function getDrugErpItemMapping(
   drugId: string,
 ): Promise<DrugErpMappingReadResult> {
@@ -969,14 +989,68 @@ export async function listClinicDrugErpMappings(): Promise<DrugErpMapping[]> {
   const response = await apiRequest<{ data: { mappings: DrugErpMapping[] } }>(
     "/v1/clinic-admin/drug-erp-mappings",
   );
-  const mappings = response.data.mappings;
-  if (!Array.isArray(mappings)) {
+  const mappings = response?.data?.mappings;
+  if (!Array.isArray(mappings) || !mappings.every(isDrugErpMapping)) {
     throw new ClinicApiError(
       "DRUG_ERP_MAPPING_UNAVAILABLE",
       "药品映射列表无效，未展示任何映射。",
     );
   }
   return mappings;
+}
+
+export interface DrugErpUnitBasis {
+  erpItemCode: string;
+  baseStockUnit: string;
+  dispensingUnit:
+    "tablet" | "capsule" | "drop" | "puff" | "mL" | "patch" | "unit";
+  unitConversionVersion: string;
+  sourceUnit: string;
+  factorToBase: string;
+  confirmationRequired: true;
+}
+
+export async function getClinicDrugErpUnitBasis(
+  catalogItemId: string,
+  erpItemCode: string,
+): Promise<DrugErpUnitBasis> {
+  const query = new URLSearchParams({ catalogItemId, erpItemCode });
+  const response = await apiRequest<{ data?: unknown }>(
+    `/v1/clinic-admin/drug-erp-mappings/unit-basis?${query.toString()}`,
+  );
+  const data = response?.data as Partial<DrugErpUnitBasis> | undefined;
+  const units = ["tablet", "capsule", "drop", "puff", "mL", "patch", "unit"];
+  const text = (value: unknown, max: number): value is string =>
+    typeof value === "string" &&
+    value.trim().length > 0 &&
+    value.length <= max &&
+    !/[\u0000-\u001f\u007f]/.test(value);
+  if (
+    !data ||
+    data.erpItemCode !== erpItemCode ||
+    !text(data.baseStockUnit, 64) ||
+    !text(data.sourceUnit, 64) ||
+    !text(data.unitConversionVersion, 64) ||
+    !units.includes(String(data.dispensingUnit)) ||
+    data.confirmationRequired !== true ||
+    typeof data.factorToBase !== "string" ||
+    !/^(?:0|[1-9]\d{0,47})(?:\.\d{1,18})?$/.test(data.factorToBase) ||
+    /^0(?:\.0+)?$/.test(data.factorToBase)
+  ) {
+    throw new ClinicApiError(
+      "DRUG_ERP_UNIT_BASIS_INVALID",
+      "单位依据响应不完整，不能确认对应，请重新读取。",
+    );
+  }
+  return {
+    erpItemCode,
+    baseStockUnit: data.baseStockUnit,
+    dispensingUnit: data.dispensingUnit as DrugErpUnitBasis["dispensingUnit"],
+    unitConversionVersion: data.unitConversionVersion,
+    sourceUnit: data.sourceUnit,
+    factorToBase: data.factorToBase,
+    confirmationRequired: true,
+  };
 }
 
 export async function confirmClinicDrugErpMapping(input: {
@@ -997,6 +1071,25 @@ export async function confirmClinicDrugErpMapping(input: {
       body: JSON.stringify(input),
     },
   );
+  const mapping = response?.data?.mapping;
+  if (
+    !mapping ||
+    !isDrugErpMapping(mapping) ||
+    mapping.status !== "ACTIVE" ||
+    !Number.isSafeInteger(mapping.mappingVersion) ||
+    mapping.mappingVersion < 1 ||
+    mapping.catalogItemId !== input.catalogItemId ||
+    mapping.erpItemCode !== input.erpItemCode ||
+    mapping.baseStockUnit !== input.baseStockUnit ||
+    mapping.dispensingUnit !== input.dispensingUnit ||
+    mapping.unitConversionVersion !== input.unitConversionVersion ||
+    mapping.specification !== input.specification
+  ) {
+    throw new ClinicApiError(
+      "DRUG_ERP_MAPPING_RESULT_UNKNOWN",
+      "未取得可核实的保存回执，请刷新已确认列表核对，勿重复提交。",
+    );
+  }
   return response.data.mapping;
 }
 
@@ -1007,6 +1100,16 @@ export async function deactivateClinicDrugErpMapping(
     `/v1/clinic-admin/drug-erp-mappings/${encodeURIComponent(mappingId)}/deactivate`,
     { method: "POST" },
   );
+  if (
+    !isDrugErpMapping(response?.data?.mapping) ||
+    response.data.mapping.id !== mappingId ||
+    response.data.mapping.status !== "INACTIVE"
+  ) {
+    throw new ClinicApiError(
+      "DRUG_ERP_MAPPING_RESULT_UNKNOWN",
+      "未取得可核实的停用回执，请刷新已确认列表核对，勿重复提交。",
+    );
+  }
   return response.data.mapping;
 }
 

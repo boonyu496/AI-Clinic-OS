@@ -2,8 +2,8 @@
 
 - 在岗状态：FREE
 - 在岗主体：无
-- 最后活动时间：2026-10-13T22:21:46.931318+08:00
-- 当前主线任务：无。AP039301限定接受；394可信ERP单位与mapping/dispensing漂移软件候选待独立。
+- 最后活动时间：2026-10-13T23:32:07.752831+08:00
+- 当前主线任务：无。ACI0395前端与合成视觉候选待Cursor独立复核。
 - 允许修改路径：无。
-- 起始 SHA：5653d8f2f122639cc1459cb4ed6203eca9018c9c / finalsource见394candidate，共享HEAD35428不改。
-- 下一步：Cursor复核394完整九业务源+治理/原scopeFAIL，VR039401后owner；真实ERP单位/前端接线/库存精确基准迁移与临床/Release仍单独门禁，不改旧stock_uom/余额。GO_LIVE_WITHHELD。
+- 起始 SHA：503828990f5cdf99500dadc538841a1a3ec8acce；finalsource见395candidate；共享HEAD35428不改。
+- 下一步：按395candidate/review-request全增量复核产VR039501后owner；真实ERP/库存精确基准/31产品临床/Release仍单独门禁。GO_LIVE_WITHHELD。

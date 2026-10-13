@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0394",
+  "title": "W12可信ERP单位版本与映射发药漂移门禁",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/DISP-01软件后继：复用ERP inventory reader生成scoped内容绑定单位表版本，管理员mapping按当前可信scoped快照/基准单位/临床单位/版本核证且失败关闭，发药预览/确认阻断旧版本漂移；保留临床签方/权限审计/FEFO和3旧循环比例阻断，不迁移真实库存。",
+  "non_goals": [
+    "不重造商品码/31清单/registry/中央Decimal转换器，不猜或舍入3循环比例",
+    "不改真实stock_uom/余额/单位子表，不对ERP/患者/临床/库存写入",
+    "不以PROJECT/GLOBAL作为业务运行票据，不自验收，不改旧AP/VR/tag/FAIL或selector",
+    "不build/push/merge/deploy/启用；真实ERP单位迁移与完整W12/临床另门禁"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0393.json",
+    ".agents/work-items/handoffs/ACI-0393.md",
+    ".agents/work-items/approvals/ACI-0393-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0393-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0393-VR-039301.*",
+    ".agents/work-items/evidence/ACI-0393-VR-039301/*",
+    ".agents/work-items/ACI-0394.json",
+    ".agents/work-items/task-requests/ACI-0394.json",
+    ".agents/work-items/agent-outputs/ACI-0394.json",
+    ".agents/work-items/handoffs/ACI-0394.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0394/*",
+    "docs/governance/ACI-0394-ERP-UNIT-VERSION-AND-MAPPING-GUARD.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "services/integration/src/domain/clinical-drug-unit-basis.ts",
+    "services/integration/src/domain/clinical-drug-unit-basis.test.ts",
+    "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.ts",
+    "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts",
+    "services/integration/src/routes/clinic-admin.ts",
+    "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+    "services/integration/src/routes/dispensing.ts",
+    "services/integration/src/routes/dispensing.test.ts",
+    "services/integration/src/app.ts"
+  ],
+  "forbidden_actions": [
+    "不重造商品码/31清单/registry/中央Decimal转换器，不猜或舍入3循环比例",
+    "不改真实stock_uom/余额/单位子表，不对ERP/患者/临床/库存写入",
+    "不以PROJECT/GLOBAL作为业务运行票据，不自验收，不改旧AP/VR/tag/FAIL或selector",
+    "不build/push/merge/deploy/启用；真实ERP单位迁移与完整W12/临床另门禁"
+  ],
+  "acceptance_criteria": [
+    "AP039301 exact43/raw/VR039301/private核对与原范围外FAIL保持",
+    "相同ERP单位内容稳定版本；范围/商品/基础单位/因子变化均改变版本，冲突或非法因子拒绝",
+    "管理员受权read-only unit basis预览与确认共用domain合同，缺依赖/错scope/过期/错版本/单位不符/缺临床profile/审计失败均拒绝写入",
+    "发药预览与确认版本/基准单位漂移失败关闭且原手工临床流程不受限；3循环比例不自动创建或迁移",
+    "相称policy/API/reader/dispensing/固定安全回归与typecheck/lint/治理/schema/raw/范围通过，候选独立复核与owner另走"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0394.json",
+    "integrity_sha256": "86217a62f0772272888ed9e44ca495026ecd2bdc737a58a2827002cb659cb10a"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0394/owner-authorization.md",
+    "integrity_sha256": "624ac3e33bf8625613e3fa0e88a1a1ff716cb1db8d606dcfba2695156fbec755"
+  },
+  "integrity_sha256": "787b96980847337b62b96cde9ef1eece3ffd3bd455f6c2400206bc5c0a3e65a3",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0394.json",
+    "integrity_sha256": "d0e1333f365c3e5379f47b9e14e8e83471e7e4c971d5568a53e49258425c5a4c"
+  }
+}

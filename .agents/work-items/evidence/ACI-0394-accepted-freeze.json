@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0394",
+  "acceptance_id": "AP-039401",
+  "candidate_sha": "57b3921bce80208a6150caec4c5b7bbf9fffeaaf",
+  "parent_sha": "c68cfc69197e443a706aabaa5682bf41b0d80b82",
+  "review_base_sha": "5653d8f2f122639cc1459cb4ed6203eca9018c9c",
+  "tree_sha": "cdcc3d750200f049644407ce524a7068920a1d7f",
+  "tag": "freeze/aci-0394-unit-guard-accepted-20261013",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0394-owner-final-acceptance.json",
+    "integrity_sha256": "181ec768090d0629fc9afc19046bc32c5ed00aca00ff77f279f26d403188a7d2"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0394/candidate.json",
+    "integrity_sha256": "f4f8e05cc1ccc4e021f1178370843cc19d316503b1ddf8026fff54f62662055b"
+  },
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "cab69796c7d7dfeb0a9b308530a478c816b2020cd8e09113d756173af7ec2885"
+}

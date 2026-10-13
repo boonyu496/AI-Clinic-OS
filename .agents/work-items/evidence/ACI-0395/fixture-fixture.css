@@ -1,0 +1,4 @@
+.qa-fixture { margin: var(--clinic-space-6) auto; padding: var(--clinic-space-4); max-width: 64rem; }
+.qa-fixture__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--clinic-space-4); margin-bottom: var(--clinic-space-6); }
+.qa-fixture__toolbar label { display: flex; align-items: center; gap: var(--clinic-space-2); }
+.qa-fixture__toolbar select { font: inherit; padding: var(--clinic-space-2); }

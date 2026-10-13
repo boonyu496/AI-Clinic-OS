@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-039401",
+  "work_item_id": "ACI-0394",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "57b3921bce80208a6150caec4c5b7bbf9fffeaaf",
+  "commands": [
+    "detached checkout of final source 57b3921b parent c68cfc69 review_base 5653d8f2 tree cdcc3d75; evidence HEAD 50382899 was not the review source",
+    "independent binding of cumulative 55 paths and AP-039301",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration test of the ten contract files",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "eslint --max-warnings 0 on the nine business sources",
+    "prettier --check on the nine business sources",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 5653d8f2f122639cc1459cb4ed6203eca9018c9c",
+    "node --test .agents/scripts/request-fulfillment.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "Final source 57b3921b review_base 5653d8f2 tree cdcc3d75: cumulative 55 bindings match; AP-039301 binds 52cde58c, VR-039301, and 43 paths while retaining the original FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394-VR-039401/conclusion.md",
+        "integrity_sha256": "2085b04891aec1c2788a8cce6ed8c3bb653bd18407da7365a358b8dcd43e9335"
+      }
+    },
+    {
+      "command": "Content unit versions stay stable and reject scope, factor, conflict, and non-identity base changes; admin preview does not confirm and confirmation re-reads",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394-VR-039401/conclusion.md",
+        "integrity_sha256": "2085b04891aec1c2788a8cce6ed8c3bb653bd18407da7365a358b8dcd43e9335"
+      }
+    },
+    {
+      "command": "Dispense preview returns NOT_READY on unit drift and confirmation returns 409 before saving; doctor and foreign clinic are denied before the reader",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394-VR-039401/conclusion.md",
+        "integrity_sha256": "2085b04891aec1c2788a8cce6ed8c3bb653bd18407da7365a358b8dcd43e9335"
+      }
+    },
+    {
+      "command": "Frozen install, 161 mock tests, typecheck, ESLint, Prettier, governance, and 25 requirement contracts pass",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394-VR-039401/conclusion.md",
+        "integrity_sha256": "2085b04891aec1c2788a8cce6ed8c3bb653bd18407da7365a358b8dcd43e9335"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394-VR-039401/conclusion.md",
+        "integrity_sha256": "2085b04891aec1c2788a8cce6ed8c3bb653bd18407da7365a358b8dcd43e9335"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 57b3921bce80208a6150caec4c5b7bbf9fffeaaf parent c68cfc69197e443a706aabaa5682bf41b0d80b82 review_base 5653d8f2f122639cc1459cb4ed6203eca9018c9c tree cdcc3d750200f049644407ce524a7068920a1d7f",
+    "Evidence commit 503828990f5cdf99500dadc538841a1a3ec8acce is not the reviewed source",
+    "Internal previews 77827fb8 and 95e8e523 are included only through the cumulative 55-path range",
+    "Limited prior acceptance AP-039301 of 52cde58c171980655c8627b437904730a999576f and VR-039301",
+    "Vitest inject and mock readers only; no real ERP, PostgreSQL, FHIR, or browser session"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0394 was not granted and was not signed by this review",
+    "The unit-version hash identifies table content and does not prove a physical package ratio or clinical permission",
+    "Three existing recurring stock ratios still require a governed inventory-base migration; stock_uom and balances were not changed",
+    "Thirty-one packaging drafts remain unconfirmed and have no unique mapping or clinical profile",
+    "Frontend unit-basis wiring was not part of this source and was not exercised",
+    "Same-version instructions, use basis, physician admission, and W04 remain unverified",
+    "Real ERP, PG, FHIR, provider calls, E2E, remote CI, build, merge, and deployment were not run",
+    "The 45 non-accepted historical records and V1 real exits were not re-reviewed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0394-VR-039401/conclusion.md",
+      "integrity_sha256": "2085b04891aec1c2788a8cce6ed8c3bb653bd18407da7365a358b8dcd43e9335"
+    }
+  ],
+  "integrity_sha256": "db9c4c2a544b4fcec1e74eb9180478f6d658d621792c2b3fe8462288f91ca622"
+}

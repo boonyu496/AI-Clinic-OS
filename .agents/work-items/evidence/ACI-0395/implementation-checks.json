@@ -1,0 +1,30 @@
+{
+  "work_item_id": "ACI-0395",
+  "implementation_principal": "codex@host",
+  "code_checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0395/code-verification.json",
+    "integrity_sha256": "cca6251627dcd16768485346b4199ddbff0c6ae33e1762db0014aaf9aa0cd6db"
+  },
+  "visual_checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0395/visual-verification.json",
+    "integrity_sha256": "f5b21308b6bf6c6d247bd1e2a8a6cb5748bbe94b2ff368fc729689c322200867"
+  },
+  "initial_failure_summary_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0395/initial-check-failures.md",
+    "integrity_sha256": "5dcfc65532a1fdd8a0b6c47ed4edc84783c746ce85353299dc807588ec4043d5"
+  },
+  "changes": [
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css"
+  ],
+  "contract": "Existing394 basis GET andPUT; no serverAPI/schema change",
+  "data_ownership": "Medplumclinical/ERPoperational/Knowledgeknowledge; same serverauth/audit/clinicianconfirmation",
+  "migrations_dependencies_provider_rules_changed": false,
+  "actual_business_writes": 0,
+  "own_independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "6c54a9b0f77dde03926bf454fe720d79ee196b2f718485ee7c3d044a18ade7b6"
+}

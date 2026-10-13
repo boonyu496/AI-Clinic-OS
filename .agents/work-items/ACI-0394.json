@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0394",
   "title": "W12可信ERP单位版本与映射发药漂移门禁",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -71,12 +71,16 @@
     "integrity_sha256": "86217a62f0772272888ed9e44ca495026ecd2bdc737a58a2827002cb659cb10a"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0394/owner-authorization.md",
-    "integrity_sha256": "624ac3e33bf8625613e3fa0e88a1a1ff716cb1db8d606dcfba2695156fbec755"
+    "uri": "repo://.agents/work-items/approvals/ACI-0394-owner-final-acceptance.json",
+    "integrity_sha256": "181ec768090d0629fc9afc19046bc32c5ed00aca00ff77f279f26d403188a7d2"
   },
-  "integrity_sha256": "787b96980847337b62b96cde9ef1eece3ffd3bd455f6c2400206bc5c0a3e65a3",
+  "integrity_sha256": "2376eea796ba3edf3544db744ad0bf33f3bd9ab7aedb5106cf1a210834d21b4c",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0394.json",
     "integrity_sha256": "d0e1333f365c3e5379f47b9e14e8e83471e7e4c971d5568a53e49258425c5a4c"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0394-VR-039401.json",
+    "integrity_sha256": "dc142b033848c33b5ec8ae10b0f8ab0eb746dd1f0fd066c145e12ea1f7a7b34d"
   }
 }
