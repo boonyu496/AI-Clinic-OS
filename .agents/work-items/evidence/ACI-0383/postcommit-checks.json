@@ -1,0 +1,9 @@
+{
+  "candidate": "b45f2af6997f3701ec5ce9ce6314f844ec82dd1c",
+  "tree": "4eba5c71b5036bd9a3536adcabe1ae0310626cf9",
+  "raw_bindings": 36,
+  "business_changes": 0,
+  "postcommit_requirement_gate": "PASS requirements=31 changed_paths=36",
+  "old_guard_and_selector": "UNCHANGED",
+  "evidence_followup_only": true
+}
