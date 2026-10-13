@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0383",
+  "implementation_principal": "codex@host",
+  "claims": "FORMAL_REGISTRY_CANDIDATE_SELF_TESTED_ONLY",
+  "checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0383/checks.json",
+    "integrity_sha256": "3b4ab16c0f186dd82f18ec5e831adb8dbb155487fea3afdb4cb6b3879301e6c4"
+  },
+  "production_business_changes": 0,
+  "old_guard_changes": 0,
+  "not_run": [
+    "old 45 scope tests",
+    "business/PG/FHIR/browser/full verify",
+    "new remote CI/release"
+  ],
+  "reason": "Old guard/selector and business untouched; new contract has dedicated real-source regressions. No new runtime or production evidence",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "ffcc6d40257b017288807be662436de8af4d07f123f5d89b21839bf34363ab01"
+}

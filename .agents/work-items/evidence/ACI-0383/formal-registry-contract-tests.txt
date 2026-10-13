@@ -1,0 +1,105 @@
+TAP version 13
+# Subtest: real formal candidate binds signed source and remains non-activatable
+ok 1 - real formal candidate binds signed source and remains non-activatable
+  ---
+  duration_ms: 6969.456
+  ...
+# Subtest: missing mandatory accepted version is refused
+ok 2 - missing mandatory accepted version is refused
+  ---
+  duration_ms: 6.9275
+  ...
+# Subtest: replacing a mandatory id while preserving count is refused
+ok 3 - replacing a mandatory id while preserving count is refused
+  ---
+  duration_ms: 170.094
+  ...
+# Subtest: business path omission is refused
+ok 4 - business path omission is refused
+  ---
+  duration_ms: 169.6343
+  ...
+# Subtest: rehashing registry cannot authorize changed business bytes
+ok 5 - rehashing registry cannot authorize changed business bytes
+  ---
+  duration_ms: 162.2881
+  ...
+# Subtest: original record cannot be omitted
+ok 6 - original record cannot be omitted
+  ---
+  duration_ms: 3.9781
+  ...
+# Subtest: additional scope cannot claim merged parallel source
+ok 7 - additional scope cannot claim merged parallel source
+  ---
+  duration_ms: 163.7311
+  ...
+# Subtest: supplemental path cannot be replaced
+ok 8 - supplemental path cannot be replaced
+  ---
+  duration_ms: 670.7683
+  ...
+# Subtest: source cannot be switched to another accepted candidate
+ok 9 - source cannot be switched to another accepted candidate
+  ---
+  duration_ms: 10.2893
+  ...
+# Subtest: another AP cannot provide the source acceptance
+ok 10 - another AP cannot provide the source acceptance
+  ---
+  duration_ms: 10.8214
+  ...
+# Subtest: control byte drift is refused
+ok 11 - control byte drift is refused
+  ---
+  duration_ms: 827.1191
+  ...
+# Subtest: custody root cannot escape
+ok 12 - custody root cannot escape
+  ---
+  duration_ms: 4.9841
+  ...
+# Subtest: disputed historical principal cannot be relabelled resolved
+ok 13 - disputed historical principal cannot be relabelled resolved
+  ---
+  duration_ms: 915.424
+  ...
+# Subtest: owner correction cannot be invented
+ok 14 - owner correction cannot be invented
+  ---
+  duration_ms: 880.6172
+  ...
+# Subtest: registry activation cannot be self enabled
+ok 15 - registry activation cannot be self enabled
+  ---
+  duration_ms: 6.2588
+  ...
+# Subtest: unexpected override cannot be added
+ok 16 - unexpected override cannot be added
+  ---
+  duration_ms: 4.7571
+  ...
+# Subtest: schema contract hash drift is refused
+ok 17 - schema contract hash drift is refused
+  ---
+  duration_ms: 4.4385
+  ...
+# Subtest: actual CLI rejects activation of this candidate
+ok 18 - actual CLI rejects activation of this candidate
+  ---
+  duration_ms: 6145.6397
+  ...
+# Subtest: an unrelated predecessor cannot replace the accepted lineage
+ok 19 - an unrelated predecessor cannot replace the accepted lineage
+  ---
+  duration_ms: 116.3815
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17347.9271

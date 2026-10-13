@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-038201",
+  "work_item_id": "ACI-0382",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+  "commands": [
+    "git rev-parse and path-binding check of candidate 93b8c67 parent 55e1aeb9 review_base 92eb05ac tree fe1dee23 in the clean ACI-0382 worktree",
+    "independent recount of 937 paths, 44 plus 5 records, 60 required items, 184 custody files, and 50 witnesses",
+    "python .agents/scripts/scope-evidence-package.py",
+    "python .agents/scripts/scope-evidence-package.py --require-authorized",
+    "python .agents/scripts/scope-evidence-package.test.py",
+    "node .agents/scripts/accepted-scope-successor-check.mjs",
+    "recompute AP-030501 and VR-030504 raw and canonical hashes, principals, and host-versus-git newline difference"
+  ],
+  "results": [
+    {
+      "command": "Source 93b8c67 parent 55e1aeb9 review_base 92eb05ac tree fe1dee23: 214 bindings match blobs; 0 business, API, migration, workflow, or old guard changes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/conclusion.md",
+        "integrity_sha256": "7f858ebead471ef12d3b967dab38f8b2e4736c18d80228b30d34824deb0b89c8"
+      }
+    },
+    {
+      "command": "50 supplemental witnesses accepted only as draft byte bindings: 34 ad377a6c/AP-036201/VR-036202 and 16 3879847c/AP-037001/VR-037001; presence in a passed tree does not expand scope",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/conclusion.md",
+        "integrity_sha256": "7f858ebead471ef12d3b967dab38f8b2e4736c18d80228b30d34824deb0b89c8"
+      }
+    },
+    {
+      "command": "937 business paths, 44 original records, 5 additions, 60 required items, App.test.tsx bound to AP-037901, 0381 not merged, 184 custody hashes, HOST grade stays UNVERIFIED",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/conclusion.md",
+        "integrity_sha256": "7f858ebead471ef12d3b967dab38f8b2e4736c18d80228b30d34824deb0b89c8"
+      }
+    },
+    {
+      "command": "VR-036202 retains probe FAIL 19e072c0 and corrected PASS a384c3fb; disposition remains VR-037801 and does not erase the failure",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/conclusion.md",
+        "integrity_sha256": "7f858ebead471ef12d3b967dab38f8b2e4736c18d80228b30d34824deb0b89c8"
+      }
+    },
+    {
+      "command": "New checker PASS and 12 negative tests OK; --require-authorized rejects; old successor check still FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/conclusion.md",
+        "integrity_sha256": "7f858ebead471ef12d3b967dab38f8b2e4736c18d80228b30d34824deb0b89c8"
+      }
+    },
+    {
+      "command": "ACI-0305 placeholder self-hashes and principal conflict independently reconciled; owner correction remains unsigned",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/aci0305-reconciliation.md",
+        "integrity_sha256": "5f07b11a9b76b3c682741df33fc4f192d02fc7f69caf9d6f3a5340c73b617827"
+      }
+    },
+    {
+      "command": "Historical release activation stays blocked at SCOPE_UNKNOWN_BEHAVIOR_PATH; this preparation PASS does not lift it",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/conclusion.md",
+        "integrity_sha256": "7f858ebead471ef12d3b967dab38f8b2e4736c18d80228b30d34824deb0b89c8"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 93b8c67f3ddea246a551cba88d3aaf7faf2d196d parent 55e1aeb9457bb5efaa84f26f542b2f0863c2a8ae review_base 92eb05ace588a1a88d65309220b825c88d17654b tree fe1dee23e12412ece320883823a1d3623e42afb2",
+    "Evidence bind b3036050985d75b5648c773d9cfd88dec1362ae5 is not the source candidate",
+    "50 witnesses: 34 ACI-0362 ad377a6c and 16 ACI-0370 3879847c, all DRAFT_AWAITING_INDEPENDENT_REVIEW_AND_OWNER",
+    "Package counts 937, 44, 5, 60, 184; App.test.tsx eac77e6d bound to AP-037901",
+    "ACI-0305 reconciliation CONFIRMED hash defects, DISPUTED implementation principal, NEEDS_EVIDENCE owner signature"
+  ],
+  "unverified_items": [
+    "Owner applicability acceptance of the 50 supplemental witnesses is not granted",
+    "AP-030501 corrective owner signature is not granted; the Codex draft is not acceptance",
+    "Implementation principal antigravity@host versus codex@host remains DISPUTED and was not rewritten",
+    "Formal registry generation, its own review, acceptance, activation, and actual Release were not performed",
+    "Original business, API, migration, PG, FHIR, browser, and clinical gates were not rerun",
+    "Two HOST_CUSTODY_ORIGINAL materials stay UNVERIFIED"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/conclusion.md",
+      "integrity_sha256": "7f858ebead471ef12d3b967dab38f8b2e4736c18d80228b30d34824deb0b89c8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/aci0305-reconciliation.md",
+      "integrity_sha256": "5f07b11a9b76b3c682741df33fc4f192d02fc7f69caf9d6f3a5340c73b617827"
+    }
+  ],
+  "integrity_sha256": "ee867df22e9f7d298485d4caaa48d23a4a7d526e6a2fdaabaa9d8753553409f3"
+}

@@ -1,0 +1,21 @@
+{
+  "work_item_id": "ACI-0382",
+  "acceptance_id": "AP-038201",
+  "candidate_sha": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+  "parent_sha": "55e1aeb9457bb5efaa84f26f542b2f0863c2a8ae",
+  "review_base_sha": "92eb05ace588a1a88d65309220b825c88d17654b",
+  "tree_sha": "fe1dee23e12412ece320883823a1d3623e42afb2",
+  "tag": "freeze/aci-0382-scope-evidence-accepted-20261013",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0382-owner-final-acceptance.json",
+    "integrity_sha256": "6a5de2a83352f3c6939586b6717c4348262ee05a432c949375ba1a72fd0ec1c3"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0382/candidate.json",
+    "integrity_sha256": "b61fcb7a8b5051e0a692d6b1c938778242026c3cef7f0dc2f19fb9aa9751ff1b"
+  },
+  "scope": "GOVERNANCE_PREPARATION_AND_ORIGINAL_ACCEPTED_TREE_BYTE_WITNESSES_ONLY",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "e256e11a036cbefeb9430aa12d225321840a57bedce50c866eebbc2a856cd538"
+}

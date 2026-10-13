@@ -1,0 +1,13 @@
+{
+  "vr_schema_self_raw": "PASS",
+  "candidate_parent_tree_and_214_blob_bindings": "PASS",
+  "supplemental_witnesses": 50,
+  "owner_source": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
+    "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc"
+  },
+  "accepted_source": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+  "recorded_ap": "AP-038201",
+  "legacy_principal": "DISPUTED_PRESERVED",
+  "activation_authorized": false
+}

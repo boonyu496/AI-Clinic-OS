@@ -433,3 +433,5 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 - ACI-0377 / ACI-0378：Cursor VR037801 PASS，AP037701/AP037801签收治理范围；Release与新registry/临床门禁保持。
 
 - [ACI-0382](ACI-0382.md)：AWAITING_VALIDATION，W02/W24接受映射与registry准备。
+
+- [ACI-0383](ACI-0383.md)：AWAITING_VALIDATION，AP038201前置签收后的正式registry后继。

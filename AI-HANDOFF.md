@@ -22289,3 +22289,11 @@ W02/W24实施后继Parent92eb05ace588a1a88d65309220b825c88d17654b，50补充映�
 下一：其他AI按给Cursor复核提示词绑定本项candidate.json新exact独立核证（无需重做373/九refs/379/381原切片）；通过后owner适用接受与校正，新正式registry自身复核签收后才可受控激活/实际Release。实施者不终验。建议karpathy-guidelines。
 
 - 2026-10-13T09:32:25.939257+08:00 codex@host ACI0382最新验证：追加3负例后12证据/25需求/45原scope共82 PASS/0skip；初生成/格式/schema/交接/扩展checker失败及修正raw保留，未弱化旧断言。治理/schema/self/raw/格式/敏感通过，原Release和无授权激活拒绝。最终状态AWAITING_VALIDATION。
+
+## codex@host | 2026-10-13T10:42:51.821185+08:00 | AP038201适用签收与ACI0383正式registry合同后继
+
+按owner本轮“复核通过，授权签收，执行下一项”核VR038201严格schema/self/raw/source214pin/parent/tree后，AP038201签收source93b8c67f3ddea246a551cba88d3aaf7faf2d196d准备与50原接受树内字节见证；新freeze tag指向原source、旧tag/AP/VR不动。原VR历史Release FAIL与ACI0305主体DISPUTED/未签校正保持，不借授权选择实施者或扩大临床接受。
+
+新ACI0383 W02/W24独立3.0schema/checker/19真实接受源负例与可重复生成器、正式registry候选绑定AP038201及原prep Git bytes，937业务172控制/61必交/50见证/184custody。19新合同+25原需求=44 PASS/0skip；schema/self/raw、247交接/治理/31需求/敏感、借既有runtime的窄ESLint/格式与diffcheck通过。结构CLI PASS且activation=false；require-activation与原Release分别明确拒绝。未重跑旧45scope/业务PGFHIRbrowser/fullverify/newremoteCI：旧guard/selector及业务不变，新合同单测覆盖。生成器raw可重复。初formatter错cwd只格式共享ledger，经与bac2语义核同并恢复配对raw，事件hash保留于shared-formatting-incident.json；无语义需求/业务修改。
+
+状态IMPLEMENTED_CANDIDATE/AWAITING_VALIDATION。正式registry本身待非实施者/owner；3.0文件不自动注册到旧selector。ACI0305最小补证据及复验标准见新治理文档，不重签旧AP/VR；通过后另纸owner校正，再受控后继入口接线/actualRelease。原Medplum/ERP归属、租户权限审计、医师确认/API迁移无变化；无患者Provider/云/merge/deploy，GO_LIVE_WITHHELD。下一其他AI按383提示词绑定新exact逐文件复核，无新增消息发送授权；建议karpathy-guidelines。

@@ -1,0 +1,120 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0383",
+  "correlation_id": "180ae0db-e5f6-472c-adaa-e200b90bde10",
+  "causation_id": "a66b1c61-11b6-4316-8237-30b870afdd87",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
+        "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "c17941b4f986b5a7e96f1b6fd6eea12789e3ac0d3c34a234cf1673d147a42056"
+    }
+  },
+  "message_id": "3764e5e4-b1c9-4a0b-821e-0e02efd2bd59",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
+      "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0383-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0383-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24：从已签收ACI0382精确准备源生成版本化正式registry合同与候选，严格绑定50补充见证/完整功能与保留阻断；不激活旧selector。",
+  "non_goals": [
+    "不改旧业务/API/迁移/依赖、AP/VR/tag/FAIL",
+    "不修改旧registry/selector/release guard，不自终验/激活/合并部署",
+    "不把ACI0305主体争议标成已解决、不代签校正、不缩必交范围"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/formal-scope-registry.mjs",
+    ".agents/scripts/formal-scope-registry.test.mjs",
+    ".agents/schemas/formal-scope-registry.schema.json",
+    ".agents/work-items/ACI-0383.json",
+    ".agents/work-items/task-requests/ACI-0383.json",
+    ".agents/work-items/agent-outputs/ACI-0383.json",
+    ".agents/work-items/handoffs/ACI-0383.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0383/*",
+    ".agents/work-items/approvals/ACI-0382-owner-final-acceptance.json",
+    ".agents/work-items/ACI-0382.json",
+    ".agents/work-items/handoffs/ACI-0382.md",
+    ".agents/work-items/evidence/ACI-0382-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0382-VR-038201.json",
+    ".agents/work-items/validation-reports/ACI-0382-VR-038201.md",
+    ".agents/work-items/evidence/ACI-0382-VR-038201/*",
+    "docs/governance/ACI-0383-FORMAL-SCOPE-REGISTRY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改旧业务/API/迁移/依赖、AP/VR/tag/FAIL",
+    "不修改旧registry/selector/release guard，不自终验/激活/合并部署",
+    "不把ACI0305主体争议标成已解决、不代签校正、不缩必交范围"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
+      "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "正式registry绑定AP038201/VR038201/93b8c67f，937路径、旧44+新增接受记录和全部必交项保留",
+    "50原接受树字节见证/184原件/raw/frame及新controls精确绑定，缺项/篡改/主体不独立/来源漂移拒绝",
+    "保留VR036202 FAIL与修正PASS、ACI0305 DISPUTED和未签校正，registry自身未经复核接受时不授予激活",
+    "schema/self/raw、相称负例/合同及治理门禁通过；source exact可复核，实际Release与临床门禁未解除"
+  ],
+  "acceptance_criteria": [
+    "正式registry绑定AP038201/VR038201/93b8c67f，937路径、旧44+新增接受记录和全部必交项保留",
+    "50原接受树字节见证/184原件/raw/frame及新controls精确绑定，缺项/篡改/主体不独立/来源漂移拒绝",
+    "保留VR036202 FAIL与修正PASS、ACI0305 DISPUTED和未签校正，registry自身未经复核接受时不授予激活",
+    "schema/self/raw、相称负例/合同及治理门禁通过；source exact可复核，实际Release与临床门禁未解除"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "ceee4336fdae4a144625e9ac4dc1c443ab6b8b384a61ca8feaa8341f9c832171"
+}

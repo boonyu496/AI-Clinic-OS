@@ -1,0 +1,59 @@
+{
+  "work_item_id": "ACI-0383",
+  "checked_at": "2026-10-13T10:36:09.218693+08:00",
+  "source_sha": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+  "counts": {
+    "business": 937,
+    "controls": 172,
+    "mandatory": 61,
+    "witnesses": 50,
+    "custody": 184
+  },
+  "formal_schema_self": "PASS",
+  "deterministic_generation": "PASS",
+  "new_formal_contract_tests": {
+    "pass": 19,
+    "fail": 0,
+    "skip": 0,
+    "ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/formal-registry-contract-tests.txt",
+      "integrity_sha256": "4e921350db95259df0e7cde4b663b71c48f4dc4c925efa48fe6e69b1b132819a"
+    }
+  },
+  "original_requirement_contracts": {
+    "pass": 25,
+    "fail": 0,
+    "skip": 0,
+    "ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/requirement-contract-tests.txt",
+      "integrity_sha256": "89078bb5fc2ffa8c394da26a625bb3418978b31b17fec599caebc5725733fc01"
+    }
+  },
+  "total_tests": {
+    "pass": 44,
+    "fail": 0,
+    "skip": 0
+  },
+  "owner_acceptance": "AP-038201 preparation and accepted-tree byte witness scope only",
+  "ACI0305_principal": "DISPUTED",
+  "owner_corrective_signature": "NOT_GRANTED",
+  "registry_self_acceptance": "AWAITING",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "verification": {
+    "governance": "PASS",
+    "work_items": "PASS",
+    "handoffs": "PASS tasks=247",
+    "request_fulfillment": "PASS requirements=31",
+    "sensitive_logs": "PASS",
+    "scoped_eslint": "PASS using unchanged original config and existing runtime",
+    "scoped_prettier": "PASS",
+    "git_diff_check": "PASS",
+    "schema_self_and_envelopes": "PASS",
+    "formal_candidate_cli": "PASS activation_authorized=false",
+    "activation_probe": "EXPECTED_REJECT",
+    "old_release_probe": "EXPECTED_REJECT_SCOPE_UNKNOWN_BEHAVIOR_PATH",
+    "source_business_guard_selector_unchanged": "PASS"
+  },
+  "integrity_sha256": "4109c844ac8210843fe2c987cd8508019d55635c02130a4b2ea2c4479240eff9"
+}

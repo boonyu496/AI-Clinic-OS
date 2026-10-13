@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-clinic.example/schemas/governance/formal-scope-registry/3.0.0",
+  "title": "Formal registry candidate bound to an owner-accepted evidence source; activation remains a separate gate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scope_id",
+    "scope_work_item_id",
+    "status",
+    "candidate_sha",
+    "tree_sha",
+    "contract_ref",
+    "source_acceptance_ref",
+    "preparation_ref",
+    "predecessor_registry_ref",
+    "original_records",
+    "additional_records",
+    "required_items",
+    "files",
+    "controls",
+    "supplemental_witnesses",
+    "custody_root",
+    "authority_materials",
+    "historical_reconciliations",
+    "activation_acceptance_ref",
+    "activation_authorized",
+    "clinical_activation_authorized",
+    "go_live",
+    "integrity_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.0.0"
+    },
+    "scope_id": {
+      "const": "ACI0383_ACCEPTED_EVIDENCE_FORMAL_SCOPE"
+    },
+    "scope_work_item_id": {
+      "const": "ACI-0383"
+    },
+    "status": {
+      "const": "AWAITING_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE"
+    },
+    "candidate_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "tree_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "contract_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "source_acceptance_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "preparation_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "predecessor_registry_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "original_records": {
+      "type": "array",
+      "minItems": 44
+    },
+    "additional_records": {
+      "type": "array",
+      "minItems": 5
+    },
+    "required_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "minItems": 61
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "supplemental_witnesses": {
+      "type": "array",
+      "minItems": 50
+    },
+    "custody_root": {
+      "const": ".agents/work-items/evidence/ACI-0382/custody"
+    },
+    "authority_materials": {
+      "type": "array",
+      "minItems": 184
+    },
+    "historical_reconciliations": {
+      "type": "array",
+      "minItems": 1
+    },
+    "activation_acceptance_ref": {
+      "type": "null"
+    },
+    "activation_authorized": {
+      "const": false
+    },
+    "clinical_activation_authorized": {
+      "const": false
+    },
+    "go_live": {
+      "const": "WITHHELD"
+    },
+    "integrity_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "integrity_sha256"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "pattern": "^repo://[^\\\\]+$"
+        },
+        "integrity_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+FORMAL_SCOPE_REGISTRY_CANDIDATE=PASS {"source":"93b8c67f3ddea246a551cba88d3aaf7faf2d196d","business_paths":937,"controls":172,"required_items":61,"supplemental_paths":50,"activation_authorized":false,"historical_status":"DISPUTED"}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0383",
+  "correlation_id": "180ae0db-e5f6-472c-adaa-e200b90bde10",
+  "causation_id": "3764e5e4-b1c9-4a0b-821e-0e02efd2bd59",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
+        "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "c17941b4f986b5a7e96f1b6fd6eea12789e3ac0d3c34a234cf1673d147a42056"
+    }
+  },
+  "message_id": "8d9002a1-3f0d-40ec-922a-de2c4556b0d0",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "verification-release"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
+      "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0383-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0383-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP038201适用签收保持；正式registry v3合同/937业务172控制61必交50见证候选已生成，44相称自测PASS；历史主体DISPUTED及自身独立/owner接受保持。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0383-FORMAL-SCOPE-REGISTRY.md",
+      "integrity_sha256": "d0488b4341865664bebaec7fbd66823ef19e512a8af74cffc36bb8ea6eaafe31",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/formal-registry.json",
+      "integrity_sha256": "f3262817cb7cb43ceb95df3a32b4e0a5dc4ca660fe72f319fa72324695d250f2",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/implementation-tests.json",
+      "integrity_sha256": "ed953ece2850bd30b1aa4723d4aabfcab85c1c207a66407a25180b5441d6dc20",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/checks.json",
+      "integrity_sha256": "3b4ab16c0f186dd82f18ec5e831adb8dbb155487fea3afdb4cb6b3879301e6c4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "FormalAcceptedScopeRegistryCandidate@3.0.0"
+  ],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "正式registry绑定AP038201/VR038201/93b8c67f，937路径、旧44+新增接受记录和全部必交项保留",
+      "50原接受树字节见证/184原件/raw/frame及新controls精确绑定，缺项/篡改/主体不独立/来源漂移拒绝",
+      "保留VR036202 FAIL与修正PASS、ACI0305 DISPUTED和未签校正，registry自身未经复核接受时不授予激活",
+      "schema/self/raw、相称负例/合同及治理门禁通过；source exact可复核，实际Release与临床门禁未解除"
+    ],
+    "blocked_by": [
+      "Own independent review and owner acceptance",
+      "ACI0305 principal dispute and unsigned corrective receipt",
+      "Controlled entry wiring and actual Release",
+      "Clinical/production gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/checks.json",
+      "integrity_sha256": "3b4ab16c0f186dd82f18ec5e831adb8dbb155487fea3afdb4cb6b3879301e6c4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/给Cursor的复核提示词.md",
+      "integrity_sha256": "77f891c93afed7cd84230955674ca271a8fcd192456b1c461a0958c7846f54d9",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
+      "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "541367efc42af0db45b6445055aa1357a3ef103c3a1f1e67d931c81f909c1aa2"
+}

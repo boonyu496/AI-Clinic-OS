@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0383",
+  "title": "已接受证据源绑定的正式范围注册表与强制阻断合同",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24：从已签收ACI0382精确准备源生成版本化正式registry合同与候选，严格绑定50补充见证/完整功能与保留阻断；不激活旧selector。",
+  "non_goals": [
+    "不改旧业务/API/迁移/依赖、AP/VR/tag/FAIL",
+    "不修改旧registry/selector/release guard，不自终验/激活/合并部署",
+    "不把ACI0305主体争议标成已解决、不代签校正、不缩必交范围"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/formal-scope-registry.mjs",
+    ".agents/scripts/formal-scope-registry.test.mjs",
+    ".agents/schemas/formal-scope-registry.schema.json",
+    ".agents/work-items/ACI-0383.json",
+    ".agents/work-items/task-requests/ACI-0383.json",
+    ".agents/work-items/agent-outputs/ACI-0383.json",
+    ".agents/work-items/handoffs/ACI-0383.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0383/*",
+    ".agents/work-items/approvals/ACI-0382-owner-final-acceptance.json",
+    ".agents/work-items/ACI-0382.json",
+    ".agents/work-items/handoffs/ACI-0382.md",
+    ".agents/work-items/evidence/ACI-0382-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0382-VR-038201.json",
+    ".agents/work-items/validation-reports/ACI-0382-VR-038201.md",
+    ".agents/work-items/evidence/ACI-0382-VR-038201/*",
+    "docs/governance/ACI-0383-FORMAL-SCOPE-REGISTRY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改旧业务/API/迁移/依赖、AP/VR/tag/FAIL",
+    "不修改旧registry/selector/release guard，不自终验/激活/合并部署",
+    "不把ACI0305主体争议标成已解决、不代签校正、不缩必交范围"
+  ],
+  "acceptance_criteria": [
+    "正式registry绑定AP038201/VR038201/93b8c67f，937路径、旧44+新增接受记录和全部必交项保留",
+    "50原接受树字节见证/184原件/raw/frame及新controls精确绑定，缺项/篡改/主体不独立/来源漂移拒绝",
+    "保留VR036202 FAIL与修正PASS、ACI0305 DISPUTED和未签校正，registry自身未经复核接受时不授予激活",
+    "schema/self/raw、相称负例/合同及治理门禁通过；source exact可复核，实际Release与临床门禁未解除"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0383.json",
+    "integrity_sha256": "33ce345a5aa5ab5f31f305f5a4426f979b27cd98f08be703d269f6599dbfbdd3"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
+    "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0383.json",
+    "integrity_sha256": "fbaf0f6cf2227ca380b720874035bdb2899d3c2ec0b064ebd29dd9e7bc9dea4d"
+  },
+  "integrity_sha256": "622ffed69c5ad73c073059a82213e11cd6689213132baf2e300a0a4fd58eccbd"
+}

@@ -1,0 +1,8 @@
+{
+  "incident": "initial formatter command ran from shared cwd rather than isolated root; only existing ledger formatting affected",
+  "semantic_content_matches_paired_original": true,
+  "after_formatter_sha256": "ccd0438a0f0aa9d091f9c608ac5c11f9ed01c64edfdb5c4ef7684402a515386f",
+  "paired_original_and_restored_sha256": "4068ae3d4e15d0c887eb4b468bf9665ce22a000cd022c5128cd40584870053f7",
+  "current_restored_sha256": "4068ae3d4e15d0c887eb4b468bf9665ce22a000cd022c5128cd40584870053f7",
+  "not_claimed_as_a_new_requirement_change": true
+}

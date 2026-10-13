@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0382",
   "title": "发布范围50路径接受映射、历史凭据校正与完整注册表准备",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -53,12 +53,16 @@
     "integrity_sha256": "2269307b7cf70b6b72ee8d54cc0577102f20b7dc431ad34b7252a7a648197230"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0382/owner-authorization.md",
-    "integrity_sha256": "b390d5578361351fd4fe609209d89904b456bb7ddb4b51639bd3b91ec3ceba26"
+    "uri": "repo://.agents/work-items/approvals/ACI-0382-owner-final-acceptance.json",
+    "integrity_sha256": "6a5de2a83352f3c6939586b6717c4348262ee05a432c949375ba1a72fd0ec1c3"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0382.json",
     "integrity_sha256": "ca7c5664aa9a0feb021b35534fe6c01f9d1a88233567fd67b34b159fd88f5e34"
   },
-  "integrity_sha256": "873ac05806e26b40c32929f2fd710a7820ef01e72da094ab91c03bcdb9c3cb3c"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0382-VR-038201.json",
+    "integrity_sha256": "7493a6fece1d78fa072571557c6c6a7f5ad1fd59a140607678c18d6f04ff14e4"
+  },
+  "integrity_sha256": "f81a1053f7d85329a8a2df786088fcfadf2a2ff851ae0f850d8618b1a652c7b2"
 }
