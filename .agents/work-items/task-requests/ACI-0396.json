@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0396",
+  "correlation_id": "e3d68e6f-5900-4d5f-83e1-59dd7279d73b",
+  "causation_id": "61981876-46bc-4c76-a5a6-1d01a64d156d",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/owner-authorization.md",
+        "integrity_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "0126939a67820d9ea26d264a29a25039ba9fe997393a87b8873add700baa7e67"
+    }
+  },
+  "message_id": "a679ac32-27fc-40b3-85ef-2a682be01d2d",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/owner-authorization.md",
+      "integrity_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0396-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0396-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W12现有映射确认/停用写入在请求前持久化同标签页最小非敏感标记；不明结果、响应解析失败或在途刷新均继续阻断，确切已知终态才解除原标记。storage不可读写时请求前拒绝，不自动清损坏标记；只读当前列表不当原操作终态、不解锁。沿已接受395界面/token连续显示恢复提示，最终源码所有适用状态/三字号/窄屏/keyboard实看。",
+  "non_goals": [
+    "不改server/租户权限/审计/医生确认或原395冻结版本，不用当前GET/空列表或主观勾选清未知终态",
+    "不存患者数据/商品正文/规格/凭据；不宣称跨标签页/关标签后/跨设备互斥或原操作durable服务端回执恢复",
+    "不新增API/schema/migration/依赖/Provider，不写真实ERP/PG/FHIR/患者/stock，不改3循环比例或31临床profile",
+    "不自验收或改旧AP/VR/tag/selector，不build/push/merge/deploy，不重造registry/31表/设计系统"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0395.json",
+    ".agents/work-items/handoffs/ACI-0395.md",
+    ".agents/work-items/approvals/ACI-0395-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0395-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0395-VR-039501.*",
+    ".agents/work-items/evidence/ACI-0395-VR-039501/*",
+    ".agents/work-items/ACI-0396.json",
+    ".agents/work-items/task-requests/ACI-0396.json",
+    ".agents/work-items/agent-outputs/ACI-0396.json",
+    ".agents/work-items/handoffs/ACI-0396.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0396/*",
+    "docs/governance/ACI-0396-MAPPING-RELOAD-GUARD-AND-UI-CONTINUITY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts"
+  ],
+  "forbidden_actions": [
+    "不改server/租户权限/审计/医生确认或原395冻结版本，不用当前GET/空列表或主观勾选清未知终态",
+    "不存患者数据/商品正文/规格/凭据；不宣称跨标签页/关标签后/跨设备互斥或原操作durable服务端回执恢复",
+    "不新增API/schema/migration/依赖/Provider，不写真实ERP/PG/FHIR/患者/stock，不改3循环比例或31临床profile",
+    "不自验收或改旧AP/VR/tag/selector，不build/push/merge/deploy，不重造registry/31表/设计系统"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/owner-authorization.md",
+      "integrity_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "AP039501 exact83/raw/VR039501原scopeFAIL与acceptedserver/W01样式保全",
+    "confirm/deactivate所有typed客户端入口请求前原子拒绝已锁或不可可靠存储；仅最小非敏感nonce/phase写sessionStorage",
+    "未知/畸形/在途刷新持续阻断；确切匹配ACTIVE/INACTIVE回执或证明未写的拒绝才清同nonce标记，清除失败仍阻断；只读或空列表不解锁",
+    "保留395单位依据/人工勾选/race/漂移回归与正式server门禁；不自动重放原PUT/POST",
+    "最终所有适用状态绑定同源码截图，桌面/窄屏/三档字体/长文本/键盘与读列表/blocked不视觉断层；相称tests/type/lint/format/strict/raw/fullscope通过"
+  ],
+  "acceptance_criteria": [
+    "AP039501 exact83/raw/VR039501原scopeFAIL与acceptedserver/W01样式保全",
+    "confirm/deactivate所有typed客户端入口请求前原子拒绝已锁或不可可靠存储；仅最小非敏感nonce/phase写sessionStorage",
+    "未知/畸形/在途刷新持续阻断；确切匹配ACTIVE/INACTIVE回执或证明未写的拒绝才清同nonce标记，清除失败仍阻断；只读或空列表不解锁",
+    "保留395单位依据/人工勾选/race/漂移回归与正式server门禁；不自动重放原PUT/POST",
+    "最终所有适用状态绑定同源码截图，桌面/窄屏/三档字体/长文本/键盘与读列表/blocked不视觉断层；相称tests/type/lint/format/strict/raw/fullscope通过"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "731ec3acc6bedc1fb200e4208850125a3fe6609020fb7e88140bfac102a85c21"
+}

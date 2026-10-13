@@ -1,0 +1,42 @@
+{
+  "work_item_id": "ACI-0396",
+  "implementation_principal": "codex@host",
+  "code_checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0396/code-verification.json",
+    "integrity_sha256": "5a51172c9f80182273685354eb7af1ceca7b72fb32db9edea281ea280b2043aa"
+  },
+  "visual_checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0396/visual-verification.json",
+    "integrity_sha256": "2b846b0b05271babcf19bcbf78a45f7831039a6172cd40c211054128184edce1"
+  },
+  "initial_lint_failure_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0396/initial-lint-failure.txt",
+    "integrity_sha256": "bc94788ed6514c2bcc04fdee4df1c0b867a39eb8b360ed178e017358c2208934"
+  },
+  "business_paths": [
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts"
+  ],
+  "source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "3ce2c6de416f71a469a8f90fcd849038caf12fd5da50fa384684d04621e9806c",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "e7418d4a0beb04081333749897b3c5ac430b5ccbdf0eccd3ae161a3cc0425135",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+    "apps/doctor-web/src/api/clinic-api.ts": "3e7599f3c7ce2d70d2c81647da9fa976c3c0be6bf4c5af3b0f211869e4c714cb",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "2369fd518ebadf64a6c3955c5ad8393df88ebc688affbe6d5159330460072fe0",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts": "172db39f885cbdb0fe82f01af6396760f2c4b1a6d17587296fe3c948c85552a7",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts": "a93a67d1edb1f2506df71e7605782a7c1e5917e44944d0424211bf2f6636baf9"
+  },
+  "contract": "ExistingbasisGET/confirmPUT/deactivatePOST;onlyclientguardandstandardexistingcorrelationheader",
+  "data_ownership": "Medplumclinical/ERPoperational/Knowledgeknowledge/serverauthauditclinicianconfirmationunchanged",
+  "storage": "Same-tabversion/phase/randomnonceonly,nopatient/businesspayloadorcredentials;notserverauthority",
+  "actual_business_writes": 0,
+  "migration_dependency_provider_rule_server_changed": false,
+  "own_independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "05df75ceadc76f51d7af4c7dba057cbaff9ea00ef398a03e3ad5c69fcad1b76d"
+}

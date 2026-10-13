@@ -108,11 +108,22 @@ form.drug-mapping-form label {
   overflow-wrap: anywhere;
 }
 
+.drug-mapping-recovery {
+  display: grid;
+  gap: var(--clinic-space-3);
+  margin-bottom: var(--clinic-space-4);
+}
+
+.drug-mapping-recovery p {
+  margin: 0;
+}
+
 .drug-mapping-success {
   border-inline-start-color: var(--clinic-color-success);
 }
 
 .drug-mapping-existing summary,
+.drug-mapping-recovery summary,
 .drug-mapping-basis summary {
   min-height: var(--clinic-touch-min);
   display: list-item;
@@ -120,8 +131,9 @@ form.drug-mapping-form label {
   cursor: pointer;
 }
 
-.drug-mapping-form :focus-visible,
-.drug-mapping-existing :focus-visible {
+form.drug-mapping-form :focus-visible,
+div.drug-mapping-recovery :focus-visible,
+details.drug-mapping-existing :focus-visible {
   outline: 2px solid var(--clinic-color-primary-700);
   outline-offset: var(--clinic-space-1);
 }

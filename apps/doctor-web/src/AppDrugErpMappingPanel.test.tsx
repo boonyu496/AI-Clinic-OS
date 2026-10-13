@@ -6,12 +6,20 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { DrugErpMappingPanel } from "./AppDrugErpMappingPanel";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { DrugErpMappingPanel as MappingPanel } from "./AppDrugErpMappingPanel";
+let DrugErpMappingPanel: typeof MappingPanel;
+beforeEach(async () => {
+  sessionStorage.clear();
+  vi.resetModules();
+  ({ DrugErpMappingPanel } = await import("./AppDrugErpMappingPanel"));
+});
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  sessionStorage.clear();
 });
 
 const drug = {
@@ -103,6 +111,71 @@ function confirm() {
 }
 
 describe("unit basis and recovery", () => {
+  it("does not show an uncertain save when storage blocked this request before sending", async () => {
+    const fetchMock = setup();
+    await readyBasis();
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("FULL");
+    });
+    confirm();
+    await screen.findByText("恢复记录无法可靠读取或保存，暂不能修改对应");
+    await screen.findByText(/本次未发送对应请求/);
+    expect(
+      screen.queryByText("保存结果尚未确认，请勿重复提交"),
+    ).not.toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.filter(([, i]) => i?.method === "PUT"),
+    ).toHaveLength(0);
+  });
+  it("keeps uncertainty across unmount/reload and does not unlock on an exact current list", async () => {
+    let written = false;
+    const fetchMock = setup({
+      write: () => {
+        written = true;
+        return Promise.reject(new TypeError("Failed to fetch"));
+      },
+      list: () =>
+        Promise.resolve(
+          response({ data: { mappings: written ? [mapping] : [] } }),
+        ),
+    });
+    await readyBasis();
+    confirm();
+    await screen.findByText("上次对应操作结果待核实");
+    cleanup();
+    vi.resetModules();
+    ({ DrugErpMappingPanel } = await import("./AppDrugErpMappingPanel"));
+    render(<DrugErpMappingPanel />);
+    await screen.findByLabelText("检索本诊所临床药品");
+    expect(screen.getByText("上次对应操作结果待核实")).toBeInTheDocument();
+    expect(screen.getByLabelText("检索本诊所临床药品")).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "只读核对已确认列表" }));
+    await screen.findByText("已确认对应（1项）");
+    fireEvent.click(screen.getByText("已确认对应（1项）"));
+    expect(screen.getByRole("button", { name: "停用" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "确认映射" })).toBeDisabled();
+    expect(
+      fetchMock.mock.calls.filter(([, i]) => i?.method === "PUT"),
+    ).toHaveLength(1);
+  });
+  it("displays corrupt recovery state and permits only current-list reads", async () => {
+    sessionStorage.setItem("clinic.drug-erp-mapping-write-gate.v1", "{broken");
+    cleanup();
+    vi.resetModules();
+    ({ DrugErpMappingPanel } = await import("./AppDrugErpMappingPanel"));
+    setup();
+    await screen.findByLabelText("检索本诊所临床药品");
+    expect(
+      screen.getByText("恢复记录无法可靠读取或保存，暂不能修改对应"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "只读核对已确认列表" }),
+    ).toBeEnabled();
+    expect(screen.getByLabelText("检索本诊所临床药品")).toBeDisabled();
+    expect(
+      sessionStorage.getItem("clinic.drug-erp-mapping-write-gate.v1"),
+    ).toBe("{broken");
+  });
   it.each([
     "库存商品编码（由目录带入）",
     "药品规格（请核对）",

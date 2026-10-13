@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-039501",
+  "work_item_id": "ACI-0395",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "8df8383e3c4f4eed90c108fe2ddd2815e147f1d2",
+  "commands": [
+    "detached checkout of final source 8df8383e parent and review_base 50382899 tree 979ca040; evidence HEAD 6b4247ef was not the review source",
+    "independent binding of cumulative 83 paths, AP-039401, nine server sources, and styles.css",
+    "corepack pnpm install --frozen-lockfile --offline",
+    "corepack pnpm --filter @ai-clinic/doctor-web test of the three frontend contract files",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck",
+    "eslint --max-warnings 0 on the four frontend sources",
+    "prettier --check on the five frontend sources",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 503828990f5cdf99500dadc538841a1a3ec8acce",
+    "node --test .agents/scripts/request-fulfillment.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "Final source 8df8383e review_base 50382899 tree 979ca040: cumulative 83 bindings match; AP-039401 binds 57b3921b, VR-039401, and 55 paths while retaining the original FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395-VR-039501/conclusion.md",
+        "integrity_sha256": "56533cddca5b7f8e05693514a88dc08bf4ea3baf3544b2c8c103310590763d1a"
+      }
+    },
+    {
+      "command": "GET stays read-only and rejects mistyped basis; selection changes and late responses invalidate acknowledgment; PUT accepts only the matching ACTIVE receipt",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395-VR-039501/conclusion.md",
+        "integrity_sha256": "56533cddca5b7f8e05693514a88dc08bf4ea3baf3544b2c8c103310590763d1a"
+      }
+    },
+    {
+      "command": "Drift, missing profile, and read failure keep the selection for a new read; saved or deactivated refresh failure stays distinct; unknown blocks another write and list refresh does not unlock it",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395-VR-039501/conclusion.md",
+        "integrity_sha256": "56533cddca5b7f8e05693514a88dc08bf4ea3baf3544b2c8c103310590763d1a"
+      }
+    },
+    {
+      "command": "Frozen install, 74 mock tests, typecheck, ESLint, Prettier, governance, and 25 requirement contracts pass; final screenshots are separate from the initial anomaly set",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395-VR-039501/conclusion.md",
+        "integrity_sha256": "56533cddca5b7f8e05693514a88dc08bf4ea3baf3544b2c8c103310590763d1a"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0395-VR-039501/conclusion.md",
+        "integrity_sha256": "56533cddca5b7f8e05693514a88dc08bf4ea3baf3544b2c8c103310590763d1a"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 8df8383e3c4f4eed90c108fe2ddd2815e147f1d2 parent 503828990f5cdf99500dadc538841a1a3ec8acce review_base 503828990f5cdf99500dadc538841a1a3ec8acce tree 979ca0403111b801af68eeaa73842b7a2d22e117",
+    "Evidence commit 6b4247ef137557bbe4312fa860eed8c37ca103a9 is not the reviewed source",
+    "Limited prior acceptance AP-039401 of 57b3921bce80208a6150caec4c5b7bbf9fffeaaf and VR-039401",
+    "Vitest mock fetch and synthetic component screenshots only; no real ERP, PostgreSQL, FHIR, or clinic browser session",
+    "Unknown lock is in-memory for the current mount; durable reload recovery was not implemented and is not accepted"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0395 was not granted and was not signed by this review",
+    "The displayed factor is the returned decimal string and does not establish a physical package ratio or the three recurring inventory bases",
+    "Thirty-one product clinical profiles, instructions, use basis, physician admission, and W04 remain unverified",
+    "Initial anomaly screenshots are bound to the earlier visual source and are not a final all-state matrix",
+    "Screen reader, 200 percent zoom, and a new fixture browser session were not run",
+    "Real ERP, PG, FHIR, provider calls, E2E, remote CI, build, merge, and deployment were not run",
+    "The 45 non-accepted historical records and V1 real exits were not re-reviewed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0395-VR-039501/conclusion.md",
+      "integrity_sha256": "56533cddca5b7f8e05693514a88dc08bf4ea3baf3544b2c8c103310590763d1a"
+    }
+  ],
+  "integrity_sha256": "cf82f14798301b9051f936e5d1f7d249024c596c5255bb58cb70307fdeaf0712"
+}

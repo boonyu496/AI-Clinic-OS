@@ -1,6 +1,10 @@
 import "./AppDrugErpMappingPanel.css";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  getDrugErpMappingWriteGate,
+  subscribeDrugErpMappingWriteGate,
+} from "./api/drug-erp-mapping-write-gate";
 import {
   confirmClinicDrugErpMapping,
   ClinicApiError,
@@ -48,6 +52,12 @@ export function DrugErpMappingPanel() {
   const [searchError, setSearchError] = useState<string>();
   const [savedMessage, setSavedMessage] = useState<string>();
   const [outcomeUnknown, setOutcomeUnknown] = useState(false);
+  const writeGate = useSyncExternalStore(
+    subscribeDrugErpMappingWriteGate,
+    getDrugErpMappingWriteGate,
+    getDrugErpMappingWriteGate,
+  );
+  const writesBlocked = outcomeUnknown || writeGate.phase !== "idle";
   const basisSequence = useRef(0);
   const listSequence = useRef(0);
   const searchSequence = useRef(0);
@@ -139,6 +149,40 @@ export function DrugErpMappingPanel() {
 
   return (
     <Card title="药品与库存商品对应">
+      {writeGate.phase !== "idle" && (
+        <div className="drug-mapping-error drug-mapping-recovery" role="alert">
+          <strong>
+            {writeGate.phase === "in-flight"
+              ? "对应操作正在处理，请勿重复提交"
+              : writeGate.phase === "storage-unavailable"
+                ? "恢复记录无法可靠读取或保存，暂不能修改对应"
+                : "上次对应操作结果待核实"}
+          </strong>
+          <p>
+            {writeGate.phase === "in-flight"
+              ? "请等待确切回执。刷新页面后仍会保持保护状态。"
+              : "页面刷新不会解锁。当前列表只供核对；没有找到记录，也不能视为原操作失败。请交工程人员按原审计核查后再处理。"}
+          </p>
+          <Button
+            type="button"
+            onClick={() =>
+              void refresh().catch((e) => {
+                setListStale(true);
+                setError(errorMessage(e));
+              })
+            }
+          >
+            只读核对已确认列表
+          </Button>
+          {writeGate.nonce && (
+            <details>
+              <summary>查看核查编号</summary>
+              <p>{writeGate.nonce}</p>
+              <p>提供给工程人员追查原请求；这不是成功回执。</p>
+            </details>
+          )}
+        </div>
+      )}
       {state === "loading" && (
         <div className="clinic-admin-loading" role="status">
           正在读取本诊所药品映射…
@@ -195,7 +239,7 @@ export function DrugErpMappingPanel() {
                     </div>
                     {item.status === "ACTIVE" ? (
                       <Button
-                        disabled={working || outcomeUnknown}
+                        disabled={working || writesBlocked}
                         onClick={() =>
                           void (async () => {
                             setWorking(true);
@@ -216,7 +260,13 @@ export function DrugErpMappingPanel() {
                               }
                             } catch (requestError) {
                               setListStale(true);
-                              setOutcomeUnknown(true);
+                              setOutcomeUnknown(
+                                !(
+                                  requestError instanceof ClinicApiError &&
+                                  requestError.code ===
+                                    "DRUG_ERP_MAPPING_WRITE_BLOCKED"
+                                ),
+                              );
                               setError(errorMessage(requestError));
                             } finally {
                               setWorking(false);
@@ -244,7 +294,7 @@ export function DrugErpMappingPanel() {
                 !basis ||
                 basisState !== "ready" ||
                 working ||
-                outcomeUnknown ||
+                writesBlocked ||
                 !catalogItemId ||
                 !specification.trim()
               )
@@ -287,6 +337,7 @@ export function DrugErpMappingPanel() {
                     requestError instanceof ClinicApiError &&
                     [
                       "VALIDATION_ERROR",
+                      "DRUG_ERP_MAPPING_WRITE_BLOCKED",
                       "FORBIDDEN",
                       "UNAUTHORIZED",
                       "DRUG_NOT_FOUND",
@@ -312,7 +363,7 @@ export function DrugErpMappingPanel() {
             <label>
               检索本诊所临床药品
               <input
-                disabled={working || outcomeUnknown}
+                disabled={working || writesBlocked}
                 placeholder="输入药品名称或规格"
                 value={catalogQuery}
                 onChange={(event) => {
@@ -343,7 +394,7 @@ export function DrugErpMappingPanel() {
                 {catalogHits.map((drug) => (
                   <li key={drug.id}>
                     <Button
-                      disabled={working || outcomeUnknown}
+                      disabled={working || writesBlocked}
                       onClick={() => {
                         invalidateBasis();
                         searchSequence.current++;
@@ -378,7 +429,7 @@ export function DrugErpMappingPanel() {
               <label>
                 库存商品编码（由目录带入）
                 <input
-                  disabled={working || outcomeUnknown}
+                  disabled={working || writesBlocked}
                   required
                   value={erpItemCode}
                   onChange={(event) => {
@@ -390,7 +441,7 @@ export function DrugErpMappingPanel() {
               <label>
                 药品规格（请核对）
                 <input
-                  disabled={working || outcomeUnknown}
+                  disabled={working || writesBlocked}
                   required
                   value={specification}
                   onChange={(event) => {
@@ -412,7 +463,7 @@ export function DrugErpMappingPanel() {
               type="button"
               disabled={
                 working ||
-                outcomeUnknown ||
+                writesBlocked ||
                 basisState === "loading" ||
                 !catalogItemId ||
                 !erpItemCode.trim()
@@ -482,7 +533,7 @@ export function DrugErpMappingPanel() {
             </section>
             <label className="drug-mapping-confirmation">
               <input
-                disabled={working || outcomeUnknown || basisState !== "ready"}
+                disabled={working || writesBlocked || basisState !== "ready"}
                 checked={acknowledged}
                 onChange={(event) => setAcknowledged(event.target.checked)}
                 type="checkbox"
@@ -522,7 +573,7 @@ export function DrugErpMappingPanel() {
               variant="primary"
               disabled={
                 working ||
-                outcomeUnknown ||
+                writesBlocked ||
                 !acknowledged ||
                 !catalogItemId ||
                 !basis ||

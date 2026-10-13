@@ -1,0 +1,9 @@
+{
+  "source": "8df8383e3c4f4eed90c108fe2ddd2815e147f1d2",
+  "tree": "979ca0403111b801af68eeaa73842b7a2d22e117",
+  "source_raw_bindings": 83,
+  "original_scope_FAIL": "PRESERVED",
+  "scope": "UNIT_BASIS_FRONTEND_EXPLICIT_CONFIRMATION_AND_CURRENT_MOUNT_RECOVERY_ONLY",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "8fdd7e9a23fc97b7eaff0ef1fb37740805cab37bd4403964cffa978a454fd060"
+}

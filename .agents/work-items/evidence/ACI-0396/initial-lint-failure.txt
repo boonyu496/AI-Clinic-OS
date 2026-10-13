@@ -1,0 +1,12 @@
+
+C:\Temp\c396\apps\doctor-web\src\AppDrugErpMappingPanel.test.tsx
+  10:34  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports
+
+C:\Temp\c396\apps\doctor-web\src\api\clinic-api.unit-basis.test.ts
+  2:17  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports
+
+C:\Temp\c396\apps\doctor-web\src\api\drug-erp-mapping-write-gate.test.ts
+  2:18  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports
+
+✖ 3 problems (3 errors, 0 warnings)
+

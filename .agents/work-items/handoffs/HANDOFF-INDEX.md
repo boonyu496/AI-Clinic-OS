@@ -481,3 +481,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0394：AP039401接受57b3921b/VR039401全55单位guard软件，真实门禁保持。
 - [ACI-0395](ACI-0395.md)：AWAITING_VALIDATION；单位basis前端/显式确认与视觉走查，74前端合同+合成截图，待独立。
+
+
+- ACI-0395：AP039501接受8df838/VR039501全83前端切片，原scopeFAIL保持。
+- [ACI-0396](ACI-0396.md)：AWAITING_VALIDATION；同tab跨刷新保护/连续UI，99合同与最终12组合+异常图，待独立。

@@ -2,8 +2,8 @@
 
 - 在岗状态：FREE
 - 在岗主体：无
-- 最后活动时间：2026-10-13T23:32:07.752831+08:00
-- 当前主线任务：无。ACI0395前端与合成视觉候选待Cursor独立复核。
+- 最后活动时间：2026-10-14T00:45:01.956777+08:00
+- 当前主线任务：无。ACI0396同tab跨刷新写保护与UI候选待Cursor独立复核。
 - 允许修改路径：无。
-- 起始 SHA：503828990f5cdf99500dadc538841a1a3ec8acce；finalsource见395candidate；共享HEAD35428不改。
-- 下一步：按395candidate/review-request全增量复核产VR039501后owner；真实ERP/库存精确基准/31产品临床/Release仍单独门禁。GO_LIVE_WITHHELD。
+- 起始 SHA：6b4247ef137557bbe4312fa860eed8c37ca103a9；finalsource见396candidate，共享HEAD35428不改。
+- 下一步：按396candidate/review-request全增量核VR039601后owner；实际单位/3循环库存/31产品临床与Release仍单独门禁，不重造31表/编码。GO_LIVE_WITHHELD。

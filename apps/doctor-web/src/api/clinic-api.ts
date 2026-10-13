@@ -7,6 +7,12 @@ import {
   type FormalDiagnosisSearch,
 } from "./diagnosis-catalog-contract";
 import {
+  beginDrugErpMappingWrite,
+  finishKnownDrugErpMappingWrite,
+  isDefiniteDrugErpMappingRejection,
+  markDrugErpMappingWriteUnknown,
+} from "./drug-erp-mapping-write-gate";
+import {
   beginEncounterDraftWrite,
   blockedDraftWriteReason,
   confirmEncounterDraftWriteOutcome,
@@ -1063,54 +1069,87 @@ export async function confirmClinicDrugErpMapping(input: {
   unitConversionVersion: string;
   humanConfirmedUniqueMapping: true;
 }): Promise<DrugErpMapping> {
-  const response = await apiRequest<{ data: { mapping: DrugErpMapping } }>(
-    "/v1/clinic-admin/drug-erp-mappings",
-    {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(input),
-    },
-  );
-  const mapping = response?.data?.mapping;
-  if (
-    !mapping ||
-    !isDrugErpMapping(mapping) ||
-    mapping.status !== "ACTIVE" ||
-    !Number.isSafeInteger(mapping.mappingVersion) ||
-    mapping.mappingVersion < 1 ||
-    mapping.catalogItemId !== input.catalogItemId ||
-    mapping.erpItemCode !== input.erpItemCode ||
-    mapping.baseStockUnit !== input.baseStockUnit ||
-    mapping.dispensingUnit !== input.dispensingUnit ||
-    mapping.unitConversionVersion !== input.unitConversionVersion ||
-    mapping.specification !== input.specification
-  ) {
+  const nonce = beginDrugErpMappingWrite();
+  if (!nonce)
     throw new ClinicApiError(
-      "DRUG_ERP_MAPPING_RESULT_UNKNOWN",
-      "未取得可核实的保存回执，请刷新已确认列表核对，勿重复提交。",
+      "DRUG_ERP_MAPPING_WRITE_BLOCKED",
+      "本次未发送对应请求。原操作待核实或恢复记录无法可靠保存；请先只读核对，不要重复提交。",
     );
+  try {
+    const response = await apiRequest<{ data: { mapping: DrugErpMapping } }>(
+      "/v1/clinic-admin/drug-erp-mappings",
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "x-correlation-id": nonce,
+        },
+        body: JSON.stringify(input),
+      },
+    );
+    const mapping = response?.data?.mapping;
+    if (
+      !mapping ||
+      !isDrugErpMapping(mapping) ||
+      mapping.status !== "ACTIVE" ||
+      !Number.isSafeInteger(mapping.mappingVersion) ||
+      mapping.mappingVersion < 1 ||
+      mapping.catalogItemId !== input.catalogItemId ||
+      mapping.erpItemCode !== input.erpItemCode ||
+      mapping.baseStockUnit !== input.baseStockUnit ||
+      mapping.dispensingUnit !== input.dispensingUnit ||
+      mapping.unitConversionVersion !== input.unitConversionVersion ||
+      mapping.specification !== input.specification
+    ) {
+      throw new ClinicApiError(
+        "DRUG_ERP_MAPPING_RESULT_UNKNOWN",
+        "未取得可核实的保存回执，请刷新已确认列表核对，勿重复提交。",
+      );
+    }
+    finishKnownDrugErpMappingWrite(nonce);
+    return response.data.mapping;
+  } catch (error) {
+    if (
+      error instanceof ClinicApiError &&
+      isDefiniteDrugErpMappingRejection(error.code, error.status)
+    )
+      finishKnownDrugErpMappingWrite(nonce);
+    else markDrugErpMappingWriteUnknown(nonce);
+    throw error;
   }
-  return response.data.mapping;
 }
 
 export async function deactivateClinicDrugErpMapping(
   mappingId: string,
 ): Promise<DrugErpMapping> {
-  const response = await apiRequest<{ data: { mapping: DrugErpMapping } }>(
-    `/v1/clinic-admin/drug-erp-mappings/${encodeURIComponent(mappingId)}/deactivate`,
-    { method: "POST" },
-  );
-  if (
-    !isDrugErpMapping(response?.data?.mapping) ||
-    response.data.mapping.id !== mappingId ||
-    response.data.mapping.status !== "INACTIVE"
-  ) {
+  const nonce = beginDrugErpMappingWrite();
+  if (!nonce)
     throw new ClinicApiError(
-      "DRUG_ERP_MAPPING_RESULT_UNKNOWN",
-      "未取得可核实的停用回执，请刷新已确认列表核对，勿重复提交。",
+      "DRUG_ERP_MAPPING_WRITE_BLOCKED",
+      "本次未发送对应请求。原操作待核实或恢复记录无法可靠保存；请先只读核对，不要重复提交。",
     );
+  try {
+    const response = await apiRequest<{ data: { mapping: DrugErpMapping } }>(
+      `/v1/clinic-admin/drug-erp-mappings/${encodeURIComponent(mappingId)}/deactivate`,
+      { method: "POST", headers: { "x-correlation-id": nonce } },
+    );
+    if (
+      !isDrugErpMapping(response?.data?.mapping) ||
+      response.data.mapping.id !== mappingId ||
+      response.data.mapping.status !== "INACTIVE"
+    ) {
+      throw new ClinicApiError(
+        "DRUG_ERP_MAPPING_RESULT_UNKNOWN",
+        "未取得可核实的停用回执，请刷新已确认列表核对，勿重复提交。",
+      );
+    }
+    finishKnownDrugErpMappingWrite(nonce);
+    return response.data.mapping;
+  } catch (error) {
+    // Deactivation previously treated every failed receipt as uncertain.
+    markDrugErpMappingWriteUnknown(nonce);
+    throw error;
   }
-  return response.data.mapping;
 }
 
 export interface ShelfLocationRecord {

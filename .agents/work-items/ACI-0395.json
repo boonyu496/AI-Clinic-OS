@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0395",
   "title": "W12单位依据前端接线与视觉阻断修复",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,12 +66,16 @@
     "integrity_sha256": "05469c2a652ba7862ea415227e88cf42ecda39c2c74e5c337fcd7b051a301c4a"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0395/owner-authorization.md",
-    "integrity_sha256": "adba8981718dedde4579993968b71d17d1451ab5ed568bd343f90e3fad42a1d3"
+    "uri": "repo://.agents/work-items/approvals/ACI-0395-owner-final-acceptance.json",
+    "integrity_sha256": "b1c000fb9a8a721430fbc8662eaac11a0f88aebe0776e1e5ddd1ba68d6888800"
   },
-  "integrity_sha256": "b6aa276dac08479993b891c7d7c85f556126cd93a8421f6e3d59b601f0c9cf6e",
+  "integrity_sha256": "8e658fbe70623047041900b0bb2296ff03edc8e9b560605fa5a4d078d20ed052",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0395.json",
     "integrity_sha256": "509a06b4a7ad46ba71766ddf76df40008d39528b1c072e385192d45625dbee3b"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0395-VR-039501.json",
+    "integrity_sha256": "cf6314ba63d2eed139fb0bc90d49c303ab05fc2c331ca4aa21d2e81a1f8226ac"
   }
 }

@@ -1,0 +1,169 @@
+{
+  "work_item_id": "ACI-0396",
+  "level": "SYNTHETIC_COMPONENT_BROWSER_OBSERVATION",
+  "principal": "codex@host",
+  "browser": "CodexIAB/cua_repl",
+  "url": "http://127.0.0.1:18596/",
+  "source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "3ce2c6de416f71a469a8f90fcd849038caf12fd5da50fa384684d04621e9806c",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "e7418d4a0beb04081333749897b3c5ac430b5ccbdf0eccd3ae161a3cc0425135",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+    "apps/doctor-web/src/api/clinic-api.ts": "3e7599f3c7ce2d70d2c81647da9fa976c3c0be6bf4c5af3b0f211869e4c714cb",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "2369fd518ebadf64a6c3955c5ad8393df88ebc688affbe6d5159330460072fe0",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts": "172db39f885cbdb0fe82f01af6396760f2c4b1a6d17587296fe3c948c85552a7",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts": "a93a67d1edb1f2506df71e7605782a7c1e5917e44944d0424211bf2f6636baf9"
+  },
+  "final_screenshots": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/basis-loading.jpg",
+      "integrity_sha256": "adbb13851f8101c17b4c750ce4b1e2d5ffcefec18bfdc13469f957904dc55667"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/drift.jpg",
+      "integrity_sha256": "680fb650ff26cb20b44924805559f3046fbc9c2f38ac84b8240170b34695cc5d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/empty-search.jpg",
+      "integrity_sha256": "c1b313477243cc63c0f4310d8a807d8e81a88660c8c79a10e98bb216745b25b6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/inflight-before-reload.jpg",
+      "integrity_sha256": "acf70d0c9a46371f50a82115e056a7bcb897a87f8dc33d1d532671fccc1bb1f3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/inflight-restored-unknown.jpg",
+      "integrity_sha256": "55afb83331295f5929ae8aee820140f28f98eb7df3892eaaa61e494f76c3c468"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/list-loading.jpg",
+      "integrity_sha256": "61338ff15708bee25efe1ad795b1a9e0656bddcbc710eaa2d0ea2ecd83224246"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/missing-profile.jpg",
+      "integrity_sha256": "34292894018b359a10442789fdf3c20b063503494390f34bcf5a07e69926e160"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/read-failure.jpg",
+      "integrity_sha256": "80a20c257056c459fe094327906a93726e261524a792eab7a469866d146aa744"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/ready-desktop-extra-large.jpg",
+      "integrity_sha256": "ede31c58df9481f61a1b9f5ca5e45c5e98a5d72087c34031d28586be3b2a3f3e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/ready-desktop-large.jpg",
+      "integrity_sha256": "181c76828329bfb0f27e5a6b53d6239b3048e07fd1f3ed54ccf40d4c02e3a467"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/ready-desktop-standard.jpg",
+      "integrity_sha256": "d5c18a66a37c5b41cb964b43e868e9712f6354396a03b891357deadf99a7d0c2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/ready-keyboard-technical.jpg",
+      "integrity_sha256": "1842e544dfdea4088948adef3721e43caabf00f5749d86908ce262e84b17cc41"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/ready-narrow-extra-large.jpg",
+      "integrity_sha256": "aca402d0e5b6cc2d97d981afcae9a3379c4f4cd43a08c72bb875ed850c32ca3f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/ready-narrow-large.jpg",
+      "integrity_sha256": "bc2668fd5fd8e623236402d126e2e2beed0a713c5060450ab2b546915c16affb"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/ready-narrow-standard.jpg",
+      "integrity_sha256": "df3952219a491edfa9d40e2c43ce4f1012d58bd2313b5672df6fdcd70d103fb6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/restored-desktop-extra-large.jpg",
+      "integrity_sha256": "f0ad41d04ecd53982ea44d0652a21cd088f5d8aef1f4953f8c32a3346294c908"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/restored-desktop-large.jpg",
+      "integrity_sha256": "14a21f24b51be1b89e263f8eab4bd41e8648ff4292c8cda91ae231aeaf77f8de"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/restored-desktop-standard.jpg",
+      "integrity_sha256": "1f76e4a600af5579ce10ff00b78f7da812c56d045f09bedb34a158d17367cda9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/restored-keyboard-correlation.jpg",
+      "integrity_sha256": "c465dd9963f4170cbd4be9a7b6aa8eec92204a5b23cbb1b44783dba123daa390"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/restored-narrow-extra-large.jpg",
+      "integrity_sha256": "0f0b63d2a4218f2cec088803d560a88d0a20d876f9cc7aeb2dd26e119c3e5a6f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/restored-narrow-large.jpg",
+      "integrity_sha256": "7e42a4465e1a732790d128478ef6f844c60103f91dbca7f109489661ce20b2a0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/restored-narrow-standard.jpg",
+      "integrity_sha256": "6c2c5f234f87b90f47d7d54af6188ccb3fe8f57ef28ed0443380d84becf94202"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/saved-refresh-failure.jpg",
+      "integrity_sha256": "4346dc570b783c97e3ef3e32b7ad3fe893a956888070ad18918e91548abeee2f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/search-loading.jpg",
+      "integrity_sha256": "93a25087ddd503bc20de04d66eacea543a44e6d44c856f5a07691840450e25aa"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/storage-corrupt-desktop.jpg",
+      "integrity_sha256": "d1d063875091d0aed8b43d47cf6cc8eef7f3bd68b25b7963765bb214ac1ea472"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/storage-corrupt-narrow.jpg",
+      "integrity_sha256": "0034d012e8092eb74e9427c29744f0edb84ec0ec7917e28e47704d58e6d78d8a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/storage-prewrite-denied.jpg",
+      "integrity_sha256": "21a325de33080eb3878cee9907729434885e3a74dc6a5a1876d7dc4ee9bd5e08"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/unknown-before-reload.jpg",
+      "integrity_sha256": "9aeb9f8b309b3c7d7f68e6ea842be719619d5f048914a925cccde5630c0d4751"
+    }
+  ],
+  "all_final_screenshots_opened_and_visually_inspected": true,
+  "all_final_capture_times_after_final_business_source_change": true,
+  "matrix": "Ready6 andrestoredunknown6:desktoprequested1280x900/narrow390x844,standard/large/extra-large tokens; narrowactualinnerWidth391/scrollWidth391 browserrounding. Otherfinalstate screenshots separate; notfullstate*viewport*fontcrossproduct.",
+  "states": [
+    "unknownbeforeandafteractualreload+readonlylistdoesnotunlock",
+    "pendingbeforeactualreload=>unknown",
+    "storagecorruptdesktop/narrow",
+    "storagewritefailurepre-dispatchnotuncertainreceipt",
+    "missingprofile/readfailure/drift",
+    "savedthenlistrefreshfailure",
+    "empty/searchloading/listloading/basisloading",
+    "keyboard/longtechnicalandcorrelationdetails"
+  ],
+  "keyboard_geometry_refs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/ready-geometry.json",
+      "integrity_sha256": "9c6cab0d2370995cba05ffc532db1115848aa466e4253ef878595f564a60f467"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/restored-geometry.json",
+      "integrity_sha256": "aabc05e3642e3feabd3bbf25f48ffbfdd240a86775d8bf4af82a40169718c149"
+    }
+  ],
+  "keyboard": "Spacecheckbox/Tabconfirmation;Tabreadonlyto summary+Enterexpandcorrelation; outlineStyle solid andsame narrowwidth/scrollWidth.",
+  "initial_focus_failure_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0396/focus-load-order-before.jpg",
+    "integrity_sha256": "d71bede3d9efebd1a610ec37883989ebc3d59e83dcd6b6da7c8cc174f2138afc"
+  },
+  "initial_focus_failure": "PRE_REPAIR_NOT_FINAL;oldfocusrule equal specificity withsharedButton andstartupCSSloadorder suppressed outline. Scopedform/div/details specificity fixed, finalfreshreload/focusobserved.",
+  "fixture_reset": "ExternalQAonly clears itsdisposable markerwhenchoosinganewscenario; productionhasnoresetbutton. True tab.reload testsdoNOTclear storage. Fetchisfullysynthetic/noactualbusinesscalls.",
+  "limitations": [
+    "Noactualstaffsession/ERP/PG/FHIR/fullclinicadminE2E",
+    "Notcross-tab/closetab/newdevice/durableoperationreceipt recovery",
+    "CurrentGETnotoriginaloperationterminal;noautomatedclear/replay",
+    "Screenreader/200percentzoomnotrun",
+    "Initialfocusfailureimageexcludedfromfinalmatrix"
+  ],
+  "go_live": "WITHHELD",
+  "integrity_sha256": "7b7d5f77976e7832452f726c224d29473b8442740dbdff5180e302e569d43ef5"
+}

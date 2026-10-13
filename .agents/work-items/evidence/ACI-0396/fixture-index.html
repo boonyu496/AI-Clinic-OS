@@ -1,0 +1,4 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACI-0396 合成映射跨刷新走查</title></head><body><div id="root"></div><script>
+const mode = new URL(location.href).searchParams.get("mode");
+if (mode === "存储写入失败") Storage.prototype.setItem = function () { throw new Error("SYNTHETIC_STORAGE_DENIED"); };
+</script><script type="module" src="/main.tsx"></script></body></html>
