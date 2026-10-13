@@ -4,7 +4,6 @@ import { ErpNextInventoryReadError } from "../../ports/erpnext-inventory-reader.
 import { ValidatedErpNextInventoryReader } from "./validated-erpnext-inventory-reader.js";
 import {
   ErpNextRestInventoryReader,
-  erpItemUomTableVersion,
   erpNextBatchReadVersion,
   erpQuantityToDecimalString,
 } from "./erpnext-rest-inventory-reader.js";
@@ -72,6 +71,97 @@ describe("erpQuantityToDecimalString", () => {
 });
 
 describe("ErpNextRestInventoryReader", () => {
+  async function unitSnapshot(
+    uoms: unknown[],
+    stock_uom = "Nos",
+    scopedMapping = mapping,
+  ) {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(jsonResponse(200, itemBody({ stock_uom, uoms })))
+      .mockResolvedValueOnce(jsonResponse(200, { data: [] }))
+      .mockResolvedValueOnce(jsonResponse(200, { message: [] }));
+    const transport = new ErpNextRestInventoryReader({
+      baseUrl: "http://127.0.0.1:8104",
+      siteHost: "lab.localhost",
+      apiKey: "synthetic-key",
+      apiSecret: "synthetic-secret",
+      mapping: scopedMapping,
+      fetchImpl,
+      now: () => new Date("2026-09-10T15:00:00Z"),
+    });
+    return (await transport.readBatchInventory({
+      ...input,
+      scope: {
+        tenantId: scopedMapping.tenantId,
+        clinicId: scopedMapping.clinicId,
+      },
+    })) as ErpBatchInventorySnapshot;
+  }
+  it("keeps content version stable across ERP row order, equal decimal spellings and identical duplicates", async () => {
+    const a = await unitSnapshot([
+      { uom: "tablet", conversion_factor: "1.00" },
+      { uom: "Box", conversion_factor: "24" },
+    ]);
+    const b = await unitSnapshot([
+      { uom: "Box", conversion_factor: "24.0" },
+      { uom: "tablet", conversion_factor: "1" },
+      { uom: "tablet", conversion_factor: "1.0" },
+    ]);
+    expect(a.unitConversionTable).toEqual(b.unitConversionTable);
+    expect(a.unitConversionTable.version.length).toBeLessThanOrEqual(64);
+  });
+  it("changes content versions across clinic or base-stock units", async () => {
+    const a = await unitSnapshot([]);
+    const b = await unitSnapshot([], "Nos", {
+      ...mapping,
+      clinicId: "other-clinic",
+    });
+    const c = await unitSnapshot([], "片");
+    expect(a.unitConversionTable.version).not.toBe(
+      b.unitConversionTable.version,
+    );
+    expect(a.unitConversionTable.version).not.toBe(
+      c.unitConversionTable.version,
+    );
+  });
+  it.each([
+    [
+      { uom: "tablet", conversion_factor: "1" },
+      { uom: "tablet", conversion_factor: "2" },
+    ],
+    [{ uom: "Nos", conversion_factor: "2" }],
+    [{ uom: "tablet", conversion_factor: "0" }],
+  ])(
+    "rejects conflicting, non-identity base or invalid ERP conversion rows",
+    async (rows) => {
+      await expect(unitSnapshot(rows)).rejects.toEqual(
+        new ErpNextInventoryReadError(
+          "ERPNEXT_INVENTORY_INVALID_RESPONSE",
+          false,
+        ),
+      );
+    },
+  );
+  it("changes the unit version when an ERP conversion factor changes", async () => {
+    async function version(factor: string) {
+      const fetchImpl = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(
+          jsonResponse(
+            200,
+            itemBody({ uoms: [{ uom: "tablet", conversion_factor: factor }] }),
+          ),
+        )
+        .mockResolvedValueOnce(jsonResponse(200, { data: [] }))
+        .mockResolvedValueOnce(jsonResponse(200, { message: [] }));
+      const snapshot = (await reader(fetchImpl).readBatchInventory(
+        input,
+      )) as ErpBatchInventorySnapshot;
+      return snapshot.unitConversionTable.version;
+    }
+    expect(await version("1")).not.toBe(await version("2"));
+  });
   it("reads scoped batch qty, expiry and Item UOM without inventing recall", async () => {
     const fetchImpl = vi
       .fn<typeof fetch>()
@@ -121,12 +211,12 @@ describe("ErpNextRestInventoryReader", () => {
       sourceUpdatedAt: "2026-09-10T15:00:00.000Z",
       validUntil: "2026-09-10T15:05:00.000Z",
       unitConversionTable: {
-        version: erpItemUomTableVersion,
+        version: expect.stringMatching(/^erp-item-uom-v2-[A-Za-z0-9_-]{43}$/),
         baseStockUnit: "Nos",
-        mappings: [
+        mappings: expect.arrayContaining([
           { role: "PURCHASE", sourceUnit: "Nos", factorToBase: "1" },
           { role: "DISPENSE", sourceUnit: "Nos", factorToBase: "1" },
-        ],
+        ]),
       },
     });
     expect(snapshot.batches).toEqual([

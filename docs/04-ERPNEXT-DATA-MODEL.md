@@ -101,3 +101,9 @@ ERP 原生 Item、Batch、Purchase Receipt、Stock Ledger Entry 是建档/进货
 ### 2026-10-07 原收货草稿修订增量
 
 原生 Purchase Receipt 仅在 docstatus=0、原操作/公司/诊所/旧载荷核对一致时支持 PUT 原单。原 custom_ai_clinic_payload_hash、operation/source/correlation 保持不变；新增 custom_ai_clinic_revision_hash 记录当前修订载荷，仅未提交时可改，提交后不可改。0073 保存旧 ERP 输入快照，已有行 NULL，无历史库存或金额变动。修改后必须重新展示实际金额并由用户确认。已提交单据走原有授权退货/冲销，不支持此修订。收货记录采购金额，不要求发票；本轮不新增采购发票、应付、付款流程。
+
+## ACI-0394 单位表内容身份后继（DRAFT）
+
+新Integration ERP reader以tenant/clinic、Item、stock_uom、有效期和规范化role/sourceUnit/factor生成erp-item-uom-v2-<SHA256-base64url>，完整digest/59字符，旧mapping字段上限64保持。等价decimal字符串、ERP行顺序与同值重复不导致漂移；冲突因子/非1基础单位行拒绝。原v1历史标识/旧已保存mapping不改，新内容版本不等于许可、临床profile确认、数据迁移或密码签名。
+
+中央Decimal模型和ERP经营事实归属保持。3旧库存循环分数尚未获批，不能从规格补ERP单位行或舍入过账；需要独立受控库存基准迁移/精确合同、原台账保全、审计/对账/回滚和授权。本软件候选未改真实stock_uom、uoms、余额或stock ledger，0迁移。见ACI-0394-ERP-UNIT-VERSION-AND-MAPPING-GUARD.md与exact候选。

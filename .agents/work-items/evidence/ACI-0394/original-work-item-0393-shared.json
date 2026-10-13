@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0393",
+  "title": "W12动态拆零包装证据提取与库存计量设计",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12按owner动态拆零澄清：复用392原31产品与已有16建档/15映射草稿，从采购规格提取包装关系并用四项owner外盒事实补齐缺口；分离临床用量、处方实际发药数量、ERP库存计量，准确标识3现存循环小数阻断，完成来源绑定工具/相称测试与具体后继设计，不固定药品拆零名单。",
+  "non_goals": [
+    "不复制实际产品/原采购/凭据到Git、不重造31清单/商品码/registry/业务流程",
+    "不凭规格猜比例或固定拆零名单；候选不能代临床/正式产品确认/单位版本",
+    "观察草稿不是staff权限/正式建档确认/唯一映射或单位版本，0业务写入",
+    "不改accepted业务/schema/API/迁移/CI/selector、不build/push/merge/deploy/临床启用"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0392.json",
+    ".agents/work-items/handoffs/ACI-0392.md",
+    ".agents/work-items/approvals/ACI-0392-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0392-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0392-VR-039201.*",
+    ".agents/work-items/evidence/ACI-0392-VR-039201/*",
+    ".agents/work-items/ACI-0393.json",
+    ".agents/work-items/task-requests/ACI-0393.json",
+    ".agents/work-items/agent-outputs/ACI-0393.json",
+    ".agents/work-items/handoffs/ACI-0393.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0393/*",
+    "docs/governance/ACI-0393-W12-PACKAGE-OBSERVATION-DRAFTS.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不复制实际产品/原采购/凭据到Git、不重造31清单/商品码/registry/业务流程",
+    "不凭规格猜比例或固定拆零名单；候选不能代临床/正式产品确认/单位版本",
+    "观察草稿不是staff权限/正式建档确认/唯一映射或单位版本，0业务写入",
+    "不改accepted业务/schema/API/迁移/CI/selector、不build/push/merge/deploy/临床启用"
+  ],
+  "acceptance_criteria": [
+    "AP039201绑定Cursor VR039201/原eeebff全36/raw及390/391/392私人hash，原范围外FAIL保留",
+    "31原产品/原异常/16create/15mapping草稿保持；10明确/17来源上下文/4owner包装事实，仅候选且原确认false/versionnull",
+    "包装嵌套数量/剂量强度/容器容量/支采购与外盒支数区分；具体owner事实source绑定，未知ID/错源/零数/数量冲突拒绝",
+    "既有库存循环小数用精确分数标识不四舍五入，0实际库存/产品映射/API写入，原代码保持",
+    "通用提取工具18单测、实际31回比、治理strict/self/raw/需求合同/scope通过；浏览器file页面policy拒绝保留NOT_RUN，新候选另独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0393.json",
+    "integrity_sha256": "1a9d05deb1a88e9fd0a705817c541277fa937c5c74c58c67bcea0e192034a01b"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
+    "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f"
+  },
+  "integrity_sha256": "5f3bc62b2c70827c3b41f247dbfdb5f1c70af626cf6008641567cf3bd9bca220",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0393.json",
+    "integrity_sha256": "96ceeb1942937aea52c873fd7e884410c3077e000b66137cf2f5823eea42e73d"
+  }
+}

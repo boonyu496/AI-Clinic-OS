@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0393",
   "title": "W12动态拆零包装证据提取与库存计量设计",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,12 +60,16 @@
     "integrity_sha256": "1a9d05deb1a88e9fd0a705817c541277fa937c5c74c58c67bcea0e192034a01b"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
-    "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f"
+    "uri": "repo://.agents/work-items/approvals/ACI-0393-owner-final-acceptance.json",
+    "integrity_sha256": "11598e93f13443b4f05e77efa435b00830d5e78772892c3e361b7b3ca75303c3"
   },
-  "integrity_sha256": "5f3bc62b2c70827c3b41f247dbfdb5f1c70af626cf6008641567cf3bd9bca220",
+  "integrity_sha256": "1915cf38a43d0af5aaf5a3b8cc9585efe21032eefb39aca9ea76fa35793d65da",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0393.json",
     "integrity_sha256": "96ceeb1942937aea52c873fd7e884410c3077e000b66137cf2f5823eea42e73d"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0393-VR-039301.json",
+    "integrity_sha256": "822ccf5ad4aba29f1922657bc32684071d26d5e41afe156a28cdd7a1c2a2c259"
   }
 }

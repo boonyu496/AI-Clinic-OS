@@ -1185,6 +1185,9 @@ export function buildApp(options: BuildAppOptions = {}) {
     authorizationService,
   });
   registerClinicAdminRoutes(app, {
+    ...(options.erpNextInventoryReader
+      ? { erpNextInventoryReader: options.erpNextInventoryReader }
+      : {}),
     ...(options.clinicProfileReadPort
       ? { clinicProfileReadPort: options.clinicProfileReadPort }
       : {}),

@@ -473,3 +473,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0392：AP039201接受Cursor VR039201/eeebff完整36单位与合同核证。
 - [ACI-0393](ACI-0393.md)：AWAITING_VALIDATION；包装31候选/owner4外盒事实/18测试，动态拆零与3旧循环小数计量DRAFT设计；0业务写入。
+
+
+- ACI-0393：AP039301接受52cde/VR039301全43包装来源与DRAFT设计。
+- [ACI-0394](ACI-0394.md)：AWAITING_VALIDATION；可信ERP单位版本与mapping/dispensing漂移软件门禁，161本地合同测试；0真实ERP写入/库存迁移。

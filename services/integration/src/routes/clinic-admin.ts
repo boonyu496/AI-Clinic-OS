@@ -22,7 +22,9 @@ import { z } from "zod";
 import {
   confirmClinicalDrugErpMappingSchema,
   publicClinicalDrugErpMapping,
+  type ConfirmClinicalDrugErpMappingInput,
 } from "../domain/clinical-drug-erp-mapping.js";
+import type { DrugCatalogItem } from "../domain/drug-catalog.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
 import {
@@ -47,6 +49,11 @@ import type {
   DrugIntakeDraftStore,
 } from "../ports/drug-catalog-writer.js";
 import type { ErpNextPurchaseReceiptWriter } from "../ports/erpnext-item-intake-writer.js";
+import {
+  ErpNextInventoryReadError,
+  type ErpNextInventoryReader,
+} from "../ports/erpnext-inventory-reader.js";
+import { assessClinicalDrugUnitBasis } from "../domain/clinical-drug-unit-basis.js";
 
 export interface ClinicAdminRouteOptions {
   clinicProfileReadPort?: ClinicProfileReadPort;
@@ -62,7 +69,65 @@ export interface ClinicAdminRouteOptions {
   drugCatalogWriter?: DrugCatalogWriter;
   drugIntakeDraftStore?: DrugIntakeDraftStore;
   drugImportErpWriter?: ErpNextPurchaseReceiptWriter;
+  erpNextInventoryReader?: ErpNextInventoryReader;
   now?: () => Date;
+}
+
+async function readClinicalUnitBasis(
+  options: ClinicAdminRouteOptions,
+  context: ResourceScope,
+  correlationId: string,
+  catalogItem: DrugCatalogItem,
+  erpItemCode: string,
+  expected?: Pick<
+    ConfirmClinicalDrugErpMappingInput,
+    "baseStockUnit" | "unitConversionVersion" | "dispensingUnit"
+  >,
+) {
+  const reader = requireConfigured(
+    options.erpNextInventoryReader,
+    "DRUG_ERP_UNIT_READER_UNCONFIGURED",
+    "ERP单位依据读取尚未配置，映射未保存。",
+  );
+  let snapshot;
+  try {
+    snapshot = await reader.readBatchInventory({
+      scope: context,
+      erpItemCode,
+      correlationId,
+    });
+  } catch (error) {
+    throw new AppError(
+      error instanceof ErpNextInventoryReadError && !error.retryable
+        ? 502
+        : 503,
+      "DRUG_ERP_UNIT_BASIS_UNAVAILABLE",
+      "ERP单位依据无法核实，映射未保存。",
+      false,
+    );
+  }
+  const basis = assessClinicalDrugUnitBasis({
+    scope: context,
+    catalogItem,
+    erpItemCode,
+    snapshot,
+    evaluatedAt: (options.now?.() ?? new Date()).toISOString(),
+    ...(expected
+      ? {
+          expectedBaseStockUnit: expected.baseStockUnit,
+          expectedVersion: expected.unitConversionVersion,
+          expectedDispensingUnit: expected.dispensingUnit,
+        }
+      : {}),
+  });
+  if (!basis.allowed)
+    throw new AppError(
+      409,
+      basis.code,
+      "ERP单位版本、库存单位或临床单位依据不一致，映射未保存。",
+      false,
+    );
+  return basis;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -373,6 +438,14 @@ export function registerClinicAdminRoutes(
         false,
       );
     }
+    await readClinicalUnitBasis(
+      options,
+      context,
+      request.id,
+      catalogItem,
+      body.erpItemCode,
+      body,
+    );
     try {
       const mapping = await repository.confirm({
         ...body,
@@ -395,6 +468,49 @@ export function registerClinicAdminRoutes(
         true,
       );
     }
+  });
+
+  app.get("/v1/clinic-admin/drug-erp-mappings/unit-basis", async (request) => {
+    const { context } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.CLINICAL_DRUG_ERP_MAPPING_WRITE,
+    );
+    const query = confirmClinicalDrugErpMappingSchema
+      .pick({ catalogItemId: true, erpItemCode: true })
+      .parse(request.query);
+    const catalogReader = requireConfigured(
+      options.drugCatalogReader,
+      "DRUG_CATALOG_UNCONFIGURED",
+      "药品目录读取尚未配置。",
+    );
+    const item = await catalogReader.findById(context, query.catalogItemId);
+    if (!item || item.status !== "ACTIVE")
+      throw new AppError(
+        409,
+        "DRUG_NOT_FOUND",
+        "当前诊所目录中没有该启用药品。",
+        false,
+      );
+    const basis = await readClinicalUnitBasis(
+      options,
+      context,
+      request.id,
+      item,
+      query.erpItemCode,
+    );
+    return {
+      data: {
+        erpItemCode: query.erpItemCode,
+        baseStockUnit: basis.baseStockUnit,
+        dispensingUnit: basis.dispensingUnit,
+        unitConversionVersion: basis.unitConversionVersion,
+        sourceUnit: basis.sourceUnit,
+        factorToBase: basis.factorToBase,
+        confirmationRequired: true,
+      },
+      correlationId: request.id,
+    };
   });
 
   app.post(

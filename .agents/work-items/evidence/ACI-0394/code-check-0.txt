@@ -1,0 +1,10 @@
+
+ RUN  v4.1.10 C:/Temp/c394/services/integration
+
+
+ Test Files  10 passed (10)
+      Tests  161 passed (161)
+   Start at  22:18:59
+   Duration  2.94s (transform 5.23s, setup 0ms, import 9.05s, tests 2.58s, environment 1ms)
+
+$ vitest run "src/domain/clinical-drug-unit-basis.test.ts" "src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts" "src/adapters/erpnext/validated-erpnext-inventory-reader.test.ts" "src/routes/clinical-drug-erp-mapping.test.ts" "src/routes/dispensing.test.ts" "src/routes/stock-posting.test.ts" "src/domain/clinical-drug-erp-mapping.test.ts" "src/domain/inventory-batch-read-model.test.ts" "src/domain/clinical-safety-regression.suite.test.ts" "src/routes/clinic-admin.test.ts"

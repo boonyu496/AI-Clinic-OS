@@ -1,0 +1,41 @@
+{
+  "work_item_id": "ACI-0394",
+  "implementation_principal": "codex@host",
+  "code_checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0394/code-verification.json",
+    "integrity_sha256": "e73f23815c93eaf525998d904949f147681bde0e83a83e24cac007c22425fb74"
+  },
+  "red_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0394/red-reproduction.txt",
+    "integrity_sha256": "90cb6372dc70aba3132834ed3031a65e6d6d9ee51a742259c2e26b66856ce580"
+  },
+  "actual_source_gaps": "Static ERP UOM version despite factor change; mapping stored without reader; FEFO preview unconditionally READY despite block",
+  "repair": "Scoping/content stable version with decimal canonicalization; shared unit policy; read-only admin basis API and re-read before confirmation; mapped version/base check on preview/confirm; nonempty block makes NOT_READY",
+  "business_code_changes": [
+    "services/integration/src/domain/clinical-drug-unit-basis.ts",
+    "services/integration/src/domain/clinical-drug-unit-basis.test.ts",
+    "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.ts",
+    "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts",
+    "services/integration/src/routes/clinic-admin.ts",
+    "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+    "services/integration/src/routes/dispensing.ts",
+    "services/integration/src/routes/dispensing.test.ts",
+    "services/integration/src/app.ts"
+  ],
+  "api_contract_ref": {
+    "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+    "integrity_sha256": "7391b567dc787b736bc8fe005c01bd5650de164a260d826feb35101a31f9affe"
+  },
+  "erp_contract_ref": {
+    "uri": "repo://docs/04-ERPNEXT-DATA-MODEL.md",
+    "integrity_sha256": "98285c2f7d17f24b2d11105725bb6af108dd7f1e57c0e1429b8668d1ea446680"
+  },
+  "data_ownership": "Medplum clinical, ERP operational, Knowledge knowledge unchanged; no privileged new connection",
+  "migration": "NONE; old stock_uom/uoms/balances/mapping records not rewritten",
+  "actual_erp_or_clinical_writes": 0,
+  "stock_recurring_ratios": "3 original source fractions still blocked and not rounded; version does not prove physical factor correct",
+  "accepted_source_reuse": "Old393 tool/private/owner4 preserved;9 source paths authorized successor only",
+  "setup_failures_retained": "Default pnpm tried dependency install but nonTTY guard refused; no CI/purge enabled, no install. Used existing pinned modules with command-local verify-deps-before-run=false. First scoped ESLint found orphan old type after change; removed own unused import. First two preview tests exposed unconditional READY, fixed source rather than weaken tests.",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "f3b4ea9cd789531db5b331e5dec96c07cc7893213a8e83cccad3937b36113179"
+}

@@ -1,0 +1,111 @@
+{
+  "work_item_id": "ACI-0394",
+  "commands": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\corepack.cmd",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/integration",
+        "test",
+        "src/domain/clinical-drug-unit-basis.test.ts",
+        "src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts",
+        "src/adapters/erpnext/validated-erpnext-inventory-reader.test.ts",
+        "src/routes/clinical-drug-erp-mapping.test.ts",
+        "src/routes/dispensing.test.ts",
+        "src/routes/stock-posting.test.ts",
+        "src/domain/clinical-drug-erp-mapping.test.ts",
+        "src/domain/inventory-batch-read-model.test.ts",
+        "src/domain/clinical-safety-regression.suite.test.ts",
+        "src/routes/clinic-admin.test.ts"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394/code-check-0.txt",
+        "integrity_sha256": "8361f2c349dbfc6e493c601b0beac63b68b3fc1074e510eb406494dbc1475ae1"
+      }
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\corepack.cmd",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/integration",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394/code-check-1.txt",
+        "integrity_sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+      }
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\corepack.cmd",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "exec",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "services/integration/src/domain/clinical-drug-unit-basis.ts",
+        "services/integration/src/domain/clinical-drug-unit-basis.test.ts",
+        "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.ts",
+        "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts",
+        "services/integration/src/routes/clinic-admin.ts",
+        "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+        "services/integration/src/routes/dispensing.ts",
+        "services/integration/src/routes/dispensing.test.ts",
+        "services/integration/src/app.ts"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394/code-check-2.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "services/integration/src/domain/clinical-drug-unit-basis.ts",
+        "services/integration/src/domain/clinical-drug-unit-basis.test.ts",
+        "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.ts",
+        "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts",
+        "services/integration/src/routes/clinic-admin.ts",
+        "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+        "services/integration/src/routes/dispensing.ts",
+        "services/integration/src/routes/dispensing.test.ts",
+        "services/integration/src/app.ts"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0394/code-check-3.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    }
+  ],
+  "contract_tests": 161,
+  "test_files": 10,
+  "fail": 0,
+  "skip": 0,
+  "boundary": "Vitest inject/mock reader/repository; no real PG/FHIR/ERP/API writes",
+  "dependency_mode": "Existing pinned shared dependencies via isolated checkout junctions; no install or purge, verify-deps-before-run=false only command-local",
+  "business_paths": [
+    "services/integration/src/domain/clinical-drug-unit-basis.ts",
+    "services/integration/src/domain/clinical-drug-unit-basis.test.ts",
+    "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.ts",
+    "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts",
+    "services/integration/src/routes/clinic-admin.ts",
+    "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+    "services/integration/src/routes/dispensing.ts",
+    "services/integration/src/routes/dispensing.test.ts",
+    "services/integration/src/app.ts"
+  ],
+  "own_independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "953423a6bcba641126bed4a3c9a3faf47f3f398d13ba4f812332c47400aac058"
+}

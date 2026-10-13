@@ -1,0 +1,45 @@
+❯ src/routes/clinical-drug-erp-mapping.test.ts (6 tests | 1 failed) 4726ms
+     × rejects mapping confirmation without a configured trusted ERP unit reader 4353ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/routes/clinical-drug-erp-mapping.test.ts > clinical drug ERP mapping API > rejects mapping confirmation without a configured trusted ERP unit reader
+AssertionError: expected 200 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 200
+
+ ❯ src/routes/clinical-drug-erp-mapping.test.ts:74:33
+     72|     apps.push(app);
+     73|     const response = await app.inject({ method: "PUT", url: "/v1/clini…
+     74|     expect(response.statusCode).toBe(503);
+       |                                 ^
+     75|     expect(repository.records).toHaveLength(0);
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts > ErpNextRestInventoryReader > changes the unit version when an ERP conversion factor changes
+AssertionError: expected 'erp-item-uom-v1' not to be 'erp-item-uom-v1' // Object.is equality
+ ❯ src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts:84:36
+     82|       return snapshot.unitConversionTable.version;
+     83|     }
+     84|     expect(await version("1")).not.toBe(await version("2"));
+       |                                    ^
+     85|   });
+     86|   it("reads scoped batch qty, expiry and Item UOM without inventing re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 11 passed (13)
+   Start at  22:05:12
+   Duration  12.05s (transform 3.86s, setup 0ms, import 7.10s, tests 4.76s, environment 0ms)
+
+C:\Temp\c394\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 test: `vitest run "src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts" "src/routes/clinical-drug-erp-mapping.test.ts"`
+Exit status 1

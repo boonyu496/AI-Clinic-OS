@@ -1,0 +1,11 @@
+{
+  "source": "52cde58c171980655c8627b437904730a999576f",
+  "tree": "fb39af74e97050a5f7f7caf1a66cfd3faf4df73a",
+  "source_raw_bindings": 43,
+  "private393_hashes": "PASS",
+  "original_scope_FAIL": "PRESERVED",
+  "scope": "SOURCE_BOUND_PACKAGING_CANDIDATES_AND_DYNAMIC_SPLIT_DRAFT_DESIGN_ONLY",
+  "go_live": "WITHHELD",
+  "historical_handoff_escape_damage": "Cursor last shared narrative contains escaped control characters; JSON/MD/source pin independently agree, preserved original log and use authoritative fullSHA references.",
+  "integrity_sha256": "2bdc00db6ec37648156230f7bbaeec08d937450fa6e0081ed6666d012404b28b"
+}

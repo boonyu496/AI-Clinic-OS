@@ -324,3 +324,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0393动态拆零与包装来源](./governance/ACI-0393-W12-PACKAGE-OBSERVATION-DRAFTS.md)：DRAFT / AWAITING_VALIDATION；原31包装10明确/17上下文/4owner事实候选，18离线测试，3旧库存循环小数问题待软件后继；0正式建档/映射/临床启用。
+
+
+- [ACI-0394可信ERP单位版本与映射漂移门禁](./governance/ACI-0394-ERP-UNIT-VERSION-AND-MAPPING-GUARD.md)：DRAFT / AWAITING_VALIDATION；隔离九源路径内容版本/basis GET/PUT再读/dispense drift守卫，161本地mock合同；0真实单位表登记/库存迁移或临床启用。

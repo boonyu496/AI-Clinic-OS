@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-039301",
+  "work_item_id": "ACI-0393",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "52cde58c171980655c8627b437904730a999576f",
+  "commands": [
+    "detached checkout of final source 52cde58c parent-review_base 16ca2edd tree fb39af74; evidence HEAD 5653d8f2 was not the review source",
+    "independent binding of cumulative 43 paths, AP-039201, and unchanged ACI-0390, ACI-0391, and ACI-0392 private hashes",
+    "python .agents/work-items/evidence/ACI-0393/test-package-evidence.py",
+    "independent rebuild of 31 packaging rows from the frozen extractor and owner facts P009 P010 P016 P021",
+    "in-memory wrong-source, unknown-row, override, and zero-count rejection checks",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 16ca2eddbb5020bd1bd2ab2f17099f1374b1108a",
+    "node --test .agents/scripts/request-fulfillment.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "Final source 52cde58c review_base 16ca2edd tree fb39af74: cumulative 43 bindings match; AP-039201 binds eeebff23, VR-039201, and 36 paths while retaining the original FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0393-VR-039301/conclusion.md",
+        "integrity_sha256": "8769b891feb3a9f6a84e92644804b57452fbab9b999895e445163b6cd2ffe214"
+      }
+    },
+    {
+      "command": "31 source rows recompute to 10 explicit, 17 contextual, and 4 owner outer-count facts; identities, drafts, and confirmation fields stay unchanged",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0393-VR-039301/conclusion.md",
+        "integrity_sha256": "8769b891feb3a9f6a84e92644804b57452fbab9b999895e445163b6cd2ffe214"
+      }
+    },
+    {
+      "command": "Three existing stock ratios stay exact non-terminating fractions and 18 offline tests pass; wrong source, unknown row, override, and zero count are rejected",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0393-VR-039301/conclusion.md",
+        "integrity_sha256": "8769b891feb3a9f6a84e92644804b57452fbab9b999895e445163b6cd2ffe214"
+      }
+    },
+    {
+      "command": "Governance, 43-path scope, and 25 requirement contracts pass; browser file URL visual QA stays NOT_RUN",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0393-VR-039301/conclusion.md",
+        "integrity_sha256": "8769b891feb3a9f6a84e92644804b57452fbab9b999895e445163b6cd2ffe214"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0393-VR-039301/conclusion.md",
+        "integrity_sha256": "8769b891feb3a9f6a84e92644804b57452fbab9b999895e445163b6cd2ffe214"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 52cde58c171980655c8627b437904730a999576f parent 16ca2eddbb5020bd1bd2ab2f17099f1374b1108a review_base 16ca2eddbb5020bd1bd2ab2f17099f1374b1108a tree fb39af74e97050a5f7f7caf1a66cfd3faf4df73a",
+    "Evidence commit 5653d8f2f122639cc1459cb4ed6203eca9018c9c is not the reviewed source",
+    "Limited prior acceptance AP-039201 of eeebff23567ab331fcd5723a4544459715438506 and VR-039201",
+    "PROJECT metadata is separate from the private packaging extract; no ERP or clinical write was performed"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0393 was not granted and was not signed by this review",
+    "Thirty-one packaging candidates remain drafts and do not establish a unit conversion version or unique mapping",
+    "Three existing boxed-stock recurring ratios still require a governed exact inventory base; stock_uom and balances were not changed",
+    "Same-version instructions, use basis, physician admission, and W04 remain unverified",
+    "Browser visual and interaction QA was not run because the file URL policy was not bypassed",
+    "Native Excel, clinical suites, PG, FHIR, ERP writes, provider calls, remote CI, build, merge, and deployment were not run",
+    "The 45 non-accepted historical records and V1 real exits were not re-reviewed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393-VR-039301/conclusion.md",
+      "integrity_sha256": "8769b891feb3a9f6a84e92644804b57452fbab9b999895e445163b6cd2ffe214"
+    }
+  ],
+  "integrity_sha256": "2a9387889695f6280850c430d59ee5e357ab71914abd4f6fa1f772e3a7707d47"
+}

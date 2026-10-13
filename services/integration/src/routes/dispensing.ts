@@ -18,7 +18,6 @@ import {
   evaluateDispenseVerification,
   fefoAllocationIdentityFromPreview,
   requestedDispensePreviewFromSignedLine,
-  type DispenseLineConfirmation,
 } from "../domain/dispensing.js";
 import {
   idempotencyKeySchema,
@@ -47,7 +46,9 @@ import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import {
   bindDispenseLineToMappedErpItem,
   resolveClinicalDrugErpMapping,
+  type DispenseMappedLine,
 } from "../domain/clinical-drug-erp-mapping.js";
+import { checkMappedUnitSnapshot } from "../domain/clinical-drug-unit-basis.js";
 import type { PrescriptionDraft } from "../domain/prescription.js";
 import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
 import { tryProjectDispensePending } from "../application/today-task-projection.js";
@@ -385,7 +386,7 @@ async function fefoForLine(
   reader: ErpNextInventoryReader,
   scope: ResourceScope,
   correlationId: string,
-  line: DispenseLineConfirmation,
+  line: DispenseMappedLine,
   clock: { evaluatedAt: string; asOfDate: string },
 ) {
   try {
@@ -394,6 +395,21 @@ async function fefoForLine(
       erpItemCode: line.erpItemCode,
       correlationId,
     });
+    const basis = checkMappedUnitSnapshot({
+      scope,
+      erpItemCode: line.erpItemCode,
+      baseStockUnit: line.mappingBaseStockUnit,
+      unitConversionVersion: line.mappingUnitConversionVersion,
+      snapshot,
+      evaluatedAt: clock.evaluatedAt,
+    });
+    if (!basis.allowed)
+      throw new AppError(
+        409,
+        basis.code,
+        "ERP单位依据已变化，请由管理员重新核实映射。",
+        false,
+      );
     return buildDispenseFefoPreview({
       snapshot,
       requestedQuantity: line.requestedQuantity,
@@ -402,6 +418,7 @@ async function fefoForLine(
       asOfDate: clock.asOfDate,
     });
   } catch (error) {
+    if (error instanceof AppError) throw error;
     return mapInventoryReadError(error);
   }
 }
@@ -496,6 +513,21 @@ async function encounterFefoPreview(input: {
         erpItemCode: resolution.mapping.erpItemCode,
         correlationId: input.correlationId,
       });
+      const basis = checkMappedUnitSnapshot({
+        scope: input.context,
+        erpItemCode: resolution.mapping.erpItemCode,
+        baseStockUnit: resolution.mapping.baseStockUnit,
+        unitConversionVersion: resolution.mapping.unitConversionVersion,
+        snapshot,
+        evaluatedAt: clock.evaluatedAt,
+      });
+      if (!basis.allowed)
+        throw new AppError(
+          409,
+          basis.code,
+          "ERP单位依据已变化，请由管理员重新核实映射。",
+          false,
+        );
       const preview = buildDispenseFefoPreview({
         snapshot,
         requestedQuantity: requested.requestedQuantity,
@@ -555,7 +587,10 @@ async function encounterFefoPreview(input: {
       });
     }
   }
-  return { outcome: "READY", lines };
+  return {
+    outcome: lines.some((line) => line.block !== null) ? "NOT_READY" : "READY",
+    lines,
+  };
 }
 
 export function registerDispenseRoutes(

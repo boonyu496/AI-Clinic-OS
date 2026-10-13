@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0393",
+  "acceptance_id": "AP-039301",
+  "candidate_sha": "52cde58c171980655c8627b437904730a999576f",
+  "parent_sha": "16ca2eddbb5020bd1bd2ab2f17099f1374b1108a",
+  "review_base_sha": "16ca2eddbb5020bd1bd2ab2f17099f1374b1108a",
+  "tree_sha": "fb39af74e97050a5f7f7caf1a66cfd3faf4df73a",
+  "tag": "freeze/aci-0393-packaging-design-accepted-20261013",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0393-owner-final-acceptance.json",
+    "integrity_sha256": "11598e93f13443b4f05e77efa435b00830d5e78772892c3e361b7b3ca75303c3"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/candidate.json",
+    "integrity_sha256": "725ce976548d2723441d84ba2dc6f3a35958eec6ee72ab0a5a95b3eea3a0b780"
+  },
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "5a0d97bf3129de7217b3fe78db9c70066f6d2f821a8cbc2dd9dc23774bdc7948"
+}

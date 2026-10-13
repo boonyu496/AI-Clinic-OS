@@ -343,3 +343,11 @@ ACI-0369 DRAFT后继：GET /v1/diagnosis-catalog/releases/:releaseId/formal-code
 ACI-0371 DRAFT客户端：只调用scoped releases/formal-codes，保留完整catalogSelection确认；Coding.version、exact selection/原始display回读核验失败保留原键。不改变服务端API/权限或材料准入，工作台选中不自动签署；刷新/切人清选择。
 
 ACI0373 DRAFT加法端点GET/POST /v1/diagnosis-catalog/material-drafts：GET给当前actor/scope/source/allowedKinds及本人DRAFT历史，POST严格五字段和Idempotency-Key，预期actor/tenant/clinic头必须匹配可信请求主体。只持久化草稿，state=DRAFT_ONLY、usableForFormalDiagnosis=false；权限/冲突/未配置/审计失败/unknown typed拒绝，无临床或ERP写入。
+
+## ACI-0394 可信单位依据与映射漂移软件后继（DRAFT）
+
+本后继待独立审核/owner/受控发布，不宣称现站已接入。GET /v1/clinic-admin/drug-erp-mappings/unit-basis 使用现有 CLINICAL_DRUG_ERP_MAPPING_WRITE 权限和真实scope，在ACTIVE catalog/doseProfile及现有scoped ERP快照上返回 baseStockUnit/dispensingUnit/unitConversionVersion/sourceUnit/factorToBase/confirmationRequired=true/correlationId；不返回批次/库存/患者，也不确认映射。query只有catalogItemId UUID、erpItemCode。
+
+原PUT body/schema和humanConfirmedUniqueMapping=true保持；保存前重新读当前ERP，schema/scope/item/有效期/新内容版本/基础单位/临床profile与枚举或既有label确切转换均须一致。不再接受任意版本名；缺reader或依赖故障返回503/502，单位问题409，无repository写入；正式确认仍受原append-only审计失败关闭约束。
+
+发药preview/confirm再次核mapping与当前table版本/base，一致才继续原FEFO；有行block则overall NOT_READY，typed block与错误保留。只读doctor/nurse映射、手工病历/处方路径不改。错误和兼容/真实ERP库存迁移边界见ACI-0394治理文档；旧静态v1不会被新reader自动映射到v2，须经管理员当前依据复核，不后台改旧mapping。

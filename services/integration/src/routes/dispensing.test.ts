@@ -300,6 +300,44 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
 }
 
 describe("dispense verification API", () => {
+  it.each(["version", "baseStockUnit"] as const)(
+    "blocks preview and confirmation when ERP %s drifts from the confirmed mapping",
+    async (field) => {
+      const s = snapshot();
+      s.unitConversionTable[field] =
+        field === "version" ? "changed-uom-content" : "盒";
+      const repository = new InMemoryDispenseVerificationRepository();
+      const app = await appWith({
+        erpNextInventoryReader: inventoryReader(s),
+        dispenseVerificationRepository: repository,
+      });
+      const preview = await app.inject({
+        method: "GET",
+        url: "/v1/encounters/encounter-7/dispense-verification",
+        headers: previewHeaders(),
+      });
+      expect(preview.statusCode).toBe(200);
+      expect(preview.json().data.fefoPreview).toMatchObject({
+        outcome: "NOT_READY",
+        lines: [
+          {
+            recommendedIdentity: null,
+            block: { code: "DRUG_ERP_UNIT_BASIS_MISMATCH" },
+          },
+        ],
+      });
+      const confirmed = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-7/dispense-verification",
+        headers,
+        payload: confirmation,
+      });
+      expect(confirmed.statusCode).toBe(409);
+      expect(confirmed.json()).toMatchObject({
+        error: { code: "DRUG_ERP_UNIT_BASIS_MISMATCH" },
+      });
+    },
+  );
   it("closes the signed prescription pending task through verification API", async () => {
     const board = todayBoardRouteFixture(new Date("2026-09-07T00:30:00.000Z"));
     const repo = prescriptionRepo(signedDraft());

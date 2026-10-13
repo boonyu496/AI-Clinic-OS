@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { createHash } from "node:crypto";
 import {
   lookupClinicErpMapping,
   type ClinicErpMapping,
@@ -18,6 +19,7 @@ import {
 
 export const erpNextBatchReadVersion = "erpnext-batch-read-v1" as const;
 export const erpItemUomTableVersion = "erp-item-uom-v1" as const;
+// Historical identifier is retained for callers; new snapshots use a content-bound v2 version.
 const SNAPSHOT_TTL_MS = 5 * 60 * 1000;
 const ITEM_PATH = "/api/resource/Item";
 const BATCH_PATH = "/api/resource/Batch";
@@ -218,22 +220,57 @@ export class ErpNextRestInventoryReader implements ErpNextInventoryTransport {
     for (const raw of item.uoms ?? []) {
       const row = itemUomRowSchema.safeParse(raw);
       if (!row.success) throw invalidResponse();
-      if (row.data.uom === item.stock_uom) continue;
       const factor = conversionFactor(row.data.conversion_factor);
       if (!factor) throw invalidResponse();
+      const canonicalFactor = factor.includes(".")
+        ? factor.replace(/0+$/, "").replace(/\.$/, "")
+        : factor;
+      if (row.data.uom === item.stock_uom) {
+        if (canonicalFactor !== "1") throw invalidResponse();
+        continue;
+      }
       for (const role of inventoryUnitRoles) {
+        const previous = mappings.find(
+          (m) => m.role === role && m.sourceUnit === row.data.uom,
+        );
+        if (previous) {
+          if (previous.factorToBase !== canonicalFactor)
+            throw invalidResponse();
+          continue;
+        }
         mappings.push({
           role,
           sourceUnit: row.data.uom,
-          factorToBase: factor,
+          factorToBase: canonicalFactor,
         });
       }
     }
+    mappings.sort((a, b) => {
+      const left = `${a.role}\0${a.sourceUnit}`;
+      const right = `${b.role}\0${b.sourceUnit}`;
+      return left < right ? -1 : left > right ? 1 : 0;
+    });
+    const effective = effectiveFrom(item.creation, "2026-01-01T00:00:00.000Z");
+    const version = `erp-item-uom-v2-${createHash("sha256")
+      .update(
+        JSON.stringify({
+          scope: {
+            tenantId: this.mapping.tenantId,
+            clinicId: this.mapping.clinicId,
+          },
+          erpItemCode,
+          baseStockUnit: item.stock_uom,
+          effectiveFrom: effective,
+          expiresAt: null,
+          mappings,
+        }),
+      )
+      .digest("base64url")}`;
     return {
-      version: erpItemUomTableVersion,
+      version,
       erpItemCode,
       baseStockUnit: item.stock_uom,
-      effectiveFrom: effectiveFrom(item.creation, "2026-01-01T00:00:00.000Z"),
+      effectiveFrom: effective,
       expiresAt: null,
       mappings,
     };

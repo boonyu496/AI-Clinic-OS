@@ -9,6 +9,7 @@ import { clinicalDrugErpMappingUiCopy } from "../domain/clinical-drug-erp-mappin
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { ErpBatchInventorySnapshot } from "../domain/inventory-batch-read-model.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const headers = {
@@ -56,7 +57,12 @@ function catalogReader(): DrugCatalogReader {
     findById: vi.fn().mockResolvedValue({
       id: catalogItemId,
       name: "阿莫西林胶囊",
-      baseStockUnit: "盒",
+      baseStockUnit: "片",
+      doseProfile: {
+        strengthAmount: "1",
+        strengthUnit: "mg",
+        dispensingUnit: "tablet",
+      },
       status: "ACTIVE",
       sourceSystem: "LOCAL_MVP",
       createdAt: "2026-08-21T00:00:00.000Z",
@@ -65,7 +71,89 @@ function catalogReader(): DrugCatalogReader {
   };
 }
 
+function unitReader(overrides: Partial<ErpBatchInventorySnapshot> = {}) {
+  return {
+    readBatchInventory: vi.fn().mockResolvedValue({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      erpItemCode: confirmBody.erpItemCode,
+      sourceSystem: "ERPNEXT_MARLEY",
+      sourceVersion: "synthetic-erp-v1",
+      sourceUpdatedAt: "2026-10-13T00:00:00Z",
+      validUntil: "2026-10-13T00:05:00Z",
+      batches: [],
+      unitConversionTable: {
+        version: confirmBody.unitConversionVersion,
+        erpItemCode: confirmBody.erpItemCode,
+        baseStockUnit: "片",
+        effectiveFrom: "2026-01-01T00:00:00Z",
+        expiresAt: null,
+        mappings: [{ role: "DISPENSE", sourceUnit: "片", factorToBase: "1" }],
+      },
+      ...overrides,
+    }),
+  };
+}
+const unitNow = () => new Date("2026-10-13T00:01:00Z");
+
 describe("clinical drug ERP mapping API", () => {
+  it("re-reads unit evidence at confirmation and rejects drift after a preview", async () => {
+    const first = await unitReader().readBatchInventory();
+    const changed = {
+      ...first,
+      unitConversionTable: {
+        ...first.unitConversionTable,
+        version: "changed-unit-version",
+      },
+    };
+    const reader = {
+      readBatchInventory: vi
+        .fn()
+        .mockResolvedValueOnce(first)
+        .mockResolvedValueOnce(changed),
+    };
+    const repository = new InMemoryClinicalDrugErpMappingRepository();
+    const app = buildApp({
+      principalResolver: principal("CLINIC_ADMIN"),
+      drugCatalogReader: catalogReader(),
+      clinicalDrugErpMappingRepository: repository,
+      erpNextInventoryReader: reader,
+      now: unitNow,
+    });
+    apps.push(app);
+    const preview = await app.inject({
+      method: "GET",
+      url: `/v1/clinic-admin/drug-erp-mappings/unit-basis?catalogItemId=${catalogItemId}&erpItemCode=${confirmBody.erpItemCode}`,
+      headers,
+    });
+    expect(preview.statusCode).toBe(200);
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/clinic-admin/drug-erp-mappings",
+      headers,
+      payload: confirmBody,
+    });
+    expect(response.statusCode).toBe(409);
+    expect(repository.records).toHaveLength(0);
+    expect(reader.readBatchInventory).toHaveBeenCalledTimes(2);
+  });
+  it("rejects mapping confirmation without a configured trusted ERP unit reader", async () => {
+    const repository = new InMemoryClinicalDrugErpMappingRepository();
+    const app = buildApp({
+      principalResolver: principal("CLINIC_ADMIN"),
+      drugCatalogReader: catalogReader(),
+      clinicalDrugErpMappingRepository: repository,
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/clinic-admin/drug-erp-mappings",
+      headers,
+      payload: confirmBody,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(repository.records).toHaveLength(0);
+  });
   it("lets a doctor read a unique mapping and keeps ERP item read-only", async () => {
     const app = buildApp({
       principalResolver: principal("DOCTOR"),
@@ -158,6 +246,8 @@ describe("clinical drug ERP mapping API", () => {
       principalResolver: principal("CLINIC_ADMIN"),
       drugCatalogReader: catalogReader(),
       clinicalDrugErpMappingRepository: repository,
+      erpNextInventoryReader: unitReader(),
+      now: unitNow,
     });
     apps.push(app);
     const confirmed = await app.inject({
@@ -199,6 +289,8 @@ describe("clinical drug ERP mapping API", () => {
       drugCatalogReader: catalogReader(),
       clinicalDrugErpMappingRepository:
         new FailingClinicalDrugErpMappingRepository(),
+      erpNextInventoryReader: unitReader(),
+      now: unitNow,
     });
     apps.push(app);
     const response = await app.inject({
@@ -211,5 +303,141 @@ describe("clinical drug ERP mapping API", () => {
     expect(response.json()).toMatchObject({
       error: { code: "DRUG_ERP_MAPPING_AUDIT_FAILED" },
     });
+  });
+
+  it("previews current unit evidence without confirming or exposing inventory rows", async () => {
+    const repository = new InMemoryClinicalDrugErpMappingRepository();
+    const reader = unitReader();
+    const app = buildApp({
+      principalResolver: principal("CLINIC_ADMIN"),
+      drugCatalogReader: catalogReader(),
+      clinicalDrugErpMappingRepository: repository,
+      erpNextInventoryReader: reader,
+      now: unitNow,
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "GET",
+      url: `/v1/clinic-admin/drug-erp-mappings/unit-basis?catalogItemId=${catalogItemId}&erpItemCode=${confirmBody.erpItemCode}`,
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data).toMatchObject({
+      unitConversionVersion: confirmBody.unitConversionVersion,
+      baseStockUnit: "片",
+      dispensingUnit: "tablet",
+      sourceUnit: "片",
+      confirmationRequired: true,
+    });
+    expect(response.json().data.batches).toBeUndefined();
+    expect(repository.records).toHaveLength(0);
+    expect(repository.audit).toHaveLength(0);
+    expect(reader.readBatchInventory).toHaveBeenCalledWith(
+      expect.objectContaining({
+        scope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+        correlationId: "mapping-1",
+      }),
+    );
+  });
+
+  it.each([
+    ["unitConversionVersion", "invented-version"],
+    ["baseStockUnit", "盒"],
+    ["dispensingUnit", "capsule"],
+  ])(
+    "rejects a submitted %s that disagrees with the current unit basis",
+    async (field, value) => {
+      const repository = new InMemoryClinicalDrugErpMappingRepository();
+      const app = buildApp({
+        principalResolver: principal("CLINIC_ADMIN"),
+        drugCatalogReader: catalogReader(),
+        clinicalDrugErpMappingRepository: repository,
+        erpNextInventoryReader: unitReader(),
+        now: unitNow,
+      });
+      apps.push(app);
+      const response = await app.inject({
+        method: "PUT",
+        url: "/v1/clinic-admin/drug-erp-mappings",
+        headers,
+        payload: { ...confirmBody, [field]: value },
+      });
+      expect(response.statusCode).toBe(409);
+      expect(repository.records).toHaveLength(0);
+      expect(repository.audit).toHaveLength(0);
+    },
+  );
+
+  it.each([
+    { tenantId: "tenant-other" },
+    { clinicId: "clinic-other" },
+    { erpItemCode: "OTHER" },
+    { validUntil: "2026-10-13T00:01:00Z" },
+  ])(
+    "rejects foreign or stale ERP unit snapshots before persistence",
+    async (overrides) => {
+      const repository = new InMemoryClinicalDrugErpMappingRepository();
+      const app = buildApp({
+        principalResolver: principal("CLINIC_ADMIN"),
+        drugCatalogReader: catalogReader(),
+        clinicalDrugErpMappingRepository: repository,
+        erpNextInventoryReader: unitReader(overrides),
+        now: unitNow,
+      });
+      apps.push(app);
+      const response = await app.inject({
+        method: "PUT",
+        url: "/v1/clinic-admin/drug-erp-mappings",
+        headers,
+        payload: confirmBody,
+      });
+      expect(response.statusCode).toBe(409);
+      expect(repository.records).toHaveLength(0);
+    },
+  );
+
+  it("denies a doctor and foreign clinic before unit-basis reads", async () => {
+    const reader = unitReader();
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      erpNextInventoryReader: reader,
+      drugCatalogReader: catalogReader(),
+    });
+    apps.push(app);
+    for (const extra of [{}, { "x-clinic-id": "clinic-other" }]) {
+      const response = await app.inject({
+        method: "GET",
+        url: `/v1/clinic-admin/drug-erp-mappings/unit-basis?catalogItemId=${catalogItemId}&erpItemCode=${confirmBody.erpItemCode}`,
+        headers: { ...headers, ...extra },
+      });
+      expect(response.statusCode).toBe(403);
+    }
+    expect(reader.readBatchInventory).not.toHaveBeenCalled();
+  });
+
+  it("maps ERP failures without saving or leaking dependency messages", async () => {
+    const repository = new InMemoryClinicalDrugErpMappingRepository();
+    const reader = {
+      readBatchInventory: vi
+        .fn()
+        .mockRejectedValue(new Error("private-secret")),
+    };
+    const app = buildApp({
+      principalResolver: principal("CLINIC_ADMIN"),
+      drugCatalogReader: catalogReader(),
+      clinicalDrugErpMappingRepository: repository,
+      erpNextInventoryReader: reader,
+      now: unitNow,
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/clinic-admin/drug-erp-mappings",
+      headers,
+      payload: confirmBody,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.body).not.toContain("private-secret");
+    expect(repository.records).toHaveLength(0);
   });
 });
