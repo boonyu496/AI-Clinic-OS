@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-038401",
+  "work_item_id": "ACI-0384",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "8653d0e3bb028aa212f83115f0bdc0c6eb81b737",
+  "commands": [
+    "git binding of source 8653d0e3 parent fbfac69a tree bd7e7b86 and 36 path hashes in the clean ACI-0384 worktree",
+    "independent parse of AP-038301, VR-038301, freeze tag, registry blob, and release-entry.json",
+    "node --test .agents/scripts/formal-release-entry.test.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/formal-release-entry.mjs --validate-contract",
+    "node .agents/scripts/formal-release-entry.mjs --preflight",
+    "node .agents/scripts/accepted-scope-successor-check.mjs",
+    "public GET of https://clinic.boonai.cn/ and hash of /assets/index-DOAu08mM.js"
+  ],
+  "results": [
+    {
+      "command": "Source 8653d0e3 parent fbfac69a tree bd7e7b86: 36 bindings match; 0 business, API, migration, dependency, old guard, selector, or registry changes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0384-VR-038401/conclusion.md",
+        "integrity_sha256": "f00a871c4849906e261d61eff09af3d5c38adea2f8324976cccd2b9258f22ea6"
+      }
+    },
+    {
+      "command": "AP-038301 accepts only formal registry construction for b45f2af and VR-038301; historical release failure and ACI-0305 dispute stay open",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0384-VR-038401/conclusion.md",
+        "integrity_sha256": "f00a871c4849906e261d61eff09af3d5c38adea2f8324976cccd2b9258f22ea6"
+      }
+    },
+    {
+      "command": "Workflow append keeps original release commands; 11 real-source negatives and 4 synthetic own-declaration negatives pass; contract PASS with release_authorized false",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0384-VR-038401/conclusion.md",
+        "integrity_sha256": "f00a871c4849906e261d61eff09af3d5c38adea2f8324976cccd2b9258f22ea6"
+      }
+    },
+    {
+      "command": "Preflight lists the four missing gates and fails; old successor check still FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH; no new remote CI or site release",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0384-VR-038401/conclusion.md",
+        "integrity_sha256": "f00a871c4849906e261d61eff09af3d5c38adea2f8324976cccd2b9258f22ea6"
+      }
+    },
+    {
+      "command": "Public asset index-DOAu08mM.js hash bdd19b59 matches; candidate UI strings do not prove live recommendation; no patient or provider request",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0384-VR-038401/conclusion.md",
+        "integrity_sha256": "f00a871c4849906e261d61eff09af3d5c38adea2f8324976cccd2b9258f22ea6"
+      }
+    },
+    {
+      "command": "Historical release activation and ACI-0305 corrective signature remain blocked; this entry PASS does not activate, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0384-VR-038401/conclusion.md",
+        "integrity_sha256": "f00a871c4849906e261d61eff09af3d5c38adea2f8324976cccd2b9258f22ea6"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 8653d0e3bb028aa212f83115f0bdc0c6eb81b737 parent fbfac69a6958341d5eedc40960bec70bc3b54a73 tree bd7e7b8625f35e9cbb3eb28b53423e135216ec9e",
+    "Evidence bind 04ef81f19889a4ff9553e8cfaa0653478860d7b2 is not the source candidate",
+    "AP-038301 scope FORMAL_SCOPE_REGISTRY_CONSTRUCTION_ONLY for b45f2af6997f3701ec5ce9ce6314f844ec82dd1c and VR-038301",
+    "Entry blockers: historical principal disputed, owner correction required, own review and owner acceptance required, formal registry not in the active selector",
+    "Public asset sha256 bdd19b59afb574332725f01bfd11b370825dbe23bb025eb5f4501d3236d0e300"
+  ],
+  "unverified_items": [
+    "Owner applicability acceptance of this release entry is not granted",
+    "Active selector wiring, control-chain compatibility, actual Release, and remote CI were not performed",
+    "ACI-0305 implementation principal remains DISPUTED and the corrective owner signature is absent",
+    "Authenticated doctor session, real candidate generation, proposer configuration, deployed source SHA, and image digest were not verified",
+    "Source licensing, personal qualification cosign, and clinical activation remain closed",
+    "Prior acceptances of ACI-0373, nine refs, ACI-0379, ACI-0381, ACI-0382, and ACI-0383 were not reopened"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0384-VR-038401/conclusion.md",
+      "integrity_sha256": "f00a871c4849906e261d61eff09af3d5c38adea2f8324976cccd2b9258f22ea6"
+    }
+  ],
+  "integrity_sha256": "d52d9955edd2d49cda50190dc3c8a63986503c741ba59cd59cfc34b934b8704c"
+}

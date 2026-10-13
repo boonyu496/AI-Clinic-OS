@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0385",
+  "title": "发布入口自身限定签收识别返修",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24：修复真实AP038401/VR038401因保留历史FAIL被自身发布前置误拒绝；只承认固定exact报告的受限签收，ACI0305与活动selector/Release仍拒绝。",
+  "non_goals": [
+    "不改业务/API/迁移/依赖/旧guard/活动selector/registry/旧原件/tag",
+    "不代签历史校正或裁决ACI0305主体，不自终验/合并/部署/临床启用",
+    "不跳过任意FAIL；只识别绑定exactVR038401的一项原历史阻断，所有新增失败拒绝"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/formal-release-entry.mjs",
+    ".agents/scripts/formal-release-entry.test.mjs",
+    ".agents/work-items/ACI-0385.json",
+    ".agents/work-items/task-requests/ACI-0385.json",
+    ".agents/work-items/agent-outputs/ACI-0385.json",
+    ".agents/work-items/handoffs/ACI-0385.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0385/*",
+    ".agents/work-items/ACI-0384.json",
+    ".agents/work-items/handoffs/ACI-0384.md",
+    ".agents/work-items/approvals/ACI-0384-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0384-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0384-VR-038401.json",
+    ".agents/work-items/validation-reports/ACI-0384-VR-038401.md",
+    ".agents/work-items/evidence/ACI-0384-VR-038401/*",
+    "docs/governance/ACI-0385-ENTRY-ACCEPTANCE-REPAIR.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改业务/API/迁移/依赖/旧guard/活动selector/registry/旧原件/tag",
+    "不代签历史校正或裁决ACI0305主体，不自终验/合并/部署/临床启用",
+    "不跳过任意FAIL；只识别绑定exactVR038401的一项原历史阻断，所有新增失败拒绝"
+  ],
+  "acceptance_criteria": [
+    "真实AP038401/VR038401及8653源/tree/entry/freeze字节正确，保留原历史FAIL",
+    "入口contract能识别受限自身签收；preflight仍列三项真实阻断并exit1，旧guard不变",
+    "actor/hash/source/scope/FAIL/原件篡改等负例拒绝，未登记签收仍缺项",
+    "最小受控后继绑定完整source，schema/self/raw/治理检查通过，待非实施者复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0385.json",
+    "integrity_sha256": "9a9c28a371ca8500de6a9dcbe11b982ac28d61208533a943e1fe2ac38f816a12"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0385/owner-authorization.md",
+    "integrity_sha256": "908524c9b60c6e78d402a306dc25dcc66740300a5be33ae42842289d1ac62595"
+  },
+  "integrity_sha256": "2bccc7ae88050425acd21c6162c1be278d591bc571ff79aac900e6ade6e64e49",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0385.json",
+    "integrity_sha256": "08f279c3abf5024ece61134976dc6b8d3c074e75367eed7ab8e5c4895886f52c"
+  }
+}

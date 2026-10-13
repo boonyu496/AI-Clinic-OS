@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0385",
+  "implementation_principal": "codex@host",
+  "claim": "ENTRY_SELF_ACCEPTANCE_REPAIR_SELF_TESTED_ONLY",
+  "checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0385/checks.json",
+    "integrity_sha256": "0f14173b1122dfd47c7bb4d6a5cc5d61315bd337125800da662f6964b0540558"
+  },
+  "business_changes": 0,
+  "old_guard_changes": 0,
+  "clinical_or_provider_actions": 0,
+  "not_run": [
+    "remoteCI/fullverify",
+    "business/PG/FHIR/ERP/E2E",
+    "deployment/activation"
+  ],
+  "reason": "Only entry own receipt validation changed; old guard/workflow/business unchanged; exact real AP/VR regressions and blocker CLI tested",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "ae6b480367a3de36ac6292a04dc385cc0e808a23cbe67e74d4c30d2c6fe7e064"
+}

@@ -22307,3 +22307,8 @@ ACI0384 W02/W24新entry descriptor/checker与真实immutable-release.yml前置�
 线上问题：公开根页200，IAB仅员工登录、未认证；已观测index-DOAu08mM.js decodedUTF8 hash bdd19b59afb574332725f01bfd11b370825dbe23bb025eb5f4501d3236d0e300含用药方案候选/请求用药候选/系统不会自动推荐等入口代码。没有触发患者候选/Provider/采纳签方；未验实际账号可见/真实生成/backend配置/SHA镜像。W12真实来源/产品绑定/医师纳入仍PARTIAL，W13及W14/15/16新真实闭环尚未交付，W06等前置未齐；当前账本是补齐义务，不能反说历史软件从未实施。既有候选需主动请求、仅草稿，当前不能承诺成熟自动推荐已上线。
 
 状态IMPLEMENTED_CANDIDATE/AWAITING_VALIDATION。尚缺384自身独立与owner、ACI0305原责任方/非实施者raw-bound主体补证据后owner校正、受控active入口兼容/actualRelease及临床来源许可/本人资格会签；不借本签收裁决主体、不自动启用推荐。未push/merge/deploy/患者Provider云端/医疗财务操作，未新remoteCI/fullverify/业务PGFHIR/认证医生browser。Medplum临床ERP经营、tenant权限审计及医师确认保持，GO_LIVE_WITHHELD。建议karpathy-guidelines、clinic-production-qa；不自动消息其他AI。
+
+
+## codex@host | 2026-10-13T12:48:02.618833+08:00 ACI0384签收 / ACI0385最小后继
+
+AP038401按owner直接授权签收原8653/VR038401，仅发布前置与site公开只读范围；36源blob与raw/self/schema绑定回执见385/acceptance-checks。385受控隔离后继修复真实本签收误拒绝，不重写原FAIL/旧源；测试/治理实际结果见385/checks，source exact随后绑定candidate.json。变更文件见allowlist/candidate；无业务/API/迁移/依赖/跨系统或患者操作。GLOBAL/GLOBAL治理、独立复核/owner和临床审计/确认保持。剩余ACI0305 DISPUTED/未签校正、selector/control与actualRelease；无新remoteCI/merge/deploy，GO_LIVE_WITHHELD。下一Cursor exact复核385，责任核证另按原证据处理，不重复准备。建议karpathy-guidelines。

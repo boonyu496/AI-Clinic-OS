@@ -305,3 +305,8 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0383-VR-038301.* -text -whitespace
 .agents/work-items/evidence/ACI-0383-VR-038301/** -text -whitespace
 .agents/work-items/evidence/ACI-0384/** -text -whitespace
+
+# ACI0385: new raw custody and independent originals, never normalize
+.agents/work-items/evidence/ACI-0385/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0384-VR-038401.* -text -whitespace
+.agents/work-items/evidence/ACI-0384-VR-038401/** -text -whitespace

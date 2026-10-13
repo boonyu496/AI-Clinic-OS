@@ -1,0 +1,46 @@
+{
+  "entry-and-requirement-tests": {
+    "command": [
+      "node",
+      "--test",
+      ".agents/scripts/formal-release-entry.test.mjs",
+      ".agents/scripts/request-fulfillment.test.mjs"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "raw_sha256": "a163ffb3089d986fbd0a1b4d0c9c55c3d2c96fb961d61f0b2842e98a928001ab",
+    "tests": 53,
+    "pass": 53,
+    "fail": 0,
+    "skipped": 0
+  },
+  "contract-probe": {
+    "command": [
+      "node",
+      ".agents/scripts/formal-release-entry.mjs",
+      "--validate-contract"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "raw_sha256": "45cae9a180e8e23391623a47f342a989597ca8d92cbb71c61578c06e2e9d9bf5"
+  },
+  "release-blockers": {
+    "command": [
+      "node",
+      ".agents/scripts/formal-release-entry.mjs",
+      "--preflight"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1,
+    "raw_sha256": "93a4d93d45e3ab85ad53c4e6415db087e17fc8b7869aeeca2db6a84cc2e7fc3f"
+  },
+  "old-release-block": {
+    "command": [
+      "node",
+      ".agents/scripts/accepted-scope-successor-check.mjs"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1,
+    "raw_sha256": "52fb7d2004eb3f5f602b8e1b102efe7c330dff2e916c99dcb798f3f270b019a3"
+  }
+}

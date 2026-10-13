@@ -437,3 +437,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 - [ACI-0383](ACI-0383.md)：AWAITING_VALIDATION，AP038201前置签收后的正式registry后继。
 
 - [ACI-0384](ACI-0384.md)：AWAITING_VALIDATION，正式registry CI前置接线/站点推荐只读状态。
+
+
+- ACI-0384：AP038401签收8653/VR038401发布前置范围，原历史FAIL/Release门禁保留。
+- [ACI-0385](ACI-0385.md)：AWAITING_VALIDATION，真实本项签收识别的最小入口后继。

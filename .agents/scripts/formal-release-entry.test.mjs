@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -25,10 +27,11 @@ test("actual accepted registry reaches entry with every missing prerequisite exp
     proof.blockers.includes("HISTORICAL_IMPLEMENTATION_PRINCIPAL_DISPUTED"),
   );
   assert.ok(
-    proof.blockers.includes(
+    !proof.blockers.includes(
       "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
     ),
   );
+  assert.equal(proof.blockers.length, 3);
   assert.ok(
     proof.blockers.includes(
       "FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR",
@@ -110,30 +113,15 @@ test("actual CI calls the new preflight and preserves all original release tests
   );
 });
 
-// Synthetic declarations exercise only the missing future self-acceptance branch;
-// they never become repository acceptance records or release authorization.
+// Mutations start from the real owner receipt and independent report. These
+// copies are test inputs only and never become repository approval records.
 function declaration() {
-  const own = {
-    work_item_id: "ACI-0384",
-    acceptance_type: "OWNER_FINAL_ACCEPTANCE",
-    acceptance_granted: true,
-    acceptance_principal: "project_owner@ai-clinic-os",
-    implementation_principal: "codex@host",
-    validation_principal: "cursor@host",
-    accepted_candidate: {
-      commit_sha: "1".repeat(40),
-      validation_report: "VR-038401",
-    },
-  };
-  const report = {
-    work_item_id: "ACI-0384",
-    report_id: "VR-038401",
-    commit_or_tree_ref: "1".repeat(40),
-    implementation_principal: "codex@host",
-    validation_principal: "cursor@host",
-    conclusion: "PASS",
-    results: [{ status: "PASS" }],
-  };
+  const own = JSON.parse(
+    fs.readFileSync(original.expected_entry_acceptance_path),
+  );
+  const report = JSON.parse(
+    fs.readFileSync(own.accepted_validation_chain[0].uri.slice(7)),
+  );
   return { own, report };
 }
 test("own declaration cannot use implementation principal as reviewer", () => {
@@ -145,6 +133,212 @@ test("own declaration cannot use implementation principal as reviewer", () => {
     /FORMAL_ENTRY_OWN_INDEPENDENT_ACCEPTANCE/,
   );
 });
+
+test("real scoped owner acceptance recognizes exact retained historical FAIL", () => {
+  const { own, report } = declaration();
+  assert.equal(report.results.filter((r) => r.status === "FAIL").length, 1);
+  assert.doesNotThrow(() => assertOwnAcceptanceDeclaration(own, report));
+});
+for (const [name, mutate] of [
+  [
+    "expanded acceptance scope",
+    (a) => {
+      a.acceptance_scope = "RELEASE_AUTHORIZED";
+    },
+  ],
+  [
+    "clinical activation grant",
+    (a) => {
+      a.clinical_activation_authorized = true;
+    },
+  ],
+  [
+    "historical dispute silently resolved",
+    (a) => {
+      a.historical_principal = "RESOLVED";
+    },
+  ],
+  [
+    "missing scoped-out record",
+    (a) => {
+      a.scoped_out_results = [];
+    },
+  ],
+  [
+    "altered candidate and report together",
+    (a, v) => {
+      a.accepted_candidate.commit_sha = v.commit_or_tree_ref = "2".repeat(40);
+    },
+  ],
+  [
+    "extra safety FAIL even if AP scopes it out",
+    (a, v) => {
+      v.results.push({ command: "safety failed", status: "FAIL" });
+      a.scoped_out_results.push(v.results.at(-1));
+    },
+  ],
+  [
+    "historical FAIL relabeled PASS",
+    (_a, v) => {
+      v.results.at(-1).status = "PASS";
+    },
+  ],
+  [
+    "review conclusion FAIL",
+    (_a, v) => {
+      v.conclusion = "FAIL";
+    },
+  ],
+  [
+    "retained failure evidence changed",
+    (a) => {
+      a.scoped_out_results[0].evidence_ref.integrity_sha256 = "0".repeat(64);
+    },
+  ],
+])
+  test("own declaration rejects " + name, () => {
+    const { own, report } = declaration();
+    mutate(own, report);
+    // Rehashing a modified declaration/report cannot make it the exact accepted VR.
+    report.integrity_sha256 = canonicalHash(report);
+    assert.throws(
+      () => assertOwnAcceptanceDeclaration(own, report),
+      /FORMAL_ENTRY_OWN_/,
+    );
+  });
+
+function isolatedApprovals(run) {
+  const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), "aci0385-contract-"));
+  try {
+    const gitdir = spawnSync("git", ["rev-parse", "--absolute-git-dir"], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    assert.equal(gitdir.status, 0);
+    fs.writeFileSync(
+      path.join(sandbox, ".git"),
+      "gitdir: " + gitdir.stdout.trim() + "\n",
+    );
+    const items = path.join(sandbox, ".agents/work-items");
+    fs.mkdirSync(items, { recursive: true });
+    // Real raw copies stay inside the isolated root; no path-escape exception.
+    const copied = new Set();
+    function copyRef(name) {
+      if (copied.has(name)) return;
+      assert.ok(!path.isAbsolute(name) && !name.split("/").includes(".."));
+      copied.add(name);
+      const target = path.join(sandbox, name);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(path.join(root, name), target);
+    }
+    function refs(value) {
+      if (!value || typeof value !== "object") return;
+      if (typeof value.uri === "string" && value.uri.startsWith("repo://"))
+        copyRef(value.uri.slice(7));
+      for (const child of Object.values(value)) refs(child);
+    }
+    for (const name of [
+      entryPath,
+      ".agents/schemas/formal-scope-registry.schema.json",
+      ".agents/work-items/evidence/accepted-scope-active.json",
+      ...["0382", "0383", "0384"].flatMap((id) => [
+        ".agents/work-items/approvals/ACI-" +
+          id +
+          "-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-" + id + "-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-" + id + "/candidate.json",
+        ".agents/work-items/validation-reports/ACI-" +
+          id +
+          "-VR-" +
+          id +
+          "01.json",
+      ]),
+      ".agents/work-items/evidence/ACI-0383/formal-registry.json",
+      ".agents/work-items/evidence/ACI-0382/registry-preparation.json",
+    ]) {
+      copyRef(name);
+      const value = JSON.parse(fs.readFileSync(path.join(root, name)));
+      if (name.includes("/approvals/")) {
+        for (const key of [
+          "authorization_source_ref",
+          "accepted_validation_chain",
+          "accepted_raw_evidence_refs",
+          "accepted_entry_ref",
+        ])
+          refs(value[key]);
+      } else if (
+        !name.endsWith("formal-registry.json") &&
+        !name.endsWith("registry-preparation.json")
+      )
+        refs(value);
+    }
+    const registry = JSON.parse(
+      fs.readFileSync(original.formal_registry_ref.uri.slice(7)),
+    );
+    copyRef(".agents/scripts/scope-evidence-package.py");
+    copyRef(".agents/work-items/evidence/ACI-0378/reconcile_inventory.py");
+    // Historical record locators are preserved declarations; their real bytes
+    // live under the validated custody root, not the legacy displayed paths.
+    for (const key of [
+      "contract_ref",
+      "source_acceptance_ref",
+      "preparation_ref",
+      "predecessor_registry_ref",
+      "historical_reconciliations",
+    ])
+      refs(registry[key]);
+    for (const material of registry.authority_materials)
+      copyRef(registry.custody_root + "/" + material.custody_filename);
+    fs.cpSync(
+      path.join(root, ".agents/work-items/approvals"),
+      path.join(items, "approvals"),
+      { recursive: true },
+    );
+    return run(sandbox);
+  } finally {
+    assert.equal(
+      path.dirname(path.resolve(sandbox)),
+      path.resolve(os.tmpdir()),
+    );
+    assert.ok(path.basename(sandbox).startsWith("aci0385-contract-"));
+    fs.rmSync(sandbox, { recursive: true, force: true });
+  }
+}
+test("missing actual own receipt restores missing-acceptance blocker", () =>
+  isolatedApprovals((sandbox) => {
+    fs.unlinkSync(path.join(sandbox, original.expected_entry_acceptance_path));
+    const proof = validateReleaseEntry(sandbox, original);
+    assert.ok(
+      proof.blockers.includes(
+        "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
+      ),
+    );
+    assert.equal(proof.blockers.length, 4);
+    assert.equal(proof.release_authorized, false);
+  }));
+test("actual own AP hash tampering is rejected", () =>
+  isolatedApprovals((sandbox) => {
+    const file = path.join(sandbox, original.expected_entry_acceptance_path);
+    const ap = JSON.parse(fs.readFileSync(file));
+    ap.acceptance_granted = false;
+    fs.writeFileSync(file, JSON.stringify(ap));
+    assert.throws(
+      () => validateReleaseEntry(sandbox, original),
+      /FORMAL_ENTRY_AUTHORITY_HASH/,
+    );
+  }));
+test("rehashing own raw evidence substitution does not bypass source binding", () =>
+  isolatedApprovals((sandbox) => {
+    const file = path.join(sandbox, original.expected_entry_acceptance_path);
+    const ap = JSON.parse(fs.readFileSync(file));
+    ap.accepted_entry_ref.integrity_sha256 = "0".repeat(64);
+    ap.integrity_sha256 = canonicalHash(ap);
+    fs.writeFileSync(file, JSON.stringify(ap));
+    assert.throws(
+      () => validateReleaseEntry(sandbox, original),
+      /FORMAL_ENTRY_OWN_ACCEPTED_FREEZE/,
+    );
+  }));
 test("own declaration cannot borrow a report from another candidate", () => {
   const { own, report } = declaration();
   report.commit_or_tree_ref = "2".repeat(40);

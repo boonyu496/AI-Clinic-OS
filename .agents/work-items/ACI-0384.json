@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0384",
   "title": "正式注册表受控发布入口前置接线与站点用药状态只读核验",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,12 +61,16 @@
     "integrity_sha256": "01ab7ed01e755cd80faeb7c2c0f50f8366a19485c88452dbce1d243de9274961"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0384/owner-authorization.md",
-    "integrity_sha256": "4bba7bd99fb0aedc205cc10ddbce443e09bfd9eb5ee7c7951c2dbbfd8240b757"
+    "uri": "repo://.agents/work-items/approvals/ACI-0384-owner-final-acceptance.json",
+    "integrity_sha256": "1793ca833a747721b5e5ee63fe09ce39db65d9de5ab16a73bcde55c2f555913c"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0384.json",
     "integrity_sha256": "8dd44a0584338735089511f857c96828a93d2b2c25eb57e62d9a2a42dd97f053"
   },
-  "integrity_sha256": "8568bdb8986be0266ccc6e8e5bba174281d8b1c660c4ed068c1cbe451c17da7e"
+  "integrity_sha256": "3daee474683b42be68656a9cb0bfc9bde92cbd32d527b45a897fa16061aff3c8",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0384-VR-038401.json",
+    "integrity_sha256": "5d9903ec507fad5608ba0fe48932adfc76de6dc094c4b00a107a24e53d3ed2ce"
+  }
 }

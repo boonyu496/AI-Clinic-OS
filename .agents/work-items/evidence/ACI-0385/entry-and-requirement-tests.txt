@@ -1,0 +1,276 @@
+TAP version 13
+# Subtest: actual accepted registry reaches entry with every missing prerequisite explicit
+ok 1 - actual accepted registry reaches entry with every missing prerequisite explicit
+  ---
+  duration_ms: 6121.1148
+  ...
+# Subtest: entry cannot change registry identity while retaining its AP
+ok 2 - entry cannot change registry identity while retaining its AP
+  ---
+  duration_ms: 5.0968
+  ...
+# Subtest: registry acceptance cannot be replaced by the preparation AP
+ok 3 - registry acceptance cannot be replaced by the preparation AP
+  ---
+  duration_ms: 4.2164
+  ...
+# Subtest: unaccepted selector snapshot cannot substitute for the original
+ok 4 - unaccepted selector snapshot cannot substitute for the original
+  ---
+  duration_ms: 5775.5172
+  ...
+# Subtest: legacy principal cannot be silently resolved
+ok 5 - legacy principal cannot be silently resolved
+  ---
+  duration_ms: 5817.4751
+  ...
+# Subtest: registry AP cannot masquerade as corrective owner signature
+ok 6 - registry AP cannot masquerade as corrective owner signature
+  ---
+  duration_ms: 5713.796
+  ...
+# Subtest: entry cannot self enable activation
+ok 7 - entry cannot self enable activation
+  ---
+  duration_ms: 0.3624
+  ...
+# Subtest: unknown override cannot waive the blockers
+ok 8 - unknown override cannot waive the blockers
+  ---
+  duration_ms: 0.1552
+  ...
+# Subtest: another control's AP cannot satisfy own acceptance
+ok 9 - another control's AP cannot satisfy own acceptance
+  ---
+  duration_ms: 6079.101
+  ...
+# Subtest: actual preflight CLI exits blocked instead of claiming ready
+ok 10 - actual preflight CLI exits blocked instead of claiming ready
+  ---
+  duration_ms: 6217.8104
+  ...
+# Subtest: actual CI calls the new preflight and preserves all original release tests and gates
+ok 11 - actual CI calls the new preflight and preserves all original release tests and gates
+  ---
+  duration_ms: 1.3761
+  ...
+# Subtest: own declaration cannot use implementation principal as reviewer
+ok 12 - own declaration cannot use implementation principal as reviewer
+  ---
+  duration_ms: 0.7227
+  ...
+# Subtest: real scoped owner acceptance recognizes exact retained historical FAIL
+ok 13 - real scoped owner acceptance recognizes exact retained historical FAIL
+  ---
+  duration_ms: 0.5765
+  ...
+# Subtest: own declaration rejects expanded acceptance scope
+ok 14 - own declaration rejects expanded acceptance scope
+  ---
+  duration_ms: 0.4901
+  ...
+# Subtest: own declaration rejects clinical activation grant
+ok 15 - own declaration rejects clinical activation grant
+  ---
+  duration_ms: 0.4272
+  ...
+# Subtest: own declaration rejects historical dispute silently resolved
+ok 16 - own declaration rejects historical dispute silently resolved
+  ---
+  duration_ms: 0.4365
+  ...
+# Subtest: own declaration rejects missing scoped-out record
+ok 17 - own declaration rejects missing scoped-out record
+  ---
+  duration_ms: 0.4605
+  ...
+# Subtest: own declaration rejects altered candidate and report together
+ok 18 - own declaration rejects altered candidate and report together
+  ---
+  duration_ms: 0.429
+  ...
+# Subtest: own declaration rejects extra safety FAIL even if AP scopes it out
+ok 19 - own declaration rejects extra safety FAIL even if AP scopes it out
+  ---
+  duration_ms: 0.476
+  ...
+# Subtest: own declaration rejects historical FAIL relabeled PASS
+ok 20 - own declaration rejects historical FAIL relabeled PASS
+  ---
+  duration_ms: 0.4517
+  ...
+# Subtest: own declaration rejects review conclusion FAIL
+ok 21 - own declaration rejects review conclusion FAIL
+  ---
+  duration_ms: 0.4689
+  ...
+# Subtest: own declaration rejects retained failure evidence changed
+ok 22 - own declaration rejects retained failure evidence changed
+  ---
+  duration_ms: 0.4977
+  ...
+# Subtest: missing actual own receipt restores missing-acceptance blocker
+ok 23 - missing actual own receipt restores missing-acceptance blocker
+  ---
+  duration_ms: 6746.3723
+  ...
+# Subtest: actual own AP hash tampering is rejected
+ok 24 - actual own AP hash tampering is rejected
+  ---
+  duration_ms: 6911.4283
+  ...
+# Subtest: rehashing own raw evidence substitution does not bypass source binding
+ok 25 - rehashing own raw evidence substitution does not bypass source binding
+  ---
+  duration_ms: 6929.8178
+  ...
+# Subtest: own declaration cannot borrow a report from another candidate
+ok 26 - own declaration cannot borrow a report from another candidate
+  ---
+  duration_ms: 0.5812
+  ...
+# Subtest: own declaration cannot turn a failed review into acceptance
+ok 27 - own declaration cannot turn a failed review into acceptance
+  ---
+  duration_ms: 0.5238
+  ...
+# Subtest: missing own reviewer cannot satisfy the independent declaration
+ok 28 - missing own reviewer cannot satisfy the independent declaration
+  ---
+  duration_ms: 0.4081
+  ...
+# warning: in the working copy of 'apps/doctor-web/src/Unregistered.tsx', LF will be replaced by CRLF the next time Git touches it
+# Subtest: registered open requirement and complete plan mappings pass
+ok 29 - registered open requirement and complete plan mappings pass
+  ---
+  duration_ms: 14.4418
+  ...
+# Subtest: unregistered changed button/API is rejected; exact registered path passes
+ok 30 - unregistered changed button/API is rejected; exact registered path passes
+  ---
+  duration_ms: 7.3943
+  ...
+# Subtest: no release target or batch is rejected by the actual schema/checker
+ok 31 - no release target or batch is rejected by the actual schema/checker
+  ---
+  duration_ms: 6.4167
+  ...
+# Subtest: fake completion without evidence cannot pass
+ok 32 - fake completion without evidence cannot pass
+  ---
+  duration_ms: 9.1193
+  ...
+# Subtest: unapproved scope exclusion cannot pass
+ok 33 - unapproved scope exclusion cannot pass
+  ---
+  duration_ms: 9.4824
+  ...
+# Subtest: accepted but not released remains open and cannot be closed
+ok 34 - accepted but not released remains open and cannot be closed
+  ---
+  duration_ms: 34.5325
+  ...
+# Subtest: tampering same named PASS bytes is rejected
+ok 35 - tampering same named PASS bytes is rejected
+  ---
+  duration_ms: 19.7301
+  ...
+# Subtest: invented self hash rejected even if raw reference was recomputed
+ok 36 - invented self hash rejected even if raw reference was recomputed
+  ---
+  duration_ms: 19.4302
+  ...
+# Subtest: self review and wrong candidate/scope/approval chain rejected
+ok 37 - self review and wrong candidate/scope/approval chain rejected
+  ---
+  duration_ms: 22.8021
+  ...
+# Subtest: nested evidence byte corruption rejected
+ok 38 - nested evidence byte corruption rejected
+  ---
+  duration_ms: 16.4827
+  ...
+# Subtest: production claims fail closed pending W02 runtime verifier
+ok 39 - production claims fail closed pending W02 runtime verifier
+  ---
+  duration_ms: 21.2628
+  ...
+# Subtest: unknown state, extra property and fake document downgrade rejected
+ok 40 - unknown state, extra property and fake document downgrade rejected
+  ---
+  duration_ms: 5.341
+  ...
+# Subtest: dependency cycle and missing mapping rejected
+ok 41 - dependency cycle and missing mapping rejected
+  ---
+  duration_ms: 8.5062
+  ...
+# Subtest: scope drop and erased requirement compared to base cannot pass
+ok 42 - scope drop and erased requirement compared to base cannot pass
+  ---
+  duration_ms: 5.4246
+  ...
+# Subtest: accepted status cannot be silently reset after acceptance
+ok 43 - accepted status cannot be silently reset after acceptance
+  ---
+  duration_ms: 14.9417
+  ...
+# Subtest: a fabricated PASS receipt with only a source document is rejected
+ok 44 - a fabricated PASS receipt with only a source document is rejected
+  ---
+  duration_ms: 10.0744
+  ...
+# Subtest: implementation artifact bytes cannot drift after local testing
+ok 45 - implementation artifact bytes cannot drift after local testing
+  ---
+  duration_ms: 20.9984
+  ...
+# Subtest: path traversal and repo escape rejected without reading outside
+ok 46 - path traversal and repo escape rejected without reading outside
+  ---
+  duration_ms: 6.5978
+  ...
+# Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+ok 47 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+  ---
+  duration_ms: 4.7996
+  ...
+# Subtest: new approved requirement can be appended without editing the frozen original plan
+ok 48 - new approved requirement can be appended without editing the frozen original plan
+  ---
+  duration_ms: 16.5105
+  ...
+# Subtest: new requirement decision cannot change its approved release target
+ok 49 - new requirement decision cannot change its approved release target
+  ---
+  duration_ms: 12.2731
+  ...
+# Subtest: real git CLI refuses an unregistered new button commit
+ok 50 - real git CLI refuses an unregistered new button commit
+  ---
+  duration_ms: 1078.7573
+  ...
+# Subtest: actual CLI with git base refuses all four contract-negative classes
+ok 51 - actual CLI with git base refuses all four contract-negative classes
+  ---
+  duration_ms: 1998.9948
+  ...
+# Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+ok 52 - CI and root verification invoke the same gate, with full checkout and explicit base
+  ---
+  duration_ms: 2.6039
+  ...
+# Subtest: CLI fails closed for missing or invalid diff source
+ok 53 - CLI fails closed for missing or invalid diff source
+  ---
+  duration_ms: 160.1489
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56425.0945

@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-10-13T12:41:18.662862+08:00",
+  "correlation_id": "0af1f0eb-1e88-4673-881a-e61923cbae8e",
+  "causation_id": "95f424f2-b216-49ab-a480-ba383a230fa7",
+  "source_parent": "04ef81f19889a4ff9553e8cfaa0653478860d7b2",
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/formal-release-entry.mjs",
+    ".agents/scripts/formal-release-entry.test.mjs",
+    ".agents/work-items/ACI-0385.json",
+    ".agents/work-items/task-requests/ACI-0385.json",
+    ".agents/work-items/agent-outputs/ACI-0385.json",
+    ".agents/work-items/handoffs/ACI-0385.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0385/*",
+    ".agents/work-items/ACI-0384.json",
+    ".agents/work-items/handoffs/ACI-0384.md",
+    ".agents/work-items/approvals/ACI-0384-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0384-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0384-VR-038401.json",
+    ".agents/work-items/validation-reports/ACI-0384-VR-038401.md",
+    ".agents/work-items/evidence/ACI-0384-VR-038401/*",
+    "docs/governance/ACI-0385-ENTRY-ACCEPTANCE-REPAIR.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "criteria": [
+    "真实AP038401/VR038401及8653源/tree/entry/freeze字节正确，保留原历史FAIL",
+    "入口contract能识别受限自身签收；preflight仍列三项真实阻断并exit1，旧guard不变",
+    "actor/hash/source/scope/FAIL/原件篡改等负例拒绝，未登记签收仍缺项",
+    "最小受控后继绑定完整source，schema/self/raw/治理检查通过，待非实施者复核"
+  ],
+  "integrity_sha256": "b6c93831a9fac89c5b1011ac9ca34f9f8b2137beac2f3f5fa48981269af5c32c"
+}

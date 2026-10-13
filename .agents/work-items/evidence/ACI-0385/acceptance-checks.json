@@ -1,0 +1,15 @@
+{
+  "work_item_id": "ACI-0384",
+  "checked_at": "2026-10-13T12:41:18.662862+08:00",
+  "validation_report_canonical": "d52d9955edd2d49cda50190dc3c8a63986503c741ba59cd59cfc34b934b8704c",
+  "source_bindings": 36,
+  "source_tree_and_parent": "PASS",
+  "raw_evidence": "PASS",
+  "report_conclusion": "PASS",
+  "retained_failure_count": 1,
+  "acceptance_scope": "FORMAL_RELEASE_ENTRY_PRECONDITION_ONLY",
+  "historical_principal": "DISPUTED",
+  "deployment_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "96901cfa3b845e5f4d7940d660ea0af07397f3efd5277a56192ff9acf28faa8b"
+}

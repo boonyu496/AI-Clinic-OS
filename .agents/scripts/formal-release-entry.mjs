@@ -42,8 +42,40 @@ export function assertOwnAcceptanceDeclaration(own, report) {
       report.validation_principal === own.validation_principal &&
       report.conclusion === "PASS" &&
       report.results?.length > 0 &&
-      report.results.every((r) => r.status === "PASS"),
+      own.acceptance_id === "AP-038401" &&
+      own.acceptance_scope === "FORMAL_RELEASE_ENTRY_PRECONDITION_ONLY" &&
+      own.gate_result === "PASS" &&
+      own.final_owner_decision === "ACCEPTED" &&
+      own.activation_authorized === false &&
+      own.clinical_activation_authorized === false &&
+      own.deployment_authorized === false &&
+      own.merge_authorized === false &&
+      own.go_live === "WITHHELD" &&
+      own.historical_principal === "DISPUTED" &&
+      own.historical_owner_correction === "NOT_GRANTED" &&
+      own.accepted_candidate.commit_sha ===
+        "8653d0e3bb028aa212f83115f0bdc0c6eb81b737" &&
+      own.accepted_candidate.parent_sha ===
+        "fbfac69a6958341d5eedc40960bec70bc3b54a73" &&
+      own.accepted_candidate.review_base_sha ===
+        own.accepted_candidate.parent_sha &&
+      own.accepted_candidate.tree_sha ===
+        "bd7e7b8625f35e9cbb3eb28b53423e135216ec9e" &&
+      report.report_id === "VR-038401" &&
+      canonicalHash(report) ===
+        "d52d9955edd2d49cda50190dc3c8a63986503c741ba59cd59cfc34b934b8704c",
     "FORMAL_ENTRY_OWN_INDEPENDENT_ACCEPTANCE",
+  );
+  // Only the exact independently reviewed entry's historical release block is
+  // outside this acceptance scope. The original FAIL remains a release blocker.
+  const failures = report.results.filter((r) => r.status !== "PASS");
+  requireGate(
+    failures.length === 1 &&
+      failures[0].status === "FAIL" &&
+      failures[0].command ===
+        "Historical release activation and ACI-0305 corrective signature remain blocked; this entry PASS does not activate, merge, or deploy" &&
+      same(failures, own.scoped_out_results),
+    "FORMAL_ENTRY_OWN_RETAINED_FAILURE",
   );
 }
 function controlled(root, ref) {
@@ -185,8 +217,38 @@ export function validateReleaseEntry(root, entry) {
     });
     const ownReport = controlled(root, own.accepted_validation_chain[0]);
     assertOwnAcceptanceDeclaration(own, ownReport);
-    for (const ref of [own.authorization_source_ref, ...ownReport.evidence])
+    for (const ref of [
+      own.authorization_source_ref,
+      ...own.accepted_raw_evidence_refs,
+      ...ownReport.evidence,
+      ...ownReport.results.map((r) => r.evidence_ref),
+    ])
       readRef(root, ref);
+    const ownFreezePath =
+      ".agents/work-items/evidence/ACI-0384-accepted-freeze.json";
+    const ownFreeze = controlled(root, {
+      uri: "repo://" + ownFreezePath,
+      integrity_sha256: sha256(fs.readFileSync(path.join(root, ownFreezePath))),
+    });
+    requireGate(
+      ownFreeze.candidate_sha === own.accepted_candidate.commit_sha &&
+        ownFreeze.acceptance_id === own.acceptance_id &&
+        ownFreeze.owner_acceptance_ref.uri ===
+          "repo://" + entry.expected_entry_acceptance_path &&
+        ownFreeze.owner_acceptance_ref.integrity_sha256 ===
+          sha256(fs.readFileSync(ownPath)) &&
+        git(root, "rev-parse", ownFreeze.tag + "^{commit}")
+          .toString()
+          .trim() === own.accepted_candidate.commit_sha,
+      "FORMAL_ENTRY_OWN_ACCEPTED_FREEZE",
+    );
+    const ownPin = controlled(root, ownFreeze.candidate_pin_ref);
+    requireGate(
+      ownPin.candidate_sha === own.accepted_candidate.commit_sha &&
+        ownPin.tree_sha === own.accepted_candidate.tree_sha &&
+        same(ownPin.path_bindings, own.accepted_path_bindings),
+      "FORMAL_ENTRY_OWN_ACCEPTED_PIN",
+    );
     requireGate(
       git(root, "rev-parse", own.accepted_candidate.commit_sha + "^{tree}")
         .toString()
@@ -198,6 +260,18 @@ export function validateReleaseEntry(root, entry) {
         git(root, "show", own.accepted_candidate.commit_sha + ":" + entryPath),
       ) === sha256(Buffer.from(JSON.stringify(entry, null, 2) + "\n")),
       "FORMAL_ENTRY_OWN_ACCEPTED_BYTES",
+    );
+    requireGate(
+      own.accepted_entry_ref?.uri === "repo://" + entryPath &&
+        sha256(readRef(root, own.accepted_entry_ref)) ===
+          sha256(
+            git(
+              root,
+              "show",
+              own.accepted_candidate.commit_sha + ":" + entryPath,
+            ),
+          ),
+      "FORMAL_ENTRY_OWN_ENTRY_BINDING",
     );
   }
   const active = JSON.parse(
