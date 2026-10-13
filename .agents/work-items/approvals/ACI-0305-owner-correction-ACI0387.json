@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "AP-030501-CORRECTION-ACI0387",
+  "work_item_id": "ACI-0387",
+  "original_work_item_id": "ACI-0305",
+  "record_type": "OWNER_HISTORICAL_ACCEPTANCE_CORRECTION",
+  "correction_scope": "RECORDED_IMPLEMENTATION_LAYERS_AND_CANONICAL_DIGESTS_ONLY",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "recording_clerk": "codex@host",
+  "acceptance_granted": true,
+  "owner_signed_at": "2026-10-13T06:42:57.929493Z",
+  "owner_signature_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0387/owner-correction-authorization.json",
+    "integrity_sha256": "0a283ab80a2af2ead19c01bd7f9f465e494f6aee20df67b9f5275e4e76180131"
+  },
+  "independent_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0386-VR-038601.json",
+    "integrity_sha256": "818b7f9afc820c934ca7cae5070b6c34c53649c02e33d97cf398c4026fae2986"
+  },
+  "responsibility_reconciliation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0386-VR-038601/aci0305-reconciliation.md",
+    "integrity_sha256": "a020c5fdbbb3012509e0ad803fbe14cb60557614afdcbec0a4053033d8e626aa"
+  },
+  "prior_hash_reconciliation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0382-VR-038201/aci0305-reconciliation.md",
+    "integrity_sha256": "5f07b11a9b76b3c682741df33fc4f192d02fc7f69caf9d6f3a5340c73b617827"
+  },
+  "original_acceptance_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0386/aci0305-original-ap030501.json",
+    "integrity_sha256": "e8202e7d42965e002b05941c76544e95b676444da9b3ee23c486edaffa90bbb1"
+  },
+  "original_vr030503_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0386/aci0305-original-vr030503.json",
+    "integrity_sha256": "1b68d84ea5b751a3d32186a9163f704da970682f7038406d3634ab24534f4c19"
+  },
+  "original_vr030504_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0386/aci0305-original-vr030504.json",
+    "integrity_sha256": "d087c8fa72299712f1a50363dd06dcb1c034ad6b8a52d78758a2c13de832b215"
+  },
+  "layers": [
+    {
+      "scope": "CUMULATIVE_BUSINESS_RECORD",
+      "baseline_sha": "97a734c615b9440aafc01fecb75cb0ebd204b450",
+      "candidate_sha": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+      "path_count": 24,
+      "implementation_principal": "antigravity@host",
+      "validation_principal": "copilot@host"
+    },
+    {
+      "scope": "R4_DOCUMENT_EVIDENCE_GRADE_REPAIR",
+      "parent_sha": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+      "candidate_sha": "5241d38daf69911cfe85b287cb1ff542851daf74",
+      "changed_paths": [
+        "docs/governance/LIVE-DOCTOR-WALKTHROUGH-TOOTHACHE-REPORT-2026-10-05.md"
+      ],
+      "implementation_principal": "codex@host",
+      "validation_principal": "copilot@host"
+    }
+  ],
+  "canonical_digests": {
+    "original_ap030501": "c30d2bc355d4a261d98d79d08dac4dcc64bae2b3a8673711e3ee289d808abd10",
+    "original_vr030504": "8433e0dc85e502f35a538ad7e3fac66d40bbe19484cdd545dad40a4d83e20036"
+  },
+  "originals_preserved": true,
+  "original_failures_preserved": true,
+  "historical_host_integration_verified": false,
+  "clinical_activation_authorized": false,
+  "release_authorized": false,
+  "merge_authorized": false,
+  "deployment_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "d2963a4e374e413706c693b289e54d3a00a94d7fa6cec516ef29e3496f98fe46"
+}

@@ -22319,3 +22319,10 @@ AP038401按owner直接授权签收原8653/VR038401，仅发布前置与site公�
 AP038501签收原2287/VR03850142路径限定入口识别返修；旧源/FAIL/tag保全。386按新owner要求固定30卡/55发现/57scope/8批次、255事前工单/902治理原件、52既有source锚点及0305累计业务24/R4单doc1与23路径相等。新doc/matrix/audit列已做复用、实际缺口、45旧非ACCEPTED和最小证据/返修路径，没有减少分母或把代码存在当整体PASS。25需求合同/0fail/0skip与核证自检通过，严格schema/治理/raw/范围检查见本项verification；source exact随后绑定candidate。
 
 新候选只metadata/原件核证/边界doc，无业务/API/迁移/依赖/guard/selector/registry/workflow变化，无患者Provider/云端动作。Medplum临床ERP经营、GLOBAL/GLOBAL治理、权限审计医师确认不变。未重跑旧临床/CI或新remoteCI/全verify/部署/整体验收；GO_LIVE_WITHHELD。下一非实施者按386review-request核完整边界与0305新责任证据，具体owner校正另门禁；复用原实现逐记录闭环，W04/W12前置齐后W06。技能karpathy-guidelines。
+
+
+## codex@host | 2026-10-13T14:50:02.465975+08:00 ACI0386签收 / ACI0305另纸owner校正 / ACI0387候选
+
+AP038601只签原b513/VR038601V1观察48source；原FAIL/45旧记录与整V1退出不关闭。owner本轮对具象0305草案明确答复同意另纸校正，新增绑定原答复/facts/hash/UTC的AP030501-CORRECTION-ACI0387，原草案/原件/哈希与VR503FAIL/NOT_RUN保全，累计antigravity/R4doccodex作为两层记录解释，宿主集成未升级独立已验。
+
+387新helper+actualformalentry/CI仅追加contract，17新+28entry+25req共70在签前及真实签后均PASS/0skip，actualowner binding通过、preflight由3缺项到自身接线接受/selector2阻断仍exit1，旧guard仍SCOPE_UNKNOWN。具体changed paths/schema/raw/治理/测试见本项checks/verification；source随后candidate绑定。无业务/API/迁移/依赖/旧guard/registry/selector/临床或云端写入；Medplum临床ERP经营、GLOBAL/GLOBAL、权限审计本人确认不变；无newremoteCI/fullverify/业务临床套件/PGFHIRERP/设备/Provider/build/merge/deploy。下一Cursor exact复核387软件后owner接受，再controlledselector/control与actualRelease，不重复取0305责任/全V1表/registry准备/旧CI。GO_LIVE_WITHHELD；karpathy-guidelines。

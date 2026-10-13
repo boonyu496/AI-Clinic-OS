@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0387",
+  "implementation_principal": "codex@host",
+  "claim": "EXPLICIT_HISTORICAL_CORRECTION_ENTRY_WIRING_SELF_TESTED_ONLY",
+  "checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0387/checks.json",
+    "integrity_sha256": "236c2e76bcde9412890b5d4f15027a51b9278a1e732bd7b0a2fcf1b08a4eec7e"
+  },
+  "business_changes": 0,
+  "old_guard_changes": 0,
+  "not_run": [
+    "clinical/provider/PGFHIRERP/old business suites",
+    "remoteCI/fullverify/actualRelease/deployment"
+  ],
+  "reason": "Only append correction acceptance and entry guards/CI contract test wiring changed; no clinical/operational action granted",
+  "release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "266956742726d6eedeecb5a29d162185ee5fd0c0e4b6a1f49c2131bf525a2563"
+}

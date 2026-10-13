@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "principal": "project_owner@ai-clinic-os",
+  "recording_clerk": "codex@host",
+  "source_kind": "DIRECT_HUMAN_CHAT_INSTRUCTION",
+  "decision": "APPROVE_HISTORICAL_RECORD_CORRECTION",
+  "receipt_id": "AP-030501-CORRECTION-ACI0387",
+  "decided_at": "2026-10-13T06:42:57.929493Z",
+  "correction_facts_sha256": "7dd768f7c85a81721d0fad940a5590a6db3d122e31992c0f05fe76fc672333ce",
+  "user_text": "用户答复：同意另纸校正。对应本线程独立确认问题：累计24路径业务记录主体维持antigravity@host，R4单文档返修记录主体维持codex@host；原AP、VR、FAIL和旧哈希保持不动，只追加正确摘要和责任分层记录；不授权发布、部署或临床启用。",
+  "integrity_sha256": "f91c948135f03a6b66abac9d6fd8186c69911056f80282c5cdea32b751a82390"
+}

@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-10-13T14:26:20.863775+08:00",
+  "source_parent": "ddfb8b19e3a4d85cb85859a238d91294163cb1c9",
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/historical-acceptance-correction.mjs",
+    ".agents/scripts/historical-acceptance-correction.test.mjs",
+    ".agents/scripts/formal-release-entry.mjs",
+    ".agents/scripts/formal-release-entry.test.mjs",
+    ".agents/work-items/ACI-0387.json",
+    ".agents/work-items/task-requests/ACI-0387.json",
+    ".agents/work-items/agent-outputs/ACI-0387.json",
+    ".agents/work-items/handoffs/ACI-0387.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0387/*",
+    ".agents/work-items/approvals/ACI-0305-owner-correction-ACI0387.json",
+    ".agents/work-items/ACI-0386.json",
+    ".agents/work-items/handoffs/ACI-0386.md",
+    ".agents/work-items/approvals/ACI-0386-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0386-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0386-VR-038601.json",
+    ".agents/work-items/validation-reports/ACI-0386-VR-038601.md",
+    ".agents/work-items/evidence/ACI-0386-VR-038601/*",
+    "docs/governance/ACI-0387-HISTORICAL-CORRECTION-ENTRY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".github/workflows/immutable-release.yml"
+  ],
+  "criteria": [
+    "AP038601/VR038601/b513源48字节正确，原FAIL保全",
+    "0305具体校正仅在实际owner句子/独立分层/原raw/canonical/原Gitframe相符时认可；草案缺签不通过",
+    "真实入口消费附加校正；缺项或未知/改写/扩权拒绝，387自身与selector/actualRelease/临床继续门禁",
+    "真实原件与比例负例、schema/self/raw/治理/范围/交接通过，新source待非实施者独立"
+  ],
+  "correlation_id": "4d39e3ad-d348-4975-9337-9f9ce1c16981",
+  "causation_id": "90d37369-f6d8-4d02-b78f-a1ac2021154d",
+  "initial_worktree_creation": "LONG_PATH_NAME_FAILED; recreated with shorter aci0387 successfully, no original checkout modified",
+  "integrity_sha256": "98c1e7a1ebbb673ecce41bcfb9ef2018d9766cfa45e32a0c8b0e4848e11719a5"
+}

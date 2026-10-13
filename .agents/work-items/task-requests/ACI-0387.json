@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0387",
+  "correlation_id": "4d39e3ad-d348-4975-9337-9f9ce1c16981",
+  "causation_id": "acd66c8d-42cc-4ffa-8d88-65104b41579d",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0387/owner-authorization.md",
+        "integrity_sha256": "7cd4d63b13cdd5b27cdef5a84d765cbf4321718ccfe6ef6787b30319b8178b1f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "ce52c2ab3a9698daf2264f84e9bc5e82f03ec4e5985f3709ef257a96ff6ac7e5"
+    }
+  },
+  "message_id": "90d37369-f6d8-4d02-b78f-a1ac2021154d",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0387/owner-authorization.md",
+      "integrity_sha256": "7cd4d63b13cdd5b27cdef5a84d765cbf4321718ccfe6ef6787b30319b8178b1f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0387-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0387-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24：把已独立确认的0305两层责任另纸校正绑定原件/exact source与owner具体决定，并接真实formal entry前置；缺签名/篡改/临床扩权拒绝，新入口自身未经接受仍不发布。",
+  "non_goals": [
+    "不重做责任取证/原代码测试/registry准备，不修改旧AP/VR/hash/FAIL/tag",
+    "不单方签0305具体校正；386签收不能代替，不把old NOT_RUN当集成PASS",
+    "不改业务/selector/registry/旧guard，不自终验/激活/合并/部署/临床启用"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/historical-acceptance-correction.mjs",
+    ".agents/scripts/historical-acceptance-correction.test.mjs",
+    ".agents/scripts/formal-release-entry.mjs",
+    ".agents/scripts/formal-release-entry.test.mjs",
+    ".agents/work-items/ACI-0387.json",
+    ".agents/work-items/task-requests/ACI-0387.json",
+    ".agents/work-items/agent-outputs/ACI-0387.json",
+    ".agents/work-items/handoffs/ACI-0387.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0387/*",
+    ".agents/work-items/approvals/ACI-0305-owner-correction-ACI0387.json",
+    ".agents/work-items/ACI-0386.json",
+    ".agents/work-items/handoffs/ACI-0386.md",
+    ".agents/work-items/approvals/ACI-0386-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0386-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0386-VR-038601.json",
+    ".agents/work-items/validation-reports/ACI-0386-VR-038601.md",
+    ".agents/work-items/evidence/ACI-0386-VR-038601/*",
+    "docs/governance/ACI-0387-HISTORICAL-CORRECTION-ENTRY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".github/workflows/immutable-release.yml"
+  ],
+  "forbidden_actions": [
+    "不重做责任取证/原代码测试/registry准备，不修改旧AP/VR/hash/FAIL/tag",
+    "不单方签0305具体校正；386签收不能代替，不把old NOT_RUN当集成PASS",
+    "不改业务/selector/registry/旧guard，不自终验/激活/合并/部署/临床启用"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0387/owner-authorization.md",
+      "integrity_sha256": "7cd4d63b13cdd5b27cdef5a84d765cbf4321718ccfe6ef6787b30319b8178b1f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "AP038601/VR038601/b513源48字节正确，原FAIL保全",
+    "0305具体校正仅在实际owner句子/独立分层/原raw/canonical/原Gitframe相符时认可；草案缺签不通过",
+    "真实入口消费附加校正；缺项或未知/改写/扩权拒绝，387自身与selector/actualRelease/临床继续门禁",
+    "真实原件与比例负例、schema/self/raw/治理/范围/交接通过，新source待非实施者独立"
+  ],
+  "acceptance_criteria": [
+    "AP038601/VR038601/b513源48字节正确，原FAIL保全",
+    "0305具体校正仅在实际owner句子/独立分层/原raw/canonical/原Gitframe相符时认可；草案缺签不通过",
+    "真实入口消费附加校正；缺项或未知/改写/扩权拒绝，387自身与selector/actualRelease/临床继续门禁",
+    "真实原件与比例负例、schema/self/raw/治理/范围/交接通过，新source待非实施者独立"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "5df8124eff6b8552e77f26a3eca08a54671f168c8c6ce7366728858584a81874"
+}

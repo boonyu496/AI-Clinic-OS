@@ -1,0 +1,13 @@
+{
+  "work_item_id": "ACI-0386",
+  "source": "b5131cd386eca0730c872c4f009caa9b84bc92d9",
+  "parent": "69498838ce242741110779161b48ed84f40ce255",
+  "tree": "8a9a07096a75022711d4067e4330cfb345c9f7fd",
+  "source_raw_bindings": 48,
+  "schema_self_raw": "PASS",
+  "scoped_out_failure_count": 1,
+  "scope": "V1_REUSE_AND_WORK_ITEM_CLOSURE_OBSERVATION_ONLY",
+  "historical_principal": "DISPUTED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "179d80b445711ea848e0f21f39b7a5f07bcbc1d286ffc590871558b4ca60a7ea"
+}

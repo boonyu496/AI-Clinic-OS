@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { canonicalHash } from "./request-fulfillment.mjs";
 import { git, readRef, sha256, requireGate } from "./release-gate.mjs";
 import { validateFormalRegistry } from "./formal-scope-registry.mjs";
+import { historicalCorrectionPreflight } from "./historical-acceptance-correction.mjs";
 
 export const entryPath =
   ".agents/work-items/evidence/ACI-0384/release-entry.json";
@@ -202,10 +203,8 @@ export function validateReleaseEntry(root, entry) {
       entry.historical_owner_correction_ref === null,
     "FORMAL_ENTRY_FALSE_HISTORICAL_CLOSURE",
   );
-  const blockers = [
-    "HISTORICAL_IMPLEMENTATION_PRINCIPAL_DISPUTED",
-    "HISTORICAL_OWNER_CORRECTIVE_SIGNATURE_REQUIRED",
-  ];
+  const historicalCorrection = historicalCorrectionPreflight(root);
+  const blockers = [...historicalCorrection.blockers];
   const ownPath = path.join(root, entry.expected_entry_acceptance_path);
   if (!fs.existsSync(ownPath))
     blockers.push("ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED");
@@ -284,6 +283,7 @@ export function validateReleaseEntry(root, entry) {
   return {
     registry: registryProof,
     registry_acceptance: ap.acceptance_id,
+    historical_correction: historicalCorrection,
     blockers,
     release_authorized: false,
   };

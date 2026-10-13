@@ -1,0 +1,69 @@
+{
+  "entry-correction-requirement-tests": {
+    "command": [
+      "node",
+      "--test",
+      ".agents/scripts/historical-acceptance-correction.test.mjs",
+      ".agents/scripts/formal-release-entry.test.mjs",
+      ".agents/scripts/request-fulfillment.test.mjs"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "fd55e9c9b6c74d2a7790f4498eda3368ad206013c8d81ec4a00910f2edc5872e",
+    "tests": 70,
+    "pass": 70,
+    "fail": 0,
+    "skipped": 0
+  },
+  "entry-contract": {
+    "command": [
+      "node",
+      ".agents/scripts/formal-release-entry.mjs",
+      "--validate-contract"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "2289dc821235b100781c0955d9719eea63657866bb005e58c7f80b5975ce8c52",
+    "proof": {
+      "registry": {
+        "source": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+        "business_paths": 937,
+        "controls": 172,
+        "required_items": 61,
+        "supplemental_paths": 50,
+        "activation_authorized": false,
+        "historical_status": "DISPUTED"
+      },
+      "registry_acceptance": "AP-038301",
+      "historical_correction": {
+        "status": "NOT_GRANTED",
+        "blockers": [
+          "HISTORICAL_IMPLEMENTATION_PRINCIPAL_DISPUTED",
+          "HISTORICAL_OWNER_CORRECTIVE_SIGNATURE_REQUIRED"
+        ],
+        "release_authorized": false
+      },
+      "blockers": [
+        "HISTORICAL_IMPLEMENTATION_PRINCIPAL_DISPUTED",
+        "HISTORICAL_OWNER_CORRECTIVE_SIGNATURE_REQUIRED",
+        "FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR"
+      ],
+      "release_authorized": false
+    }
+  },
+  "release-blockers": {
+    "command": [
+      "node",
+      ".agents/scripts/formal-release-entry.mjs",
+      "--preflight"
+    ],
+    "exit_code": 1,
+    "raw_sha256": "93a4d93d45e3ab85ad53c4e6415db087e17fc8b7869aeeca2db6a84cc2e7fc3f"
+  },
+  "original-release-block": {
+    "command": [
+      "node",
+      ".agents/scripts/accepted-scope-successor-check.mjs"
+    ],
+    "exit_code": 1,
+    "raw_sha256": "52fb7d2004eb3f5f602b8e1b102efe7c330dff2e916c99dcb798f3f270b019a3"
+  }
+}

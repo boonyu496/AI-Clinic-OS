@@ -445,3 +445,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0385：AP038501接受原2287/VR038501，仅入口识别返修，原历史阻断保留。
 - [ACI-0386](ACI-0386.md)：AWAITING_VALIDATION，全30卡/255工单复用与闭环边界、0305原角色范围核证。
+
+
+- ACI-0386：AP038601接受原b513/VR038601复用观察。
+- [ACI-0387](ACI-0387.md)：AWAITING_VALIDATION，0305真实owner另纸校正与entry/CI纳入70合同，actualRelease仍阻断。

@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0386",
+  "acceptance_id": "AP-038601",
+  "candidate_sha": "b5131cd386eca0730c872c4f009caa9b84bc92d9",
+  "parent_sha": "69498838ce242741110779161b48ed84f40ce255",
+  "review_base_sha": "69498838ce242741110779161b48ed84f40ce255",
+  "tree_sha": "8a9a07096a75022711d4067e4330cfb345c9f7fd",
+  "tag": "freeze/aci-0386-v1-reuse-boundary-accepted-20261013",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0386-owner-final-acceptance.json",
+    "integrity_sha256": "186df9bcd3514e7356e05b73cd27ecec58d773271208231a5e8511eb3dc07284"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0386/candidate.json",
+    "integrity_sha256": "f77a7bd6cac915dc59bae26397368c620fa86381c693a55299e03c956b4e02bc"
+  },
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "09f2ff28c3d0751ea9ee68f2470e38b1a904c34e8d06aef19a781058054acadf"
+}

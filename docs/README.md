@@ -303,3 +303,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0386 V1既有实现复用与全工单闭环边界](./governance/ACI-0386-V1-REUSE-AND-CLOSURE-BOUNDARY.md)：DRAFT / AWAITING_VALIDATION；全30卡/55发现/57scope/8批次、255原工单和902治理原件/52source锚点固定，原实现复用、全范围闭环保持；不是整系统PASS。
+
+
+- [ACI-0387原0305校正与发布前置接线](./governance/ACI-0387-HISTORICAL-CORRECTION-ENTRY.md)：DRAFT / AWAITING_VALIDATION；AP038601观察签收、owner另纸校正记录已追加；软件70自测PASS待独立，新接线/selector/实际Release与临床保持门禁。

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0386",
   "title": "V1全卡既有实现复用与全工单闭环核证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,12 +60,16 @@
     "integrity_sha256": "94df98bd42bd0921a3c71be5c43448c497c176e6333690b0fb2d7d61f0bf4e68"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0386/owner-authorization.md",
-    "integrity_sha256": "45afe66e3d8badf3fdcfc0b07ac456e1b8db80dedd783b9fcf4014a29551b4da"
+    "uri": "repo://.agents/work-items/approvals/ACI-0386-owner-final-acceptance.json",
+    "integrity_sha256": "186df9bcd3514e7356e05b73cd27ecec58d773271208231a5e8511eb3dc07284"
   },
-  "integrity_sha256": "1572a6ed0fb55cbee4c194131f3425bffa2493a0f8f9af3056b82b503cb2f2f6",
+  "integrity_sha256": "593a65cb0e17e6f4563718e4b414328cd7ca30b31cf9117f4f0a7e1be0de531d",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0386.json",
     "integrity_sha256": "b618519f114d01f7d9f616b4a84de13470a9db2ace97cfd1bfe7e7cc888ed339"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0386-VR-038601.json",
+    "integrity_sha256": "818b7f9afc820c934ca7cae5070b6c34c53649c02e33d97cf398c4026fae2986"
   }
 }

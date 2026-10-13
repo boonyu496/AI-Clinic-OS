@@ -1,0 +1,97 @@
+{
+  "work_item_id": "ACI-0387",
+  "checked_at": "2026-10-13T14:50:02.465975+08:00",
+  "implementation_principal": "codex@host",
+  "tests": {
+    "pass": 70,
+    "fail": 0,
+    "skip": 0,
+    "historical_correction": 17,
+    "existing_entry": 28,
+    "existing_requirement": 25
+  },
+  "execution_results": {
+    "entry-correction-requirement-tests": {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/historical-acceptance-correction.test.mjs",
+        ".agents/scripts/formal-release-entry.test.mjs",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "3bfecec0f64e4976320618870503631b143b75959d066f7e467718072df0331f",
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "skipped": 0
+    },
+    "entry-contract": {
+      "command": [
+        "node",
+        ".agents/scripts/formal-release-entry.mjs",
+        "--validate-contract"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "9290e16c1fa0e0c881fcbb851f9e422e9cebd832315b53dae6a9078244c8a369",
+      "proof": {
+        "registry": {
+          "source": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+          "business_paths": 937,
+          "controls": 172,
+          "required_items": 61,
+          "supplemental_paths": 50,
+          "activation_authorized": false,
+          "historical_status": "DISPUTED"
+        },
+        "registry_acceptance": "AP-038301",
+        "historical_correction": {
+          "facts": "CONFIRMED_TWO_RECORDED_SCOPES",
+          "historical_host_integration_verified": false,
+          "release_authorized": false,
+          "owner_correction": "GRANTED_FOR_RECORDED_SCOPE_SPLIT_ONLY",
+          "status": "OWNER_CORRECTED_TWO_RECORDED_SCOPES",
+          "blockers": [
+            "HISTORICAL_CORRECTION_ENTRY_SUCCESSOR_ACCEPTANCE_REQUIRED"
+          ]
+        },
+        "blockers": [
+          "HISTORICAL_CORRECTION_ENTRY_SUCCESSOR_ACCEPTANCE_REQUIRED",
+          "FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR"
+        ],
+        "release_authorized": false
+      }
+    },
+    "release-blockers": {
+      "command": [
+        "node",
+        ".agents/scripts/formal-release-entry.mjs",
+        "--preflight"
+      ],
+      "exit_code": 1,
+      "raw_sha256": "4ac78f95b184c71f4d84a334556a7dd318e7d903d8dc3a8994f8facdbb9b91ef"
+    },
+    "original-release-block": {
+      "command": [
+        "node",
+        ".agents/scripts/accepted-scope-successor-check.mjs"
+      ],
+      "exit_code": 1,
+      "raw_sha256": "52fb7d2004eb3f5f602b8e1b102efe7c330dff2e916c99dcb798f3f270b019a3"
+    }
+  },
+  "actual_owner_correction_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0305-owner-correction-ACI0387.json",
+    "integrity_sha256": "70f10764f548f13cbf41c3509e1ae43b412c124a1828be69770709f96b72d033"
+  },
+  "before_owner_phase_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0387/unsigned-execution-results.json",
+    "integrity_sha256": "4482a597ef8ec2b6f0697baf7a1083e1dfe8bfaac920d6b8935acacfb6bb9420"
+  },
+  "own_independent_review": "AWAITING",
+  "historical_owner_correction": "GRANTED_FOR_RECORDED_SCOPE_SPLIT_ONLY",
+  "historical_host_integration_verified": false,
+  "release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "2eaf769415e19e99ba68d5be7ca8c53e1406c3d72392c2c6573927258dc5258b"
+}

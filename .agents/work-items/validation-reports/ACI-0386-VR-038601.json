@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-038601",
+  "work_item_id": "ACI-0386",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "b5131cd386eca0730c872c4f009caa9b84bc92d9",
+  "commands": [
+    "detached checkout of source b5131cd3 parent 69498838 tree 8a9a0709; evidence HEAD ddfb8b19 was not the review source",
+    "independent binding of AP-038501, VR-038501, 48 source paths, queue, zip custody, and 52 anchors",
+    "python .agents/work-items/evidence/ACI-0386/check-boundary.py",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 69498838ce242741110779161b48ed84f40ce255",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "git diff of 97a734c6..192b209d and 192b209d..5241d38d with original WorkItem, AgentOutput, VR-030503, VR-030504, and AP-030501 bytes"
+  ],
+  "results": [
+    {
+      "command": "Source b5131cd3 parent 69498838 tree 8a9a0709: 48 bindings match and 0 business paths changed; AP-038501 binds 2287ff85, VR-038501, and 42 paths while retaining the original FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0386-VR-038601/conclusion.md",
+        "integrity_sha256": "0ac28882162cee3e03e1a8be9825e5e9441a9d4ca6f360615620840d71ae6138"
+      }
+    },
+    {
+      "command": "Queue and custody match 30 cards, 55 findings, 57 scopes, 8 batches, 255 work items, 902 originals, and 52 source anchors; 45 non-accepted records and every remaining action stay open",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0386-VR-038601/conclusion.md",
+        "integrity_sha256": "0ac28882162cee3e03e1a8be9825e5e9441a9d4ca6f360615620840d71ae6138"
+      }
+    },
+    {
+      "command": "Boundary check, 25 requirement contracts, governance schema, self/raw checks, and the 48-path scope check pass; old schema gaps stay mapping items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0386-VR-038601/conclusion.md",
+        "integrity_sha256": "0ac28882162cee3e03e1a8be9825e5e9441a9d4ca6f360615620840d71ae6138"
+      }
+    },
+    {
+      "command": "ACI-0305 cumulative business records name antigravity@host and the R4 document record names codex@host; AP-030501 accepts 5241d38d while linking only VR-030504",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0386-VR-038601/aci0305-reconciliation.md",
+        "integrity_sha256": "a020c5fdbbb3012509e0ad803fbe14cb60557614afdcbec0a4053033d8e626aa"
+      }
+    },
+    {
+      "command": "The single implementation field on 5241d38d remains DISPUTED until the owner signs the two-layer split; actual Release, clinical gates, and ACI-0386 acceptance stay closed",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0386-VR-038601/aci0305-reconciliation.md",
+        "integrity_sha256": "a020c5fdbbb3012509e0ad803fbe14cb60557614afdcbec0a4053033d8e626aa"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate b5131cd386eca0730c872c4f009caa9b84bc92d9 parent 69498838ce242741110779161b48ed84f40ce255 tree 8a9a07096a75022711d4067e4330cfb345c9f7fd",
+    "Evidence commit ddfb8b19e3a4d85cb85859a238d91294163cb1c9 is not the reviewed source",
+    "Limited prior acceptance AP-038501 of 2287ff85410cda5a4f36f075658904f6f38e92dd and VR-038501",
+    "ACI-0305 originals at 192b209dfd6917a3b2e0471c3a758bd34539666a, 5241d38daf69911cfe85b287cb1ff542851daf74, and 5fb061926e83a00d5331b414983cb6e13dce1f25"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0386 itself was not granted and was not signed by this review",
+    "The single ACI-0305 implementation field on 5241d38d remains DISPUTED until the owner signs the confirmed two-layer split",
+    "45 non-accepted historical work items were retained and not closed",
+    "Original clinical regression, old CI, registry regeneration, selector wiring, and actual Release were not run",
+    "Clinical, source-license, and qualification gates remain closed",
+    "No patient, provider, cloud, or deployment action was executed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386-VR-038601/conclusion.md",
+      "integrity_sha256": "0ac28882162cee3e03e1a8be9825e5e9441a9d4ca6f360615620840d71ae6138"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0386-VR-038601/aci0305-reconciliation.md",
+      "integrity_sha256": "a020c5fdbbb3012509e0ad803fbe14cb60557614afdcbec0a4053033d8e626aa"
+    }
+  ],
+  "integrity_sha256": "d7a384cc379e2456c3a8bd032cb74fcfa612d0fac73becc19e9878f605693d30"
+}

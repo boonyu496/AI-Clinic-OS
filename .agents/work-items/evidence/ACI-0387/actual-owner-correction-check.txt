@@ -1,0 +1,1 @@
+{"facts":"CONFIRMED_TWO_RECORDED_SCOPES","historical_host_integration_verified":false,"release_authorized":false,"owner_correction":"GRANTED_FOR_RECORDED_SCOPE_SPLIT_ONLY"}

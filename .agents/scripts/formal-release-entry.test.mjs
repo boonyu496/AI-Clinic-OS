@@ -5,6 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { canonicalHash } from "./request-fulfillment.mjs";
+import { historicalCorrectionPreflight } from "./historical-acceptance-correction.mjs";
 import {
   entryPath,
   validateReleaseEntry,
@@ -23,15 +24,17 @@ test("actual accepted registry reaches entry with every missing prerequisite exp
   const proof = validateReleaseEntry(root, original);
   assert.equal(proof.registry_acceptance, "AP-038301");
   assert.equal(proof.release_authorized, false);
-  assert.ok(
-    proof.blockers.includes("HISTORICAL_IMPLEMENTATION_PRINCIPAL_DISPUTED"),
-  );
+  for (const blocker of historicalCorrectionPreflight(root).blockers)
+    assert.ok(proof.blockers.includes(blocker));
   assert.ok(
     !proof.blockers.includes(
       "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
     ),
   );
-  assert.equal(proof.blockers.length, 3);
+  assert.equal(
+    proof.blockers.length,
+    historicalCorrectionPreflight(root).blockers.length + 1,
+  );
   assert.ok(
     proof.blockers.includes(
       "FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR",
@@ -86,10 +89,9 @@ test("actual preflight CLI exits blocked instead of claiming ready", () => {
     { cwd: root, encoding: "utf8", timeout: 30000 },
   );
   assert.equal(result.status, 1);
-  assert.match(
-    result.stderr,
-    /FORMAL_RELEASE_BLOCKED.*HISTORICAL_IMPLEMENTATION_PRINCIPAL_DISPUTED/,
-  );
+  assert.match(result.stderr, /FORMAL_RELEASE_BLOCKED/);
+  for (const blocker of validateReleaseEntry(root, original).blockers)
+    assert.ok(result.stderr.includes(blocker));
 });
 test("actual CI calls the new preflight and preserves all original release tests and gates", () => {
   const text = fs.readFileSync(
@@ -255,10 +257,21 @@ function isolatedApprovals(run) {
       ]),
       ".agents/work-items/evidence/ACI-0383/formal-registry.json",
       ".agents/work-items/evidence/ACI-0382/registry-preparation.json",
+      ".agents/work-items/approvals/ACI-0305-owner-correction-ACI0387.json",
+      ".agents/work-items/evidence/ACI-0387/owner-correction-authorization.json",
     ]) {
+      // These owner-specific originals are absent until a real separate decision.
+      if (
+        !fs.existsSync(path.join(root, name)) &&
+        (name.endsWith("owner-correction-ACI0387.json") ||
+          name.endsWith("owner-correction-authorization.json"))
+      )
+        continue;
       copyRef(name);
       const value = JSON.parse(fs.readFileSync(path.join(root, name)));
-      if (name.includes("/approvals/")) {
+      if (name.endsWith("owner-correction-ACI0387.json")) {
+        refs(value);
+      } else if (name.includes("/approvals/")) {
         for (const key of [
           "authorization_source_ref",
           "accepted_validation_chain",
@@ -313,7 +326,10 @@ test("missing actual own receipt restores missing-acceptance blocker", () =>
         "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
       ),
     );
-    assert.equal(proof.blockers.length, 4);
+    assert.equal(
+      proof.blockers.length,
+      historicalCorrectionPreflight(sandbox).blockers.length + 2,
+    );
     assert.equal(proof.release_authorized, false);
   }));
 test("actual own AP hash tampering is rejected", () =>

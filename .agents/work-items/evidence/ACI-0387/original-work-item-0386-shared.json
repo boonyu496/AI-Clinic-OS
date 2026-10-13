@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0386",
+  "title": "V1全卡既有实现复用与全工单闭环核证",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W00/W24：按所有者新要求冻结V1全30卡/55发现/57scope/8批次与全部现存工单，核真实已有代码与接受切片，划分复用、缺项及须真实验证的边界；原ACI0305范围与责任增量取证交独立核证。",
+  "non_goals": [
+    "不重复旧软件实现/937路径registry准备/旧CI或临床回归",
+    "不改原卡范围/旧AP-VR-tag-FAIL/业务/selector/guard或临床政策",
+    "不将代码存在/状态标签/测试或本文档当整卡或上线PASS，不代签0305",
+    "不省略任何工单；原失败须关联有证据的接受后继或明确保持未闭环"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0386.json",
+    ".agents/work-items/task-requests/ACI-0386.json",
+    ".agents/work-items/agent-outputs/ACI-0386.json",
+    ".agents/work-items/handoffs/ACI-0386.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0386/*",
+    ".agents/work-items/ACI-0385.json",
+    ".agents/work-items/handoffs/ACI-0385.md",
+    ".agents/work-items/approvals/ACI-0385-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0385-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0385-VR-038501.json",
+    ".agents/work-items/validation-reports/ACI-0385-VR-038501.md",
+    ".agents/work-items/evidence/ACI-0385-VR-038501/*",
+    "docs/governance/ACI-0386-V1-REUSE-AND-CLOSURE-BOUNDARY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不重复旧软件实现/937路径registry准备/旧CI或临床回归",
+    "不改原卡范围/旧AP-VR-tag-FAIL/业务/selector/guard或临床政策",
+    "不将代码存在/状态标签/测试或本文档当整卡或上线PASS，不代签0305",
+    "不省略任何工单；原失败须关联有证据的接受后继或明确保持未闭环"
+  ],
+  "acceptance_criteria": [
+    "全30卡/55发现/57scope/8批次不遗漏；源码复用点绑定实际Git blob和现存测试而非凭功能名",
+    "全部现存工单按原bytes冻结，状态/selfhash/VR/AP缺口列具体路径和最小处理；不凭标签全通过",
+    "0305累积业务实施与R4文档返修分别按原commit/WorkItem/报告取证，争议留给非实施者",
+    "既有接受版本保全、必交与真实上线门禁保持，metadata候选严格schema/raw/治理/交接/范围检查通过"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0386.json",
+    "integrity_sha256": "94df98bd42bd0921a3c71be5c43448c497c176e6333690b0fb2d7d61f0bf4e68"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0386/owner-authorization.md",
+    "integrity_sha256": "45afe66e3d8badf3fdcfc0b07ac456e1b8db80dedd783b9fcf4014a29551b4da"
+  },
+  "integrity_sha256": "1572a6ed0fb55cbee4c194131f3425bffa2493a0f8f9af3056b82b503cb2f2f6",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0386.json",
+    "integrity_sha256": "b618519f114d01f7d9f616b4a84de13470a9db2ace97cfd1bfe7e7cc888ed339"
+  }
+}

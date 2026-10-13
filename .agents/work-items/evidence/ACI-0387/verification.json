@@ -1,0 +1,93 @@
+{
+  "work_item_id": "ACI-0387",
+  "checks": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "b40dc4b18dcc4db9df1727577152ca709e4077343f89a974e9a712ae252624bf"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/eslint/bin/eslint.js",
+        "--config",
+        "C:/Temp/aci0379/eslint.config.mjs",
+        ".agents/scripts/historical-acceptance-correction.mjs",
+        ".agents/scripts/historical-acceptance-correction.test.mjs",
+        ".agents/scripts/formal-release-entry.mjs",
+        ".agents/scripts/formal-release-entry.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        ".agents/scripts/historical-acceptance-correction.mjs",
+        ".agents/scripts/historical-acceptance-correction.test.mjs",
+        ".agents/scripts/formal-release-entry.mjs",
+        ".agents/scripts/formal-release-entry.test.mjs",
+        ".github/workflows/immutable-release.yml",
+        "docs/governance/ACI-0387-HISTORICAL-CORRECTION-ENTRY.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "strict_schemas": 5,
+  "canonical_raw_and_correction_fact_binding": "PASS",
+  "old_AP_VR_hash_FAIL_draft_guard_registry_selector": "UNCHANGED",
+  "original_CI_commands": "PRESERVED",
+  "real_owner_correction": "GRANTED_FOR_RECORDED_SCOPE_SPLIT_ONLY",
+  "independent_software_review": "AWAITING",
+  "actualRelease": "BLOCKED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "e9bf1cf5293ea8e4af2361954220bb23e432e259c0a8eb9a176a8c63bd558a5b"
+}

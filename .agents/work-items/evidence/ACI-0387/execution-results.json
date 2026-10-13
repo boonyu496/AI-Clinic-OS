@@ -1,0 +1,70 @@
+{
+  "entry-correction-requirement-tests": {
+    "command": [
+      "node",
+      "--test",
+      ".agents/scripts/historical-acceptance-correction.test.mjs",
+      ".agents/scripts/formal-release-entry.test.mjs",
+      ".agents/scripts/request-fulfillment.test.mjs"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "3bfecec0f64e4976320618870503631b143b75959d066f7e467718072df0331f",
+    "tests": 70,
+    "pass": 70,
+    "fail": 0,
+    "skipped": 0
+  },
+  "entry-contract": {
+    "command": [
+      "node",
+      ".agents/scripts/formal-release-entry.mjs",
+      "--validate-contract"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "9290e16c1fa0e0c881fcbb851f9e422e9cebd832315b53dae6a9078244c8a369",
+    "proof": {
+      "registry": {
+        "source": "93b8c67f3ddea246a551cba88d3aaf7faf2d196d",
+        "business_paths": 937,
+        "controls": 172,
+        "required_items": 61,
+        "supplemental_paths": 50,
+        "activation_authorized": false,
+        "historical_status": "DISPUTED"
+      },
+      "registry_acceptance": "AP-038301",
+      "historical_correction": {
+        "facts": "CONFIRMED_TWO_RECORDED_SCOPES",
+        "historical_host_integration_verified": false,
+        "release_authorized": false,
+        "owner_correction": "GRANTED_FOR_RECORDED_SCOPE_SPLIT_ONLY",
+        "status": "OWNER_CORRECTED_TWO_RECORDED_SCOPES",
+        "blockers": [
+          "HISTORICAL_CORRECTION_ENTRY_SUCCESSOR_ACCEPTANCE_REQUIRED"
+        ]
+      },
+      "blockers": [
+        "HISTORICAL_CORRECTION_ENTRY_SUCCESSOR_ACCEPTANCE_REQUIRED",
+        "FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR"
+      ],
+      "release_authorized": false
+    }
+  },
+  "release-blockers": {
+    "command": [
+      "node",
+      ".agents/scripts/formal-release-entry.mjs",
+      "--preflight"
+    ],
+    "exit_code": 1,
+    "raw_sha256": "4ac78f95b184c71f4d84a334556a7dd318e7d903d8dc3a8994f8facdbb9b91ef"
+  },
+  "original-release-block": {
+    "command": [
+      "node",
+      ".agents/scripts/accepted-scope-successor-check.mjs"
+    ],
+    "exit_code": 1,
+    "raw_sha256": "52fb7d2004eb3f5f602b8e1b102efe7c330dff2e916c99dcb798f3f270b019a3"
+  }
+}

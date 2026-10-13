@@ -28,6 +28,8 @@ jobs:
         run: sudo "$(command -v node)" --test .agents/scripts/source-acceptance-custody.test.mjs
       - name: Test accepted formal registry entry rejection cases
         run: node --test .agents/scripts/formal-release-entry.test.mjs
+      - name: Test explicit historical correction receipt contracts
+        run: node --test .agents/scripts/historical-acceptance-correction.test.mjs
       - name: Check accepted formal registry prerequisites without activation
         run: node .agents/scripts/formal-release-entry.mjs --preflight
       - name: Validate versioned successor source evidence without activation
