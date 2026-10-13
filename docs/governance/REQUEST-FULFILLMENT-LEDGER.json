@@ -2387,7 +2387,9 @@
         ".agents/work-items/evidence/ACI-0385/owner-authorization.md",
         ".agents/work-items/evidence/ACI-0385/release-blockers.txt",
         ".agents/work-items/evidence/ACI-0385/verification-notes.md",
-        ".agents/work-items/evidence/ACI-0385/review-request.md"
+        ".agents/work-items/evidence/ACI-0385/review-request.md",
+        ".agents/work-items/evidence/ACI-0385/candidate.json",
+        ".agents/work-items/evidence/ACI-0385/postcommit.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",

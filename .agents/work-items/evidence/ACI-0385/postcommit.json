@@ -1,0 +1,22 @@
+{
+  "work_item_id": "ACI-0385",
+  "candidate_sha": "2287ff85410cda5a4f36f075658904f6f38e92dd",
+  "tree_sha": "64e87a33c9c49cffbfa4ecf18123124bb034b931",
+  "raw_source_bindings": "PASS42",
+  "scope_check_command": [
+    "node",
+    ".agents/scripts/check-request-fulfillment.mjs",
+    "--base",
+    "04ef81f19889a4ff9553e8cfaa0653478860d7b2"
+  ],
+  "scope_check_stdout": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=42\n",
+  "source_tests": {
+    "pass": 53,
+    "fail": 0,
+    "skip": 0
+  },
+  "independent_review": "AWAITING",
+  "evidence_successor_note": "Only this pin/postcommit, handoff append, and exact ledger path declarations follow the source candidate; no code/workflow/registry change",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "bf7cdbcb7d95f845b9849cefa51b5a735963cb0d4dbc53d3d277d134caba1d9c"
+}
