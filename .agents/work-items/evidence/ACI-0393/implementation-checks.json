@@ -1,0 +1,34 @@
+{
+  "work_item_id": "ACI-0393",
+  "implementation_principal": "codex@host",
+  "verification_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/sanitized-packaging-evidence.json",
+    "integrity_sha256": "af9f6470a61b411c13d0a79f77a4da2304aaa0ada5429ea2d58c8a37af4006ab"
+  },
+  "owner_dynamic_split_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-scope-steering.md",
+    "integrity_sha256": "f8bca2f032f497244fa88682bb965e9ce80e752a3387ca739459022b314b9700"
+  },
+  "owner_four_packaging_facts_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-packaging-relationship.md",
+    "integrity_sha256": "9089f84f6fd52bbeb18d1caf7ca2c97516848007c8c7185fff2cf89634226885"
+  },
+  "test_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/package-tests.txt",
+    "integrity_sha256": "3f56dc2d2b62a4e6a4cedbffe44e114c3b721e5b4321a5d0b2f42d56f5b30c1b"
+  },
+  "generic_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/extract-package-evidence.py",
+    "integrity_sha256": "0bcf1a5e5bcf7c9a51e8e52c5157bfe3cae0d8d93357d950afb322fcba2b2f83"
+  },
+  "generic_test_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/test-package-evidence.py",
+    "integrity_sha256": "bcee55fb000e473e72c7789895e049e5b507bf1f38adc15381fc3a604ea046a5"
+  },
+  "source_basis": "Existing frozen31 actual purchase fields and15 actual savedUOM, unchanged technical drafts",
+  "business_paths_changed": 0,
+  "clinical_erp_or_release_authorized": false,
+  "browser_test": "NOT_RUN_POLICY_BLOCKED_FILE_PROTOCOL; no workaround; static row/hash check only",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "1b745401a4c2926b57411e385e1e9fb328c8a4ef958c1e1b5b857d9d97e756f9"
+}

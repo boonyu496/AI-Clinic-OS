@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0392",
+  "acceptance_id": "AP-039201",
+  "candidate_sha": "eeebff23567ab331fcd5723a4544459715438506",
+  "parent_sha": "964eaafbf1a3a87c3b2f40400715fd8f9dcc0198",
+  "review_base_sha": "2ad89c6088b9f2cd27a71f4c6da75fa6e9f2a0ee",
+  "tree_sha": "5d309d55cbb85f4802a7a8964d4c346632be69bb",
+  "tag": "freeze/aci-0392-unit-contract-accepted-20261013",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0392-owner-final-acceptance.json",
+    "integrity_sha256": "d56409c7ffb0acbe6580cfed92368a235f4802f41bfaf6ffdee786f48113b707"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0392/candidate.json",
+    "integrity_sha256": "72aeb7e27acb24b031160b8cd095679c228047f069737b25e8ac45a3213cb3b5"
+  },
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "84f589c89eee7f8d98e4a13c0748a0a514a5ff1a4cf59de691032ee291696ff7"
+}

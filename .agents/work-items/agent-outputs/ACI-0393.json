@@ -1,0 +1,149 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0393",
+  "correlation_id": "8f4f48ba-6976-46b4-88bc-dd7da016030c",
+  "causation_id": "5fd7e44b-22b8-40fb-b97f-979879904476",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
+        "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "b4289ec4fdff174d6972e140268a46bfc138039054d98e72d63b6c2e837abd84"
+    }
+  },
+  "message_id": "93d4b5e9-9beb-443b-87c8-21377d9d79fd",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "verification-release"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
+      "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-scope-steering.md",
+      "integrity_sha256": "f8bca2f032f497244fa88682bb965e9ce80e752a3387ca739459022b314b9700",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-packaging-relationship.md",
+      "integrity_sha256": "9089f84f6fd52bbeb18d1caf7ca2c97516848007c8c7185fff2cf89634226885",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0393-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0393-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP039201接受392完整36单位/合同核证。owner动态拆零纠正后从原31规格/采购单位提包装10明确17上下文4owner外盒事实；0缺口但全31候选未正式确认。复用16create15mapping草稿不造码/临床单位版本，定位3旧库存循环小数并分开临床用量/发药数量/ERP库存设计，18离线测试与31来源回比通过，0业务写入。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0393-W12-PACKAGE-OBSERVATION-DRAFTS.md",
+      "integrity_sha256": "9033bd201222d51336fa54f1ce1663ee4a546e3f55200c81cd802bccc28d2533",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/implementation-checks.json",
+      "integrity_sha256": "39c74f70c11a3c8d84a93251f74bddb104826b0682a6322aba8e550c28922332",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/sanitized-packaging-evidence.json",
+      "integrity_sha256": "af9f6470a61b411c13d0a79f77a4da2304aaa0ada5429ea2d58c8a37af4006ab",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "SourceBoundPackagingDraftAndDynamicDispensingDesign@ACI-0393"
+  ],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP039201绑定Cursor VR039201/原eeebff全36/raw及390/391/392私人hash，原范围外FAIL保留",
+      "31原产品/原异常/16create/15mapping草稿保持；10明确/17来源上下文/4owner包装事实，仅候选且原确认false/versionnull",
+      "包装嵌套数量/剂量强度/容器容量/支采购与外盒支数区分；具体owner事实source绑定，未知ID/错源/零数/数量冲突拒绝",
+      "既有库存循环小数用精确分数标识不四舍五入，0实际库存/产品映射/API写入，原代码保持",
+      "通用提取工具18单测、实际31回比、治理strict/self/raw/需求合同/scope通过；浏览器file页面policy拒绝保留NOT_RUN，新候选另独立复核"
+    ],
+    "blocked_by": [
+      "Independent393 review and owner acceptance",
+      "Formal product confirmation/clinical dose profile/mapping and ERP approved conversion evidence remain ungranted",
+      "3 existing boxed stock recurring ratios require governed exact inventory base or posting design; no stock_uom change authorized",
+      "Source instructions/use/physician admission/W04/45 old records and actual Release withheld",
+      "Browser local-file URL policy refusal; visual QA not executed"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/implementation-checks.json",
+      "integrity_sha256": "39c74f70c11a3c8d84a93251f74bddb104826b0682a6322aba8e550c28922332",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/review-request.md",
+      "integrity_sha256": "51e52ca492b017b227f4cf37bf8fc8d062540e041642315d2ef26cfff48ccd70",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
+      "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "31a66bc29a01d4d3e0c49fa2661d750dde74e6fb700c1184f7a273cb9a4c48dd"
+}

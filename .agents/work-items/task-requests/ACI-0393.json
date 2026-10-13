@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0393",
+  "correlation_id": "8f4f48ba-6976-46b4-88bc-dd7da016030c",
+  "causation_id": "191417ca-9559-452f-8789-180c74d34a6b",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
+        "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "b4289ec4fdff174d6972e140268a46bfc138039054d98e72d63b6c2e837abd84"
+    }
+  },
+  "message_id": "5fd7e44b-22b8-40fb-b97f-979879904476",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
+      "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-scope-steering.md",
+      "integrity_sha256": "f8bca2f032f497244fa88682bb965e9ce80e752a3387ca739459022b314b9700",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-packaging-relationship.md",
+      "integrity_sha256": "9089f84f6fd52bbeb18d1caf7ca2c97516848007c8c7185fff2cf89634226885",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0393-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0393-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W12按owner动态拆零澄清：复用392原31产品与已有16建档/15映射草稿，从采购规格提取包装关系并用四项owner外盒事实补齐缺口；分离临床用量、处方实际发药数量、ERP库存计量，准确标识3现存循环小数阻断，完成来源绑定工具/相称测试与具体后继设计，不固定药品拆零名单。",
+  "non_goals": [
+    "不复制实际产品/原采购/凭据到Git、不重造31清单/商品码/registry/业务流程",
+    "不凭规格猜比例或固定拆零名单；候选不能代临床/正式产品确认/单位版本",
+    "观察草稿不是staff权限/正式建档确认/唯一映射或单位版本，0业务写入",
+    "不改accepted业务/schema/API/迁移/CI/selector、不build/push/merge/deploy/临床启用"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0392.json",
+    ".agents/work-items/handoffs/ACI-0392.md",
+    ".agents/work-items/approvals/ACI-0392-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0392-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0392-VR-039201.*",
+    ".agents/work-items/evidence/ACI-0392-VR-039201/*",
+    ".agents/work-items/ACI-0393.json",
+    ".agents/work-items/task-requests/ACI-0393.json",
+    ".agents/work-items/agent-outputs/ACI-0393.json",
+    ".agents/work-items/handoffs/ACI-0393.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0393/*",
+    "docs/governance/ACI-0393-W12-PACKAGE-OBSERVATION-DRAFTS.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不复制实际产品/原采购/凭据到Git、不重造31清单/商品码/registry/业务流程",
+    "不凭规格猜比例或固定拆零名单；候选不能代临床/正式产品确认/单位版本",
+    "观察草稿不是staff权限/正式建档确认/唯一映射或单位版本，0业务写入",
+    "不改accepted业务/schema/API/迁移/CI/selector、不build/push/merge/deploy/临床启用"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
+      "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-scope-steering.md",
+      "integrity_sha256": "f8bca2f032f497244fa88682bb965e9ce80e752a3387ca739459022b314b9700",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-packaging-relationship.md",
+      "integrity_sha256": "9089f84f6fd52bbeb18d1caf7ca2c97516848007c8c7185fff2cf89634226885",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "AP039201绑定Cursor VR039201/原eeebff全36/raw及390/391/392私人hash，原范围外FAIL保留",
+    "31原产品/原异常/16create/15mapping草稿保持；10明确/17来源上下文/4owner包装事实，仅候选且原确认false/versionnull",
+    "包装嵌套数量/剂量强度/容器容量/支采购与外盒支数区分；具体owner事实source绑定，未知ID/错源/零数/数量冲突拒绝",
+    "既有库存循环小数用精确分数标识不四舍五入，0实际库存/产品映射/API写入，原代码保持",
+    "通用提取工具18单测、实际31回比、治理strict/self/raw/需求合同/scope通过；浏览器file页面policy拒绝保留NOT_RUN，新候选另独立复核"
+  ],
+  "acceptance_criteria": [
+    "AP039201绑定Cursor VR039201/原eeebff全36/raw及390/391/392私人hash，原范围外FAIL保留",
+    "31原产品/原异常/16create/15mapping草稿保持；10明确/17来源上下文/4owner包装事实，仅候选且原确认false/versionnull",
+    "包装嵌套数量/剂量强度/容器容量/支采购与外盒支数区分；具体owner事实source绑定，未知ID/错源/零数/数量冲突拒绝",
+    "既有库存循环小数用精确分数标识不四舍五入，0实际库存/产品映射/API写入，原代码保持",
+    "通用提取工具18单测、实际31回比、治理strict/self/raw/需求合同/scope通过；浏览器file页面policy拒绝保留NOT_RUN，新候选另独立复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "4d050df5e0322e078249b67f1e941281e205d5b58ab3b6efef58a365e7046118"
+}

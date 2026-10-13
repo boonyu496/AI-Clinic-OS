@@ -1,0 +1,10 @@
+{
+  "source": "eeebff23567ab331fcd5723a4544459715438506",
+  "tree": "5d309d55cbb85f4802a7a8964d4c346632be69bb",
+  "source_raw_bindings": 36,
+  "private_raw_hashes": "PASS unchanged390/391/392",
+  "scope": "ACTUAL_ITEM_UOM_READBACK_AND_EXISTING_CONTRACT_OBSERVATION_ONLY",
+  "original_scope_failure_preserved": true,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "d8853b6f724c43f4c9ee5b6189ab3bb8ccdf888aab5f39a05112b9dc765bf053"
+}

@@ -321,3 +321,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0392 W12现有建档合同与单位依据](./governance/ACI-0392-W12-EXISTING-INTAKE-AND-UNIT-CONTRACT.md)：DRAFT / AWAITING_VALIDATION；actual15商品UOM仅本包装1:1，现有31字段/拒绝与中央单位缺口核证，0正式写入。
+
+
+- [ACI-0393动态拆零与包装来源](./governance/ACI-0393-W12-PACKAGE-OBSERVATION-DRAFTS.md)：DRAFT / AWAITING_VALIDATION；原31包装10明确/17上下文/4owner事实候选，18离线测试，3旧库存循环小数问题待软件后继；0正式建档/映射/临床启用。

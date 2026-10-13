@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0392",
+  "title": "W12现有建档合同执行与实际单位依据核对",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12 PROJECT去标识核证：AP039101按owner接受391完整37路径/实际只读快照；工程沿现有parser/建档/映射合同核实际31输入并核ERP商品单位原数据，产可供工作人员核实际产品的16建档草稿及15既有商品映射字段/单位缺口，去重并保留原材料。实际CLINIC手工GET回执独立，不把GLOBAL变成业务执行票据。",
+  "non_goals": [
+    "不重造编码/建档/映射/推荐器，不改已接受代码/schema/CI/infra/selector/AP/VR/tag",
+    "不把采购包装规格自动换算为临床tablet/capsule/mL或自签unit版本/人工唯一确认",
+    "不POST/PUT/DELETE实际ERP/目录/映射/库存；不复制实际商品/采购/金额/凭据进Git",
+    "不伪造ten_/cli_别名或把PROJECT工单当真实CLINIC权限/审计票据",
+    "不build/push/merge/deploy/临床启用；W04/W12/历史工单与真实退出保持"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0391.json",
+    ".agents/work-items/handoffs/ACI-0391.md",
+    ".agents/work-items/approvals/ACI-0391-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0391-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0391-VR-039101.json",
+    ".agents/work-items/validation-reports/ACI-0391-VR-039101.md",
+    ".agents/work-items/evidence/ACI-0391-VR-039101/*",
+    ".agents/work-items/ACI-0392.json",
+    ".agents/work-items/task-requests/ACI-0392.json",
+    ".agents/work-items/agent-outputs/ACI-0392.json",
+    ".agents/work-items/handoffs/ACI-0392.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0392/*",
+    "docs/governance/ACI-0392-W12-EXISTING-INTAKE-AND-UNIT-CONTRACT.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不重造编码/建档/映射/推荐器，不改已接受代码/schema/CI/infra/selector/AP/VR/tag",
+    "不把采购包装规格自动换算为临床tablet/capsule/mL或自签unit版本/人工唯一确认",
+    "不POST/PUT/DELETE实际ERP/目录/映射/库存；不复制实际商品/采购/金额/凭据进Git",
+    "不伪造ten_/cli_别名或把PROJECT工单当真实CLINIC权限/审计票据",
+    "不build/push/merge/deploy/临床启用；W04/W12/历史工单与真实退出保持"
+  ],
+  "acceptance_criteria": [
+    "AP039101绑定VR039101/afb6完整37与原private hash，原范围外FAIL保留",
+    "真实Item GET按既有15code回读scope/stock_uom/uoms，逐条原单位及换算证据保留，缺失不猜",
+    "实际31产品通过既有parser/create/mapping schema核证；16未找到去重不含伪造确认/代码，15复用码的单位与映射缺口可定位",
+    "私人具体核验结果与可读核对页不进Git；来源390/391及已接受代码bytes不变",
+    "严格schema/self/raw/治理/需求25合同及完整变更scope通过；392独立复核/owner门禁另走"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0392.json",
+    "integrity_sha256": "992b7c303efefd5c05eb349318a937456376ad6d8a72cbd8187b43c04f3ed671"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0392/owner-authorization.md",
+    "integrity_sha256": "922109922fa1d7061f377fe3dd15ea0040384f0d75c2ad842823cc2e905af149"
+  },
+  "integrity_sha256": "6859f36a4dd3e294f178047602e3ef897a066604b533f3bda1acb3c115b80a12",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0392.json",
+    "integrity_sha256": "7db2c979c7328a90597b31d4eb6794231c33a275b05281afbebe23f700433d9d"
+  }
+}

@@ -469,3 +469,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0391：AP039101接受afb6/VR039101完整37只读快照范围。
 - [ACI-0392](ACI-0392.md)：AWAITING_VALIDATION；实际15 UOM仅包装1:1、31现有合同核证与16建档/15映射私人核对数据；整包装为主个别拆零不作逐项确认。
+
+
+- ACI-0392：AP039201接受Cursor VR039201/eeebff完整36单位与合同核证。
+- [ACI-0393](ACI-0393.md)：AWAITING_VALIDATION；包装31候选/owner4外盒事实/18测试，动态拆零与3旧循环小数计量DRAFT设计；0业务写入。

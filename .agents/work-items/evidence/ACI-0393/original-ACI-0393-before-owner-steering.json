@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0393",
+  "title": "W12包装观察填写与既有流程草稿回读",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12沿392逐项包装/拆零信息前置：复用已核31产品私人页增量填写/导出与严格回读观察草稿，工程复用16原建档/15既有码映射数据，未填或资料不足保持缺口；原件/已接受代码不改，正式权限确认审计另走既有工作流。",
+  "non_goals": [
+    "不复制实际产品/原采购/凭据到Git、不重造31清单/商品码/registry/业务流程",
+    "不凭规格猜比例、不用整包装答复代逐项确认或设置临床unit",
+    "观察草稿不是staff权限/正式建档确认/唯一映射或单位版本，0业务写入",
+    "不改accepted业务/schema/API/迁移/CI/selector、不build/push/merge/deploy/临床启用"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0392.json",
+    ".agents/work-items/handoffs/ACI-0392.md",
+    ".agents/work-items/approvals/ACI-0392-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0392-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0392-VR-039201.*",
+    ".agents/work-items/evidence/ACI-0392-VR-039201/*",
+    ".agents/work-items/ACI-0393.json",
+    ".agents/work-items/task-requests/ACI-0393.json",
+    ".agents/work-items/agent-outputs/ACI-0393.json",
+    ".agents/work-items/handoffs/ACI-0393.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0393/*",
+    "docs/governance/ACI-0393-W12-PACKAGE-OBSERVATION-DRAFTS.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不复制实际产品/原采购/凭据到Git、不重造31清单/商品码/registry/业务流程",
+    "不凭规格猜比例、不用整包装答复代逐项确认或设置临床unit",
+    "观察草稿不是staff权限/正式建档确认/唯一映射或单位版本，0业务写入",
+    "不改accepted业务/schema/API/迁移/CI/selector、不build/push/merge/deploy/临床启用"
+  ],
+  "acceptance_criteria": [
+    "AP039201 exact VR039201/eeebff全36/raw与原private hash通过，范围外FAIL保留",
+    "复用392页与31稳定rowID，实际原身份与16/15既有技术数据不变，包装选择无默认",
+    "填写草稿可导出/重载，来源hash/未知重复ID/非法数量/越界确认负例拒绝；分开记录实物观察与正式确认",
+    "原390/391/392private与accepted业务保全；Git仅generic source/去标识hash/count/受控治理",
+    "schema/self/raw/治理/需求与scope/真实浏览器自测通过，新候选待独立审核；没有逐项人类输入不宣称建档映射完成"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0393.json",
+    "integrity_sha256": "f1e5aa42f0975cd38e8df4583ef77ed9dd4cab0e7649c4428edbee2ee1deed5d"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0393/owner-authorization.md",
+    "integrity_sha256": "d468150268758ac3c88712a177e5e159aea2f3973d7dd953869c9b7f3619622f"
+  },
+  "integrity_sha256": "c0a755e8de1f97ce1e2583ddd9e6dd86229d84fc86122f53b11ec225cda5c720"
+}

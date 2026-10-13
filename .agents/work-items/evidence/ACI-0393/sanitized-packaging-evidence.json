@@ -1,0 +1,31 @@
+{
+  "rows": 31,
+  "statuses": {
+    "SOURCE_EXPLICIT": 10,
+    "SOURCE_CONTEXT": 17,
+    "SOURCE_AND_OWNER_FACT": 4,
+    "UNRESOLVED": 0
+  },
+  "existing_stock_recurring_fraction_candidates": 3,
+  "source_sha256": "0eb74a718a140cbfbd186dc8da2b38518d1fcbb574e2119de5d99b92f5e1bbd7",
+  "uom_source_sha256": "4ea8222f507602d61867bb401290b1c55b6e990549b534007a2f22c06fbfa678",
+  "private_output_sha256": "3e51b032b3a9b7296534abfdc905238adad7789b071d98fce1a1a24d79b82699",
+  "business_writes": 0,
+  "clinical_or_release_authorized": false,
+  "actual31_identity_original_issues_technical_drafts_unchanged": true,
+  "owner_outer_facts_applied_only_to_four_source_rows": true,
+  "remaining_unapproved_packaging_candidates": 31,
+  "formal_product_confirmations": 0,
+  "unit_conversion_versions_created": 0,
+  "actual_mapping_writes": 0,
+  "original392_391_hashes_unchanged": true,
+  "private_page_sha256": "ca2b1b4fb6603774a248659331163781289a44cca21986e7ec7be2c504661713",
+  "private_facts_sha256": "286622aa9c0c49866fe5ffaf1779bbc41868f23f48d2f9b5fecfa83feb420e85",
+  "generic_tool_sha256": "0bcf1a5e5bcf7c9a51e8e52c5157bfe3cae0d8d93357d950afb322fcba2b2f83",
+  "private_ref": "secure://local/ACI-0393/final/package-evidence-private.json",
+  "page_ref": "secure://local/ACI-0393/final/package-review.html",
+  "browser_verification": "NOT_RUN_POLICY_BLOCKED_FILE_URL",
+  "test_count": 18,
+  "clinical_erp_or_release_verification_claimed": false,
+  "integrity_sha256": "e50a99ecb50732795f0476e5f8c27f4671758ddb4ea57e3575843fe6c2943df3"
+}

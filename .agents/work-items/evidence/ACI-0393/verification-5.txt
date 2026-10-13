@@ -1,0 +1,136 @@
+TAP version 13
+# warning: in the working copy of 'apps/doctor-web/src/Unregistered.tsx', LF will be replaced by CRLF the next time Git touches it
+# Subtest: registered open requirement and complete plan mappings pass
+ok 1 - registered open requirement and complete plan mappings pass
+  ---
+  duration_ms: 12.7827
+  ...
+# Subtest: unregistered changed button/API is rejected; exact registered path passes
+ok 2 - unregistered changed button/API is rejected; exact registered path passes
+  ---
+  duration_ms: 6.9101
+  ...
+# Subtest: no release target or batch is rejected by the actual schema/checker
+ok 3 - no release target or batch is rejected by the actual schema/checker
+  ---
+  duration_ms: 5.6215
+  ...
+# Subtest: fake completion without evidence cannot pass
+ok 4 - fake completion without evidence cannot pass
+  ---
+  duration_ms: 9.1031
+  ...
+# Subtest: unapproved scope exclusion cannot pass
+ok 5 - unapproved scope exclusion cannot pass
+  ---
+  duration_ms: 7.9643
+  ...
+# Subtest: accepted but not released remains open and cannot be closed
+ok 6 - accepted but not released remains open and cannot be closed
+  ---
+  duration_ms: 31.6469
+  ...
+# Subtest: tampering same named PASS bytes is rejected
+ok 7 - tampering same named PASS bytes is rejected
+  ---
+  duration_ms: 17.2658
+  ...
+# Subtest: invented self hash rejected even if raw reference was recomputed
+ok 8 - invented self hash rejected even if raw reference was recomputed
+  ---
+  duration_ms: 18.2513
+  ...
+# Subtest: self review and wrong candidate/scope/approval chain rejected
+ok 9 - self review and wrong candidate/scope/approval chain rejected
+  ---
+  duration_ms: 20.7038
+  ...
+# Subtest: nested evidence byte corruption rejected
+ok 10 - nested evidence byte corruption rejected
+  ---
+  duration_ms: 15.2709
+  ...
+# Subtest: production claims fail closed pending W02 runtime verifier
+ok 11 - production claims fail closed pending W02 runtime verifier
+  ---
+  duration_ms: 20.8506
+  ...
+# Subtest: unknown state, extra property and fake document downgrade rejected
+ok 12 - unknown state, extra property and fake document downgrade rejected
+  ---
+  duration_ms: 4.511
+  ...
+# Subtest: dependency cycle and missing mapping rejected
+ok 13 - dependency cycle and missing mapping rejected
+  ---
+  duration_ms: 7.8341
+  ...
+# Subtest: scope drop and erased requirement compared to base cannot pass
+ok 14 - scope drop and erased requirement compared to base cannot pass
+  ---
+  duration_ms: 4.6425
+  ...
+# Subtest: accepted status cannot be silently reset after acceptance
+ok 15 - accepted status cannot be silently reset after acceptance
+  ---
+  duration_ms: 13.4804
+  ...
+# Subtest: a fabricated PASS receipt with only a source document is rejected
+ok 16 - a fabricated PASS receipt with only a source document is rejected
+  ---
+  duration_ms: 9.872
+  ...
+# Subtest: implementation artifact bytes cannot drift after local testing
+ok 17 - implementation artifact bytes cannot drift after local testing
+  ---
+  duration_ms: 19.0247
+  ...
+# Subtest: path traversal and repo escape rejected without reading outside
+ok 18 - path traversal and repo escape rejected without reading outside
+  ---
+  duration_ms: 6.7024
+  ...
+# Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+ok 19 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+  ---
+  duration_ms: 4.4015
+  ...
+# Subtest: new approved requirement can be appended without editing the frozen original plan
+ok 20 - new approved requirement can be appended without editing the frozen original plan
+  ---
+  duration_ms: 15.6742
+  ...
+# Subtest: new requirement decision cannot change its approved release target
+ok 21 - new requirement decision cannot change its approved release target
+  ---
+  duration_ms: 10.5145
+  ...
+# Subtest: real git CLI refuses an unregistered new button commit
+ok 22 - real git CLI refuses an unregistered new button commit
+  ---
+  duration_ms: 1042.1825
+  ...
+# Subtest: actual CLI with git base refuses all four contract-negative classes
+ok 23 - actual CLI with git base refuses all four contract-negative classes
+  ---
+  duration_ms: 2100.7978
+  ...
+# Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+ok 24 - CI and root verification invoke the same gate, with full checkout and explicit base
+  ---
+  duration_ms: 3.1244
+  ...
+# Subtest: CLI fails closed for missing or invalid diff source
+ok 25 - CLI fails closed for missing or invalid diff source
+  ---
+  duration_ms: 229.0853
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3750.7208

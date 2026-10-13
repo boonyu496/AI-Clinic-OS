@@ -1,0 +1,486 @@
+REQUEST_FULFILLMENT=FAIL
+ledger: unknown property integrity_sha256
+TAP version 13
+# warning: in the working copy of 'apps/doctor-web/src/Unregistered.tsx', LF will be replaced by CRLF the next time Git touches it
+# Subtest: registered open requirement and complete plan mappings pass
+not ok 1 - registered open requirement and complete plan mappings pass
+  ---
+  duration_ms: 11.6344
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:128:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'ledger: unknown property integrity_sha256'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'ledger: unknown property integrity_sha256'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:130:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.start (node:internal/test_runner/test:877:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: unregistered changed button/API is rejected; exact registered path passes
+ok 2 - unregistered changed button/API is rejected; exact registered path passes
+  ---
+  duration_ms: 8.0163
+  ...
+# Subtest: no release target or batch is rejected by the actual schema/checker
+ok 3 - no release target or batch is rejected by the actual schema/checker
+  ---
+  duration_ms: 5.7141
+  ...
+# Subtest: fake completion without evidence cannot pass
+not ok 4 - fake completion without evidence cannot pass
+  ---
+  duration_ms: 5.0553
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:153:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /evidence|validation|acceptance|CLOSED/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:157:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: unapproved scope exclusion cannot pass
+not ok 5 - unapproved scope exclusion cannot pass
+  ---
+  duration_ms: 6.5267
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:159:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /scope/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:162:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: accepted but not released remains open and cannot be closed
+not ok 6 - accepted but not released remains open and cannot be closed
+  ---
+  duration_ms: 10.0547
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:164:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'ledger: unknown property integrity_sha256'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'ledger: unknown property integrity_sha256'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:170:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: tampering same named PASS bytes is rejected
+not ok 7 - tampering same named PASS bytes is rejected
+  ---
+  duration_ms: 10.0887
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:174:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /hash/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:178:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: invented self hash rejected even if raw reference was recomputed
+not ok 8 - invented self hash rejected even if raw reference was recomputed
+  ---
+  duration_ms: 9.7964
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:180:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /self.hash/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:185:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: self review and wrong candidate/scope/approval chain rejected
+not ok 9 - self review and wrong candidate/scope/approval chain rejected
+  ---
+  duration_ms: 10.2823
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:187:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /separation|candidate|scope|chain/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:196:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: nested evidence byte corruption rejected
+not ok 10 - nested evidence byte corruption rejected
+  ---
+  duration_ms: 10.9656
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:198:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /hash/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:202:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: production claims fail closed pending W02 runtime verifier
+not ok 11 - production claims fail closed pending W02 runtime verifier
+  ---
+  duration_ms: 9.467
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:204:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /W02/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:209:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: unknown state, extra property and fake document downgrade rejected
+ok 12 - unknown state, extra property and fake document downgrade rejected
+  ---
+  duration_ms: 5.5155
+  ...
+# Subtest: dependency cycle and missing mapping rejected
+not ok 13 - dependency cycle and missing mapping rejected
+  ---
+  duration_ms: 5.5677
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:218:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /cycle|scope|finding/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:223:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: scope drop and erased requirement compared to base cannot pass
+ok 14 - scope drop and erased requirement compared to base cannot pass
+  ---
+  duration_ms: 5.046
+  ...
+# Subtest: accepted status cannot be silently reset after acceptance
+not ok 15 - accepted status cannot be silently reset after acceptance
+  ---
+  duration_ms: 10.2136
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:234:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /accepted status/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:239:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: a fabricated PASS receipt with only a source document is rejected
+not ok 16 - a fabricated PASS receipt with only a source document is rejected
+  ---
+  duration_ms: 6.1795
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:244:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /implementation evidence/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:251:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: implementation artifact bytes cannot drift after local testing
+not ok 17 - implementation artifact bytes cannot drift after local testing
+  ---
+  duration_ms: 9.6604
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:253:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /implementation artifacts.*hash/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:257:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: path traversal and repo escape rejected without reading outside
+not ok 18 - path traversal and repo escape rejected without reading outside
+  ---
+  duration_ms: 4.8017
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:259:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /path|escape/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:262:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+ok 19 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+  ---
+  duration_ms: 6.4734
+  ...
+# Subtest: new approved requirement can be appended without editing the frozen original plan
+not ok 20 - new approved requirement can be appended without editing the frozen original plan
+  ---
+  duration_ms: 5.1105
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:275:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /new task scope/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:288:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: new requirement decision cannot change its approved release target
+not ok 21 - new requirement decision cannot change its approved release target
+  ---
+  duration_ms: 6.0562
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:304:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /release target/. Input:
+    
+    'ledger: unknown property integrity_sha256'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ledger: unknown property integrity_sha256'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:320:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: real git CLI refuses an unregistered new button commit
+ok 22 - real git CLI refuses an unregistered new button commit
+  ---
+  duration_ms: 1176.9339
+  ...
+# Subtest: actual CLI with git base refuses all four contract-negative classes
+not ok 23 - actual CLI with git base refuses all four contract-negative classes
+  ---
+  duration_ms: 1044.3758
+  location: 'C:\\Temp\\c393\\.agents\\scripts\\request-fulfillment.test.mjs:352:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Temp/c393/.agents/scripts/request-fulfillment.test.mjs:377:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+ok 24 - CI and root verification invoke the same gate, with full checkout and explicit base
+  ---
+  duration_ms: 7.4254
+  ...
+# Subtest: CLI fails closed for missing or invalid diff source
+ok 25 - CLI fails closed for missing or invalid diff source
+  ---
+  duration_ms: 159.922
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 8
+# fail 17
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2646.4009
