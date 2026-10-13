@@ -31,5 +31,8 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0305-owner-correction-ACI0387.json",
     "integrity_sha256": "70f10764f548f13cbf41c3509e1ae43b412c124a1828be69770709f96b72d033"
   },
-  "activation_acceptance_ref": null
+  "activation_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0388-owner-final-acceptance.json",
+    "integrity_sha256": "77f4568fe21010f20c0523783d814a707e57f74e9f39d28aca9bcecb3cd821f6"
+  }
 }

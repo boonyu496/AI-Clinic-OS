@@ -1,0 +1,118 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0389",
+  "correlation_id": "12648234-a72b-4091-8963-6fcc7e2b896a",
+  "causation_id": "e3274c9e-94a7-497b-977d-8d82b25c46fa",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0389/owner-authorization.md",
+        "integrity_sha256": "92e13922493fdf43c9361618a23c6947da1b96e20e08b7bb7c17093f3b6c13dc",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "8d73c17f2845fc1046d7fb0f7984634ffd2930571441a021f4c428c9bc6c35d6"
+    }
+  },
+  "message_id": "b686379a-ca59-4f96-ab17-cb5df357e949",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0389/owner-authorization.md",
+      "integrity_sha256": "92e13922493fdf43c9361618a23c6947da1b96e20e08b7bb7c17093f3b6c13dc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0389-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0389-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24：签收388全51最终兼容软件及本地selector范围；只补真实AP038801引用，实际本地acceptedScope/source-only门禁验证；937业务/184custody/接受控制全字节保全，不重做既有实现。",
+  "non_goals": [
+    "不改代码/CI/infra/schema/业务/API/迁移/依赖、接受版本或旧AP/VR/hash/FAIL/tag",
+    "不重复registry/V1准备/0305责任取证/旧功能和旧全量CI",
+    "不build/push/merge/deploy/实际Release或临床启用，不关闭45旧记录或V1真实门禁"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".agents/work-items/ACI-0388.json",
+    ".agents/work-items/handoffs/ACI-0388.md",
+    ".agents/work-items/approvals/ACI-0388-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0388-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0388-VR-038801.json",
+    ".agents/work-items/validation-reports/ACI-0388-VR-038801.md",
+    ".agents/work-items/evidence/ACI-0388-VR-038801/*",
+    ".agents/work-items/ACI-0389.json",
+    ".agents/work-items/task-requests/ACI-0389.json",
+    ".agents/work-items/agent-outputs/ACI-0389.json",
+    ".agents/work-items/handoffs/ACI-0389.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0389/*",
+    "docs/governance/ACI-0389-FORMAL-SCOPE-METADATA-ACTIVATION.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改代码/CI/infra/schema/业务/API/迁移/依赖、接受版本或旧AP/VR/hash/FAIL/tag",
+    "不重复registry/V1准备/0305责任取证/旧功能和旧全量CI",
+    "不build/push/merge/deploy/实际Release或临床启用，不关闭45旧记录或V1真实门禁"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0389/owner-authorization.md",
+      "integrity_sha256": "92e13922493fdf43c9361618a23c6947da1b96e20e08b7bb7c17093f3b6c13dc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "VR038801/source d6a2/51绑定、AP038801专用scope/本地授权和原FAIL保留",
+    "selector仅activation_acceptance_ref变动，937业务/184custody/接受控制路径与字节相等",
+    "真实committed-source acceptedScope和check-release-gate本地PASS；formal preflight持续拒绝实际Release",
+    "schema/self/raw、工单/交接/需求范围通过，389新metadata待不同AI独立复核"
+  ],
+  "acceptance_criteria": [
+    "VR038801/source d6a2/51绑定、AP038801专用scope/本地授权和原FAIL保留",
+    "selector仅activation_acceptance_ref变动，937业务/184custody/接受控制路径与字节相等",
+    "真实committed-source acceptedScope和check-release-gate本地PASS；formal preflight持续拒绝实际Release",
+    "schema/self/raw、工单/交接/需求范围通过，389新metadata待不同AI独立复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "792e191445192cf1c3b383f29fceafe3a2e9687af9237b4a7e6e2c3f6b05c05c"
+}

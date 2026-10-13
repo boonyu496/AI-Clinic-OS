@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0389",
+  "title": "已接受正式scope本地metadata激活与实际门禁",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24：签收388全51最终兼容软件及本地selector范围；只补真实AP038801引用，实际本地acceptedScope/source-only门禁验证；937业务/184custody/接受控制全字节保全，不重做既有实现。",
+  "non_goals": [
+    "不改代码/CI/infra/schema/业务/API/迁移/依赖、接受版本或旧AP/VR/hash/FAIL/tag",
+    "不重复registry/V1准备/0305责任取证/旧功能和旧全量CI",
+    "不build/push/merge/deploy/实际Release或临床启用，不关闭45旧记录或V1真实门禁"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".agents/work-items/ACI-0388.json",
+    ".agents/work-items/handoffs/ACI-0388.md",
+    ".agents/work-items/approvals/ACI-0388-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0388-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0388-VR-038801.json",
+    ".agents/work-items/validation-reports/ACI-0388-VR-038801.md",
+    ".agents/work-items/evidence/ACI-0388-VR-038801/*",
+    ".agents/work-items/ACI-0389.json",
+    ".agents/work-items/task-requests/ACI-0389.json",
+    ".agents/work-items/agent-outputs/ACI-0389.json",
+    ".agents/work-items/handoffs/ACI-0389.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0389/*",
+    "docs/governance/ACI-0389-FORMAL-SCOPE-METADATA-ACTIVATION.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改代码/CI/infra/schema/业务/API/迁移/依赖、接受版本或旧AP/VR/hash/FAIL/tag",
+    "不重复registry/V1准备/0305责任取证/旧功能和旧全量CI",
+    "不build/push/merge/deploy/实际Release或临床启用，不关闭45旧记录或V1真实门禁"
+  ],
+  "acceptance_criteria": [
+    "VR038801/source d6a2/51绑定、AP038801专用scope/本地授权和原FAIL保留",
+    "selector仅activation_acceptance_ref变动，937业务/184custody/接受控制路径与字节相等",
+    "真实committed-source acceptedScope和check-release-gate本地PASS；formal preflight持续拒绝实际Release",
+    "schema/self/raw、工单/交接/需求范围通过，389新metadata待不同AI独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0389.json",
+    "integrity_sha256": "18a8a5f9a3d618d12477d75e9b227622f3774c08187fcf6f8749fc47605ec758"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0389/owner-authorization.md",
+    "integrity_sha256": "92e13922493fdf43c9361618a23c6947da1b96e20e08b7bb7c17093f3b6c13dc"
+  },
+  "integrity_sha256": "2a459b498bbfa85eda29fb7d95494840f45a4d3c706f3b7927735e56435c0f6d"
+}

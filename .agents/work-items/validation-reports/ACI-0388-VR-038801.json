@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-038801",
+  "work_item_id": "ACI-0388",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d6a2adc7a088684889864f96155a11cc744a85bb",
+  "commands": [
+    "detached checkout of final source d6a2adc7 parent f7111f76 review_base 5e5b5941 tree fac935e2; evidence HEAD 62c7f8be was not the review source",
+    "independent binding of cumulative 51 paths, AP-038701, selector null, and 8 control increments",
+    "node --test .agents/scripts/formal-scope-compatibility.test.mjs",
+    "node --test .agents/scripts/formal-release-entry.test.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs .agents/scripts/accepted-scope-successor.test.mjs .agents/scripts/scope-freeze-binding.test.mjs .agents/scripts/historical-acceptance-correction.test.mjs .agents/scripts/request-fulfillment.test.mjs",
+    "Linux root Node v24.20.0 --test .agents/scripts/source-acceptance-custody.test.mjs",
+    "node .agents/scripts/accepted-scope-successor-check.mjs",
+    "node .agents/scripts/formal-release-entry.mjs --validate-contract",
+    "node .agents/scripts/formal-release-entry.mjs --preflight",
+    "node .agents/scripts/check-release-gate.mjs"
+  ],
+  "results": [
+    {
+      "command": "Final source d6a2adc7 review_base 5e5b5941 tree fac935e2: cumulative 51 bindings match; AP-038701 binds 806f077a, VR-038701, and 54 paths while retaining the original FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0388-VR-038801/conclusion.md",
+        "integrity_sha256": "923edd83ec1f35b0763e6f2444b356160cf732fb7e7882afdca8e5635ad49be5"
+      }
+    },
+    {
+      "command": "v3 compatibility reuses 937 business paths, 184 custody files, 50 witnesses, and 66 required items; v1 and v2 checks remain and the 8 new control paths stay inside the work item",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0388-VR-038801/conclusion.md",
+        "integrity_sha256": "923edd83ec1f35b0763e6f2444b356160cf732fb7e7882afdca8e5635ad49be5"
+      }
+    },
+    {
+      "command": "17 compatibility, 28 entry, 132 original gate, and 39 Linux POSIX tests pass; synthetic activation stays in a temporary clone",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0388-VR-038801/conclusion.md",
+        "integrity_sha256": "923edd83ec1f35b0763e6f2444b356160cf732fb7e7882afdca8e5635ad49be5"
+      }
+    },
+    {
+      "command": "Source-only preflight passes with activation as a separate gate; null activation makes formal entry and release gate exit 1 with release_authorized false",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0388-VR-038801/conclusion.md",
+        "integrity_sha256": "923edd83ec1f35b0763e6f2444b356160cf732fb7e7882afdca8e5635ad49be5"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0388-VR-038801/conclusion.md",
+        "integrity_sha256": "923edd83ec1f35b0763e6f2444b356160cf732fb7e7882afdca8e5635ad49be5"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate d6a2adc7a088684889864f96155a11cc744a85bb parent f7111f76dc9176cb8008ecdbab4262c3e1009686 review_base 5e5b594153af30a9d1e5b20501b65ff22742401b tree fac935e2cdcfe86682252d325b2e517f6802ae97",
+    "Evidence commit 62c7f8be1f0983e5e7583819703ed0b863225db3 is not the reviewed source and f7111f76 is an unaccepted preview",
+    "Limited prior acceptance AP-038701 of 806f077a9d028ab6f7a8802a01e47184a361341c and VR-038701",
+    "Current selector schema 3.0.0 with activation_acceptance_ref null and no AP-0388"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0388 and local selector activation were not granted and were not signed by this review",
+    "Actual Release signature and clinical gates remain closed",
+    "Remote CI was not triggered; Windows Node v22.14.0 and Linux Node v24.20.0 both ran the applicable local contracts",
+    "The 45 non-accepted historical records and V1 real exits were not re-reviewed",
+    "No patient, provider, cloud, build, merge, or deployment action was executed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0388-VR-038801/conclusion.md",
+      "integrity_sha256": "923edd83ec1f35b0763e6f2444b356160cf732fb7e7882afdca8e5635ad49be5"
+    }
+  ],
+  "integrity_sha256": "10c5a993e0d0abddf75c22a137e29f55dcdb9feef9ca68c0defc410d7eda9eb0"
+}
