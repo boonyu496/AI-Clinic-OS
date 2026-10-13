@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0387",
+  "title": "历史0305两层主体另纸校正与发布前置接线",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24：把已独立确认的0305两层责任另纸校正绑定原件/exact source与owner具体决定，并接真实formal entry前置；缺签名/篡改/临床扩权拒绝，新入口自身未经接受仍不发布。",
+  "non_goals": [
+    "不重做责任取证/原代码测试/registry准备，不修改旧AP/VR/hash/FAIL/tag",
+    "不单方签0305具体校正；386签收不能代替，不把old NOT_RUN当集成PASS",
+    "不改业务/selector/registry/旧guard，不自终验/激活/合并/部署/临床启用"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/historical-acceptance-correction.mjs",
+    ".agents/scripts/historical-acceptance-correction.test.mjs",
+    ".agents/scripts/formal-release-entry.mjs",
+    ".agents/scripts/formal-release-entry.test.mjs",
+    ".agents/work-items/ACI-0387.json",
+    ".agents/work-items/task-requests/ACI-0387.json",
+    ".agents/work-items/agent-outputs/ACI-0387.json",
+    ".agents/work-items/handoffs/ACI-0387.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0387/*",
+    ".agents/work-items/approvals/ACI-0305-owner-correction-ACI0387.json",
+    ".agents/work-items/ACI-0386.json",
+    ".agents/work-items/handoffs/ACI-0386.md",
+    ".agents/work-items/approvals/ACI-0386-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0386-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0386-VR-038601.json",
+    ".agents/work-items/validation-reports/ACI-0386-VR-038601.md",
+    ".agents/work-items/evidence/ACI-0386-VR-038601/*",
+    "docs/governance/ACI-0387-HISTORICAL-CORRECTION-ENTRY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".github/workflows/immutable-release.yml"
+  ],
+  "forbidden_actions": [
+    "不重做责任取证/原代码测试/registry准备，不修改旧AP/VR/hash/FAIL/tag",
+    "不单方签0305具体校正；386签收不能代替，不把old NOT_RUN当集成PASS",
+    "不改业务/selector/registry/旧guard，不自终验/激活/合并/部署/临床启用"
+  ],
+  "acceptance_criteria": [
+    "AP038601/VR038601/b513源48字节正确，原FAIL保全",
+    "0305具体校正仅在实际owner句子/独立分层/原raw/canonical/原Gitframe相符时认可；草案缺签不通过",
+    "真实入口消费附加校正；缺项或未知/改写/扩权拒绝，387自身与selector/actualRelease/临床继续门禁",
+    "真实原件与比例负例、schema/self/raw/治理/范围/交接通过，新source待非实施者独立"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0387.json",
+    "integrity_sha256": "d3be267cdd38bc2626f921ce328a81b8a7fbde11c3b2d55fceceebfdec3bcd5a"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0387/owner-authorization.md",
+    "integrity_sha256": "7cd4d63b13cdd5b27cdef5a84d765cbf4321718ccfe6ef6787b30319b8178b1f"
+  },
+  "integrity_sha256": "2bc0b3455a482e0438dc2d1b15c8180f243276205c6ba2f8026fb7ce088788bc",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0387.json",
+    "integrity_sha256": "d35e0ac3ae133aa17842b0cc8ee766d3f872761edab2a551c8ab384e9655a957"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "work_item_id": "ACI-0387",
+  "source": "806f077a9d028ab6f7a8802a01e47184a361341c",
+  "parent": "ddfb8b19e3a4d85cb85859a238d91294163cb1c9",
+  "tree": "cc7e1ced3f37ed7b78efbcd2d0ba8742889cfe06",
+  "source_raw_bindings": 54,
+  "schema_self_raw": "PASS",
+  "scoped_out_failure_count": 1,
+  "scope": "HISTORICAL_CORRECTION_ENTRY_WIRING_ONLY",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "15b8df49b71eb6270e5642f8e44f0026fb4f3bfb57ff34d193e6cc645683a6a2"
+}

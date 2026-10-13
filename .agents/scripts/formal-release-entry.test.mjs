@@ -24,22 +24,31 @@ test("actual accepted registry reaches entry with every missing prerequisite exp
   const proof = validateReleaseEntry(root, original);
   assert.equal(proof.registry_acceptance, "AP-038301");
   assert.equal(proof.release_authorized, false);
-  for (const blocker of historicalCorrectionPreflight(root).blockers)
-    assert.ok(proof.blockers.includes(blocker));
-  assert.ok(
-    !proof.blockers.includes(
-      "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
-    ),
+  const selector = JSON.parse(
+    fs.readFileSync(".agents/work-items/evidence/accepted-scope-active.json"),
   );
-  assert.equal(
-    proof.blockers.length,
-    historicalCorrectionPreflight(root).blockers.length + 1,
-  );
-  assert.ok(
-    proof.blockers.includes(
-      "FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR",
-    ),
-  );
+  if (selector.schema_version === "3.0.0") {
+    assert.deepEqual(proof.blockers, [
+      "FORMAL_SCOPE_AWAITING_ACTIVATION_ACCEPTANCE",
+    ]);
+  } else {
+    for (const blocker of historicalCorrectionPreflight(root).blockers)
+      assert.ok(proof.blockers.includes(blocker));
+    assert.ok(
+      !proof.blockers.includes(
+        "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
+      ),
+    );
+    assert.equal(
+      proof.blockers.length,
+      historicalCorrectionPreflight(root).blockers.length + 1,
+    );
+    assert.ok(
+      proof.blockers.includes(
+        "FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR",
+      ),
+    );
+  }
 });
 test("entry cannot change registry identity while retaining its AP", () =>
   rejects((v) => {
@@ -243,7 +252,7 @@ function isolatedApprovals(run) {
       entryPath,
       ".agents/schemas/formal-scope-registry.schema.json",
       ".agents/work-items/evidence/accepted-scope-active.json",
-      ...["0382", "0383", "0384"].flatMap((id) => [
+      ...["0382", "0383", "0384", "0385", "0386", "0387"].flatMap((id) => [
         ".agents/work-items/approvals/ACI-" +
           id +
           "-owner-final-acceptance.json",
@@ -259,6 +268,7 @@ function isolatedApprovals(run) {
       ".agents/work-items/evidence/ACI-0382/registry-preparation.json",
       ".agents/work-items/approvals/ACI-0305-owner-correction-ACI0387.json",
       ".agents/work-items/evidence/ACI-0387/owner-correction-authorization.json",
+      ".agents/work-items/ACI-0388.json",
     ]) {
       // These owner-specific originals are absent until a real separate decision.
       if (
@@ -326,10 +336,24 @@ test("missing actual own receipt restores missing-acceptance blocker", () =>
         "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
       ),
     );
-    assert.equal(
-      proof.blockers.length,
-      historicalCorrectionPreflight(sandbox).blockers.length + 2,
+    const selector = JSON.parse(
+      fs.readFileSync(
+        path.join(
+          sandbox,
+          ".agents/work-items/evidence/accepted-scope-active.json",
+        ),
+      ),
     );
+    if (selector.schema_version === "3.0.0") {
+      assert.deepEqual(proof.blockers, [
+        "ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED",
+        "FORMAL_SCOPE_AWAITING_ACTIVATION_ACCEPTANCE",
+      ]);
+    } else
+      assert.equal(
+        proof.blockers.length,
+        historicalCorrectionPreflight(sandbox).blockers.length + 2,
+      );
     assert.equal(proof.release_authorized, false);
   }));
 test("actual own AP hash tampering is rejected", () =>

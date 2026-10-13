@@ -3,6 +3,10 @@ import path from "node:path";
 import { canonicalHash } from "./request-fulfillment.mjs";
 import { controlSuccessorScope } from "./control-scope-successor.mjs";
 import { checkScopeFreeze, scopePinEntries } from "./scope-freeze-binding.mjs";
+import {
+  formalSelectorKeys,
+  activeFormalSelectorScope,
+} from "./formal-scope-compatibility.mjs";
 
 export const selectorPath =
   ".agents/work-items/evidence/accepted-scope-active.json";
@@ -118,6 +122,10 @@ export function scopeSelector(root, source, h) {
     return null;
   }
   const selector = JSON.parse(tracked(root, source, selectorPath, h));
+  if (selector.schema_version === "3.0.0") {
+    keys(selector, formalSelectorKeys, h);
+    return selector;
+  }
   if (selector.schema_version === "2.0.0") {
     keys(selector, selector2Keys, h);
     return selector;
@@ -457,6 +465,8 @@ export function validateSuccessorScope(root, source, registryRef, h) {
 }
 
 export function activeSuccessorScope(root, source, selector, h) {
+  if (selector.schema_version === "3.0.0")
+    return activeFormalSelectorScope(root, source, selector);
   if (selector.schema_version === "2.0.0")
     return controlSuccessorScope(root, source, selector, h, {
       validateSuccessorScope,

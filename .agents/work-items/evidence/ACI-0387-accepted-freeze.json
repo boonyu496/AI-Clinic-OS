@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0387",
+  "acceptance_id": "AP-038701",
+  "candidate_sha": "806f077a9d028ab6f7a8802a01e47184a361341c",
+  "parent_sha": "ddfb8b19e3a4d85cb85859a238d91294163cb1c9",
+  "review_base_sha": "ddfb8b19e3a4d85cb85859a238d91294163cb1c9",
+  "tree_sha": "cc7e1ced3f37ed7b78efbcd2d0ba8742889cfe06",
+  "tag": "freeze/aci-0387-historical-entry-accepted-20261013",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0387-owner-final-acceptance.json",
+    "integrity_sha256": "f5887e4d3c3fe15a521fa3b6448433ff8c8ed3df380b94fec9024b84eb286725"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0387/candidate.json",
+    "integrity_sha256": "fc0f56e6dc74ce1563e416f7437b833b0ee40c445c94e4760c69601c6d112d17"
+  },
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "f2c25028590b9ce78981a4afae96627651186f706d6924b46cf40f256168c265"
+}

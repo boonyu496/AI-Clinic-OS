@@ -1,0 +1,43 @@
+{
+  "observed_at": "2026-10-13T15:34:10.692911+08:00",
+  "source_parent": "5e5b594153af30a9d1e5b20501b65ff22742401b",
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/scripts/formal-scope-compatibility.mjs",
+    ".agents/scripts/formal-scope-compatibility.test.mjs",
+    ".agents/scripts/accepted-scope-successor.mjs",
+    ".agents/scripts/release-gate.mjs",
+    ".agents/scripts/accepted-scope-successor-check.mjs",
+    ".agents/scripts/formal-release-entry.mjs",
+    ".agents/scripts/formal-release-entry.test.mjs",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".github/workflows/immutable-release.yml",
+    ".agents/work-items/ACI-0388.json",
+    ".agents/work-items/task-requests/ACI-0388.json",
+    ".agents/work-items/agent-outputs/ACI-0388.json",
+    ".agents/work-items/handoffs/ACI-0388.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0388/*",
+    ".agents/work-items/ACI-0387.json",
+    ".agents/work-items/handoffs/ACI-0387.md",
+    ".agents/work-items/approvals/ACI-0387-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0387-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0387-VR-038701.json",
+    ".agents/work-items/validation-reports/ACI-0387-VR-038701.md",
+    ".agents/work-items/evidence/ACI-0387-VR-038701/*",
+    "docs/governance/ACI-0388-FORMAL-SCOPE-COMPATIBILITY.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "criteria": [
+    "AP038701/VR038701/806f源54绑定正确，旧失败原件保留",
+    "v3候选复用原正式registry及实际383-387accepted code byte增量，937实际source与全mandatory版本不遗漏",
+    "缺自身独立/owner激活、控制字节漂移/未知路径/AP错scope或源/旧hash假校正须拒绝；旧v1/v2行为测试保留",
+    "真实caller/CLI/CI接线与相称正负例、schema/self/raw/治理/范围通过，新candidate待独立"
+  ],
+  "correlation_id": "7d7b373f-e796-43a6-abb0-a22a217a3691",
+  "causation_id": "7f27c5b2-50f0-4a8c-8efe-e034c87d8483",
+  "integrity_sha256": "5a5059abd9b6fd7e5c247dc27b6c265b3c84f945dd7919e7b4e68d72639fa615"
+}

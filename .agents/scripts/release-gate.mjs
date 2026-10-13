@@ -9,6 +9,7 @@ import {
   activeSuccessorScope,
   validateSuccessorScope,
 } from "./accepted-scope-successor.mjs";
+import { validateFormalSelectorCandidate } from "./formal-scope-compatibility.mjs";
 
 export const sha256 = (bytes) =>
   createHash("sha256").update(bytes).digest("hex");
@@ -270,6 +271,8 @@ export function successorScopePreflight(root, candidate) {
   };
   const selector = scopeSelector(root, candidate, h);
   requireGate(selector, "SCOPE_SELECTOR_REQUIRED");
+  if (selector.schema_version === "3.0.0")
+    return validateFormalSelectorCandidate(root, candidate, selector);
   return validateSuccessorScope(root, candidate, selector.registry_ref, h);
 }
 export function hashFiles(root) {

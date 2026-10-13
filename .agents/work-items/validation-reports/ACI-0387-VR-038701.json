@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-038701",
+  "work_item_id": "ACI-0387",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "806f077a9d028ab6f7a8802a01e47184a361341c",
+  "commands": [
+    "detached checkout of source 806f077a parent ddfb8b19 tree cc7e1ced; evidence HEAD 5e5b5941 was not the review source",
+    "independent binding of AP-038601, correction receipt, authorization, two Git frames, and original AP/VR bytes",
+    "node --test .agents/scripts/historical-acceptance-correction.test.mjs",
+    "node --test .agents/scripts/formal-release-entry.test.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/formal-release-entry.mjs --validate-contract",
+    "node .agents/scripts/formal-release-entry.mjs --preflight",
+    "node .agents/scripts/accepted-scope-successor-check.mjs"
+  ],
+  "results": [
+    {
+      "command": "Source 806f077a parent ddfb8b19 tree cc7e1ced: 54 bindings match; AP-038601 binds b5131cd3, VR-038601, and 48 paths without closing the 45 records or V1 exits",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0387-VR-038701/conclusion.md",
+        "integrity_sha256": "ed656faec5915879a098f95d08773788ba9a28a708b83f8be7c80179fa97c3db"
+      }
+    },
+    {
+      "command": "Append receipt binds the owner sentence, UTC timestamp, facts hash, two reconciliations, VR-038601 canonical and raw, and original AP/VR bytes; the single field, FAIL, and NOT_RUN stay unchanged",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0387-VR-038701/conclusion.md",
+        "integrity_sha256": "ed656faec5915879a098f95d08773788ba9a28a708b83f8be7c80179fa97c3db"
+      }
+    },
+    {
+      "command": "17 correction contracts, 28 entry tests, and 25 requirement contracts pass; synthetic owner stays in memory or a temp directory and expanded authority is rejected",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0387-VR-038701/conclusion.md",
+        "integrity_sha256": "ed656faec5915879a098f95d08773788ba9a28a708b83f8be7c80179fa97c3db"
+      }
+    },
+    {
+      "command": "Real formal entry consumes the append receipt and preflight exits 1 with successor acceptance and selector blockers; release_authorized stays false and the old guard remains SCOPE_UNKNOWN",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0387-VR-038701/conclusion.md",
+        "integrity_sha256": "ed656faec5915879a098f95d08773788ba9a28a708b83f8be7c80179fa97c3db"
+      }
+    },
+    {
+      "command": "ACI-0387 own acceptance, active selector, actual Release, and clinical gates remain closed; this correction is not a production signature or release approval",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0387-VR-038701/conclusion.md",
+        "integrity_sha256": "ed656faec5915879a098f95d08773788ba9a28a708b83f8be7c80179fa97c3db"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 806f077a9d028ab6f7a8802a01e47184a361341c parent ddfb8b19e3a4d85cb85859a238d91294163cb1c9 tree cc7e1ced3f37ed7b78efbcd2d0ba8742889cfe06",
+    "Evidence commit 5e5b594153af30a9d1e5b20501b65ff22742401b is not the reviewed source",
+    "Limited prior acceptance AP-038601 of b5131cd386eca0730c872c4f009caa9b84bc92d9 and VR-038601",
+    "Append receipt AP-030501-CORRECTION-ACI0387 facts hash 7dd768f7c85a81721d0fad940a5590a6db3d122e31992c0f05fe76fc672333ce signed 2026-10-13T06:42:57.929493Z"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0387 itself was not granted and was not signed by this review",
+    "Active selector wiring, control-chain compatibility, and actual Release were not performed",
+    "Clinical gates, the 45 non-accepted records, and V1 real exits remain open",
+    "Remote CI was not triggered; the local workflow commands for the new contract and existing preflight were executed",
+    "No patient, provider, cloud, or deployment action was executed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0387-VR-038701/conclusion.md",
+      "integrity_sha256": "ed656faec5915879a098f95d08773788ba9a28a708b83f8be7c80179fa97c3db"
+    }
+  ],
+  "integrity_sha256": "60ffecf6606e94bf255310c987a12bb92526d2c0c25a1669990a69db6105cdc7"
+}

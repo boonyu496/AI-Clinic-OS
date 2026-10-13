@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0387",
   "title": "历史0305两层主体另纸校正与发布前置接线",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,12 +64,16 @@
     "integrity_sha256": "d3be267cdd38bc2626f921ce328a81b8a7fbde11c3b2d55fceceebfdec3bcd5a"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0387/owner-authorization.md",
-    "integrity_sha256": "7cd4d63b13cdd5b27cdef5a84d765cbf4321718ccfe6ef6787b30319b8178b1f"
+    "uri": "repo://.agents/work-items/approvals/ACI-0387-owner-final-acceptance.json",
+    "integrity_sha256": "f5887e4d3c3fe15a521fa3b6448433ff8c8ed3df380b94fec9024b84eb286725"
   },
-  "integrity_sha256": "2bc0b3455a482e0438dc2d1b15c8180f243276205c6ba2f8026fb7ce088788bc",
+  "integrity_sha256": "25013cab928e1f728c6955cbad22325392ec5066a504c6e48069c73f989b05cf",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0387.json",
     "integrity_sha256": "d35e0ac3ae133aa17842b0cc8ee766d3f872761edab2a551c8ab384e9655a957"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0387-VR-038701.json",
+    "integrity_sha256": "e8d0224c775980b40033761b859ba133876ac86e95ac24885953140eeefe2597"
   }
 }

@@ -30,6 +30,8 @@ jobs:
         run: node --test .agents/scripts/formal-release-entry.test.mjs
       - name: Test explicit historical correction receipt contracts
         run: node --test .agents/scripts/historical-acceptance-correction.test.mjs
+      - name: Test formal selector compatibility without activation
+        run: node --test .agents/scripts/formal-scope-compatibility.test.mjs
       - name: Check accepted formal registry prerequisites without activation
         run: node .agents/scripts/formal-release-entry.mjs --preflight
       - name: Validate versioned successor source evidence without activation

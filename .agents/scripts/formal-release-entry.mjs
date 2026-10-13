@@ -5,6 +5,10 @@ import { canonicalHash } from "./request-fulfillment.mjs";
 import { git, readRef, sha256, requireGate } from "./release-gate.mjs";
 import { validateFormalRegistry } from "./formal-scope-registry.mjs";
 import { historicalCorrectionPreflight } from "./historical-acceptance-correction.mjs";
+import {
+  validateFormalSelectorCandidate,
+  activeFormalSelectorScope,
+} from "./formal-scope-compatibility.mjs";
 
 export const entryPath =
   ".agents/work-items/evidence/ACI-0384/release-entry.json";
@@ -278,7 +282,26 @@ export function validateReleaseEntry(root, entry) {
       path.join(root, ".agents/work-items/evidence/accepted-scope-active.json"),
     ),
   );
-  if (!same(active.registry_ref, entry.formal_registry_ref))
+  if (active.schema_version === "3.0.0") {
+    const source = git(root, "rev-parse", "HEAD").toString().trim();
+    const proof = validateFormalSelectorCandidate(root, source, active);
+    requireGate(
+      same(active.registry_ref, entry.formal_registry_ref),
+      "FORMAL_ENTRY_COMPAT_REGISTRY_BINDING",
+    );
+    // AP038701 satisfies only the previously missing 0387 code acceptance.
+    requireGate(
+      proof.control_chain.at(-1).work_item_id === "ACI-0387",
+      "FORMAL_ENTRY_PRIOR_CONTROLLER_ACCEPTANCE",
+    );
+    const at = blockers.indexOf(
+      "HISTORICAL_CORRECTION_ENTRY_SUCCESSOR_ACCEPTANCE_REQUIRED",
+    );
+    if (at >= 0) blockers.splice(at, 1);
+    if (active.activation_acceptance_ref === null)
+      blockers.push("FORMAL_SCOPE_AWAITING_ACTIVATION_ACCEPTANCE");
+    else activeFormalSelectorScope(root, source, active);
+  } else if (!same(active.registry_ref, entry.formal_registry_ref))
     blockers.push("FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR");
   return {
     registry: registryProof,

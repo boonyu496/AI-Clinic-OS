@@ -1,11 +1,35 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "3.0.0",
+  "scope_work_item_id": "ACI-0388",
   "registry_ref": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0353-accepted-scope-v2.json",
-    "integrity_sha256": "7c7f3ceafdd9c465856401b3d27f6c65583bb910e4df3598f99b65d81ebbf00f"
+    "uri": "repo://.agents/work-items/evidence/ACI-0383/formal-registry.json",
+    "integrity_sha256": "f3262817cb7cb43ceb95df3a32b4e0a5dc4ca660fe72f319fa72324695d250f2"
   },
-  "activation_acceptance_ref": {
-    "uri": "repo://.agents/work-items/approvals/ACI-0353-owner-final-acceptance.json",
-    "integrity_sha256": "8748997f619f699b174c089611a353a017402d75d209c0d5366987ea7560595e"
-  }
+  "registry_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0383-owner-final-acceptance.json",
+    "integrity_sha256": "65a53bdd6bb6b16c4394ff95dd2be6bcd05ed048b41d517e6d75604b372cf29e"
+  },
+  "prior_control_acceptance_refs": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0384-owner-final-acceptance.json",
+      "integrity_sha256": "1793ca833a747721b5e5ee63fe09ce39db65d9de5ab16a73bcde55c2f555913c"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0385-owner-final-acceptance.json",
+      "integrity_sha256": "d1ab78f8d7b63e1540da82bedc7fb811e76c8489c8d289ccf83a7e772553ea91"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0386-owner-final-acceptance.json",
+      "integrity_sha256": "186df9bcd3514e7356e05b73cd27ecec58d773271208231a5e8511eb3dc07284"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0387-owner-final-acceptance.json",
+      "integrity_sha256": "f5887e4d3c3fe15a521fa3b6448433ff8c8ed3df380b94fec9024b84eb286725"
+    }
+  ],
+  "historical_correction_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0305-owner-correction-ACI0387.json",
+    "integrity_sha256": "70f10764f548f13cbf41c3509e1ae43b412c124a1828be69770709f96b72d033"
+  },
+  "activation_acceptance_ref": null
 }
