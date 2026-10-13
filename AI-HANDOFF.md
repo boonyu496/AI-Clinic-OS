@@ -22297,3 +22297,13 @@ W02/W24实施后继Parent92eb05ace588a1a88d65309220b825c88d17654b，50补充映�
 新ACI0383 W02/W24独立3.0schema/checker/19真实接受源负例与可重复生成器、正式registry候选绑定AP038201及原prep Git bytes，937业务172控制/61必交/50见证/184custody。19新合同+25原需求=44 PASS/0skip；schema/self/raw、247交接/治理/31需求/敏感、借既有runtime的窄ESLint/格式与diffcheck通过。结构CLI PASS且activation=false；require-activation与原Release分别明确拒绝。未重跑旧45scope/业务PGFHIRbrowser/fullverify/newremoteCI：旧guard/selector及业务不变，新合同单测覆盖。生成器raw可重复。初formatter错cwd只格式共享ledger，经与bac2语义核同并恢复配对raw，事件hash保留于shared-formatting-incident.json；无语义需求/业务修改。
 
 状态IMPLEMENTED_CANDIDATE/AWAITING_VALIDATION。正式registry本身待非实施者/owner；3.0文件不自动注册到旧selector。ACI0305最小补证据及复验标准见新治理文档，不重签旧AP/VR；通过后另纸owner校正，再受控后继入口接线/actualRelease。原Medplum/ERP归属、租户权限审计、医师确认/API迁移无变化；无患者Provider/云/merge/deploy，GO_LIVE_WITHHELD。下一其他AI按383提示词绑定新exact逐文件复核，无新增消息发送授权；建议karpathy-guidelines。
+
+## codex@host | 2026-10-13T11:50:04.082381+08:00 | AP038301签收与ACI0384 CI入口前置/用药状态只读
+
+AP038301按本轮owner要求签收原b45f2af6997f3701ec5ce9ce6314f844ec82dd1c/VR038301正式registry构造合同，source36pin/schema/self/raw/parent/tree核验；新freeze只指原source，历史Release FAIL、ACI0305主体DISPUTED/未签校正/临床门禁保留。
+
+ACI0384 W02/W24新entry descriptor/checker与真实immutable-release.yml前置接线完成，所有旧发布测试/断言/命令保留，旧guard/activeSelector/业务API迁移依赖不改。15入口负例（11真实源/4显式未来自身声明合成拒绝）+25原需求=40 PASS/0fail/0skip；schema/self/raw及治理/248交接/31需求/敏感、窄lint/格式/diff通过。合同核验PASS release=false，新preflight明确4缺项拒绝，原preflight仍SCOPE_UNKNOWN_BEHAVIOR_PATH拒绝；非真实CI/临床/生产通过。
+
+线上问题：公开根页200，IAB仅员工登录、未认证；已观测index-DOAu08mM.js decodedUTF8 hash bdd19b59afb574332725f01bfd11b370825dbe23bb025eb5f4501d3236d0e300含用药方案候选/请求用药候选/系统不会自动推荐等入口代码。没有触发患者候选/Provider/采纳签方；未验实际账号可见/真实生成/backend配置/SHA镜像。W12真实来源/产品绑定/医师纳入仍PARTIAL，W13及W14/15/16新真实闭环尚未交付，W06等前置未齐；当前账本是补齐义务，不能反说历史软件从未实施。既有候选需主动请求、仅草稿，当前不能承诺成熟自动推荐已上线。
+
+状态IMPLEMENTED_CANDIDATE/AWAITING_VALIDATION。尚缺384自身独立与owner、ACI0305原责任方/非实施者raw-bound主体补证据后owner校正、受控active入口兼容/actualRelease及临床来源许可/本人资格会签；不借本签收裁决主体、不自动启用推荐。未push/merge/deploy/患者Provider云端/医疗财务操作，未新remoteCI/fullverify/业务PGFHIR/认证医生browser。Medplum临床ERP经营、tenant权限审计及医师确认保持，GO_LIVE_WITHHELD。建议karpathy-guidelines、clinic-production-qa；不自动消息其他AI。

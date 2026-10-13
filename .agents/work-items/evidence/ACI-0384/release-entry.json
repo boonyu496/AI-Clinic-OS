@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0384",
+  "registry_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0383-owner-final-acceptance.json",
+    "integrity_sha256": "65a53bdd6bb6b16c4394ff95dd2be6bcd05ed048b41d517e6d75604b372cf29e"
+  },
+  "formal_registry_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0383/formal-registry.json",
+    "integrity_sha256": "f3262817cb7cb43ceb95df3a32b4e0a5dc4ca660fe72f319fa72324695d250f2"
+  },
+  "original_selector_snapshot_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0384/original-active-selector.json",
+    "integrity_sha256": "a8f68d1869244ceb55181c420d2906ba1de614a68a94c6229d2d72be8c784e4b"
+  },
+  "expected_entry_acceptance_path": ".agents/work-items/approvals/ACI-0384-owner-final-acceptance.json",
+  "historical_principal": "DISPUTED",
+  "historical_owner_correction_ref": null,
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "bece9625a4d2b00d3e00b7d9e29bc0991fdedbae0dae16d6043575821b54f579"
+}

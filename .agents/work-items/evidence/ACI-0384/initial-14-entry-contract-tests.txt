@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: actual accepted registry reaches entry with every missing prerequisite explicit
+ok 1 - actual accepted registry reaches entry with every missing prerequisite explicit
+  ---
+  duration_ms: 6632.558
+  ...
+# Subtest: entry cannot change registry identity while retaining its AP
+ok 2 - entry cannot change registry identity while retaining its AP
+  ---
+  duration_ms: 7.1421
+  ...
+# Subtest: registry acceptance cannot be replaced by the preparation AP
+ok 3 - registry acceptance cannot be replaced by the preparation AP
+  ---
+  duration_ms: 8.6555
+  ...
+# Subtest: unaccepted selector snapshot cannot substitute for the original
+ok 4 - unaccepted selector snapshot cannot substitute for the original
+  ---
+  duration_ms: 7106.2121
+  ...
+# Subtest: legacy principal cannot be silently resolved
+ok 5 - legacy principal cannot be silently resolved
+  ---
+  duration_ms: 7160.8917
+  ...
+# Subtest: registry AP cannot masquerade as corrective owner signature
+ok 6 - registry AP cannot masquerade as corrective owner signature
+  ---
+  duration_ms: 7179.4651
+  ...
+# Subtest: entry cannot self enable activation
+ok 7 - entry cannot self enable activation
+  ---
+  duration_ms: 0.6154
+  ...
+# Subtest: unknown override cannot waive the blockers
+ok 8 - unknown override cannot waive the blockers
+  ---
+  duration_ms: 0.2081
+  ...
+# Subtest: another control's AP cannot satisfy own acceptance
+ok 9 - another control's AP cannot satisfy own acceptance
+  ---
+  duration_ms: 6930.1477
+  ...
+# Subtest: actual preflight CLI exits blocked instead of claiming ready
+ok 10 - actual preflight CLI exits blocked instead of claiming ready
+  ---
+  duration_ms: 6713.787
+  ...
+# Subtest: actual CI calls the new preflight and preserves all original release tests and gates
+ok 11 - actual CI calls the new preflight and preserves all original release tests and gates
+  ---
+  duration_ms: 0.708
+  ...
+# Subtest: own declaration cannot use implementation principal as reviewer
+ok 12 - own declaration cannot use implementation principal as reviewer
+  ---
+  duration_ms: 0.5241
+  ...
+# Subtest: own declaration cannot borrow a report from another candidate
+ok 13 - own declaration cannot borrow a report from another candidate
+  ---
+  duration_ms: 0.431
+  ...
+# Subtest: own declaration cannot turn a failed review into acceptance
+ok 14 - own declaration cannot turn a failed review into acceptance
+  ---
+  duration_ms: 0.569
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41876.2962

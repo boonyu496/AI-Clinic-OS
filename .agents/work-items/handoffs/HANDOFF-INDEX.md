@@ -435,3 +435,5 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 - [ACI-0382](ACI-0382.md)：AWAITING_VALIDATION，W02/W24接受映射与registry准备。
 
 - [ACI-0383](ACI-0383.md)：AWAITING_VALIDATION，AP038201前置签收后的正式registry后继。
+
+- [ACI-0384](ACI-0384.md)：AWAITING_VALIDATION，正式registry CI前置接线/站点推荐只读状态。

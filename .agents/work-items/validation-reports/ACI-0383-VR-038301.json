@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-038301",
+  "work_item_id": "ACI-0383",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "b45f2af6997f3701ec5ce9ce6314f844ec82dd1c",
+  "commands": [
+    "git binding of source b45f2af parent/review_base b303605 tree 4eba5c71 and 36 path hashes in the clean ACI-0383 worktree",
+    "independent parse of AP-038201, VR-038201, freeze tag, and formal-registry.json",
+    "node --test .agents/scripts/formal-scope-registry.test.mjs",
+    "node .agents/scripts/formal-scope-registry.mjs",
+    "node .agents/scripts/formal-scope-registry.mjs --require-activation",
+    "node .agents/scripts/accepted-scope-successor-check.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base b3036050985d75b5648c773d9cfd88dec1362ae5",
+    "node .agents/scripts/check-handoffs.mjs and check-work-items.mjs"
+  ],
+  "results": [
+    {
+      "command": "Source b45f2af parent b303605 tree 4eba5c71: 36 bindings match; 0 business, API, migration, dependency, workflow, or old guard changes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0383-VR-038301/conclusion.md",
+        "integrity_sha256": "1c1850aaef180d7afbf5c52ba5ae227ed5716eb085ee27115cf666e4c2a923c3"
+      }
+    },
+    {
+      "command": "AP-038201 records the owner instruction for VR-038201 and source 93b8c67 only; 50 witnesses stay original-tree byte mappings and do not expand clinical behavior",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0383-VR-038301/conclusion.md",
+        "integrity_sha256": "1c1850aaef180d7afbf5c52ba5ae227ed5716eb085ee27115cf666e4c2a923c3"
+      }
+    },
+    {
+      "command": "Formal registry binds preparation blob, 937 business, 172 controls, 44 plus 5 records, source AP-038201, 61 required, 184 custody, 50 witnesses; 0381 is not merged",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0383-VR-038301/conclusion.md",
+        "integrity_sha256": "1c1850aaef180d7afbf5c52ba5ae227ed5716eb085ee27115cf666e4c2a923c3"
+      }
+    },
+    {
+      "command": "19 real-source negative tests pass; structure CLI PASS with activation false; require-activation rejects; old successor check still FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0383-VR-038301/conclusion.md",
+        "integrity_sha256": "1c1850aaef180d7afbf5c52ba5ae227ed5716eb085ee27115cf666e4c2a923c3"
+      }
+    },
+    {
+      "command": "Retained failure is only the historical release block outside VR-038201; ACI-0305 stays DISPUTED and the owner correction is unsigned",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0383-VR-038301/conclusion.md",
+        "integrity_sha256": "1c1850aaef180d7afbf5c52ba5ae227ed5716eb085ee27115cf666e4c2a923c3"
+      }
+    },
+    {
+      "command": "Historical release activation stays blocked at SCOPE_UNKNOWN_BEHAVIOR_PATH; this registry structure PASS does not accept or activate it",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0383-VR-038301/conclusion.md",
+        "integrity_sha256": "1c1850aaef180d7afbf5c52ba5ae227ed5716eb085ee27115cf666e4c2a923c3"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate b45f2af6997f3701ec5ce9ce6314f844ec82dd1c parent b3036050985d75b5648c773d9cfd88dec1362ae5 tree 4eba5c71b5036bd9a3536adcabe1ae0310626cf9",
+    "Evidence bind fbfac69a6958341d5eedc40960bec70bc3b54a73 is not the source candidate",
+    "Accepted preparation 93b8c67f3ddea246a551cba88d3aaf7faf2d196d tree fe1dee23e12412ece320883823a1d3623e42afb2 via AP-038201 and VR-038201",
+    "Formal registry 3.0.0: 937 files, 172 controls, 44 original records, 5 additional records, 61 required items, 184 custody, 50 witnesses, activation false",
+    "ACI-0305 minimum evidence remains a new raw-bound reconciliation by copilot@host or another non-implementer, then a separate owner signature"
+  ],
+  "unverified_items": [
+    "Owner applicability acceptance of this formal registry is not granted",
+    "Controlled release-entry wiring and actual Release were not performed",
+    "ACI-0305 implementation principal remains DISPUTED; Codex did not select a side and the corrective owner signature is absent",
+    "Original business, API, migration, PG, FHIR, browser, site, and provider execution were not rerun",
+    "Prior acceptances of ACI-0373, nine refs, ACI-0377, ACI-0378, ACI-0379, ACI-0381, and ACI-0382 were not reopened",
+    "Two HOST_CUSTODY_ORIGINAL materials stay UNVERIFIED"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0383-VR-038301/conclusion.md",
+      "integrity_sha256": "1c1850aaef180d7afbf5c52ba5ae227ed5716eb085ee27115cf666e4c2a923c3"
+    }
+  ],
+  "integrity_sha256": "bd06acee6d8bd56b41902739e4e6354289c00f28924619cc3ec6c0967bb8e41e"
+}

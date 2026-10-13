@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0384",
+  "title": "正式注册表受控发布入口前置接线与站点用药状态只读核验",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24：把已接受正式registry核验接入真实CI前置入口，保留所有旧检查，缺历史校正/自身接受/受控激活拒绝；同时只读核对站点推荐入口与真实计划状态。",
+  "non_goals": [
+    "不改业务/API/迁移/依赖、旧AP/VR/失败/原tag",
+    "不改活动selector/旧registry/guard，不自终验/部署/临床启用",
+    "不裁决ACI0305主体，不代签，不触发患者推荐、Provider或医疗/财务操作"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".github/workflows/immutable-release.yml",
+    ".agents/scripts/formal-release-entry.mjs",
+    ".agents/scripts/formal-release-entry.test.mjs",
+    ".agents/work-items/ACI-0384.json",
+    ".agents/work-items/task-requests/ACI-0384.json",
+    ".agents/work-items/agent-outputs/ACI-0384.json",
+    ".agents/work-items/handoffs/ACI-0384.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0384/*",
+    ".agents/work-items/ACI-0383.json",
+    ".agents/work-items/handoffs/ACI-0383.md",
+    ".agents/work-items/approvals/ACI-0383-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0383-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0383-VR-038301.json",
+    ".agents/work-items/validation-reports/ACI-0383-VR-038301.md",
+    ".agents/work-items/evidence/ACI-0383-VR-038301/*",
+    "docs/governance/ACI-0384-RELEASE-ENTRY-AND-MEDICATION-STATUS.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改业务/API/迁移/依赖、旧AP/VR/失败/原tag",
+    "不改活动selector/旧registry/guard，不自终验/部署/临床启用",
+    "不裁决ACI0305主体，不代签，不触发患者推荐、Provider或医疗/财务操作"
+  ],
+  "acceptance_criteria": [
+    "AP038301/VR038301/exactb45及正式registry blob绑定正确，新CI追加前置且所有旧断言/检查保留",
+    "入口缺actor校正、自身独立/owner/活动选择器时明确拒绝，不能用结构PASS当发布授权",
+    "公开site/已观测assethash与登录状态只读可追溯；旧软件与W13真实闭环/部署/临床接受分开，不存PHI",
+    "严格schema/self/raw、相称真实源负例、治理/范围与工作项交接通过，source exact待独立"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0384.json",
+    "integrity_sha256": "01ab7ed01e755cd80faeb7c2c0f50f8366a19485c88452dbce1d243de9274961"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0384/owner-authorization.md",
+    "integrity_sha256": "4bba7bd99fb0aedc205cc10ddbce443e09bfd9eb5ee7c7951c2dbbfd8240b757"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0384.json",
+    "integrity_sha256": "8dd44a0584338735089511f857c96828a93d2b2c25eb57e62d9a2a42dd97f053"
+  },
+  "integrity_sha256": "8568bdb8986be0266ccc6e8e5bba174281d8b1c660c4ed068c1cbe451c17da7e"
+}

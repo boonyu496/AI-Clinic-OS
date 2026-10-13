@@ -1,0 +1,234 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { canonicalHash } from "./request-fulfillment.mjs";
+import { git, readRef, sha256, requireGate } from "./release-gate.mjs";
+import { validateFormalRegistry } from "./formal-scope-registry.mjs";
+
+export const entryPath =
+  ".agents/work-items/evidence/ACI-0384/release-entry.json";
+const keys = [
+  "schema_version",
+  "work_item_id",
+  "registry_acceptance_ref",
+  "formal_registry_ref",
+  "original_selector_snapshot_ref",
+  "expected_entry_acceptance_path",
+  "historical_principal",
+  "historical_owner_correction_ref",
+  "activation_authorized",
+  "go_live",
+  "integrity_sha256",
+];
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+export function assertOwnAcceptanceDeclaration(own, report) {
+  requireGate(
+    own.work_item_id === "ACI-0384" &&
+      own.acceptance_type === "OWNER_FINAL_ACCEPTANCE" &&
+      own.acceptance_granted === true &&
+      own.acceptance_principal === "project_owner@ai-clinic-os" &&
+      typeof own.implementation_principal === "string" &&
+      typeof own.validation_principal === "string" &&
+      /^[a-z0-9_-]+@[a-z0-9_.-]+$/.test(own.implementation_principal) &&
+      /^[a-z0-9_-]+@[a-z0-9_.-]+$/.test(own.validation_principal) &&
+      own.implementation_principal !== own.validation_principal &&
+      ![own.implementation_principal, own.validation_principal].includes(
+        own.acceptance_principal,
+      ) &&
+      report.work_item_id === own.work_item_id &&
+      report.report_id === own.accepted_candidate.validation_report &&
+      report.commit_or_tree_ref === own.accepted_candidate.commit_sha &&
+      report.implementation_principal === own.implementation_principal &&
+      report.validation_principal === own.validation_principal &&
+      report.conclusion === "PASS" &&
+      report.results?.length > 0 &&
+      report.results.every((r) => r.status === "PASS"),
+    "FORMAL_ENTRY_OWN_INDEPENDENT_ACCEPTANCE",
+  );
+}
+function controlled(root, ref) {
+  const value = JSON.parse(readRef(root, ref));
+  requireGate(
+    canonicalHash(value) === value.integrity_sha256,
+    "FORMAL_ENTRY_AUTHORITY_HASH",
+  );
+  return value;
+}
+
+export function validateReleaseEntry(root, entry) {
+  requireGate(
+    same(Object.keys(entry).sort(), keys.slice().sort()) &&
+      entry.schema_version === "1.0.0" &&
+      entry.work_item_id === "ACI-0384",
+    "FORMAL_ENTRY_SHAPE",
+  );
+  requireGate(
+    canonicalHash(entry) === entry.integrity_sha256,
+    "FORMAL_ENTRY_HASH",
+  );
+  requireGate(
+    entry.activation_authorized === false && entry.go_live === "WITHHELD",
+    "FORMAL_ENTRY_CANNOT_SELF_ACTIVATE",
+  );
+  const ap = controlled(root, entry.registry_acceptance_ref);
+  requireGate(
+    ap.work_item_id === "ACI-0383" &&
+      ap.acceptance_id === "AP-038301" &&
+      ap.acceptance_granted === true &&
+      ap.acceptance_principal === "project_owner@ai-clinic-os" &&
+      ap.acceptance_scope === "FORMAL_SCOPE_REGISTRY_CONSTRUCTION_ONLY" &&
+      ap.activation_authorized === false &&
+      ap.clinical_activation_authorized === false &&
+      ap.go_live === "WITHHELD",
+    "FORMAL_ENTRY_REGISTRY_ACCEPTANCE",
+  );
+  const vr = controlled(root, ap.accepted_validation_chain[0]);
+  requireGate(
+    vr.conclusion === "PASS" &&
+      vr.report_id === ap.accepted_candidate.validation_report &&
+      vr.commit_or_tree_ref === ap.accepted_candidate.commit_sha &&
+      vr.implementation_principal === ap.implementation_principal &&
+      vr.validation_principal === ap.validation_principal &&
+      vr.validation_principal !== vr.implementation_principal,
+    "FORMAL_ENTRY_INDEPENDENT_REVIEW",
+  );
+  const failures = vr.results.filter((r) => r.status !== "PASS");
+  requireGate(
+    failures.length === 1 &&
+      failures[0].status === "FAIL" &&
+      failures[0].command ===
+        "Historical release activation stays blocked at SCOPE_UNKNOWN_BEHAVIOR_PATH; this registry structure PASS does not accept or activate it" &&
+      same(failures, ap.scoped_out_results),
+    "FORMAL_ENTRY_RETAINED_FAILURE",
+  );
+  for (const ref of [
+    ap.authorization_source_ref,
+    ...ap.accepted_raw_evidence_refs,
+    ...vr.evidence,
+  ])
+    readRef(root, ref);
+  requireGate(
+    same(entry.formal_registry_ref, ap.accepted_registry_ref),
+    "FORMAL_ENTRY_REGISTRY_BINDING",
+  );
+  const registryBytes = readRef(root, entry.formal_registry_ref);
+  requireGate(
+    sha256(
+      git(
+        root,
+        "show",
+        ap.accepted_candidate.commit_sha +
+          ":" +
+          entry.formal_registry_ref.uri.slice(7),
+      ),
+    ) === sha256(registryBytes),
+    "FORMAL_ENTRY_REGISTRY_NOT_ACCEPTED",
+  );
+  requireGate(
+    git(root, "rev-parse", ap.accepted_candidate.commit_sha + "^{tree}")
+      .toString()
+      .trim() === ap.accepted_candidate.tree_sha,
+    "FORMAL_ENTRY_ACCEPTED_TREE",
+  );
+  const freezePath =
+    ".agents/work-items/evidence/ACI-0383-accepted-freeze.json";
+  const freeze = controlled(root, {
+    uri: "repo://" + freezePath,
+    integrity_sha256: sha256(fs.readFileSync(path.join(root, freezePath))),
+  });
+  requireGate(
+    freeze.candidate_sha === ap.accepted_candidate.commit_sha &&
+      same(freeze.owner_acceptance_ref, entry.registry_acceptance_ref) &&
+      git(root, "rev-parse", freeze.tag + "^{commit}")
+        .toString()
+        .trim() === ap.accepted_candidate.commit_sha,
+    "FORMAL_ENTRY_REGISTRY_FREEZE",
+  );
+  const registry = JSON.parse(registryBytes);
+  const registryProof = validateFormalRegistry(root, registry);
+  const snapshot = readRef(root, entry.original_selector_snapshot_ref);
+  requireGate(
+    sha256(
+      git(
+        root,
+        "show",
+        ap.accepted_candidate.commit_sha +
+          ":.agents/work-items/evidence/accepted-scope-active.json",
+      ),
+    ) === sha256(snapshot),
+    "FORMAL_ENTRY_ORIGINAL_SELECTOR",
+  );
+  requireGate(
+    entry.expected_entry_acceptance_path ===
+      ".agents/work-items/approvals/ACI-0384-owner-final-acceptance.json",
+    "FORMAL_ENTRY_SELF_APPROVAL_PATH",
+  );
+  requireGate(
+    entry.historical_principal ===
+      registry.historical_reconciliations[0].implementation_principal_status &&
+      entry.historical_principal === "DISPUTED" &&
+      entry.historical_owner_correction_ref === null,
+    "FORMAL_ENTRY_FALSE_HISTORICAL_CLOSURE",
+  );
+  const blockers = [
+    "HISTORICAL_IMPLEMENTATION_PRINCIPAL_DISPUTED",
+    "HISTORICAL_OWNER_CORRECTIVE_SIGNATURE_REQUIRED",
+  ];
+  const ownPath = path.join(root, entry.expected_entry_acceptance_path);
+  if (!fs.existsSync(ownPath))
+    blockers.push("ENTRY_OWN_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_REQUIRED");
+  else {
+    // Mere file presence cannot satisfy this new control's own acceptance.
+    const own = controlled(root, {
+      uri: "repo://" + entry.expected_entry_acceptance_path,
+      integrity_sha256: sha256(fs.readFileSync(ownPath)),
+    });
+    const ownReport = controlled(root, own.accepted_validation_chain[0]);
+    assertOwnAcceptanceDeclaration(own, ownReport);
+    for (const ref of [own.authorization_source_ref, ...ownReport.evidence])
+      readRef(root, ref);
+    requireGate(
+      git(root, "rev-parse", own.accepted_candidate.commit_sha + "^{tree}")
+        .toString()
+        .trim() === own.accepted_candidate.tree_sha,
+      "FORMAL_ENTRY_OWN_ACCEPTED_TREE",
+    );
+    requireGate(
+      sha256(
+        git(root, "show", own.accepted_candidate.commit_sha + ":" + entryPath),
+      ) === sha256(Buffer.from(JSON.stringify(entry, null, 2) + "\n")),
+      "FORMAL_ENTRY_OWN_ACCEPTED_BYTES",
+    );
+  }
+  const active = JSON.parse(
+    fs.readFileSync(
+      path.join(root, ".agents/work-items/evidence/accepted-scope-active.json"),
+    ),
+  );
+  if (!same(active.registry_ref, entry.formal_registry_ref))
+    blockers.push("FORMAL_REGISTRY_NOT_IN_CONTROLLED_ACTIVE_SELECTOR");
+  return {
+    registry: registryProof,
+    registry_acceptance: ap.acceptance_id,
+    blockers,
+    release_authorized: false,
+  };
+}
+
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  try {
+    const proof = validateReleaseEntry(
+      process.cwd(),
+      JSON.parse(fs.readFileSync(entryPath)),
+    );
+    if (!process.argv.includes("--validate-contract"))
+      throw new Error("FORMAL_RELEASE_BLOCKED " + proof.blockers.join(","));
+    console.log("FORMAL_RELEASE_ENTRY_CONTRACT=PASS " + JSON.stringify(proof));
+  } catch (error) {
+    console.error("FORMAL_RELEASE_ENTRY=FAIL " + error.message);
+    process.exitCode = 1;
+  }
+}

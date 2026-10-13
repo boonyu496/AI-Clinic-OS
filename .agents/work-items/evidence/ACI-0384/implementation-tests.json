@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0384",
+  "implementation_principal": "codex@host",
+  "claim": "CONTROLLED_CI_ENTRY_WIRING_SELF_TESTED_ONLY",
+  "checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0384/checks.json",
+    "integrity_sha256": "9fef98fbef78e209a3b17ba18c02aba946406eb19c94995ff546a113c25c0eb2"
+  },
+  "business_changes": 0,
+  "old_guard_changes": 0,
+  "clinical_or_provider_actions": 0,
+  "not_run": [
+    "old scope/POSIX suite",
+    "business/PG/FHIR/ERP/browser authenticated clinical flow",
+    "fullverify/newremoteCI/deployment"
+  ],
+  "reason": "Original guard/test assertions and business unchanged; new entry and actual workflow commands have dedicated regressions. Public login/assets only do not validate clinical generation",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "206c3d585a90e273626cbbe2cfa7f0473dfc933892786bac49261942e85f8c3e"
+}

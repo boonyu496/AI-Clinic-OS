@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-10-13T11:12:29.857624+08:00",
+  "url": "https://clinic.boonai.cn/",
+  "public_root_http_status": 200,
+  "observed_browser": "Codex IAB",
+  "authenticated": false,
+  "visible_page": "Employee secure login with button 使用员工账号登录",
+  "asset": "https://clinic.boonai.cn/assets/index-DOAu08mM.js",
+  "asset_decoded_utf8_sha256": "bdd19b59afb574332725f01bfd11b370825dbe23bb025eb5f4501d3236d0e300",
+  "asset_decoded_utf8_bytes": 1051860,
+  "deployed_static_strings": {
+    "用药方案候选": true,
+    "请求用药候选": true,
+    "尚未请求。系统不会自动推荐用药。": true,
+    "写入处方草稿": true
+  },
+  "verified": "Public login reachability and presence of candidate UI strings in current frontend asset only",
+  "not_verified": [
+    "Authenticated doctor panel visibility",
+    "Real patient candidate generation",
+    "Backend knowledge/proposer/provider configuration",
+    "FHIR audit and formal prescription clinical approval",
+    "Deployed source SHA/runtime image digests"
+  ],
+  "no_clinical_or_provider_request_sent": true,
+  "current_controlled_requirement_states": [
+    {
+      "requirement_id": "REQ-W06",
+      "title": "处方保存与原操作结果恢复",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W05"
+      ]
+    },
+    {
+      "requirement_id": "REQ-W12",
+      "title": "可信来源、说明书与知识发布",
+      "implementation_status": "PARTIAL",
+      "production_status": "RELEASE_PENDING",
+      "depends_on": [
+        "REQ-W01",
+        "REQ-W03"
+      ]
+    },
+    {
+      "requirement_id": "REQ-W13",
+      "title": "真实西药提出器与本地药品映射",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W05",
+        "REQ-W06",
+        "REQ-W12"
+      ]
+    },
+    {
+      "requirement_id": "REQ-W14",
+      "title": "中药方剂与中成药真实候选",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W13"
+      ]
+    },
+    {
+      "requirement_id": "REQ-W15",
+      "title": "中西药合用成分检查与会签",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "depends_on": [
+        "REQ-W14"
+      ]
+    },
+    {
+      "requirement_id": "REQ-W16",
+      "title": "完整Evidence Card与来源冲突",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W13"
+      ]
+    }
+  ],
+  "state_semantics": "States track the next remediation obligations, not historical feature maturity. Historical acceptance claims remain separately preserved until reconciled. W02 runtime receipt validation is not implemented by v1; PRODUCTION_VERIFIED cannot be newly asserted."
+}

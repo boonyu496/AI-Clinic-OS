@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0383",
   "title": "已接受证据源绑定的正式范围注册表与强制阻断合同",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,12 +61,16 @@
     "integrity_sha256": "33ce345a5aa5ab5f31f305f5a4426f979b27cd98f08be703d269f6599dbfbdd3"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0383/owner-authorization.md",
-    "integrity_sha256": "c11bb0d139081637756d67bcd26511becdc84de7f8747727fe427839d1d858cc"
+    "uri": "repo://.agents/work-items/approvals/ACI-0383-owner-final-acceptance.json",
+    "integrity_sha256": "65a53bdd6bb6b16c4394ff95dd2be6bcd05ed048b41d517e6d75604b372cf29e"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0383.json",
     "integrity_sha256": "fbaf0f6cf2227ca380b720874035bdb2899d3c2ec0b064ebd29dd9e7bc9dea4d"
   },
-  "integrity_sha256": "622ffed69c5ad73c073059a82213e11cd6689213132baf2e300a0a4fd58eccbd"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0383-VR-038301.json",
+    "integrity_sha256": "02c1978c769635f0ce51cee6aaf4f9d58a6ea9c9e80b2dcc66a4c7e404b74d06"
+  },
+  "integrity_sha256": "b3f9e05bcb5d76fcffbe9a85c44c767c6e94f6e83b916ecf82dbe03a25d43036"
 }

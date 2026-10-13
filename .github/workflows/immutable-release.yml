@@ -26,6 +26,10 @@ jobs:
         run: node --test .agents/scripts/release-gate.test.mjs .agents/scripts/accepted-scope-successor.test.mjs .agents/scripts/scope-freeze-binding.test.mjs
       - name: Test external acceptance custody with real POSIX ownership
         run: sudo "$(command -v node)" --test .agents/scripts/source-acceptance-custody.test.mjs
+      - name: Test accepted formal registry entry rejection cases
+        run: node --test .agents/scripts/formal-release-entry.test.mjs
+      - name: Check accepted formal registry prerequisites without activation
+        run: node .agents/scripts/formal-release-entry.mjs --preflight
       - name: Validate versioned successor source evidence without activation
         run: node .agents/scripts/accepted-scope-successor-check.mjs
       - name: Verify accepted inclusion and release entry wiring

@@ -295,3 +295,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 - [ACI-0382范围接受证据与注册表准备](./governance/ACI-0382-SCOPE-EVIDENCE-AND-REGISTRY-PREPARATION.md)：DRAFT/AWAITING_VALIDATION，50补充pin/937业务/60必交；AP030501与VR030504校正待独立/owner，未激活发布范围。
 
 - [ACI-0383正式注册表候选](./governance/ACI-0383-FORMAL-SCOPE-REGISTRY.md)：AP038201已签收准备范围；新3.0合同绑定937业务/172控制/61必交，自身待独立与owner接受，历史主体争议/未签校正及Release/临床门禁保持。
+
+- [ACI-0384受控CI前置入口与用药状态](./governance/ACI-0384-RELEASE-ENTRY-AND-MEDICATION-STATUS.md)：AP038301适用签收，追加入口保留旧检查并严格阻断；线上有候选入口代码，真实推荐/认证会话未验证，无临床启用/部署。

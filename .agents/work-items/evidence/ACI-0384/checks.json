@@ -1,0 +1,53 @@
+{
+  "work_item_id": "ACI-0384",
+  "checked_at": "2026-10-13T11:44:24.134354+08:00",
+  "source_registry_acceptance": "AP-038301",
+  "entry_contract_tests": {
+    "pass": 15,
+    "fail": 0,
+    "skip": 0,
+    "real_source_cases": 11,
+    "synthetic_own_declaration_negative_cases": 4,
+    "ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0384/entry-contract-tests.txt",
+      "integrity_sha256": "53ff4d0046585a795b210195a8ea24ed50365628fb147e26b3b0eae0af868501"
+    }
+  },
+  "original_requirement_contracts": {
+    "pass": 25,
+    "fail": 0,
+    "skip": 0,
+    "ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0384/requirement-contract-tests.txt",
+      "integrity_sha256": "8da9dd8bb5265a71c98818ce62b83d42b3fef3a8de858fe8ff9c6e391b467f39"
+    }
+  },
+  "total_tests": {
+    "pass": 40,
+    "fail": 0,
+    "skip": 0
+  },
+  "verification": {
+    "AP383_VR_schema_self_raw_and_36_source_pin": "PASS",
+    "governance": "PASS",
+    "work_items": "PASS",
+    "handoffs": "PASS tasks=248",
+    "sensitive": "PASS",
+    "request_ledger": "PASS requirements=31",
+    "scoped_eslint": "PASS",
+    "scoped_prettier": "PASS",
+    "diff_check": "PASS",
+    "old_business_guard_selector_unchanged": "PASS",
+    "entry_contract_probe": "PASS release_authorized=false",
+    "new_preflight": "EXPECTED_REJECT_FORMAL_RELEASE_BLOCKED",
+    "old_preflight": "EXPECTED_REJECT_SCOPE_UNKNOWN_BEHAVIOR_PATH"
+  },
+  "new_remote_ci": "NOT_RUN",
+  "site_role": "UNAUTHENTICATED_EMPLOYEE_LOGIN_ONLY",
+  "medication_generation": "NOT_RUN",
+  "historical_principal": "DISPUTED",
+  "own_independent_review": "AWAITING",
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "5d1d3218c470e268c705bd4027853a83cc29436a61bacbed9d94a57c3f558938"
+}
