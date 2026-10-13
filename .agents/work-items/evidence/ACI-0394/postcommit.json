@@ -1,0 +1,18 @@
+{
+  "candidate_sha": "57b3921bce80208a6150caec4c5b7bbf9fffeaaf",
+  "source_raw_bindings": 55,
+  "business_raw_bindings": 9,
+  "source_tree": "cdcc3d750200f049644407ce524a7068920a1d7f",
+  "stage_scope_exit": 0,
+  "stage_scope_raw_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0394/stage-scope.txt",
+    "integrity_sha256": "973a266ae966942ce4f4ac4e61b73a2dcf2763d90d77ee84cb8c781b75d25bb6"
+  },
+  "staging_checks_completed_before_commit": true,
+  "raw_files_equal_git_blobs": true,
+  "source_worktree_clean_before_evidence": true,
+  "scope": "PROJECT software development; no actual business ticket or ERP/clinical writes",
+  "migration_deploy_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "2e652bfc6b2a2c62aa18b79a0a7cd0c479e790d641dcc20fa82a13f3ef5700b0"
+}
