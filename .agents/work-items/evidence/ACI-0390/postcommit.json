@@ -1,0 +1,29 @@
+{
+  "work_item_id": "ACI-0390",
+  "candidate_sha": "a0ce155a91f113366c70d05860832726bac5e7f8",
+  "parent_sha": "e056fef0d97618755e3c7c22a1268e441c51fc36",
+  "review_base_sha": "d78c6d6460cb3799b414d9b5b3cd7d153d96182d",
+  "tree_sha": "60e6256112f3bf0da33ce0c74de92a297525e56d",
+  "source_raw_bindings": 35,
+  "source_scope_command": {
+    "command": [
+      "node",
+      ".agents/scripts/check-request-fulfillment.mjs",
+      "--base",
+      "d78c6d6460cb3799b414d9b5b3cd7d153d96182d"
+    ],
+    "exit_code": 0,
+    "captured_output": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=35\n"
+  },
+  "data_owner_alignment_checks": [
+    "check-governance PASS",
+    "check-work-items PASS"
+  ],
+  "private_saved_workbook_ref": "secure://local/ACI-0390/actual-product-draft-workbook",
+  "private_workbook_sha256": "85901f879c4721191f430193ee6fb775ca57fda7b9fc4576714766d47ed26956",
+  "old_code_and_selector": "NO_CHANGE",
+  "go_live": "WITHHELD",
+  "own_independent_review": "AWAITING",
+  "evidence_successor_note": "Only pin/postcommit and task-handoff append follow source; accepted source/code/selector and private workbook not changed",
+  "integrity_sha256": "97bedffa1fc9019bd547128f19816773eb7aa611cd4783753ea21ff37d71a472"
+}
