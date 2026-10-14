@@ -1,0 +1,57 @@
+{
+  "work_item_id": "ACI-0397",
+  "source_393_sha256": "3e51b032b3a9b7296534abfdc905238adad7789b071d98fce1a1a24d79b82699",
+  "source_candidates": 3,
+  "actual_scoped_Item_GETs": 3,
+  "actual_Item_GET_statuses": [
+    200,
+    200,
+    200
+  ],
+  "actual_minimal_SLE_GETs": 3,
+  "actual_SLE_GET_statuses": [
+    200,
+    200,
+    200
+  ],
+  "history_states": [
+    "EMPTY_QUERY_NOT_PROOF_OF_NO_HISTORY",
+    "EMPTY_QUERY_NOT_PROOF_OF_NO_HISTORY",
+    "EMPTY_QUERY_NOT_PROOF_OF_NO_HISTORY"
+  ],
+  "active_item_stock_basis_matches_original": true,
+  "exact_candidate_purchase_integer_factors": 3,
+  "unchanged_old_fraction_and_source_identity": true,
+  "plans": "DRAFT_BLOCKED_NO_WRITE",
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0397/deployed-erpnext-item.py",
+      "raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0397/deployed-source-receipt-private.json",
+      "raw_sha256": "0542708b42f9ec2d3caf08fdca4117699417ed5bf75babfb557cd8307f15bfda"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0397/erp-basis-history-private.json",
+      "raw_sha256": "4c2cb417806134f85bdada369bcc8bc5f7647687992bf821606761def928a4f7"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0397/erp-bin-reservations-private.json",
+      "raw_sha256": "709a6bed924fc88237dd82c491514b637ae6409f340d9012d3e49bf89d7d7a40"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0397/inventory-basis-plans-private.json",
+      "raw_sha256": "d7962b3b96b195f270eea071e168a381991c86a732f63afaf6767d92778a0e96"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0397/库存基准处理计划.md",
+      "raw_sha256": "cbb220c2ae39f6dd4f7935d18f1adf1d3729e257a885a95c188679ae65365ed2"
+    }
+  ],
+  "actual_clinical_application_audit_claimed": false,
+  "stock_uom_balance_mapping_profile_writes": 0,
+  "migration_or_release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "d45ec5aa0bbd2eddcae940e7e8e7f59312871cfc79c3b23f11cfa4f5ff293ebd"
+}

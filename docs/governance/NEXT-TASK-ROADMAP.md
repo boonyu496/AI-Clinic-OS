@@ -565,3 +565,8 @@ ACI-0373 AP037301接受exact e8134d2976e2778826ccfa4f65635100b8e8a731的软件DR
 ACI-0378接续0377完成五继承文档格式后继与937/44/53完整范围查缺；50路径exact接受见证、AP0305前驱映射及VR036202保留FAIL处置待非实施者补证，合法CI原件/PG未齐。旧selector/registry/guard和AP/VR冻结，不能说CI全绿；见ACI-0378-FORMAT-AND-SCOPE-PREFLIGHT.md。
 
 ACI-0379接续0378实际修复CI与scope原格式；复核/owner及注册表激活按ACI-0379-CI-AND-SCOPE-REPAIR.md处理，已完成0376九refs不重做。
+
+
+## ACI-0396签收与ACI-0397库存基准前置
+
+AP039601接受VR039602/R1全132。397复用393三条循环分数，actual3Item/3SLE/3Bin GET200与部署stock_uom约束/原字节只读核查、3精确DRAFT计划与相称tests已自验待独立。空SLE/Bin不证明无历史；新工单只有完整权威历史/未完结业务、产品包装确认、批次数量/金额、审批/审计原生库存事务与回退前置及具体写授权后才可变更。现有UI保持，不再为提示拆重复任务，不造31清单/编码；W04/31profile/45历史/Release门禁保持。

@@ -2,8 +2,8 @@
 
 - 在岗状态：FREE
 - 在岗主体：无
-- 最后活动时间：2026-10-14T09:34:22.391875+08:00
-- 当前主线任务：无。ACI-0396 R1仅RC-039601-01返修待独立。原VR-039601 FAIL不改。
+- 最后活动时间：2026-10-14T10:58:20.174701+08:00
+- 当前主线任务：无。AP039601已接受VR039602/R1；ACI0397库存基准前置待独立。
 - 允许修改路径：无。
-- 起始 SHA：共享HEAD35428不变；R1 parent 769994c12a6783e87a7b9ed020e7b29559a01714；最终source见R1candidate.json，证据后继不是source。
-- 下一步：其他AI按R1candidate/review-request全scope/raw复核新VR后owner；不自验收、不build/push/merge/deploy。真实单位/3循环库存/31profile/W04/45历史/Release门禁。GO_LIVE_WITHHELD。
+- 起始 SHA：共享35428保持；隔离52d98db88e1724df8d1743fb8766988b1e05862d；397最终source见candidate，证据后继不是source。
+- 下一步：其他AI复核397全source/raw/private新VR039701后owner。三个精确DRAFT计划不授权单位/库存/临床写入；完整历史/订单预留/产品包装/批次价值/审批审计事务/回退及明确业务写授权未满足。W04/31profile/45历史/Release仍门禁。GO_LIVE_WITHHELD。

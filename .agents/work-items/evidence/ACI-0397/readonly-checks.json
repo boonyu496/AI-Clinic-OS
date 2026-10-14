@@ -1,0 +1,63 @@
+{
+  "work_item_id": "ACI-0397",
+  "principal": "codex@host",
+  "Item_statuses": [
+    200,
+    200,
+    200
+  ],
+  "SLE_statuses": [
+    200,
+    200,
+    200
+  ],
+  "Bin_statuses": [
+    200,
+    200,
+    200
+  ],
+  "Bin_returned_row_counts": [
+    0,
+    0,
+    0
+  ],
+  "Bin_observation_states": [
+    "READ_OBSERVATION_NOT_GLOBAL_CLEARANCE",
+    "READ_OBSERVATION_NOT_GLOBAL_CLEARANCE",
+    "READ_OBSERVATION_NOT_GLOBAL_CLEARANCE"
+  ],
+  "history_empty_results_are_not_absence_proof": true,
+  "permission_visibility_global_scope_or_current_stock_claimed": false,
+  "current_balance_value_or_patients_read": false,
+  "provider_or_clinical_audit_claimed": false,
+  "writes": 0,
+  "direct_operations_SSH": "connection closed; documented clinical-host jump succeeded; no network/security setting changed",
+  "read_collector_secure_refs": [
+    {
+      "secure_ref": "secure://local/ACI-0397/aci0397_read.py",
+      "raw_sha256": "e1e9a9d4e9315f2d78cc3c507e33ae4395ae43f17fbb4f91a75949318dabd7ab"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0397/aci0397_read_reservations.py",
+      "raw_sha256": "d19d78da6038efa4e3240b04599a39f1834fc227dfb47a7f9d88bae1f693b69f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0397/aci0397_read_source.py",
+      "raw_sha256": "4e6bec4069353ffd89fb75f3bb8e74a3f1b5cb1a2ab6db8385cbe54698e6ac2b"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0397/aci0397_private_plan.py",
+      "raw_sha256": "266fafb375369e1b2311c8c66473554a7ee8cf0f5447bbf23abe2becb797050f"
+    }
+  ],
+  "private_artifacts_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/sanitized-preflight.json",
+    "integrity_sha256": "eb1c14413f547dcf6c576f6774b451507e5c9d8354198be6585b56417992f501"
+  },
+  "source_inspection_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/source-inspection.json",
+    "integrity_sha256": "6902b7d86d17a45210a1a429dfd94f5099ba2406c5d7b28d2d66cbb2fb0ecf69"
+  },
+  "go_live": "WITHHELD",
+  "integrity_sha256": "509ea66e27453e843d9da6f406e36c30167bfd06d9d5aaaf67ff55ab8e33509a"
+}

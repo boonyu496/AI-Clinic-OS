@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0396",
   "title": "W12映射写入跨刷新保护与UI连续提示",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -70,16 +70,16 @@
     "integrity_sha256": "59814b7e7a561ebbde72f50e237225fdd61af81f7b6ab0b26b2c5574432d1efd"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0396/owner-authorization.md",
-    "integrity_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3"
+    "uri": "repo://.agents/work-items/approvals/ACI-0396-owner-final-acceptance.json",
+    "integrity_sha256": "02aa363ad06dcb95be20c608356c408e04bd3dee3aef0d7bb632769a7b668784"
   },
-  "integrity_sha256": "8ef647961c9274027153cdfb282eab3845e3c57836857bb09aa96c89d8ab6575",
+  "integrity_sha256": "04525020188b69ccfac0356b437229b3be89d6276ac2268305e1c361ace36e72",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0396.json",
     "integrity_sha256": "9a326b6302af27b4c05cd48e145f37cb1daec8fa8d264984d2d2466ab15dfaee"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0396-VR-039601.json",
-    "integrity_sha256": "a8b933973f97f3231ded780668c9f91da0cf7700c8870c1877ba3a11c43e2b4b"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0396-VR-039602.json",
+    "integrity_sha256": "c0675c00a309d9da0e71e707f0922afa84c0e3c97e32fc4c49f185cf854a223e"
   }
 }

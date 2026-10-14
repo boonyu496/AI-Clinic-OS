@@ -1,0 +1,11 @@
+{
+  "work_item_id": "ACI-0396",
+  "source": "00f85edeb7eab05c9a556747359633f43d5136a9",
+  "source_tree": "b1bb9c056ff83b4c48d9fb5091a417a06801ba50",
+  "accepted_path_bindings": 132,
+  "validation_report": "VR-039602",
+  "original_VR039601_FAIL": "PRESERVED",
+  "scope": "SAME_TAB_MAPPING_WRITE_RELOAD_PROTECTION_AND_NO_MARKER_PRE_DISPATCH_RETRY_FRONTEND_ONLY",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "9a057055832b8e9a0daf30df8d45b0ec3fbe01fa3e251b4a3d70ba594169f979"
+}

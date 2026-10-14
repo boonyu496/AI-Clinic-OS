@@ -488,3 +488,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 
 - ACI-0396 R1：原VR-039601 FAIL保持；RC-039601-01返修106合同/18最终合成图自验，等待新source独立复核。
+
+
+- ACI-0396：AP039601接受VR039602/00f85ede全132前端切片；原VR039601 FAIL保持。
+- [ACI-0397](ACI-0397.md)：AWAITING_VALIDATION；三条循环分数实际GET/source前置与DRAFT精确计划；0业务写。

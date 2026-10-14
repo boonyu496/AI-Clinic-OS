@@ -336,3 +336,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - ACI-0396 R1：原VR-039601 FAIL保持；未发送且无标记失败提示/同页重试后继，106合同与17合成图自验，DRAFT / AWAITING_VALIDATION。见既有396治理文档与R1复核入口。
+
+
+- [ACI-0397库存基准前置](./governance/ACI-0397-W12-INVENTORY-BASIS-PREFLIGHT.md)：DRAFT / AWAITING_VALIDATION；3Item/3SLE/3Bin GET200、部署16.32.0单位保护源码原字节、3精确DRAFT计划/5tests含24对抗；不称无历史/迁移或临床启用。

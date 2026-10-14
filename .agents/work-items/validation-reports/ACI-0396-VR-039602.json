@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-039602",
+  "work_item_id": "ACI-0396",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "00f85edeb7eab05c9a556747359633f43d5136a9",
+  "commands": [
+    "detached checkout of repair source 00f85ede parent 769994c1 review_base 6b4247ef tree b1bb9c05; evidence successor 52d98db8 was not the review source",
+    "independent binding of cumulative 132 paths, unchanged VR-039601, AP-039501, styles.css, and the 395 tag",
+    "corepack pnpm install --frozen-lockfile --offline",
+    "corepack pnpm --filter @ai-clinic/doctor-web test of the four frontend contract files",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck",
+    "eslint --max-warnings 0 on the six TypeScript sources",
+    "prettier --check on the seven frontend sources",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 6b4247ef137557bbe4312fa860eed8c37ca103a9",
+    "node --test .agents/scripts/request-fulfillment.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "Repair source 00f85ede parent 769994c1 review_base 6b4247ef tree b1bb9c05: cumulative 132 bindings match; VR-039601 stays FAIL and AP-039501 still binds 8df8383e with its original FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039602/conclusion.md",
+        "integrity_sha256": "c5c4b21135c000141ae654aebc7693b593f081deda19e36615af986bb2da3f95"
+      }
+    },
+    {
+      "command": "A pre-dispatch storage failure with no persisted marker sends nothing, shows an unsent recovery copy, stores no nonce, and retries persist plus readback on the next human action",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039602/conclusion.md",
+        "integrity_sha256": "c5c4b21135c000141ae654aebc7693b593f081deda19e36615af986bb2da3f95"
+      }
+    },
+    {
+      "command": "A landed, unreadable, or corrupt marker stays blocked and is not overwritten; unknown, in-flight reload, deactivation failure, and read-only list rules remain unchanged",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039602/conclusion.md",
+        "integrity_sha256": "c5c4b21135c000141ae654aebc7693b593f081deda19e36615af986bb2da3f95"
+      }
+    },
+    {
+      "command": "Frozen install, 106 mock tests, typecheck, ESLint, Prettier, governance, and 25 requirement contracts pass; 18 repair screenshots were inspected and the original failure images stay historical",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039602/conclusion.md",
+        "integrity_sha256": "c5c4b21135c000141ae654aebc7693b593f081deda19e36615af986bb2da3f95"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039602/conclusion.md",
+        "integrity_sha256": "c5c4b21135c000141ae654aebc7693b593f081deda19e36615af986bb2da3f95"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 00f85edeb7eab05c9a556747359633f43d5136a9 parent 769994c12a6783e87a7b9ed020e7b29559a01714 review_base 6b4247ef137557bbe4312fa860eed8c37ca103a9 tree b1bb9c056ff83b4c48d9fb5091a417a06801ba50",
+    "Evidence successor 52d98db88e1724df8d1743fb8766988b1e05862d is not the reviewed source",
+    "Original VR-039601 remains FAIL for source 272ea6678411fa7c66e0f5efa1fbef4fd1fbf439",
+    "Limited prior acceptance AP-039501 of 8df8383e3c4f4eed90c108fe2ddd2815e147f1d2 and VR-039501",
+    "Vitest mock fetch and synthetic component screenshots only; no real ERP, PostgreSQL, FHIR, or clinic browser session"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0396 was not granted and was not signed by this review",
+    "The displayed factor is the returned decimal string and does not establish a physical package ratio or the three recurring inventory bases",
+    "Thirty-one product clinical profiles, instructions, use basis, physician admission, and W04 remain unverified",
+    "prewrite-second-attempt-zero.jpg is byte-identical to prewrite-narrow-standard.jpg; the second zero send and later single PUT are proven by the component test and the distinct retry-success images",
+    "Screen reader, 200 percent zoom, and a new fixture browser session were not run",
+    "Cross-tab, closed-tab, cleared-storage, other-device, and durable server operation-receipt recovery were not implemented and are not accepted",
+    "Real ERP, PG, FHIR, provider calls, E2E, remote CI, build, merge, and deployment were not run",
+    "The 45 non-accepted historical records and actual Release were not re-reviewed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039602/conclusion.md",
+      "integrity_sha256": "c5c4b21135c000141ae654aebc7693b593f081deda19e36615af986bb2da3f95"
+    }
+  ],
+  "integrity_sha256": "3adfcf6b20f62f6377c8fde2cfd461f214a1470a64c84bf46cf13e346a75debf"
+}

@@ -1,0 +1,54 @@
+{
+  "work_item_id": "ACI-0397",
+  "implementation_principal": "codex@host",
+  "level": "ACTUAL_GET_ONLY_PREFLIGHT_AND_OFFLINE_DRAFT_PLANS_TESTED",
+  "readonly_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/readonly-checks.json",
+    "integrity_sha256": "2e8519c804670a211035289e5b1c23985451982124543a2bef8d5a07bf9b0118"
+  },
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/source-inspection.json",
+    "integrity_sha256": "6902b7d86d17a45210a1a429dfd94f5099ba2406c5d7b28d2d66cbb2fb0ecf69"
+  },
+  "private_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/sanitized-preflight.json",
+    "integrity_sha256": "eb1c14413f547dcf6c576f6774b451507e5c9d8354198be6585b56417992f501"
+  },
+  "generic_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/inventory-basis-preflight.py",
+    "integrity_sha256": "365f3a9cef262696387097acd137032df35f3025a1f356b44e22ccdd352a6cf8"
+  },
+  "generic_tests_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/test-inventory-basis-preflight.py",
+    "integrity_sha256": "a347f67c909bd7fc667b623b914b34cb6a5026e49f862acbfb351c8879965032"
+  },
+  "test_output_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/preflight-tests.txt",
+    "integrity_sha256": "f7dc1c65d9bf1c31f1cb9a0be1fc0c0840290cbe7f978a8864c6557dbd2fbb5e"
+  },
+  "private_plan_check_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/private-plan-check.txt",
+    "integrity_sha256": "db8e79822b22950df8219647e30a7bdab0ad24dd4c8e8b2094f90d6fdde1a8d7"
+  },
+  "top_level_unittests": 5,
+  "adversarial_subcases": 24,
+  "actual_plans": 3,
+  "original393_packaging_page_facts_hashes_unchanged": true,
+  "accepted_UI_source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+    "apps/doctor-web/src/api/clinic-api.ts": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f"
+  },
+  "UI_continuity": "ALL7_SOURCE_BYTES_UNCHANGED; no UI behavior/style added and no new visual acceptance claimed",
+  "data_ownership": "ERP operational; Medplum clinical and Knowledge ownership unchanged",
+  "permission_audit_safety": "Read-only Inventory credential and exact scoped Item validation; SLE/Bin reads anchored by previously scope-verified unique Item codes. Returned empty lists do not establish full visibility. Application clinical audit, tenant boundary E2E, conversion approval not claimed. No business action or audit policy altered.",
+  "api_schema_migration_dependency_runtime_business_changes": 0,
+  "business_writes": 0,
+  "independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "157e1678beaa75704cd1bff91a41e875730bd003bd835c44eb1c93394b1af293"
+}

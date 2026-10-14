@@ -1,0 +1,37 @@
+{
+  "work_item_id": "ACI-0397",
+  "result": "DEPLOYED_SOURCE_READ_ONLY",
+  "version_declared_in_deployed_source": "16.32.0",
+  "source_path": "/home/frappe/frappe-bench/apps/erpnext/erpnext/stock/doctype/item/item.py",
+  "source_raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279",
+  "git_sha": null,
+  "functions": [
+    {
+      "function": "check_stock_uom_with_bin",
+      "start_line": 1380,
+      "end_line": 1412,
+      "sha256": "7ea1eeace86135efc47dcfba7bf08e40903a4b387cdf4d58463ba8d553f84cf0"
+    },
+    {
+      "function": "cant_change",
+      "start_line": 1071,
+      "end_line": 1114,
+      "sha256": "255022ad87aa934cf7ae51b64478a12dcdb914a9704fe1df8180266b2c9e170d"
+    }
+  ],
+  "source_reference": {
+    "secure_ref": "secure://local/ACI-0397/deployed-erpnext-item.py",
+    "raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279"
+  },
+  "call_chain_observed": "Item.validate_uom line1006 invokes check_stock_uom_with_bin for an existing Item; same UOM returns; different SLE UOM refuses; differing Bin UOM with reserved/ordered/indented/planned positive refuses. Otherwise vendor mutates Bin UOM: inspected only, never invoked.",
+  "repo_policy": "No bypass, deleting history or direct stock_uom/balance mutation. An empty API read never grants mutation permission.",
+  "source_grade": "DEPLOYED_FILE_READ_ONLY_NOT_RUNTIME_IMAGE_OR_GIT_PROVENANCE",
+  "official_primary_references": [
+    "https://docs.frappe.io/erpnext/purchasing-in-different-unit",
+    "https://docs.frappe.io/erpnext/stock-entry"
+  ],
+  "third_party_source_copied_to_first_party": false,
+  "writes": 0,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "d437f2dd910adf17364f61c2e996adc1e72b89e0966586a7fba5e5368ead5827"
+}

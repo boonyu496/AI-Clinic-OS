@@ -378,3 +378,9 @@ output/playwright/aci0361*/** -text -whitespace
 # ACI0396 R1 preserves independent FAIL raw bytes
 .agents/work-items/validation-reports/ACI-0396-VR-039601.* -text -whitespace
 .agents/work-items/evidence/ACI-0396-VR-039601/** -text -whitespace
+
+
+# ACI0397 exact preflight / acceptance raw receipts
+.agents/work-items/evidence/ACI-0397/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0396-VR-039602.* -text -whitespace
+.agents/work-items/evidence/ACI-0396-VR-039602/** -text -whitespace
