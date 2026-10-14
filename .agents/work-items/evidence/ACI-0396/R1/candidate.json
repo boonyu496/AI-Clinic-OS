@@ -1,0 +1,569 @@
+{
+  "work_item_id": "ACI-0396",
+  "repair": "R1 / RC-039601-01",
+  "candidate_sha": "00f85edeb7eab05c9a556747359633f43d5136a9",
+  "parent_sha": "769994c12a6783e87a7b9ed020e7b29559a01714",
+  "review_base_sha": "6b4247ef137557bbe4312fa860eed8c37ca103a9",
+  "incremental_review_base_sha": "769994c12a6783e87a7b9ed020e7b29559a01714",
+  "failed_candidate_sha": "272ea6678411fa7c66e0f5efa1fbef4fd1fbf439",
+  "tree_sha": "b1bb9c056ff83b4c48d9fb5091a417a06801ba50",
+  "worktree": "C:\\Temp\\c396r1",
+  "branch": "codex/aci0396-r1-prewrite-recovery",
+  "changed_paths": 132,
+  "business_paths": 7,
+  "incremental_changed_paths": 64,
+  "incremental_business_paths": 6,
+  "path_bindings": [
+    {
+      "path": ".agents/work-items/ACI-0395.json",
+      "raw_sha256": "b412e83f24e1e16124f2c3357b33237d12aca3972590c2eb7eae67497ad4e3f0"
+    },
+    {
+      "path": ".agents/work-items/ACI-0396.json",
+      "raw_sha256": "174f60f679c4547238680316f4f3639b38c01ca2559bfd31422320e3e3c65ee3"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0396.json",
+      "raw_sha256": "9a326b6302af27b4c05cd48e145f37cb1daec8fa8d264984d2d2466ab15dfaee"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0395-owner-final-acceptance.json",
+      "raw_sha256": "b1c000fb9a8a721430fbc8662eaac11a0f88aebe0776e1e5ddd1ba68d6888800"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0395-VR-039501/conclusion.md",
+      "raw_sha256": "56533cddca5b7f8e05693514a88dc08bf4ea3baf3544b2c8c103310590763d1a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0395-accepted-freeze.json",
+      "raw_sha256": "446f5a5973db89ea86ea336ec873db97adbf1b1f1b57f6f85e631f111c30a659"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+      "raw_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/browser-observations.json",
+      "raw_sha256": "e6337f661203981df310fc5bc0d57562fd615950b001caf596436eb0f1374388"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/code-check-0.txt",
+      "raw_sha256": "a67f00e05b3e1c63bce5572e7c1d4c91a80f653988e6e84e315de0a7542679b6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/code-check-1.txt",
+      "raw_sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/code-check-2.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/code-check-3.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/code-verification.json",
+      "raw_sha256": "d28497900118eef44d450ac7c846169dd2527b9f6f90629d5c9a0a91b26ffc50"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/corrupt-marker-still-blocked.jpg",
+      "raw_sha256": "331eb0e82beaddd101a3ac3f9fef30a95287d6df269fde7dbfde7702141db260"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/deactivate-prewrite-zero.jpg",
+      "raw_sha256": "933141f7a92e7739872ce0252bd07472184b8123a5f315a903b800486bb2511e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/deactivate-retry-success.jpg",
+      "raw_sha256": "046173ecf640b1a6cf3c6e67c3aad6b3224bfc02e07fa6bb8ebb33998ff57414"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/fixture-fixture.css",
+      "raw_sha256": "53c4ace394dde228525424edee02047558046191ca59ddeed7ef876c1e1a7a39"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/fixture-index.html",
+      "raw_sha256": "0c62bad3b5918e558fb94363216d56fdc36070e4543e866bbbd1501cff2a36a6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/fixture-main.tsx",
+      "raw_sha256": "501d6ddf5a1cb1b4ac88e9313e5ecb57ab4d99baa5f35b31b17fc724abd9a0ff"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/fixture-server.mjs",
+      "raw_sha256": "fb1fbf3986a5df4205cd75d87296ccda1b591e25bd2096a884859e2960275cc3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/handoff-note.md",
+      "raw_sha256": "891ef089819f437d9ceb63c05b20d22189ea92149e31e925aa2006b219d9a2dd"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/implementation-checks.json",
+      "raw_sha256": "306648b8f4eff88fdd3a682c276813fba0fc0a5d6e984782520fd8a8b83626fa"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/inflight-after-reload.jpg",
+      "raw_sha256": "e66fd3385d5531da1f70f0806c0bfbbbff4fb0ee948e8782e0bb355dfb20b761"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/inflight-before-reload.jpg",
+      "raw_sha256": "66f17339889511c8536f7570409c64fa9dd40c6f3f8288c1ac3f7c5c9351158b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/initial-new-test-failure.txt",
+      "raw_sha256": "3b22880a706d8c71ded76484f16f6f744f5d3d9f08d35f58221aa851e69ca562"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/prewrite-desktop-extra-large.jpg",
+      "raw_sha256": "6a7720dc0b36eccfca74d1c9320a532bc31d69c90d60fecb6f5d8ef0ce73b924"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/prewrite-desktop-large.jpg",
+      "raw_sha256": "b0e28da04d1bd12be1c12686ba44351947da268af98600308f8aef83093481f2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/prewrite-desktop-standard.jpg",
+      "raw_sha256": "cd2aca585dff6fa38a8df55203d86d0349cc27ec993142d1466de08890ce686e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/prewrite-narrow-extra-large.jpg",
+      "raw_sha256": "f185c24f6fdfcb8c9a462a1d430ec035e27b8ba9b074d475eac91368606c092e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/prewrite-narrow-large.jpg",
+      "raw_sha256": "4fe158f867901d1798721cb5ea3a7a5f0c18a8611b4a9436aff22564e5156c55"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/prewrite-narrow-standard.jpg",
+      "raw_sha256": "12218b04c465d1b2ccb1ff1a2b7061934363c0180c09c586e826f0cb3ec48e7e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/prewrite-second-attempt-zero.jpg",
+      "raw_sha256": "12218b04c465d1b2ccb1ff1a2b7061934363c0180c09c586e826f0cb3ec48e7e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/repair-authorization.md",
+      "raw_sha256": "fa7178b5ffd0462dd5c59a49414d1708b8634027ca696b9cde0c9fe3904b12d3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/retry-keyboard-focus.jpg",
+      "raw_sha256": "1544e4fa3ee00401e0cc706946d85be2ec7a7ae6e49db2313d55ce68778c45cf"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/retry-success-desktop.jpg",
+      "raw_sha256": "bbfce5cf05a185098d8c0f4e9090040601e79a0208ec9ccd6e33a53148a26ea8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/retry-success-narrow.jpg",
+      "raw_sha256": "7f03df2c96f2311a147339de90f6743e1f9ba6748eb280fe8b99740050e7d74d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/review-request.md",
+      "raw_sha256": "09ee669a695f1985ef803cd6d6f05e9480336538d080b733fbb608a2038135e1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/stage-scope.txt",
+      "raw_sha256": "ff3bb4f5ac9407a528605623c034ea521370e746fc61444f26e8d9760d4ee3c4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/unknown-after-reload-narrow.jpg",
+      "raw_sha256": "5607345789f4c90d97e0df6995cdb7666c3cd723e47c5c5306d4900f15b8993a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/unknown-after-reload-read-only.jpg",
+      "raw_sha256": "75f372f3149dccd7bf2a9bf18b1455a7fd5d271958d686d2abe5777d5b8d4384"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/unknown-before-reload.jpg",
+      "raw_sha256": "4f2fbba9903b1faa3e96b3c1d858ac4b1e7591f4f2b4618289539f9656b0acaa"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification-0.txt",
+      "raw_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification-1.txt",
+      "raw_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification-2.txt",
+      "raw_sha256": "c6bf829b0e748e0c638b805a8dd4b4b2166a7efc15b8bd383f28081e039e7f3f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification-3.txt",
+      "raw_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification-4.txt",
+      "raw_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification-5.txt",
+      "raw_sha256": "98e5c6a0ebfd3198179960d9387618b390143f590c3a0b3295e963d8e3335bd1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification-6.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification-7.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/verification.json",
+      "raw_sha256": "b47784d28133b803bf7bf87e65bbceb079d970d35213c9e22c505159708dad2b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/R1/visual-verification.json",
+      "raw_sha256": "8953f4ac1d622081af63f9304cc2fbacaf8844241f97028d524337211358df34"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/acceptance-checks.json",
+      "raw_sha256": "feb51c8a2ec3b255c6b0dd4320be22384096fa62fb32f0cdade054787b5207e3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/basis-loading.jpg",
+      "raw_sha256": "adbb13851f8101c17b4c750ce4b1e2d5ffcefec18bfdc13469f957904dc55667"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/candidate.json",
+      "raw_sha256": "4647cb9466afc89ad0a8a771e7e46a93e10343ae65476b8e5aa3e89adab3f8bc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/code-check-0.txt",
+      "raw_sha256": "bc58fec445ea7617d5dff0ea413ad5a4b78e9239f557af5d1b49193b5fc92035"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/code-check-1.txt",
+      "raw_sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/code-check-2.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/code-check-3.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/code-verification.json",
+      "raw_sha256": "5a51172c9f80182273685354eb7af1ceca7b72fb32db9edea281ea280b2043aa"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/drift.jpg",
+      "raw_sha256": "680fb650ff26cb20b44924805559f3046fbc9c2f38ac84b8240170b34695cc5d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/empty-search.jpg",
+      "raw_sha256": "c1b313477243cc63c0f4310d8a807d8e81a88660c8c79a10e98bb216745b25b6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/fixture-fixture.css",
+      "raw_sha256": "53c4ace394dde228525424edee02047558046191ca59ddeed7ef876c1e1a7a39"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/fixture-index.html",
+      "raw_sha256": "2b82fddd416c923d221f0fd227c4b77f6dac268713cfa54e130eb71d1d0f66f8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/fixture-main.tsx",
+      "raw_sha256": "03636e9efa02635b95b362f159df249c15df21047daa350e2ee84ed62c44d26d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/fixture-server.mjs",
+      "raw_sha256": "1b7c741269d880c92d8dbb8f2d53a1f4c395e52db6fb92930b49867da53e4102"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/focus-load-order-before.jpg",
+      "raw_sha256": "d71bede3d9efebd1a610ec37883989ebc3d59e83dcd6b6da7c8cc174f2138afc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/handoff-note.md",
+      "raw_sha256": "0c2f092c3a8e3e5c150d8419622af53d99b188c8788a25d7d9c771261e8ad2e2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/implementation-checks.json",
+      "raw_sha256": "c9e3aa03206967232ba099a652d405b5fd15cb0e5cd4d0e83cd2b7c92703dcb8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/inflight-before-reload.jpg",
+      "raw_sha256": "acf70d0c9a46371f50a82115e056a7bcb897a87f8dc33d1d532671fccc1bb1f3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/inflight-restored-unknown.jpg",
+      "raw_sha256": "55afb83331295f5929ae8aee820140f28f98eb7df3892eaaa61e494f76c3c468"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/initial-lint-failure.txt",
+      "raw_sha256": "bc94788ed6514c2bcc04fdee4df1c0b867a39eb8b360ed178e017358c2208934"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/list-loading.jpg",
+      "raw_sha256": "61338ff15708bee25efe1ad795b1a9e0656bddcbc710eaa2d0ea2ecd83224246"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/missing-profile.jpg",
+      "raw_sha256": "34292894018b359a10442789fdf3c20b063503494390f34bcf5a07e69926e160"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/original-work-item-0395-shared.json",
+      "raw_sha256": "f89c5e09ece2f316240b6ef440d19eadda15081fff5c94ad0752d1c3968a3dd1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/owner-authorization.md",
+      "raw_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/postcommit.json",
+      "raw_sha256": "371f3a5e6798ae6369cc72efa333861ab2f24a6e7cebbee84da43494d5222b0d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/read-failure.jpg",
+      "raw_sha256": "80a20c257056c459fe094327906a93726e261524a792eab7a469866d146aa744"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/ready-desktop-extra-large.jpg",
+      "raw_sha256": "ede31c58df9481f61a1b9f5ca5e45c5e98a5d72087c34031d28586be3b2a3f3e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/ready-desktop-large.jpg",
+      "raw_sha256": "181c76828329bfb0f27e5a6b53d6239b3048e07fd1f3ed54ccf40d4c02e3a467"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/ready-desktop-standard.jpg",
+      "raw_sha256": "d5c18a66a37c5b41cb964b43e868e9712f6354396a03b891357deadf99a7d0c2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/ready-geometry.json",
+      "raw_sha256": "9c6cab0d2370995cba05ffc532db1115848aa466e4253ef878595f564a60f467"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/ready-keyboard-technical.jpg",
+      "raw_sha256": "1842e544dfdea4088948adef3721e43caabf00f5749d86908ce262e84b17cc41"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/ready-narrow-extra-large.jpg",
+      "raw_sha256": "aca402d0e5b6cc2d97d981afcae9a3379c4f4cd43a08c72bb875ed850c32ca3f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/ready-narrow-large.jpg",
+      "raw_sha256": "bc2668fd5fd8e623236402d126e2e2beed0a713c5060450ab2b546915c16affb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/ready-narrow-standard.jpg",
+      "raw_sha256": "df3952219a491edfa9d40e2c43ce4f1012d58bd2313b5672df6fdcd70d103fb6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/restored-desktop-extra-large.jpg",
+      "raw_sha256": "f0ad41d04ecd53982ea44d0652a21cd088f5d8aef1f4953f8c32a3346294c908"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/restored-desktop-large.jpg",
+      "raw_sha256": "14a21f24b51be1b89e263f8eab4bd41e8648ff4292c8cda91ae231aeaf77f8de"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/restored-desktop-standard.jpg",
+      "raw_sha256": "1f76e4a600af5579ce10ff00b78f7da812c56d045f09bedb34a158d17367cda9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/restored-geometry.json",
+      "raw_sha256": "aabc05e3642e3feabd3bbf25f48ffbfdd240a86775d8bf4af82a40169718c149"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/restored-keyboard-correlation.jpg",
+      "raw_sha256": "c465dd9963f4170cbd4be9a7b6aa8eec92204a5b23cbb1b44783dba123daa390"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/restored-narrow-extra-large.jpg",
+      "raw_sha256": "0f0b63d2a4218f2cec088803d560a88d0a20d876f9cc7aeb2dd26e119c3e5a6f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/restored-narrow-large.jpg",
+      "raw_sha256": "7e42a4465e1a732790d128478ef6f844c60103f91dbca7f109489661ce20b2a0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/restored-narrow-standard.jpg",
+      "raw_sha256": "6c2c5f234f87b90f47d7d54af6188ccb3fe8f57ef28ed0443380d84becf94202"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/review-request.md",
+      "raw_sha256": "5d6464fd9ebaf1f636ac3c201cbce4b595a858af4528349eec89fdf6b376c871"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/saved-refresh-failure.jpg",
+      "raw_sha256": "4346dc570b783c97e3ef3e32b7ad3fe893a956888070ad18918e91548abeee2f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/search-loading.jpg",
+      "raw_sha256": "93a25087ddd503bc20de04d66eacea543a44e6d44c856f5a07691840450e25aa"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/stage-scope.txt",
+      "raw_sha256": "4325bf1af56dd3cc8a7cd9cd4c828a5b8f8a58aac68e6df76208d5447e686124"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/storage-corrupt-desktop.jpg",
+      "raw_sha256": "d1d063875091d0aed8b43d47cf6cc8eef7f3bd68b25b7963765bb214ac1ea472"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/storage-corrupt-narrow.jpg",
+      "raw_sha256": "0034d012e8092eb74e9427c29744f0edb84ec0ec7917e28e47704d58e6d78d8a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/storage-prewrite-denied.jpg",
+      "raw_sha256": "21a325de33080eb3878cee9907729434885e3a74dc6a5a1876d7dc4ee9bd5e08"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/unknown-before-reload.jpg",
+      "raw_sha256": "9aeb9f8b309b3c7d7f68e6ea842be719619d5f048914a925cccde5630c0d4751"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification-0.txt",
+      "raw_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification-1.txt",
+      "raw_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification-2.txt",
+      "raw_sha256": "c6bf829b0e748e0c638b805a8dd4b4b2166a7efc15b8bd383f28081e039e7f3f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification-3.txt",
+      "raw_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification-4.txt",
+      "raw_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification-5.txt",
+      "raw_sha256": "8430c5d79a8308a2a5791f58fe809f651a48ce85268b7db607a36b6c22566ec6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification-6.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification-7.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/verification.json",
+      "raw_sha256": "2b008706102d1e240daa35aff343864cb978232d84b62d153f3a1ebb87763cfe"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396/visual-verification.json",
+      "raw_sha256": "2b846b0b05271babcf19bcbf78a45f7831039a6172cd40c211054128184edce1"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0395.md",
+      "raw_sha256": "3dcc22ed99bca47ff61456e4503b26b39ec0a1d1c40d4031dddb6f40a786251e"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0396.md",
+      "raw_sha256": "0f14edda95aa275b851d568c6a411b74efe4084dca88069b8c9f45a249dd7b7c"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_sha256": "83378ac29b9453d7545e069c044d0814b660c0786d167618ea3f213f77758bcc"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0396.json",
+      "raw_sha256": "59814b7e7a561ebbde72f50e237225fdd61af81f7b6ab0b26b2c5574432d1efd"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0395-VR-039501.json",
+      "raw_sha256": "cf6314ba63d2eed139fb0bc90d49c303ab05fc2c331ca4aa21d2e81a1f8226ac"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0395-VR-039501.md",
+      "raw_sha256": "f5f2b50336da80af7ed72d49a7015b2affe320b589eb0aaadf62861b352e7fd0"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0396-VR-039601.json",
+      "raw_sha256": "a8b933973f97f3231ded780668c9f91da0cf7700c8870c1877ba3a11c43e2b4b"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0396-VR-039601.md",
+      "raw_sha256": "23c245508fbd15ce5a1e300812a51b1d34952eabf8201959e08ad0dadb708dc7"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_sha256": "9f3a608a98bb40f69a31b9eab616098c0b2cfb1c9b24071bdf778dd739062a4d"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "raw_sha256": "962727e4fadeae5673f3f5d37c50afc84f987f9f392ab51067a7d2aa756e27e0"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "raw_sha256": "246f1fb03022a3f1488a330469ee26468453c2f689378e7be9cc7637deab171c"
+    },
+    {
+      "path": "apps/doctor-web/src/AppDrugErpMappingPanel.css",
+      "raw_sha256": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1"
+    },
+    {
+      "path": "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+      "raw_sha256": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76"
+    },
+    {
+      "path": "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+      "raw_sha256": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "raw_sha256": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+      "raw_sha256": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33"
+    },
+    {
+      "path": "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts",
+      "raw_sha256": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f"
+    },
+    {
+      "path": "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts",
+      "raw_sha256": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_sha256": "692d81b3bae4969e869cdb01cf7b356c59ef648b1a10063b160100567faf4fc4"
+    },
+    {
+      "path": "docs/governance/ACI-0396-MAPPING-RELOAD-GUARD-AND-UI-CONTINUITY.md",
+      "raw_sha256": "b0b019259cdf94581663c0a589aec9758c8f115629c16f29dedc63d4339f7638"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw_sha256": "3a1a172250d5876ded3c58d5dab3ddf1b552e4d1291bbb8b36e9bf59b45a920b"
+    }
+  ],
+  "source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+    "apps/doctor-web/src/api/clinic-api.ts": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f"
+  },
+  "prior_failed_candidate_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0396/candidate.json",
+    "integrity_sha256": "4647cb9466afc89ad0a8a771e7e46a93e10343ae65476b8e5aa3e89adab3f8bc"
+  },
+  "prior_fail_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0396-VR-039601.json",
+    "integrity_sha256": "a8b933973f97f3231ded780668c9f91da0cf7700c8870c1877ba3a11c43e2b4b"
+  },
+  "review_scope_note": "Full cumulative7 frontend and governance scope since6b plus R1 incremental6 files since7699. Original failed evidence remains immutable. Evidence successor is not source.",
+  "actual_result": "106 mock tests, type/lint/format, strict6/raw/governance/25 requirement tests,18 fresh final synthetic IAB images including prewrite6 combos and same-page retry/deactivate/keyboards/actual reload blocks. No real ERP/PG/FHIR/fullE2E.",
+  "own_independent_review": "AWAITING",
+  "clinical_or_release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "b366d7ee265bcd9faa023b7cbb0dcae44758ce36bb74378ce3f97732733c10b8"
+}
