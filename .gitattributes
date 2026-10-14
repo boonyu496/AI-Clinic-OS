@@ -384,3 +384,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0397/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0396-VR-039602.* -text -whitespace
 .agents/work-items/evidence/ACI-0396-VR-039602/** -text -whitespace
+
+
+# ACI0398 exact native history / source receipts
+.agents/work-items/evidence/ACI-0398/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0397-VR-039701.* -text -whitespace
+.agents/work-items/evidence/ACI-0397-VR-039701/** -text -whitespace

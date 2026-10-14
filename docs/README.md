@@ -339,3 +339,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0397库存基准前置](./governance/ACI-0397-W12-INVENTORY-BASIS-PREFLIGHT.md)：DRAFT / AWAITING_VALIDATION；3Item/3SLE/3Bin GET200、部署16.32.0单位保护源码原字节、3精确DRAFT计划/5tests含24对抗；不称无历史/迁移或临床启用。
+
+
+- [ACI0398原生历史证据](./governance/ACI-0398-W12-NATIVE-HISTORY-EVIDENCE.md)：DRAFT / AWAITING_VALIDATION；3native GET与仅未取消历史含义、版本init/源码7raw切片/可定位采集器及owner3实物一致事实；不解除全历史/订单/库存或临床门禁。

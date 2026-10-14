@@ -1,0 +1,98 @@
+{
+  "work_item_id": "ACI-0398",
+  "actual_native_GETs": 3,
+  "statuses": [
+    200,
+    200,
+    200
+  ],
+  "native_stock_exists_flags": [
+    0,
+    0,
+    0
+  ],
+  "flag_semantics": "NO_UNCANCELLED_SLE_AT_READ_TIME; NOT_ALL_HISTORY_CLEARANCE",
+  "native_metadata_view_seen_may_be_recorded": true,
+  "stock_unit_mapping_or_balance_mutations_requested": 0,
+  "all_history_reservations_or_migration_authorized": false,
+  "owner_reported_physical_fields_match": 3,
+  "owner_fact_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/owner-physical-match.md",
+    "integrity_sha256": "47a3e7aeb5dc7625018c6d9765aa7f77dba3be11b60545e5362e6b0757cbd84d"
+  },
+  "formal_product_mapping_clinical_confirmation_authorized": false,
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0398/aci0398_collect_source.py",
+      "raw_sha256": "11bac51f6d8bf7142cf537ceebb09eb8a5d6fec2a1c012544b9e81c679fcd932"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/aci0398_native_read.py",
+      "raw_sha256": "b943ed9ebeaf11ca4890bb24e7138c3335cbb347e02c4ba1a9e067e7528862fd"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/aci0398_owner_facts.py",
+      "raw_sha256": "bb1acd28c315eab49454ad609e69f9750631b412653555b7f863775e0e43b936"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/aci0398_private.py",
+      "raw_sha256": "c4c572d4d8b4b66ea7811c34fd3114471f75c2f67df979e5ab7bb152f98bc224"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/deployed-source-receipt-private.json",
+      "raw_sha256": "d28dc05c1e29b17c2eb9ec8a2ca6704b521e1e06a1e2ee6c15f1af22168ae79f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/erp-item.py",
+      "raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/erp-version.py",
+      "raw_sha256": "f053df4095bd42d098203ecf29e7e9cffa7770b04414ca6fd70adfb75de5fc70"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/frappe-form-load.py",
+      "raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/native-history-classification-private.json",
+      "raw_sha256": "bf7f555b5d8049c5d34798a4f2a3dade1b6d500d6b64dd46e84cdcc29f3a2068"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/native-history-private.json",
+      "raw_sha256": "c96d274fd47d29010bf897530f570f6497b693f3d04c4c1364a90a2eb335b701"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/owner-physical-match-private.json",
+      "raw_sha256": "aaf5527f6f8a2d09e557212ac2b19681e959342133d00da021141e8e8ba9e678"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/reproducible-source-proof-private.json",
+      "raw_sha256": "0942de9db26084bb2edd455e2d992c613b81eb065436f4acc8398c7b38542bf4"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/source397-aci0397_private_plan.py",
+      "raw_sha256": "266fafb375369e1b2311c8c66473554a7ee8cf0f5447bbf23abe2becb797050f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/source397-aci0397_read.py",
+      "raw_sha256": "e1e9a9d4e9315f2d78cc3c507e33ae4395ae43f17fbb4f91a75949318dabd7ab"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/source397-aci0397_read_reservations.py",
+      "raw_sha256": "d19d78da6038efa4e3240b04599a39f1834fc227dfb47a7f9d88bae1f693b69f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/source397-aci0397_read_source.py",
+      "raw_sha256": "4e6bec4069353ffd89fb75f3bb8e74a3f1b5cb1a2ab6db8385cbe54698e6ac2b"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0398/三条实物包装核对单.md",
+      "raw_sha256": "3b7d8d293d06d7d6b30f24f9bc5ddf989c8254920917facc27bf9703adfb04e6"
+    }
+  ],
+  "full_native_docs_comments_persisted": false,
+  "ordinary_patient_or_credentials_logging": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "8874941ae0bfafd11d58fe57d1e65ef8e3f77e6583e1208cc18c675cf165a235"
+}

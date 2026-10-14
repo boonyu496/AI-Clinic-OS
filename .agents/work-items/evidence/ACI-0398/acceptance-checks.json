@@ -1,0 +1,11 @@
+{
+  "work_item_id": "ACI-0397",
+  "source": "c5c52c6c23b00984bea7a6d51a49a49d2221344d",
+  "source_tree": "6bba580f0a5578c26a17c37fd832ce09799b1c79",
+  "accepted_path_bindings": 42,
+  "validation_report": "VR-039701",
+  "scope": "GET_ONLY_INVENTORY_BASIS_PREFLIGHT_AND_OFFLINE_DRAFT_EXACT_UNIT_PLANS_ONLY",
+  "unverified_items": "PRESERVED_VERBATIM_IN_AP",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "e13d07cc6387ec0b98abbc62f37936d9b3a0deddb4f544bf2b39218d481babd4"
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0398",
+  "correlation_id": "cc50a90d-f212-46fa-98f5-aa09903da33f",
+  "causation_id": "5febf6da-9c6e-4018-ba0a-009edc2f8da8",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0398/owner-authorization.md",
+        "integrity_sha256": "25f462297608755cb9eaff7caa9e0378e3669c621a71625bb05249e901d43cf9",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "d47370cba94a842c277ef1f656012d2192e154cbf9d77a3db7a2ea35afac77ab"
+    }
+  },
+  "message_id": "5cee294c-098c-4250-b106-47c1aa6d452b",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0398/owner-authorization.md",
+      "integrity_sha256": "25f462297608755cb9eaff7caa9e0378e3669c621a71625bb05249e901d43cf9",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0398-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0398-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W12/B1复用397三条DRAFT计划，补部署ERP Item原生onload历史证据及Frappe读权限链；版本init/模块原字节和片段统一rawSHA、只读采集工具可复现。区分未取消SLE与所有历史/订单预留，不解锁变更；产三条私有实物核对单与严格离线分类负例，0真实业务修改。",
+  "non_goals": [
+    "不复制私人产品/单据/完整native响应或凭据到Git、不直接数据库访问",
+    "不修改旧单位/余额/历史/真实产品或mapping/profile，不将stock_exists0/空列表等同无全历史/无预留或允许迁移",
+    "不执行ERP validation/Bin update/删除事务，不触发写业务方法，不越临床/产品确认权限",
+    "不改接受server/UI7或schema/迁移/依赖/CI/registry/selector，不build/push/merge/deploy"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0397.json",
+    ".agents/work-items/handoffs/ACI-0397.md",
+    ".agents/work-items/approvals/ACI-0397-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0397-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0397-VR-039701.*",
+    ".agents/work-items/evidence/ACI-0397-VR-039701/*",
+    ".agents/work-items/ACI-0398.json",
+    ".agents/work-items/task-requests/ACI-0398.json",
+    ".agents/work-items/agent-outputs/ACI-0398.json",
+    ".agents/work-items/handoffs/ACI-0398.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0398/*",
+    "docs/governance/ACI-0398-W12-NATIVE-HISTORY-EVIDENCE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不复制私人产品/单据/完整native响应或凭据到Git、不直接数据库访问",
+    "不修改旧单位/余额/历史/真实产品或mapping/profile，不将stock_exists0/空列表等同无全历史/无预留或允许迁移",
+    "不执行ERP validation/Bin update/删除事务，不触发写业务方法，不越临床/产品确认权限",
+    "不改接受server/UI7或schema/迁移/依赖/CI/registry/selector，不build/push/merge/deploy"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0398/owner-authorization.md",
+      "integrity_sha256": "25f462297608755cb9eaff7caa9e0378e3669c621a71625bb05249e901d43cf9",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "AP039701/VR039701/c5c52c6c全42Gitraw及原unverified原句保持",
+    "部署onload/stock_ledger_created/getdoc权限链实际字节/版本init/行片段raw可重现，不用AST截取含义冒充连续行hash",
+    "同scope三条Item原生读结果严格验证id/scope/标志类型；未取消与全部历史分开，错误/缺标志/403/错scope不推出不存在",
+    "通用采集器无硬编码业务清单或凭据，实际过程脚本和私人输出hash可重现定位；原397所有原件不改",
+    "相称负例/实际3计划对齐与私有实物核对单、strict/schema/raw/治理/25需求/fullscope通过，UI/server保持"
+  ],
+  "acceptance_criteria": [
+    "AP039701/VR039701/c5c52c6c全42Gitraw及原unverified原句保持",
+    "部署onload/stock_ledger_created/getdoc权限链实际字节/版本init/行片段raw可重现，不用AST截取含义冒充连续行hash",
+    "同scope三条Item原生读结果严格验证id/scope/标志类型；未取消与全部历史分开，错误/缺标志/403/错scope不推出不存在",
+    "通用采集器无硬编码业务清单或凭据，实际过程脚本和私人输出hash可重现定位；原397所有原件不改",
+    "相称负例/实际3计划对齐与私有实物核对单、strict/schema/raw/治理/25需求/fullscope通过，UI/server保持"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "fcf0280eb0c98dcd548e48542108d8b91197f32124c157496f0f924c8cbd9950"
+}

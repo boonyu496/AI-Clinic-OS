@@ -492,3 +492,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0396：AP039601接受VR039602/00f85ede全132前端切片；原VR039601 FAIL保持。
 - [ACI-0397](ACI-0397.md)：AWAITING_VALIDATION；三条循环分数实际GET/source前置与DRAFT精确计划；0业务写。
+
+
+- ACI0397：AP039701接受VR039701/c5c52c6c全42只读前置。
+- [ACI0398](ACI-0398.md)：AWAITING_VALIDATION；原生3Item历史/源码7raw片段/owner3实物事实，0库存变更。

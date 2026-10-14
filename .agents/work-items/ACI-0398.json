@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0398",
+  "title": "W12原生ERP历史读证据与源码可复现绑定",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/B1复用397三条DRAFT计划，补部署ERP Item原生onload历史证据及Frappe读权限链；版本init/模块原字节和片段统一rawSHA、只读采集工具可复现。区分未取消SLE与所有历史/订单预留，不解锁变更；产三条私有实物核对单与严格离线分类负例，0真实业务修改。",
+  "non_goals": [
+    "不复制私人产品/单据/完整native响应或凭据到Git、不直接数据库访问",
+    "不修改旧单位/余额/历史/真实产品或mapping/profile，不将stock_exists0/空列表等同无全历史/无预留或允许迁移",
+    "不执行ERP validation/Bin update/删除事务，不触发写业务方法，不越临床/产品确认权限",
+    "不改接受server/UI7或schema/迁移/依赖/CI/registry/selector，不build/push/merge/deploy"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0397.json",
+    ".agents/work-items/handoffs/ACI-0397.md",
+    ".agents/work-items/approvals/ACI-0397-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0397-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0397-VR-039701.*",
+    ".agents/work-items/evidence/ACI-0397-VR-039701/*",
+    ".agents/work-items/ACI-0398.json",
+    ".agents/work-items/task-requests/ACI-0398.json",
+    ".agents/work-items/agent-outputs/ACI-0398.json",
+    ".agents/work-items/handoffs/ACI-0398.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0398/*",
+    "docs/governance/ACI-0398-W12-NATIVE-HISTORY-EVIDENCE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不复制私人产品/单据/完整native响应或凭据到Git、不直接数据库访问",
+    "不修改旧单位/余额/历史/真实产品或mapping/profile，不将stock_exists0/空列表等同无全历史/无预留或允许迁移",
+    "不执行ERP validation/Bin update/删除事务，不触发写业务方法，不越临床/产品确认权限",
+    "不改接受server/UI7或schema/迁移/依赖/CI/registry/selector，不build/push/merge/deploy"
+  ],
+  "acceptance_criteria": [
+    "AP039701/VR039701/c5c52c6c全42Gitraw及原unverified原句保持",
+    "部署onload/stock_ledger_created/getdoc权限链实际字节/版本init/行片段raw可重现，不用AST截取含义冒充连续行hash",
+    "同scope三条Item原生读结果严格验证id/scope/标志类型；未取消与全部历史分开，错误/缺标志/403/错scope不推出不存在",
+    "通用采集器无硬编码业务清单或凭据，实际过程脚本和私人输出hash可重现定位；原397所有原件不改",
+    "相称负例/实际3计划对齐与私有实物核对单、strict/schema/raw/治理/25需求/fullscope通过，UI/server保持"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0398.json",
+    "integrity_sha256": "17385a88a7473224b26816761e15217f59d77dea220800c4c63f96922d5c96f4"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/owner-authorization.md",
+    "integrity_sha256": "25f462297608755cb9eaff7caa9e0378e3669c621a71625bb05249e901d43cf9"
+  },
+  "integrity_sha256": "f828b1730c374d040608818b66555d4b96da1aa46f52e32a05ca52cc3be6557f",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0398.json",
+    "integrity_sha256": "853cacda8836173adc18fddc6c5e21044c5614d7077d34ffcd1b28074278dbe8"
+  }
+}

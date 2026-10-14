@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-039701",
+  "work_item_id": "ACI-0397",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "c5c52c6c23b00984bea7a6d51a49a49d2221344d",
+  "commands": [
+    "detached checkout of final source c5c52c6c parent and review_base 52d98db8 tree 6bba580f; evidence successor 7bf51734 was not the review source",
+    "independent binding of cumulative 42 paths and AP-039601 132 paths at 00f85ede",
+    "private 393 source replay of prepare_plan against the three saved plans",
+    "python .agents/work-items/evidence/ACI-0397/test-inventory-basis-preflight.py",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 52d98db88e1724df8d1743fb8766988b1e05862d",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the preflight document and the request ledger"
+  ],
+  "results": [
+    {
+      "command": "Final source c5c52c6c review_base 52d98db8 tree 6bba580f: cumulative 42 bindings match and contain no business or control code; AP-039601 binds 00f85ede, VR-039602, and 132 paths while VR-039601 stays FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0397-VR-039701/conclusion.md",
+        "integrity_sha256": "4ca9ca7d762345a59a91dccd7449d2ecedb257fadc885d03997d3312387a8cfb"
+      }
+    },
+    {
+      "command": "Three frozen recurring fractions replay into exact 1/n DRAFT plans with no clinical unit, conversion version, migration, or write authorization",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0397-VR-039701/conclusion.md",
+        "integrity_sha256": "4ca9ca7d762345a59a91dccd7449d2ecedb257fadc885d03997d3312387a8cfb"
+      }
+    },
+    {
+      "command": "Saved Item, SLE, and Bin observations are nine GET 200 results; empty rows stay labeled as not proof of absent history, reservations, or zero balance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0397-VR-039701/conclusion.md",
+        "integrity_sha256": "4ca9ca7d762345a59a91dccd7449d2ecedb257fadc885d03997d3312387a8cfb"
+      }
+    },
+    {
+      "command": "The deployed item.py hash and check_stock_uom_with_bin excerpt match; the terminal Bin update was inspected and not invoked",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0397-VR-039701/conclusion.md",
+        "integrity_sha256": "4ca9ca7d762345a59a91dccd7449d2ecedb257fadc885d03997d3312387a8cfb"
+      }
+    },
+    {
+      "command": "Five offline tests, governance, 25 requirement contracts, and scoped Prettier pass; nine live GETs were not reissued",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0397-VR-039701/conclusion.md",
+        "integrity_sha256": "4ca9ca7d762345a59a91dccd7449d2ecedb257fadc885d03997d3312387a8cfb"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0397-VR-039701/conclusion.md",
+        "integrity_sha256": "4ca9ca7d762345a59a91dccd7449d2ecedb257fadc885d03997d3312387a8cfb"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate c5c52c6c23b00984bea7a6d51a49a49d2221344d parent 52d98db88e1724df8d1743fb8766988b1e05862d review_base 52d98db88e1724df8d1743fb8766988b1e05862d tree 6bba580f0a5578c26a17c37fd832ce09799b1c79",
+    "Evidence successor 7bf51734c1ab0c125c2e5a013ccf9c609b24f4d1 is not the reviewed source",
+    "Limited prior acceptance AP-039601 of 00f85edeb7eab05c9a556747359633f43d5136a9 and VR-039602",
+    "Offline plan replay and saved GET receipts only; no new ERP call, PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0397 was not granted and was not signed by this review",
+    "The published cant_change excerpt hash does not reproduce from item.py, and that excerpt does not mention stock_uom",
+    "The version string 16.32.0 is not inside the hashed item.py; Git SHA is null and the runtime image was not verified",
+    "The nine GET observations were re-read from private receipts and were not reissued; the four collector scripts were not in the private artifact directory",
+    "Authoritative history, open-document reservations, physical package confirmation, batch quantity and minor-unit value, audited inventory transactions, and rollback remain unsatisfied",
+    "Real ERP writes, PG, FHIR, clinical E2E, remote CI, build, merge, and deployment were not run",
+    "The 31 product clinical profiles, W04, 45 historical records, and actual Release were not re-reviewed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0397-VR-039701/conclusion.md",
+      "integrity_sha256": "4ca9ca7d762345a59a91dccd7449d2ecedb257fadc885d03997d3312387a8cfb"
+    }
+  ],
+  "integrity_sha256": "6dfccdd1094279364c26458012a0c03f208f85d753fcd857849e39e4203d7c0f"
+}

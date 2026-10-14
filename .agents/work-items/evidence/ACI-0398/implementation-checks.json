@@ -1,0 +1,58 @@
+{
+  "work_item_id": "ACI-0398",
+  "implementation_principal": "codex@host",
+  "level": "NATIVE_GET_OBSERVATION_SOURCE_RAW_BINDING_AND_OFFLINE_CLASSIFICATION_TESTED",
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/source-binding.json",
+    "integrity_sha256": "f9480a0fde0551db52f7a4e21c331384a193e7308ec50e9ca63bd4b709a5bac1"
+  },
+  "native_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/sanitized-native-evidence.json",
+    "integrity_sha256": "108ccc1a4c5588b454065c7defa8410b54d4a18606bf8402caf0fdc3bd99bc47"
+  },
+  "owner_physical_fact_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/owner-physical-match.md",
+    "integrity_sha256": "47a3e7aeb5dc7625018c6d9765aa7f77dba3be11b60545e5362e6b0757cbd84d"
+  },
+  "code_check_refs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0398/code-check-0.txt",
+      "integrity_sha256": "9f19866c8af7bd0425354480972b9749c259e92bd47393c4d7e76dcf44f46db3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0398/code-check-1.txt",
+      "integrity_sha256": "1a8bcc719762a181cdc19658980d18162cd66683de3c8cf3d526135c5c644027"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0398/code-check-2.txt",
+      "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    }
+  ],
+  "collector_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/collect-native-item-history.mjs",
+    "integrity_sha256": "9b537b3a053610dd892120a1cd4eb8c4fb7455afa4920282a46e7e28481986af"
+  },
+  "classification_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/native-history-proof.py",
+    "integrity_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+  },
+  "native_collector_tests": 14,
+  "offline_classification_tests": 8,
+  "actual_native_reads": 3,
+  "raw_source_slices": 7,
+  "accepted_UI_source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+    "apps/doctor-web/src/api/clinic-api.ts": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f"
+  },
+  "business_control_API_schema_migration_dependency_changes": 0,
+  "permissions_audit_safety": "Native Frappe getdoc checks Item read permission then onload/field-level reads, may add viewed/seen metadata; operator inventory credential in existing integration context only. No validation/save/post/update methods invoked, no directDB connection, no full doc/comment persistence, no clinical audit or complete history proof claimed.",
+  "data_ownership": "ERP operational, Medplum clinical, Knowledge knowledge unchanged",
+  "own_independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "afa9a3e1ef0890c5f63024d9edcc11f4a4860e807d7d2811aac670d2e47a892d"
+}

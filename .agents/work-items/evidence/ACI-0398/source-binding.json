@@ -1,0 +1,120 @@
+{
+  "work_item_id": "ACI-0398",
+  "source_receipt": {
+    "secure_ref": "secure://local/ACI-0398/reproducible-source-proof-private.json",
+    "raw_sha256": "0942de9db26084bb2edd455e2d992c613b81eb065436f4acc8398c7b38542bf4"
+  },
+  "files": [
+    {
+      "file": "erp-item.py",
+      "raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279"
+    },
+    {
+      "file": "erp-version.py",
+      "raw_sha256": "f053df4095bd42d098203ecf29e7e9cffa7770b04414ca6fd70adfb75de5fc70"
+    },
+    {
+      "file": "frappe-form-load.py",
+      "raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e"
+    }
+  ],
+  "version_declaration": "16.32.0",
+  "version_source_file": "erp-version.py",
+  "version_source_raw_sha256": "f053df4095bd42d098203ecf29e7e9cffa7770b04414ca6fd70adfb75de5fc70",
+  "raw_slices": [
+    {
+      "file": "erp-item.py",
+      "file_raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279",
+      "function": "onload",
+      "start_line": 157,
+      "end_line": 161,
+      "raw_sha256": "63a80ffd61d4a01b59fa830f35ba5c7be2fa171fa12fb5d37a61469c170305e3",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "erp-item.py",
+      "file_raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279",
+      "function": "stock_ledger_created",
+      "start_line": 587,
+      "end_line": 596,
+      "raw_sha256": "f3d7e6d4f3ab36810dc7ea3b3b744c241e5c116f4874dd319e9ba1110d2e913b",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "erp-item.py",
+      "file_raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279",
+      "function": "validate_uom",
+      "start_line": 1004,
+      "end_line": 1021,
+      "raw_sha256": "35006bda08bd3a30f13e16619d874792ed06558886bf297d035c7e8ed4ced1b8",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "erp-item.py",
+      "file_raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279",
+      "function": "check_stock_uom_with_bin",
+      "start_line": 1380,
+      "end_line": 1412,
+      "raw_sha256": "2948a0fe169eca9195aa5103d76cf4b471bb93fbe77a0142b37b7a67b03fe23b",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "erp-item.py",
+      "file_raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279",
+      "function": "cant_change",
+      "start_line": 1071,
+      "end_line": 1114,
+      "raw_sha256": "aad005293751f25dcd0f2cea39c48bd2f2256eb9822f754596a1361b51dd0894",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "frappe-form-load.py",
+      "file_raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e",
+      "function": "getdoc",
+      "start_line": 21,
+      "end_line": 57,
+      "raw_sha256": "ae593ee1e5584979ae7bdca1ca17f06c49fbb8a943691b613fc9016595246128",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "frappe-form-load.py",
+      "file_raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e",
+      "function": "run_onload",
+      "start_line": 369,
+      "end_line": 371,
+      "raw_sha256": "f73c2a3d84c1c32c4abf115c53c9b6f26aaf2acd83910bf96d2c482da0b899dc",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    }
+  ],
+  "raw_slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS",
+  "active_history_semantics": "Item.stock_ledger_created queries is_cancelled=0 only",
+  "all_history_semantics": "check_stock_uom_with_bin queries SLE without is_cancelled filter; native zero cannot prove absent cancelled/history",
+  "native_permission_chain": "getdoc checks read permission before onload and field-level read permissions; calls add_viewed/add_seen, may record metadata",
+  "old397_cant_change": "ORIGINAL_AST_SEGMENT_HASH_RETAINED_NOT_RAW_LINE_PROOF; NEW_INCLUSIVE_RAW_LINE_HASH_SUPPLIED",
+  "original397_collectors": [
+    {
+      "original_secure_ref": "secure://local/ACI-0397/aci0397_read.py",
+      "successor_secure_ref": "secure://local/ACI-0398/source397-aci0397_read.py",
+      "same_raw_sha256": "e1e9a9d4e9315f2d78cc3c507e33ae4395ae43f17fbb4f91a75949318dabd7ab"
+    },
+    {
+      "original_secure_ref": "secure://local/ACI-0397/aci0397_read_reservations.py",
+      "successor_secure_ref": "secure://local/ACI-0398/source397-aci0397_read_reservations.py",
+      "same_raw_sha256": "d19d78da6038efa4e3240b04599a39f1834fc227dfb47a7f9d88bae1f693b69f"
+    },
+    {
+      "original_secure_ref": "secure://local/ACI-0397/aci0397_read_source.py",
+      "successor_secure_ref": "secure://local/ACI-0398/source397-aci0397_read_source.py",
+      "same_raw_sha256": "4e6bec4069353ffd89fb75f3bb8e74a3f1b5cb1a2ab6db8385cbe54698e6ac2b"
+    },
+    {
+      "original_secure_ref": "secure://local/ACI-0397/aci0397_private_plan.py",
+      "successor_secure_ref": "secure://local/ACI-0398/source397-aci0397_private_plan.py",
+      "same_raw_sha256": "266fafb375369e1b2311c8c66473554a7ee8cf0f5447bbf23abe2becb797050f"
+    }
+  ],
+  "git_and_image_provenance": "NOT_VERIFIED",
+  "vendor_code_copied_into_first_party": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "f558451f42c6eff4d707c53aea15821e574a0ccd218ab02779d6d24a250b4c49"
+}

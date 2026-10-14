@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0397",
   "title": "W12旧商品循环小数库存基准前置核查与精确处理计划",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,12 +61,16 @@
     "integrity_sha256": "062b0513490158b13b272904477e887103925a94baf0d12a794267ea44f14f8b"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0397/owner-authorization.md",
-    "integrity_sha256": "de2d0cb843f37c95fb742ffe80751185cc1e050ec359da714c43087dce9d1b9b"
+    "uri": "repo://.agents/work-items/approvals/ACI-0397-owner-final-acceptance.json",
+    "integrity_sha256": "ff72ca66eac13ffb7180c41903859cd0bd106b613667e6983d90e526ada425e0"
   },
-  "integrity_sha256": "465ed6a195056de84919872c6eeeac15fc438f7e8e697042adcaf3d0defad95f",
+  "integrity_sha256": "a9b8ef3352c13401cb860b53b088fe19c7bae89bfb66bf206a6c9678c56a36ec",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0397.json",
     "integrity_sha256": "c2ff837a7a053a8d3cf04c205027f9d9e3e26599969c991d50ba7d41088b363e"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0397-VR-039701.json",
+    "integrity_sha256": "c81271aae61638ae46eaa44721699a191c54c9e641bf49e84f18fdc55564897f"
   }
 }
