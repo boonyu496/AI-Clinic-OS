@@ -1,0 +1,73 @@
+{
+  "work_item_id": "ACI-0401",
+  "level": "READ_ONLY_PREFLIGHT_OBSERVED_BLOCKED_COMPLETION",
+  "implementation_principal": "codex@host",
+  "anonymous_existing_private_ERP_login_GETs": 2,
+  "final_login_http": 200,
+  "form_fields_present": true,
+  "login_attempted": false,
+  "credentials_sent": false,
+  "new_port_tunnel_or_public_entry_created": false,
+  "admin_environment_names_mode": "FINAL_DOCKER_DAEMON_TEMPLATE_NAMES_ONLY",
+  "admin_whitelist_reference_count": 0,
+  "admin_credential_status": "NOT_VERIFIED;NO_VISIBLE_MANAGEMENT_BROWSER_SESSION;OWNER_DOES_NOT_KNOW_EXISTING_ACCOUNT_OR_ENTRY",
+  "empty_reference_scope": "BACKEND_CONTAINER_WHITELIST_ONLY_NOT_ALL_SECRET_STORES",
+  "first_metadata_receipt_note": "Initial Config.Env parsed in remote memory; old no-read wording inaccurate and not relied upon; values not returned to local logs/artifacts; final names-only daemon template succeeded after one metadata execution failure; no absence inferred from failure",
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0401/source-binding.json",
+    "integrity_sha256": "71dfc68f1498457357d82b5aaeead5a58b5760d0a2f3efd37668797f01d66fda"
+  },
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0401/aci0401_admin_ref.py",
+      "raw_sha256": "edaed76722d4bca963d451891efa85d2dacc0f85b27a265af272d6881ac78420"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/aci0401_discover.py",
+      "raw_sha256": "30f865b38787f386f07af4616dcbf868ecd9ae1818ebc4ef93c768255fb5a714"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/aci0401_entry.py",
+      "raw_sha256": "a90560352123c2a59f4442dcb29b9a4e5baace81d589a44affc3f7dc87b9c8e6"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/admin-reference-initial-private.json",
+      "raw_sha256": "bc22e09a942c426afd37f930fcaabfd4c4b76771a1ab32c5f6fb3f84ef9333b3"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/admin-reference-private.json",
+      "raw_sha256": "2eb7d5ba00afd11e8457d748b9571b1590b9c83d8d9586abdfe0a03072573d94"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/apps__frappe__frappe__core__doctype__user__user.py",
+      "raw_sha256": "a6b021144b88230779f66d0b23c6ec9944ad2bff07722cd69141feb4fe9221d0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/apps__frappe__frappe__sessions.py",
+      "raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/login-entry-initial-private.json",
+      "raw_sha256": "0ea9f76acfdaebc3debc42edf04d9fd7b377419119a4c32fb5062494d06fa997"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/login-entry-private.json",
+      "raw_sha256": "090d3fb8038dfa31f3bdf9a3fc1fe69e644d60e1404daaa77438294a9e448b8d"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/source-discovery-private.json",
+      "raw_sha256": "4e588e47449dfaa2951baf90e00fabba6dca6098fcdbcb3c835f061fa83eaa5a"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/现有ERP管理员只读核证接续单.md",
+      "raw_sha256": "fa976d44b16834b1134392337c8a0651add73867987ada2f26e688766a55881e"
+    }
+  ],
+  "ERP_admin_authorization": "PENDING_SEPARATE_EXISTING_IDENTITY_READ_SCOPE",
+  "effective_roles_dynamic_hooks_completion": false,
+  "native403_reissued": false,
+  "stock_or_permission_or_clinical_mutations_requested": 0,
+  "own_independent_review": "NOT_PERFORMED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "33ce2213a0a02e5680c9a8e9faba8b6991b4e0cbf003496e446dc0f9eeaf970b"
+}

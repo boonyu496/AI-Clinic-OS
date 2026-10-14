@@ -1,0 +1,9 @@
+{
+  "work_item_id": "ACI-0400",
+  "source": "dca313a461b71407b9e770335103db84db59e2ee",
+  "accepted_paths": 40,
+  "validation_report": "VR-040001",
+  "retained_unverified_items": "VERBATIM_IN_AP",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "c00f5b5630cad8fdc712bc23bb41544362141fbd0ee1b3f67569c57eccad2154"
+}

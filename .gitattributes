@@ -402,3 +402,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0400/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0399-VR-039901.* -text -whitespace
 .agents/work-items/evidence/ACI-0399-VR-039901/** -text -whitespace
+
+
+# ACI0401 exact permission completion preflight
+.agents/work-items/evidence/ACI-0401/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0400-VR-040001.* -text -whitespace
+.agents/work-items/evidence/ACI-0400-VR-040001/** -text -whitespace

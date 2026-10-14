@@ -2,8 +2,8 @@
 
 - 在岗状态：FREE
 - 在岗主体：无
-- 最后活动时间：2026-10-14T19:40:27.523902+08:00
-- 当前主线任务：无。ACI0399 AP039901签收；ACI0400原生权限公司核证待独立VR040001。
+- 最后活动时间：2026-10-14T20:23:09.141563+08:00
+- 当前主线任务：无。ACI0400 AP040001签收；ACI0401权限补件BLOCKED，实际管理员核证未执行。
 - 允许修改路径：无
-- 起始 SHA：共享35428保持；隔离51c91097f33d9c372251b7cbe241566abdb50e58；400source见candidate全scope。
-- 下一步：独立400后owner，按补件单由现有有权经营负责人核effective角色/动态PermissionQuery脚本及合并hook缓存（本凭据2x403）、父单范围/一致性再全历史/预留/批次成本/备份审计事务/回退/写权。三Itemdefaults/配置公司货位已观测但非完整scope；UI7/server与实物三条保持，GO_LIVE_WITHHELD。
+- 起始 SHA：共享35428保持；隔离fecf6bb92823a7cbe8fd7ef04cf0a3ba092154d1；401source见candidate，blocked前置不当完成。
+- 下一步：owner明确已有ERP管理员身份只读核证范围及可用登录，继续同401补实际有效角色/动态script/合并cache及父单scope。当前私有login可达，但无已验证管理凭据/会话；不新增/赋权/重置或绕403，不开402重复空查询。UI7/server/三包装与库存临床/Release门禁保持。GO_LIVE_WITHHELD。

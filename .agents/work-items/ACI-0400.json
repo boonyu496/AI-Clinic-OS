@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0400",
   "title": "W12原生读权限与公司范围核证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,12 +61,16 @@
     "integrity_sha256": "6869f96766fbf243fb8bbc4ddeeedf2098a4c84b3a12549dba40a2e74605b644"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0400/owner-authorization.md",
-    "integrity_sha256": "822d41d683488fc71758eef5374a07e52482329d205bccfa72e8216c51a971c6"
+    "uri": "repo://.agents/work-items/approvals/ACI-0400-owner-final-acceptance.json",
+    "integrity_sha256": "4600dd8767e1303bbf8f10187edfa368336fb78d430955772e389c3ff50780b6"
   },
-  "integrity_sha256": "490c02150f060e8f6c4dca3a96a850618761d01ce650dfb7fb08f8b5c23b1579",
+  "integrity_sha256": "c11e7443f4e8ba594fb993735ba93ca7f2a334cf3d24fae435635b1d59f09ec1",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0400.json",
     "integrity_sha256": "34295a5d38c1d500a5b04d8586785f0836122879925143d0ab9b9fcced35ccc8"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0400-VR-040001.json",
+    "integrity_sha256": "72b1cea12e9297aad312712fde07d6ccdf77cc3abdcb0936cd1c1aa14aae4a39"
   }
 }

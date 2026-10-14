@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0401",
+  "title": "W12权限补件管理入口与原生角色读取前置",
+  "construction_phase": "INTEGRATION",
+  "status": "BLOCKED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/B1接续400权限补件：先核现有管理入口和当前自身有效角色原生读取能力；以具体只读配置清单准备管理员补件接续，保留Inventory403。没有管理会话/获准元数据时BLOCKED，不新造权限完成事实、不重复空查询。",
+  "non_goals": [
+    "不改接受UI/server/旧证据或商品清单编码",
+    "不新增账号/角色或提升Inventory权限，不切换未授权管理员身份，不直连数据库，不调用库存/单位/mapping/profile/临床/发布写",
+    "不保存凭据/完整User/患者/权限查询原始异常到普通日志或Git",
+    "不以Administrator可见数据证明原Inventory实际可见全集，不解除全历史/快照/批次事务/临床Release门禁"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0400.json",
+    ".agents/work-items/handoffs/ACI-0400.md",
+    ".agents/work-items/approvals/ACI-0400-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0400-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0400-VR-040001.*",
+    ".agents/work-items/evidence/ACI-0400-VR-040001/*",
+    ".agents/work-items/ACI-0401.json",
+    ".agents/work-items/task-requests/ACI-0401.json",
+    ".agents/work-items/agent-outputs/ACI-0401.json",
+    ".agents/work-items/handoffs/ACI-0401.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0401/*",
+    "docs/governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不改接受UI/server/旧证据或商品清单编码",
+    "不新增账号/角色或提升Inventory权限，不切换未授权管理员身份，不直连数据库，不调用库存/单位/mapping/profile/临床/发布写",
+    "不保存凭据/完整User/患者/权限查询原始异常到普通日志或Git",
+    "不以Administrator可见数据证明原Inventory实际可见全集，不解除全历史/快照/批次事务/临床Release门禁"
+  ],
+  "acceptance_criteria": [
+    "AP040001全40Git/raw与VR040001原unverified/FAIL保持",
+    "实际查当前自身角色原生只读能力/部署管理入口来源，不执行写方法或403绕过",
+    "管理员补件权限边界和最小配置清单具体可审，无输入或会话则BLOCKED不宣称完成",
+    "schema/raw/治理25需求/fullscope通过，UI7/业务/原件保持"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0401.json",
+    "integrity_sha256": "b92cb29f6605c881e4d84683205cf7bd18391dc931bdcc542ad6eeb377825da8"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0401/owner-authorization.md",
+    "integrity_sha256": "2f7b2dacda9ac92221bfa58a77d3ad300b31975f6d221e105a9b7e37906973b5"
+  },
+  "integrity_sha256": "7540faa3097edcd5d088f7688313655e429bb4206149d8e1fd20d4aca44482bd",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0401.json",
+    "integrity_sha256": "ba353bd13af50c17aaed621761f63196402a856045b8b16a12471f5faca8b96d"
+  }
+}

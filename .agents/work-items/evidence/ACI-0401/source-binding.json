@@ -1,0 +1,60 @@
+{
+  "work_item_id": "ACI-0401",
+  "files": [
+    {
+      "path": "apps/frappe/frappe/core/doctype/user/user.py",
+      "raw_sha256": "a6b021144b88230779f66d0b23c6ec9944ad2bff07722cd69141feb4fe9221d0",
+      "private_name": "apps__frappe__frappe__core__doctype__user__user.py"
+    },
+    {
+      "path": "apps/frappe/frappe/sessions.py",
+      "raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+      "private_name": "apps__frappe__frappe__sessions.py"
+    }
+  ],
+  "raw_slices": [
+    {
+      "file": "apps__frappe__frappe__core__doctype__user__user.py",
+      "file_raw_sha256": "a6b021144b88230779f66d0b23c6ec9944ad2bff07722cd69141feb4fe9221d0",
+      "function": "get_all_roles",
+      "start_line": 896,
+      "end_line": 917,
+      "raw_sha256": "fae9d8b70017bfeb4bbca30ce256a088c2bb58e5fb85f8c23884e88b441fcdca",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__sessions.py",
+      "file_raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+      "function": "get",
+      "start_line": 127,
+      "end_line": 189,
+      "raw_sha256": "b27eb66868723fed5f73712de9cf9a55d90b17b1a0f4eb99eaa8973c29ded385",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__sessions.py",
+      "file_raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+      "function": "clear",
+      "start_line": 29,
+      "end_line": 34,
+      "raw_sha256": "d0c1bd418f7daf18764e2446b841339494250f3d9e6df6a4b92bc6c97daae26f",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    }
+  ],
+  "raw_slice_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/native-history-proof.py",
+    "integrity_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+  },
+  "raw_slice_replay_python": "3.14.3",
+  "get_all_roles": "WHITELISTED_GLOBAL_ACTIVE_ROLE_CATALOG_NOT_THIS_USERS_EFFECTIVE_ROLES;NOT_CALLED",
+  "sessions_get": "NOT_WHITELISTED_IN_INSPECTED_SOURCE;BOOT_MAY_RESET_METADATA_OR_CACHE_AND_READ_NOTES;NOT_CALLED",
+  "sessions_clear": "WHITELISTED_BUT_UPDATES_SESSION_AND_COMMITS;NOT_CALLED",
+  "capability_search_scope": "THESE_TWO_DEPLOYED_MODULES_ONLY;NOT_A_PROOF_NO_OTHER_SAFE_API_EXISTS",
+  "prior400_permission_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/source-binding.json",
+    "integrity_sha256": "2f79616eea5ff3d8dd609a9b882788c5f5989c07e1e8bc11c9c8ac608bad8c8a"
+  },
+  "vendor_source_in_first_party": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "0dbe93b09f13afb846a4de47eb50875442b7e78fdb558c487dd0befd4ebf9231"
+}
