@@ -22433,3 +22433,10 @@ ERP经营/Medplum临床/Knowledge知识和server权限/审计/人工确认不变
 AP039701按owner接受Cursor VR039701/c5c52c6c全42，仅只读前置/DRAFT计划；原cant_change AST段/version/image/collectors等unverified原句保持。398复用3原Item的原生getdoc GET200，flag整数0，实际源仅is_cancelled0查询，不能清取消/全历史/订单预留或赋予写权。native source有read permission/字段读，可能记录viewed/seen，未声称绝对DB零写或临床应用审计验收。新取item/init/Frappe load原字节、7连续行raw段，version16.32.0声明源补绑定，Git/image未验；旧4collector同hash副本及新3脚本定位齐。owner明确“三条均与原记录一致”，逐3来源/计划/核对单hash记录实物字段事实，不回写原件，不当product/profile/ERP单位/人工mapping或库存批准。
 
 14Node mock+8Python分类/切片负例、actual3回比/原393397/private/UI7hash与strict/raw/治理/25需求见verification。变更仅签收/metadata/evidence通用离线工具/去标识回执/doc，0业务代码/API/schema/迁移/依赖/CI变更；ERP经营/Medplum临床/Knowledge与server权限/审计/医生确认不变。未库存单位余额mapping/profile变更/临床PGFHIR/E2E/build/push/merge/deploy，UI连续性字节保持。下一其他AI按398全source/raw/private复核VR039801后owner；取消/完整历史、订单预留、正式产品与clinical/ERP/mapping、批次数量金额/备份/审计事务/回退/具体写权仍门禁，不重复问已核三条包装或重造清单编码。建议karpathy-guidelines。GO_LIVE_WITHHELD。
+
+
+## codex@host | 2026-10-14T15:21:33.751768+08:00 | ACI0398签收 / ACI0399读取覆盖交付
+
+AP039801接受Cursor VR039801/6a4b6705全44，仅native历史读/source raw/owner实物来源事实，原unverified及激活FAIL保持。399final45GET/3scope/7类21组count+list均可见0；无日期/all与单独取消SLE、Bin/SRE/订单父单关联读。初轮45GET及一次执行失败诚实记录，final源绑定回执。源码11raw片段说明count/list共同权限过滤、报表取消/日期/提交状态限制；0不等于全历史/全部预留清除。权限/父单公司/动态hooks/快照/生产分包/批次金额仍未核。五步具体取证合同私有定位C:/Temp/ACI-0399-private-review.md，沿用owner三包装，不重复问/不重造清单编码。
+
+17mock+schema/raw/治理25需求/fullscope见verification；只398签收/399metadata/evidence工具测试/doc。UI7/server字节保持，未新增页面视觉验收。ERP经营/Medplum临床/Knowledge归属权限/审计/确认不变，未库存单位余额mapping/profile/PGFHIR/临床E2E/build/push/merge/deploy。下一其他AI按399全source/private/raw复核VR039901后owner；再按五步合同核完整权限/范围/快照与全部预留，不能直接改单位。建议karpathy-guidelines，GO_LIVE_WITHHELD。

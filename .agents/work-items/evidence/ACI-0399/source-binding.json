@@ -1,0 +1,240 @@
+{
+  "work_item_id": "ACI-0399",
+  "files": [
+    {
+      "path": "apps/frappe/frappe/desk/query_report.py",
+      "raw_sha256": "6e222091849a5c23343c4d1534c44fe1f976002412cdbfc82ade7638ef7503de",
+      "private_name": "apps__frappe__frappe__desk__query_report.py"
+    },
+    {
+      "path": "apps/frappe/frappe/client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "private_name": "apps__frappe__frappe__client.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger/__init__.py",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger____init__.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger/stock_ledger.py",
+      "raw_sha256": "dd41875e67cc1ca749ce2e692c32a921521d9eb0c44cf31fa3db35753502cf62",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger__stock_ledger.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger/test_stock_ledger_report.py",
+      "raw_sha256": "1226c8f333d92658c13fbe545218f0b3fe797d786b70fb51787e65cc2aa5dd79",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger__test_stock_ledger_report.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger/stock_ledger.json",
+      "raw_sha256": "03df558f932a331b9a911dae1799faec29ed33330bf5a549c8fb7f1e258b22f4",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger__stock_ledger.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/reserved_stock/__init__.py",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_name": "apps__erpnext__erpnext__stock__report__reserved_stock____init__.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/reserved_stock/reserved_stock.py",
+      "raw_sha256": "c96079087942768e143e5d3cf9b87c1810fc3bc6a7b60b39dbd3421aa2c95fb9",
+      "private_name": "apps__erpnext__erpnext__stock__report__reserved_stock__reserved_stock.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/reserved_stock/test_reserved_stock.py",
+      "raw_sha256": "9fd544aa08a5db20db89db2379b59670eb4db1f1fd01569cfcb08a435ec4ba9d",
+      "private_name": "apps__erpnext__erpnext__stock__report__reserved_stock__test_reserved_stock.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/reserved_stock/reserved_stock.json",
+      "raw_sha256": "c7decbbf8372794589688e8d2557da8cca5311ab98d68c622df5037b84d4393f",
+      "private_name": "apps__erpnext__erpnext__stock__report__reserved_stock__reserved_stock.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger_invariant_check/__init__.py",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger_invariant_check____init__.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger_invariant_check/stock_ledger_invariant_check.py",
+      "raw_sha256": "96425d33ee43232bdd27f0a13ecb3e1b8fc71626cc1429b1d1317260dd0040e9",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger_invariant_check__stock_ledger_invariant_check.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger_invariant_check/test_stock_ledger_invariant_check.py",
+      "raw_sha256": "94a966b30527e009e3ab37a754cfc13e6da9c6250db3e9ec0a0785634b63c1bf",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger_invariant_check__test_stock_ledger_invariant_check.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger_invariant_check/stock_ledger_invariant_check.json",
+      "raw_sha256": "672fc6c74347d647b8a59370123c155de97cbe9c09a51ce321ed370f56e9669a",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger_invariant_check__stock_ledger_invariant_check.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger_variance/__init__.py",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger_variance____init__.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger_variance/stock_ledger_variance.py",
+      "raw_sha256": "7788807003b24caccbdd5759bc4f13881c21c63da9037c2c4727bf214c9b7f55",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger_variance__stock_ledger_variance.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/report/stock_ledger_variance/stock_ledger_variance.json",
+      "raw_sha256": "d9ef75e17574940f462bb3d423fa1fbf678e87182860ec1514964abc4358beed",
+      "private_name": "apps__erpnext__erpnext__stock__report__stock_ledger_variance__stock_ledger_variance.json"
+    },
+    {
+      "path": "apps/frappe/frappe/desk/reportview.py",
+      "raw_sha256": "43bf9b90c5619bb654ecf03a3a522a50139c0f999cff484885201506a53f5c8c",
+      "private_name": "apps__frappe__frappe__desk__reportview.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/db_query.py",
+      "raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac",
+      "private_name": "apps__frappe__frappe__model__db_query.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/bin/bin.py",
+      "raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__bin__bin.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.json",
+      "raw_sha256": "8afba85681aff04cb2e84dc5bdd9f1c9abc6f7fa8b01a0e05ec9a72aa0fcdae4",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__stock_reservation_entry__stock_reservation_entry.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/selling/doctype/sales_order/sales_order.json",
+      "raw_sha256": "a1e7ae28c485a99b3ff17709d06472275f36b30e9030464c49ee655393616e36",
+      "private_name": "apps__erpnext__erpnext__selling__doctype__sales_order__sales_order.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/buying/doctype/purchase_order/purchase_order.json",
+      "raw_sha256": "e0ed808aac8af3e0b80de156e2a3ee74115cd14497214f533342f85141c6e31c",
+      "private_name": "apps__erpnext__erpnext__buying__doctype__purchase_order__purchase_order.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/material_request/material_request.json",
+      "raw_sha256": "6afeb466705e499479134eee1b5510dde27a683ebd5f2d68eb405039d4e7c9b6",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__material_request__material_request.json"
+    }
+  ],
+  "raw_slices": [
+    {
+      "file": "apps__frappe__frappe__desk__query_report.py",
+      "file_raw_sha256": "6e222091849a5c23343c4d1534c44fe1f976002412cdbfc82ade7638ef7503de",
+      "function": "run",
+      "start_line": 222,
+      "end_line": 244,
+      "raw_sha256": "b29fc3517c05e1e74fce523e542ef4859d949a696513c060da4ad3ddbfde6d28",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__desk__query_report.py",
+      "file_raw_sha256": "6e222091849a5c23343c4d1534c44fe1f976002412cdbfc82ade7638ef7503de",
+      "function": "generate_report_result",
+      "start_line": 77,
+      "end_line": 159,
+      "raw_sha256": "de7ea665b94b2bf1f9213f0df217075b8bf39aea60a3b2052b282554800c72e2",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__desk__query_report.py",
+      "file_raw_sha256": "6e222091849a5c23343c4d1534c44fe1f976002412cdbfc82ade7638ef7503de",
+      "function": "get_filtered_data",
+      "start_line": 893,
+      "end_line": 937,
+      "raw_sha256": "3daeef627eab3de4a3ae91c2ffa06a71e100826716df49c1731a812a9a865b82",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__client.py",
+      "file_raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "function": "get_list",
+      "start_line": 26,
+      "end_line": 75,
+      "raw_sha256": "89e4af0749e2731ed0b0f3298086dd591d3a696b0e94c8f95ec1b184cc12a78c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__client.py",
+      "file_raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "function": "get_count",
+      "start_line": 78,
+      "end_line": 91,
+      "raw_sha256": "4d4b4ef4adda4f77acd5fcec7d0a9fb2ebd8a1fda4db29a65085aebdc8678d2a",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__report__stock_ledger__stock_ledger.py",
+      "file_raw_sha256": "dd41875e67cc1ca749ce2e692c32a921521d9eb0c44cf31fa3db35753502cf62",
+      "function": "get_stock_ledger_entries",
+      "start_line": 457,
+      "end_line": 515,
+      "raw_sha256": "bcd997120f7e66c8e52b2084db8d9af19eb5b943df72f57cbc11f90c2759a698",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__report__reserved_stock__reserved_stock.py",
+      "file_raw_sha256": "c96079087942768e143e5d3cf9b87c1810fc3bc6a7b60b39dbd3421aa2c95fb9",
+      "function": "validate_filters",
+      "start_line": 20,
+      "end_line": 29,
+      "raw_sha256": "1b94165eeed5a9c143c46d4bb1b90116d0d295e43766bf471cbc15ddbe401054",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__report__reserved_stock__reserved_stock.py",
+      "file_raw_sha256": "c96079087942768e143e5d3cf9b87c1810fc3bc6a7b60b39dbd3421aa2c95fb9",
+      "function": "get_data",
+      "start_line": 32,
+      "end_line": 83,
+      "raw_sha256": "23f727289c32cc4f4ce1ea97eea4825eff4c303d9a053d8a70996652e26c77ab",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__desk__reportview.py",
+      "file_raw_sha256": "43bf9b90c5619bb654ecf03a3a522a50139c0f999cff484885201506a53f5c8c",
+      "function": "get_count",
+      "start_line": 54,
+      "end_line": 97,
+      "raw_sha256": "84f126f0cf58bdacffe183c2193a2c9d48d6a5045971d5adc7cbef33bd7aa5ef",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__desk__reportview.py",
+      "file_raw_sha256": "43bf9b90c5619bb654ecf03a3a522a50139c0f999cff484885201506a53f5c8c",
+      "function": "get_form_params",
+      "start_line": 104,
+      "end_line": 109,
+      "raw_sha256": "dae5a1395b32ffbddadc698012e19454f10aa991520b23042f2b5f63a50e4582",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__model__db_query.py",
+      "file_raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac",
+      "function": "build_match_conditions",
+      "start_line": 1027,
+      "end_line": 1092,
+      "raw_sha256": "387fe3fa93a8c0c90529546b24072a3950dfdb885ec37dcecad1fc286df0a691",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    }
+  ],
+  "raw_slice_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/native-history-proof.py",
+    "integrity_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+  },
+  "standard_stock_ledger": "DOCSTATUS_LT2_AND_IS_CANCELLED0_AND_POSTING_DATETIME_RANGE",
+  "reserved_stock": "COMPANY_AND_CREATION_DATE_RANGE_AND_DOCSTATUS1_ONLY; NOT_ALL_OPEN_DOCUMENTS",
+  "report_response": "USER_PERMISSION_FILTERED",
+  "count_and_list": "SAME_PERMISSION_QUERY_FAMILY; AGREEMENT_NOT_INDEPENDENT_GLOBAL_COUNT",
+  "no_native_cancelled_report_discovered": "NO_CANCELLED_NAMED_REPORT_IN_SELECTED_STOCK_REPORT_DIRECTORIES; NOT_CLAIM_ALL_MODULES_SEARCHED",
+  "read_side_effects": "report run decorators read_only but monitoring/cache/log metadata possible; report run not executed; REST count/list permission path only; no absolute DB zero writes claim",
+  "git_image_provenance": "NOT_VERIFIED",
+  "raw_slice_replay_python": "3.14.3",
+  "parser_requirement": "Python3.14 to parse deployed db_query except A,B syntax; raw slices also reproducible by inclusive byte line bounds without AST",
+  "integrity_sha256": "38c8ca7d753ed70d691889837a4a72126f365d8e9745f87e758081f1a0ec328c"
+}

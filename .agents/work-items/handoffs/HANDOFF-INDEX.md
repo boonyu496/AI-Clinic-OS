@@ -496,3 +496,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI0397：AP039701接受VR039701/c5c52c6c全42只读前置。
 - [ACI0398](ACI-0398.md)：AWAITING_VALIDATION；原生3Item历史/源码7raw片段/owner3实物事实，0库存变更。
+
+
+- ACI0398：AP039801接受VR039801/6a4b6705全44。
+- [ACI0399](ACI-0399.md)：AWAITING_VALIDATION；final45GET/21组可见0、来源权限限制和五步完整覆盖取证合同。

@@ -1,0 +1,213 @@
+{
+  "work_item_id": "ACI-0399",
+  "final_bound_batch_gets": 45,
+  "successful_collection_batches": 2,
+  "successful_collection_GETs_total": 90,
+  "initial_batch_note": "45GET before stricter duplicate/field validation; final bound receipt supersedes unfrozen preliminary receipt; one intermediate SSH/remote execution failed with no parseable observation; no absence inferred from it",
+  "final_batch_statuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "scoped_items": 3,
+  "coverage_dimensions": [
+    "sle_all",
+    "sle_cancelled",
+    "bin",
+    "reservation",
+    "sales_order",
+    "purchase_order",
+    "material_request"
+  ],
+  "visible_empty_groups": 21,
+  "count_list_agreement_groups": 21,
+  "cancellation_and_date_scope": "SLE_ALL_NO_CANCELLATION_FILTER;SEPARATE_CANCELLED_ONLY;NO_DATE_FILTERS",
+  "classification": "VISIBLE_EMPTY_NOT_GLOBAL_ABSENCE",
+  "full_history_reservations_cleared": false,
+  "atomic_snapshot": false,
+  "parent_tenant_company_scope_verified": false,
+  "credential_complete_read_scope_verified": false,
+  "manufacturing_subcontracting_other_documents_coverage_verified": false,
+  "source_binding_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0399/source-binding.json",
+    "integrity_sha256": "d96e24a25ad32f09c443dc44f906c6ba38ee33e9a84a7729fa027f84ddcddfa2"
+  },
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0399/aci0399_discover.py",
+      "raw_sha256": "707a9afd800c44cfa6f8f762232a3b8916ad29154f8bd6763c78ec7e69d89457"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/aci0399_read.py",
+      "raw_sha256": "ce0a9b54f7bf09b1d3e90e24d9d8e5ec7210ab17c2fc00120d02492f0363cef6"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/aci0399_sources_extra.py",
+      "raw_sha256": "50f4817e56308927f5d4fafc69d4e52993a80e50227b15a9b983c7385a33d77d"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__buying__doctype__purchase_order__purchase_order.json",
+      "raw_sha256": "e0ed808aac8af3e0b80de156e2a3ee74115cd14497214f533342f85141c6e31c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__selling__doctype__sales_order__sales_order.json",
+      "raw_sha256": "a1e7ae28c485a99b3ff17709d06472275f36b30e9030464c49ee655393616e36"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__doctype__bin__bin.py",
+      "raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__doctype__material_request__material_request.json",
+      "raw_sha256": "6afeb466705e499479134eee1b5510dde27a683ebd5f2d68eb405039d4e7c9b6"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__doctype__stock_reservation_entry__stock_reservation_entry.json",
+      "raw_sha256": "8afba85681aff04cb2e84dc5bdd9f1c9abc6f7fa8b01a0e05ec9a72aa0fcdae4"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__reserved_stock____init__.py",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__reserved_stock__reserved_stock.json",
+      "raw_sha256": "c7decbbf8372794589688e8d2557da8cca5311ab98d68c622df5037b84d4393f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__reserved_stock__reserved_stock.py",
+      "raw_sha256": "c96079087942768e143e5d3cf9b87c1810fc3bc6a7b60b39dbd3421aa2c95fb9"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__reserved_stock__test_reserved_stock.py",
+      "raw_sha256": "9fd544aa08a5db20db89db2379b59670eb4db1f1fd01569cfcb08a435ec4ba9d"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger____init__.py",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger__stock_ledger.json",
+      "raw_sha256": "03df558f932a331b9a911dae1799faec29ed33330bf5a549c8fb7f1e258b22f4"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger__stock_ledger.py",
+      "raw_sha256": "dd41875e67cc1ca749ce2e692c32a921521d9eb0c44cf31fa3db35753502cf62"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger__test_stock_ledger_report.py",
+      "raw_sha256": "1226c8f333d92658c13fbe545218f0b3fe797d786b70fb51787e65cc2aa5dd79"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger_invariant_check____init__.py",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger_invariant_check__stock_ledger_invariant_check.json",
+      "raw_sha256": "672fc6c74347d647b8a59370123c155de97cbe9c09a51ce321ed370f56e9669a"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger_invariant_check__stock_ledger_invariant_check.py",
+      "raw_sha256": "96425d33ee43232bdd27f0a13ecb3e1b8fc71626cc1429b1d1317260dd0040e9"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger_invariant_check__test_stock_ledger_invariant_check.py",
+      "raw_sha256": "94a966b30527e009e3ab37a754cfc13e6da9c6250db3e9ec0a0785634b63c1bf"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger_variance____init__.py",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger_variance__stock_ledger_variance.json",
+      "raw_sha256": "d9ef75e17574940f462bb3d423fa1fbf678e87182860ec1514964abc4358beed"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__erpnext__erpnext__stock__report__stock_ledger_variance__stock_ledger_variance.py",
+      "raw_sha256": "7788807003b24caccbdd5759bc4f13881c21c63da9037c2c4727bf214c9b7f55"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__frappe__frappe__client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__frappe__frappe__desk__query_report.py",
+      "raw_sha256": "6e222091849a5c23343c4d1534c44fe1f976002412cdbfc82ade7638ef7503de"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__frappe__frappe__desk__reportview.py",
+      "raw_sha256": "43bf9b90c5619bb654ecf03a3a522a50139c0f999cff484885201506a53f5c8c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/apps__frappe__frappe__model__db_query.py",
+      "raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/source-discovery-private.json",
+      "raw_sha256": "77f16b732ef87e47422637660f0407732aac1854b9c418fcc19b8755947bf5c8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/source-extra-private.json",
+      "raw_sha256": "7853b5934a34a1385e56a318b8452792c74969418529f04a2fb42edd605912c8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/source-proof-private.json",
+      "raw_sha256": "4bc6a8b770c363acbe63f9e812e20bbfa0d0b08f11bcfb827ecb95968930a745"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/visible-coverage-private.json",
+      "raw_sha256": "7fb7cc43edfd688cb6215db460e10de62a30d81a84c8d9b9abc7f8a220354326"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0399/完整历史与预留覆盖核证单.md",
+      "raw_sha256": "8d6cc6f6d339c0498eb90f8d8be21075a36d817355d89435071b15e471d2f157"
+    }
+  ],
+  "owner398_physical_fact_secure_ref": "secure://local/ACI-0398/owner-physical-match-private.json",
+  "owner398_physical_fact_raw_sha256": "aaf5527f6f8a2d09e557212ac2b19681e959342133d00da021141e8e8ba9e678",
+  "owner398_physical_match_rows": 3,
+  "stock_unit_mapping_balance_mutations_requested": 0,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "38c95949a280c31f135383df769477f22a8e85be50af52025a8a23423bb422f5"
+}

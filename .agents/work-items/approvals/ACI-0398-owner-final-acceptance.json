@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-039801",
+  "work_item_id": "ACI-0398",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "accepted_at": "2026-10-14T15:09:46.288904+08:00",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0399/owner-authorization.md",
+    "integrity_sha256": "a105d4422f7c7a8e14121da92427e8bf3ad86090ccbc8252ce3f661ba35c75aa"
+  },
+  "accepted_candidate": {
+    "commit_sha": "6a4b6705d6ad18d79d570b477a1644820c6b7c17",
+    "parent_sha": "7bf51734c1ab0c125c2e5a013ccf9c609b24f4d1",
+    "review_base_sha": "7bf51734c1ab0c125c2e5a013ccf9c609b24f4d1",
+    "tree_sha": "c084ab7df6d0bd42edc564e4961f4f226740771e",
+    "validation_report": "VR-039801"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0398-VR-039801.json",
+      "integrity_sha256": "1f8529e1c9c510515441b55d775e12fe9c79000d1a0e2581397af9837878071d"
+    }
+  ],
+  "accepted_raw_evidence_refs": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0398-VR-039801.md",
+      "integrity_sha256": "0bf7c317074d829911ea7057a3358dc60a9d058569e87bd0da8ec16374600675"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+      "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+    }
+  ],
+  "acceptance_scope": "NATIVE_ACTIVE_HISTORY_READ_SOURCE_RAW_BINDING_AND_OWNER_PHYSICAL_FIELD_FACTS_ONLY",
+  "accepted_path_bindings": [
+    {
+      "path": ".agents/work-items/ACI-0397.json",
+      "raw_sha256": "09fd5f2d87576e95dd50b3533890d6d4f677ca10c5ad451d56f19b0b2f5ce164"
+    },
+    {
+      "path": ".agents/work-items/ACI-0398.json",
+      "raw_sha256": "bf4f95179bfdca5755e3d0cc9f2dca47f90bfcf68497a152fd296ddd93f2b41c"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0398.json",
+      "raw_sha256": "853cacda8836173adc18fddc6c5e21044c5614d7077d34ffcd1b28074278dbe8"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0397-owner-final-acceptance.json",
+      "raw_sha256": "ff72ca66eac13ffb7180c41903859cd0bd106b613667e6983d90e526ada425e0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0397-VR-039701/conclusion.md",
+      "raw_sha256": "4ca9ca7d762345a59a91dccd7449d2ecedb257fadc885d03997d3312387a8cfb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0397-accepted-freeze.json",
+      "raw_sha256": "d8bf2ee1a4f5dd557d2f8846c03d3cb578442642e72942f7d0e2db45485f0eab"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/acceptance-checks.json",
+      "raw_sha256": "2f949d44e07e7141456d2bf61a9cfb5475630fe6fc5915a12bb6aeea9efaaea7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/code-check-0.txt",
+      "raw_sha256": "9f19866c8af7bd0425354480972b9749c259e92bd47393c4d7e76dcf44f46db3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/code-check-1.txt",
+      "raw_sha256": "1a8bcc719762a181cdc19658980d18162cd66683de3c8cf3d526135c5c644027"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/code-check-2.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/collect-native-item-history.mjs",
+      "raw_sha256": "9b537b3a053610dd892120a1cd4eb8c4fb7455afa4920282a46e7e28481986af"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/handoff-note.md",
+      "raw_sha256": "75962ddacb8d723d15ea301b3d4a670f4a647e648c13e7b604179d1acce1a589"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/implementation-checks.json",
+      "raw_sha256": "15cb3643ecbd41ef678243e928893b99cd47024be9b14f63019e0aa3202c8db0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/native-history-proof.py",
+      "raw_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/owner-authorization.md",
+      "raw_sha256": "25f462297608755cb9eaff7caa9e0378e3669c621a71625bb05249e901d43cf9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/owner-physical-match.md",
+      "raw_sha256": "47a3e7aeb5dc7625018c6d9765aa7f77dba3be11b60545e5362e6b0757cbd84d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/review-request.md",
+      "raw_sha256": "a832b3718a233f8e526142e496dd219cb9bca844881245877916e075e3c97a8d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/sanitized-native-evidence.json",
+      "raw_sha256": "108ccc1a4c5588b454065c7defa8410b54d4a18606bf8402caf0fdc3bd99bc47"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/source-binding.json",
+      "raw_sha256": "f9480a0fde0551db52f7a4e21c331384a193e7308ec50e9ca63bd4b709a5bac1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/stage-scope.txt",
+      "raw_sha256": "1c3114b081778cab022c133f4a0ee1be1bc98edf7705ae6a5b864255f00b6422"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/test-collect-native-history.mjs",
+      "raw_sha256": "ba529e6b5aa724192f4d9b02860d28bc595b3aaba563dc37cfc5be29081a6b58"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/test-native-history-proof.py",
+      "raw_sha256": "c20305206a0ce2208fd174eba126b800323f7f8b03ed954c8f269f4b737b20df"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification-0.txt",
+      "raw_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification-1.txt",
+      "raw_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification-2.txt",
+      "raw_sha256": "76e8ffe975bf4615478ee8d3f3861f3fee4f1874c4f9ac3ce36df2a3f1ef8a8d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification-3.txt",
+      "raw_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification-4.txt",
+      "raw_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification-5.txt",
+      "raw_sha256": "7343c71821fe2a08752fbb75fa0fb7ba5ebd1d27aa830e76ae8555a15fb34427"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification-6.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification-7.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0398/verification.json",
+      "raw_sha256": "b400c79e0d11635e43088acaae0f9beb39eaff218621a075b4861f104b5ea684"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0397.md",
+      "raw_sha256": "d335e8cc56e7eb124803f90082d88e11a74b878c5450656a7ad152f5636393d2"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0398.md",
+      "raw_sha256": "5abb74d9f054e8e13d9f33c8f059aae46713c2faafe9bb3f2757d1de47aa04af"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_sha256": "d8c759c72ec6eaca5eeaa6e84a225cd4f5114dc3ee6e60fe5cf2785d66dae218"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0398.json",
+      "raw_sha256": "17385a88a7473224b26816761e15217f59d77dea220800c4c63f96922d5c96f4"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0397-VR-039701.json",
+      "raw_sha256": "c81271aae61638ae46eaa44721699a191c54c9e641bf49e84f18fdc55564897f"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0397-VR-039701.md",
+      "raw_sha256": "27f2b98c7b24fec767e6372238bc2eebf6312f29804db155bde0eb18aa53ce7b"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_sha256": "e6357071e7bee0b5979435f27d883301eb94628fe01f45f923dd1b03987f64a5"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "raw_sha256": "da98e09308881f678fdb8eb5b72501e2a9709413dd96aadf24fbd6159fc670b7"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "raw_sha256": "bdcad2d4585770967f4eb4316d21a7c503d2710e4d6f1d7ac8d5a011bc19bc26"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_sha256": "83163861e8ce123f1ec7f2fd03045327f06652bdd55601b5391c25b46efcf124"
+    },
+    {
+      "path": "docs/governance/ACI-0398-W12-NATIVE-HISTORY-EVIDENCE.md",
+      "raw_sha256": "f7a8e397f8fa88ad659a7749649cf99fdbf99dacc63ae7f4d32299c88c2e4511"
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "raw_sha256": "f587971742eb8f2536539f3004dea244e3ce817596751c8e1774219c06a9135e"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw_sha256": "15325868ada51ba11efc7757d3098d77ac602fb20ca30ee11a0e038e28828930"
+    }
+  ],
+  "scoped_out_results": [
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+        "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+      }
+    }
+  ],
+  "activation_authorized": false,
+  "clinical_activation_authorized": false,
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "Historical reconciliation and controlled entry activation/actualRelease incomplete"
+  },
+  "go_live": "WITHHELD",
+  "integrity_sha256": "898cf532ebf3b68e7782bd7454ee605c638693ce520faa5278ee00aca5896992",
+  "local_scope_activation_authorized": false,
+  "additional_activation_authorized": false,
+  "accepted_private_material_bindings": {
+    "purchase_originals": [
+      {
+        "secure_ref": "secure://local/ACI-0390/purchase-sheet-1",
+        "raw_sha256": "ada921e1b4c93416fa99b424a9df6a06ffc8bdfa21fcd29f4a9df96cf3fcc77e",
+        "sheet_rows": 22,
+        "header_row": 2,
+        "product_rows": 17,
+        "unchanged": true
+      },
+      {
+        "secure_ref": "secure://local/ACI-0390/purchase-sheet-2",
+        "raw_sha256": "f778112a8c177659e674618bcbca9277c2085d0ceebe489fad578122552d5615",
+        "sheet_rows": 20,
+        "header_row": 2,
+        "product_rows": 15,
+        "unchanged": true
+      }
+    ],
+    "private_intake_sha256": "94d15d4b00012dcac190fc593c35affca6a7d18c822ed561ddbbf069aa5ca739",
+    "private_workbook_sha256": "85901f879c4721191f430193ee6fb775ca57fda7b9fc4576714766d47ed26956",
+    "raw_quantities_not_current_stock": true,
+    "accepted_391_snapshot_hashes": {
+      "erp-scoped-items-private.json": "26819d1f2149ff9ea95e3c375cd168ad80b93cece164c98642f02b5f42811770",
+      "catalog-mappings-private.json": "a88a065832e619fcd22a73d89e1609036228eb4203fdf6d283f82a688ee83e32",
+      "product-reconciliation-private.json": "4d4d1cd81c3e0349e17ae6420abda90285c49a0df884d2a1b6433bfd3b7cf33a",
+      "public-source-probes-private.json": "56f6e5051bcd68d2ba6586c61d87a8c3fd3dabe8b0ff33c6c9fcc17de33dba01"
+    },
+    "accepted_391_workbook_sha256": "73888112fdecf74f331fc9dbd6a36b47b685bbc14f01121a0601a8077430046b",
+    "accepted_392_private_hashes": {
+      "erp-item-uoms-private.json": "4ea8222f507602d61867bb401290b1c55b6e990549b534007a2f22c06fbfa678",
+      "existing-flow-contracts-private.json": "0eb74a718a140cbfbd186dc8da2b38518d1fcbb574e2119de5d99b92f5e1bbd7",
+      "诊所产品与单位核对.html": "fd510803d0e7373fd15af85f44ad190146c3f5a6a7e3cd2421768bc4e1b0ce59"
+    },
+    "accepted_393_private_evidence": {
+      "private_output_sha256": "3e51b032b3a9b7296534abfdc905238adad7789b071d98fce1a1a24d79b82699",
+      "private_page_sha256": "ca2b1b4fb6603774a248659331163781289a44cca21986e7ec7be2c504661713",
+      "private_facts_sha256": "286622aa9c0c49866fe5ffaf1779bbc41868f23f48d2f9b5fecfa83feb420e85"
+    }
+  },
+  "retained_unverified_items": [
+    "Owner acceptance of ACI-0398 was not granted and was not signed by this review",
+    "The three native GETs were re-read from the private receipt and were not reissued; the private collector scripts were not executed again",
+    "Git SHA and the runtime image remain unverified; the version string is bound only to the saved ERP init file",
+    "A normal getdoc may record viewed or seen metadata, so this review does not claim an absolute absence of database writes or a clinical application audit acceptance",
+    "Cancelled or complete history, open-document reservations, batch quantity and cost, audited inventory transactions, rollback, and a specific write authorization remain unsatisfied",
+    "The owner physical-field answer is not a formal product, clinical profile, ERP unit, or human mapping approval",
+    "Real ERP writes, PG, FHIR, clinical E2E, remote CI, build, merge, and deployment were not run"
+  ]
+}

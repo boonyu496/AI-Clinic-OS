@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0399",
+  "correlation_id": "3957c3e0-2803-419a-ac1a-69faf5f80345",
+  "causation_id": "4096c100-cb3b-4405-b08e-8889213d2090",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0399/owner-authorization.md",
+        "integrity_sha256": "a105d4422f7c7a8e14121da92427e8bf3ad86090ccbc8252ce3f661ba35c75aa",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "144662d4299cb35bc9e2ebd9d1d0e3b008d80b3c4d2fe81dbe2fbcd203e1ef10"
+    }
+  },
+  "message_id": "6bc4e1f6-d100-4912-a5ba-a0718ccb2fca",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0399/owner-authorization.md",
+      "integrity_sha256": "a105d4422f7c7a8e14121da92427e8bf3ad86090ccbc8252ce3f661ba35c75aa",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0399-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0399-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W12/B1补三条已实物核实DRAFT计划的取消/全历史及订单预留覆盖：按部署原生读取源码和权限核实际观测，不把权限过滤空值/截断/日期范围/未取消筛选当完整清除；产最小私有回执、可复现工具和阻断分类，不变更库存。",
+  "non_goals": [
+    "不修改已接受UI/server或旧证据/产品清单编码",
+    "不直接数据库读取、提升权限、部署新端点或执行库存验证/保存/过账/单位余额mapping/profile/临床动作",
+    "不提交私人商品/公司/单据或凭据、完整原生响应",
+    "不build/push/merge/deploy或解除临床/正式Release门禁"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0398.json",
+    ".agents/work-items/handoffs/ACI-0398.md",
+    ".agents/work-items/approvals/ACI-0398-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0398-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0398-VR-039801.*",
+    ".agents/work-items/evidence/ACI-0398-VR-039801/*",
+    ".agents/work-items/ACI-0399.json",
+    ".agents/work-items/task-requests/ACI-0399.json",
+    ".agents/work-items/agent-outputs/ACI-0399.json",
+    ".agents/work-items/handoffs/ACI-0399.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0399/*",
+    "docs/governance/ACI-0399-W12-HISTORY-RESERVATION-COVERAGE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不修改已接受UI/server或旧证据/产品清单编码",
+    "不直接数据库读取、提升权限、部署新端点或执行库存验证/保存/过账/单位余额mapping/profile/临床动作",
+    "不提交私人商品/公司/单据或凭据、完整原生响应",
+    "不build/push/merge/deploy或解除临床/正式Release门禁"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0399/owner-authorization.md",
+      "integrity_sha256": "a105d4422f7c7a8e14121da92427e8bf3ad86090ccbc8252ce3f661ba35c75aa",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "AP039801全44Git/raw及VR039801原unverified/FAIL保留",
+    "部署原生报表/权限/筛选来源原字节可复现，读取业务副作用判明",
+    "same3scope目标实际取消/历史及订单预留观测，错误/截断/过滤/日期受限不当完整",
+    "最小私有证据与通用采集/严格覆盖负例可重放，沿用owner三条实物事实，不改原件",
+    "strict/schema/raw/治理/需求完整scope通过，UI7/server字节保持"
+  ],
+  "acceptance_criteria": [
+    "AP039801全44Git/raw及VR039801原unverified/FAIL保留",
+    "部署原生报表/权限/筛选来源原字节可复现，读取业务副作用判明",
+    "same3scope目标实际取消/历史及订单预留观测，错误/截断/过滤/日期受限不当完整",
+    "最小私有证据与通用采集/严格覆盖负例可重放，沿用owner三条实物事实，不改原件",
+    "strict/schema/raw/治理/需求完整scope通过，UI7/server字节保持"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "b02ebaafdf926f1e0a09f32728e24f9bf7680149d3eda076acb43f3984992d58"
+}

@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: actual shape: 45 GET, seven dimensions, empty count agrees but never global clearance
+ok 1 - actual shape: 45 GET, seven dimensions, empty count agrees but never global clearance
+  ---
+  duration_ms: 4.9404
+  ...
+# Subtest: wrong scope prevents all calls
+ok 2 - wrong scope prevents all calls
+  ---
+  duration_ms: 0.2876
+  ...
+# Subtest: duplicate target prevents all calls
+ok 3 - duplicate target prevents all calls
+  ---
+  duration_ms: 0.1079
+  ...
+# Subtest: missing unit prevents all calls
+ok 4 - missing unit prevents all calls
+  ---
+  duration_ms: 0.0952
+  ...
+# Subtest: fresh Item scope mismatch stops related reads
+ok 5 - fresh Item scope mismatch stops related reads
+  ---
+  duration_ms: 0.2286
+  ...
+# Subtest: 403 cannot clear coverage
+ok 6 - 403 cannot clear coverage
+  ---
+  duration_ms: 0.4612
+  ...
+# Subtest: string count cannot clear coverage
+ok 7 - string count cannot clear coverage
+  ---
+  duration_ms: 0.3972
+  ...
+# Subtest: negative count cannot clear coverage
+ok 8 - negative count cannot clear coverage
+  ---
+  duration_ms: 0.3185
+  ...
+# Subtest: count/list race is unverified
+ok 9 - count/list race is unverified
+  ---
+  duration_ms: 1.4285
+  ...
+# Subtest: malformed list and parsing failure never empty
+ok 10 - malformed list and parsing failure never empty
+  ---
+  duration_ms: 1.5058
+  ...
+# Subtest: cross item is rejected
+ok 11 - cross item is rejected
+  ---
+  duration_ms: 1.2511
+  ...
+# Subtest: basis drift is rejected
+ok 12 - basis drift is rejected
+  ---
+  duration_ms: 0.9282
+  ...
+# Subtest: duplicate row is rejected
+ok 13 - duplicate row is rejected
+  ---
+  duration_ms: 1.0711
+  ...
+# Subtest: boolean cancellation is rejected
+ok 14 - boolean cancellation is rejected
+  ---
+  duration_ms: 0.6913
+  ...
+# Subtest: cancelled-only response cannot contain uncancelled
+ok 15 - cancelled-only response cannot contain uncancelled
+  ---
+  duration_ms: 0.8664
+  ...
+# Subtest: ten full pages stay capped even when count matches
+ok 16 - ten full pages stay capped even when count matches
+  ---
+  duration_ms: 8.9668
+  ...
+# Subtest: positive visible rows never authorize migration
+ok 17 - positive visible rows never authorize migration
+  ---
+  duration_ms: 0.1212
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102.2418

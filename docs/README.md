@@ -342,3 +342,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0398原生历史证据](./governance/ACI-0398-W12-NATIVE-HISTORY-EVIDENCE.md)：DRAFT / AWAITING_VALIDATION；3native GET与仅未取消历史含义、版本init/源码7raw切片/可定位采集器及owner3实物一致事实；不解除全历史/订单/库存或临床门禁。
+
+
+- [ACI0399历史与预留覆盖](./governance/ACI-0399-W12-HISTORY-RESERVATION-COVERAGE.md)：DRAFT/AWAITING_VALIDATION；45GET七类可见0、权限及日期/取消报表限制，不作完整清除。

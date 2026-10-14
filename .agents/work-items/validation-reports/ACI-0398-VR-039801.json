@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-039801",
+  "work_item_id": "ACI-0398",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "6a4b6705d6ad18d79d570b477a1644820c6b7c17",
+  "commands": [
+    "detached checkout of final source 6a4b6705 parent and review_base 7bf51734 tree c084ab7d; later evidence commits 829799e3 and 5851524e were not the review source",
+    "independent binding of cumulative 44 paths and AP-039701 42 paths at c5c52c6c",
+    "private receipt replay of classify_native and inclusive raw slices of seven deployed functions",
+    "python .agents/work-items/evidence/ACI-0398/test-native-history-proof.py",
+    "node --test .agents/work-items/evidence/ACI-0398/test-collect-native-history.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 7bf51734c1ab0c125c2e5a013ccf9c609b24f4d1",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the native-history document and the request ledger"
+  ],
+  "results": [
+    {
+      "command": "Final source 6a4b6705 review_base 7bf51734 tree c084ab7d: cumulative 44 bindings match and contain no business or control code; AP-039701 binds c5c52c6c, VR-039701, and 42 paths while the original unverified sentences stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+        "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+      }
+    },
+    {
+      "command": "Three native getdoc results are HTTP 200 with integer flag 0 for the same three targets; zero means no uncancelled SLE at read time and does not clear cancelled history, reservations, or authorize inventory writes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+        "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+      }
+    },
+    {
+      "command": "getdoc checks read permission before onload and may record viewed or seen metadata; the collector persists only the minimal flag and does not claim a clinical audit acceptance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+        "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+      }
+    },
+    {
+      "command": "Seven inclusive raw function slices and the ERP version file hash reproduce; the old cant_change AST hash and 397 plans remain unchanged",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+        "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+      }
+    },
+    {
+      "command": "Eight Python tests, 14 Node mock tests, governance, and 25 requirement contracts pass; the three native GETs were not reissued",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+        "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+        "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 6a4b6705d6ad18d79d570b477a1644820c6b7c17 parent 7bf51734c1ab0c125c2e5a013ccf9c609b24f4d1 review_base 7bf51734c1ab0c125c2e5a013ccf9c609b24f4d1 tree c084ab7df6d0bd42edc564e4961f4f226740771e",
+    "Evidence commits 829799e35c6a3b915af0181326fcee3952a3a09f and 5851524e5224738b39dc7134eca7a0fc0434f4bb are not the reviewed source",
+    "Limited prior acceptance AP-039701 of c5c52c6c23b00984bea7a6d51a49a49d2221344d and VR-039701",
+    "Saved native GET receipts and offline classification only; no new ERP call, PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0398 was not granted and was not signed by this review",
+    "The three native GETs were re-read from the private receipt and were not reissued; the private collector scripts were not executed again",
+    "Git SHA and the runtime image remain unverified; the version string is bound only to the saved ERP init file",
+    "A normal getdoc may record viewed or seen metadata, so this review does not claim an absolute absence of database writes or a clinical application audit acceptance",
+    "Cancelled or complete history, open-document reservations, batch quantity and cost, audited inventory transactions, rollback, and a specific write authorization remain unsatisfied",
+    "The owner physical-field answer is not a formal product, clinical profile, ERP unit, or human mapping approval",
+    "Real ERP writes, PG, FHIR, clinical E2E, remote CI, build, merge, and deployment were not run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0398-VR-039801/conclusion.md",
+      "integrity_sha256": "a3f136780e843f9587e7a58ca5c71044d7b2c9c6255c7476beb5177f15e0fe44"
+    }
+  ],
+  "integrity_sha256": "9c520efddbfc1b27d2f3006a1132be17bfff94a4df96d618d5110073649cc2a1"
+}

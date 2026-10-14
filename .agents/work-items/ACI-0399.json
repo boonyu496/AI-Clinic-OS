@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0399",
+  "title": "W12取消历史与订单预留读取覆盖",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/B1补三条已实物核实DRAFT计划的取消/全历史及订单预留覆盖：按部署原生读取源码和权限核实际观测，不把权限过滤空值/截断/日期范围/未取消筛选当完整清除；产最小私有回执、可复现工具和阻断分类，不变更库存。",
+  "non_goals": [
+    "不修改已接受UI/server或旧证据/产品清单编码",
+    "不直接数据库读取、提升权限、部署新端点或执行库存验证/保存/过账/单位余额mapping/profile/临床动作",
+    "不提交私人商品/公司/单据或凭据、完整原生响应",
+    "不build/push/merge/deploy或解除临床/正式Release门禁"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0398.json",
+    ".agents/work-items/handoffs/ACI-0398.md",
+    ".agents/work-items/approvals/ACI-0398-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0398-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0398-VR-039801.*",
+    ".agents/work-items/evidence/ACI-0398-VR-039801/*",
+    ".agents/work-items/ACI-0399.json",
+    ".agents/work-items/task-requests/ACI-0399.json",
+    ".agents/work-items/agent-outputs/ACI-0399.json",
+    ".agents/work-items/handoffs/ACI-0399.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0399/*",
+    "docs/governance/ACI-0399-W12-HISTORY-RESERVATION-COVERAGE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不修改已接受UI/server或旧证据/产品清单编码",
+    "不直接数据库读取、提升权限、部署新端点或执行库存验证/保存/过账/单位余额mapping/profile/临床动作",
+    "不提交私人商品/公司/单据或凭据、完整原生响应",
+    "不build/push/merge/deploy或解除临床/正式Release门禁"
+  ],
+  "acceptance_criteria": [
+    "AP039801全44Git/raw及VR039801原unverified/FAIL保留",
+    "部署原生报表/权限/筛选来源原字节可复现，读取业务副作用判明",
+    "same3scope目标实际取消/历史及订单预留观测，错误/截断/过滤/日期受限不当完整",
+    "最小私有证据与通用采集/严格覆盖负例可重放，沿用owner三条实物事实，不改原件",
+    "strict/schema/raw/治理/需求完整scope通过，UI7/server字节保持"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0399.json",
+    "integrity_sha256": "6c2723e9f4a0be98b9676371b047ba8644b71b68e4d1563a820839f4d0bb4296"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0399/owner-authorization.md",
+    "integrity_sha256": "a105d4422f7c7a8e14121da92427e8bf3ad86090ccbc8252ce3f661ba35c75aa"
+  },
+  "integrity_sha256": "3e6399e5e4fc88cf15e57beb45d5204df9bbfcfd807acd20482daaf46dbcfe16",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0399.json",
+    "integrity_sha256": "73db0756c9c482ffa1fbb52823ee035da818529970f3ba778cd9740a5848565e"
+  }
+}

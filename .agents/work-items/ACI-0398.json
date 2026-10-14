@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0398",
   "title": "W12原生ERP历史读证据与源码可复现绑定",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,12 +61,16 @@
     "integrity_sha256": "17385a88a7473224b26816761e15217f59d77dea220800c4c63f96922d5c96f4"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0398/owner-authorization.md",
-    "integrity_sha256": "25f462297608755cb9eaff7caa9e0378e3669c621a71625bb05249e901d43cf9"
+    "uri": "repo://.agents/work-items/approvals/ACI-0398-owner-final-acceptance.json",
+    "integrity_sha256": "44222c6e2db86bdca364ecea31390ac20e9bfa8b04cd8bf4a68b2bc39f58fe78"
   },
-  "integrity_sha256": "f828b1730c374d040608818b66555d4b96da1aa46f52e32a05ca52cc3be6557f",
+  "integrity_sha256": "836de51f23ba17786e95ffe58ae60a027d16a0ab8bbaebf48b1c7a3de76dc185",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0398.json",
     "integrity_sha256": "853cacda8836173adc18fddc6c5e21044c5614d7077d34ffcd1b28074278dbe8"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0398-VR-039801.json",
+    "integrity_sha256": "1f8529e1c9c510515441b55d775e12fe9c79000d1a0e2581397af9837878071d"
   }
 }
