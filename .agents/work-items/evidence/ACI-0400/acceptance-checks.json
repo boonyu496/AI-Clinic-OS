@@ -1,0 +1,9 @@
+{
+  "work_item_id": "ACI-0399",
+  "source": "441eecaee25c071a67e24e91c2eb1f2bed0fae05",
+  "accepted_paths": 39,
+  "validation_report": "VR-039901",
+  "retained_unverified_items": "VERBATIM_IN_AP",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "a06a1351ed0fb033c12f7900ace3311a4bcacbc3353a295dbb577bcefa2ec5ad"
+}

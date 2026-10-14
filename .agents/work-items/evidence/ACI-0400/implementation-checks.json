@@ -1,0 +1,37 @@
+{
+  "work_item_id": "ACI-0400",
+  "implementation_principal": "codex@host",
+  "level": "NATIVE_METADATA_OBSERVATION_SOURCE_AND_REFUSAL_CLASSIFICATION_TESTED",
+  "observation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/sanitized-observations.json",
+    "integrity_sha256": "ff4d45b8ac470fff16108805f14ba4fd3f52efe08c69bd0bc4c198c0e7a6dab0"
+  },
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/source-binding.json",
+    "integrity_sha256": "2f79616eea5ff3d8dd609a9b882788c5f5989c07e1e8bc11c9c8ac608bad8c8a"
+  },
+  "collector_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/collect-read-scope.mjs",
+    "integrity_sha256": "4ad0cf93d8acad20cdcffbab7063d525cbaf59fb962f9ca0063b0248cbc2245f"
+  },
+  "test_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/collector-tests.txt",
+    "integrity_sha256": "f9d8b03d0a3f1d32a0afacaa26cb107e1aff8c96934d2f993d27299adfe136e3"
+  },
+  "collector_tests": 13,
+  "raw_source_slices": 14,
+  "accepted_UI_source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+    "apps/doctor-web/src/api/clinic-api.ts": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f"
+  },
+  "business_control_API_schema_migration_dependency_changes": 0,
+  "ownership_permissions_safety": "ERP operational/Medplum clinical/Knowledge unchanged; existing Inventory credential in existing Integration. Native identity/self User permissions and read/field-level resource checks, no user override/run_method/ignore_permissions/direct DB. No role/User Permission grant/validation/stock posting/clinical action. Native caching metadata possible, not absolute DB zero writes or clinical audit acceptance. No full docs/credentials/errors/patient data persist.",
+  "own_independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "3a46094e7660c8c1ed883de13d005376769debcae4131cf56b390792ffd4827a"
+}

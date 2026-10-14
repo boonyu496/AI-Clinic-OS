@@ -345,3 +345,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0399历史与预留覆盖](./governance/ACI-0399-W12-HISTORY-RESERVATION-COVERAGE.md)：DRAFT/AWAITING_VALIDATION；45GET七类可见0、权限及日期/取消报表限制，不作完整清除。
+
+
+- [ACI0400原生读权限与公司核证](./governance/ACI-0400-W12-READ-PERMISSION-COMPANY-PROOF.md)：DRAFT/AWAITING_VALIDATION；21GET19成功2脚本403、权限限制和公司配置观测，非完整清权。

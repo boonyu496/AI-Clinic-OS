@@ -1,0 +1,75 @@
+TAP version 13
+# Subtest: 21 native GETs: positive company/default observations cannot clear global scope
+ok 1 - 21 native GETs: positive company/default observations cannot clear global scope
+  ---
+  duration_ms: 4.2928
+  ...
+# Subtest: self User child rows never replace implicit/cached effective roles
+ok 2 - self User child rows never replace implicit/cached effective roles
+  ---
+  duration_ms: 0.1279
+  ...
+# Subtest: owner-only and missing owner flag remain distinct from unconditional observation
+ok 3 - owner-only and missing owner flag remain distinct from unconditional observation
+  ---
+  duration_ms: 0.1083
+  ...
+# Subtest: read flag string and higher field level do not produce applicable rows
+ok 4 - read flag string and higher field level do not produce applicable rows
+  ---
+  duration_ms: 0.1294
+  ...
+# Subtest: wrong scope blocks before all calls
+ok 5 - wrong scope blocks before all calls
+  ---
+  duration_ms: 0.4151
+  ...
+# Subtest: duplicate target blocks before all calls
+ok 6 - duplicate target blocks before all calls
+  ---
+  duration_ms: 0.1138
+  ...
+# Subtest: Item mismatch stops after three preflight GETs
+ok 7 - Item mismatch stops after three preflight GETs
+  ---
+  duration_ms: 0.2822
+  ...
+# Subtest: identity Guest and wrong self User cannot supply usable roles
+ok 8 - identity Guest and wrong self User cannot supply usable roles
+  ---
+  duration_ms: 1.6711
+  ...
+# Subtest: Server Script 403 stays refusal, not zero or no dynamic hooks
+ok 9 - Server Script 403 stays refusal, not zero or no dynamic hooks
+  ---
+  duration_ms: 0.6539
+  ...
+# Subtest: malformed user permissions, apps and metadata remain unverified
+ok 10 - malformed user permissions, apps and metadata remain unverified
+  ---
+  duration_ms: 0.772
+  ...
+# Subtest: warehouse company mismatch and absent Item default never establish company scope
+ok 11 - warehouse company mismatch and absent Item default never establish company scope
+  ---
+  duration_ms: 1.461
+  ...
+# Subtest: script string count, 100-row cap, duplicate rows and count race cannot clear
+ok 12 - script string count, 100-row cap, duplicate rows and count race cannot clear
+  ---
+  duration_ms: 1.4384
+  ...
+# Subtest: transport failure is counted and raw exception never persisted
+ok 13 - transport failure is counted and raw exception never persisted
+  ---
+  duration_ms: 0.2084
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.689

@@ -1,0 +1,137 @@
+{
+  "work_item_id": "ACI-0400",
+  "final_gets": 21,
+  "http200": 19,
+  "http403": 2,
+  "requested_permission_scripts": "COUNT_AND_LIST_BOTH_REFUSED_NOT_EMPTY",
+  "explicit_self_role_child_rows": 0,
+  "effective_role_set_complete": false,
+  "identity_and_self_user_read_verified": true,
+  "self_user_permissions_native_relevant_groups": 0,
+  "effective_native_metadata_doctypes": 10,
+  "configured_company_and_warehouse_read_match": true,
+  "item_default_configured_company_matches": 3,
+  "parent_historical_company_scope_verified": false,
+  "site_installed_apps_on_bench": [
+    "frappe",
+    "erpnext",
+    "healthcare"
+  ],
+  "versions_not_release_provenance": true,
+  "total_actual_gets_two_batches": 42,
+  "initial_batch_note": "Initial21GET preserved; explicit child-role no-read inference corrected and request-failure logging tightened before final21 re-read; no privilege changes or alternate credential; all21 metadata calls final collector source-bound",
+  "source_binding_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/source-binding.json",
+    "integrity_sha256": "2f79616eea5ff3d8dd609a9b882788c5f5989c07e1e8bc11c9c8ac608bad8c8a"
+  },
+  "complete_read_scope": false,
+  "dynamic_permissions_hooks_and_cache_complete": false,
+  "atomic_snapshot": false,
+  "stock_unit_mapping_balance_mutations_requested": 0,
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0400/aci0400_discover.py",
+      "raw_sha256": "968d878c0ada3076d1d863c63fe6b6b07259de9f0a724bd62eb5bbf4880ed60e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/aci0400_read.py",
+      "raw_sha256": "a162330dd9c1a00ffe7c2552f218e93af122a33039f1593fa41c859d3167b3c8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/aci0400_sources_extra.py",
+      "raw_sha256": "415e1084771f17361cf8e47598c03a9ebc72389fe9f5fbd072b3afe7cae95191"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__erpnext__erpnext__hooks.py",
+      "raw_sha256": "d2b710d9043882dffb0ddc18d018e09534f3dbc3f374f41e0d3c014181d49e13"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe____init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__api__v1.py",
+      "raw_sha256": "93996b93c3aa647df279cf0f14641262bacdf3d28aa84d4cdd03f1f409827abc"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__auth.py",
+      "raw_sha256": "30783d5da46d0b6f2cfc1cede2b6de15463c3a173cbdf88e998801979462309d"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__core__doctype__installed_applications__installed_applications.py",
+      "raw_sha256": "99d511d623dff8389e90c791a716e880315b3d879a6844749c13007b5adef970"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__core__doctype__server_script__server_script.json",
+      "raw_sha256": "3379a8fe6b56636a3542714ad4f7617cf54fd1d7d1ddcfd825071507c903e718"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__core__doctype__server_script__server_script.py",
+      "raw_sha256": "43303da178c77fc97e7605e76ef90769a69e12ca3486c485085592280f5ebceb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__core__doctype__user_permission__user_permission.py",
+      "raw_sha256": "20975385a6d2a52e107b5f5998bd4f130d386bc75c610d5bd826c89968372098"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__desk__form__load.py",
+      "raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__desk__form__meta.py",
+      "raw_sha256": "78673f7a35c8460e6d203cd9ba413b25638a72553e262043266e6df14c7f2440"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__hooks.py",
+      "raw_sha256": "1e0b3523d6e554dde1d514f36bdcfac8fc11c44de3971fc34995bc55ce4e8c2e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__model__meta.py",
+      "raw_sha256": "08d79824ae6a6fef9ce9e67c5abbbc2e5bd37b85bf11b06c6b1b4f2cf0a72445"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__frappe__frappe__utils__change_log.py",
+      "raw_sha256": "4dbe5b1d265c730f2b1fd496b3682ff29e4761535f326de7b544f3e39a235ff0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/apps__healthcare__healthcare__hooks.py",
+      "raw_sha256": "b622085f9a988d59c96997361362bcd05b1b69599962438d302af85af7135150"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/read-scope-initial-private.json",
+      "raw_sha256": "fa32796069a772781461d86b2bb6aa21e7916cb783d164a21296cd393b7fdec5"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/read-scope-private.json",
+      "raw_sha256": "b9b17165778d9d92126b264efa27c7de55f831a0656ee3b60cc33e5b22d0c5b0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/source-discovery-private.json",
+      "raw_sha256": "47bb4679ab51f3ed9ac7b51abd1c31afeae5693202fcced30862777ca779a9a8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/source-extra-private.json",
+      "raw_sha256": "234284b9bbe13e53aa05021f72bc827dc1928fceceaebfbfd9a10adb2731283d"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/source-proof-private.json",
+      "raw_sha256": "2ad6db8f080b59783676d232724c702f515cd41fb105b48d1f8d48ba4d72d111"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/已授权经营人员权限核证补件单.md",
+      "raw_sha256": "c6bded15412e78892249e1323cfb9d005c3aafee7b4bbeebef50f7367dab38b2"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0400/权限核证补件请求-private.json",
+      "raw_sha256": "3dd3c58d17c3dbd50d4ac713ef6285bae6a6221b2da24c9667c0515d0d06d52b"
+    }
+  ],
+  "owner398_physical_fact_secure_ref": "secure://local/ACI-0398/owner-physical-match-private.json",
+  "owner398_physical_fact_raw_sha256": "aaf5527f6f8a2d09e557212ac2b19681e959342133d00da021141e8e8ba9e678",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "e2a84085911d6bb4ce374a1ad30c3ce681093beb17f75d962811a376778a9520"
+}

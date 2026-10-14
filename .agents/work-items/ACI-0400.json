@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0400",
+  "title": "W12原生读权限与公司范围核证",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/B1执行399五步合同第一步：沿既有Inventory凭据原生GET核当前身份/角色和有效权限元数据/User Permission及公司映射，部署hook来源和可用/启用区别明确；产最小私有观测与覆盖阻断，不重复历史空查询、不提升权限或修改库存。",
+  "non_goals": [
+    "不修改已接受UI/server或旧证据/产品清单编码",
+    "不直接数据库读取、提升权限、部署新端点或执行库存验证/保存/过账/单位余额mapping/profile/临床动作",
+    "不提交私人商品/公司/单据或凭据、完整原生响应",
+    "不build/push/merge/deploy或解除临床/正式Release门禁"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0399.json",
+    ".agents/work-items/handoffs/ACI-0399.md",
+    ".agents/work-items/approvals/ACI-0399-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0399-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0399-VR-039901.*",
+    ".agents/work-items/evidence/ACI-0399-VR-039901/*",
+    ".agents/work-items/ACI-0400.json",
+    ".agents/work-items/task-requests/ACI-0400.json",
+    ".agents/work-items/agent-outputs/ACI-0400.json",
+    ".agents/work-items/handoffs/ACI-0400.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0400/*",
+    "docs/governance/ACI-0400-W12-READ-PERMISSION-COMPANY-PROOF.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不修改已接受UI/server或旧证据/产品清单编码",
+    "不直接数据库读取、提升权限、部署新端点或执行库存验证/保存/过账/单位余额mapping/profile/临床动作",
+    "不提交私人商品/公司/单据或凭据、完整原生响应",
+    "不build/push/merge/deploy或解除临床/正式Release门禁"
+  ],
+  "acceptance_criteria": [
+    "AP039901全39Git/raw及VR039901原unverified/FAIL保留",
+    "部署原生身份/权限读取端点和静态hooks来源可复现，不绕过权限、不将可用apps当已启用",
+    "既有凭据当前身份/角色/有效DocType权限及User Permission/公司映射实际最小读回执，拒绝/范围不明保持未清",
+    "相称mock负例与去标识/hash/私人重放齐，不把读取角色或空权限列表自动授全库/库存权",
+    "strict/schema/raw/治理25需求/累计scope通过，UI7/server及旧原件保持"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0400.json",
+    "integrity_sha256": "6869f96766fbf243fb8bbc4ddeeedf2098a4c84b3a12549dba40a2e74605b644"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/owner-authorization.md",
+    "integrity_sha256": "822d41d683488fc71758eef5374a07e52482329d205bccfa72e8216c51a971c6"
+  },
+  "integrity_sha256": "490c02150f060e8f6c4dca3a96a850618761d01ce650dfb7fb08f8b5c23b1579",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0400.json",
+    "integrity_sha256": "34295a5d38c1d500a5b04d8586785f0836122879925143d0ab9b9fcced35ccc8"
+  }
+}

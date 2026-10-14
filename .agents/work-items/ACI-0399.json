@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0399",
   "title": "W12取消历史与订单预留读取覆盖",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,12 +61,16 @@
     "integrity_sha256": "6c2723e9f4a0be98b9676371b047ba8644b71b68e4d1563a820839f4d0bb4296"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0399/owner-authorization.md",
-    "integrity_sha256": "a105d4422f7c7a8e14121da92427e8bf3ad86090ccbc8252ce3f661ba35c75aa"
+    "uri": "repo://.agents/work-items/approvals/ACI-0399-owner-final-acceptance.json",
+    "integrity_sha256": "b7fa30cbfceb28d4ff92d8af25425e51687187d96d93198e9c039e8c6648b316"
   },
-  "integrity_sha256": "3e6399e5e4fc88cf15e57beb45d5204df9bbfcfd807acd20482daaf46dbcfe16",
+  "integrity_sha256": "460cceb1818ce7589e6814787960a9d48e5fcdd3cbc52db9867c6ed3419b1672",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0399.json",
     "integrity_sha256": "73db0756c9c482ffa1fbb52823ee035da818529970f3ba778cd9740a5848565e"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0399-VR-039901.json",
+    "integrity_sha256": "fc21ea5c34f1f54eb7cc70249564a559c76fe017888be78b2c815c4c22fc4b39"
   }
 }
