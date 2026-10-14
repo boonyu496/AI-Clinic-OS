@@ -1,0 +1,5 @@
+## codex@host | 2026-10-14T21:57:21.779554+08:00 | ACI0401签收 / ACI0402运行版本核证SSH阻断
+
+AP040101按owner接受Cursor VR040101/932f85b41000d5942aa220801ec499cceba69fc9全31，仅现有管理员配置观测，原unverified/激活FAIL与旧401blockedsource/400AP保持。402沿399/400补件source-runtime和VR版本缺口准备17权限源/3app Git及Docker ID/image启动白名单采集器，7本地契约通过，不取Env/凭据/DB/Redis，不导入框架/业务执行。实际4SSH（2代理、直10秒与30秒各1）全部255 banner超时；临床22TCP/banner成功，经营22TCP可连3秒无banner。未收到当前runtime原件，不称Git/image/源hash已核，不重发ERP登录/GET/历史空列表/403。私有connection摘要前三次是工具结果重构，只有末次stderr raw；C:/Temp/ACI-0402-private-review.md。
+
+402 BLOCKED，先恢复既有经营SSH运维读入口，再续同402实际采集后独立review，不能另开403查空或自行重启/改网络/授权。UI7/server/三包装/原清单编码保持，0业务/API/schema/迁移/依赖/控制代码；ERP经营/Medplum临床/Knowledge和权限审计医师确认不变。strict6/raw/AP31/治理25需求/累计scope见verification。未PGFHIR/临床E2E/build/push/merge/deploy/自行独立验收。建议karpathy-guidelines，GO_LIVE_WITHHELD。

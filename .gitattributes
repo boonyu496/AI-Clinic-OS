@@ -412,3 +412,9 @@ output/playwright/aci0361*/** -text -whitespace
 
 # ACI0401 R1 authorized existing admin read evidence
 .agents/work-items/evidence/ACI-0401/R1/** -text -whitespace
+
+
+# ACI0402 exact runtime provenance evidence
+.agents/work-items/evidence/ACI-0402/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0401-VR-040101.* -text -whitespace
+.agents/work-items/evidence/ACI-0401-VR-040101/** -text -whitespace

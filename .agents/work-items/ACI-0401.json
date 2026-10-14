@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0401",
   "title": "W12权限补件 R1 既有管理员原生只读核证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,12 +62,16 @@
     "integrity_sha256": "e8a23daf749a3f0acdc9a497d5c576909e32f1a37ceb14fdb8cac49005e6aa5b"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/owner-admin-read-authorization.md",
-    "integrity_sha256": "7d78cb2be89f2fb84881acd7e151ed5bcae2f4562dac307ada18301c5df2cf5f"
+    "uri": "repo://.agents/work-items/approvals/ACI-0401-owner-final-acceptance.json",
+    "integrity_sha256": "edbb97f2b9b0e14b211387fb3965d9cb5e4d4de0b62fe1a9f10c29671ca03020"
   },
-  "integrity_sha256": "b0deaa9a6bab66733c9c89f9b56070e4259ae3814aa137921fa22eabb8507347",
+  "integrity_sha256": "c171034ed7bfbe7c371c98642203db789b1dfdc214815c377d88cd2f39bd6961",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0401.json",
     "integrity_sha256": "2d2be94c8707986cb8d18535b362164d96fe8b82d2073981334bf44be6cf21e3"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0401-VR-040101.json",
+    "integrity_sha256": "dc4c7b28ec20791974aa2e8a5153b319f3d5c21b70617d97701a7ac6ca9c31fe"
   }
 }

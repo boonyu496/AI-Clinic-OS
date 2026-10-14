@@ -511,3 +511,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 
 - [ACI0401 R1](ACI-0401.md)：owner授权现有管理员原生只读配置已完成采集；AWAITING_VALIDATION，原库存全集/cache缺口保持。
+
+
+- ACI0401：AP040101接受VR040101/932f85b4全31。
+- [ACI0402](ACI-0402.md)：BLOCKED；当前ERP runtime identity/source取证SSHbanner阻断，0新ERP查询，不当runtime已验证。

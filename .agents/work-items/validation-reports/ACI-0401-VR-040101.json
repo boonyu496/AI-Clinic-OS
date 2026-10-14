@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-040101",
+  "work_item_id": "ACI-0401",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "932f85b41000d5942aa220801ec499cceba69fc9",
+  "commands": [
+    "detached checkout of final source 932f85b4 parent and review_base cf4dca0a tree 74a26311; evidence commit 773cbca2 was not the review source",
+    "independent binding of cumulative 31 paths and AP-040001 40 paths at dca313a4",
+    "private receipt replay of 60 requests, four zero counts, and 5 inclusive raw slices",
+    "python -B .agents/work-items/evidence/ACI-0401/R1/admin-native-reader.test.py",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base cf4dca0a89d5799f10260fbb61d57155ac6ba220",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the permission document and request ledger"
+  ],
+  "results": [
+    {
+      "command": "Final source 932f85b4 review_base cf4dca0a tree 74a26311: cumulative 31 bindings match and contain no business or control code; AP-040001 binds dca313a4, VR-040001, and 40 paths while the original unverified sentences stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0401-VR-040101/conclusion.md",
+        "integrity_sha256": "e33faff3f497671480cb0a59d45a3e93324b329f094fc955e295edec2f94cf38"
+      }
+    },
+    {
+      "command": "Two saved rounds total 60 requests, all HTTP 200: one login POST plus 24 GETs, then one login POST plus 34 GETs; the historical Inventory 403 was not reissued or rewritten as zero",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0401-VR-040101/conclusion.md",
+        "integrity_sha256": "e33faff3f497671480cb0a59d45a3e93324b329f094fc955e295edec2f94cf38"
+      }
+    },
+    {
+      "command": "Administrator view shows 3 stored Inventory roles and 0 role profiles; four native zero counts keep global_absence_proven false and are not full inventory permission or stock clearance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0401-VR-040101/conclusion.md",
+        "integrity_sha256": "e33faff3f497671480cb0a59d45a3e93324b329f094fc955e295edec2f94cf38"
+      }
+    },
+    {
+      "command": "Ten DocType meta and live permission rows match on six fields at separate reads; five inclusive raw slices reproduce and do not prove merged hook cache, Git, or an atomic snapshot",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0401-VR-040101/conclusion.md",
+        "integrity_sha256": "e33faff3f497671480cb0a59d45a3e93324b329f094fc955e295edec2f94cf38"
+      }
+    },
+    {
+      "command": "Eighteen Python collector-contract tests, governance, and 25 requirement contracts pass; the 60 requests were not reissued",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0401-VR-040101/conclusion.md",
+        "integrity_sha256": "e33faff3f497671480cb0a59d45a3e93324b329f094fc955e295edec2f94cf38"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0401-VR-040101/conclusion.md",
+        "integrity_sha256": "e33faff3f497671480cb0a59d45a3e93324b329f094fc955e295edec2f94cf38"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 932f85b41000d5942aa220801ec499cceba69fc9 parent cf4dca0a89d5799f10260fbb61d57155ac6ba220 review_base cf4dca0a89d5799f10260fbb61d57155ac6ba220 tree 74a26311092742dfe6b7aac0c0baa4a4374cb6db",
+    "Evidence commit 773cbca2d8fc0194a0470783516373a20c66fe70 is not the reviewed source",
+    "Limited prior acceptance AP-040001 of dca313a461b71407b9e770335103db84db59e2ee and VR-040001",
+    "Saved native admin receipts and offline source slices only; no new ERP call, PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0401 was not granted and was not signed by this review",
+    "The 60 native requests were re-read from the private receipts and were not reissued; the private collector scripts were not executed again",
+    "Login can record session, security-audit, or cache metadata, so this is not absolute zero database writes or clinical audit acceptance",
+    "Administrator zero counts are not global absence or stock clearance, and three stored roles are not the exported runtime role cache",
+    "Source get_roles and get_permissions are not merged hook-cache freshness, and six-field agreement is not an atomic snapshot",
+    "Git SHA and the runtime image remain unverified",
+    "Parent-document company scope, full history, all reservations, batch cost, audited inventory transactions, rollback, specific write authorization, clinical acceptance, and Release remain unsatisfied",
+    "Real ERP writes, PG, FHIR, clinical E2E, remote CI, build, merge, and deployment were not run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0401-VR-040101/conclusion.md",
+      "integrity_sha256": "e33faff3f497671480cb0a59d45a3e93324b329f094fc955e295edec2f94cf38"
+    }
+  ],
+  "integrity_sha256": "7e6747da2b9b61f4678776e800dd6531e63d1fbb8ec97fa39818f3447c8d99d7"
+}

@@ -595,3 +595,8 @@ AP040001接受400全40；401查明私有ERP/login可达，后端adminEnv白名�
 ## ACI0401 R1原生管理员配置待独立复核
 
 已按owner明确授权既有管理凭据/身份原生只读采集，60请求200，角色3、相关权限脚本计数观察0、10类六字段meta/live一致。R1 DRAFT/AWAITING_VALIDATION（采集已实施，待独立复核），仅此观测范围；原Inventory实际cache/合并hooks/全历史可见性及事务等未证，旧403/400AP/UI原件保持。同401 independent exactsource review后owner决定签收，不另开402或擅自赋权/库存/临床/Release写。
+
+
+## ACI0401签收 / ACI0402 runtime-source SSH阻断
+
+AP040101接受401R1全31，只读管理员配置范围；402执行400补件source/runtime inclusion和VR版本缺口，17源/3app/Docker只读采集器已准备7契约测，4SSH banner超时，只有临床22banner成功/经营22TCP连无banner。当前runtime原件未得；先恢复既有经营SSH再续同402，不另造工单重复失败/空查询，不擅自重启/改网络/赋权。UI/库存/临床/Release门禁保持。

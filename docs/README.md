@@ -354,3 +354,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0401 R1既有管理员只读配置](./governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md)：DRAFT/AWAITING_VALIDATION；原BLOCKED前置后继，原权限/cache完整性限制保持。
+
+
+- [ACI0402运行版本来源核证](./governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md)：DRAFT/BLOCKED；401已签收，402采集准备/SSHbanner阻断，未取得当前image/Git/source原件。

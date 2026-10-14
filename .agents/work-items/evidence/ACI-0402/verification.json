@@ -1,0 +1,128 @@
+{
+  "work_item_id": "ACI-0402",
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-0.txt",
+        "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-1.txt",
+        "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-2.txt",
+        "integrity_sha256": "034e3c6f56478f169364c31064a7d86d6c75d9554e431d365d8f131713e8a294"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-3.txt",
+        "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-4.txt",
+        "integrity_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-5.txt",
+        "integrity_sha256": "5493ec26f5ef2fd9c552c7554a657794175ce9a60ab83d89177ac54883b19746"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-6.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-7.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        ".agents/work-items/evidence/ACI-0402/runtime-source-reader.test.py"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402/verification-8.txt",
+        "integrity_sha256": "851328c26940ec363111db2e30ffec9f2f115a15d86f5d4f87a11612e234f213"
+      }
+    }
+  ],
+  "strict_schemas": 6,
+  "schema_self_raw": "PASS",
+  "request_contracts": 25,
+  "prepared_collector_contract_negative_tests": 7,
+  "mock_boundary": "PREPARED_COLLECTOR_ONLY_NOT_REMOTE_RUNTIME_VERIFICATION",
+  "actual_SSH_failures": 4,
+  "actual_current_runtime_receipts": 0,
+  "new_ERP_HTTP_requests": 0,
+  "accepted401_full31": "GIT_RAW_BOUND_OWNER_AP040101_WITH_ORIGINAL_UNVERIFIED_FAIL_PRESERVED",
+  "old401R1_and_blocked_preflight": "BYTE_UNCHANGED",
+  "acceptedUI7_and_server": "BYTE_UNCHANGED",
+  "source_business_control_paths_changed": 0,
+  "private_hash_marker_scan": "PASS",
+  "current402_runtime_binding": "BLOCKED_NOT_COMPLETED",
+  "own_independent_review": "NOT_PERFORMED",
+  "not_run": "Runtimeimage/Git/source inspection blockedbeforeSSHauth;ERPlogin/GET/DB/Redis/stockwrite/PG/FHIR/clinicalE2E/build/remoteCI/push/merge/deploy;old18/106 tests and screenshots unchanged not repeated",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "ef3847f6a0bdd47c6d303a774d3670344e1eaaa6fdf1b72d28d6b2c982a6c1e9"
+}

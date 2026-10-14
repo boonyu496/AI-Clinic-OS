@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0402",
+  "title": "W12 ERP运行版本与权限源码绑定",
+  "construction_phase": "INTEGRATION",
+  "status": "BLOCKED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/B1接续400补件source/runtime inclusion与VR040101 Git/runtime image缺口：原生运维只读核当前ERP后端容器/实际image、三app已有Git版本及已绑定权限源raw一致性，明确工作树/镜像层/source范围与merged cache界限，不重查历史空列表，不改业务/UI。",
+  "non_goals": [
+    "不重复登录/历史空查询/脚本403，不清缓存或调用有业务侧效应方法",
+    "不访问数据库/Redis，不改变运行配置/角色/权限/库存/单位/mapping/profile或clinical",
+    "不导出凭据/完整Docker Env/患者/产品/身份到日志或Git，不复制vendor源码进firstparty",
+    "不把当前image/Git声明当完整缓存、Inventory全集/父单/快照/全历史预留/批次事务回退或Release许可"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0401.json",
+    ".agents/work-items/handoffs/ACI-0401.md",
+    ".agents/work-items/approvals/ACI-0401-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0401-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0401-VR-040101.*",
+    ".agents/work-items/evidence/ACI-0401-VR-040101/*",
+    ".agents/work-items/ACI-0402.json",
+    ".agents/work-items/task-requests/ACI-0402.json",
+    ".agents/work-items/agent-outputs/ACI-0402.json",
+    ".agents/work-items/handoffs/ACI-0402.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0402/*",
+    "docs/governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/task-requests/ACI-0401.json",
+    ".agents/work-items/agent-outputs/ACI-0401.json",
+    ".agents/work-items/evidence/ACI-0401/R1/*",
+    "docs/governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md",
+    ".agents/work-items/ACI-0400.json",
+    ".agents/work-items/handoffs/ACI-0400.md",
+    ".agents/work-items/approvals/ACI-0400-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0400-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0400-VR-040001.*",
+    ".agents/work-items/evidence/ACI-0400-VR-040001/*",
+    ".agents/work-items/evidence/ACI-0401/*"
+  ],
+  "forbidden_actions": [
+    "不重复登录/历史空查询/脚本403，不清缓存或调用有业务侧效应方法",
+    "不访问数据库/Redis，不改变运行配置/角色/权限/库存/单位/mapping/profile或clinical",
+    "不导出凭据/完整Docker Env/患者/产品/身份到日志或Git，不复制vendor源码进firstparty",
+    "不把当前image/Git声明当完整缓存、Inventory全集/父单/快照/全历史预留/批次事务回退或Release许可"
+  ],
+  "acceptance_criteria": [
+    "AP040101全31Git/raw/VR040101原unverified/激活FAIL保持，旧401blocked源/400AP/UI不变",
+    "Docker仅字段白名单读容器/image/启动元数据；Git只读3vendor app版本/工作树状态；不输出Config.Env/密码/完整inspect/业务对象",
+    "实际已绑定17权限源hash与当前容器对应；Git缺失/dirty/版本漂移/重启/缺镜像digest如实限制，不能以imageID证明运行source或mergedcache",
+    "新采集范围相称来源/负例核证，schema/self/raw/治理25需求/累计scope通过，0业务/API/schema/依赖/迁移/权限stock临床部署变更"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0402.json",
+    "integrity_sha256": "5723df0f943f2103e57d5dc3b3d7a1c81620a4668ac86293e98f21f3e86fd1d6"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0402/owner-authorization.md",
+    "integrity_sha256": "3ad7f0b77c054ad4bea1e7869cb3563668c1ca85a99b99d4ab9425a17b366c63"
+  },
+  "integrity_sha256": "00a0503f620502447d51ebbab2f03c16c5ab8682f4851168434537e606d83efe",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0402.json",
+    "integrity_sha256": "b5f8c99378e49eb31c1f5de48b687b151b5fde444528b8efec02b3d1aea6cdc4"
+  }
+}
