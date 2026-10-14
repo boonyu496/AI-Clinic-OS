@@ -1,0 +1,198 @@
+{
+  "work_item_id": "ACI-0402",
+  "revision": "R1",
+  "implementation_principal": "codex@host",
+  "owner_continuation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0402/R1/owner-continuation.md",
+    "integrity_sha256": "745e3dedcb1b9d518e090b6b236b417291a93655891a3a611f6ca9a53444180a",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "actual_observation": {
+    "level": "CURRENT_CONTAINER_SELECTED_SOURCE_AND_DECLARED_VERSIONS_OBSERVED",
+    "image_id": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+    "docker_reported_repo_digests": [
+      "clinic-os/production-erpnext-marley@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54"
+    ],
+    "registry_independently_verified": false,
+    "selected_prior_source_matches": 17,
+    "container_stable_at_recorded_reads": true,
+    "atomic_snapshot": false,
+    "app_static_versions": {
+      "frappe": "16.31.0",
+      "erpnext": "16.32.0",
+      "healthcare": "16.5.1"
+    },
+    "git_metadata_observed_apps": 0,
+    "git_identity_status_by_app": {
+      "frappe": "NO_REPOSITORY_METADATA_IN_CONTAINER",
+      "erpnext": "NO_REPOSITORY_METADATA_IN_CONTAINER",
+      "healthcare": "NO_REPOSITORY_METADATA_IN_CONTAINER"
+    },
+    "image_label_revision_declaration": "60ee5e637adfff40fa403b32b14ad47c7767727c",
+    "image_label_is_build_provenance_proof": false,
+    "bench_catalog_commit_declarations": {
+      "frappe": null,
+      "erpnext": "81a6f97566b83609c3917404a560b673050e907d",
+      "healthcare": "fe0af92825f3ad303dae4c6e241aa876ffd70841"
+    },
+    "clean_git_commits_or_complete_source_tree_verified": false,
+    "runtime_role_or_merged_hook_cache_verified": false,
+    "Inventory_complete_visibility_proven": false,
+    "inventory_or_clinical_or_release_authorized": false
+  },
+  "Docker_image_metadata": {
+    "image_id": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+    "repo_digests": [
+      "clinic-os/production-erpnext-marley@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54"
+    ],
+    "created_at": "2026-09-23T04:56:02.434426577Z",
+    "architecture": "amd64",
+    "os": "linux"
+  },
+  "container_metadata_before": {
+    "container_id": "578d0145891fa3746c56e1686143b824fdcd54a4867e2ec862efa66a5ba18c97",
+    "image_id": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+    "configured_image_reference": "clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+    "status": "running",
+    "started_at": "2026-09-23T07:08:31.852666026Z",
+    "restart_count": 0,
+    "working_dir": "/home/frappe/frappe-bench"
+  },
+  "container_metadata_after": {
+    "container_id": "578d0145891fa3746c56e1686143b824fdcd54a4867e2ec862efa66a5ba18c97",
+    "image_id": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+    "configured_image_reference": "clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+    "status": "running",
+    "started_at": "2026-09-23T07:08:31.852666026Z",
+    "restart_count": 0,
+    "working_dir": "/home/frappe/frappe-bench"
+  },
+  "source_collection_times": {
+    "recorded_at_utc": "2026-10-14T14:07:12.795096+00:00",
+    "finished_at_utc": "2026-10-14T14:07:13.004665+00:00"
+  },
+  "version_collection_times": {
+    "recorded_at_utc": "2026-10-14T14:11:16.190205+00:00",
+    "finished_at_utc": "2026-10-14T14:11:16.355547+00:00"
+  },
+  "connection_route": "EXISTING_DOCUMENTED_CLINICAL_PROXY",
+  "runtime_selected_source_raw_sha256": {
+    "apps/frappe/frappe/auth.py": "30783d5da46d0b6f2cfc1cede2b6de15463c3a173cbdf88e998801979462309d",
+    "apps/frappe/frappe/desk/form/load.py": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e",
+    "apps/frappe/frappe/permissions.py": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+    "apps/frappe/frappe/core/doctype/user_permission/user_permission.py": "20975385a6d2a52e107b5f5998bd4f130d386bc75c610d5bd826c89968372098",
+    "apps/frappe/frappe/__init__.py": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+    "apps/frappe/frappe/model/meta.py": "08d79824ae6a6fef9ce9e67c5abbbc2e5bd37b85bf11b06c6b1b4f2cf0a72445",
+    "apps/frappe/frappe/core/doctype/installed_applications/installed_applications.py": "99d511d623dff8389e90c791a716e880315b3d879a6844749c13007b5adef970",
+    "apps/frappe/frappe/hooks.py": "1e0b3523d6e554dde1d514f36bdcfac8fc11c44de3971fc34995bc55ce4e8c2e",
+    "apps/erpnext/erpnext/hooks.py": "d2b710d9043882dffb0ddc18d018e09534f3dbc3f374f41e0d3c014181d49e13",
+    "apps/healthcare/healthcare/hooks.py": "b622085f9a988d59c96997361362bcd05b1b69599962438d302af85af7135150",
+    "apps/frappe/frappe/desk/form/meta.py": "78673f7a35c8460e6d203cd9ba413b25638a72553e262043266e6df14c7f2440",
+    "apps/frappe/frappe/utils/change_log.py": "4dbe5b1d265c730f2b1fd496b3682ff29e4761535f326de7b544f3e39a235ff0",
+    "apps/frappe/frappe/api/v1.py": "93996b93c3aa647df279cf0f14641262bacdf3d28aa84d4cdd03f1f409827abc",
+    "apps/frappe/frappe/core/doctype/server_script/server_script.json": "3379a8fe6b56636a3542714ad4f7617cf54fd1d7d1ddcfd825071507c903e718",
+    "apps/frappe/frappe/core/doctype/server_script/server_script.py": "43303da178c77fc97e7605e76ef90769a69e12ca3486c485085592280f5ebceb",
+    "apps/frappe/frappe/core/page/permission_manager/permission_manager.py": "7e51a9b7868c770f35434e4979868f5dc02ff473f79aa19be3aaa15e3cc7f0d8",
+    "apps/frappe/frappe/model/db_query.py": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac"
+  },
+  "static_app_version_file_bindings": [
+    {
+      "app": "frappe",
+      "source_path": "apps/frappe/frappe/__init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "declared_version": "16.31.0",
+      "version_semantics": "STATIC_DECLARATION_NOT_GIT_OR_COMPLETE_RUNTIME_PROOF"
+    },
+    {
+      "app": "erpnext",
+      "source_path": "apps/erpnext/erpnext/__init__.py",
+      "raw_sha256": "f053df4095bd42d098203ecf29e7e9cffa7770b04414ca6fd70adfb75de5fc70",
+      "declared_version": "16.32.0",
+      "version_semantics": "STATIC_DECLARATION_NOT_GIT_OR_COMPLETE_RUNTIME_PROOF"
+    },
+    {
+      "app": "healthcare",
+      "source_path": "apps/healthcare/healthcare/__init__.py",
+      "raw_sha256": "0f39f0730bb7b2de1bfa1caee261cb079797c979f76e2c676b3a8833bcb49b10",
+      "declared_version": "16.5.1",
+      "version_semantics": "STATIC_DECLARATION_NOT_GIT_OR_COMPLETE_RUNTIME_PROOF"
+    }
+  ],
+  "bench_apps_catalog_raw_sha256": "a22a2f63db96b816948cb4071f17a1d4c57bb4b07e5a16e5fb875582500d6a8e",
+  "prior_401_native_app_versions_match_static_and_catalog": true,
+  "prior_401_version_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/native-admin-observation.json",
+    "integrity_sha256": "e532116aa27602d22c5d0df32aeb025c7729c7082fc486b0d77cd0ad6f0e1b10",
+    "kind": "audit",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "prior_source_refs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0400/source-binding.json",
+      "integrity_sha256": "2f79616eea5ff3d8dd609a9b882788c5f5989c07e1e8bc11c9c8ac608bad8c8a",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/source-binding.json",
+      "integrity_sha256": "3cea7e229d6a3c67dd489f1f8e301af3539173c1e6e96be20103c8d46535faca",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "runtime_reader_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0402/R1/runtime-source-reader.py",
+    "integrity_sha256": "4cf2e486559799eef30261a44507e96565271d6f196954eecd11221f26aabbe4",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "version_reader_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0402/R1/version-reader-executed.py",
+    "integrity_sha256": "2f94e2d14c0e8012f73e37f114b1bc8ee49498f23af7b8cc45034cf18d585cc4",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "classifier_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0402/R1/runtime-evidence-proof.py",
+    "integrity_sha256": "775ff1fb41576c6a2e878799e4cd241f093522fd84f3847dbfb986b7607cccb9",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "R1_direct_attempt": "SSH_EXIT255_CONNECTION_CLOSED_NOT_AUTHENTICATION_VERIFIED",
+  "R1_success_path": "EXISTING_DOCUMENTED_CLINICAL_PROXY_AUTHENTICATED_RUNTIME_READ_NO_NETWORK_OR_SERVICE_CHANGE",
+  "supplemental_version_attempts": "FIRST_TWO_STATIC_EXTRACTOR_SYNTAX_FAILURES;LAST_FAILED_RECEIPT_AND_READER_RETAINED;FIRST_TEMP_RECEIPT_OVERWRITTEN_NOT_CLAIMED_AS_BOUND_RAW;AST_FIX_FINAL_NATIVE_READ_SUCCEEDED",
+  "ERP_HTTP_requests": 0,
+  "credentials_DockerEnv_database_Redis_business_objects_requested": false,
+  "business_permission_network_service_mutations_requested": 0,
+  "current_git_commit_semantics": "NO_GIT_METADATA_IN_ALL_THREE_DIRECTORIES;OCI_REVISION_AND_TWO_BENCH_COMMITS_ARE_DECLARATIONS_ONLY",
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0402/R1/runtime-source-private.json",
+      "raw_sha256": "ecd5e402f58505138316e49bb03961d9aa345d5a95972ce39d1238b3e4973664"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0402/R1/runtime-version-private.json",
+      "raw_sha256": "0252de30a44c50554413da398b246c6d02db14e64494cd66192378bdc2e0227a"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0402/R1/runtime-version-initial-private.json",
+      "raw_sha256": "a7f252aed208c98ae69888ee62e96e72526c711259ec82199b4453bfb14d1ef8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0402/R1/version-reader-initial-executed.py",
+      "raw_sha256": "9a868c0657657fceed80d67dd78698862e56017723b99c94d7dafd8bd615ddfa"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0402/R1/version-reader-executed.py",
+      "raw_sha256": "2f94e2d14c0e8012f73e37f114b1bc8ee49498f23af7b8cc45034cf18d585cc4"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0402/R1/direct-closed-private.txt",
+      "raw_sha256": "08df7aee56f3664574efee6fb27c0c9cee8315a17ca238db65c5c67a61e284a3"
+    }
+  ],
+  "own_independent_review": "NOT_PERFORMED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "fb7a0e86a375d56545fadf61aaa57c230f418adba0d531d83ae723df423f9fd0"
+}

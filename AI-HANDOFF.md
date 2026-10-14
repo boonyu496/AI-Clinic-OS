@@ -22468,3 +22468,10 @@ owner明确授权现有受控管理凭据查验及原生只读配置；取得现
 AP040101按owner接受Cursor VR040101/932f85b41000d5942aa220801ec499cceba69fc9全31，仅现有管理员配置观测，原unverified/激活FAIL与旧401blockedsource/400AP保持。402沿399/400补件source-runtime和VR版本缺口准备17权限源/3app Git及Docker ID/image启动白名单采集器，7本地契约通过，不取Env/凭据/DB/Redis，不导入框架/业务执行。实际4SSH（2代理、直10秒与30秒各1）全部255 banner超时；临床22TCP/banner成功，经营22TCP可连3秒无banner。未收到当前runtime原件，不称Git/image/源hash已核，不重发ERP登录/GET/历史空列表/403。私有connection摘要前三次是工具结果重构，只有末次stderr raw；C:/Temp/ACI-0402-private-review.md。
 
 402 BLOCKED，先恢复既有经营SSH运维读入口，再续同402实际采集后独立review，不能另开403查空或自行重启/改网络/授权。UI7/server/三包装/原清单编码保持，0业务/API/schema/迁移/依赖/控制代码；ERP经营/Medplum临床/Knowledge和权限审计医师确认不变。strict6/raw/AP31/治理25需求/累计scope见verification。未PGFHIR/临床E2E/build/push/merge/deploy/自行独立验收。建议karpathy-guidelines，GO_LIVE_WITHHELD。
+
+
+## codex@host | 2026-10-14T22:18:41.657825+08:00 | ACI0402 R1运行所选源与版本观测待独立复核
+
+owner“继续完成ACI0402”沿原只读范围。本轮直SSH255 closed后既有临床代理成功，不改网络/服务或重启，原SSHblocked快照/401AP全31/VR/旧原件不变。当前Docker container/image启动状态前后相同并绑定daemon imageID/一个RepoDigest；17权限源raw17/17匹配前次400/401，读前后相同。三app静态版本16.31.0/16.32.0/16.5.1与catalog/401native一致；三目录无Git metadata，OCIrevision及两catalogcommit只是声明，frappecommit缺失，不当clean Git/build/完整可写层/缓存或registry证明。两次补版本抽取引号失败，末失败回执保留/首临时被覆盖，AST修复后native重取成功，嵌套compile回归与raw绑定。0ERP HTTP、Env/秘密/DB/Redis或业务/权限/配置写。
+
+13新证据漂移拒绝+7原准备契约共20，本地mock非实际ERP证明；native runtime原件私人R1locator C:/Temp/ACI-0402-R1-private-review.md。strict6/raw/治理25需求/fullscope见verification，0业务/UI/API/schema/迁移/依赖/控制脚本改动，UI7/server原字节保持；ERP经营/Medplum临床/Knowledge与权限审计医师确认保持。当前AWAITING_VALIDATION/DRAFT，独立核exactsource与原件再owner，不自行终验；原Inventoryrole/cache/hooks/atomic/父单/全历史预留/批次事务回退/写权/临床Release继续保留。未PGFHIR/临床E2E/build/push/merge/deploy，建议karpathy-guidelines，GO_LIVE_WITHHELD。

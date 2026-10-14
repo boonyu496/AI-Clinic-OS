@@ -357,3 +357,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0402运行版本来源核证](./governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md)：DRAFT/BLOCKED；401已签收，402采集准备/SSHbanner阻断，未取得当前image/Git/source原件。
+
+
+- [ACI0402 R1运行来源观测](./governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md)：DRAFT/AWAITING_VALIDATION；17当前raw与前次相同/三版本声明一致，三Git metadata缺失，旧blocked为历史。

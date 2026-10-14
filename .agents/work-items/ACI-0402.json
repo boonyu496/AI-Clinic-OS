@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0402",
   "title": "W12 ERP运行版本与权限源码绑定",
   "construction_phase": "INTEGRATION",
-  "status": "BLOCKED",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -48,7 +48,8 @@
     ".agents/work-items/evidence/ACI-0400-accepted-freeze.json",
     ".agents/work-items/validation-reports/ACI-0400-VR-040001.*",
     ".agents/work-items/evidence/ACI-0400-VR-040001/*",
-    ".agents/work-items/evidence/ACI-0401/*"
+    ".agents/work-items/evidence/ACI-0401/*",
+    ".agents/work-items/evidence/ACI-0402/R1/*"
   ],
   "forbidden_actions": [
     "不重复登录/历史空查询/脚本403，不清缓存或调用有业务侧效应方法",
@@ -68,15 +69,15 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0402.json",
-    "integrity_sha256": "5723df0f943f2103e57d5dc3b3d7a1c81620a4668ac86293e98f21f3e86fd1d6"
+    "integrity_sha256": "de2e1c40a1c1195a3087aa460be9f0e954bccbc5e4dd9a6c5fab805dcf7af8de"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0402/owner-authorization.md",
     "integrity_sha256": "3ad7f0b77c054ad4bea1e7869cb3563668c1ca85a99b99d4ab9425a17b366c63"
   },
-  "integrity_sha256": "00a0503f620502447d51ebbab2f03c16c5ab8682f4851168434537e606d83efe",
+  "integrity_sha256": "437905ff8b3cc3a6fdecb48060289d461775580707fafd9e53506cebcabd64e2",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0402.json",
-    "integrity_sha256": "b5f8c99378e49eb31c1f5de48b687b151b5fde444528b8efec02b3d1aea6cdc4"
+    "integrity_sha256": "90c9b19340a052ceebf30d39a8e24421a68fbc72815888d509344a667b3f5f4f"
   }
 }

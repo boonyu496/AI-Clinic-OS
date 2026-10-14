@@ -600,3 +600,8 @@ AP040001接受400全40；401查明私有ERP/login可达，后端adminEnv白名�
 ## ACI0401签收 / ACI0402 runtime-source SSH阻断
 
 AP040101接受401R1全31，只读管理员配置范围；402执行400补件source/runtime inclusion和VR版本缺口，17源/3app/Docker只读采集器已准备7契约测，4SSH banner超时，只有临床22banner成功/经营22TCP连无banner。当前runtime原件未得；先恢复既有经营SSH再续同402，不另造工单重复失败/空查询，不擅自重启/改网络/赋权。UI/库存/临床/Release门禁保持。
+
+
+## ACI0402 R1 actual runtime待独立复核
+
+现有代理actual Docker/container image状态与17权限源17/17前次raw匹配、读前后一致；三app static/catalog/401native版本相同，三Gitmetadata缺失，OCI/two catalogcommit仅声明。当前AWAITING_VALIDATION，独立exactsource/raw复核后owner；旧SSHblocked快照保持但不再等待采集，原role/cache/hooks/atomic/fullhistory/stock/clinical/Release缺口不自动清除，不另开403重查失败空列表。UI保持。

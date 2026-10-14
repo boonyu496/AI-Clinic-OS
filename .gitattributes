@@ -418,3 +418,7 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0402/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0401-VR-040101.* -text -whitespace
 .agents/work-items/evidence/ACI-0401-VR-040101/** -text -whitespace
+
+
+# ACI0402 R1 runtime identity/source receipts
+.agents/work-items/evidence/ACI-0402/R1/** -text -whitespace

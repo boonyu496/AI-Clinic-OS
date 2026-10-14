@@ -19,3 +19,19 @@ AP040101按owner“ACI-0401复核通过，请签收，继续下一项”接受Cu
 先恢复现有经营机SSH服务可达性，再继续同402执行已准备只读采集器，收到原件后核17hash/三app Git/容器与image，不另造工单重复失败/空查询。当前没有授权重启、改网络、安全组、账号、赋权或源配置。SSH恢复需实际主机运维路径；不能因TCP22连通而宣称恢复，也不能把401签收当库存完整许可。
 
 原Inventory实际角色/cache/合并hooks新鲜度、父单company、原子快照、全历史/预留、批次成本、审计事务/回退/具体库存写权及临床/Release继续保留。ERP经营/Medplum临床/Knowledge归属和授权/审计/医师确认不变，UI7/globalstyles/server原字节保持。零业务/API/schema/迁移/依赖/控制脚本变更。未PG/FHIR/临床E2E/build/remoteCI/push/merge/deploy或自行独立验收，GO_LIVE_WITHHELD。
+
+## R1续做：当前运行容器与17个权限源实际核证
+
+当前状态：AWAITING_VALIDATION，输出DRAFT（采集已执行，等待独立复核与owner最终签收）。上文BLOCKED及fa9c740af9fd99e3b3eeb233d3a3151d5f965477/37路径是原历史前置，原件、失败日志和401AP/VR保留。owner明确“继续完成ACI-0402”，沿原只读范围，不扩展为SSH配置或服务维修。
+
+本轮直连SSH返回exit255/Connection closed；随后已有临床代理路径成功认证并执行真实白名单Docker/源码读取，无需改网络/服务。成功不证明直连恢复，不推断前次超时的根因，没有重启、改防火墙/安全组或赋权。经营容器处于running，前后container ID/image ID/启动时刻/restart count/配置引用等一致；随后版本取证仍与同一container/image/启动状态相符。只是在这些读时点一致，非原子快照。
+
+当前Docker报告image ID sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54及一个RepoDigest；这是daemon提供的元数据，不是独立registry校验或整个可写层一致性证明。17个前次400/401绑定的权限源码文件，在当前容器中逐raw hash匹配17/17，前后读取一致；证明这些所选文件当前对应，不代表完整source tree、Python已加载代码/cache或其他未选文件。
+
+三app目录均没有Git元数据，不能导出当前HEAD/tree/dirty。源码静态声明和bench apps catalog一致：frappe16.31.0、erpnext16.32.0、healthcare16.5.1，并与401原生app版本观察相同。image OCI revision标记60ee5e637adfff40fa403b32b14ad47c7767727c；bench catalog给erpnext81a6f97566b83609c3917404a560b673050e907d/v16.32.0及healthcarefe0af92825f3ad303dae4c6e241aa876ffd70841/v16.5.1，frappe commit/branch为空。都仅版本/提交声明，没有Git原件与完整构建provenance，不能升级为三app exact Git或clean tree已验证。
+
+补充版本读取首两次因嵌套抽取脚本引号语法错误失败，只保留最后失败回执/实际脚本；首份临时未冻结回执被覆盖，不称全尝试均成功或全原始日志齐全。改为AST只读静态版本后重新实际读取成功；最终脚本与native回执hash绑定，嵌套程序compile回归通过。没有导入/执行Frappe初始化或业务规则，没有Env/秘密/DB/Redis访问或新ERP HTTP请求。
+
+新增13项证据拒绝/漂移/版本声明及嵌套compile契约，与原准备采集器7项共20本地测试；mock仅证明采集/分类合同，实际Docker/17source/版本元数据原件另列。strict6/self/raw/治理25需求/完整source范围、原401AP全31/旧396FAIL及UI7原字节见R1 verification。独立复核应接受或拒绝这一当前运行所选文件与版本声明观测，不因Git元数据缺失隐式改范围，也不声称完整Git/cache或库存许可。
+
+原Inventory实际role/cache/合并hookcache新鲜度、父单company、原子快照、全历史/预留、批次成本、审计事务/回退/具体库存写权与临床/Release仍待后继补齐。零业务/UI/API/schema/迁移/依赖/控制脚本变更，无库存/权限/配置写或发布；不重跑旧18/106/UI截图/PGFHIR/临床E2E/build/push/merge/deploy，不自行最终独立复核。GO_LIVE_WITHHELD。

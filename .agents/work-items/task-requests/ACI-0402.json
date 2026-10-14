@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "work_item_id": "ACI-0402",
-  "correlation_id": "535ef1d7-2e04-4ff8-8e09-9a9d997ee930",
-  "causation_id": "a19f1fff-304e-4fd0-a467-2f0b836e93cc",
+  "correlation_id": "524584a5-3711-4a7e-aa25-7a4a26c12502",
+  "causation_id": "1b90629f-4541-4652-ab79-9d971f73a92e",
   "risk_level": "HIGH",
   "classification": "NO_PATIENT_DATA",
   "scope": {
@@ -19,10 +19,10 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-20T16:00:00Z",
-      "scope_hash": "eea02c8769482a174bcba501eb2b1728585f408808445fb63fef7889e31f85fe"
+      "scope_hash": "b9a44c60bccfb4b7d703c4e56895733bde2c20a5fe04442bfec52dfd72eed8b5"
     }
   },
-  "message_id": "add2522b-3d56-4891-8c8a-0718023f9c50",
+  "message_id": "a58f4a35-a0c8-427d-adc6-4be4bc500d12",
   "message_type": "TASK_REQUEST",
   "producer": "orchestrator",
   "consumer": "clinical-domain-data",
@@ -30,6 +30,12 @@
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0402/owner-authorization.md",
       "integrity_sha256": "3ad7f0b77c054ad4bea1e7869cb3563668c1ca85a99b99d4ab9425a17b366c63",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0402/R1/owner-continuation.md",
+      "integrity_sha256": "745e3dedcb1b9d518e090b6b236b417291a93655891a3a611f6ca9a53444180a",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     }
@@ -97,7 +103,8 @@
     ".agents/work-items/evidence/ACI-0400-accepted-freeze.json",
     ".agents/work-items/validation-reports/ACI-0400-VR-040001.*",
     ".agents/work-items/evidence/ACI-0400-VR-040001/*",
-    ".agents/work-items/evidence/ACI-0401/*"
+    ".agents/work-items/evidence/ACI-0401/*",
+    ".agents/work-items/evidence/ACI-0402/R1/*"
   ],
   "forbidden_actions": [
     "不重复登录/历史空查询/脚本403，不清缓存或调用有业务侧效应方法",
@@ -109,6 +116,12 @@
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0402/owner-authorization.md",
       "integrity_sha256": "3ad7f0b77c054ad4bea1e7869cb3563668c1ca85a99b99d4ab9425a17b366c63",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0402/R1/owner-continuation.md",
+      "integrity_sha256": "745e3dedcb1b9d518e090b6b236b417291a93655891a3a611f6ca9a53444180a",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     }
@@ -126,5 +139,5 @@
     "新采集范围相称来源/负例核证，schema/self/raw/治理25需求/累计scope通过，0业务/API/schema/依赖/迁移/权限stock临床部署变更"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "eb6fc156da3941aafe24b0296e34f858d7e263eb8123da667ad3fa796e3bf201"
+  "integrity_sha256": "c35da6cf1983dd71de75d6b1cbace352c2c09d7e5530064b1a7777530fff597f"
 }
