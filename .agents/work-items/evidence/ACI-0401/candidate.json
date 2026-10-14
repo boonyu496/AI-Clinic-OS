@@ -1,0 +1,166 @@
+{
+  "work_item_id": "ACI-0401",
+  "candidate_sha": "d53d2ad5c589b6a996a6804b9fbe0352c7412d52",
+  "parent_sha": "fecf6bb92823a7cbe8fd7ef04cf0a3ba092154d1",
+  "review_base_sha": "fecf6bb92823a7cbe8fd7ef04cf0a3ba092154d1",
+  "tree_sha": "7b422a115a2ff780213caed1b63e6dce4a2b8cae",
+  "worktree": "C:\\Temp\\c401",
+  "branch": "codex/aci0401-permission-completion-preflight",
+  "changed_paths": 35,
+  "business_paths": 0,
+  "control_code_paths": 0,
+  "generic_evidence_scripts": 0,
+  "path_bindings": [
+    {
+      "path": ".agents/work-items/ACI-0400.json",
+      "raw_sha256": "26a3c29aa4b1be9ca001491616cf93471884671430fe7bb35e4d40201bfcfcd7"
+    },
+    {
+      "path": ".agents/work-items/ACI-0401.json",
+      "raw_sha256": "fc8b962e12e88ffe38f2b3f95c74fe7856a3d80d62b7df0e7cfabd4fcbd2f07f"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0401.json",
+      "raw_sha256": "ba353bd13af50c17aaed621761f63196402a856045b8b16a12471f5faca8b96d"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0400-owner-final-acceptance.json",
+      "raw_sha256": "4600dd8767e1303bbf8f10187edfa368336fb78d430955772e389c3ff50780b6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400-VR-040001/conclusion.md",
+      "raw_sha256": "3b34f79cceb24a748521a3c72f98571dd9fc72bc76d46a46669cd30dffeceedd"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400-accepted-freeze.json",
+      "raw_sha256": "9426dd52f0473ce9ecd383ca4e490a1785b3759c24b4d7b6d7121d9c1ac9f4af"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/acceptance-checks.json",
+      "raw_sha256": "0915dda442901dca98fe7746973d4b8d4c881258897c3d9a07ca492c62526ad1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/continuity-checks.json",
+      "raw_sha256": "3f3ba13c897fa7e1391249d172b82ab4270455dd67828ab47d64f32acdf62f23"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/handoff-note.md",
+      "raw_sha256": "e1d7ff0ff44467bbfd07af3461368ad3031daa7e36b97893e24b9fe63c9433ff"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/owner-authorization.md",
+      "raw_sha256": "2f7b2dacda9ac92221bfa58a77d3ad300b31975f6d221e105a9b7e37906973b5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/preflight-checks.json",
+      "raw_sha256": "c541240469d1c56830060c468ac2f25f5e2af9e62f4a7f18701ca0e9af7e7341"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/source-binding.json",
+      "raw_sha256": "71dfc68f1498457357d82b5aaeead5a58b5760d0a2f3efd37668797f01d66fda"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/stage-scope.txt",
+      "raw_sha256": "4885c2ce6072b8181271b22da20070ef2027293a56b8fb25dbb7dda600c42e7c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification-0.txt",
+      "raw_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification-1.txt",
+      "raw_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification-2.txt",
+      "raw_sha256": "745f27738f6eda1da03a3db1ea2db9e9f331d6dc3ee76bebe771c7af4779fbae"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification-3.txt",
+      "raw_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification-4.txt",
+      "raw_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification-5.txt",
+      "raw_sha256": "70c4186b76f077c48d45138110145b370b45d05c6899c67943cf9a7b2fd28576"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification-6.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification-7.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0401/verification.json",
+      "raw_sha256": "207f8cceba01c54633e7f2e7c2829aeabc9880eaeb07b8f00430636f8f8a3166"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0400.md",
+      "raw_sha256": "0e0f29409c5a6851d188d15be71ff1671a5b00de3561272071a3c2af9cc24491"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0401.md",
+      "raw_sha256": "011bb08284a06325787960a70d20a71c5bdbfc1c123e8b667d39658cb645f343"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_sha256": "f7e619b01ac290a9a814e0d42f0f51c8e195fdefebdb79ae44accc598f60b036"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0401.json",
+      "raw_sha256": "b92cb29f6605c881e4d84683205cf7bd18391dc931bdcc542ad6eeb377825da8"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0400-VR-040001.json",
+      "raw_sha256": "72b1cea12e9297aad312712fde07d6ccdf77cc3abdcb0936cd1c1aa14aae4a39"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0400-VR-040001.md",
+      "raw_sha256": "1d31c7255188d14df28cd0badb687a6862c89adbf945505f4b00c65506685cc9"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_sha256": "0699d8a76872c11302b780568eb59fba656414387afab4673875eba1458dcbda"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "raw_sha256": "1b03a18f4abd0400acccf25db36c0594612ead07ceac774ab71a4c72255e5330"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "raw_sha256": "2d703b39eb50b0d14a08c6226d10f8559d7ade90c26a5dde73f65ce4747fd327"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_sha256": "80d3b8dbf64d8a0671872f7be37bcdf7ff21a979779bb51478feac5e7d1de86f"
+    },
+    {
+      "path": "docs/governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md",
+      "raw_sha256": "1954f16e8f9fff30707fe3bdb9915669374c82e8d6686dcb34e88b73223cc172"
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "raw_sha256": "45d262d44d4f33664e9cde4014e31326ad1bd23cf2c818f497f1f436f114b3ae"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw_sha256": "9cf0b6a823f661cb699591782c0b21583170db5c02470972f8c1ee55052e67af"
+    }
+  ],
+  "acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0400-owner-final-acceptance.json",
+    "integrity_sha256": "4600dd8767e1303bbf8f10187edfa368336fb78d430955772e389c3ff50780b6"
+  },
+  "work_item_status": "BLOCKED",
+  "actual_result": "400accepted40;401anonymous existing privateERP loginGET200 and backend admin-reference-name whitelist0;2source3raw; no login, privilege grant or script403 retries. Actual effective roles/dynamic hook completion blocked pending existing admin identity read scope and usable login. UI7/server unchanged.",
+  "review_scope_note": "Entire400acceptance/401blocked read-only preflight/metadata/doc since fecf6bb9. This is a blocked handoff snapshot, not implemented permission completion; no final own independent review.",
+  "own_independent_review": "NOT_PERFORMED",
+  "clinical_or_release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "cc9885413ea974a94591585e464b8ddd1d7c04e845ce47d0023c69f3084ef952"
+}
