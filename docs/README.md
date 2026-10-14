@@ -363,3 +363,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0403原库存身份读权限](./governance/ACI-0403-W12-INVENTORY-NATIVE-READ-PERMISSION.md)：DRAFT/AWAITING_VALIDATION；原Inventory14GET200，三Item原生read谓词一致，完整cache/history门禁保持。
+
+
+- [ACI0404通用read/select与配置范围](./governance/ACI-0404-W12-NATIVE-DOCTYPE-READ-SELECT-SCOPE.md)：DRAFT/AWAITING_VALIDATION；十类判定九true一false、配置关联相同，非全历史/query/cache许可。

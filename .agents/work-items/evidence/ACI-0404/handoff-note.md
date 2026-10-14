@@ -1,0 +1,5 @@
+## codex@host | 2026-10-14T23:25:47.181596+08:00 | ACI0403签收 / ACI0404通用read-select配置关联待独立复核
+
+AP040301接受Cursor VR040301/7446f9f64182217a015a9e1710db357fe9dca27c全38，仅同三Itemread谓词，原unverified/FAIL/旧AP/UI保持。404原Inventory32GET200，2identity/6Item/2Company/2Warehouse前后scope/unit/default公司/配置关联相同；10read+10select九true、ServerScript两false（typed拒绝非403/脚本不存在）。不登录Admin/换权限或重查历史空列表/Script403，不存完整业务字段/凭据/错误。32GET后current四源与403baseline同hash、五raw，不称新404 before/after源码或atomic；17mock+strict6/raw/治理25需求/scope见verification。私有C:/Temp/ACI-0404-private-review.md。
+
+当前DRAFT/AWAITING_VALIDATION独立exactsource/native后owner；通用true可含owner/anyshare，不是全queryfilter/父单company/rolecache/mergedhooks/freshness/atomic/历史预留/批次审计事务回退/写权/clinicalRelease。配置关系不是历史父单事实。0业务/UI/API/schema/迁移/依赖/控制改动，UI7/server/ERP经营Medplum临床Knowledge与授权审计医师确认保持，三包装沿用不重问。未PGFHIR/临床E2E/build/push/merge/deploy/自身独立验收，建议karpathy-guidelines，GO_LIVE_WITHHELD。

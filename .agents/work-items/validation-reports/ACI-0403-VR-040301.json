@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-040301",
+  "work_item_id": "ACI-0403",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "7446f9f64182217a015a9e1710db357fe9dca27c",
+  "commands": [
+    "detached checkout of final source 7446f9f6 parent and review_base b781882a tree e4acf5ce; evidence commit c4c31c4f was not the review source",
+    "independent binding of cumulative 38 paths and AP-040201 32 paths at bf171196",
+    "private receipt replay of 14 GETs, three read predicates, and 11 inclusive raw slices",
+    "node --test .agents/work-items/evidence/ACI-0403/collect-native-read-permission.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base b781882a6e62240d8b028de13ddf5075898209e8",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the native-read document and request ledger"
+  ],
+  "results": [
+    {
+      "command": "Final source 7446f9f6 review_base b781882a tree e4acf5ce: cumulative 38 bindings match and contain no business or control code; AP-040201 binds bf171196, VR-040201, and 32 paths while the original unverified sentences stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403-VR-040301/conclusion.md",
+        "integrity_sha256": "a26f862d7b514bd5115b34e11d5bd0624ae7a5954b340470e095ab5c7f9ee639"
+      }
+    },
+    {
+      "command": "Saved 14 GETs are all HTTP 200 for the same three Items; dictionary read and has_permission read are true and match on all three",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403-VR-040301/conclusion.md",
+        "integrity_sha256": "a26f862d7b514bd5115b34e11d5bd0624ae7a5954b340470e095ab5c7f9ee639"
+      }
+    },
+    {
+      "command": "Dictionary select 0 is not a select-access denial because the source select check can fall back to read and the select RPC was not called",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403-VR-040301/conclusion.md",
+        "integrity_sha256": "a26f862d7b514bd5115b34e11d5bd0624ae7a5954b340470e095ab5c7f9ee639"
+      }
+    },
+    {
+      "command": "Four deployed files keep the same hashes after the requests; ten function slices and one import reproduce and do not export role cache or merged hooks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403-VR-040301/conclusion.md",
+        "integrity_sha256": "a26f862d7b514bd5115b34e11d5bd0624ae7a5954b340470e095ab5c7f9ee639"
+      }
+    },
+    {
+      "command": "Sixteen collector-contract tests, governance, and 25 requirement contracts pass; the 14 GETs were not reissued",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403-VR-040301/conclusion.md",
+        "integrity_sha256": "a26f862d7b514bd5115b34e11d5bd0624ae7a5954b340470e095ab5c7f9ee639"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403-VR-040301/conclusion.md",
+        "integrity_sha256": "a26f862d7b514bd5115b34e11d5bd0624ae7a5954b340470e095ab5c7f9ee639"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 7446f9f64182217a015a9e1710db357fe9dca27c parent b781882a6e62240d8b028de13ddf5075898209e8 review_base b781882a6e62240d8b028de13ddf5075898209e8 tree e4acf5cec6080a04d6dcfa5ab692deacfe2665c8",
+    "Evidence commit c4c31c4f970e50ff29742cc87de88929133aca62 is not the reviewed source",
+    "Limited prior acceptance AP-040201 of bf171196d2668f573ac0e6c7b8ad6bd07416e9b1 and VR-040201",
+    "Saved native Item read receipts and offline source slices only; no new ERP call, PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0403 was not granted and was not signed by this review",
+    "The 14 native GETs were re-read from the private receipt and were not reissued; the private collector was not executed again",
+    "Native reads can leave cache or log metadata, so this is not absolute zero database writes or clinical audit acceptance",
+    "A future disagreement between the two read predicates stays non-completion and is not automatically a platform failure",
+    "Dictionary select 0 and three matching read results are not full inventory permission, runtime role cache, or merged hook freshness",
+    "Parent-document company scope, query filters, an atomic snapshot, full history, all reservations, batch cost, audited inventory transactions, rollback, and specific write authorization remain unsatisfied",
+    "Real ERP writes, PG, FHIR, clinical E2E, remote CI, build, merge, and deployment were not run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0403-VR-040301/conclusion.md",
+      "integrity_sha256": "a26f862d7b514bd5115b34e11d5bd0624ae7a5954b340470e095ab5c7f9ee639"
+    }
+  ],
+  "integrity_sha256": "b7909730e246d89165ad44da179adabce429ad9a373e47e1d295e7798b250ae5"
+}

@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: nine allow one deny on32read calls with all safety boundaries preserved
+ok 1 - nine allow one deny on32read calls with all safety boundaries preserved
+  ---
+  duration_ms: 4.4716
+  ...
+# Subtest: invalid or changed input mapping before network
+ok 2 - invalid or changed input mapping before network
+  ---
+  duration_ms: 0.5519
+  ...
+# Subtest: public endpoint or credential URL refused before network
+ok 3 - public endpoint or credential URL refused before network
+  ---
+  duration_ms: 1.1521
+  ...
+# Subtest: native administrator substituted actor refused
+ok 4 - native administrator substituted actor refused
+  ---
+  duration_ms: 0.2132
+  ...
+# Subtest: cross tenant stops before general predicate
+ok 5 - cross tenant stops before general predicate
+  ---
+  duration_ms: 0.2534
+  ...
+# Subtest: missing Item default company refused
+ok 6 - missing Item default company refused
+  ---
+  duration_ms: 0.3256
+  ...
+# Subtest: wrong company resource id refused
+ok 7 - wrong company resource id refused
+  ---
+  duration_ms: 0.2876
+  ...
+# Subtest: disabled warehouse refused
+ok 8 - disabled warehouse refused
+  ---
+  duration_ms: 0.2873
+  ...
+# Subtest: group warehouse refused
+ok 9 - group warehouse refused
+  ---
+  duration_ms: 0.3873
+  ...
+# Subtest: warehouse company drift after predicates invalidates completion
+ok 10 - warehouse company drift after predicates invalidates completion
+  ---
+  duration_ms: 0.8117
+  ...
+# Subtest: unit drift after predicates invalidates completion
+ok 11 - unit drift after predicates invalidates completion
+  ---
+  duration_ms: 1.2221
+  ...
+# Subtest: identity drift invalidates completion
+ok 12 - identity drift invalidates completion
+  ---
+  duration_ms: 0.6174
+  ...
+# Subtest: HTTP403 remains refusal rather than nativefalse
+ok 13 - HTTP403 remains refusal rather than nativefalse
+  ---
+  duration_ms: 0.5393
+  ...
+# Subtest: invalid boolean fails without coercion
+ok 14 - invalid boolean fails without coercion
+  ---
+  duration_ms: 0.5435
+  ...
+# Subtest: transport failure redacted
+ok 15 - transport failure redacted
+  ---
+  duration_ms: 0.1679
+  ...
+# Subtest: parse failure redacted evenHTTP200
+ok 16 - parse failure redacted evenHTTP200
+  ---
+  duration_ms: 0.1634
+  ...
+# Subtest: all nativefalse are completed denial observations without globalclearance
+ok 17 - all nativefalse are completed denial observations without globalclearance
+  ---
+  duration_ms: 0.6301
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.1659

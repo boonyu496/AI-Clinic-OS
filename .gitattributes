@@ -428,3 +428,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0403/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0402-VR-040201.* -text -whitespace
 .agents/work-items/evidence/ACI-0402-VR-040201/** -text -whitespace
+
+
+# ACI0404 native doctype read/select evidence
+.agents/work-items/evidence/ACI-0404/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0403-VR-040301.* -text -whitespace
+.agents/work-items/evidence/ACI-0403-VR-040301/** -text -whitespace

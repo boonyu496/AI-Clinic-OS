@@ -1,0 +1,150 @@
+{
+  "work_item_id": "ACI-0404",
+  "implementation_principal": "codex@host",
+  "level": "ORIGINAL_INVENTORY_GENERAL_READ_SELECT_AND_CONFIGURED_MAPPING_OBSERVED_NOT_GLOBAL_VISIBILITY",
+  "actual_GET_requests": 32,
+  "all_HTTP200": true,
+  "original_identity_checks": 2,
+  "scoped_Item_default_company_reads": 6,
+  "configured_Company_reads": 2,
+  "configured_Warehouse_company_state_reads": 2,
+  "has_permission_general_read_RPCs": 10,
+  "has_permission_general_select_RPCs": 10,
+  "native_predicates": [
+    {
+      "doctype": "Item",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Stock Ledger Entry",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Bin",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Stock Reservation Entry",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Sales Order",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Purchase Order",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Material Request",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Company",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Warehouse",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": true,
+      "select": true
+    },
+    {
+      "doctype": "Server Script",
+      "docname_mode": "EMPTY_STRING_NATIVE_GENERAL_PREDICATE",
+      "read_status": 200,
+      "select_status": 200,
+      "read": false,
+      "select": false
+    }
+  ],
+  "read_true_doctypes": 9,
+  "select_true_doctypes": 9,
+  "native_read_select_false_doctype": "Server Script",
+  "false_semantics": "HTTP200_TYPED_BOOLEAN_PERMISSION_DENIAL_OBSERVATION_NOT_HTTP_REFUSAL_OR_SCRIPT_ABSENCE",
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0404/source-binding.json",
+    "integrity_sha256": "ef9da96f46fd214599bd64e627c3f9d28c3ceb668643a1dc89fcd4848f94f7fb",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "collector_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0404/collect-general-read-select.mjs",
+    "integrity_sha256": "ef7f31850a5e9d32116e29ac31e6f765fcb9690380183759d5011dc7684134d2",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "scope_basis_identity_configured_mapping_at_recorded_reads_match": true,
+  "configuration_scope_not_all_parent_company_proof": true,
+  "recorded_at_utc": "2026-10-14T15:19:42.168Z",
+  "finished_at_utc": "2026-10-14T15:19:42.676Z",
+  "Administrator_session_or_login_used": false,
+  "history_empty_list_or_Script403_reissued": false,
+  "role_cache_or_merged_hook_values_exported": false,
+  "Inventory_complete_visibility_proven": false,
+  "atomic_snapshot": false,
+  "business_stock_permission_mutations_requested": 0,
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0404/native-general-permission-private.json",
+      "raw_sha256": "3ffd9ad11753a16acc991f23abde45fe4d3db9ef03a1347fb2fac96f40381bcf"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0404/permission-rpc-source-private.json",
+      "raw_sha256": "160546ae8c6891381f2bdc51e4042cc63bb8d0cd8abfade7cef6434b36ac982f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0404/apps__frappe__frappe__client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0404/apps__frappe__frappe__permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0404/apps__frappe__frappe____init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0404/apps__frappe__frappe__model__document.py",
+      "raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150"
+    }
+  ],
+  "own_independent_review": "NOT_PERFORMED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "d98568e4736aae97f9ca66127bfc79d2585fdd7be0d824015a3617d3c73fb975"
+}

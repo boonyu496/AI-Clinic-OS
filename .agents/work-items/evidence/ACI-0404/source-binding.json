@@ -1,0 +1,89 @@
+{
+  "work_item_id": "ACI-0404",
+  "files": [
+    {
+      "path": "apps/frappe/frappe/client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "private_name": "apps__frappe__frappe__client.py"
+    },
+    {
+      "path": "apps/frappe/frappe/permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "private_name": "apps__frappe__frappe__permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "private_name": "apps__frappe__frappe____init__.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/document.py",
+      "raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "private_name": "apps__frappe__frappe__model__document.py"
+    }
+  ],
+  "raw_slices": [
+    {
+      "file": "apps__frappe__frappe__client.py",
+      "file_raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "function": "has_permission",
+      "start_line": 324,
+      "end_line": 332,
+      "raw_sha256": "dceb222286721cb52c066859506fcf295adbe75dfc405fc90e464720c2640c0c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "has_permission",
+      "start_line": 79,
+      "end_line": 224,
+      "raw_sha256": "3a250a20fe297a8228cd7fb3d63c6deb2418d5fd41ec1da50a1b1e51a17af6fd",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_role_permissions",
+      "start_line": 282,
+      "end_line": 342,
+      "raw_sha256": "350819631e5417085a79986a7a4eeb55c172052e054f3fc8017071724119d50c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_roles",
+      "start_line": 535,
+      "end_line": 569,
+      "raw_sha256": "867fb9a7e2650f10edff1e6f66218cbb73880389f61bdd09beaa7433d11cf9fb",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe____init__.py",
+      "file_raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "function": "has_permission",
+      "start_line": 600,
+      "end_line": 646,
+      "raw_sha256": "7e66e753754009093d399907ce40fee5195545f8b44af6cdaa082114f23b79c0",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    }
+  ],
+  "source_capture_timing": "CURRENT_SOURCE_AFTER_404_NATIVE32;MATCHES_ACCEPTED403_BASELINE;NOT_A_NEW404_BEFORE_CAPTURE_OR_ATOMIC_CODE_SNAPSHOT",
+  "prior403_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0403/source-binding.json",
+    "integrity_sha256": "9679a86a1d85c225014c34e157d5062caeba79cc2c8d094a4331561ebb9200cb"
+  },
+  "raw_slice_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/native-history-proof.py",
+    "integrity_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+  },
+  "replay_python": "3.14.3",
+  "empty_docname": "SOURCE_NON_DOCUMENT_BRANCH_EVALUATES_ROLE_META_AND_ANY_SHARE_FALLBACK;NOT_IGNORE_PERMISSIONS_OR_RECORD_SCOPE_PROOF;SINGLETON_META_HAS_SEPARATE_BRANCH",
+  "select": "NATIVE_SELECT_PREDICATE_CAN_RECURSE_READ;NOWSELECT_RPC_ACTUALLY_CALLED",
+  "true_semantics": "GENERAL_CAPABILITY_CAN_INCLUDE_IFOWNER_OR_ANY_SHARED_RECORD;NOT_ALL_RECORDS_OR_QUERY_PERMISSION_CONDITIONS",
+  "vendor_source_in_first_party": false,
+  "runtime_role_cache_or_merged_hook_values_exported": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "2cab9a57a96d661d4808a62bd2fb989d52c48fd26f98a9572afa2e918a7380a4"
+}
