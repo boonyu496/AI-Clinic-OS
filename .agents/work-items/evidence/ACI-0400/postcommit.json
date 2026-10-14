@@ -1,0 +1,18 @@
+{
+  "candidate_sha": "dca313a461b71407b9e770335103db84db59e2ee",
+  "source_tree": "201c5a9233c2c9bc92dfbeea75173d03d575d05c",
+  "source_raw_bindings": 40,
+  "stage_scope_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/stage-scope.txt",
+    "integrity_sha256": "59891e0ecb355310eddd9ab4d7a28fe889215fb99da7cf247d267670d904ae43"
+  },
+  "source_scope_check_stdout": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=40\n",
+  "staged_cumulative_scope_verified": true,
+  "source_worktree_clean_before_evidence": true,
+  "raw_files_equal_git_blobs": true,
+  "all7acceptedUI_and_business_control_bytes_unchanged": true,
+  "actual_final21GET_19success2refusal": "BOUND_PRIVATE_HASHES_NOT_COMPLETE_PERMISSION_CLEARANCE",
+  "old_FAIL_candidate_images_APtags": "PRESERVED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "e55538567fa6f8495fdf60e4370b2aef7aa9efabc267426afb860522de722cf8"
+}

@@ -1,0 +1,185 @@
+{
+  "work_item_id": "ACI-0400",
+  "candidate_sha": "dca313a461b71407b9e770335103db84db59e2ee",
+  "parent_sha": "51c91097f33d9c372251b7cbe241566abdb50e58",
+  "review_base_sha": "51c91097f33d9c372251b7cbe241566abdb50e58",
+  "tree_sha": "201c5a9233c2c9bc92dfbeea75173d03d575d05c",
+  "worktree": "C:\\Temp\\c400",
+  "branch": "codex/aci0400-read-permission-company-proof",
+  "changed_paths": 40,
+  "business_paths": 0,
+  "control_code_paths": 0,
+  "generic_evidence_scripts": 2,
+  "path_bindings": [
+    {
+      "path": ".agents/work-items/ACI-0399.json",
+      "raw_sha256": "82863a87b326a4342057d30b335e0e8d95eb33b3115e6cfe0ff2d4f11ea1385a"
+    },
+    {
+      "path": ".agents/work-items/ACI-0400.json",
+      "raw_sha256": "76dd63b9428604bc0c412d5e92e38ac8daf06e4315893d2aeb011ae928db6d2e"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0400.json",
+      "raw_sha256": "34295a5d38c1d500a5b04d8586785f0836122879925143d0ab9b9fcced35ccc8"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0399-owner-final-acceptance.json",
+      "raw_sha256": "b7fa30cbfceb28d4ff92d8af25425e51687187d96d93198e9c039e8c6648b316"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0399-VR-039901/conclusion.md",
+      "raw_sha256": "4640a15769cf18806715e6eec587cd7f8bf9acc9a93886abc57df714ee138513"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0399-accepted-freeze.json",
+      "raw_sha256": "b511631164ddc7cd49988015aeed4c66bd0d29929825085ef601c3b47df67898"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/acceptance-checks.json",
+      "raw_sha256": "2161c92a31097455beada0d7dd57bfd8cfc2a7d4e218f9462d3d45db75fcef21"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/collect-read-scope.mjs",
+      "raw_sha256": "4ad0cf93d8acad20cdcffbab7063d525cbaf59fb962f9ca0063b0248cbc2245f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/collector-tests.txt",
+      "raw_sha256": "f9d8b03d0a3f1d32a0afacaa26cb107e1aff8c96934d2f993d27299adfe136e3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/handoff-note.md",
+      "raw_sha256": "2d7337258b0c9b07bb452f9ced825bea1ac8db1700facdf394249df71e5fe15c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/implementation-checks.json",
+      "raw_sha256": "099dc0dd47723efbe3950957f266373df6ae4502d7b3b7298dff4cb62c672903"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/owner-authorization.md",
+      "raw_sha256": "822d41d683488fc71758eef5374a07e52482329d205bccfa72e8216c51a971c6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/owner-continuation.md",
+      "raw_sha256": "e5c3a4514f3d22391496404207d269d5881b6c5d3fea3d27a5186ad93a21a64b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/review-request.md",
+      "raw_sha256": "3fddbf30d20ec35dcf29892009d00dba29e91f4bd2c342ad7099d3905bccf7f2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/sanitized-observations.json",
+      "raw_sha256": "ff4d45b8ac470fff16108805f14ba4fd3f52efe08c69bd0bc4c198c0e7a6dab0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/source-binding.json",
+      "raw_sha256": "2f79616eea5ff3d8dd609a9b882788c5f5989c07e1e8bc11c9c8ac608bad8c8a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/stage-scope.txt",
+      "raw_sha256": "59891e0ecb355310eddd9ab4d7a28fe889215fb99da7cf247d267670d904ae43"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/test-read-scope.mjs",
+      "raw_sha256": "fc24db334f3a6b8f5754bd71c6d11daef4f3326774c101ec12a0500134389772"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification-0.txt",
+      "raw_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification-1.txt",
+      "raw_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification-2.txt",
+      "raw_sha256": "a6efded35185d12bf33000bf030b67073d6182589bf3e9d3607f48d3e7cf0aca"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification-3.txt",
+      "raw_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification-4.txt",
+      "raw_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification-5.txt",
+      "raw_sha256": "b98925e24d45d5bd654a9026ff3f23e45f85b393209b6f758f75a2071053f7a8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification-6.txt",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification-7.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0400/verification.json",
+      "raw_sha256": "f42aca7d24115fbf20b62a791279396a4b29bee53270492705ce6a1da736cd93"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0399.md",
+      "raw_sha256": "9ddd5f543be5a070950697934349b4d8e53b2c1c1bfa6c5ab07babe33bb80b49"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0400.md",
+      "raw_sha256": "a1e8b90cbf08c0e501b087368afaebf95208fb72a7c2cb8a9a90b3ba6f4f1f4e"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_sha256": "0e9fe82ee1472adab1573dc2d3d6871411e7f6c09d68295f5ea9dc9edcf440d3"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0400.json",
+      "raw_sha256": "6869f96766fbf243fb8bbc4ddeeedf2098a4c84b3a12549dba40a2e74605b644"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0399-VR-039901.json",
+      "raw_sha256": "fc21ea5c34f1f54eb7cc70249564a559c76fe017888be78b2c815c4c22fc4b39"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0399-VR-039901.md",
+      "raw_sha256": "db31d542e66671428511cd4cf3d1d8a4e2f2f3715dcfe80721620e511abf5083"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_sha256": "d647ceb06ab18356b69fc5a8128b67654bc271f5feb755739c38ff161a349c59"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "raw_sha256": "ebee2903edfaf02c96dd537d7e0f254316391ee4dce687dcb8a79611c097bcbb"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "raw_sha256": "4d61ef189cb8a284cf899927885cade350af1df70dc6ccad3033fd2eed813c89"
+    },
+    {
+      "path": "docs/README.md",
+      "raw_sha256": "b4411ebfd9ea71b2e737222ea135be62a502460439128ee55deb663dd78336a0"
+    },
+    {
+      "path": "docs/governance/ACI-0400-W12-READ-PERMISSION-COMPANY-PROOF.md",
+      "raw_sha256": "fba30e36fad4460989a526bb308d03e3b9b6971b67d1a47efcc450ff0d400e9f"
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "raw_sha256": "dd957b52783d43c60c1edec55e7d32abef64239d706da345b29e4d6d0c14a59f"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "raw_sha256": "0d47c608474756a2b3deb7371acd3b05202f7efaad661d57b300dcf2444d9f35"
+    }
+  ],
+  "acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0399-owner-final-acceptance.json",
+    "integrity_sha256": "b7fa30cbfceb28d4ff92d8af25425e51687187d96d93198e9c039e8c6648b316"
+  },
+  "actual_result": "Final21nativeGET19x200/2PermissionQuery403;self/10meta/3apps observations;3Item-default and configuredcompany/warehouse match;15source/14raw/static hooks;13mock/strict6/governance25. Explicitchildroles0 not effective roles;dynamic merged cache/parent company/atomic snapshot NOT_CLEARED;concrete metadata completion packet;UI7/server unchanged.",
+  "review_scope_note": "Entire399acceptance/400metadata/native permission and company observation/tools/tests/source binding/docs since51c91097. Source excludes evidence successor. Private receipts/deployed source files required; raw slice AST replay Python3.14 or direct inclusive byte line bounds.",
+  "own_independent_review": "AWAITING",
+  "clinical_or_release_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "294126b8793a255133ee0decd72a50e97c7e64a6a0c32df77c5a4aa1ad63884e"
+}
