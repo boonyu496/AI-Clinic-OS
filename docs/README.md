@@ -351,3 +351,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0401权限补件入口前置](./governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md)：DRAFT/BLOCKED；0400签收、login入口前置，未执行管理员补件。
+
+
+- [ACI0401 R1既有管理员只读配置](./governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md)：DRAFT/AWAITING_VALIDATION；原BLOCKED前置后继，原权限/cache完整性限制保持。

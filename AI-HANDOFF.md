@@ -1244,7 +1244,7 @@
 ## 2026-09-12 15:49:00 +08:00｜codex@host｜ACI-0185 G-01～G-06 治理收口候选待独立复核
 
 - 执行 AI 身份：`codex@host`（实施者）；独立验证主体必须非 `codex@host`，工单指定 `cursor@host`；审批人 `project_owner@ai-clinic-os`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0185-governance-closeout` / 分支 `codex/aci-0185-governance-closeout`；基线 `ce434949daa65ee401920a304ba800df75813ff8`；实现提交 `5bf7a1e9871abb73ab9f9847d4edccd44cd371f9`。未 merge、push、deploy，不是 E2E 或生产证明。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0185-governance-closeout` / 分支 `codex/aci-0185-governance-closeout`；基线 `ce434949daa65ee401920a304ba800df75813ff8`；实现提交 `5bf7a1e9871abb73ab9f9847d4edccd44cd371f9`。未 merge、push、deploy，不是 E2E 或生产证明。
 - 任务目标：执行项目进度清单 3.1 G-01～G-06，收口进度清单、治理账本、导航与 CHK-06/CHK-10 发布门禁，不改业务代码。
 - 完成结果：新增受控 ACI-0185；对账 57 个基线 WorkItem 与 39 个 ACCEPTED 最终验收；列明 20 个旧交接索引缺失 WorkItem；重建 58 项当前 HANDOFF 索引；刷新 README、docs 索引与路线图；形成发布门禁汇总。未提升 ACI-0180～0182 或其他缺证据状态。
 - 变更文件：`.agents/work-items/**`、`README.md`、`docs/README.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md` 和本交接。共享业务树未作为实现来源。
@@ -1259,7 +1259,7 @@
 ## 2026-09-12 16:44:40 +08:00｜codex@host｜ACI-0186 D-01/D-02/D-04 决策包候选待独立复核
 
 - 执行 AI 身份：`codex@host`（实施者）；独立验证主体必须非 `codex@host`，工单指定 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0186-human-decisions`；分支 `codex/aci-0186-human-decisions`；基线 `3d9d96d727e31f2cd93824c8f75a39c5a87a0808`；实现提交 `33a0e4c8fd8569270d56d19d7f0e6bda1ce6fc17`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0186-human-decisions`；分支 `codex/aci-0186-human-decisions`；基线 `3d9d96d727e31f2cd93824c8f75a39c5a87a0808`；实现提交 `33a0e4c8fd8569270d56d19d7f0e6bda1ce6fc17`。未 merge/push/deploy。
 - 任务目标：按所有者“采用推荐方式并授权执行”启动 3.2 H，形成 D-01/D-02/D-04 推荐方案、最小事实字段、签字边界和确认模板。
 - 完成结果：决策起草授权已登记；决策包明确顺序 D-01 → D-02 → D-04；所有未知诊所、责任人、供应商、域名、区域、专业资格保持 NOT_ESTABLISHED；三项决策未标 CLOSED。
 - 变更文件：`.agents/work-items/**`、`docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`、项目进度/路线图、`docs/README.md` 和本交接。未改业务代码或运行时。
@@ -1274,7 +1274,7 @@
 ## 2026-09-12 18:50:00 +08:00｜codex@host｜ACI-0186 D-02 设计批准已登记，证据仍开放
 
 - 执行 AI 身份：`codex@host`（实施者）；独立验证主体必须非 `codex@host`，工单指定 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE / OWNER_APPROVED_DESIGN`；隔离工作树 `C:/Temp/aci0186-human-decisions`；分支 `codex/aci-0186-human-decisions`；基线 `3d9d96d727e31f2cd93824c8f75a39c5a87a0808`；批准登记提交 `5378128a65e5b6d89f981e23a0636048c223f254`；事实校正提交 `1d8b3511c13117d05d273e3f7745fc49d1b9aba2`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待） / OWNER_APPROVED_DESIGN`；隔离工作树 `C:/Temp/aci0186-human-decisions`；分支 `codex/aci-0186-human-decisions`；基线 `3d9d96d727e31f2cd93824c8f75a39c5a87a0808`；批准登记提交 `5378128a65e5b6d89f981e23a0636048c223f254`；事实校正提交 `1d8b3511c13117d05d273e3f7745fc49d1b9aba2`。未 merge/push/deploy。
 - 任务目标：按项目所有者本轮“同意该方案”的书面决定，登记 D-02 推荐设计方向的批准并保持部署与证据门禁锁闭。
 - 完成结果：成都 `ap-chengdu` 主区、上海 `ap-shanghai` 独立加密备份、`clinic.boonai.cn` 生产域名候选、OIDC+PKCE+TOTP 和 P0 告警 15 分钟内响应目标已标为 owner 批准的设计方向；中央事实记录与文档索引已同步。具体 IdP、合同责任、DNS/证书职责、替补权限和恢复演练仍未建立，D-02 保持 `EVIDENCE_OPEN / NOT_CLOSED`。
 - 变更文件：ACI-0186 approval/facts/AgentOutput/self-validation/WorkItem/handoff/index/queue；D-02 设计文档、人类决策包、进度/路线图、docs 索引和本交接。无业务代码、迁移或运行时配置变化。
@@ -1319,7 +1319,7 @@
 ## 2026-09-12 20:55:00 +08:00｜cursor@host｜ACI-0188 D-01 补充事实待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0188-d01-facts`；分支 `cursor/aci-0188-d01-facts`；基线 `delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0188-d01-facts`；分支 `cursor/aci-0188-d01-facts`；基线 `delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb`。未 merge/push/deploy。
 - 任务目标：按项目所有者书面确认 `codex@host` 已退出并授权接管，登记 D-01 补充事实。
 - 完成结果：替补联系方式仅以受控引用登记；可用窗口 `21:00–08:00`（Asia/Shanghai）；运营停写/接管/发布控制已授予，不含签病历/开方/发药；临床负责人任职授权已登记，执业资格证明仍缺。D-01 保持 `OWNER_CONFIRMED_PARTIAL / ESCALATION_CHANNEL_RECORDED / NOT_CLOSED`。
 - 变更文件：ACI-0188 WorkItem/TaskRequest/AgentOutput/授权/门禁/事实/自证/handoff；人类决策包、进度清单、路线图、docs 索引、交接索引和队列。
@@ -1335,7 +1335,7 @@
 ## 2026-09-12 21:30:00 +08:00｜cursor@host｜ACI-0189 D-01 人员模型冻结待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0189-d01-staffing-model`；分支 `cursor/aci-0189-d01-staffing-model`；叠放 ACI-0188 `ead44b3b29f7ec441fe4f7ad8a23c6e3b581f1ae`；基线 `delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0189-d01-staffing-model`；分支 `cursor/aci-0189-d01-staffing-model`；叠放 ACI-0188 `ead44b3b29f7ec441fe4f7ad8a23c6e3b581f1ae`；基线 `delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb`。未 merge/push/deploy。
 - 任务目标：按项目所有者确认冻结小诊所 D-01 人员模型，并写成后续 AI 可遵守、不得推倒重来的文档工单。
 - 完成结果：每诊所 1 名有证医生、可选护士、其余职责可兼任；医师专属动作不可委派。后续 AI 入口为 `docs/governance/D01-P0-STAFFING-MODEL.md`，机检冻结 `reopen=FORBIDDEN`。运行时资格走 T-01；第 13.2 节仍是上线门禁。D-02/D-04 未关闭。
 - 变更文件：ACI-0189 WorkItem/TaskRequest/AgentOutput/授权/门禁/冻结 JSON/自证/handoff；`D01-P0-STAFFING-MODEL.md`；人类决策包、进度清单、路线图、docs 索引、交接索引和队列。
@@ -1350,7 +1350,7 @@
 ## 2026-09-12 21:40:00 +08:00｜cursor@host｜ACI-0190 D-02 运维模型冻结待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0190-d02-ops-model`；分支 `cursor/aci-0190-d02-ops-model`；叠放 ACI-0189 `381a04154324921573259f647b9a59d0945e88ee`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0190-d02-ops-model`；分支 `cursor/aci-0190-d02-ops-model`；叠放 ACI-0189 `381a04154324921573259f647b9a59d0945e88ee`。未 merge/push/deploy。
 - 任务目标：按项目所有者确认冻结小诊所 D-02 运维模型，并写成后续 AI 可遵守、不得推倒重来的文档工单。
 - 完成结果：与 D-01 同一人兼任；腾讯云现有标准账号/条款；成都主运行 + 上海加密备份；生产员工 IdP 为 Dex；恢复演练后置 T-05。后续 AI 入口 `docs/governance/D02-P0-OPS-MODEL.md`，`reopen=FORBIDDEN`，不是部署授权。实验室 Dex 不是生产 Dex。D-04 未关闭。
 - 变更文件：ACI-0190 WorkItem/TaskRequest/AgentOutput/授权/门禁/冻结 JSON/自证/handoff；`D02-P0-OPS-MODEL.md`；决策包、设计草案、进度、路线图、docs 索引、交接索引和队列。
@@ -1365,7 +1365,7 @@
 ## 2026-09-12 22:10:00 +08:00｜cursor@host｜ACI-0191 D-04 当前规则包会签待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0191-d04-rule-signoff`；分支 `cursor/aci-0191-d04-rule-signoff`；叠放 ACI-0190 `bee55acb5b86d58df68b05813425004ddc968eb5`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0191-d04-rule-signoff`；分支 `cursor/aci-0191-d04-rule-signoff`；叠放 ACI-0190 `bee55acb5b86d58df68b05813425004ddc968eb5`。未 merge/push/deploy。
 - 任务目标：按本诊所医生书面会签冻结 D-04 当前规则包，并写成后续 AI 可遵守、不得推倒重来的文档工单。
 - 完成结果：本诊所医生维护规则，并接受 `clinic.p0.core` v1 contentHash `fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b`，用于 26 种成人口服药。目录外和未写入规则继续弃答。后期按药典/公开用药信息完善必须新 version/hash 再签。后续 AI 入口 `docs/governance/D04-P0-RULE-PACK-SIGNOFF.md`，`reopen=FORBIDDEN`，不是上线。未改规则包正文。
 - 变更文件：ACI-0191 WorkItem/TaskRequest/AgentOutput/授权/门禁/冻结 JSON/自证/handoff；`D04-P0-RULE-PACK-SIGNOFF.md`；决策包、进度、路线图、docs 索引、交接索引和队列。
@@ -1380,7 +1380,7 @@
 ## 2026-09-12 22:25:00 +08:00｜cursor@host｜ACI-0192 人类决策包单一入口待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0192-human-decision-pack-unify`；分支 `cursor/aci-0192-human-decision-pack-unify`；叠放 ACI-0191 `5699cf1b7d81b394a473197b9b7dcdb3e931257e`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0192-human-decision-pack-unify`；分支 `cursor/aci-0192-human-decision-pack-unify`；叠放 ACI-0191 `5699cf1b7d81b394a473197b9b7dcdb3e931257e`。未 merge/push/deploy。
 - 任务目标：按所有者要求把 D-01/D-02/D-04 三个分文件收束进同一份人类决策包，避免以后堆积难找。
 - 完成结果：唯一后续 AI 入口为 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`。三个分文件已删除。人员/运维模型和已会签 hash 未改。后续 D-03 等也写进同一文件。不是上线。
 - 变更文件：ACI-0192 工单套件；决策包；删除三个分文件；进度、路线图、docs 索引、交接索引和队列。
@@ -1395,7 +1395,7 @@
 ## 2026-09-12 22:50:00 +08:00｜cursor@host｜ACI-0193 D-03 录音/转写意向待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0193-d03-scribe-intent`；分支 `cursor/aci-0193-d03-scribe-intent`；叠放 ACI-0192 `20d31731e10959d2464967a879e35bc51a253c69`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0193-d03-scribe-intent`；分支 `cursor/aci-0193-d03-scribe-intent`；叠放 ACI-0192 `20d31731e10959d2464967a879e35bc51a253c69`。未 merge/push/deploy。
 - 任务目标：按所有者口径把 D-03 写入现有人类决策包：准备启用录音/转写，现在不配密钥，密钥以后经管理员后台交服务器保管。
 - 完成结果：D-03 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 6 节。状态 `ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_ADMIN_BACKEND / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D03-P0-*.md`。未接真实 ASR/LLM，未收集密钥。不是上线。
 - 变更文件：ACI-0193 工单套件；决策包第 6 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
@@ -1410,7 +1410,7 @@
 ## 2026-09-12 23:10:00 +08:00｜cursor@host｜ACI-0194 D-05 现有小诊所现场制度待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0194-d05-clinic-policy`；分支 `cursor/aci-0194-d05-clinic-policy`；叠放 ACI-0193 `cd93fce3435972fc56b142d4db4aa5628a43e2ad`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0194-d05-clinic-policy`；分支 `cursor/aci-0194-d05-clinic-policy`；叠放 ACI-0193 `cd93fce3435972fc56b142d4db4aa5628a43e2ad`。未 merge/push/deploy。
 - 任务目标：按现有小诊所规则把 D-05 写入现有人类决策包。
 - 完成结果：D-05 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 7 节。状态 `EXISTING_SOLO_RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D05-P0-*.md`。未改业务代码。不是真实发药/收费，不是上线。
 - 变更文件：ACI-0194 工单套件；决策包第 7 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
@@ -1425,7 +1425,7 @@
 ## 2026-09-12 23:25:00 +08:00｜cursor@host｜ACI-0195 D-06A 空库起步待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0195-d06a-empty-start`；分支 `cursor/aci-0195-d06a-empty-start`；叠放 ACI-0194 `5c5cd71e9715bf9bac26c9106caa866fa6984ae7`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0195-d06a-empty-start`；分支 `cursor/aci-0195-d06a-empty-start`；叠放 ACI-0194 `5c5cd71e9715bf9bac26c9106caa866fa6984ae7`。未 merge/push/deploy。
 - 任务目标：按所有者口径把 D-06A 写入现有人类决策包：空库起步，暂不迁历史。
 - 完成结果：D-06A 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 8 节。状态 `EMPTY_START / NO_HISTORICAL_IMPORT / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D06A-P0-*.md`。未导入真实数据，未收集 PHI。不是已完成迁移，不是上线。
 - 变更文件：ACI-0195 工单套件；决策包第 8 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
@@ -1440,7 +1440,7 @@
 ## 2026-09-12 23:45:00 +08:00｜cursor@host｜ACI-0196 D-06B 设备无关待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0196-d06b-device-agnostic`；分支 `cursor/aci-0196-d06b-device-agnostic`；叠放 ACI-0195 `096c6ca68e79417a305e048f0713265c6bc4ede9`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0196-d06b-device-agnostic`；分支 `cursor/aci-0196-d06b-device-agnostic`；叠放 ACI-0195 `096c6ca68e79417a305e048f0713265c6bc4ede9`。未 merge/push/deploy。
 - 任务目标：按所有者口径把 D-06B 写入现有人类决策包：设备无关，不绑定型号。
 - 完成结果：D-06B 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 9 节。状态 `DEVICE_AGNOSTIC / NO_MODEL_BINDING / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D06B-P0-*.md`。未改打印/扫码运行时，未绑定厂商 SDK。不是打印机 E2E，不是上线。
 - 变更文件：ACI-0196 工单套件；决策包第 9 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
@@ -1455,7 +1455,7 @@
 ## 2026-09-12 23:55:00 +08:00｜cursor@host｜ACI-0197 D-07 试点规则待独立复核
 
 - 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0197-d07-pilot-rules`；分支 `cursor/aci-0197-d07-pilot-rules`；叠放 ACI-0196 `e26ab3f7396de956e8af98f034a5ff8fbf44ddd9`。未 merge/push/deploy。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；隔离工作树 `C:/Temp/aci0197-d07-pilot-rules`；分支 `cursor/aci-0197-d07-pilot-rules`；叠放 ACI-0196 `e26ab3f7396de956e8af98f034a5ff8fbf44ddd9`。未 merge/push/deploy。
 - 任务目标：按所有者口径把 D-07 写入现有人类决策包：现在不定日期，先冻结规则。
 - 完成结果：D-07 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 10 节。状态 `PILOT_NOT_NOW / RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D07-P0-*.md`。未排开诊日，未启动真实患者。不是第 13.1 节签字，不是上线。
 - 变更文件：ACI-0197 工单套件；决策包第 10 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
@@ -9148,7 +9148,7 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 ## 2026-09-22 22:05 GMT+8 — antigravity@host — ACI-0261 主机 Dex 恢复挂载后真实浏览器续跑发药核验与库存过账全链路通过
 
 - 执行 AI 身份：`antigravity@host`
-- 更新时间与状态：2026-09-22 22:05 GMT+8；`ACI-0261_AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE / GO_LIVE_WITHHELD`。工作站回环 SSH 转发已关闭，在岗锁即将释放为 `FREE`。
+- 更新时间与状态：2026-09-22 22:05 GMT+8；`ACI-0261_AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待） / GO_LIVE_WITHHELD`。工作站回环 SSH 转发已关闭，在岗锁即将释放为 `FREE`。
 - 任务目标：按项目所有者指令，将临床测试机 Dex 卷重新挂回 `/etc/clinic-os/production/dex.yaml.example`（含合成医师账号），仅 recreate Dex，并修复容器网络证书；在已部署 exact SHA `f3cf017` 的临床合成环境下，通过真实 Chrome/Playwright 恢复既有合成已签 Encounter（`0460428f-77bc-4cb6-b94a-3b8912c82654`），执行发药核验与 ERP 库存过账。严格不结束接诊。
 - 完成结果：
   1. 临床机 `/opt/clinic-os/infra/docker/production/compose.clinical.yml` Dex 挂载更新为 `/etc/clinic-os/production/dex.yaml.example:/etc/dex/config.yaml:ro`，仅 recreate Dex 容器成功；Dex 正确加载 `physician-01@clinic.local`。
@@ -10801,7 +10801,7 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 ## 2026-09-23 21:25 GMT+8 — antigravity@host — ACI-0271 N3 试点前其他门禁（告警值守/设备/纸质应急走查规约与自动化审计）实施自测完成待独立复核
 
 - 执行 AI 身份：`antigravity@host`（实施者；独立复核主体须非 `antigravity@host`，工单提名 `cursor@host` 或 `codex@host`；审批人为项目所有者）。
-- 更新时间与状态：2026-09-23 21:25 GMT+8；`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE / GO_LIVE_WITHHELD`。
+- 更新时间与状态：2026-09-23 21:25 GMT+8；`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待） / GO_LIVE_WITHHELD`。
 - 任务目标：根据用户指令“开始执行：N3 试点前其他门禁（如告警与值守、现场设备走查、纸质连续性应急走查）”，立项并实施 ACI-0271。实现试点前门禁自动化审计脚本与自测试，编制现场行动包（含 5 类标准应急纸质单据规约、设备走查与告警值守登记表），建立完整取证与工单套件，停在 AWAITING_VALIDATION 等待独立 AI 复核。
 - 完成结果：
   1. 设立工作分支 `candidate/aci-0271-n3-pre-pilot-gates`，登记人类执行授权 `ACI-0271-owner-n3-pre-pilot-gates-authorization.json`、任务请求 `task-requests/ACI-0271.json` 及工单定义 `ACI-0271.json`；
@@ -11536,7 +11536,7 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 ## 2026-09-24 12:40:00 +08:00｜antigravity@host｜ACI-0274～0276 响应 VR-027602 彻底返修完成，准备冻结新候选提交待独立复核（AWAITING_VALIDATION）
 
 - 执行 AI 身份：`antigravity@host`（实施者；独立验证必须由其他 AI 如 `codex@host` 在隔离 clean worktree 运行；所有者最终验收人 `project_owner@ai-clinic-os`）。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；不提升为 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD` 保持生效；实施者严禁自我验收。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；不提升为 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD` 保持生效；实施者严禁自我验收。
 - 任务目标：针对独立复核报告 `VR-027602` 中的 F1～F4 阻断与治理问题进行一次性彻底修复，满足独立 AI 在干净 detached worktree 中全自动验收通过的要求。
 - 完成结果：
   1. [F1 模态键盘焦点管理彻底解决]：
@@ -11616,7 +11616,7 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 ## 2026-09-24 13:05:00 +08:00｜antigravity@host｜VR-027603 治理阻断 G1 与 G2 返修完成，三阶段候选就绪待独立复核（AWAITING_VALIDATION）
 
 - 执行 AI 身份：`antigravity@host`（实施者；独立复核主体必须为其他 AI 如 `codex@host`；所有者最终验收人 `project_owner@ai-clinic-os`）。
-- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；维持 `GO_LIVE_WITHHELD`；实施者严禁自我验收。
+- 状态：`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`；维持 `GO_LIVE_WITHHELD`；实施者严禁自我验收。
 - 任务目标：根据独立复核报告 `VR-027603` 结论，修复两项治理阻断：
   1. G1 · P1：建立 ACI-0275 模态抽屉所有者裁定正式门禁记录（`.agents/work-items/human-gates/`）；
   2. G2 · P1：重算并对齐 ACI-0274 WorkItem 与 AgentOutput 根自哈希，补充内容级自哈希与引用一致性复算门禁，确保九件 9/9 自哈希及全部外部引用 100% 原始字节匹配。
@@ -11704,7 +11704,7 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 
 ## 2026-09-24 14:45 +08:00｜antigravity@host｜ACI-0277 N3 现场证据闭环与《第 13.1 节试点启动包》生成待独立复核
 
-- 更新时间与状态：2026-09-24 14:45 +08:00；`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`，`GO_LIVE_WITHHELD` 不变。
+- 更新时间与状态：2026-09-24 14:45 +08:00；`AWAITING_VALIDATION / DRAFT（采集已实施，独立复核与最终签收仍等待）`，`GO_LIVE_WITHHELD` 不变。
 - 任务目标：响应所有者“授权立即认领在岗锁，执行上述 N3 现场证据闭环与《第 13.1 节试点启动包》生成”指令，认领在岗锁，更新 N3 现场设备与应急规约实物走查记录（纸质单据备置、诊所终端实机走查与医生签字、腾讯云告警邮件实测），生成《第 13.1 节 试点启动准入签署包》，完成 ACI-0277 治理工件构建与自检。
 - 完成结果：
   1. 认领并维护在岗锁 `ACI-0277`；
@@ -22296,7 +22296,7 @@ W02/W24实施后继Parent92eb05ace588a1a88d65309220b825c88d17654b，50补充映�
 
 新ACI0383 W02/W24独立3.0schema/checker/19真实接受源负例与可重复生成器、正式registry候选绑定AP038201及原prep Git bytes，937业务172控制/61必交/50见证/184custody。19新合同+25原需求=44 PASS/0skip；schema/self/raw、247交接/治理/31需求/敏感、借既有runtime的窄ESLint/格式与diffcheck通过。结构CLI PASS且activation=false；require-activation与原Release分别明确拒绝。未重跑旧45scope/业务PGFHIRbrowser/fullverify/newremoteCI：旧guard/selector及业务不变，新合同单测覆盖。生成器raw可重复。初formatter错cwd只格式共享ledger，经与bac2语义核同并恢复配对raw，事件hash保留于shared-formatting-incident.json；无语义需求/业务修改。
 
-状态IMPLEMENTED_CANDIDATE/AWAITING_VALIDATION。正式registry本身待非实施者/owner；3.0文件不自动注册到旧selector。ACI0305最小补证据及复验标准见新治理文档，不重签旧AP/VR；通过后另纸owner校正，再受控后继入口接线/actualRelease。原Medplum/ERP归属、租户权限审计、医师确认/API迁移无变化；无患者Provider/云/merge/deploy，GO_LIVE_WITHHELD。下一其他AI按383提示词绑定新exact逐文件复核，无新增消息发送授权；建议karpathy-guidelines。
+状态DRAFT/AWAITING_VALIDATION（采集已实施，待独立复核）。正式registry本身待非实施者/owner；3.0文件不自动注册到旧selector。ACI0305最小补证据及复验标准见新治理文档，不重签旧AP/VR；通过后另纸owner校正，再受控后继入口接线/actualRelease。原Medplum/ERP归属、租户权限审计、医师确认/API迁移无变化；无患者Provider/云/merge/deploy，GO_LIVE_WITHHELD。下一其他AI按383提示词绑定新exact逐文件复核，无新增消息发送授权；建议karpathy-guidelines。
 
 ## codex@host | 2026-10-13T11:50:04.082381+08:00 | AP038301签收与ACI0384 CI入口前置/用药状态只读
 
@@ -22306,7 +22306,7 @@ ACI0384 W02/W24新entry descriptor/checker与真实immutable-release.yml前置�
 
 线上问题：公开根页200，IAB仅员工登录、未认证；已观测index-DOAu08mM.js decodedUTF8 hash bdd19b59afb574332725f01bfd11b370825dbe23bb025eb5f4501d3236d0e300含用药方案候选/请求用药候选/系统不会自动推荐等入口代码。没有触发患者候选/Provider/采纳签方；未验实际账号可见/真实生成/backend配置/SHA镜像。W12真实来源/产品绑定/医师纳入仍PARTIAL，W13及W14/15/16新真实闭环尚未交付，W06等前置未齐；当前账本是补齐义务，不能反说历史软件从未实施。既有候选需主动请求、仅草稿，当前不能承诺成熟自动推荐已上线。
 
-状态IMPLEMENTED_CANDIDATE/AWAITING_VALIDATION。尚缺384自身独立与owner、ACI0305原责任方/非实施者raw-bound主体补证据后owner校正、受控active入口兼容/actualRelease及临床来源许可/本人资格会签；不借本签收裁决主体、不自动启用推荐。未push/merge/deploy/患者Provider云端/医疗财务操作，未新remoteCI/fullverify/业务PGFHIR/认证医生browser。Medplum临床ERP经营、tenant权限审计及医师确认保持，GO_LIVE_WITHHELD。建议karpathy-guidelines、clinic-production-qa；不自动消息其他AI。
+状态DRAFT/AWAITING_VALIDATION（采集已实施，待独立复核）。尚缺384自身独立与owner、ACI0305原责任方/非实施者raw-bound主体补证据后owner校正、受控active入口兼容/actualRelease及临床来源许可/本人资格会签；不借本签收裁决主体、不自动启用推荐。未push/merge/deploy/患者Provider云端/医疗财务操作，未新remoteCI/fullverify/业务PGFHIR/认证医生browser。Medplum临床ERP经营、tenant权限审计及医师确认保持，GO_LIVE_WITHHELD。建议karpathy-guidelines、clinic-production-qa；不自动消息其他AI。
 
 
 ## codex@host | 2026-10-13T12:48:02.618833+08:00 ACI0384签收 / ACI0385最小后继
@@ -22454,3 +22454,10 @@ AP039901接受Cursor VR039901/441eecaee25c071a67e24e91c2eb1f2bed0fae05全39，�
 AP040001按owner接受Cursor VR040001/dca313a461b71407b9e770335103db84db59e2ee全40，仅native权限/公司观测及403限制，原unverified/激活FAIL保留。owner补问“什么证/能否自己做”，已解释为ERP权限配置记录，不是证书；owner现有管理账号入口“不清楚”。401确认现有私有ERP/login匿名GET200/登录字段，不发登录或凭据、不新端口/tunnel；最终后端容器adminEnv引用限定白名单0，非全secretstores不存在。2源3raw函数：get_all_roles非本人有效角色；sessionboot/clear有元数据/notes/更新，未调用；不重发403，不绕权限。初次Env解析远端内存旧未读措辞不准确，不当证明，值未返回日志；一次模板失败不推不存在，修后名字-only成功。实际管理员补件未采集，401 BLOCKED，不再造下一工单重复空证据。具体接续单私有C:/Temp/ACI-0401-private-review.md，下一owner明确已有ERP管理员身份只读范围和可用登录，再继续同401实际补件及独立review。
 
 变更仅400签收/401metadata/doc/入口前置，无业务代码/schema/API/迁移/权限赋予/库存临床/发布写。UI7/server字节、ERP经营/Medplum临床/Knowledge和权限/审计/医师确认保持。strict6/raw/治理25需求/fullscope见verification；未重跑旧13/106/截图/PGFHIR/临床E2E/build/push/merge/deploy。建议karpathy-guidelines，GO_LIVE_WITHHELD。
+
+
+## codex@host | 2026-10-14T21:25:27.754270+08:00 | ACI0401 R1既有管理员只读补件待独立复核
+
+owner明确授权现有受控管理凭据查验及原生只读配置；取得现有专用引用并验证现有管理身份，不外传/持久化密码或cookie。两轮60请求（2登录POST+58GET）全部200，原Inventory显式角色3、profile0，相关UserPermission/DocShare/启用PermissionQuery及全部启用script native计数0；10类DocType meta/live权限六字段一致。四部署源五raw函数及两实际脚本/私有minimal原件绑定，18采集契约负例+治理25需求见verification。管理员视图不是Inventory全集证明，runtime角色/合并hookcache/新鲜度/atomic/全历史父单预留/批次事务回退仍未证；旧403/401blockedsource/400AP全40/旧396FAIL/三包装/UI7字节保持。登录可产生session/安全审计/cache元数据，零业务/账号/权限/stock/mapping/clinical配置写，0业务/API/schema/迁移/依赖/控制脚本改动。
+
+当前同401R1 DRAFT/AWAITING_VALIDATION（采集已实施，待独立复核），非完整权限完成/正式Release；独立review核exactsource原件与限制后owner决定签收。私有定位C:/Temp/ACI-0401-R1-private-review.md。未自行独立验收，未PGFHIR/临床E2E/build/push/merge/deploy；建议karpathy-guidelines，UI7保持无需新UI批次。GO_LIVE_WITHHELD。

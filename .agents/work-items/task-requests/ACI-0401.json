@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "work_item_id": "ACI-0401",
-  "correlation_id": "4c15a910-b0fc-4d7d-8b53-c5d447bf9d13",
-  "causation_id": "f57144a5-7b77-42b0-9f6d-604485294b17",
+  "correlation_id": "d259c354-131c-459e-a5e3-b0386f196e42",
+  "causation_id": "fc506b17-be37-4c27-ad1c-a29e35eab422",
   "risk_level": "HIGH",
   "classification": "NO_PATIENT_DATA",
   "scope": {
@@ -11,25 +11,25 @@
     "clinic_id": "GLOBAL",
     "authorization_proof": {
       "proof_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0401/owner-authorization.md",
-        "integrity_sha256": "2f7b2dacda9ac92221bfa58a77d3ad300b31975f6d221e105a9b7e37906973b5",
+        "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/owner-admin-read-authorization.md",
+        "integrity_sha256": "7d78cb2be89f2fb84881acd7e151ed5bcae2f4562dac307ada18301c5df2cf5f",
         "kind": "decision",
         "classification": "NO_PATIENT_DATA"
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-20T16:00:00Z",
-      "scope_hash": "8d07f0dcdebd5ccf71db3d4cdcb4dc635fd6eb6e7da49d3ed29376ee545ad146"
+      "scope_hash": "59e686ea197578388c4cdfeb6ffec17c2d71e8f622e12bccdfd56a46665af696"
     }
   },
-  "message_id": "55d99551-0673-40ba-aeb9-fa0c8916c934",
+  "message_id": "e2f60cd5-a9e8-48b9-bf04-8c20c42a3aaa",
   "message_type": "TASK_REQUEST",
   "producer": "orchestrator",
   "consumer": "clinical-domain-data",
   "evidence": [
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0401/owner-authorization.md",
-      "integrity_sha256": "2f7b2dacda9ac92221bfa58a77d3ad300b31975f6d221e105a9b7e37906973b5",
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/owner-admin-read-authorization.md",
+      "integrity_sha256": "7d78cb2be89f2fb84881acd7e151ed5bcae2f4562dac307ada18301c5df2cf5f",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     }
@@ -60,7 +60,7 @@
       }
     ]
   },
-  "objective": "W12/B1接续400权限补件：先核现有管理入口和当前自身有效角色原生读取能力；以具体只读配置清单准备管理员补件接续，保留Inventory403。没有管理会话/获准元数据时BLOCKED，不新造权限完成事实、不重复空查询。",
+  "objective": "W12/B1沿owner明确授权在既有ERP受控部署配置核现有管理登录信息，通过已有管理身份原生登录/GET核有效角色/DocPerm/UserPermission/shared/query脚本/合并hooks与cache关联，原Inventory观测另记；不执行角色/账号/库存变更，无可验证凭据则保留具体阻断。",
   "non_goals": [
     "不改接受UI/server/旧证据或商品清单编码",
     "不新增账号/角色或提升Inventory权限，不切换未授权管理员身份，不直连数据库，不调用库存/单位/mapping/profile/临床/发布写",
@@ -71,22 +71,23 @@
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
     ".gitattributes",
+    ".agents/work-items/ACI-0401.json",
+    ".agents/work-items/task-requests/ACI-0401.json",
+    ".agents/work-items/agent-outputs/ACI-0401.json",
+    ".agents/work-items/handoffs/ACI-0401.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0401/R1/*",
+    "docs/governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".agents/work-items/ACI-0400.json",
     ".agents/work-items/handoffs/ACI-0400.md",
     ".agents/work-items/approvals/ACI-0400-owner-final-acceptance.json",
     ".agents/work-items/evidence/ACI-0400-accepted-freeze.json",
     ".agents/work-items/validation-reports/ACI-0400-VR-040001.*",
     ".agents/work-items/evidence/ACI-0400-VR-040001/*",
-    ".agents/work-items/ACI-0401.json",
-    ".agents/work-items/task-requests/ACI-0401.json",
-    ".agents/work-items/agent-outputs/ACI-0401.json",
-    ".agents/work-items/handoffs/ACI-0401.md",
-    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    ".agents/work-items/evidence/ACI-0401/*",
-    "docs/governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md",
-    "docs/README.md",
-    "docs/governance/NEXT-TASK-ROADMAP.md",
-    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+    ".agents/work-items/evidence/ACI-0401/*"
   ],
   "forbidden_actions": [
     "不改接受UI/server/旧证据或商品清单编码",
@@ -96,24 +97,26 @@
   ],
   "inputs": [
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0401/owner-authorization.md",
-      "integrity_sha256": "2f7b2dacda9ac92221bfa58a77d3ad300b31975f6d221e105a9b7e37906973b5",
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/owner-admin-read-authorization.md",
+      "integrity_sha256": "7d78cb2be89f2fb84881acd7e151ed5bcae2f4562dac307ada18301c5df2cf5f",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     }
   ],
   "expected_outputs": [
-    "AP040001全40Git/raw与VR040001原unverified/FAIL保持",
-    "实际查当前自身角色原生只读能力/部署管理入口来源，不执行写方法或403绕过",
-    "管理员补件权限边界和最小配置清单具体可审，无输入或会话则BLOCKED不宣称完成",
-    "schema/raw/治理25需求/fullscope通过，UI7/业务/原件保持"
+    "旧401preflight全35及400AP/VR/source40/原unverified与UI7保持",
+    "现有管理凭据来源只限受控部署配置，不猜默认值、外传持久化凭据或账号恢复",
+    "原生管理员身份登录/配置GET准确minimal回执和权限源raw绑定；角色/权限/动态缓存/过滤覆盖各自说明，不将admin视图当Inventory全集",
+    "错误/过期/权限拒绝/无凭据保留阻断；对新采集行为作相称负例/实际过程检查",
+    "strict/schema/self/raw/治理25需求/累计scope通过，0业务/API/schema/依赖/迁移/临床/发布修改"
   ],
   "acceptance_criteria": [
-    "AP040001全40Git/raw与VR040001原unverified/FAIL保持",
-    "实际查当前自身角色原生只读能力/部署管理入口来源，不执行写方法或403绕过",
-    "管理员补件权限边界和最小配置清单具体可审，无输入或会话则BLOCKED不宣称完成",
-    "schema/raw/治理25需求/fullscope通过，UI7/业务/原件保持"
+    "旧401preflight全35及400AP/VR/source40/原unverified与UI7保持",
+    "现有管理凭据来源只限受控部署配置，不猜默认值、外传持久化凭据或账号恢复",
+    "原生管理员身份登录/配置GET准确minimal回执和权限源raw绑定；角色/权限/动态缓存/过滤覆盖各自说明，不将admin视图当Inventory全集",
+    "错误/过期/权限拒绝/无凭据保留阻断；对新采集行为作相称负例/实际过程检查",
+    "strict/schema/self/raw/治理25需求/累计scope通过，0业务/API/schema/依赖/迁移/临床/发布修改"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "a26d1b6e87f31d9deac0a402c0dd79e95a926259cc391d193c94ca6d796108f8"
+  "integrity_sha256": "51260515f2edda59e4e89d187fb3d18c33f5f0be5dbb9bba75dbd5dd6f8c27e5"
 }

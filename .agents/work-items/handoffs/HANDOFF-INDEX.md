@@ -508,3 +508,6 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI0400：AP040001接受VR040001/dca313a4全40。
 - [ACI0401](ACI-0401.md)：BLOCKED；已核私有登录入口，等待已有管理员只读授权和可用登录/补件，不开402重复检查。
+
+
+- [ACI0401 R1](ACI-0401.md)：owner授权现有管理员原生只读配置已完成采集；AWAITING_VALIDATION，原库存全集/cache缺口保持。

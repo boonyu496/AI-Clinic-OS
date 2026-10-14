@@ -1,0 +1,90 @@
+{
+  "work_item_id": "ACI-0401",
+  "revision": "R1",
+  "files": [
+    {
+      "path": "apps/frappe/frappe/core/page/permission_manager/permission_manager.py",
+      "raw_sha256": "7e51a9b7868c770f35434e4979868f5dc02ff473f79aa19be3aaa15e3cc7f0d8",
+      "private_name": "apps__frappe__frappe__core__page__permission_manager__permission_manager.py"
+    },
+    {
+      "path": "apps/frappe/frappe/permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "private_name": "apps__frappe__frappe__permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/db_query.py",
+      "raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac",
+      "private_name": "apps__frappe__frappe__model__db_query.py"
+    },
+    {
+      "path": "apps/frappe/frappe/api/v1.py",
+      "raw_sha256": "93996b93c3aa647df279cf0f14641262bacdf3d28aa84d4cdd03f1f409827abc",
+      "private_name": "apps__frappe__frappe__api__v1.py"
+    }
+  ],
+  "raw_slices": [
+    {
+      "file": "apps__frappe__frappe__core__page__permission_manager__permission_manager.py",
+      "file_raw_sha256": "7e51a9b7868c770f35434e4979868f5dc02ff473f79aa19be3aaa15e3cc7f0d8",
+      "function": "get_permissions",
+      "start_line": 79,
+      "end_line": 112,
+      "raw_sha256": "b22ee8a5ce0544dc31a114abd5b6719e67c958dec600e4bf000c99a1f463ffae",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_roles",
+      "start_line": 535,
+      "end_line": 569,
+      "raw_sha256": "867fb9a7e2650f10edff1e6f66218cbb73880389f61bdd09beaa7433d11cf9fb",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_role_permissions",
+      "start_line": 282,
+      "end_line": 342,
+      "raw_sha256": "350819631e5417085a79986a7a4eeb55c172052e054f3fc8017071724119d50c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__model__db_query.py",
+      "file_raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac",
+      "function": "build_match_conditions",
+      "start_line": 1027,
+      "end_line": 1092,
+      "raw_sha256": "387fe3fa93a8c0c90529546b24072a3950dfdb885ec37dcecad1fc286df0a691",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__api__v1.py",
+      "file_raw_sha256": "93996b93c3aa647df279cf0f14641262bacdf3d28aa84d4cdd03f1f409827abc",
+      "function": "read_doc",
+      "start_line": 74,
+      "end_line": 88,
+      "raw_sha256": "e6a04c0622866b00fc3d1b1911f8e4645aff970aa74e66ffb815866edfb32d35",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    }
+  ],
+  "raw_slice_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/native-history-proof.py",
+    "integrity_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+  },
+  "replay_python": "3.14.3",
+  "prior400_permission_sources_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/source-binding.json",
+    "integrity_sha256": "2f79616eea5ff3d8dd609a9b882788c5f5989c07e1e8bc11c9c8ac608bad8c8a"
+  },
+  "native_permission_manager_get_permissions": "WHITELISTED_SYSTEM_MANAGER_READ;LIVE_CustomDocPerm_IF_EXISTS_ELSE_DocPerm;LINKED_METADATA_APPENDED;NO_ADD_UPDATE_REMOVE_RESET_METHOD_CALLED",
+  "get_roles": "STORED_USER_ROLES_PLUS_STANDARD_AUTOMATIC_ROLES_CACHED;SOURCE_RULE_IS_NOT_A_NATIVE_TARGET_CACHE_RECEIPT",
+  "query_build_match_conditions": "READ_SELECT_ROLE_OWNER_USER_PERMISSION_SHARED_AND_PERMISSION_QUERY_HOOKS;CURRENT_ADMIN_CONFIG_READ_IS_NOT_TARGET_DATABASE_QUERY_VISIBILITY",
+  "read_doc": "NATIVE_GET_CHECKS_READ_PERMISSION;CAN_RUN_ONLOAD;NO_GENERIC_RUN_METHOD_PARAMETER",
+  "vendor_source_in_first_party": false,
+  "merged_hook_cache_exactness_verified": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "f9267dde6d86c731ffae97cacc80435411e94d422de053ab27e89d3d136d9e17"
+}

@@ -1,0 +1,125 @@
+{
+  "work_item_id": "ACI-0401",
+  "revision": "R1",
+  "implementation_principal": "codex@host",
+  "level": "NATIVE_ADMIN_CONFIGURATION_OBSERVED_NOT_COMPLETE_INVENTORY_PERMISSION",
+  "owner_authorization_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/owner-admin-read-authorization.md",
+    "integrity_sha256": "7d78cb2be89f2fb84881acd7e151ed5bcae2f4562dac307ada18301c5df2cf5f",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "credential_discovery": "BOUNDED_DOCUMENTED_OPERATIONS_CONFIG_DIRECTORY;DEDICATED_EXISTING_SECRET_ENV_REFERENCE;WHITELISTED_FIELD;NO_VALUE_OUTPUT_PERSISTENCE_OR_PASSWORD_GUESS",
+  "early_discovery_receipt": "EARLIER_WHITELIST_EMPTY_REFERENCE_NOT_LATEST_RESULT;FINAL_AUTH_RECEIPT_SUPERSEDES_LIMITED_LOOKUP",
+  "normal_authentication": "EXISTING_ADMIN_NATIVE_LOGIN;MAY_WRITE_SESSION_SECURITY_AUDIT_CACHE_METADATA;NO_ABSOLUTE_ZERO_DB_WRITE_CLAIM",
+  "native_admin_identity_verified": true,
+  "initial_requests": {
+    "POST_login": 1,
+    "GET_configuration": 24,
+    "all_HTTP200": true,
+    "reader_raw_sha256": "2716ebba4db54fa76774a62ee2bd8f7e63d84510ed573030122487daf2537672"
+  },
+  "final_requests": {
+    "POST_login": 1,
+    "GET_configuration": 34,
+    "all_HTTP200": true,
+    "reader_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/admin-native-reader.py",
+      "integrity_sha256": "203fb84f04a296561be2e3af947af59bd31006de3eace49d89392dda3e876390",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  },
+  "total_actual_requests": 60,
+  "total_actual_login_POSTs": 2,
+  "total_actual_GETs": 58,
+  "final_explicit_subject_roles": 3,
+  "role_profile_count": 0,
+  "native_form_meta_doctypes": 10,
+  "live_permission_configuration_doctypes": 10,
+  "native_meta_live_config_matching_doctypes": 10,
+  "compared_permission_fields": [
+    "role",
+    "permlevel",
+    "read",
+    "select",
+    "if_owner",
+    "report"
+  ],
+  "comparison_limit": "MATCH_AT_SEPARATE_GET_INSTANTS_FOR_SELECTED_FIELDS;NOT_ATOMIC_SNAPSHOT_OR_FULL_PERMISSION_CACHE_PROOF",
+  "relevant_user_permission_observed_count": 0,
+  "subject_scoped_docshare_observed_count": 0,
+  "relevant_enabled_permission_query_script_observed_count": 0,
+  "all_enabled_server_script_native_metadata_observed_count": 0,
+  "zero_count_semantics": "NATIVE_ADMIN_COUNT_LIST_OBSERVATION_AT_READ_TIME_ONLY;NOT_GLOBAL_ABSENCE_OR_FORMAL_STOCK_CLEARANCE",
+  "prior_inventory_role_subrows_empty": "MASKED_OR_FIELD_LEVEL_OBSERVATION_NOT_ZERO_ROLES;ADMIN_VIEW_FOUND_THREE_STORED_ROWS",
+  "original_inventory_script403": "HISTORICAL_RETAINED_NOT_REISSUED_OR_CLEARED",
+  "installed_apps_count": 3,
+  "Inventory_complete_visibility_proven": false,
+  "target_native_role_cache_exported": false,
+  "merged_hook_cache_exactness_verified": false,
+  "atomic_snapshot": false,
+  "business_stock_permission_mutations_requested": 0,
+  "source_binding_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/source-binding.json",
+    "integrity_sha256": "3cea7e229d6a3c67dd489f1f8e301af3539173c1e6e96be20103c8d46535faca",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "credential_collector_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/existing-admin-credential-source.py",
+    "integrity_sha256": "84d7f23de42af34041105c91be2d1b239c90280ed2cc56a2647e8e7b5ba739bb",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/admin-native-metadata-private.json",
+      "raw_sha256": "46c92f031f7f42632f0486d7c6d451d553435fceeaeb82d4786afad61de6220f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/admin-native-initial-private.json",
+      "raw_sha256": "8d808c4b09570068f701b9f50dc58c4c178202128cf139cc14a2bd1648039cb2"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/admin-reader-initial-executed.py",
+      "raw_sha256": "2716ebba4db54fa76774a62ee2bd8f7e63d84510ed573030122487daf2537672"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/admin-reader-final-executed.py",
+      "raw_sha256": "203fb84f04a296561be2e3af947af59bd31006de3eace49d89392dda3e876390"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/credential-source-final-executed.py",
+      "raw_sha256": "84d7f23de42af34041105c91be2d1b239c90280ed2cc56a2647e8e7b5ba739bb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/admin-native-execution-wrapper.py",
+      "raw_sha256": "a6d9a33037b20aafc4c46746b44cff42557f9a894fba4865b80dd8cea1771a07"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/permission-source-private.json",
+      "raw_sha256": "2b14a0eb5986fe7305ac4518559eb38d99924608a8bac8a5dd05910b0417bffa"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/apps__frappe__frappe__core__page__permission_manager__permission_manager.py",
+      "raw_sha256": "7e51a9b7868c770f35434e4979868f5dc02ff473f79aa19be3aaa15e3cc7f0d8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/apps__frappe__frappe__permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/apps__frappe__frappe__model__db_query.py",
+      "raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0401/R1/apps__frappe__frappe__api__v1.py",
+      "raw_sha256": "93996b93c3aa647df279cf0f14641262bacdf3d28aa84d4cdd03f1f409827abc"
+    }
+  ],
+  "secret_file_bytes_or_secret_file_hash_published": false,
+  "own_independent_review": "NOT_PERFORMED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "68d6e406d9fa714ec4f435266e27db8bf336779627a60aa56cad4b2efbb8f2c3"
+}

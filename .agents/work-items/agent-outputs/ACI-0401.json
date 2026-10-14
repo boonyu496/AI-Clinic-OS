@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "work_item_id": "ACI-0401",
-  "correlation_id": "4c15a910-b0fc-4d7d-8b53-c5d447bf9d13",
-  "causation_id": "55d99551-0673-40ba-aeb9-fa0c8916c934",
+  "correlation_id": "d259c354-131c-459e-a5e3-b0386f196e42",
+  "causation_id": "e2f60cd5-a9e8-48b9-bf04-8c20c42a3aaa",
   "risk_level": "HIGH",
   "classification": "NO_PATIENT_DATA",
   "scope": {
@@ -11,18 +11,18 @@
     "clinic_id": "GLOBAL",
     "authorization_proof": {
       "proof_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0401/owner-authorization.md",
-        "integrity_sha256": "2f7b2dacda9ac92221bfa58a77d3ad300b31975f6d221e105a9b7e37906973b5",
+        "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/owner-admin-read-authorization.md",
+        "integrity_sha256": "7d78cb2be89f2fb84881acd7e151ed5bcae2f4562dac307ada18301c5df2cf5f",
         "kind": "decision",
         "classification": "NO_PATIENT_DATA"
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-20T16:00:00Z",
-      "scope_hash": "8d07f0dcdebd5ccf71db3d4cdcb4dc635fd6eb6e7da49d3ed29376ee545ad146"
+      "scope_hash": "59e686ea197578388c4cdfeb6ffec17c2d71e8f622e12bccdfd56a46665af696"
     }
   },
-  "message_id": "bda9a80c-9765-4a47-bc38-ad341c384402",
+  "message_id": "17df07e2-c976-4c51-9582-08e341f72754",
   "message_type": "AGENT_OUTPUT",
   "producer": "clinical-domain-data",
   "consumer": [
@@ -30,8 +30,8 @@
   ],
   "evidence": [
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0401/owner-authorization.md",
-      "integrity_sha256": "2f7b2dacda9ac92221bfa58a77d3ad300b31975f6d221e105a9b7e37906973b5",
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/owner-admin-read-authorization.md",
+      "integrity_sha256": "7d78cb2be89f2fb84881acd7e151ed5bcae2f4562dac307ada18301c5df2cf5f",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     }
@@ -62,36 +62,36 @@
       }
     ]
   },
-  "claim_status": "BLOCKED",
-  "summary": "AP040001接受400全40；401实际私有ERP login匿名GET200/表单存在、后端限定adminEnv引用0，仅来源3raw/管理入口前置。当前无可用管理员会话/已核实凭据，需单独已有管理员身份只读范围，实际权限补件BLOCKED，不自造通过或改库存权限。",
+  "claim_status": "DRAFT",
+  "summary": "401 R1 owner授权后已用既有管理身份原生只读配置；两轮60请求全部200，原库存用户显式角色3，相关授权/启用脚本计数观察0，10类权限六字段meta/live读一致。完整Inventory历史可见性、实际角色/合并hookcache与原子快照未证；不是赋权或库存写许可，旧403/UI/原件保持，待独立复核。",
   "artifacts": [
     {
       "uri": "repo://docs/governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md",
-      "integrity_sha256": "1954f16e8f9fff30707fe3bdb9915669374c82e8d6686dcb34e88b73223cc172",
+      "integrity_sha256": "a64dae3a37fe4e1cec311166879e2bec07abf9fa1e48ce18af36c534e2bd17bc",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0401/preflight-checks.json",
-      "integrity_sha256": "c541240469d1c56830060c468ac2f25f5e2af9e62f4a7f18701ca0e9af7e7341",
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/native-admin-observation.json",
+      "integrity_sha256": "e532116aa27602d22c5d0df32aeb025c7729c7082fc486b0d77cd0ad6f0e1b10",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0401/source-binding.json",
-      "integrity_sha256": "71dfc68f1498457357d82b5aaeead5a58b5760d0a2f3efd37668797f01d66fda",
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/source-binding.json",
+      "integrity_sha256": "3cea7e229d6a3c67dd489f1f8e301af3539173c1e6e96be20103c8d46535faca",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0401/continuity-checks.json",
-      "integrity_sha256": "3f3ba13c897fa7e1391249d172b82ab4270455dd67828ab47d64f32acdf62f23",
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/continuity-checks.json",
+      "integrity_sha256": "7a0a7703fca5c8b6d60ebeaaba869a08b45fcd3c15a6330447d8b4b3e2f99b4f",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     }
   ],
   "contracts_produced": [
-    "PermissionCompletionPreflightBlockedHandoff@ACI-0401"
+    "AuthorizedExistingAdminNativeConfigurationObservation@ACI-0401-R1"
   ],
   "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
   "handoff": {
@@ -99,15 +99,16 @@
       "verification-release"
     ],
     "acceptance_conditions": [
-      "AP040001全40Git/raw与VR040001原unverified/FAIL保持",
-      "实际查当前自身角色原生只读能力/部署管理入口来源，不执行写方法或403绕过",
-      "管理员补件权限边界和最小配置清单具体可审，无输入或会话则BLOCKED不宣称完成",
-      "schema/raw/治理25需求/fullscope通过，UI7/业务/原件保持"
+      "旧401preflight全35及400AP/VR/source40/原unverified与UI7保持",
+      "现有管理凭据来源只限受控部署配置，不猜默认值、外传持久化凭据或账号恢复",
+      "原生管理员身份登录/配置GET准确minimal回执和权限源raw绑定；角色/权限/动态缓存/过滤覆盖各自说明，不将admin视图当Inventory全集",
+      "错误/过期/权限拒绝/无凭据保留阻断；对新采集行为作相称负例/实际过程检查",
+      "strict/schema/self/raw/治理25需求/累计scope通过，0业务/API/schema/依赖/迁移/临床/发布修改"
     ],
     "blocked_by": [
-      "Owner separate existing ERP administrator read-only identity scope and usable authorized login or metadata packet",
-      "Effective Inventory roles/dynamic scripts/merged caches not yet collected;0400 refusals retained",
-      "No full history/snapshot/reservation/batch audited transaction/rollback or stock clinical release authorization"
+      "Independent review of exact401R1 source and native minimal receipts pending",
+      "Inventory runtime role cache, merged hook cache, atomic snapshot and full history visibility remain unverified",
+      "No stock/mapping/clinical/Release authorization"
     ]
   },
   "approval_status": {
@@ -117,24 +118,24 @@
   },
   "segregation_attestation": {
     "implementation_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0401/preflight-checks.json",
-      "integrity_sha256": "c541240469d1c56830060c468ac2f25f5e2af9e62f4a7f18701ca0e9af7e7341",
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/native-admin-observation.json",
+      "integrity_sha256": "e532116aa27602d22c5d0df32aeb025c7729c7082fc486b0d77cd0ad6f0e1b10",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md",
-      "integrity_sha256": "1954f16e8f9fff30707fe3bdb9915669374c82e8d6686dcb34e88b73223cc172",
+      "integrity_sha256": "a64dae3a37fe4e1cec311166879e2bec07abf9fa1e48ce18af36c534e2bd17bc",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     "approval_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0401/owner-authorization.md",
-      "integrity_sha256": "2f7b2dacda9ac92221bfa58a77d3ad300b31975f6d221e105a9b7e37906973b5",
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/owner-admin-read-authorization.md",
+      "integrity_sha256": "7d78cb2be89f2fb84881acd7e151ed5bcae2f4562dac307ada18301c5df2cf5f",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "f29f331fe40bc0e96165e017c706aa720dcaa554cc54f2661ce75ab5f3ac13a0"
+  "integrity_sha256": "3904ad1b57fe82757d43fa26eafb4c60c61563f12578a6a16476742e149ab1a9"
 }
