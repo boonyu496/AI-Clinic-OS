@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0403",
+  "correlation_id": "75a95857-0764-4b39-96c4-68dca2ad5029",
+  "causation_id": "fdba7a1c-51c3-4172-8934-90cac0b2ef41",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/owner-authorization.md",
+        "integrity_sha256": "20dd6be7372fefc584df1db1a200d9d064570f0e7b879ea9930e8b955acaf7f9",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "9c056a3052e46da2fb40e26bdf43236de2d3247c4e7bb81e153f9f6c24106b30"
+    }
+  },
+  "message_id": "1291ca68-3fb3-4a04-800e-25c0c42ea572",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0403/owner-authorization.md",
+      "integrity_sha256": "20dd6be7372fefc584df1db1a200d9d064570f0e7b879ea9930e8b955acaf7f9",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0403-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0403-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W12/B1沿400有效读取权限补件和VR040201原Inventory运行判定缺口，核原生client.get_doc_permissions/has_permission(read)当前源码，再以原Inventory凭据对同三scope/stock_uom Item实际GET读取当前权限判定；不把个体read判定当完整role/hookcache或历史全集，不改UI/业务。",
+  "non_goals": [
+    "不查询取消/历史/订单空列表，不重试脚本403或提升/换Admin身份，不重新索要三包装",
+    "不访问DB/Redis或清缓存，不改角色/权限/库存/单位/mapping/profile/clinical/UI/网络服务配置",
+    "不持久化凭据/完整Item/User/患者/timeline或原始错误到日志或Git，不复制vendor源码进firstparty",
+    "不把三Itemread权限当全库历史可见性、角色/cache值导出、原子快照、库存/临床/Release批准"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0402.json",
+    ".agents/work-items/handoffs/ACI-0402.md",
+    ".agents/work-items/approvals/ACI-0402-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0402-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0402-VR-040201.*",
+    ".agents/work-items/evidence/ACI-0402-VR-040201/*",
+    ".agents/work-items/ACI-0403.json",
+    ".agents/work-items/task-requests/ACI-0403.json",
+    ".agents/work-items/agent-outputs/ACI-0403.json",
+    ".agents/work-items/handoffs/ACI-0403.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0403/*",
+    "docs/governance/ACI-0403-W12-INVENTORY-NATIVE-READ-PERMISSION.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0401.json",
+    ".agents/work-items/handoffs/ACI-0401.md",
+    ".agents/work-items/approvals/ACI-0401-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0401-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0401-VR-040101.*",
+    ".agents/work-items/evidence/ACI-0401-VR-040101/*",
+    ".agents/work-items/task-requests/ACI-0402.json",
+    ".agents/work-items/agent-outputs/ACI-0402.json",
+    ".agents/work-items/evidence/ACI-0402/*",
+    "docs/governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md",
+    ".agents/work-items/task-requests/ACI-0401.json",
+    ".agents/work-items/agent-outputs/ACI-0401.json",
+    ".agents/work-items/evidence/ACI-0401/R1/*",
+    "docs/governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md",
+    ".agents/work-items/ACI-0400.json",
+    ".agents/work-items/handoffs/ACI-0400.md",
+    ".agents/work-items/approvals/ACI-0400-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0400-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0400-VR-040001.*",
+    ".agents/work-items/evidence/ACI-0400-VR-040001/*",
+    ".agents/work-items/evidence/ACI-0401/*",
+    ".agents/work-items/evidence/ACI-0402/R1/*"
+  ],
+  "forbidden_actions": [
+    "不查询取消/历史/订单空列表，不重试脚本403或提升/换Admin身份，不重新索要三包装",
+    "不访问DB/Redis或清缓存，不改角色/权限/库存/单位/mapping/profile/clinical/UI/网络服务配置",
+    "不持久化凭据/完整Item/User/患者/timeline或原始错误到日志或Git，不复制vendor源码进firstparty",
+    "不把三Itemread权限当全库历史可见性、角色/cache值导出、原子快照、库存/临床/Release批准"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0403/owner-authorization.md",
+      "integrity_sha256": "20dd6be7372fefc584df1db1a200d9d064570f0e7b879ea9930e8b955acaf7f9",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "AP040201全32Git/raw及VR040201原unverified/激活FAIL保持，旧402blocked/401AP/UI原件不变",
+    "部署client read RPC/source/hash与权限链原字节绑定，只允许当前身份/精确三Item/GET/read，不调用getdoc/get_docinfo广泛timeline或写方法",
+    "native身份及三Itemscope/stock_uom校验后GET两个原生读权限RPC，typed read/select/boolean拒绝错误/坏envelope/漂移，管理员视图不代替原身份",
+    "相称契约/实际原件分开，schema/self/raw/治理25需求/累计scope通过；0业务/API/schema/迁移/依赖/权限stock临床部署变更"
+  ],
+  "acceptance_criteria": [
+    "AP040201全32Git/raw及VR040201原unverified/激活FAIL保持，旧402blocked/401AP/UI原件不变",
+    "部署client read RPC/source/hash与权限链原字节绑定，只允许当前身份/精确三Item/GET/read，不调用getdoc/get_docinfo广泛timeline或写方法",
+    "native身份及三Itemscope/stock_uom校验后GET两个原生读权限RPC，typed read/select/boolean拒绝错误/坏envelope/漂移，管理员视图不代替原身份",
+    "相称契约/实际原件分开，schema/self/raw/治理25需求/累计scope通过；0业务/API/schema/迁移/依赖/权限stock临床部署变更"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "7bac5327ef8e71df1fcc3f3de42fd2b5e37d3eae4cd001ea091fab984e3c725a"
+}

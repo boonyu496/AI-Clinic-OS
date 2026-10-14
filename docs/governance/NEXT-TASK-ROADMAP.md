@@ -605,3 +605,8 @@ AP040101接受401R1全31，只读管理员配置范围；402执行400补件sourc
 ## ACI0402 R1 actual runtime待独立复核
 
 现有代理actual Docker/container image状态与17权限源17/17前次raw匹配、读前后一致；三app static/catalog/401native版本相同，三Gitmetadata缺失，OCI/two catalogcommit仅声明。当前AWAITING_VALIDATION，独立exactsource/raw复核后owner；旧SSHblocked快照保持但不再等待采集，原role/cache/hooks/atomic/fullhistory/stock/clinical/Release缺口不自动清除，不另开403重查失败空列表。UI保持。
+
+
+## ACI0402签收 / ACI0403原Inventory read待独立复核
+
+AP040201接受402R1全32，声明/Git/cache范围不提升；403 current原Inventory native14GET200，前后身份/三Itemscope/unit一致，三docread/hasreadtrue匹配，rawselect0不当select拒绝。4源10raw/import/afterhash/16mock已自验，独立完整source/private复核后owner；不是全role/hookcache、查询过滤/父单/atomic/历史预留或stock写权，不重查空历史或重建UI，GO_LIVE_WITHHELD。

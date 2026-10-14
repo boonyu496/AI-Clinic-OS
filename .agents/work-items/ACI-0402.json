@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0402",
   "title": "W12 ERP运行版本与权限源码绑定",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -72,12 +72,16 @@
     "integrity_sha256": "de2e1c40a1c1195a3087aa460be9f0e954bccbc5e4dd9a6c5fab805dcf7af8de"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0402/owner-authorization.md",
-    "integrity_sha256": "3ad7f0b77c054ad4bea1e7869cb3563668c1ca85a99b99d4ab9425a17b366c63"
+    "uri": "repo://.agents/work-items/approvals/ACI-0402-owner-final-acceptance.json",
+    "integrity_sha256": "3e5258301fa4969b42bc5f39b15e6a036c81464c83a27f76a30c694e571de904"
   },
-  "integrity_sha256": "437905ff8b3cc3a6fdecb48060289d461775580707fafd9e53506cebcabd64e2",
+  "integrity_sha256": "9d8870d2e9ea879c8587d2496fba49a827167210052f7903daf67d8c205b8966",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0402.json",
     "integrity_sha256": "90c9b19340a052ceebf30d39a8e24421a68fbc72815888d509344a667b3f5f4f"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0402-VR-040201.json",
+    "integrity_sha256": "bce35698149fa80cd69959d255ddf33b4dd71b348bc752e5ab63e4e1b73cfc5a"
   }
 }

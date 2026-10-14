@@ -1,0 +1,138 @@
+{
+  "work_item_id": "ACI-0403",
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-0.txt",
+        "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-1.txt",
+        "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-2.txt",
+        "integrity_sha256": "5495dc595e1aad19b70999d4d0457e3f7e47e3906709093bd3558e127f0b198e"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-3.txt",
+        "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-4.txt",
+        "integrity_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-5.txt",
+        "integrity_sha256": "319c33893439ef74674ed497489ef98bcb4d8d949197ecdd76ae839be8167e14"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        "C:/Temp/aci0399-empty-ignore",
+        "docs/governance/ACI-0403-W12-INVENTORY-NATIVE-READ-PERMISSION.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/evidence/ACI-0403/collect-native-read-permission.mjs",
+        ".agents/work-items/evidence/ACI-0403/collect-native-read-permission.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-6.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-7.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/work-items/evidence/ACI-0403/collect-native-read-permission.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0403/verification-8.txt",
+        "integrity_sha256": "88cf3eda787e6389b433597d27acc3e3de91c868b48eb02042152d7121284737"
+      }
+    }
+  ],
+  "strict_schemas": 6,
+  "schema_self_raw": "PASS",
+  "request_contracts": 25,
+  "collector_contract_negative_tests": 16,
+  "mock_boundary": "COLLECTOR_ONLY_ACTUAL_NATIVE14_REQUESTS_SEPARATE",
+  "actual_original_Inventory_GETs": 14,
+  "all_HTTP200": true,
+  "same_three_Item_native_read_predicates_matching_true": 3,
+  "rawselect0": "NOT_SELECT_ACCESS_DENIAL;SOURCE_READ_FALLBACK_EXISTS;selectRPC_NOT_CALLED",
+  "source_files": 4,
+  "raw_functions": 10,
+  "raw_import_binding": 1,
+  "source_before_after_same": true,
+  "accepted402_full32": "GIT_RAW_BOUND_OWNER_AP040201_WITH_ORIGINAL_UNVERIFIED_FAIL_PRESERVED",
+  "old402_401_400evidence": "BYTE_UNCHANGED",
+  "acceptedUI7_and_server": "BYTE_UNCHANGED",
+  "source_business_control_paths_changed": 0,
+  "private_hash_marker_scan": "PASS",
+  "current403_status": "AWAITING_VALIDATION_THREE_SCOPED_ITEM_READ_PREDICATES_ONLY",
+  "full_cache_hooks_query_filter_history_snapshot_stock_contract": "NOT_VERIFIED",
+  "own_independent_review": "NOT_PERFORMED",
+  "not_run": "Adminlogin/historyempty/Script403/DB/Redis/stockwrite/PG/FHIR/clinicalE2E/build/remoteCI/push/merge/deploy;old20/106UI tests/screenshots unchanged not repeated",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "bb05dfdc31cc1b00c487f5e27418e960facf217b69fc900bbe1f6621a7a09b00"
+}

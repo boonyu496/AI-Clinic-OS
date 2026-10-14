@@ -360,3 +360,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0402 R1运行来源观测](./governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md)：DRAFT/AWAITING_VALIDATION；17当前raw与前次相同/三版本声明一致，三Git metadata缺失，旧blocked为历史。
+
+
+- [ACI0403原库存身份读权限](./governance/ACI-0403-W12-INVENTORY-NATIVE-READ-PERMISSION.md)：DRAFT/AWAITING_VALIDATION；原Inventory14GET200，三Item原生read谓词一致，完整cache/history门禁保持。

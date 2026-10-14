@@ -1,0 +1,5 @@
+## codex@host | 2026-10-14T22:56:46.005848+08:00 | ACI0402签收 / ACI0403原Inventory原生read判定待独立复核
+
+AP040201按owner接受Cursor VR040201/bf171196d2668f573ac0e6c7b8ad6bd07416e9b1全32，仅selectedruntime/版本声明；原unverified/激活FAIL、Git缺失/旧SSHblocked/401AP/UI保持。403 current client两只读RPC源码核验后使用原Inventory token身份14GET全部200，2identity+6Item前后scope/unit一致，3docread/3hasread均true并匹配；rawselect三条0不当select拒绝（source可read回退）。4部署源/10raw/import及请求后sourcehash相同，16mock契约+25需求/strict6/raw/governance/scope见verification；实际private C:/Temp/ACI-0403-private-review.md，不保存凭据/完整Item/其他权限/错误，不Adminlogin/getdoc/getdocinfo或DB/Redis/写方法，不重查历史空列表/403。
+
+当前403 DRAFT/AWAITING_VALIDATION，独立exactsource/private复核后owner；这只是同三Item读取判定，不是全rolecache/hook具体值/新鲜度/查询过滤/父单company/atomic/全历史预留/批次成本审计事务回退/写权/clinicalRelease。0业务/UI/API/schema/迁移/依赖/控制脚本改动，UI7/server与ERP经营/Medplum临床/Knowledge、权限审计医师确认保持，三包装沿用不重问。原生读取可缓存/日志元数据，不声称绝对DB零写/临床审计通过。未PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验，建议karpathy-guidelines，GO_LIVE_WITHHELD。

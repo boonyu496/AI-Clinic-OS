@@ -1,0 +1,23 @@
+# ACI-0403 W12原库存身份三Item原生读权限判定
+
+状态：DRAFT / NATIVE_ORIGINAL_INVENTORY_SCOPED_ITEM_READ_PERMISSION_OBSERVED / AWAITING_VALIDATION。接续400权限合同和VR040201运行判定缺口，仅原三Item原生read谓词，不是完整W12、全库存核证或库存单位写许可。
+
+## 已签收402
+
+AP040201按owner“ACI-0402复核通过，请签收，继续下一项”接受Cursor VR040201/sourcebf171196d2668f573ac0e6c7b8ad6bd07416e9b1全32，parent/review_base55e3e479128832b2330bc3a6beba7b2f49bc0407、tree19257ea4e27a0bfc143cec3b1acb3e906277daad，仅所选runtime源/版本声明观察；原unverified和激活FAIL逐字保留，不改旧报告。三Gitmetadata缺失/OCI与catalog声明、旧402SSH失败、401AP及UI原件保持，不升级为完整构建/cache/registry或库存许可。
+
+## 实际原生判定
+
+先核当前client.get_doc_permissions及client.has_permission部署原字节，二者是原生白名单读取方法。使用已有Integration库存API凭据，以原Inventory身份而非管理员读取；2次原生身份、6次精确Item（判定前后各3）、3次get_doc_permissions、3次has_permission(perm_type=read)，合计14GET全部HTTP200。身份、三Item ID/tenant/clinic/stock_uom/disabled在前后读时点一致。
+
+三Item权限字典read均true；独立has_permission(read)均true，3/3一致。字典select原始值均0，源码has_permission(select)可回退read，因此字典select0不能解释为选择访问拒绝，更不是医生商品选择UI阻断；没有调用select RPC或更改任何界面。只存read/select与has_permission布尔及最小scope/source信息，完整Item、其他write/owner字段、密码/API key/完整异常均不持久化。原Inventory脚本403和400子角色0的原视角保持，不重发历史空列表/脚本拒绝或更换身份。
+
+权限RPC使用当前session用户和lazy document，委托ERP原生role/owner/User Permission/controller hook链；has_permission另有共享回退与ptype不同，未来两者不一致应记录未核而非自动定性ERP故障。实际观察意味着本次同三Item的read判定可复验，既不导出role cache或合并hook具体值，也不覆盖列表permission_query_conditions对全部SLE/父单的过滤，更不能从同三商品能读推全库可见。原生读取可能涉及平台正常缓存/日志，不声称绝对零数据库写或临床审计通过；业务写请求为0。
+
+## 来源与范围
+
+四部署文件、10raw连续函数及一个get_lazy_doc导入块按原字节绑定，RPC前后四源hash相同；client/permissions/__init__与399/402已有hash匹配，document来源新增绑定。没有vendor复制入第一方实现。get_lazy_doc默认for_updateNone；本采集器先有已校验scope的Item read，不把无check_permission参数当任意对象读取许可。未调用get_password/getdoc/get_docinfo（避免额外timeline/通信/视图seen操作）、管理员login/任意run_method、DB/Redis/bench执行。原生source是关系证据，不是完整image/已加载代码或cache新鲜度证明。
+
+16个Node采集契约负例覆盖错误身份/跨scope/禁用/前后单位身份漂移、公网或凭据URL拒绝、403/解析/传输拒绝、类型/缺字段/原生谓词不一致、native false拒绝观察和敏感值不外传。mock只证明采集器，实际14GET/private原件另列。strict6/raw/治理25需求/完整source范围、AP040201全32/旧396FAIL/UI7验证见verification，实施者不做最终独立复核。
+
+当前独立review整个403source和原Inventory实际minimal原件，再owner决定签收。原runtime角色/cache/合并hooks具体值与新鲜度、父单company/一致快照/全历史/全部预留、批次数量金额/审计事务回退/具体写权以及临床/Release仍待后继，不能把此read布尔当原账余额或单位可变更。沿用owner三包装一致，不重复问或重建清单编码。0业务/UI/API/schema/迁移/依赖/控制脚本变更，ERP经营/Medplum临床/Knowledge与授权审计医师确认保持。未PGFHIR/临床E2E/build/remoteCI/push/merge/deploy，GO_LIVE_WITHHELD。

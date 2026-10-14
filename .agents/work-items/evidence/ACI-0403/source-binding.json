@@ -1,0 +1,144 @@
+{
+  "work_item_id": "ACI-0403",
+  "files": [
+    {
+      "path": "apps/frappe/frappe/client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "private_name": "apps__frappe__frappe__client.py"
+    },
+    {
+      "path": "apps/frappe/frappe/permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "private_name": "apps__frappe__frappe__permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "private_name": "apps__frappe__frappe____init__.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/document.py",
+      "raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "private_name": "apps__frappe__frappe__model__document.py"
+    }
+  ],
+  "raw_slices": [
+    {
+      "file": "apps__frappe__frappe__client.py",
+      "file_raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "function": "has_permission",
+      "start_line": 324,
+      "end_line": 332,
+      "raw_sha256": "dceb222286721cb52c066859506fcf295adbe75dfc405fc90e464720c2640c0c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__client.py",
+      "file_raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "function": "get_doc_permissions",
+      "start_line": 335,
+      "end_line": 343,
+      "raw_sha256": "af8cbc145403c0489c694edfc5d391e409c6480a69c4eefa151bfe0835cab2c7",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "has_permission",
+      "start_line": 79,
+      "end_line": 224,
+      "raw_sha256": "3a250a20fe297a8228cd7fb3d63c6deb2418d5fd41ec1da50a1b1e51a17af6fd",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_doc_permissions",
+      "start_line": 227,
+      "end_line": 279,
+      "raw_sha256": "c825ae94f6825068b4928b3801cf5638bffc6ec2bacbac9626127ce64608180c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_role_permissions",
+      "start_line": 282,
+      "end_line": 342,
+      "raw_sha256": "350819631e5417085a79986a7a4eeb55c172052e054f3fc8017071724119d50c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_roles",
+      "start_line": 535,
+      "end_line": 569,
+      "raw_sha256": "867fb9a7e2650f10edff1e6f66218cbb73880389f61bdd09beaa7433d11cf9fb",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "has_controller_permissions",
+      "start_line": 481,
+      "end_line": 498,
+      "raw_sha256": "80f0568623b280c17cb66870bf7370df74039e1b912a27416d5f523bfd6714b0",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe____init__.py",
+      "file_raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "function": "has_permission",
+      "start_line": 600,
+      "end_line": 646,
+      "raw_sha256": "7e66e753754009093d399907ce40fee5195545f8b44af6cdaa082114f23b79c0",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__model__document.py",
+      "file_raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "function": "get_lazy_doc",
+      "start_line": 165,
+      "end_line": 175,
+      "raw_sha256": "a388eaa5bb5d62afea0f282d82c41c77b09fe588b174c37a42a276800a2ca4c8",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__model__document.py",
+      "file_raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "function": "get_doc_permission_check",
+      "start_line": 178,
+      "end_line": 191,
+      "raw_sha256": "8457f821962c80963725448f93fbc911f00812db845a93a66850bc8458b04c11",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    }
+  ],
+  "import_binding": {
+    "file": "apps__frappe__frappe____init__.py",
+    "start_line": 1590,
+    "end_line": 1604,
+    "raw_sha256": "ec78fc4445660526395746d6aed2c50b4317d7b5509824b2b58449b7a16f5bc3",
+    "symbol": "frappe.get_lazy_doc imported from frappe.model.document"
+  },
+  "raw_slice_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/native-history-proof.py",
+    "integrity_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+  },
+  "replay_python": "3.14.3",
+  "source_hashes_before_after_same": true,
+  "client_RPC_source": "WHITELISTED_NATIVE_get_doc_permissions_AND_has_permission;CURRENT_SESSION_USER_DEFAULT;EXACT_Item_docname;NO_USER_OR_IGNORE_PERMISSIONS_PARAM",
+  "get_doc_permissions_semantics": "ROLE_OWNER_USER_PERMISSION_CONTROLLER_HOOK_EVALUATION;GET_LAZY_DOC;NO_ROLE_CACHE_EXPORT_OR_QUERY_CONDITION_GLOBAL_VISIBILITY_PROOF",
+  "has_permission_semantics": "ptype read;DEFAULT_CURRENT_SESSION;SHARE_FALLBACK_AND_CONTROLLER_PTYPES_CAN_DIFFER_FROM_DICT;MISMATCH_NOT_AUTOMATIC_PLATFORM_BUG",
+  "select_semantics": "has_permission(select) MAY_FALLBACK_TO_READ;DICT_select0_IS_NOT_A_SELECT_ACCESS_DENIAL;select_RPC_NOT_CALLED",
+  "get_lazy_doc": "DEFAULT_for_updateNone;CHECK_PERMISSION_DEFAULTNONE;RPC_CALL_PRECEDED_BY_VERIFIED_SCOPED_ITEM_READ;NOT_ARBITRARY_RESOURCE_ALLOWANCE",
+  "broad_docinfo_getdoc": "NOT_CALLED;AVOID_TIMELINE_COMMUNICATION_CONTENT_AND_VIEW_SEEN_METADATA_WRITES",
+  "prior_runtime_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0402/R1/runtime-observation.json",
+    "integrity_sha256": "e85dc095beca9fcfc436166b666318630cc5b3c08d166f08fa28f14a14b23175"
+  },
+  "vendor_source_in_first_party": false,
+  "role_cache_merged_hook_values_exported": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "6ad824856d2d88a49e4f63ee9b314f44e3daf5675232c011883675eb2cedd540"
+}

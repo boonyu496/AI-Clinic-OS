@@ -518,3 +518,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 
 - [ACI0402 R1](ACI-0402.md)：实际现有代理runtime/17源核证完成，AWAITING_VALIDATION；Git缺失、版本提交仅声明，原blocked保持。
+
+
+- ACI0402：AP040201接受VR040201/bf171196全32。
+- [ACI0403](ACI-0403.md)：原Inventory实际read谓词14GET200/3匹配，AWAITING_VALIDATION，非完整cache/history许可。

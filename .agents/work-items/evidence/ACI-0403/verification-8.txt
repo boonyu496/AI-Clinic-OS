@@ -1,0 +1,90 @@
+TAP version 13
+# Subtest: happy original identity reads only14 and never exports clearance or sensitive fields
+ok 1 - happy original identity reads only14 and never exports clearance or sensitive fields
+  ---
+  duration_ms: 4.0349
+  ...
+# Subtest: input rejection before network
+ok 2 - input rejection before network
+  ---
+  duration_ms: 0.5227
+  ...
+# Subtest: endpoint refuses public host or path credentials and malformed Host before network
+ok 3 - endpoint refuses public host or path credentials and malformed Host before network
+  ---
+  duration_ms: 0.4487
+  ...
+# Subtest: wrong native actor stops before Item and permission calls
+ok 4 - wrong native actor stops before Item and permission calls
+  ---
+  duration_ms: 0.2265
+  ...
+# Subtest: cross tenant scope stops before permission RPC
+ok 5 - cross tenant scope stops before permission RPC
+  ---
+  duration_ms: 0.1955
+  ...
+# Subtest: disabled Item rejected
+ok 6 - disabled Item rejected
+  ---
+  duration_ms: 0.1842
+  ...
+# Subtest: unit drift after RPC invalidates completion
+ok 7 - unit drift after RPC invalidates completion
+  ---
+  duration_ms: 1.0329
+  ...
+# Subtest: identity drift invalidates completion
+ok 8 - identity drift invalidates completion
+  ---
+  duration_ms: 0.3189
+  ...
+# Subtest: HTTP403 is refusal and not no permission or absent data
+ok 9 - HTTP403 is refusal and not no permission or absent data
+  ---
+  duration_ms: 0.2845
+  ...
+# Subtest: transport exception redacted
+ok 10 - transport exception redacted
+  ---
+  duration_ms: 0.3635
+  ...
+# Subtest: parse exception redacted evenHTTP200
+ok 11 - parse exception redacted evenHTTP200
+  ---
+  duration_ms: 0.2238
+  ...
+# Subtest: read disagreement records non-completion rather than permission grant
+ok 12 - read disagreement records non-completion rather than permission grant
+  ---
+  duration_ms: 0.3042
+  ...
+# Subtest: non-bit read flag invalid
+ok 13 - non-bit read flag invalid
+  ---
+  duration_ms: 0.3068
+  ...
+# Subtest: missing select invalid instead of false assumption
+ok 14 - missing select invalid instead of false assumption
+  ---
+  duration_ms: 0.2656
+  ...
+# Subtest: non-boolean has_permission invalid
+ok 15 - non-boolean has_permission invalid
+  ---
+  duration_ms: 0.7989
+  ...
+# Subtest: both native false are a valid denied observation,never write clearance
+ok 16 - both native false are a valid denied observation,never write clearance
+  ---
+  duration_ms: 0.3618
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.72

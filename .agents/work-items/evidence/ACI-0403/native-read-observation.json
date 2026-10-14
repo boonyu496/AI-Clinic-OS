@@ -1,0 +1,71 @@
+{
+  "work_item_id": "ACI-0403",
+  "implementation_principal": "codex@host",
+  "level": "ORIGINAL_INVENTORY_THREE_SCOPED_ITEM_NATIVE_READ_PERMISSION_OBSERVED",
+  "actual_GET_requests": 14,
+  "all_HTTP200": true,
+  "identity_checks": 2,
+  "scoped_Item_reads": 6,
+  "evaluated_doc_permission_RPCs": 3,
+  "has_permission_read_RPCs": 3,
+  "same_original_Inventory_identity_verified": true,
+  "scope_basis_identity_at_recorded_reads_match": true,
+  "read_dictionary_true": 3,
+  "native_has_permission_read_true": 3,
+  "read_predicates_matching": 3,
+  "raw_select_dictionary_false": 3,
+  "raw_select_false_not_access_denial": true,
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0403/source-binding.json",
+    "integrity_sha256": "9679a86a1d85c225014c34e157d5062caeba79cc2c8d094a4331561ebb9200cb",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "collector_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0403/collect-native-read-permission.mjs",
+    "integrity_sha256": "2afd12957fbb28dbe23b5f037238810fe4d78824182db8da2464d4b1e6f7c94b",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "recorded_at_utc": "2026-10-14T14:50:15.908Z",
+  "finished_at_utc": "2026-10-14T14:50:16.194Z",
+  "Administrator_session_or_login_used": false,
+  "history_empty_list_or_script403_reissued": false,
+  "role_cache_or_merged_hook_values_exported": false,
+  "Inventory_complete_visibility_proven": false,
+  "atomic_snapshot": false,
+  "business_stock_permission_mutations_requested": 0,
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0403/native-item-read-permission-private.json",
+      "raw_sha256": "b693845d6822211b0f9960a565e9d842ab1542c64337e93b90d1ae4654f35dfe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0403/permission-rpc-source-private.json",
+      "raw_sha256": "8a5f3b8a93a2e2ef8e6968e8718b49ba640ffd3bd132cb988d611f569e4008ba"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0403/permission-source-after-private.json",
+      "raw_sha256": "a29eba7f2d1bc404bc3ecdd1b77ae81fab49e837a73a2a1d29f87d162c11d114"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0403/apps__frappe__frappe__client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0403/apps__frappe__frappe__permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0403/apps__frappe__frappe____init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0403/apps__frappe__frappe__model__document.py",
+      "raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150"
+    }
+  ],
+  "own_independent_review": "NOT_PERFORMED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "40240d0e2f2dd03f24bf082e6b533c61c0d081cff3d011daf7147656f7bb130b"
+}

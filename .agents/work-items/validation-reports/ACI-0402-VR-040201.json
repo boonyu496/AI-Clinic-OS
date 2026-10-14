@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-040201",
+  "work_item_id": "ACI-0402",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "bf171196d2668f573ac0e6c7b8ad6bd07416e9b1",
+  "commands": [
+    "detached checkout of final source bf171196 parent and review_base 55e3e479 tree 19257ea4; evidence commit b781882a was not the review source",
+    "independent binding of cumulative 32 paths and AP-040101 31 paths at 932f85b4",
+    "private receipt replay of container stability, 17 selected source hashes, and declared app versions",
+    "python -B .agents/work-items/evidence/ACI-0402/runtime-source-reader.test.py",
+    "python -B .agents/work-items/evidence/ACI-0402/R1/runtime-evidence-proof.test.py",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 55e3e479128832b2330bc3a6beba7b2f49bc0407",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the runtime binding document and request ledger"
+  ],
+  "results": [
+    {
+      "command": "Final source bf171196 review_base 55e3e479 tree 19257ea4: cumulative 32 bindings match and contain no business or control code; AP-040101 binds 932f85b4, VR-040101, and 31 paths while the original unverified sentences stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402-VR-040201/conclusion.md",
+        "integrity_sha256": "131278345fc224b222731a621184bfbdc18318257829276dd22f7bcf8de6ef3f"
+      }
+    },
+    {
+      "command": "Saved container metadata is stable across the recorded reads, and 17 selected source hashes match before and after and match the prior 400 and 401 file hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402-VR-040201/conclusion.md",
+        "integrity_sha256": "131278345fc224b222731a621184bfbdc18318257829276dd22f7bcf8de6ef3f"
+      }
+    },
+    {
+      "command": "Static declarations, bench catalog, and the prior 401 native app versions agree on frappe 16.31.0, erpnext 16.32.0, and healthcare 16.5.1; three app directories have no Git metadata",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402-VR-040201/conclusion.md",
+        "integrity_sha256": "131278345fc224b222731a621184bfbdc18318257829276dd22f7bcf8de6ef3f"
+      }
+    },
+    {
+      "command": "The OCI revision and two catalog commits remain declarations; the reported RepoDigest is not independent registry verification, and the snapshot is not atomic",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402-VR-040201/conclusion.md",
+        "integrity_sha256": "131278345fc224b222731a621184bfbdc18318257829276dd22f7bcf8de6ef3f"
+      }
+    },
+    {
+      "command": "Twenty local collector and classifier tests, governance, and 25 requirement contracts pass; Docker and SSH were not reissued",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402-VR-040201/conclusion.md",
+        "integrity_sha256": "131278345fc224b222731a621184bfbdc18318257829276dd22f7bcf8de6ef3f"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0402-VR-040201/conclusion.md",
+        "integrity_sha256": "131278345fc224b222731a621184bfbdc18318257829276dd22f7bcf8de6ef3f"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate bf171196d2668f573ac0e6c7b8ad6bd07416e9b1 parent 55e3e479128832b2330bc3a6beba7b2f49bc0407 review_base 55e3e479128832b2330bc3a6beba7b2f49bc0407 tree 19257ea4e27a0bfc143cec3b1acb3e906277daad",
+    "Evidence commit b781882a6e62240d8b028de13ddf5075898209e8 is not the reviewed source",
+    "Limited prior acceptance AP-040101 of 932f85b41000d5942aa220801ec499cceba69fc9 and VR-040101",
+    "Saved Docker and selected-source receipts only; no new ERP call, PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0402 was not granted and was not signed by this review",
+    "The saved Docker and version receipts were re-read and were not reissued; the private collector scripts were not executed again",
+    "The retained direct SSH record remains a connection-closed failure and was not retried",
+    "Three app directories have no Git metadata; the OCI revision and two catalog commits are declarations, and the frappe catalog commit is absent",
+    "Seventeen selected file hashes are not a complete source tree, writable layer, build, cache, or registry proof",
+    "A Docker-reported RepoDigest equal to the local image id is not independent registry verification, and the separate reads are not an atomic snapshot",
+    "Runtime roles, merged hook cache, parent-document company scope, full history, all reservations, batch cost, audited inventory transactions, rollback, specific write authorization, clinical acceptance, and Release remain unsatisfied",
+    "Real ERP writes, PG, FHIR, clinical E2E, remote CI, build, merge, and deployment were not run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0402-VR-040201/conclusion.md",
+      "integrity_sha256": "131278345fc224b222731a621184bfbdc18318257829276dd22f7bcf8de6ef3f"
+    }
+  ],
+  "integrity_sha256": "c0f1b1c2b67225b65183d473fbda4734f9699f6778b8e398781cb90378f0e76a"
+}
