@@ -22412,3 +22412,10 @@ AP039501按本轮owner指令接受Cursor VR039501原8df8383e3c4f4eed90c108fe2ddd
 UI沿395组件/token/中文依据/显式勾选/折叠详情，新增顶部恢复与只读核查；存储失败明确本次未发送。实际首次加载发现同权重focus被共享Button覆盖，仅局部form/div/details selector加固；原失败图保留。99/0/0合同+type/6TS lint/7源format；初3typeimport lint仅修新增测试import不删测。最终正常/恢复12组合与全部列出的异常/加载/真实reload/键盘图同7源sha实看无已见遮挡，nonce长字串/SpaceTabEnter/solidfocus与narrow391无水平溢出。不是fullstatecrossproduct/真实身份/ERP/PG/FHIR/全站E2E/生产或独立验收。
 
 Medplum临床ERP经营Knowledge知识归属、servertenantclinic权限/审计/医生确认/stock路径保持原byte；0API/schema/迁移依赖/server/CI/Provider变化，不fullverify/build/remoteCI/push/merge/deploy或真实患者/ERP/stock写入。下一Cursor按396candidate/review-request完整source核，VR039601后owner；之后沿原实际单位/3循环库存基准与31产品profile/材料路径推进，不重复小切片签收代替W12、W04/45旧记录和Release。GO_LIVE_WITHHELD；clinic-visual-ui-designer、karpathy-guidelines。
+
+
+## codex@host | 2026-10-14T09:34:22.391875+08:00 | ACI-0396 R1 IMPLEMENTED / TESTED / AWAITING_VALIDATION
+
+仅返修RC-039601-01：未发请求且重读无标记的预写失败无nonce/审计未知文案，允许同页下一次人工操作重新持久化回读；已发送未知/损坏/部分落标记/删除失败继续阻断。变更隔离6前端文件，累计7源raw含未改CSS；原FAIL/272ea候选/29旧图/AP395与server/W01字节保留。106前端合同、type/lint/format；18最终合成IAB图含三字号窄屏、0→1重试、停用、键盘、unknown/pending真实reload。初新增测试FAIL保留，后走既有重读/勾选步骤通过。证据/新复核入口 `.agents/work-items/evidence/ACI-0396/R1/review-request.md` / candidate.json。
+
+Medplum/ERP/Knowledge归属、server权限/审计/确认不变，0API/schema/migration/dependency变更和0真实写；未跑真实ERP/PG/FHIR、fullE2E、构建/CI/推送/合并/部署。本项不得自验收，下一其他AI按完整R1source/raw复核新VR，之后owner。真实单位/3循环/31profile/材料/W04/45历史/Release仍门禁。建议 clinic-visual-ui-designer、karpathy-guidelines。GO_LIVE_WITHHELD。

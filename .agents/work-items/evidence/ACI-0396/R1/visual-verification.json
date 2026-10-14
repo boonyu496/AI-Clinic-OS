@@ -1,0 +1,107 @@
+{
+  "work_item_id": "ACI-0396",
+  "repair": "RC-039601-01",
+  "principal": "codex@host",
+  "level": "SYNTHETIC_COMPONENT_BROWSER_OBSERVATION",
+  "browser": "Codex IAB / cua_repl",
+  "url": "http://127.0.0.1:18696/",
+  "source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+    "apps/doctor-web/src/api/clinic-api.ts": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f"
+  },
+  "final_screenshots": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/corrupt-marker-still-blocked.jpg",
+      "integrity_sha256": "331eb0e82beaddd101a3ac3f9fef30a95287d6df269fde7dbfde7702141db260"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/deactivate-prewrite-zero.jpg",
+      "integrity_sha256": "933141f7a92e7739872ce0252bd07472184b8123a5f315a903b800486bb2511e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/deactivate-retry-success.jpg",
+      "integrity_sha256": "046173ecf640b1a6cf3c6e67c3aad6b3224bfc02e07fa6bb8ebb33998ff57414"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/inflight-after-reload.jpg",
+      "integrity_sha256": "e66fd3385d5531da1f70f0806c0bfbbbff4fb0ee948e8782e0bb355dfb20b761"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/inflight-before-reload.jpg",
+      "integrity_sha256": "66f17339889511c8536f7570409c64fa9dd40c6f3f8288c1ac3f7c5c9351158b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/prewrite-desktop-extra-large.jpg",
+      "integrity_sha256": "6a7720dc0b36eccfca74d1c9320a532bc31d69c90d60fecb6f5d8ef0ce73b924"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/prewrite-desktop-large.jpg",
+      "integrity_sha256": "b0e28da04d1bd12be1c12686ba44351947da268af98600308f8aef83093481f2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/prewrite-desktop-standard.jpg",
+      "integrity_sha256": "cd2aca585dff6fa38a8df55203d86d0349cc27ec993142d1466de08890ce686e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/prewrite-narrow-extra-large.jpg",
+      "integrity_sha256": "f185c24f6fdfcb8c9a462a1d430ec035e27b8ba9b074d475eac91368606c092e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/prewrite-narrow-large.jpg",
+      "integrity_sha256": "4fe158f867901d1798721cb5ea3a7a5f0c18a8611b4a9436aff22564e5156c55"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/prewrite-narrow-standard.jpg",
+      "integrity_sha256": "12218b04c465d1b2ccb1ff1a2b7061934363c0180c09c586e826f0cb3ec48e7e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/prewrite-second-attempt-zero.jpg",
+      "integrity_sha256": "12218b04c465d1b2ccb1ff1a2b7061934363c0180c09c586e826f0cb3ec48e7e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/retry-keyboard-focus.jpg",
+      "integrity_sha256": "1544e4fa3ee00401e0cc706946d85be2ec7a7ae6e49db2313d55ce68778c45cf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/retry-success-desktop.jpg",
+      "integrity_sha256": "bbfce5cf05a185098d8c0f4e9090040601e79a0208ec9ccd6e33a53148a26ea8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/retry-success-narrow.jpg",
+      "integrity_sha256": "7f03df2c96f2311a147339de90f6743e1f9ba6748eb280fe8b99740050e7d74d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/unknown-after-reload-narrow.jpg",
+      "integrity_sha256": "5607345789f4c90d97e0df6995cdb7666c3cd723e47c5c5306d4900f15b8993a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/unknown-after-reload-read-only.jpg",
+      "integrity_sha256": "75f372f3149dccd7bf2a9bf18b1455a7fd5d271958d686d2abe5777d5b8d4384"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/unknown-before-reload.jpg",
+      "integrity_sha256": "4f2fbba9903b1faa3e96b3c1d858ac4b1e7591f4f2b4618289539f9656b0acaa"
+    }
+  ],
+  "observations_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/browser-observations.json",
+    "integrity_sha256": "e6337f661203981df310fc5bc0d57562fd615950b001caf596436eb0f1374388"
+  },
+  "all_final_screenshots_opened_and_visually_inspected": true,
+  "all_final_capture_times_after_final_business_source_change": true,
+  "matrix": "Prewrite failure desktop/narrow x standard/large/extra-large (6), second failed attempt zero, keyboard focus solid, same-page retry success desktop/narrow, deactivate failure and recovered single POST, corrupt block, unknown before/actual reload/read-only and narrow, in-flight before/actual reload. 18 final screenshots. Requested1280x900/390x844; actual1281/391 rounding; no horizontal overflow.",
+  "limits": [
+    "Synthetic component/mock network only, not full clinic E2E or real ERP/PG/FHIR",
+    "Original29 images bind failed272ea source, retained as historical only; not reused as R1 final evidence",
+    "No screen-reader/200percent zoom/cross-tab/server durable operation recovery"
+  ],
+  "fixture_is_not_product": true,
+  "fixture_recovery_restores_only_synthetic_Storage_setItem_no_marker_deletion": true,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "26d4397f119326e220611075b86deb76693355a908339de99fe47420c07b2ebb"
+}

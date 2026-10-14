@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-039601",
+  "work_item_id": "ACI-0396",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "272ea6678411fa7c66e0f5efa1fbef4fd1fbf439",
+  "commands": [
+    "detached checkout of final source 272ea667 parent and review_base 6b4247ef tree 27375130; evidence successor 769994c was not the review source",
+    "independent binding of cumulative 83 paths, AP-039501, styles.css, and the 395 tag",
+    "corepack pnpm install --frozen-lockfile --offline",
+    "corepack pnpm --filter @ai-clinic/doctor-web test of the four frontend contract files",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck",
+    "eslint --max-warnings 0 on the six TypeScript sources",
+    "prettier --check on the seven frontend sources",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 6b4247ef137557bbe4312fa860eed8c37ca103a9",
+    "node --test .agents/scripts/request-fulfillment.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "Final source 272ea667 review_base 6b4247ef tree 27375130: cumulative 83 bindings match; AP-039501 binds 8df8383e, VR-039501, and 83 paths while retaining the original FAIL",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+        "integrity_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+      }
+    },
+    {
+      "command": "Both typed writes persist and read back a version/phase/nonce marker before PUT or POST; missing, parallel, corrupt, unreadable, unknown, and pending reload refuse dispatch",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+        "integrity_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+      }
+    },
+    {
+      "command": "Same-nonce ACTIVE or INACTIVE receipts and existing definite unwritten confirm codes clear the marker; deactivation failures, malformed receipts, transport, parse, removal failure, and nonce replacement stay blocked",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+        "integrity_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+      }
+    },
+    {
+      "command": "Read-only lists, empty lists, and a matching current mapping do not unlock; there is no force confirm or automatic replay",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+        "integrity_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+      }
+    },
+    {
+      "command": "A pre-dispatch storage failure sends nothing but the recovery copy still presents an unaudited original operation, claims refresh will not unlock, and can show an unsent nonce",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+        "integrity_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+      }
+    },
+    {
+      "command": "Frozen install, 99 mock tests, typecheck, ESLint, Prettier, governance, and 25 requirement contracts pass; final screenshots were inspected and the initial focus failure remains separate",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+        "integrity_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+        "integrity_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 272ea6678411fa7c66e0f5efa1fbef4fd1fbf439 parent 6b4247ef137557bbe4312fa860eed8c37ca103a9 review_base 6b4247ef137557bbe4312fa860eed8c37ca103a9 tree 273751300d04e376b33c356a42831cdfeba6db6e",
+    "Evidence successor 769994c12a6783e87a7b9ed020e7b29559a01714 is not the reviewed source",
+    "Limited prior acceptance AP-039501 of 8df8383e3c4f4eed90c108fe2ddd2815e147f1d2 and VR-039501",
+    "Vitest mock fetch and synthetic component screenshots only; no real ERP, PostgreSQL, FHIR, or clinic browser session"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0396 was not granted and was not signed by this review",
+    "The displayed factor is the returned decimal string and does not establish a physical package ratio or the three recurring inventory bases",
+    "Thirty-one product clinical profiles, instructions, use basis, physician admission, and W04 remain unverified",
+    "Screen reader, 200 percent zoom, and a new fixture browser session were not run",
+    "Cross-tab, closed-tab, cleared-storage, other-device, and durable server operation-receipt recovery were not implemented and are not accepted",
+    "Real ERP, PG, FHIR, provider calls, E2E, remote CI, build, merge, and deployment were not run",
+    "The 45 non-accepted historical records and actual Release were not re-reviewed"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396-VR-039601/conclusion.md",
+      "integrity_sha256": "368b10949ad71480b2f1b8c6ab82d202db56f7effe7c3766b2f1807608207a0a"
+    }
+  ],
+  "integrity_sha256": "8633ff45fd1cce5bcc262486697a0dfb882f32f9c0c33b2e18001bb66a452de2"
+}

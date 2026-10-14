@@ -2,7 +2,11 @@
 // No scope, drug, patient, payload, or credential is persisted.
 const storageKey = "clinic.drug-erp-mapping-write-gate.v1";
 type Phase = "idle" | "in-flight" | "unknown" | "storage-unavailable";
-type Snapshot = { phase: Phase; nonce?: string };
+type Snapshot = {
+  phase: Phase;
+  nonce?: string;
+  retryableBeforeDispatch?: true;
+};
 let snapshot: Snapshot = hydrate();
 const listeners = new Set<() => void>();
 
@@ -45,7 +49,8 @@ export function subscribeDrugErpMappingWriteGate(listener: () => void) {
 }
 
 export function beginDrugErpMappingWrite(): string | undefined {
-  if (snapshot.phase !== "idle") return undefined;
+  if (snapshot.phase !== "idle" && !snapshot.retryableBeforeDispatch)
+    return undefined;
   const prior = hydrate();
   if (prior.phase !== "idle") {
     update(prior);
@@ -58,11 +63,24 @@ export function beginDrugErpMappingWrite(): string | undefined {
     if (window.sessionStorage.getItem(storageKey) !== raw)
       throw new Error("MARKER_NOT_PERSISTED");
   } catch {
-    update({ phase: "storage-unavailable", nonce });
+    // Nothing was dispatched. Retry only when a fresh read proves no marker
+    // landed; never clear a partially written, corrupt, or unreadable marker.
+    const stored = hydrate();
+    update(
+      stored.phase === "idle"
+        ? { phase: "storage-unavailable", retryableBeforeDispatch: true }
+        : stored,
+    );
     return undefined;
   }
   update({ phase: "in-flight", nonce });
   return nonce;
+}
+
+export function drugErpMappingWriteBlockedMessage(): string {
+  return snapshot.retryableBeforeDispatch
+    ? "本次未发送对应请求。恢复记录未能保存；请检查浏览器存储后重试。"
+    : "本次未发送对应请求。原操作待核实或恢复记录无法可靠保存；请先只读核对，不要重复提交。";
 }
 
 export function markDrugErpMappingWriteUnknown(nonce: string) {

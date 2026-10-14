@@ -1,0 +1,365 @@
+
+ RUN  v4.1.10 C:/Temp/c396r1/apps/doctor-web
+
+ ❯ src/AppDrugErpMappingPanel.test.tsx (18 tests | 2 failed) 8215ms
+     × does not show an uncertain save when storage blocked this request before sending 965ms
+     × shows an unsent deactivation without an audit nonce and rechecks storage on the next human action 182ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 104 passed (106)
+   Start at  09:26:52
+   Duration  32.11s (transform 725ms, setup 11.45s, import 866ms, tests 8.69s, environment 37.00s)
+
+C:\Temp\c396r1\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run "src/AppDrugErpMappingPanel.test.tsx" "src/api/clinic-api.unit-basis.test.ts" "src/api/clinic-api.test.ts" "src/api/drug-erp-mapping-write-gate.test.ts"`
+Exit status 1
+$ vitest run "src/AppDrugErpMappingPanel.test.tsx" "src/api/clinic-api.unit-basis.test.ts" "src/api/clinic-api.test.ts" "src/api/drug-erp-mapping-write-gate.test.ts"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > does not show an uncertain save when storage blocked this request before sending
+Error: expect(element).toBeEnabled()
+
+Received element is not enabled:
+  <button
+  class="clinic-button clinic-button--primary"
+  disabled=""
+  type="submit"
+/>
+ ❯ src/AppDrugErpMappingPanel.test.tsx:142:58
+    140|     ])
+    141|       expect(screen.queryByText(new RegExp(text))).not.toBeInTheDocume…
+    142|     expect(screen.getByRole("button", { name: "确认映射" })).toBeEnabled();
+       |                                                          ^
+    143|     fireEvent.click(screen.getByRole("button", { name: "确认映射" }));
+    144|     await waitFor(() => expect(storage).toHaveBeenCalledTimes(2));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > shows an unsent deactivation without an audit nonce and rechecks storage on the next human action
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "停用"
+
+Here are the accessible roles:
+
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"clinic-card__header"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "药品与库存商品对应":
+  [36m<h2[39m
+    [33mclass[39m=[32m"clinic-card__title"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  alert:
+
+  Name "":
+  [36m<div[39m
+    [33mclass[39m=[32m"drug-mapping-error drug-mapping-recovery"[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<div[39m
+    [33mclass[39m=[32m"drug-mapping-error"[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"drug-mapping-help"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "只读核对已确认列表":
+  [36m<button[39m
+    [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "读取单位依据":
+  [36m<button[39m
+    [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "重新读取已确认列表":
+  [36m<button[39m
+    [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "确认映射":
+  [36m<button[39m
+    [33mclass[39m=[32m"clinic-button clinic-button--primary"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"drug-mapping-existing"[39m
+    [33mopen[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"clinic-admin-staff-list"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<li[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "检索本诊所临床药品":
+  [36m<input[39m
+    [33mplaceholder[39m=[32m"输入药品名称或规格"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "库存商品编码（由目录带入）":
+  [36m<input[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "药品规格（请核对）":
+  [36m<input[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "单位依据":
+  [36m<section[39m
+    [33maria-busy[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"单位依据"[39m
+    [33maria-live[39m=[32m"polite"[39m
+    [33mclass[39m=[32m"drug-mapping-basis"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "我确认这是人工核对后的唯一映射，不是按药名、拼音或相似字符串自动匹配。":
+  [36m<input[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"clinic-card"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"clinic-card__header"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mclass[39m=[32m"clinic-card__title"[39m
+        [36m>[39m
+          [0m药品与库存商品对应[0m
+        [36m</h2>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"drug-mapping-error drug-mapping-recovery"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<strong>[39m
+          [0m恢复记录无法可靠读取或保存，暂不能修改对应[0m
+        [36m</strong>[39m
+        [36m<p>[39m
+          [0m恢复记录未能保存，本次未发送。请检查浏览器存储后再次确认或停用；再次操作会重新保存并回读恢复记录。[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m只读核对已确认列表[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<p>[39m
+        [0m选择本诊所药品，读取库存单位依据，再人工核对确认。读取依据不会保存对应或改变库存。[0m
+      [36m</p>[39m
+      [36m<details[39m
+        [33mclass[39m=[32m"drug-mapping-existing"[39m
+        [33mopen[39m=[32m""[39m
+      [36m>[39m
+        [36m<summary>[39m
+          [0m已确认对应（等待刷新）[0m
+        [36m</summary>[39m
+        [36m<ul[39m
+          [33mclass[39m=[32m"clinic-admin-staff-list"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mrole[39m=[32m"status"[39m
+          [36m>[39m
+            [0m列表可能已变化，请重新读取当前列表。[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+      [36m</details>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"clinic-admin-scribe-form drug-mapping-form"[39m
+      [36m>[39m
+        [36m<label>[39m
+          [0m检索本诊所临床药品[0m
+          [36m<input[39m
+            [33mplaceholder[39m=[32m"输入药品名称或规格"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"drug-mapping-selection"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0m尚未选择药品[0m
+          [36m</strong>[39m
+          [36m<span>[39m
+            [0m请从检索结果中明确选择。[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"drug-mapping-fields"[39m
+        [36m>[39m
+          [36m<label>[39m
+            [0m库存商品编码（由目录带入）[0m
+            [36m<input[39m
+              [33mrequired[39m=[32m""[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [0m药品规格（请核对）[0m
+            [36m<input[39m
+              [33mrequired[39m=[32m""[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"drug-mapping-help"[39m
+        [36m>[39m
+          [0m已有库存编码由目录带入；缺少编码时由工程准备。库存单位、发药单位和版本由服务端读取，不能手填。[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m读取单位依据[0m
+        [36m</button>[39m
+        [36m<section[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"单位依据"[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"drug-mapping-basis"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0m先选择药品并读取依据，才可人工确认对应。[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"drug-mapping-confirmation"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"checkbox"[39m
+          [36m/>[39m
+          [0m我确认这是人工核对后的唯一映射，不是按药名、拼音或相似字符串自动匹配。[0m
+        [36m</label>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"drug-mapping-error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0m请核对当前状态[0m
+          [36m</strong>[39m
+          [36m<p>[39m
+            [0m本次未发送对应请求。恢复记录未能保存；请检查浏览器存储后重试。[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m重新读取已确认列表[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"clinic-button clinic-button--primary"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0m确认映射[0m
+        [36m</button>[39m
+      [36m</form>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError D:/chengxu/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/chengxu/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/chengxu/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/chengxu/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/AppDrugErpMappingPanel.test.tsx:184:19
+    182|       fetchMock.mock.calls.filter(([, i]) => i?.method === "POST"),
+    183|     ).toHaveLength(0);
+    184|     expect(screen.getByRole("button", { name: "停用" })).toBeEnabled();
+       |                   ^
+    185|     storage.mockRestore();
+    186|     fireEvent.click(screen.getByRole("button", { name: "停用" }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

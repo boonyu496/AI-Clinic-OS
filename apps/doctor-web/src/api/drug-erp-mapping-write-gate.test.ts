@@ -75,6 +75,74 @@ describe("same-tab mapping write latch", () => {
     expect(gate.getDrugErpMappingWriteGate().phase).toBe("unknown");
     expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
   });
+  it("rechecks and persists on each no-marker failure, then permits one fresh write when storage recovers", () => {
+    const storage = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("WRITE_DENIED");
+      });
+    for (let i = 0; i < 2; i++) {
+      expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
+      expect(sessionStorage.getItem(key)).toBeNull();
+      expect(gate.getDrugErpMappingWriteGate()).toEqual({
+        phase: "storage-unavailable",
+        retryableBeforeDispatch: true,
+      });
+    }
+    expect(storage).toHaveBeenCalledTimes(2);
+    storage.mockRestore();
+    expect(gate.beginDrugErpMappingWrite()).toBeTruthy();
+    expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
+  });
+  it("does not overwrite a corrupt marker inserted before a pre-dispatch retry", () => {
+    const storage = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {});
+    expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
+    storage.mockRestore();
+    sessionStorage.setItem(key, "{broken");
+    expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
+    expect(gate.getDrugErpMappingWriteGate()).toEqual({
+      phase: "storage-unavailable",
+    });
+    expect(sessionStorage.getItem(key)).toBe("{broken");
+  });
+  it("does not allow retry if a marker landed before setItem threw", () => {
+    const original = Storage.prototype.setItem;
+    const storage = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(function (this: Storage, k, value) {
+        original.call(this, k, value);
+        throw new Error("AFTER_WRITE");
+      });
+    expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
+    storage.mockRestore();
+    const raw = sessionStorage.getItem(key);
+    expect(raw).not.toBeNull();
+    expect(
+      gate.getDrugErpMappingWriteGate().retryableBeforeDispatch,
+    ).toBeUndefined();
+    expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
+    expect(sessionStorage.getItem(key)).toBe(raw);
+  });
+  it("does not treat an unreadable post-write check as proof that no marker landed", () => {
+    const original = Storage.prototype.getItem;
+    let reads = 0;
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(function (
+      this: Storage,
+      k,
+    ) {
+      if (++reads > 1) throw new Error("READ_DENIED");
+      return original.call(this, k);
+    });
+    expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
+    expect(gate.getDrugErpMappingWriteGate()).toEqual({
+      phase: "storage-unavailable",
+    });
+    vi.restoreAllMocks();
+    expect(sessionStorage.getItem(key)).not.toBeNull();
+    expect(gate.beginDrugErpMappingWrite()).toBeUndefined();
+  });
   it("releases only the same nonce after a verified known outcome", () => {
     const id = gate.beginDrugErpMappingWrite()!;
     gate.finishKnownDrugErpMappingWrite("OTHER");

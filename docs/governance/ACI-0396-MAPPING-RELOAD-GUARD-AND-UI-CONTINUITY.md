@@ -1,6 +1,6 @@
 # ACI-0396 映射写入跨刷新保护与 UI 连续性
 
-状态：DRAFT / IMPLEMENTED / TESTED，等待其他 AI 独立复核和所有者接受。ACI-0395 已按 AP-039501/VR-039501 接受原 8df8383e 完整83路径，只涵盖单位依据前端与当前挂载恢复。其报告明确未实现跨刷新保护，本工单为 W12 对应的新软件后继；原候选/VR/AP/冻结原件不改。
+状态：原候选 VR-039601 FAIL / REQUEST_CHANGES；R1 IMPLEMENTED / TESTED / AWAITING_VALIDATION。下述原实施记录保留为历史，原99项和29张图不证明R1通过。ACI-0395 已按 AP-039501/VR-039501 接受原 8df8383e 完整83路径，只涵盖单位依据前端与当前挂载恢复。其报告明确未实现跨刷新保护，本工单为 W12 对应的新软件后继；原候选/VR/AP/冻结原件不改。
 
 既有确认或停用请求若保存结果不明，395只在当前组件阻断，刷新可丢失状态。396在 typed API 的两个写入口发送前保存并回读同标签页最小标记；已锁、损坏、不可读或不可可靠写入均拒绝本次发送。读列表和读单位仍是原接口，不能把空列表或匹配的当前映射当成原操作终态。恢复提示只提供只读核对和折叠核查编号，没有“强制解锁”或重新发原请求按钮。
 
@@ -19,3 +19,11 @@ sessionStorage仅保存version、phase和随机UUID nonce，不存药品正文/�
 复现：把fixture-*复制到专用临时目录并移除前缀，按本机位置调整server/main绝对路径，用已有依赖运行server.mjs，只监听127.0.0.1:18596。菜单“重置合成场景”只重置外部QA标记，产品里没有此动作；正常tab.reload会保留标记。fixture.fetch只返回合成响应，不连诊所API、真实ERP、患者或Provider，也不加载生产env。
 
 Medplum/FHIR临床、ERPNext经营、Knowledge知识归属不变；服务端tenant/clinic授权、审计、医师确认和库存过账未变。0 API/schema/迁移/依赖/Provider/服务端/CI变更，W01 global styles字节保全。3循环库存、31正式产品/profile/mapping、说明书/用途/医师纳入/W04/45旧记录与actualRelease依赖保留；已签收函数发布纳入仍由受控完整候选另验。GO_LIVE_WITHHELD。
+
+## R1：RC-039601-01 返修
+
+2026-10-14T09:34:22.391875+08:00，codex@host。复核确认原存储预写失败的提示和当前页恢复不正确。仅当请求前失败后重新读取证明sessionStorage没有标记，才设置内存retryableBeforeDispatch，不留未发送nonce；UI/API明确本次未发送。再次人工确认或停用重新hydrate并persist/readback，每次失败0发送；恢复后单次发送。原列表刷新、依据作废与人工勾选规则保留。部分落地、损坏、不可读、已发送未知、在途与删除失败均保持阻断，不清旧标记，不把GET当原终态。
+
+原99加7共106测试、type/lint/format通过；18张同一7源raw的合成组件截图已实看，覆盖预写桌面/窄屏三字号、同页两次0发送→恢复后1PUT、停用0→1POST、键盘、损坏、未知和在途真实reload。UI沿原Card/token/CSS，未改全局或另造视觉系统。新测试初次误认为失败后无需重读依据，初FAIL原件保留，测试修正为既有人工重读动线。
+
+证据与新的复核入口见 `.agents/work-items/evidence/ACI-0396/R1/review-request.md` / candidate.json。原VR、candidate和失败图不覆盖。仅 IMPLEMENTED / TESTED；不自验收，无真实ERP/PG/FHIR/fullE2E/构建/发布，GO_LIVE_WITHHELD。

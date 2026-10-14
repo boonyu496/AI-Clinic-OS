@@ -57,7 +57,9 @@ export function DrugErpMappingPanel() {
     getDrugErpMappingWriteGate,
     getDrugErpMappingWriteGate,
   );
-  const writesBlocked = outcomeUnknown || writeGate.phase !== "idle";
+  const writesBlocked =
+    outcomeUnknown ||
+    (writeGate.phase !== "idle" && !writeGate.retryableBeforeDispatch);
   const basisSequence = useRef(0);
   const listSequence = useRef(0);
   const searchSequence = useRef(0);
@@ -159,9 +161,11 @@ export function DrugErpMappingPanel() {
                 : "上次对应操作结果待核实"}
           </strong>
           <p>
-            {writeGate.phase === "in-flight"
-              ? "请等待确切回执。刷新页面后仍会保持保护状态。"
-              : "页面刷新不会解锁。当前列表只供核对；没有找到记录，也不能视为原操作失败。请交工程人员按原审计核查后再处理。"}
+            {writeGate.retryableBeforeDispatch
+              ? "恢复记录未能保存，本次未发送。请检查浏览器存储后重新读取列表；确认映射前重新读取单位依据并人工核对。下次操作会重新保存并回读恢复记录。"
+              : writeGate.phase === "in-flight"
+                ? "请等待确切回执。刷新页面后仍会保持保护状态。"
+                : "页面刷新不会解锁。当前列表只供核对；没有找到记录，也不能视为原操作失败。请交工程人员按原审计核查后再处理。"}
           </p>
           <Button
             type="button"

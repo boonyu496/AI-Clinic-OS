@@ -114,9 +114,11 @@ describe("unit basis and recovery", () => {
   it("does not show an uncertain save when storage blocked this request before sending", async () => {
     const fetchMock = setup();
     await readyBasis();
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("FULL");
-    });
+    const storage = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("FULL");
+      });
     confirm();
     await screen.findByText("恢复记录无法可靠读取或保存，暂不能修改对应");
     await screen.findByText(/本次未发送对应请求/);
@@ -126,6 +128,72 @@ describe("unit basis and recovery", () => {
     expect(
       fetchMock.mock.calls.filter(([, i]) => i?.method === "PUT"),
     ).toHaveLength(0);
+    expect(
+      sessionStorage.getItem("clinic.drug-erp-mapping-write-gate.v1"),
+    ).toBeNull();
+    for (const text of [
+      "原操作待核实",
+      "页面刷新不会解锁",
+      "按原审计核查",
+      "追查原请求",
+      "查看核查编号",
+    ])
+      expect(screen.queryByText(new RegExp(text))).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "确认映射" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "读取单位依据" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "读取单位依据" }));
+    await screen.findByText("依据已读取 · 待人工确认");
+    confirm();
+    await waitFor(() => expect(storage).toHaveBeenCalledTimes(2));
+    expect(
+      fetchMock.mock.calls.filter(([, i]) => i?.method === "PUT"),
+    ).toHaveLength(0);
+    storage.mockRestore();
+    fireEvent.click(screen.getByRole("button", { name: "读取单位依据" }));
+    await screen.findByText("依据已读取 · 待人工确认");
+    confirm();
+    await screen.findByText(/合成药品甲的对应已保存/);
+    expect(
+      fetchMock.mock.calls.filter(([, i]) => i?.method === "PUT"),
+    ).toHaveLength(1);
+    expect(
+      screen.queryByText("恢复记录无法可靠读取或保存，暂不能修改对应"),
+    ).not.toBeInTheDocument();
+  });
+  it("shows an unsent deactivation without an audit nonce and rechecks storage on the next human action", async () => {
+    const fetchMock = setup({
+      list: () => Promise.resolve(response({ data: { mappings: [mapping] } })),
+    });
+    fireEvent.click(await screen.findByText("已确认对应（1项）"));
+    const storage = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("FULL");
+      });
+    fireEvent.click(screen.getByRole("button", { name: "停用" }));
+    await screen.findByText(/本次未发送对应请求/);
+    for (const text of [
+      "原操作待核实",
+      "页面刷新不会解锁",
+      "按原审计核查",
+      "追查原请求",
+      "查看核查编号",
+    ])
+      expect(screen.queryByText(new RegExp(text))).not.toBeInTheDocument();
+    expect(
+      sessionStorage.getItem("clinic.drug-erp-mapping-write-gate.v1"),
+    ).toBeNull();
+    expect(
+      fetchMock.mock.calls.filter(([, i]) => i?.method === "POST"),
+    ).toHaveLength(0);
+    storage.mockRestore();
+    fireEvent.click(screen.getByRole("button", { name: "只读核对已确认列表" }));
+    await screen.findByRole("button", { name: "停用" });
+    fireEvent.click(screen.getByRole("button", { name: "停用" }));
+    await screen.findByText(/停用已保存。发药时/);
+    expect(
+      fetchMock.mock.calls.filter(([, i]) => i?.method === "POST"),
+    ).toHaveLength(1);
   });
   it("keeps uncertainty across unmount/reload and does not unlock on an exact current list", async () => {
     let written = false;

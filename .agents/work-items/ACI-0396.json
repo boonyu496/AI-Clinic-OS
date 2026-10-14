@@ -11,7 +11,7 @@
     "clinic_id": "GLOBAL"
   },
   "owner_agent": "clinical-domain-data",
-  "objective": "W12现有映射确认/停用写入在请求前持久化同标签页最小非敏感标记；不明结果、响应解析失败或在途刷新均继续阻断，确切已知终态才解除原标记。storage不可读写时请求前拒绝，不自动清损坏标记；只读当前列表不当原操作终态、不解锁。沿已接受395界面/token连续显示恢复提示，最终源码所有适用状态/三字号/窄屏/keyboard实看。",
+  "objective": "W12现有映射确认/停用写入在请求前持久化同标签页最小非敏感标记；不明结果、响应解析失败或在途刷新均继续阻断，确切已知终态才解除原标记。storage不可读写时请求前拒绝，不自动清损坏标记；只读当前列表不当原操作终态、不解锁。沿已接受395界面/token连续显示恢复提示，最终源码所有适用状态/三字号/窄屏/keyboard实看。 R1按RC-039601-01修复未发出且无标记的存储失败，允许下一次人工操作重新可靠持久化；未知/损坏不解锁。",
   "non_goals": [
     "不改server/租户权限/审计/医生确认或原395冻结版本，不用当前GET/空列表或主观勾选清未知终态",
     "不存患者数据/商品正文/规格/凭据；不宣称跨标签页/关标签后/跨设备互斥或原操作durable服务端回执恢复",
@@ -43,7 +43,9 @@
     "apps/doctor-web/src/api/clinic-api.ts",
     "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
     "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts",
-    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts"
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts",
+    ".agents/work-items/validation-reports/ACI-0396-VR-039601.*",
+    ".agents/work-items/evidence/ACI-0396-VR-039601/*"
   ],
   "forbidden_actions": [
     "不改server/租户权限/审计/医生确认或原395冻结版本，不用当前GET/空列表或主观勾选清未知终态",
@@ -56,7 +58,8 @@
     "confirm/deactivate所有typed客户端入口请求前原子拒绝已锁或不可可靠存储；仅最小非敏感nonce/phase写sessionStorage",
     "未知/畸形/在途刷新持续阻断；确切匹配ACTIVE/INACTIVE回执或证明未写的拒绝才清同nonce标记，清除失败仍阻断；只读或空列表不解锁",
     "保留395单位依据/人工勾选/race/漂移回归与正式server门禁；不自动重放原PUT/POST",
-    "最终所有适用状态绑定同源码截图，桌面/窄屏/三档字体/长文本/键盘与读列表/blocked不视觉断层；相称tests/type/lint/format/strict/raw/fullscope通过"
+    "最终所有适用状态绑定同源码截图，桌面/窄屏/三档字体/长文本/键盘与读列表/blocked不视觉断层；相称tests/type/lint/format/strict/raw/fullscope通过",
+    "RC-039601-01：无标记预写失败0 PUT/POST，无未知原操作文案/未发送nonce；存储恢复后同页人工下一次仅1 PUT；原阻断负例保持。"
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
@@ -64,15 +67,19 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0396.json",
-    "integrity_sha256": "4fa8dbde4353a374fec45588cce55672efc03484f174ae4d8e4ef638061b755c"
+    "integrity_sha256": "59814b7e7a561ebbde72f50e237225fdd61af81f7b6ab0b26b2c5574432d1efd"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0396/owner-authorization.md",
     "integrity_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3"
   },
-  "integrity_sha256": "adba5865e34a7412a755b056980b6b2d482d5a1cd6c70b76cab8a988f7f63a44",
+  "integrity_sha256": "8ef647961c9274027153cdfb282eab3845e3c57836857bb09aa96c89d8ab6575",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0396.json",
-    "integrity_sha256": "4b0c960bccba86c6d6bfdf369a33c5609c9e6483714abae2b02eb8b5eecc01b7"
+    "integrity_sha256": "9a326b6302af27b4c05cd48e145f37cb1daec8fa8d264984d2d2466ab15dfaee"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0396-VR-039601.json",
+    "integrity_sha256": "a8b933973f97f3231ded780668c9f91da0cf7700c8870c1877ba3a11c43e2b4b"
   }
 }

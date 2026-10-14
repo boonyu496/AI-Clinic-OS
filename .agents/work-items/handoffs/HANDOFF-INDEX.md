@@ -485,3 +485,6 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI-0395：AP039501接受8df838/VR039501全83前端切片，原scopeFAIL保持。
 - [ACI-0396](ACI-0396.md)：AWAITING_VALIDATION；同tab跨刷新保护/连续UI，99合同与最终12组合+异常图，待独立。
+
+
+- ACI-0396 R1：原VR-039601 FAIL保持；RC-039601-01返修106合同/18最终合成图自验，等待新source独立复核。

@@ -11,15 +11,15 @@
     "clinic_id": "GLOBAL",
     "authorization_proof": {
       "proof_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0396/owner-authorization.md",
-        "integrity_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3",
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/repair-authorization.md",
+        "integrity_sha256": "fa7178b5ffd0462dd5c59a49414d1708b8634027ca696b9cde0c9fe3904b12d3",
         "kind": "decision",
         "classification": "NO_PATIENT_DATA"
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-20T16:00:00Z",
-      "scope_hash": "0126939a67820d9ea26d264a29a25039ba9fe997393a87b8873add700baa7e67"
+      "scope_hash": "a6c91bb1ad45ba4e3cca9bad605ea34952e2d2a8b4129e78339c4aa9ab16006c"
     }
   },
   "message_id": "ec640c8e-59fe-4ad7-b61b-c22127f33597",
@@ -32,6 +32,12 @@
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0396/owner-authorization.md",
       "integrity_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/repair-authorization.md",
+      "integrity_sha256": "fa7178b5ffd0462dd5c59a49414d1708b8634027ca696b9cde0c9fe3904b12d3",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     }
@@ -63,29 +69,29 @@
     ]
   },
   "claim_status": "DRAFT",
-  "summary": "AP039501接受原395全83。396在既有confirm/deactivate typedAPI写前保存同tab最小nonce/phase标记，unknown/pending reload继续阻断、可靠存储失败不发送、同nonce确切终态才清，当前列表只读不解锁；99合同/类型/lint/格式与最终12视口字号组合和异常/键盘合成截图通过，server/W01旧字节保持，0真实业务写，待独立。",
+  "summary": "ACI-0396 R1按RC-039601-01仅分离未发送且无标记失败，下一次人工操作重试可靠持久化；其他未知/损坏保护保留。106合同、type/lint/format与18最终合成图自验通过，原FAIL不改，待新独立复核。",
   "artifacts": [
     {
       "uri": "repo://docs/governance/ACI-0396-MAPPING-RELOAD-GUARD-AND-UI-CONTINUITY.md",
-      "integrity_sha256": "ba6baee5fbc2aa6cc39b50f88dabf9a037b4f69702c12627f296933c7c195be9",
+      "integrity_sha256": "b0b019259cdf94581663c0a589aec9758c8f115629c16f29dedc63d4339f7638",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0396/implementation-checks.json",
-      "integrity_sha256": "c9e3aa03206967232ba099a652d405b5fd15cb0e5cd4d0e83cd2b7c92703dcb8",
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/implementation-checks.json",
+      "integrity_sha256": "306648b8f4eff88fdd3a682c276813fba0fc0a5d6e984782520fd8a8b83626fa",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0396/code-verification.json",
-      "integrity_sha256": "5a51172c9f80182273685354eb7af1ceca7b72fb32db9edea281ea280b2043aa",
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/code-verification.json",
+      "integrity_sha256": "d28497900118eef44d450ac7c846169dd2527b9f6f90629d5c9a0a91b26ffc50",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     {
-      "uri": "repo://.agents/work-items/evidence/ACI-0396/visual-verification.json",
-      "integrity_sha256": "2b846b0b05271babcf19bcbf78a45f7831039a6172cd40c211054128184edce1",
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/visual-verification.json",
+      "integrity_sha256": "8953f4ac1d622081af63f9304cc2fbacaf8844241f97028d524337211358df34",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     }
@@ -103,7 +109,8 @@
       "confirm/deactivate所有typed客户端入口请求前原子拒绝已锁或不可可靠存储；仅最小非敏感nonce/phase写sessionStorage",
       "未知/畸形/在途刷新持续阻断；确切匹配ACTIVE/INACTIVE回执或证明未写的拒绝才清同nonce标记，清除失败仍阻断；只读或空列表不解锁",
       "保留395单位依据/人工勾选/race/漂移回归与正式server门禁；不自动重放原PUT/POST",
-      "最终所有适用状态绑定同源码截图，桌面/窄屏/三档字体/长文本/键盘与读列表/blocked不视觉断层；相称tests/type/lint/format/strict/raw/fullscope通过"
+      "最终所有适用状态绑定同源码截图，桌面/窄屏/三档字体/长文本/键盘与读列表/blocked不视觉断层；相称tests/type/lint/format/strict/raw/fullscope通过",
+      "RC-039601-01：无标记预写失败0 PUT/POST，无未知原操作文案/未发送nonce；存储恢复后同页人工下一次仅1 PUT；原阻断负例保持。"
     ],
     "blocked_by": [
       "Independent396reviewandowneracceptance",
@@ -120,24 +127,24 @@
   },
   "segregation_attestation": {
     "implementation_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0396/implementation-checks.json",
-      "integrity_sha256": "c9e3aa03206967232ba099a652d405b5fd15cb0e5cd4d0e83cd2b7c92703dcb8",
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/implementation-checks.json",
+      "integrity_sha256": "306648b8f4eff88fdd3a682c276813fba0fc0a5d6e984782520fd8a8b83626fa",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0396/review-request.md",
-      "integrity_sha256": "5d6464fd9ebaf1f636ac3c201cbce4b595a858af4528349eec89fdf6b376c871",
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/review-request.md",
+      "integrity_sha256": "09ee669a695f1985ef803cd6d6f05e9480336538d080b733fbb608a2038135e1",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA"
     },
     "approval_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0396/owner-authorization.md",
-      "integrity_sha256": "44ef89602fc834622df518cd86db8aad50a65a80e64c43f38c321e68b1d29cb3",
+      "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/repair-authorization.md",
+      "integrity_sha256": "fa7178b5ffd0462dd5c59a49414d1708b8634027ca696b9cde0c9fe3904b12d3",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "cfc8e83894eed9bd4e57a6800a2f443c277e87a367b818597b3dba2ebbb35390"
+  "integrity_sha256": "12ad4533e1db89edc621d0588c235cbec1fed19f65737ad141f3dc31147dd511"
 }

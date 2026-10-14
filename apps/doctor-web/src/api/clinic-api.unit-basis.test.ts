@@ -92,6 +92,43 @@ describe("unit basis API validation", () => {
     ).rejects.toMatchObject({ code: "DRUG_ERP_MAPPING_WRITE_BLOCKED" });
     expect(f).toHaveBeenCalledTimes(1);
   });
+  it.each(["confirm", "deactivate"])(
+    "retries %s persistence in the same module without sending until storage recovers",
+    async (operation) => {
+      const f = mock({
+        data: {
+          mapping:
+            operation === "confirm"
+              ? mapping
+              : { ...mapping, status: "INACTIVE" },
+        },
+      });
+      const storage = vi
+        .spyOn(Storage.prototype, "setItem")
+        .mockImplementation(() => {
+          throw new Error("STORAGE_FULL");
+        });
+      const write = () =>
+        operation === "confirm"
+          ? api.confirmClinicDrugErpMapping(input)
+          : api.deactivateClinicDrugErpMapping("map-1");
+      for (let i = 0; i < 2; i++) {
+        await expect(write()).rejects.toMatchObject({
+          code: "DRUG_ERP_MAPPING_WRITE_BLOCKED",
+          message:
+            "本次未发送对应请求。恢复记录未能保存；请检查浏览器存储后重试。",
+        });
+        expect(f).not.toHaveBeenCalled();
+        expect(
+          sessionStorage.getItem("clinic.drug-erp-mapping-write-gate.v1"),
+        ).toBeNull();
+      }
+      expect(storage).toHaveBeenCalledTimes(2);
+      storage.mockRestore();
+      await write();
+      expect(f).toHaveBeenCalledTimes(1);
+    },
+  );
   it("keeps a pending write locked after reload before its promise settles", async () => {
     let resolve!: (value: Response) => void;
     vi.stubGlobal(

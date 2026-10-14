@@ -333,3 +333,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI-0396映射跨刷新保护与UI连续性](./governance/ACI-0396-MAPPING-RELOAD-GUARD-AND-UI-CONTINUITY.md)：DRAFT / AWAITING_VALIDATION；隔离7前端源、99合同与最终正常/恢复12组合和异常合成图；不含跨tab/持久server回执或真实平台/发布。
+
+
+- ACI-0396 R1：原VR-039601 FAIL保持；未发送且无标记失败提示/同页重试后继，106合同与17合成图自验，DRAFT / AWAITING_VALIDATION。见既有396治理文档与R1复核入口。

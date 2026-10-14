@@ -1,0 +1,130 @@
+{
+  "work_item_id": "ACI-0396",
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/verification-0.txt",
+        "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/verification-1.txt",
+        "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/verification-2.txt",
+        "integrity_sha256": "c6bf829b0e748e0c638b805a8dd4b4b2166a7efc15b8bd383f28081e039e7f3f"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/verification-3.txt",
+        "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/verification-4.txt",
+        "integrity_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/verification-5.txt",
+        "integrity_sha256": "98e5c6a0ebfd3198179960d9387618b390143f590c3a0b3295e963d8e3335bd1"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "docs/governance/ACI-0396-MAPPING-RELOAD-GUARD-AND-UI-CONTINUITY.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/verification-6.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/verification-7.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "code_checks_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/code-verification.json",
+    "integrity_sha256": "d28497900118eef44d450ac7c846169dd2527b9f6f90629d5c9a0a91b26ffc50"
+  },
+  "visual_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0396/R1/visual-verification.json",
+    "integrity_sha256": "8953f4ac1d622081af63f9304cc2fbacaf8844241f97028d524337211358df34"
+  },
+  "strict_schemas": 6,
+  "schema_self_raw": "PASS",
+  "request_contracts": 25,
+  "frontend_tests": 106,
+  "fail": 0,
+  "skip": 0,
+  "source_scope": "ALL_CHANGED_PATHS_IN_WORKITEM",
+  "private_marker_scan": "PASS_NEW_CONTENT_ONLY",
+  "accepted394_source55": "ORIGINAL83_GIT_RAW_BOUND_AUTHORIZED_CLIENT_SUCCESSOR_SERVER_AND_W01_UNCHANGED",
+  "business_paths": [
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts"
+  ],
+  "migration_dependency_CI_guard_selector_changed": false,
+  "original_VR_SCOPE_FAIL": "PRESERVED",
+  "real_erp_pg_fhir_e2e": "NOT_RUN_MOCK_AND_SYNTHETIC_COMPONENT_ONLY",
+  "own_independent_review": "AWAITING",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "8db2219130ff5b729862945afffcb4278b82901a9f3cb7e3faa571acf714d574"
+}

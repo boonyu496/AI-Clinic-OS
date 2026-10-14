@@ -8,6 +8,7 @@ import {
 } from "./diagnosis-catalog-contract";
 import {
   beginDrugErpMappingWrite,
+  drugErpMappingWriteBlockedMessage,
   finishKnownDrugErpMappingWrite,
   isDefiniteDrugErpMappingRejection,
   markDrugErpMappingWriteUnknown,
@@ -1073,7 +1074,7 @@ export async function confirmClinicDrugErpMapping(input: {
   if (!nonce)
     throw new ClinicApiError(
       "DRUG_ERP_MAPPING_WRITE_BLOCKED",
-      "本次未发送对应请求。原操作待核实或恢复记录无法可靠保存；请先只读核对，不要重复提交。",
+      drugErpMappingWriteBlockedMessage(),
     );
   try {
     const response = await apiRequest<{ data: { mapping: DrugErpMapping } }>(
@@ -1126,7 +1127,7 @@ export async function deactivateClinicDrugErpMapping(
   if (!nonce)
     throw new ClinicApiError(
       "DRUG_ERP_MAPPING_WRITE_BLOCKED",
-      "本次未发送对应请求。原操作待核实或恢复记录无法可靠保存；请先只读核对，不要重复提交。",
+      drugErpMappingWriteBlockedMessage(),
     );
   try {
     const response = await apiRequest<{ data: { mapping: DrugErpMapping } }>(
