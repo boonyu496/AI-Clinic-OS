@@ -82,6 +82,18 @@
       "integrity_sha256": "35e0e19be056764f2762169d0f03e7b7b0655c6c9fb3130e8f7cdcd4e988e3f4",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/independent-execution-review.md",
+      "integrity_sha256": "649e7bdfbf314f23e4b508a544b9724b1a072fe5e22152111b837a1701001981",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/authorization-use.json",
+      "integrity_sha256": "bff38062e9a3995bd5a8c8c1fe2ad4c858e107d6c5ab8142afde1e7c013c4fdf",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "approval_plan": {
@@ -110,8 +122,8 @@
       }
     ]
   },
-  "claim_status": "DRAFT",
-  "summary": "按owner固定run调用已审R5一次，启动器在真实plan模板compile阶段失败，未启动native/未建归档；10服务不变/无残留，R4原32签名重放通过，新归档对账BLOCKED。已停止不重试，交实际失败结果独立复核。",
+  "claim_status": "BLOCKED",
+  "summary": "唯一授权R5调用已失败关闭并经独立复核确认：真实plan模板替换破坏stage、CLI缺sys；native未启动、无归档/新cutoff，不能与R4作新快照值对账。原R4两worker32签名重放通过、10服务未改；本run不重试，R5功能及整体411仍REQUEST_CHANGES。",
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/implementation-evidence.json",
@@ -146,9 +158,10 @@
       "非实施者独立复核实际结果/限制，整体门禁不提升"
     ],
     "blocked_by": [
-      "Actual execution review pending",
-      "Native job did not start; no archive or new cutoff",
-      "Exact R5 source has real-plan template defect and missing sys; current run cannot be retried"
+      "R5 actual-plan rendering and CLI defects require a new governed successor; reviewed original immutable",
+      "Native dump/lock/privilege/format/engine/archive/cutoff never exercised; no archive reconciliation",
+      "One-shot run authorization already used; no rerun/new attempt allowed by this decision",
+      "All original history/400/411/old freshness and GO_LIVE gates remain unchanged"
     ]
   },
   "approval_status": {
@@ -159,6 +172,12 @@
         "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/owner-authorization.md",
         "integrity_sha256": "015c4cdaf63340f8bac15a0bb05791475161cc692dd9869042fb49ccc24667d3",
         "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/independent-execution-review.md",
+        "integrity_sha256": "649e7bdfbf314f23e4b508a544b9724b1a072fe5e22152111b837a1701001981",
+        "kind": "audit",
         "classification": "NO_PATIENT_DATA"
       }
     ]
@@ -171,9 +190,9 @@
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/independent-execution-review-request.md",
-      "integrity_sha256": "35e0e19be056764f2762169d0f03e7b7b0655c6c9fb3130e8f7cdcd4e988e3f4",
-      "kind": "spec",
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/independent-execution-review.md",
+      "integrity_sha256": "649e7bdfbf314f23e4b508a544b9724b1a072fe5e22152111b837a1701001981",
+      "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
     "approval_principal_ref": {
@@ -184,5 +203,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "478393ce0897475e4a47ec6164d57df6c9bfe0bd11e5ca83aadf7e2c2c6573c5"
+  "integrity_sha256": "6ff87e5178d663197c29861fa503aca332bc78a3cc3d19e3946b2280f61ea28e"
 }

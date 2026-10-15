@@ -1,0 +1,21 @@
+{
+  "run_id": "aci0411_r5_7bf0b9bdccc38aade773f628",
+  "source_sha": "12327330f74c200f5badd20c75be122cc1cec5fd",
+  "review_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+  "bundle_sha256": "b7dd92cab6bd62ea9acc7b40de93bfe99e5ef9abc90560b7a920cd254a695e77",
+  "execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "state": "ONE_AUTHORIZED_LAUNCH_CALLED_FAILED_CLOSED_NO_REUSE",
+  "launch_attempts": 1,
+  "native_started": false,
+  "automatic_retry": false,
+  "previous_pending_request": "Frozen historical request; its one authorized dispatch is now recorded here, not permission for a future retry",
+  "new_archive_created": false,
+  "raw_SQL_returned_to_workstation": false,
+  "owner_permission_for_second_launch": false,
+  "independent_execution_report_raw_sha256": "649e7bdfbf314f23e4b508a544b9724b1a072fe5e22152111b837a1701001981",
+  "whole411_closed": false,
+  "all400requirements_proven": false,
+  "history_read_authorized": false,
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "7b914856243d57bb39ec6682e578428a72860c8f2b35d62e360bf0c5b89b51f7"
+}
