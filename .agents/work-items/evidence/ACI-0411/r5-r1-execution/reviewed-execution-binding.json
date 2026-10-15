@@ -1,0 +1,16 @@
+{
+  "executed_software_source": "7d3db230a47ea703e027d40fa9673a416d128348",
+  "reviewed_software_report_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+  "bundle_sha256": "d1c517941f4269a198f053a2f964b118fe2f86361971664e6840a9acdc8dc804",
+  "context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "run_id": "aci0411_r5_53eba5f7de9d450fd9b1e98c",
+  "evidence_source": "8d54215ee53b8885c4fdc7f61e22aa8cfd2d1f68",
+  "evidence_parent": "88ee2f4038e3818ab347ee5179e4f767463daeaf",
+  "evidence_tree": "a321522a0a3fd3a74ed243b6180007b2b0edac96",
+  "independent_runtime_report_raw_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0",
+  "runtime_result": "FAILED_RELOAD_PRIVILEGE_1227_NO_ARCHIVE",
+  "overall": "REQUEST_CHANGES",
+  "history_read_authorized": false,
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "916f436177f4e9eab3534ff192274eb6650d8088b45d18144c1948cbe5f86dba"
+}

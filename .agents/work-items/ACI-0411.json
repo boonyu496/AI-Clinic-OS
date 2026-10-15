@@ -108,11 +108,11 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5-r1-execution.json",
-    "integrity_sha256": "4c1345686c9801f7d7e6662c2116f847e89e87a68c409cedac04097c563683ff"
+    "integrity_sha256": "a515869573d9b4ac22480280001ce4ccc9744058bf44214d7b88ac372e6f1507"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/independent-software-review.md",
-    "integrity_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/independent-execution-review.md",
+    "integrity_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0"
   },
-  "integrity_sha256": "02af31a8675d8550785baef6584e5371aee0c17caa0f93395f68e2b38922bcf7"
+  "integrity_sha256": "a973910344fb91da61260269a3366bf12c46d9e710ae7206538690fe16b0462d"
 }

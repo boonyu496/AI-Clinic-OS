@@ -22588,3 +22588,14 @@ ERP经营/Medplum临床/Knowledge与权限审计医生确认不变，0业务UI/A
 - 变更与保护：仅本后继软件/README、需求账本3路径和411当前引用/新r5-r1证据/TaskRequest/output、交接/锁；隔离本地提交，无push/merge。共享HEAD35428保持，其他共享资产逐hash保全；共享ledger/WorkItem原有不同内容仅窄同步，不称共享脏树为clean候选。
 - 数据归属/权限/审计/临床安全：ERP经营/Medplum临床/Knowledge归属与权限/医生确认不变，无SSH/ERPHTTP/DBRedis/backup/SQL/全局锁/清cache/赋权/部署/重启。保持30秒/128MiB、host-only见证/审计和失败关闭；此轮未取得新运行态证明。
 - 下一步与剩余：旧run一次许可已耗尽，绝不重用。新请求r5-r1/pending-new-execution-request.json拟定run aci0411_r5_53eba5f7de9d450fd9b1e98c，decision=PENDING；既有context仅历史固定承诺，本轮未现场刷新。owner明确许可后先核现场layout/源/10服务和新私有plan，再只执行新run一次，归档/R4值对账及最终独立运行复核。权限/真实格式引擎/新archive/cutoff、旧freshness/400五项/历史BLOCKED/整体411仍不放行。建议技能diagnosing-bugs、karpathy-guidelines。
+
+
+## codex@host | 2026-10-15T21:40:35.756955+08:00 | ACI-0411 R5-R1 新授权唯一执行及最终运行结果复核
+
+- 状态与目标：按owner明确新许可仅run aci0411_r5_53eba5f7de9d450fd9b1e98c一次；实际launcher1次、NATIVE_STARTED1次，原生作业失败关闭，未重试；结果独立复核已完成，整体REQUEST_CHANGES/AWAITING_VALIDATION，GO_LIVE_WITHHELD。旧run从未重用，不重审已审启动器。
+- 精确绑定：执行source 7d3db230a47ea703e027d40fa9673a416d128348 / 软件review 52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e / bundle d1c517941f4269a198f053a2f964b118fe2f86361971664e6840a9acdc8dc804 / 原固定context 5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215；新私有plan rawSHA238def19f7c680adcd818d111ef3226457d7d6821d971f44fd171501ceb12eb9，owner原件hash见owner-decision-binding。执行证据source 8d54215ee53b8885c4fdc7f61e22aa8cfd2d1f68 / parent 88ee2f4038e3818ab347ee5179e4f767463daeaf / tree a321522a0a3fd3a74ed243b6180007b2b0edac96，15路径仅metadata证据；最终运行报告rawSHA 5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0，见r5-r1-execution/independent-execution-review.md，不冒签Cursor正式VR或owner签收。
+- 实际结果：现场layout/原site身份/native工具版本与hash/4原生源码/9部署R2源码/十服务ID-image-start-restarts及新plan与原context一致，不修改context。UTC13:30:22.009766至13:30:23.383893，host调用总1.369秒，不冒称持锁时间。stage/execute stderr空；原生stderr157字节仅运维私有保留，固定分类确认FLUSH TABLES缺RELOAD、MariaDB1227，早退出致NATIVE_EXITED_BEFORE_LIVE_ROOT_WITNESS。审计四事件链签名有效但非完成六事件；无host LIVE ack、无完整archive、partial0字节，获锁/持锁时间未证。
+- 对账与保护：真实只读回读核native残留0、容器option文件不存在、十服务原样/backend healthy；原R4两worker32签名冻结reader重放通过，manifest/capture原hash不变；新归档/13表/新cutoff与R4新截面值对账BLOCKED_NO_NEW_ARCHIVE。原source/R2/backend/旧证据/APVR/UI7/40x分类器不改，共享10329受保护文件逐hash保持，HEAD35428不切换；隔离本地提交，无push/merge。
+- 变更与检查：仅新r5-r1-execution证据/TaskRequest/output和411当前引用、本交接/锁/C:/Temp快照。治理/工单/交接275、3schema及raw/selfhash、需求31/15路径、scope格式/diff/敏感扫描通过；已审软件和24合成测试不重跑（source未改、owner要求不重审），全仓4旧格式问题保持；无业务build/临床E2E/第三方额外业务流程。
+- 数据归属/权限/审计/临床安全：只发生获准原site native备份连接/尝试，不提权/root DB/降级锁/重启/backend重建/清cache/DBRedis API/ERPHTTP或额外业务写；原生连接可有正常认证/错误日志，不宣称数据库零副作用。原始归档/原stderr/秘密/HMAC key留operations私有目录，不回传SQL。ERP经营/Medplum临床/Knowledge归属、权限/医生确认保持。
+- 剩余与下一步：本新run一次许可已耗尽，严禁重跑/自动换run。明确阻断是原site备份权限，非启动器原两缺陷；先按next-action由owner/维护方另受控决定最小备份权限及回退或另审一致性方案，本轮不调整。任何后继执行须另有明确许可/新run。无新archive/完整性/真实格式引擎/cutoff，旧freshness/400五项/历史BLOCKED/整体411/GO_LIVE不放行。建议技能karpathy-guidelines；不再返修R2/backend或循环复审已通过启动器。

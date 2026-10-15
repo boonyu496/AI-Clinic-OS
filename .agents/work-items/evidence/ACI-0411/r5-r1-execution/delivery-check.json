@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "isolated:.agents/work-items/ACI-0411.json": {
+      "errors": [],
+      "raw_sha256": "6b05601c3a8ad48e765ec77eaf972d5c354773c9613d6b657569de083767f2cd",
+      "self_hash_valid": true
+    },
+    "isolated:.agents/work-items/task-requests/ACI-0411-r5-r1-execution.json": {
+      "errors": [],
+      "raw_sha256": "43ef4bbf2e8010126a6d9bf78d4c0543b95ce2b58592220ca99d68ecdd26a1b7",
+      "self_hash_valid": true
+    },
+    "isolated:.agents/work-items/agent-outputs/ACI-0411-r5-r1-execution.json": {
+      "errors": [],
+      "raw_sha256": "a515869573d9b4ac22480280001ce4ccc9744058bf44214d7b88ac372e6f1507",
+      "self_hash_valid": true
+    },
+    "shared:.agents/work-items/ACI-0411.json": {
+      "errors": [],
+      "raw_sha256": "15368cd72b604965a339600779b0c8b4e011e7c764185d67e70a297ee8bee772",
+      "self_hash_valid": true
+    },
+    "shared:.agents/work-items/task-requests/ACI-0411-r5-r1-execution.json": {
+      "errors": [],
+      "raw_sha256": "43ef4bbf2e8010126a6d9bf78d4c0543b95ce2b58592220ca99d68ecdd26a1b7",
+      "self_hash_valid": true
+    },
+    "shared:.agents/work-items/agent-outputs/ACI-0411-r5-r1-execution.json": {
+      "errors": [],
+      "raw_sha256": "a515869573d9b4ac22480280001ce4ccc9744058bf44214d7b88ac372e6f1507",
+      "self_hash_valid": true
+    }
+  },
+  "protected_existing_shared_files": 10329,
+  "out_of_scope_changed": 0,
+  "runtime_source_unchanged": true,
+  "shared_HEAD": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+  "independent_runtime_report_raw_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0",
+  "new_run_consumed_no_retry": "aci0411_r5_53eba5f7de9d450fd9b1e98c",
+  "overall": "REQUEST_CHANGES",
+  "history_read_authorized": false,
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "c806c4b046311c5bc0d41821443b5d6251aa9b71e3f6a1108ea892cb5c9ad355"
+}

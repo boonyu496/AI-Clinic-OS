@@ -1,0 +1,15 @@
+{
+  "agent_governance": "PASS",
+  "work_items": "PASS",
+  "handoffs": "PASS tasks=275",
+  "exact_base_requirement_gate": "PASS requirements=31 changed_paths=15",
+  "scoped_prettier": "PASS",
+  "diff_whitespace": "PASS",
+  "sensitive_log_scan_and_selftest": "PASS",
+  "runtime_software_tests": "NOT_RERUN: exact reviewed source unchanged; owner explicitly said not to rereview launcher",
+  "full_repo_format": "NOT_RERUN: prior 4 baseline issues preserved, no edits to those files",
+  "ERP_HTTP_DBRedis_APIs_or_real_business_E2E": "NOT_RUN: outside this single native connection authorization",
+  "one_native_backup_attempt": true,
+  "automatic_retry": false,
+  "integrity_sha256": "c1c5e525739ae6a56ce3e3f14e207db4785f509449985032ff2f82f80f24da13"
+}

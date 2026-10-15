@@ -16,5 +16,6 @@
   "whole411_closed": false,
   "history_read_authorized": false,
   "GO_LIVE_WITHHELD": true,
-  "integrity_sha256": "ef69e6b145c7148d645eb7d2f44b809f88d60824a50cc7f202ed1b0dc24ed1f5"
+  "integrity_sha256": "35462aa6ce42012c8ae13a11ab61530edc53d6e33342a8edff2084f8fa6bd918",
+  "independent_runtime_report_raw_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0"
 }

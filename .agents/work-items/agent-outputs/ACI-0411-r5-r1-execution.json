@@ -67,7 +67,7 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/authorization-use.json",
-      "integrity_sha256": "38907fe11ee47e9a5b926d20d1380c7fd28b6f799396e867c84d188e2ab3b693",
+      "integrity_sha256": "05dc26b8f2beacb2ff03d757b578ea7844aa63673796d2440f040057074e99a6",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
@@ -81,6 +81,18 @@
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/owner-authorization.md",
       "integrity_sha256": "261062a2ff5a454df4aff2585befc722aadd89dd1d490fddcf972b5bacde6c55",
       "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/independent-execution-review.md",
+      "integrity_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/reviewed-execution-binding.json",
+      "integrity_sha256": "9cf67c4361da4ccf6fcec72a57ad63e3845cf92bd539d4c020ec0c8f9bc9bb85",
+      "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -111,7 +123,7 @@
     ]
   },
   "claim_status": "BLOCKED",
-  "summary": "按owner固定新run唯一执行一次，现场context通过且软件正常进入native；原site身份在FLUSH TABLES阶段缺RELOAD权限（MariaDB1227），失败关闭，无归档/新cutoff，未重试。十服务未变、native已退出、option已清除，既有2worker32 R4签名重放通过；新快照对账阻断，待独立运行复核。",
+  "summary": "固定新run单次执行已完成结果独立复核：现场context不变，启动器成功抵达native，原site FLUSH TABLES缺RELOAD（1227）导致失败关闭；无归档/新cutoff/LIVE ack，不重试。十服务未变、native退出与option移除、原R4两worker32签名重放已核；新archive对账阻断，整体REQUEST_CHANGES。",
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/next-action.md",
@@ -141,9 +153,9 @@
       "他方独立运行复核；整体411/400/历史/GO_LIVE不放行"
     ],
     "blocked_by": [
-      "原site身份FLUSH TABLES缺RELOAD（1227）；本轮不提权/改身份/降级/重试",
-      "无新归档，13表/引擎/新cutoff及新快照R4值对账未证；host LIVE witness缺失",
-      "最终独立运行复核尚待生成；整体411/400/历史/GO_LIVE保持"
+      "原site FLUSH TABLES缺RELOAD（1227），新run一次许可已耗尽，不自动提权/换账号/降级/重跑",
+      "无可用归档/LIVE ack/完成六事件，13表/真实格式引擎/新cutoff及新快照R4值对账未证",
+      "整体411/400五项/历史BLOCKED/旧freshness/GO_LIVE保持；下一步按next-action由owner另行受控决定"
     ]
   },
   "approval_status": {
@@ -154,6 +166,12 @@
         "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/owner-authorization.md",
         "integrity_sha256": "261062a2ff5a454df4aff2585befc722aadd89dd1d490fddcf972b5bacde6c55",
         "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/independent-execution-review.md",
+        "integrity_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0",
+        "kind": "audit",
         "classification": "NO_PATIENT_DATA"
       }
     ]
@@ -166,11 +184,10 @@
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/independent-runtime-review-request.md",
-      "integrity_sha256": "aa2ac452566fab311fffbc699ffd21c0850fb795cb2f93b73da7298ddfb2b0fb",
-      "kind": "spec",
-      "classification": "NO_PATIENT_DATA",
-      "note": "Pending actual-run independent review only; no runtime PASS claimed"
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/independent-execution-review.md",
+      "integrity_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
     },
     "approval_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/owner-authorization.md",
@@ -180,5 +197,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "97d0ad0715d31b57351fdcf83d34e14dd8d09aa4016ff3b76d02f5579c8ab880"
+  "integrity_sha256": "62e1d98bc926cde33ea1f26126dedcda62d699bb351b52b721e1796eed7216b1"
 }
