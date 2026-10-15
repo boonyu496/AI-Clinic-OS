@@ -1,0 +1,40 @@
+{
+  "verification": {
+    "state": "CORRELATED_REQUEST_LOCAL_OBSERVATIONS_VERIFIED",
+    "workers": 2,
+    "receipts": 32,
+    "source_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+    "request_local_capture_proven": true,
+    "database_cache_freshness_proven": false,
+    "global_history_snapshot_proven": false,
+    "all400requirements_proven": false,
+    "history_read_authorized": false
+  },
+  "live_worker_inventory_equals_capture": true,
+  "R2_nine_source_hashes_exact": true,
+  "V1_eight_source_hashes_exact": true,
+  "manifest_mode": "0o600",
+  "manifest_uid": 1000,
+  "run_mode": "0o700",
+  "run_uid": 1000,
+  "receipts_mode": "0o700",
+  "receipts_uid": 1000,
+  "source_bundle_readonly_bits": true,
+  "all_receipts_equal_saved": true,
+  "transcript_equal_saved": true,
+  "all10_services_equal_deployment": true,
+  "backend_health": "healthy",
+  "mount_code_readonly": true,
+  "independent_principal": "/root/aci0411_enablement_review",
+  "scope": "AUTHORIZED_DEPLOYMENT_AND_ACTUAL_NEW_GENERATION_REQUEST_OBSERVATIONS_ONLY",
+  "scoped_conclusion": "PASS",
+  "whole411": "REQUEST_CHANGES",
+  "independent_raw_ref": {
+    "secure_ref": "secure://local/ACI-0411/r4/independent-readonly-replay-stdout.json",
+    "raw_sha256": "81891469eaafde63834860918f8558a64873799dd41f8e900f5c89832777a63a"
+  },
+  "independent_conclusion_raw_sha256": "b3b2e7301a70ec3f38f18b8287f742e0e28f095687d4d32c9bab0ada11b047d3",
+  "whole411_closed": false,
+  "history_read_authorized": false,
+  "go_live": "WITHHELD"
+}

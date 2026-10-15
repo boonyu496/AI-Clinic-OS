@@ -1,0 +1,82 @@
+{
+  "work_item_id": "ACI-0411",
+  "evidence_source": "2a96f7358b0dc0ece892bd8401b656e93535236d",
+  "parent": "f60e88458fedafa03e885bbbb0c7c8deeb98c2cd",
+  "tree": "46fe8ac858839467c52d3a22d73861d331b618e4",
+  "changed_paths": 13,
+  "path_bindings": [
+    {
+      "path": ".agents/work-items/ACI-0411.json",
+      "raw_sha256": "bb16c9eaadf47b6c13bde7b3491ebfb103dd91a72f3391673674e8885fadf013"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0411-r4.json",
+      "raw_sha256": "8965f5e61dfe63b711591555e05068f5faf85d81efab7ad878168c878d81a9df"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/actual-capture-summary.json",
+      "raw_sha256": "3cf5235e9b579e0a47dec6d425d83943f67b1b5a741e13294d0dde9e716f435c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/authorization-binding.json",
+      "raw_sha256": "17d4f0b6ff2103d76b1bf8f77952623bf4c81b14b2ba50acfec75251d0e45352"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/configuration-reconciliation.json",
+      "raw_sha256": "860838d41db8f0f8afc57e76ce4a77baf4f5956bf919c0ba016cbf3d33c4bbef"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/deployment-result.json",
+      "raw_sha256": "b4659322648e9301bf24856e633939d1cb31dfdbbb781c059dd21bba18a10de4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/gap-reconciliation.json",
+      "raw_sha256": "71a6386040d48863c22fbd55e91d66674b541381f50ceb750296bec51e2794f6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/implementation-evidence.json",
+      "raw_sha256": "faa96fc6ceba31f868e9a9b4a9310e6ec38f9927885e5a4b8cdfd777d2d6637e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/independent-review-request.md",
+      "raw_sha256": "9640ba7073b77856318d4a3fabd7605f4a1247793426ed079de758a6c60e9755"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/owner-authorization.md",
+      "raw_sha256": "9403bf189c7484248d0f4f4bfb574917874aaa19489286a4a815d9799aa58084"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/preflight.json",
+      "raw_sha256": "2745c607a10fc9a1c81c23e9841a4d2c59e2eb7bd89036663fa243801b5eee23"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r4/runtime-postcheck.json",
+      "raw_sha256": "28b8a550fc7400a5f3e7630c114d9ceab2a606109922252dc1bcac4e6cfead19"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0411-r4.json",
+      "raw_sha256": "8520af580de2a9068c904c9efdc5cd2c3caddabfe92447e57df78be2aa0e9e08"
+    }
+  ],
+  "deployed_software_source": "a964340dee534a3a5cf7301471764f3e0d145065",
+  "deployed_configuration_source": "f2148c6348126c7f11fe362dfada92d10395e95e",
+  "evidence_commit_is_not_deployed_code": true,
+  "independent_scope": "AUTHORIZED_DEPLOYMENT_AND_ACTUAL_ERP_REQUEST_OBSERVATIONS",
+  "independent_scoped_conclusion": "PASS",
+  "whole_workitem": "REQUEST_CHANGES",
+  "shared_protected_files": 10253,
+  "protected_changed": 0,
+  "shared_HEAD_unchanged": true,
+  "original_software_VR_AP_UI_and_old_evidence_unchanged": true,
+  "checks": {
+    "governance": "PASS",
+    "work_items": "PASS",
+    "handoffs_isolated": 275,
+    "sensitive_logs": "PASS",
+    "request_fulfillment": "PASS requirements=31 changed_paths=13",
+    "diff_check": "PASS"
+  },
+  "not_run": "No source change, no repeat unit/fixture; no DBRedis/newbackup/history/business/clinical E2E/build/merge/push",
+  "history_read_authorized": false,
+  "go_live": "WITHHELD"
+}
