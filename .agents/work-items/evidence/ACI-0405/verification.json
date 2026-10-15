@@ -1,0 +1,140 @@
+{
+  "work_item_id": "ACI-0405",
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-0.txt",
+        "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-1.txt",
+        "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-2.txt",
+        "integrity_sha256": "079893e5943d51a33c908640f923efc3f07fe14f3de162e8820a705cb8b6e540"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-3.txt",
+        "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-4.txt",
+        "integrity_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-5.txt",
+        "integrity_sha256": "dcd77bce1dd6f51d88f2bc64c765c2d9197ca802154e3064e69419a4114ca438"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        "C:/Temp/aci0399-empty-ignore",
+        "docs/governance/ACI-0405-W12-ITEM-QUERY-POSITIVE-CONTROL.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/evidence/ACI-0405/collect-item-query-control.mjs",
+        ".agents/work-items/evidence/ACI-0405/collect-item-query-control.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-6.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-7.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/work-items/evidence/ACI-0405/collect-item-query-control.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0405/verification-8.txt",
+        "integrity_sha256": "4ed3979c82fa26cf509e83d4f2a9daba09f63b95b16a654baec97547149074b7"
+      }
+    }
+  ],
+  "strict_schemas": 6,
+  "schema_self_raw": "PASS",
+  "request_contracts": 25,
+  "collector_contract_negative_tests": 19,
+  "mock_boundary": "COLLECTOR_ONLY_ACTUAL_NATIVE18_REQUESTS_SEPARATE",
+  "actual_original_Inventory_GETs": 18,
+  "all_HTTP200": true,
+  "known_positive_Item_list_count_pairs": 3,
+  "each_list_and_count": 1,
+  "private_minimal_snapshots": 2,
+  "minimal_fields_replayed_and_equal": true,
+  "source_files": 8,
+  "raw_functions": 9,
+  "source_timing": "CURRENT_BEFORE_NATIVE18_MATCHES_ACCEPTED399_400_404_SELECTED_BASELINES_NOT_ATOMIC_OR_LOADED_CODE",
+  "static_hooks": "ONLY_SELECTED_SOURCE_NOT_MERGED_RUNTIME_CACHE",
+  "accepted404_full38": "GIT_RAW_BOUND_OWNER_AP040401_WITH_ORIGINAL_UNVERIFIED_FAIL_PRESERVED",
+  "old404_403_402_401_400evidence": "BYTE_UNCHANGED",
+  "acceptedUI7_and_server": "BYTE_UNCHANGED",
+  "source_business_control_paths_changed": 0,
+  "private_hash_marker_scan": "PASS",
+  "current405_status": "AWAITING_VALIDATION_KNOWN_POSITIVE_QUERY_AND_MINIMAL_FIELD_RECEIPTS_ONLY",
+  "full_cache_hooks_query_filter_history_snapshot_stock_contract": "NOT_VERIFIED",
+  "own_independent_review": "NOT_PERFORMED",
+  "not_run": "Adminlogin/historyempty/Script403/DB/Redis/stockwrite/PG/FHIR/clinicalE2E/build/remoteCI/push/merge/deploy;unchanged old17/106UI tests/screenshots not repeated",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "569ab51e3c5041ecf72647fda254447efafa580f83f10edb61ec39f0fa26d912"
+}

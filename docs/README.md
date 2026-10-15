@@ -366,3 +366,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0404通用read/select与配置范围](./governance/ACI-0404-W12-NATIVE-DOCTYPE-READ-SELECT-SCOPE.md)：DRAFT/AWAITING_VALIDATION；十类判定九true一false、配置关联相同，非全历史/query/cache许可。
+
+
+- [ACI0405精确Item查询正控制](./governance/ACI-0405-W12-ITEM-QUERY-POSITIVE-CONTROL.md)：DRAFT/AWAITING_VALIDATION；18GET/三个正样本list=count=1及最小快照可复比，非全历史/缓存核证。

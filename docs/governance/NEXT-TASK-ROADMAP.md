@@ -615,3 +615,8 @@ AP040201接受402R1全32，声明/Git/cache范围不提升；403 current原Inven
 ## ACI0403签收 / ACI0404通用读取与配置观测待独立复核
 
 AP040301接受403全38；404原Inventory32GET200，十类通用read/select九true/ServerScript两false，前后原身份/三Item scope/unit/default公司和配置companywarehouse相同。after四源/五raw与403baseline同hash/17mock自验，独立全source/native复核后owner；true可含owner/share，不自动清record/queryfilter/parent/atomic/历史与库存临床Release门禁。UI原件保持，不重复空历史。
+
+
+## ACI0404签收 / ACI0405查询正控制待独立复核
+
+AP040401接受404全38；405原Inventory18GET200，三精确Item list/count各1、两个最小字段快照前后一致。当前8源九raw/静态hooks绑定及19mock；独立exactsource/原件review后owner。已知正样本不清全历史/parent/角色合并hookcache/atomic/预留批次事务写权，不能重复空历史代替门禁。UI/三包装保持，GO_LIVE_WITHHELD。

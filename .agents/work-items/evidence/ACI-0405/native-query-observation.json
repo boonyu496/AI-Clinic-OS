@@ -1,0 +1,82 @@
+{
+  "work_item_id": "ACI-0405",
+  "implementation_principal": "codex@host",
+  "level": "KNOWN_POSITIVE_SCOPED_ITEM_QUERY_OBSERVED_NOT_GLOBAL_HISTORY",
+  "actual_GET_requests": 18,
+  "all_HTTP200": true,
+  "identity_reads": 2,
+  "exact_Item_reads": 6,
+  "configured_Company_reads": 2,
+  "configured_Warehouse_reads": 2,
+  "Item_list_reads": 3,
+  "Item_independent_count_reads": 3,
+  "known_positive_pairs": 3,
+  "each_native_list_count_and_independent_count": 1,
+  "private_minimal_snapshots": 2,
+  "minimal_fields_before_after_identical": true,
+  "private_field_replay": "IDENTITY_ITEM_ID_UOM_TENANT_CLINIC_DISABLED_MATCHED_DEFAULT_COMPANY_COMPANY_ID_WAREHOUSE_ID_COMPANY_DISABLED_IS_GROUP",
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0405/source-binding.json",
+    "integrity_sha256": "a1a95c0e569d5d0c5180d0c033185629eb4fd2252ace91e20dc92367d8f858ff",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "collector_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0405/collect-item-query-control.mjs",
+    "integrity_sha256": "1270aea9c760e1fa326eb9e7b81a7f4f2ad811a0496bbbf7343de31bb29b2036",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "recorded_at_utc": "2026-10-15T01:38:05.185Z",
+  "finished_at_utc": "2026-10-15T01:38:05.509Z",
+  "Administrator_session_or_login_used": false,
+  "history_empty_or_Script403_reissued": false,
+  "global_history_visibility_proven": false,
+  "atomic_snapshot": false,
+  "business_mutations_requested": 0,
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0405/item-query-control-private.json",
+      "raw_sha256": "0ca7e447a9ad9a76ea2e184cb8e17c4756807f31d09277477dd82b855cc3c6aa"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/query-source-private.json",
+      "raw_sha256": "ea773eaedfc769f71edd1d710c848de804d4af3433b23a8cd08d6ab365937c05"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/apps__frappe__frappe__client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/apps__frappe__frappe__desk__reportview.py",
+      "raw_sha256": "43bf9b90c5619bb654ecf03a3a522a50139c0f999cff484885201506a53f5c8c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/apps__frappe__frappe__model__db_query.py",
+      "raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/apps__frappe__frappe__permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/apps__frappe__frappe____init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/apps__frappe__frappe__hooks.py",
+      "raw_sha256": "1e0b3523d6e554dde1d514f36bdcfac8fc11c44de3971fc34995bc55ce4e8c2e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/apps__erpnext__erpnext__hooks.py",
+      "raw_sha256": "d2b710d9043882dffb0ddc18d018e09534f3dbc3f374f41e0d3c014181d49e13"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0405/apps__healthcare__healthcare__hooks.py",
+      "raw_sha256": "b622085f9a988d59c96997361362bcd05b1b69599962438d302af85af7135150"
+    }
+  ],
+  "own_independent_review": "NOT_PERFORMED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "ba0d7321479454dd60fcfeaa1fe42d2ea53f9af0724218215d71798dc5c782d8"
+}

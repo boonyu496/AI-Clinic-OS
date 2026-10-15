@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0404",
   "title": "W12原Inventory通用read/select与配置公司货位核证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -92,12 +92,16 @@
     "integrity_sha256": "4b218500bf899587f90da225706f31279019dedb62d562013b732cec85a8b1a2"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0404/owner-authorization.md",
-    "integrity_sha256": "367a51eb0c083048216c6d56c6481dd9fbb357429403b51559257ab93eb6f721"
+    "uri": "repo://.agents/work-items/approvals/ACI-0404-owner-final-acceptance.json",
+    "integrity_sha256": "fae50359439bbc725cd76bf2f47119b168257692aa1bbf02e2cc5b094c08c253"
   },
-  "integrity_sha256": "79da885b4ec4b9916cbb100b80dce16d0207898bb890858855243d434e9fcbe7",
+  "integrity_sha256": "7a19e43038175be9e3a8d3a7f7841cc5942fb04c5d015f1013b8d7f89d5fcd0c",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0404.json",
     "integrity_sha256": "58efb1feff4c8abe67c5228c3c05cadd79d61d414320281970c488dfd7d9741d"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0404-VR-040401.json",
+    "integrity_sha256": "e07dbae838b72219a8521fb22097a1cb30bb3807f2d2c03151f48c032b3fe6a9"
   }
 }

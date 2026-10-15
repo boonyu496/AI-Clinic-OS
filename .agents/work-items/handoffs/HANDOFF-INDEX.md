@@ -526,3 +526,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI0403：AP040301接受VR040301/7446f9f6全38。
 - [ACI0404](ACI-0404.md)：原Inventory32GET/通用read-select和配置关联观测，AWAITING_VALIDATION，不当全记录可见。
+
+
+- ACI0404：AP040401接受VR040401/674fa849全38。
+- [ACI0405](ACI-0405.md)：原Inventory18GET三Item查询正控制和最小字段快照，AWAITING_VALIDATION。

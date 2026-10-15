@@ -1,0 +1,105 @@
+TAP version 13
+# Subtest: 18 GET positive controls retain only minimum source fields; no history clearance
+ok 1 - 18 GET positive controls retain only minimum source fields; no history clearance
+  ---
+  duration_ms: 6.7366
+  ...
+# Subtest: identity mismatch
+ok 2 - identity mismatch
+  ---
+  duration_ms: 0.3294
+  ...
+# Subtest: tenant mismatch
+ok 3 - tenant mismatch
+  ---
+  duration_ms: 0.187
+  ...
+# Subtest: default company missing
+ok 4 - default company missing
+  ---
+  duration_ms: 0.3244
+  ...
+# Subtest: warehouse group
+ok 5 - warehouse group
+  ---
+  duration_ms: 1.0697
+  ...
+# Subtest: warehouse company drift
+ok 6 - warehouse company drift
+  ---
+  duration_ms: 0.8503
+  ...
+# Subtest: list empty
+ok 7 - list empty
+  ---
+  duration_ms: 0.3528
+  ...
+# Subtest: list duplicate
+ok 8 - list duplicate
+  ---
+  duration_ms: 0.3131
+  ...
+# Subtest: list wrong unit
+ok 9 - list wrong unit
+  ---
+  duration_ms: 0.8285
+  ...
+# Subtest: list cross clinic
+ok 10 - list cross clinic
+  ---
+  duration_ms: 1.0024
+  ...
+# Subtest: count string
+ok 11 - count string
+  ---
+  duration_ms: 1.1074
+  ...
+# Subtest: count zero
+ok 12 - count zero
+  ---
+  duration_ms: 0.6215
+  ...
+# Subtest: HTTP403
+ok 13 - HTTP403
+  ---
+  duration_ms: 1.0113
+  ...
+# Subtest: after item unit drift
+ok 14 - after item unit drift
+  ---
+  duration_ms: 0.5721
+  ...
+# Subtest: transport failure does not disclose error
+ok 15 - transport failure does not disclose error
+  ---
+  duration_ms: 0.2772
+  ...
+# Subtest: JSON parsing failure is controlled
+ok 16 - JSON parsing failure is controlled
+  ---
+  duration_ms: 0.2781
+  ...
+# Subtest: public endpoint
+ok 17 - public endpoint
+  ---
+  duration_ms: 0.6315
+  ...
+# Subtest: credentials in URL
+ok 18 - credentials in URL
+  ---
+  duration_ms: 0.0967
+  ...
+# Subtest: wrong configured scope
+ok 19 - wrong configured scope
+  ---
+  duration_ms: 0.0569
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103.73

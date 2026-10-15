@@ -2,8 +2,8 @@
 
 - 在岗状态：FREE
 - 在岗主体：无
-- 最后活动时间：2026-10-14T23:25:47.181596+08:00
-- 当前主线任务：无。ACI0403 AP040301签收；ACI0404原Inventory通用read/select与配置关联观测待独立复核。
+- 最后活动时间：2026-10-15T09:40:16.567581+08:00
+- 当前主线任务：无。ACI0404 AP040401签收；ACI0405精确Item查询正控制与最小范围原件待独立复核。
 - 允许修改路径：无
-- 起始 SHA：共享35428保持；隔离c4c31c4f970e50ff29742cc87de88929133aca62；404source见candidate。
-- 下一步：独立全404source/native32GET/currentafter四源/五raw复核后owner；通用true非全记录/queryfilter/parent/atomic/cache/history库存临床Release许可。不重查空历史/403/包装、不赋权或改UI/库存/发布。GO_LIVE_WITHHELD。
+- 起始 SHA：共享35428保持；隔离5c5855dc9fa901f98204d48dd48cdf8a14d50200；405source见candidate。
+- 下一步：独立全405source/native18GET/两个最小快照/current8源九raw复核后owner；已知正样本不等于全历史/queryfilter/parent/cache/hooks/atomic/库存临床Release许可。不得重复空历史替代，不改库存/权限/UI/发布。GO_LIVE_WITHHELD。
