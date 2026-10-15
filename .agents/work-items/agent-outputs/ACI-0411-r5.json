@@ -31,13 +31,13 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/implementation-evidence.json",
-      "integrity_sha256": "f7c362b19ac5f8f755166c2827a2ee88c4ba05e29043a52df12ecdc18f9c5bf7",
+      "integrity_sha256": "79f1f7dd9df69a3680b7cd6d78448ecfd02d37fee4115bb62e695d020264bf7e",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/execution-bindings.json",
-      "integrity_sha256": "0db3e575389c9a4fde22137c2012b37a08abfc386bef11b10f4e47356e04bbc1",
+      "integrity_sha256": "9bf06b79521a5e45ba1800e718ccfb0900b17227817f280b399bcba631fbcb59",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
@@ -75,7 +75,7 @@
     ]
   },
   "claim_status": "DRAFT",
-  "summary": "R5原生一致性作业已实现并通过18项Linux合成回归/只读原生布局核实；备份未执行，待exact-SHA独立安全审核与owner全局写阻塞/原生连接明确授权。保留R2/R4已通过范围和所有历史门禁。",
+  "summary": "R5原生一致性作业已实现并通过19项Linux合成回归/只读原生布局核实；备份未执行，待exact-SHA独立安全审核与owner全局写阻塞/原生连接明确授权。保留R2/R4已通过范围和所有历史门禁。",
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/implementation-evidence.json",
@@ -106,7 +106,7 @@
     ],
     "acceptance_conditions": [
       "可执行闭合7runtime+测试/ADR052/门禁模板和固定输入来源",
-      "18项Linux回归及只读原生binary/config/help实测",
+      "19项Linux回归及只读原生binary/config/help实测",
       "exact SHA独立安全审核，待owner单次执行决定；真实执行后再对账/终审"
     ],
     "blocked_by": [
@@ -123,7 +123,7 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/implementation-evidence.json",
-      "integrity_sha256": "f7c362b19ac5f8f755166c2827a2ee88c4ba05e29043a52df12ecdc18f9c5bf7",
+      "integrity_sha256": "79f1f7dd9df69a3680b7cd6d78448ecfd02d37fee4115bb62e695d020264bf7e",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
@@ -141,5 +141,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "6393fb17ed5a73e2ee836be0c9cb6abba6f8f3278dccb3fb773a15691d1e16d9"
+  "integrity_sha256": "3b3c7835bcc119da322b1698e888c77e9c0c1981827a8a255e05f52166a4095b"
 }

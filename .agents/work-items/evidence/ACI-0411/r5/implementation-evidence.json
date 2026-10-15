@@ -2,7 +2,7 @@
   "work_item_id": "ACI-0411",
   "revision": "R5",
   "implemented": true,
-  "tested": "18 Linux synthetic standard-library tests; generated scripts compile; real generic process/pipe/watchdog; archive protocol replay",
+  "tested": "19 disposable local Linux root synthetic standard-library tests (including host-only HMAC/retained-artifact tampering); no ERP/DB/Docker boundary exercised",
   "native_integration_verified": false,
   "native_dump_executed": false,
   "database_or_Redis_API_used": false,
@@ -15,7 +15,7 @@
   "checks": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/linux-tests.txt",
-      "integrity_sha256": "85536c4bb45f3f40606acac23e942b4ad4622f52e757d27a327381fea432f9b6",
+      "integrity_sha256": "04956d653415e28df9af173806d030ca36e0fa1822c3535252b807e13da4c434",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
@@ -39,7 +39,7 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/execution-bindings.json",
-      "integrity_sha256": "0db3e575389c9a4fde22137c2012b37a08abfc386bef11b10f4e47356e04bbc1",
+      "integrity_sha256": "9bf06b79521a5e45ba1800e718ccfb0900b17227817f280b399bcba631fbcb59",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     }
@@ -49,5 +49,5 @@
     "Native privilege/catalog query: forbidden in candidate preparation",
     "Original R2 software/backend repair: user explicitly excludes repeat remediation"
   ],
-  "integrity_sha256": "78b011463246f4ea7c4ff8733812c1b965b07c717044bb1f15b8f249c6054203"
+  "integrity_sha256": "e39a4a5df864f75589821af2db867abe5cf5c996e5fe98755f3aa0062d404655"
 }

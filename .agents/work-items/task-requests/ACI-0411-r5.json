@@ -102,7 +102,7 @@
   ],
   "expected_outputs": [
     "可执行闭合7runtime+测试/ADR052/门禁模板和固定输入来源",
-    "18项Linux回归及只读原生binary/config/help实测",
+    "19项Linux回归及只读原生binary/config/help实测",
     "exact SHA独立安全审核，待owner单次执行决定；真实执行后再对账/终审"
   ],
   "acceptance_criteria": [
@@ -112,5 +112,5 @@
     "真实ERP已加载缓存与400要求形成原件/hash/身份/时间/范围/coverage对账；若独立安全复核或部署授权未到，明确实际缺口未完成、不得拿fixture代替；完成后交独立复核"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "4c2faf082a3d5386f239109dbb3e4ab3fd955fae0b97bea60fd18e18eea8be28"
+  "integrity_sha256": "eb06ae47c5d0573b9a768332af32f877698f8ee7b7ec5d6583a919e956aa2faa"
 }

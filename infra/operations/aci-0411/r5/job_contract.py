@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -32,7 +33,12 @@ def strict_json(raw):
         return result
     def constant(_):
         raise ValueError('NONFINITE_JSON_CONSTANT')
-    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+    def finite_float(raw_number):
+        value = float(raw_number)
+        if not math.isfinite(value):
+            raise ValueError('NONFINITE_JSON_NUMBER')
+        return value
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant, parse_float=finite_float)
 
 def execution_context(plan):
     return {**{k: plan[k] for k in ['layout', 'native_sources', 'scope', 'expected_services', 'expected_image']},

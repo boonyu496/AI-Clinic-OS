@@ -283,6 +283,10 @@ def verify_host(host_root):
             raise ValueError('CLOSED_HOST_ARTIFACT_SET_REQUIRED')
         if retain_hash(root / artifact['name']) != artifact['sha256']:
             raise ValueError('HOST_PRIVATE_ARTIFACT_CHANGED')
+    names = [v['name'] for v in record['private_artifacts']]
+    if (len(names) != len(set(names)) or not {'manifest.json', 'audit.jsonl', 'native.stderr', 'guard.json',
+            'host-witness-ack.json', 'archive.sql.gz', 'snapshot.json', 'reconciliation.json'} <= set(names)):
+        raise ValueError('COMPLETE_HOST_ARTIFACT_SET_REQUIRED')
     return {'host_signature_and_artifact_bindings_verified': True, 'history_read_authorized': False, 'whole411_closed': False}
 
 if __name__ == '__main__':

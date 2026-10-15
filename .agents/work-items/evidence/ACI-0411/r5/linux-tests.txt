@@ -5,6 +5,7 @@ test_crc_hash_size_symlink_and_mode_rejected (__main__.ArchiveTests.test_crc_has
 test_nonempty_up_requires_native_expansion (__main__.ArchiveTests.test_nonempty_up_requires_native_expansion) ... ok
 test_private_fifo_rejected_without_blocking (__main__.ArchiveTests.test_private_fifo_rejected_without_blocking) ... ok
 test_container_symlink_and_hardlink_never_followed_or_chmod (__main__.HostFailureTests.test_container_symlink_and_hardlink_never_followed_or_chmod) ... ok
+test_host_only_hmac_and_artifact_tampering (__main__.HostFailureTests.test_host_only_hmac_and_artifact_tampering) ... ok
 test_timeout_retains_failure_record_and_postcheck (__main__.HostFailureTests.test_timeout_retains_failure_record_and_postcheck) ... ok
 test_kernel_parent_death_before_guard_spawn (__main__.ProcessTests.test_kernel_parent_death_before_guard_spawn) ... ok
 test_missing_witness_preserves_early_native_error (__main__.ProcessTests.test_missing_witness_preserves_early_native_error) ... ok
@@ -18,6 +19,6 @@ test_owner_exact_layout_gate (__main__.ProtocolTests.test_owner_exact_layout_gat
 test_strict_json (__main__.ProtocolTests.test_strict_json) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 1.496s
+Ran 19 tests in 1.497s
 
 OK

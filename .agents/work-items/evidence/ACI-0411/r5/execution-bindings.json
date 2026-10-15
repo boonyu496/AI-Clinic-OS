@@ -3,8 +3,8 @@
   "isolated_base": "7c5ad720199a4e783c9e115f3a580722e944576c",
   "runtime_source_map": {
     "r5/archive_projection.py": "0238139fbc547a2297e78ccfc87e6f16efe297ef7ef659e43b39c2f8e3ec802d",
-    "r5/job_contract.py": "e5e9fcb60c272a198f353d25768c20fab64d4164b5b003b161f5bb3152bdda97",
-    "r5/launch_job.py": "4a6c3aadb0bee804679eb4d8126d343f37cd7e4b8d0b340bd1e2f5abe77c2fbb",
+    "r5/job_contract.py": "1ae5ebda40c857a46a5d4f5fd336c639dc7c5019be3c0c80a826e22cf5a88f3d",
+    "r5/launch_job.py": "a82cc77b2d41f0f432d4758b781c208895ed57fca107086747be6c5ad0cd6f6c",
     "r5/native_job.py": "a170333a6b61592adb76a7575163d83e788a36d5856fb6f142404871619e98ed",
     "r5/prepare_job.py": "19aaef9c4f582705a45d228ddc9e18a534d7dd6b33216972b0c5f46a256f8a23",
     "r5/process_guard.py": "6f3691b56e89baf7468dd23e6327ca809f93e167b887f8be612b00114a823068",
@@ -14,7 +14,7 @@
     "r2/snapshot_evidence.py": "f84b1d48b8c31de49a03a1daa0cd25cda48eda02bc7fa027e1e9838ffdd254e7",
     "r2/verify_evidence.py": "b4f61ebfcd5b66eaf6c112577a9e2000c3a43259433b7c1ebee25e165b17cb4d"
   },
-  "bundle_sha256": "4fc8b044d709d339d32e6be700eb8f4c03fab1c0acd3e448e58850a122d9377d",
+  "bundle_sha256": "176897b694542df9b713476e4c844ce77eb21b478868038f393f8a907811046d",
   "execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
   "scope_sha256": "bd8581f0b199624b0acfbde0d86f881eeb314058e6335600479b5748eee6b675",
   "fixed_input_hashes": {
@@ -33,5 +33,5 @@
   "single_transaction": false,
   "max_seconds": 30,
   "whole411_closed": false,
-  "integrity_sha256": "97e2929cc2ebdb5e8c890943f3c5bfc6417933b4765a99a4bf7c7b7be6f9df75"
+  "integrity_sha256": "25bffbb7c6e1ec222112796b41478d47a4f898c3fca08c47e55678c64fd029e8"
 }

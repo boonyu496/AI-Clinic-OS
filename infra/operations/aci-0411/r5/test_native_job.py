@@ -89,7 +89,7 @@ class ProtocolTests(unittest.TestCase):
                 validate_gate({**m, field: value}, a, '3' * 64, '4' * 64)
 
     def test_strict_json(self):
-        for raw in ['{"x":1,"x":2}', '{"x":NaN}', '{"x":Infinity}', '{"x":-Infinity}']:
+        for raw in ['{"x":1,"x":2}', '{"x":NaN}', '{"x":Infinity}', '{"x":-Infinity}', '{"x":1e999}']:
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 strict_json(raw)
         self.assertEqual(strict_json('{"x":1}'), {'x': 1})
@@ -298,6 +298,38 @@ class ProcessTests(unittest.TestCase):
                 if parent.poll() is None: parent.kill(); parent.wait()
 
 class HostFailureTests(unittest.TestCase):
+    @unittest.skipUnless(os.geteuid() == 0, 'Requires disposable Linux root-owned fixture, no ERP')
+    def test_host_only_hmac_and_artifact_tampering(self):
+        import hmac
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            state = {launch_job.BACKEND: {'ID': 'fixture-ID', 'image': 'fixture-image'}}
+            plan = {'source_sha': 'a' * 40, 'run_id': 'SYNTHETIC', 'layout': {'native_binary_sha256': 'b' * 64},
+                    'inputs': {'owner-approval.json': {'sha256': 'c' * 64}, 'independent-review.md': {'sha256': 'd' * 64}}}
+            write_new(root / 'launch-plan.json', canonical(plan)); write_new(root / 'manifest.json', b'SYNTHETIC')
+            observed = {'run_id': 'SYNTHETIC', 'native_exe_sha256': 'b' * 64, 'container_ID': 'fixture-ID', 'image_ID': 'fixture-image',
+                        'manifest_sha256': source_hash(root / 'manifest.json')}
+            key = b'k' * 32; write_new(root / 'host-witness-key.hex', key.hex().encode())
+            witness = {'observation': observed, 'host_hmac_sha256': hmac.new(key, canonical(observed), hashlib.sha256).hexdigest()}
+            write_new(root / 'host-native-process-witness.json', canonical(witness))
+            write_new(root / 'host-witness-ack.json', canonical(witness))
+            for name in ['audit.jsonl', 'native.stderr', 'guard.json', 'archive.sql.gz', 'snapshot.json', 'reconciliation.json']:
+                write_new(root / name, b'SYNTHETIC')
+            artifacts = [{'name': p.name, 'sha256': source_hash(p)} for p in root.iterdir()
+                         if p.name in {'manifest.json', 'audit.jsonl', 'native.stderr', 'guard.json', 'host-witness-ack.json', 'archive.sql.gz', 'snapshot.json', 'reconciliation.json'}]
+            record = {'source_sha': 'a' * 40, 'plan_sha256': source_hash(root / 'launch-plan.json'), 'owner_approval_sha256': 'c' * 64,
+                      'review_sha256': 'd' * 64, 'before': state, 'after': state, 'all_ten_services_unchanged': True,
+                      'native_job_exit': 0, 'failure': None, 'native_termination_postcheck': {'native_processes_remaining': 0}, 'private_artifacts': artifacts}
+            write_new(root / 'host-witness.json', canonical(record))
+            self.assertTrue(launch_job.verify_host(root)['host_signature_and_artifact_bindings_verified'])
+            (root / 'archive.sql.gz').write_bytes(b'TAMPERED')
+            with self.assertRaisesRegex(ValueError, 'ARTIFACT_CHANGED'): launch_job.verify_host(root)
+            (root / 'archive.sql.gz').write_bytes(b'SYNTHETIC')
+            witness['observation']['native_exe_sha256'] = '0' * 64
+            (root / 'host-native-process-witness.json').write_bytes(canonical(witness))
+            (root / 'host-witness-ack.json').write_bytes(canonical(witness))
+            with self.assertRaisesRegex(ValueError, 'HOST_SIGNATURE'): launch_job.verify_host(root)
+
     def test_timeout_retains_failure_record_and_postcheck(self):
         # Substituted Docker boundary: validates host failure finalization only.
         import types
