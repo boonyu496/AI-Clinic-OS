@@ -1,0 +1,19 @@
+{
+  "candidate_sha": "a964340dee534a3a5cf7301471764f3e0d145065",
+  "source_tree": "858e4d03a500cd6fabeafa4589d57dbd2ff06bde",
+  "path_bindings": 47,
+  "stage_scope_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r2/stage-scope.txt",
+    "integrity_sha256": "6e3a172325fe8057bc2aa4978b2f042123298174f92ff6049429ac0d6891fa4e"
+  },
+  "source_scope_check_stdout": "REQUEST_FULFILLMENT=PASS requirements=31 changed_paths=47\n",
+  "source_clean_before_evidence": true,
+  "raw_equal_git_blobs": true,
+  "source8py_final_fixture_bound": true,
+  "old8py_runtime_APVR_UI7": "BYTE_UNCHANGED",
+  "real17HTTP_source15_backup2": "OBSERVED_NOT_CACHE_FRESHNESS_OR_GLOBAL_SNAPSHOT_PROOF",
+  "review": "PREDEPLOYMENT_INDEPENDENT_SECURITY_PENDING",
+  "whole411": "NOT_COMPLETE",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "17adacd90ef7c1c6bc2c09cc9105509787fd30875339a72b5aa19d2ba4c07d48"
+}
