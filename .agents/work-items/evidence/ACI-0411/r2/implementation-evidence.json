@@ -1,0 +1,94 @@
+{
+  "work_item_id": "ACI-0411",
+  "phase": "R2_IMPLEMENTED_SOFTWARE_TESTED_PENDING_INDEPENDENT_SECURITY_REVIEW",
+  "operational_source_bindings": [
+    {
+      "path": "infra/operations/aci-0411/r2/linux_fixture.py",
+      "raw_sha256": "79d29abb9906d10a300c4998599ff8e92458162203e1e502d08ed45c2521ecda"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/native_collect.py",
+      "raw_sha256": "9b05842d96411c83bbc4f2792143dafe267913d24c5535cf9aa8780e99566182"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/native_configuration.py",
+      "raw_sha256": "e13134c3acd1e1ef37b9e3b6b4c474336cd56b3491010c372c076be378a131ea"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/prepare_run.py",
+      "raw_sha256": "fbd9cdf0d82e9244b29446a9f6bd3f269645667f34121ab807163b8e9d419d46"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/request_evidence.py",
+      "raw_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/snapshot_evidence.py",
+      "raw_sha256": "f84b1d48b8c31de49a03a1daa0cd25cda48eda02bc7fa027e1e9838ffdd254e7"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/test_evidence.py",
+      "raw_sha256": "7478d7819b5a0a4266462998f22e66b36bc87baf8f4cd77c5224ffd215189f70"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/verify_evidence.py",
+      "raw_sha256": "b4f61ebfcd5b66eaf6c112577a9e2000c3a43259433b7c1ebee25e165b17cb4d"
+    }
+  ],
+  "operational_python_files": 8,
+  "software_unit_tests": 25,
+  "software_fixture": {
+    "grade": "ACTUAL_LINUX_GUNICORN_PRELOAD_WSGI_CLOSE_SYNTHETIC_NOT_ERP",
+    "result": {
+      "state": "CORRELATED_REQUEST_LOCAL_OBSERVATIONS_VERIFIED",
+      "workers": 2,
+      "receipts": 32,
+      "source_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+      "request_local_capture_proven": true,
+      "database_cache_freshness_proven": false,
+      "global_history_snapshot_proven": false,
+      "all400requirements_proven": false,
+      "history_read_authorized": false
+    },
+    "native_collector_to_verifier_CLI_pipeline": true,
+    "fixture_unsigned_admin_identity_GETs": 2,
+    "source_hashes": {
+      "linux_fixture.py": "79d29abb9906d10a300c4998599ff8e92458162203e1e502d08ed45c2521ecda",
+      "native_collect.py": "9b05842d96411c83bbc4f2792143dafe267913d24c5535cf9aa8780e99566182",
+      "native_configuration.py": "e13134c3acd1e1ef37b9e3b6b4c474336cd56b3491010c372c076be378a131ea",
+      "prepare_run.py": "fbd9cdf0d82e9244b29446a9f6bd3f269645667f34121ab807163b8e9d419d46",
+      "request_evidence.py": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+      "snapshot_evidence.py": "f84b1d48b8c31de49a03a1daa0cd25cda48eda02bc7fa027e1e9838ffdd254e7",
+      "test_evidence.py": "7478d7819b5a0a4266462998f22e66b36bc87baf8f4cd77c5224ffd215189f70",
+      "verify_evidence.py": "b4f61ebfcd5b66eaf6c112577a9e2000c3a43259433b7c1ebee25e165b17cb4d"
+    },
+    "key": "PUBLIC_FIXTURE_VECTOR_ONLY_NOT_ERP_SECRET"
+  },
+  "actual_native_observation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r2/native-configuration-observation.json",
+    "integrity_sha256": "b6766d40c1a543da11e16f854b5fa0bcd20b2bb15d009aa1072d43fd3c9b3147"
+  },
+  "native_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r2/native-source-index.json",
+    "integrity_sha256": "24f40714bcdabc9b9085d3c728d3fb19bd5a3738c93401c34d1cd15c3b21d506"
+  },
+  "backup_availability_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r2/backup-availability.json",
+    "integrity_sha256": "bf0f38c241e8f12453f0a0685ba75eb5a8bd4503b367d5094949ac237be2f0a9"
+  },
+  "runtime_preservation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r2/runtime-preservation.json",
+    "integrity_sha256": "32ce019246d55d24505304284596b9fa1b28a26e902d1eee529b36300edff30c"
+  },
+  "actual_R2_ERP_local_samples": 0,
+  "actual_native_consistent_job_audit": "NOT_PROVIDED",
+  "original8py_modified": false,
+  "old_runtime_evidence_modified": false,
+  "new_facility_deployed": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "8b48d97fb10b2ff3b35d791ae9a9f32ad5e8903b545d52ba277bff6bef62d281",
+  "private_evidence_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r2/private-evidence-index.json",
+    "integrity_sha256": "6c96a1e31b4e493302812db501a0918f2f61e852dd53456915bb70c626b7bd56"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "all10_service_identity_image_start_restart_equal_prior_deployment": true,
+  "backend_running": true,
+  "backend_health": "healthy",
+  "r2_manifest_environment_present": false,
+  "r2_mount_present": false,
+  "existing_observer_code": [
+    {
+      "name": "gunicorn.conf.py",
+      "raw_sha256": "787cbf82c0177391e3397193f9bfdbac4a59cbc8df2b896a3698da8acfbcf840"
+    },
+    {
+      "name": "gunicorn_observer.py",
+      "raw_sha256": "bcae6a480816f5bd289d7241a866cebc3067b58c08366f438586d5d4943b223f"
+    },
+    {
+      "name": "linux_fixture.py",
+      "raw_sha256": "4e9b1b0e2ef4fe654b05b3ad34849eba99145bde0d43b76f1d2eb79df98384c4"
+    },
+    {
+      "name": "native_collect.py",
+      "raw_sha256": "1fb6b073ce6ef38e59c6da61d6fd6c4fc593218a0e03c2ca31bc5a7d600dd9b8"
+    },
+    {
+      "name": "prepare_run.py",
+      "raw_sha256": "908a63b16ad7852fbecb2871fa027b44709d7e446b09db3300c85f7e805d8b1b"
+    },
+    {
+      "name": "test_worker_snapshot.py",
+      "raw_sha256": "e74692c3b1726c7228c11cd64c9508fc0da86778f8b21f30aa43295305525eb6"
+    },
+    {
+      "name": "verify_receipts.py",
+      "raw_sha256": "7ab27eb89136ba230ce8fe50ddcfef09c3705f84d968883346daf3ca0414d612"
+    },
+    {
+      "name": "worker_snapshot.py",
+      "raw_sha256": "5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46"
+    }
+  ],
+  "R2_installed": false,
+  "ERP_restart_requested": false,
+  "cache_clear_or_permission_change_requested": false,
+  "integrity_sha256": "3a49cf621a0e8142806cffd1cdc46de18db999fba412d6b4d3ecfbe4533e365f"
+}

@@ -557,3 +557,6 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 
 - ACI0411同工单真实ERP阶段：已审observer部署、2worker24回执/70元数据/18诊断/20源，对账完成待最终独立运行复核；原五项严格门禁/历史BLOCKED保持。
+
+
+- ACI0411 R2四类返修：8新增运维py/25unit/实际WSL2worker32合成签名+2身份GET/CLI；真实17读取/15源/2备份hash，待独立安全复核，R2未装入且整体未关闭。

@@ -653,3 +653,6 @@ AP041001接受410全39。411在infra/operations/aci-0411实现8py取证器/短�
 
 
 - ACI0411同一工单继续到最终运行态独立复核：[真实ERP取证](ACI-0411-W12-REAL-ERP-EVIDENCE.md)已执行2/2worker24回执、70配置/18诊断/20源。剩余角色/UserPermission cachefreshness和历史版本一致性按400原要求处理，不新开仅方案工单、不自动放行历史。
+
+
+- ACI0411 R2继续：[四类返修](ACI-0411-W12-R2-REMEDIATION.md)已实施8py和实际补件；下一步独立安全复核精确新候选及25unit/WSL2worker32合成样本，不把代码PASS当四项实证闭环，不重启/热注入ERP。

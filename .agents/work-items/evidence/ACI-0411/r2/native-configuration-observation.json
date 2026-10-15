@@ -1,0 +1,32 @@
+{
+  "work_item_id": "ACI-0411",
+  "operation": "NATIVE_R2_PERSISTED_CONFIGURATION_WINDOW",
+  "requests": 17,
+  "GET": 16,
+  "login_POST": 1,
+  "all200": true,
+  "original_items_each_window": 3,
+  "full_original_user_permission_scope_count": 0,
+  "explicit_roles": 3,
+  "native_installed_apps": 3,
+  "configuration_before_after_equal": true,
+  "User_modified_recorded": true,
+  "UserPermission_modified_recorded_for_each_row": true,
+  "database_cache_freshness_proven": false,
+  "request_local_cache_observed": false,
+  "global_snapshot_proven": false,
+  "reader_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/admin-native-reader.py",
+    "integrity_sha256": "203fb84f04a296561be2e3af947af59bd31006de3eace49d89392dda3e876390"
+  },
+  "collector_ref": {
+    "uri": "repo://infra/operations/aci-0411/r2/native_configuration.py",
+    "integrity_sha256": "e13134c3acd1e1ef37b9e3b6b4c474336cd56b3491010c372c076be378a131ea"
+  },
+  "private_receipt": {
+    "secure_ref": "secure://local/ACI-0411/r2/native-configuration-private.json",
+    "raw_sha256": "d2fe0c1b46aa092b55a87042ce8b270d59ca9258a44c4dc5fcdc43f0096fc0c2"
+  },
+  "history_read_authorized": false,
+  "integrity_sha256": "2ea23e6bb1ea68027da04d05b3c2bbce9aa8ff6c0630b7113c24fe635a708d23"
+}

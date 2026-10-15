@@ -1,0 +1,160 @@
+{
+  "work_item_id": "ACI-0411",
+  "artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/aci0411_r2_backup_headers.py",
+      "raw_sha256": "279e33ad7428dbdef7666bafaa1456e859140c901f5c183c649936cdb38123ce"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/aci0411_r2_backup_inventory.py",
+      "raw_sha256": "ada0fe1e532618cae6985b3cfe2764070be68da2a42cb374367c71063511c4e8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/aci0411_r2_native.py",
+      "raw_sha256": "e3df4669bd70197794318779c49e70eafb8015d3f17e972b3d43a46e3ad30e6f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/aci0411_r2_postcheck.py",
+      "raw_sha256": "ece59f80bd8d8d4c5a0436da0aa8bd8b0aa0dfc776c9522a0f4e097a6b815749"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/aci0411_r2_sources.py",
+      "raw_sha256": "55273adec67f660e8581eecc5ec2f6112d4c81f40eaee5658e70ca10b4eb1b02"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/attempt1-fixture-import-failure.txt",
+      "raw_sha256": "dfedcce17154df9e4b58e9d520862b69e41c133f131a95f83f14dbfff76fee08"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/attempt2-fixture-coverage-failure.txt",
+      "raw_sha256": "6d69b5e3ee75ed9ebb7497e0de5f12618fd0a923ac8190dd388f7604e436aa88"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/backup-headers-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/backup-inventory-private.json",
+      "raw_sha256": "5240da3e26c346d2a5e293916103668b54f547943f091bec842dcfedeed003b8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/backup-inventory-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe____init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__app.py",
+      "raw_sha256": "5701c5f2a9556e8874860546828b5dcc2f85533cf52383381f1d2012bf04f2ec"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__cache_manager.py",
+      "raw_sha256": "2aad57d7aa7cd80c2717e11ff292b602fde5e6695fbae174e2a242d614e09a25"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__core__doctype__installed_applications__installed_applications.py",
+      "raw_sha256": "99d511d623dff8389e90c791a716e880315b3d879a6844749c13007b5adef970"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__core__doctype__permission_inspector__permission_inspector.py",
+      "raw_sha256": "f517ded483a12b42fb139feac9049041bbcf04973313541ba6d5eb8c8674369c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__core__doctype__user_permission__user_permission.py",
+      "raw_sha256": "20975385a6d2a52e107b5f5998bd4f130d386bc75c610d5bd826c89968372098"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__database____init__.py",
+      "raw_sha256": "c78ea57b3fee7ca4299ece3e384dd62fa6e655e8d9c6e42f31307db4c20b7b29"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__database__database.py",
+      "raw_sha256": "45f269d55aeed098460e537053d5d78c4be5820acd0e09d3fa1247a704d4e329"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__database__mariadb__database.py",
+      "raw_sha256": "171c716f070ce2df0049ae3f721c348096bc6f66ce95f1321bf2c39658f99eb1"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__utils__backups.py",
+      "raw_sha256": "04647dc5d8abc6f7b7a2e59086949405c3de1f5ae70c120a4a75dc58a2064a76"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__utils__caching.py",
+      "raw_sha256": "95260b7ea1bda8133e1ac127a4bd90628f688450af4a7020e469bb57600329a5"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__utils__local.py",
+      "raw_sha256": "c0dc5f20ab71154962428150dc91b6e863666f62516a69c9d0b9b7b9d00e9c48"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/frappe__utils__redis_wrapper.py",
+      "raw_sha256": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/linux-fixture-private.json",
+      "raw_sha256": "2d33dcc1f1ebcffa8f98baba50c811a4bc35dc6b88455829bdd1d94584bbceee"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/linux-fixture-stderr.txt",
+      "raw_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/native-backup-headers-private.json",
+      "raw_sha256": "bd4dca7551e18036654bb13edfc1b2559ea6b60cc7d8c08d828da2a2b3e8465c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/native-configuration-private.json",
+      "raw_sha256": "d2fe0c1b46aa092b55a87042ce8b270d59ca9258a44c4dc5fcdc43f0096fc0c2"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/native-exec-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/native-source-index-private.json",
+      "raw_sha256": "82a920c015622f960f2006e70bd0ef41677574880fc3f0845647dece4293f072"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/native-wrapper-executed-private.py",
+      "raw_sha256": "135973a82f9fb0b5daa5290ef179688302e4026fe33429206f56da880c92e948"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/postcheck-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/runtime-preservation-private.json",
+      "raw_sha256": "cad0d8543af6de9a7e059464e6ad8a37df4b14d856076e21fed5e2a2b9a4ce8b"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/source-read-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/test-wheels.json",
+      "raw_sha256": "46a57ee24c44f6975ab836156a1015ee2330c7458ddfcfa8ff4cf3c5a40b6717"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/unit-final-stderr.txt",
+      "raw_sha256": "ef505a2d1320616936bf66d6d0c1d3494bf5d436744656299dc0ac7046e12393"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/r2/unit-final-stdout.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "real_keys_cookies_passwords_or_SQL_exported_to_local_evidence": false,
+  "fixture_manifest_key_is_public_test_vector_only": true,
+  "integrity_sha256": "b8f0045227f4318cc72491f5639ec0b63af525ca3135014e4ef9ef082f2a3b5b"
+}

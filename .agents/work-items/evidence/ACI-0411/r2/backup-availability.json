@@ -1,0 +1,29 @@
+{
+  "work_item_id": "ACI-0411",
+  "existing_native_backup_directory_present": true,
+  "files": 8,
+  "native_SQL_gzip_files": 2,
+  "archive_hashes": [
+    {
+      "raw_sha256": "ee1a5dc65b28aaaa9aea6626137f92871e7c3f1e0ed960d245a6e0fca6fa02f1",
+      "size": 1159837,
+      "mtime_ns": 1791353641346683079,
+      "header_sha256": "8a5deab62d95656f24761273addc4f8f251fe8a3eb6e065e6ae39897a1df6e6b"
+    },
+    {
+      "raw_sha256": "bf65d19e5b664f8b6a6a033dd160bff4a81798e5f486aa17b5b2f463cc8ad4b5",
+      "size": 1161887,
+      "mtime_ns": 1791354525766922010,
+      "header_sha256": "8a5deab62d95656f24761273addc4f8f251fe8a3eb6e065e6ae39897a1df6e6b"
+    }
+  ],
+  "read_extent": "RAW_BYTES_HASH_AND_NATIVE_COMMENT_HEADERS_ONLY_NO_SQL_ROW_PARSING",
+  "native_consistent_job_audit": "NOT_PROVIDED_NOT_PROVEN",
+  "new_backup_generated": false,
+  "raw_private_ref": {
+    "secure_ref": "secure://local/ACI-0411/r2/native-backup-headers-private.json",
+    "raw_sha256": "bd4dca7551e18036654bb13edfc1b2559ea6b60cc7d8c08d828da2a2b3e8465c"
+  },
+  "global_history_consistency_proven": false,
+  "integrity_sha256": "5248cd736271d4f5383972284beb94841c5106cb11cd7032de3e32cbd8b44b37"
+}

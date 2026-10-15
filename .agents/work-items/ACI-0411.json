@@ -47,14 +47,23 @@
     ".agents/work-items/validation-reports/ACI-0411-VR-041101.*",
     ".agents/work-items/evidence/ACI-0411-VR-041101/*",
     ".agents/work-items/evidence/ACI-0411/runtime/*",
-    "docs/governance/ACI-0411-W12-REAL-ERP-EVIDENCE.md"
+    "docs/governance/ACI-0411-W12-REAL-ERP-EVIDENCE.md",
+    ".agents/work-items/task-requests/ACI-0411-r2.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r2.json",
+    ".agents/work-items/validation-reports/ACI-0411-VR-041102.*",
+    ".agents/work-items/evidence/ACI-0411-VR-041102/*",
+    ".agents/work-items/evidence/ACI-0411/runtime/VR-041102-return-receipt.json",
+    ".agents/work-items/evidence/ACI-0411/r2/*",
+    "infra/operations/aci-0411/r2/*",
+    "docs/governance/ACI-0411-W12-R2-REMEDIATION.md",
+    "docs/adr/ADR-051-REQUEST-EVIDENCE-AND-NATIVE-SNAPSHOT.md"
   ],
   "forbidden_actions": [
     "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
     "不直连DBRedis、不调用get_hooks/get_server_script_map/get_value生成器、清cache/角色重置或运行脚本/任意查询，不导出患者/全量cache/凭据",
     "不修改vendor/注入debugger或dump进程，不将fixture/新worker/重启后的状态追认为旧409当时证据",
     "未独立安全复核和部署授权不装入ERP现有worker；无库存/临床/Release写，不自行最终验收",
-    "当前runtime续作只允许runtime TaskRequest新增路径；旧allowed_paths保留用于历史账本追溯，不授权重写原8py/旧397至411证据或旧APVR。"
+    "原runtime阶段只允许其runtime TaskRequest路径；R2当前只允许R2 TaskRequest新增路径；旧allowed_paths保留用于历史账本追溯，不授权重写原8py/旧397至411证据或旧APVR。"
   ],
   "acceptance_criteria": [
     "AP041001接受VR041001 exact39，原unverified/FAIL与408分类器旧证据保持",
@@ -67,16 +76,20 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
-    "uri": "repo://.agents/work-items/task-requests/ACI-0411-runtime.json",
-    "integrity_sha256": "18059190442226452d446bbbb57e93d4ba62b46490d8f844ec2208833ff57fb1"
+    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r2.json",
+    "integrity_sha256": "60855a0f4945a5795b7c81d1e877ff3857940ad9181cc323689edabc4e12bdce"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/approvals/ACI-0411-runtime-deployment-authorization.json",
-    "integrity_sha256": "7e3b42e65f7c25a3b0ac2133eb0c3fbcbb6e795e1ef642752836fb7383b1c69e"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r2/owner-r2-authorization.md",
+    "integrity_sha256": "dc8618aa249e8f342ada2dd2a21c99645a5d8e0ea9f49f61c3375a5816415abe"
   },
-  "integrity_sha256": "1b57c64d87a30602597edf3b3e0e0e8c21c58e75a46d727cee2de3cd8ad1b518",
+  "integrity_sha256": "c098751fc8c05a2794dbcb7624680acb808927422bd55471dc0bf89366f1a190",
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-runtime.json",
-    "integrity_sha256": "cfe6eb371931a25a0100611a9ccc919fb06b0cea18f24803f2b619153a98f470"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r2.json",
+    "integrity_sha256": "f10becb1ecdf91638564ca482d5358e352a9b622ca499174785e97c8f16a38b5"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0411-VR-041102.json",
+    "integrity_sha256": "ac529f9eefff63856fcec94255b9fcead81b428ea18cdbdfe75bdee77af1782c"
   }
 }

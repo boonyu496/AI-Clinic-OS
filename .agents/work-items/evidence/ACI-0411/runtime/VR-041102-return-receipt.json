@@ -1,0 +1,104 @@
+{
+  "work_item_id": "ACI-0411",
+  "recorded_by": "codex@host",
+  "at": "2026-10-15T15:23:46.364545+08:00",
+  "event": "REVIEW_RETURN_ACKNOWLEDGED_NOT_OWNER_ACCEPTANCE",
+  "report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0411-VR-041102.json",
+    "integrity_sha256": "ac529f9eefff63856fcec94255b9fcead81b428ea18cdbdfe75bdee77af1782c"
+  },
+  "conclusion_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+    "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+  },
+  "reviewed_candidate_sha": "ffd1925e5278b43745fee25cc551f519fd6b8ba8",
+  "review_base_sha": "ddcddb7f16fe030483023304d95363673bacdaff",
+  "reviewed_tree_sha": "a0103fa4d16c0921b4c0f42e409df6dbfc48e60c",
+  "reviewed_paths": 37,
+  "deployed_source_sha": "ec968f7d2e27c0d1ae4aed8fd57e8c20eaa6964c",
+  "deployed_source_paths": 49,
+  "assessment": "CONFIRMED",
+  "scoped_result": "CONDITIONAL_PASS",
+  "whole_closure": "REQUEST_CHANGES",
+  "whole_workitem_accepted": false,
+  "owner_scoped_AP_created": false,
+  "retained_unverified_items": [
+    "Role-cache contents and their database freshness remain unproven; native effective roles are not that proof",
+    "User Permission cache freshness and later full-history query visibility remain unproven",
+    "Request-local doc_events expansion and installed-app cache consistency with the database remain unproven",
+    "The worker-local locked sample is not a global atomic or versioned history snapshot",
+    "Scoped zero script, count, and list observations do not prove global absence",
+    "All five ACI-0400 completeness requirements remain NOT_SATISFIED and history reading remains BLOCKED",
+    "The expired manifest was not renewed and does not authorize a new observation",
+    "No new ERP business call, cache clear, permission grant, database or Redis connection, ERP restart, PG, FHIR, clinical E2E, business build, merge, or deployment was run by this review"
+  ],
+  "retained_FAIL_results": [
+    {
+      "command": "REQUEST_CHANGES: closing ACI-0411 requires role and User Permission cache database freshness, request-local and installed-app cache, and global history consistency; those remain unproven, the five ACI-0400 gates stay NOT_SATISFIED, and history stays BLOCKED",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    }
+  ],
+  "remaining_items": [
+    {
+      "id": "R2-ROLE-FRESHNESS",
+      "status": "CONFIRMED_OPEN",
+      "required_evidence": "同一原Inventory角色缓存实际值与有版本的原生持久配置逐项一致，覆盖自动/profile角色及同一请求/worker/时间来源；不得把6roles/debug自身当DB新鲜度证明。",
+      "current_facility_limit": "原生get_roles读frappe.cache.hget roles；已部署观察器只窥ClientCache两map，不能靠增加ClientCache键名得到该值或DB版本。"
+    },
+    {
+      "id": "R2-USERPERMISSION-FRESHNESS",
+      "status": "CONFIRMED_OPEN",
+      "required_evidence": "固定原用户实际User Permission缓存、所有适用链接/祖先规则及原生持久配置在同一版本对账；拒绝用受限doctype的0count或readtrue代替。",
+      "current_facility_limit": "原生get_user_permissions在MISS会读配置并hset；不能当纯观察调用来伪造旧resident状态；当前两map回执不含此用户缓存。"
+    },
+    {
+      "id": "R2-REQUEST-LOCAL-AND-INSTALLED-APPS",
+      "status": "CONFIRMED_OPEN",
+      "required_evidence": "实际请求local已展开doc_events和实际installed-app request-cache对应值/版本/来源，与merge内容及持久配置同窗关联。",
+      "current_facility_limit": "local.doc_events_hooks及request_cache get_installed_apps属于请求层；现观察器的post_request只记录两map，静态展开和apps_on_bench列表不能冒充实际local/site installed列表。"
+    },
+    {
+      "id": "R2-HISTORY-CONSISTENCY",
+      "status": "CONFIRMED_OPEN",
+      "required_evidence": "ERP维护方已有的、可审的原生事务快照/不可变版本导出及完整性边界、权限适用性和前后版本绑定，覆盖后续完整历史/订单读取。",
+      "current_facility_limit": "worker-local锁/两窗相等/24一致投影均不是全局历史快照；不通过空查询、直接SQL/Redis或经营冻结替代。"
+    }
+  ],
+  "source_basis": [
+    {
+      "kind": "roles",
+      "secure_ref": "secure://local/ACI-0409/apps__frappe__frappe__permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "kind": "user_permission",
+      "secure_ref": "secure://local/ACI-0409/apps__frappe__frappe__core__doctype__user_permission__user_permission.py",
+      "raw_sha256": "20975385a6d2a52e107b5f5998bd4f130d386bc75c610d5bd826c89968372098"
+    },
+    {
+      "kind": "installed_apps_and_doc_events",
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe____init__.py.source",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    }
+  ],
+  "new_remote_calls": 0,
+  "new_observation_or_restart_authorized_by_report": false,
+  "new_repair_code_implemented": false,
+  "next_action": "同一411处理四项补证；先确认可用的已审维护方原生入口，若须新增进程内设施则形成新候选独立安全复核，不覆写既审8py、不借DEPLOY041101扩大部署或自行重启。",
+  "all5_400requirements": "NOT_SATISFIED",
+  "history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "c5b25f823a035ad53f3c41d0f5165d82b8b26b4111c2b913a8baaacdb56e7a1d"
+}

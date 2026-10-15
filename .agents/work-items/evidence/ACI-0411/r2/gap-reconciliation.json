@@ -1,0 +1,69 @@
+{
+  "work_item_id": "ACI-0411",
+  "report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0411-VR-041102.json",
+    "integrity_sha256": "ac529f9eefff63856fcec94255b9fcead81b428ea18cdbdfe75bdee77af1782c"
+  },
+  "retained_unverified_items": [
+    "Role-cache contents and their database freshness remain unproven; native effective roles are not that proof",
+    "User Permission cache freshness and later full-history query visibility remain unproven",
+    "Request-local doc_events expansion and installed-app cache consistency with the database remain unproven",
+    "The worker-local locked sample is not a global atomic or versioned history snapshot",
+    "Scoped zero script, count, and list observations do not prove global absence",
+    "All five ACI-0400 completeness requirements remain NOT_SATISFIED and history reading remains BLOCKED",
+    "The expired manifest was not renewed and does not authorize a new observation",
+    "No new ERP business call, cache clear, permission grant, database or Redis connection, ERP restart, PG, FHIR, clinical E2E, business build, merge, or deployment was run by this review"
+  ],
+  "retained_FAIL_results": [
+    {
+      "command": "REQUEST_CHANGES: closing ACI-0411 requires role and User Permission cache database freshness, request-local and installed-app cache, and global history consistency; those remain unproven, the five ACI-0400 gates stay NOT_SATISFIED, and history stays BLOCKED",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R2-ROLE-FRESHNESS",
+      "status": "PARTIAL_REAL_CONFIGURATION_PLUS_IMPLEMENTED_CAPTURE_NOT_RUNTIME_CLOSED",
+      "actual_verified_components": "当前原用户/User.modified/roles/profile两窗一致；原生17全200，源已绑定。",
+      "remaining_evidence": "实际R2驻留角色值及其与同版本native snapshot/当前配置的新鲜度证明。"
+    },
+    {
+      "id": "R2-USERPERMISSION-FRESHNESS",
+      "status": "PARTIAL_REAL_CONFIGURATION_PLUS_IMPLEMENTED_CAPTURE_NOT_RUNTIME_CLOSED",
+      "actual_verified_components": "全部原用户权限规则而非局部doctype的count/list0、版本和两窗对账；R2局部值/快照比对已实现。",
+      "remaining_evidence": "实际R2 UserPermission值/完整hash，独立原生snapshot及链接规则覆盖证明。"
+    },
+    {
+      "id": "R2-REQUEST-LOCAL-AND-INSTALLED-APPS",
+      "status": "PARTIAL_REAL_CONFIGURATION_PLUS_IMPLEMENTED_CAPTURE_NOT_RUNTIME_CLOSED",
+      "actual_verified_components": "原生installed-app顺序3项已读；WSGI close前捕获和local/resident展开对账实际Linux合成验证。",
+      "remaining_evidence": "实际R2请求local/installed-app cache样本及source/worker/actor/时点对账。"
+    },
+    {
+      "id": "R2-HISTORY-CONSISTENCY",
+      "status": "PARTIAL_REAL_CONFIGURATION_PLUS_IMPLEMENTED_CAPTURE_NOT_RUNTIME_CLOSED",
+      "actual_verified_components": "2现存sql.gz原件hash/头已取得；保守只读解析/原生job审计/hash/版本核验和业务表承诺已实现。",
+      "remaining_evidence": "独立批准的真实native-job审计/DDL与引擎/完整性/cutoff/原件；不得造审计或自行运行dump。"
+    }
+  ],
+  "all4_closed": false,
+  "all5_400requirements": "NOT_SATISFIED",
+  "old408_classifier_changed": false,
+  "history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "new_facility": "IMPLEMENTED_NOT_DEPLOYED_OWNER_NO_RESTART",
+  "same_workitem": true,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "f614645eeaf491332eefa8a8244cd5d34c9682d667bf6cdcdb85f26f208465de"
+}

@@ -22549,3 +22549,12 @@ ERP经营/Medplum临床/Knowledge与权限审计医生确认不变，0业务UI/A
 # codex@host | 2026-10-15T14:46:51.050616+08:00 | ACI0411真实ERP部署取证完成到待独立复核
 
 目标：按owner授权部署已审ec968候选并实际补证。完成：2worker/24签名驻留回执，70原生配置读取两窗相等、18诊断3Item同6角色/readtrue、20静态源。第一fetch12GET200零回执作为失败保留，显式Host原生HTTP后采得24。变更：411 runtime metadata/evidence/newdoc、部署授权/VR041101原件；既审8py和旧APVR/408分类器/业务UI不改。实际检查见runtime/verification.json和deployment-manifest；最终候选SHA见runtime/candidate.json。数据归属/权限/审计/临床确认规则不改，原生auth/dispatch可更新缓存会话日志，无业务库存/权限/临床写或历史导出；无迁移/API/依赖。当前400严格五项不满足，角色/UserPermission缓存DB新鲜度、requestlocal/installedappcache/全局历史一致性仍未证；不是整体终验/生产就绪。下一步cursor独立复核完整运行阶段和主机HMAC原件，保留原VR041101未知/范围外FAIL；不自动放行。建议karpathy-guidelines，证据复算按私有安全说明，GO_LIVE_WITHHELD。
+
+
+## codex@host | 2026-10-15T16:24:02.280543+08:00 | ACI0411 R2设施返修交部署前安全复核
+
+目标：按owner同工单四类返修指令做实证与必要新增设施。实际结果：17原生请求1login/16GET全200，两窗原User/三Item版本、全原用户UserPermission0与原生安装应用顺序3一致；15固定native源；2已存sql.gz原件hash/头，未解析SQL行/新建backup，缺native job一致性审计不伪造。8个新增r2 Python文件实现WSGI close前局部只窥/原生固定采集/签名与覆盖/原生备份只读解析/版本对账，25unit与实际WSL Gunicorn23/preload2worker32签名+2身份GET/CLI通过；合成不是ERP样本。早期导入V1和覆盖不足失败保留，未弱化标准。
+
+变更：411 r2 metadata/evidence/code/README/ADR051/doc。冻结V1八文件、旧runtime/APVR/408分类器/UI7不改；无业务API/schema/迁移/依赖变更。结束时10服务ID/image/start/restart、原8py和healthy核对不变，R2未装入；无直接DBRedis/清cache/赋权/restart/库存临床写/历史查询。native auth/dispatch可能更改会话cache/日志及执行既有hooks，不称无全局副作用。
+
+剩余：实际R2局部值与独立真实native-job/快照一致性尚缺，四项/400五项及历史BLOCKED、GO_LIVE_WITHHELD保持。原VR041102 CONDITIONAL_PASS/REQUEST_CHANGES及未证/FAIL逐字保留，不作整体签收。下一位cursor按r2/candidate完整source/parent/tree审8py/25unit/Linuxfixture/真实补件和backup解析反例；这是部署前安全复核，owner不重启约束下不安装。私有C:/Temp/ACI-0411-R2-private-review.md。建议karpathy-guidelines。

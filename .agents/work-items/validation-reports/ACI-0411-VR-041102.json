@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-041102",
+  "work_item_id": "ACI-0411",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "ffd1925e5278b43745fee25cc551f519fd6b8ba8",
+  "commands": [
+    "detached checkout of runtime source ffd1925e parent and review_base ddcddb7f tree a0103fa4; evidence commit a1bbb056 was not the review source",
+    "independent binding of 37 runtime paths and unchanged deployment source ec968f7d with its 49 paths and eight Python files",
+    "read-only host recompute of 24 receipt HMACs as uid 1000 using the expired manifest and verify_receipts.verify",
+    "read-only comparison of live image, mounts, service identity, and the prepared rollback command",
+    "local replay of the retained first-fetch failure, 70 configuration reads, 18 inspector requests, 20 sources, and 28 doc_events references",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base ddcddb7f16fe030483023304d95363673bacdaff",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "git diff --check ddcddb7f16fe030483023304d95363673bacdaff HEAD"
+  ],
+  "results": [
+    {
+      "command": "Runtime source ffd1925e review_base ddcddb7f tree a0103fa4 binds 37 paths; deployment source ec968f7d and its eight Python files are unchanged and match the host bytes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    },
+    {
+      "command": "DEPLOY-041101 is recorded and retains the original VR-041101 unverified sentences and both FAIL results verbatim; the 408 classifier blob is unchanged",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    },
+    {
+      "command": "Host uid-1000 HMAC recompute verifies 24 resident receipts, two external workers, original Inventory identity, nonce, time window, TTL, and source; the six proof flags stay false",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    },
+    {
+      "command": "Live image, read-only code mount, data volumes, service identity, and prepared rollback match the deployment record; this review did not restart ERP",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    },
+    {
+      "command": "The first 12 HTTP 200 identity GETs remain a zero-receipt failure outside the 24; 70 configuration reads and 18 inspector requests agree with resident projection zeros, 20 sources, and 28 native doc_events references",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    },
+    {
+      "command": "REQUEST_CHANGES: closing ACI-0411 requires role and User Permission cache database freshness, request-local and installed-app cache, and global history consistency; those remain unproven, the five ACI-0400 gates stay NOT_SATISFIED, and history stays BLOCKED",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+        "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate ffd1925e5278b43745fee25cc551f519fd6b8ba8 parent ddcddb7f16fe030483023304d95363673bacdaff review_base ddcddb7f16fe030483023304d95363673bacdaff tree a0103fa4d16c0921b4c0f42e409df6dbfc48e60c",
+    "Evidence commit a1bbb05629852d993bf30699133fccbbc36cd380 is not the reviewed source",
+    "Deployment source ec968f7d2e27c0d1ae4aed8fd57e8c20eaa6964c and DEPLOY-041101",
+    "Actual ERP resident receipts and native observations only; not closure of the five ACI-0400 gates or history readiness"
+  ],
+  "unverified_items": [
+    "Role-cache contents and their database freshness remain unproven; native effective roles are not that proof",
+    "User Permission cache freshness and later full-history query visibility remain unproven",
+    "Request-local doc_events expansion and installed-app cache consistency with the database remain unproven",
+    "The worker-local locked sample is not a global atomic or versioned history snapshot",
+    "Scoped zero script, count, and list observations do not prove global absence",
+    "All five ACI-0400 completeness requirements remain NOT_SATISFIED and history reading remains BLOCKED",
+    "The expired manifest was not renewed and does not authorize a new observation",
+    "No new ERP business call, cache clear, permission grant, database or Redis connection, ERP restart, PG, FHIR, clinical E2E, business build, merge, or deployment was run by this review"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041102/conclusion.md",
+      "integrity_sha256": "d3f607395500bb05f26a0e48a574552ea4468e1def3474cbe75b34a7d599c0b5"
+    }
+  ],
+  "integrity_sha256": "a07a5d64f26dec7aab98abdb23322b51e713653ee149f85f24b545c7b7cf461d"
+}
