@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0409",
   "title": "W12运行态证据原生只读诊断入口核证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -142,12 +142,16 @@
     "integrity_sha256": "6757d9e01a5b7ecdecb0aa32269d23321c5300dd965081dd399c2d86eca4f2fd"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0409/owner-authorization.md",
-    "integrity_sha256": "095a14d430ae5655c79f576052dcd7cd1714b5d405a986eee3b11843802f5b12"
+    "uri": "repo://.agents/work-items/approvals/ACI-0409-owner-final-acceptance.json",
+    "integrity_sha256": "7f633b7561f2e4029cf8cfbc6923a4df58196def721ae0dac2d50387c783799a"
   },
-  "integrity_sha256": "96a1e4125bdaf3d0986437fa6d71010abe0b27ae19ab047953000de29b28f5bc",
+  "integrity_sha256": "1d656d1035a88b1109954b45228256795e12517f9e136566e9e224e0b5b978cf",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0409.json",
     "integrity_sha256": "0526eb10c427d640a0d9446651bf394166a6fe13eb5c0c6cb689b8f090a99b73"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0409-VR-040901.json",
+    "integrity_sha256": "04e1b616e0a609c4699c7a6efd076795c8842cdfe7ed92d300cfed20562479bd"
   }
 }

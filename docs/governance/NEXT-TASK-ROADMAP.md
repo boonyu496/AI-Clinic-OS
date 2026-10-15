@@ -640,3 +640,8 @@ AP040701接受407全38；408落实397/400原合同，当前401-407七观察+来�
 ## ACI0408签收 / ACI0409原生运行态权限诊断待独立复核
 
 AP040801接受408全38，historyBLOCKED保持。409原生PermissionInspector debug，沿401既有管理只读授权1loginPOST+17GET200，显式原Inventory三Item同6有效角色/readtrue，scope前后一致，28源及原选中片段保留。独立exactsource/native后owner；不是cache freshness/mergedhooks/scriptcache/queryfilter全集/atomic/历史清除，通用doc事件外部副作用未导出不称绝对零DB。继续受支持运行态导出与一致性方法，不猜API/DBRedis/清cache/赋权或库存临床发布写。
+
+
+## ACI0409签收 / ACI0410已加载hook与脚本cache导出路径待独立复核
+
+AP040901接受409全38，历史BLOCKED保持。410源码查找1212索引/8直接候选/25完整源与raw加载链，候选非目标或mutation/external不执行；现有worker进程ClientCache不能由新bench/仅Redis/配置表代替，未证明受支持充分原生export。具体export-plan未实现未授权运行，交维护方确认固定scope/已有worker coverage与代际/只观测MISS不重建/一致性能力；新增扩展需受控后继、适用ADR、安全独立review与部署授权，不改vendor/加临时ServerScript或注入dump。独立410exactsource/25源8候选/raw及方案后owner。不重复空历史/清cache/赋权或DBRedis/库存临床发布写。

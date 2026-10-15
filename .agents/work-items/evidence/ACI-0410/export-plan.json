@@ -1,0 +1,70 @@
+{
+  "work_item_id": "ACI-0410",
+  "status": "DRAFT_NOT_IMPLEMENTED_NOT_AUTHORIZED_FOR_EXECUTION",
+  "problem": "No sufficient native export established in searched source;more read grants or a fresh bench process do not expose existing workers per-process ClientCache",
+  "source_refs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0410/source-binding.json",
+      "integrity_sha256": "c3ae79063eae7a1986497d6814e8ec48edd43b5c6fdabdf5c4136ae53c74979f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0410/capability-decisions.json",
+      "integrity_sha256": "d76751afa243e260345653632ed577958afb9230813bd9d4637b71f6674325e4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "frozen_scope_contract_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0400/sanitized-observations.json",
+    "integrity_sha256": "ff4d45b8ac470fff16108805f14ba4fd3f52efe08c69bd0bc4c198c0e7a6dab0",
+    "kind": "audit",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "native_observation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0409/native-runtime-observation.json",
+    "integrity_sha256": "5118f633404c73001238fa75777bd7ddb5178e8a27731edf98ce79f48103101b",
+    "kind": "audit",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "implementation_owner": "ERP_PLATFORM_MAINTAINER_WITH_PROJECT_OWNER_APPROVAL",
+  "preferred_delivery": "Maintainer-supported diagnostic/observability facility;any first-party platform extension needs new governed successor and applicable ADR,independent review and deployment authorization;never patch vendored source",
+  "current_executable_commands": [],
+  "current_HTTP_endpoints": [],
+  "required_capabilities": [
+    "Identify current serving worker set and deployment generation without secrets",
+    "Observe already-loaded worker-local app_hooks and server_script_map plus request-local doc_events expansion with explicit coverage and no cache-miss regeneration",
+    "Bind fixed permission hooks, wildcard applicability, original subject/target scope and fixed method override/API-script mapping to private selected source hashes",
+    "Provide genuine bounded consistency mechanism and evidence for concurrent change;before/after equality alone is not atomic or proof no intermediate changes"
+  ],
+  "requested_private_fields": [
+    "correlation_id,UTC bounds,source/image generation,opaque worker identity and coverage manifest",
+    "developer_mode branch as boolean plus observed cache layer/hit/miss/TTL or UNKNOWN;cache miss stays UNAVAILABLE",
+    "scope refs to same400 original user and target DocTypes;no arbitrary user,doctype,method or cache-key input",
+    "Ordered target and wildcard has_permission/permission_query_conditions/doc_events entries;fixed409method override and _api mapping only;selected callable source hashes",
+    "server_script_map permission_query for targets and relevant doc events with enabled/config/script source hash refs;no executing or exporting full scripts publicly",
+    "Before/after selected projections and version/worker coverage proof;unavailable/inconsistent/unknown remain typed gaps"
+  ],
+  "forbidden": [
+    "No credentials/cookies/patient or business documents/full cache dump",
+    "No arbitrary eval/exec,debugger injection,process memory dump,arbitrary dotted method/cache key or script execution",
+    "No cache clear/invalidate/regenerate,warm on miss,role reset,permission change or stock/clinical write",
+    "No raw SQL/Redis direct path or framework import under this task;any future distinct capability must be separately reviewed and explicitly authorized",
+    "No new process or one worker presented as all existing workers;no source file or database config presented as loaded cache"
+  ],
+  "failure_contract": [
+    "NOT_OBSERVED for missing capability",
+    "CACHE_MISS_UNAVAILABLE without generator",
+    "WORKER_COVERAGE_INCOMPLETE",
+    "GENERATION_CHANGED_OR_INCONSISTENT",
+    "SCOPE_OR_AUTH_DENIED"
+  ],
+  "acceptance": "Independent source,auth,privacy,side-effect and worker coverage review plus genuine runtime receipt;all remaining400requirements separately reconciled;never automatic408gate grant",
+  "rollback": "No runtime change now;future extension must have reviewed disable/removal and rollback before deployment",
+  "execution_authorized": false,
+  "all5_readiness_requirements_proven": false,
+  "history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "bf766bbb63dcc4dea050069e6e6be093e7a16159e87ce1cac37cde43deeab490"
+}

@@ -22524,3 +22524,12 @@ AP040701接受Cursor VR040701/2c033d8402371dd584463457ce26d384b5cafb52全38，�
 AP040801接受Cursor VR040801/5c6a305377a33d7fae8211a8c913841daf02fc49全38，仅离线核验/397重放，原unverified/激活FAIL/historyBLOCKED和408分类器原字节保持。409发现原生PermissionInspector virtual白名单debug及native文档权限检查，固定同三Item/read/显式原Inventory用户，沿401既有管理员只读权限配置授权，1loginPOST+17GET全200，三诊断同6运行态角色/read均true、scope两个快照一致。28所选source/raw链及私有选中角色/权限片段绑定，非有效角色cache新鲜度/全queryfilter/hookcache或atomic证明。最初旧引用校验在登录前失败0HTTP/stderr保留，后按401已验证selectedlocator仅读固定字段成功，不扫凭据不赋权。5顶层/12失败子例和实际18分开，strict6/raw/治理25需求/fullscope见verification；私有C:/Temp/ACI-0409-private-review.md。
 
 409 DRAFT/AWAITING_VALIDATION，独立exactsource/native后owner。Document.run_method通用hooks/notifications/webhooks/server-script实际配置未导出，不宣称绝对零DB/外部副作用；只发固定诊断和读取，0业务库存权限mutation请求。合并hook/scriptcache/范围查询过滤/一致性方法/父单/完整历史预留/批次数量价值/备份审计回退/写权和临床Release保持未验，不改408旧五项输出使其放行。ERP经营/Medplum临床/Knowledge和权限审计医生确认UI7/server/旧APVR原件保持；未框架DBRedis/清cache/赋权/业务UI/API/schema/迁移依赖/控制代码/库存临床写/PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验。建议karpathy-guidelines，GO_LIVE_WITHHELD。
+
+
+## codex@host | 2026-10-15T12:53:01.452906+08:00 | ACI0409签收 / ACI0410已加载hook脚本cache导出路径待独立复核
+
+AP040901接受VR040901/e0fb001a09423df841f1a9ecc70e5a3115c21328全38，仅原Inventory角色缓存/三Item read诊断；原unverified/FAIL/historyBLOCKED逐字保留，408分类器不改。410 W12/B1按409交接，用当前继续指令授权源码查找，2次SSH只读索引1212Frappe非测试py/8直接词匹配白名单候选/25原源，非全平台穷尽，仅25完整原字节可离线重放，8候选逐项排除非目标或mutation/external。核get_hooks app/request/site/ClientCache与server_script_map MISS读配置填cache、doc_events请求展开/query条件执行/handler override与_api链；进程ClientCache跨请求，另起bench或仅Redis不是已有worker已加载状态。
+
+完成export-plan具体维护方能力合同，未实现/未授权执行，commands/endpoints空；需固定scope的现有worker覆盖/代际/有序目标+wildcard权限hook和脚本map/raw code hash/cache层MISS或UNKNOWN，MISS不可重建，禁止任意method/key/script或debugger/dump。新增扩展需受控后继/适用ADR/独立review与部署授权，不能仅提高读权假定能力。前后相等非中间无变化/atomic证明。4索引测试、strict6/raw/治理25需求/fullscope见verification；私有C:/Temp/ACI-0410-private-review.md。
+
+410 DRAFT/AWAITING_VALIDATION，独立exactsource/25源8候选/raw链/具体方案后owner；真实运行态export/角色新鲜度/hooks脚本cache/queryfilter/一致性/完整历史预留/批次数量价值/备份审计回退/写权/临床Release未证，408五项NOT_SATISFIED保持。0ERP HTTP/login凭据/框架DBRedis/清cache赋权/业务UI/API/schema迁移依赖控制代码/库存临床写/PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验，ERP经营/Medplum临床/Knowledge及权限审计医生确认UI7旧原件保持，SSH认证日志不当临床审计。建议karpathy-guidelines，GO_LIVE_WITHHELD。

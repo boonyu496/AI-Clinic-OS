@@ -546,3 +546,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI0408：AP040801接受VR040801/5c6a3053全38，historyBLOCKED保持。
 - [ACI0409](ACI-0409.md)：原生Inspector运行态角色/三Item read诊断，AWAITING_VALIDATION。
+
+
+- ACI0409：AP040901接受VR040901/e0fb001a全38，historyBLOCKED保持。
+- [ACI0410](ACI-0410.md)：已加载hook/cache导出路径及具体补件方案，AWAITING_VALIDATION。

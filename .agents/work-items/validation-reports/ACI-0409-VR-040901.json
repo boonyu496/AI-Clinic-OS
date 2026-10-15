@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-040901",
+  "work_item_id": "ACI-0409",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "e0fb001a09423df841f1a9ecc70e5a3115c21328",
+  "commands": [
+    "detached checkout of final source e0fb001a parent and review_base d7540f31 tree bc6a3b52; evidence commit 20194450 was not the review source",
+    "independent binding of cumulative 38 paths and AP-040801 38 paths at 5c6a3053",
+    "replay of 28 captured sources, 24 raw slices, the private 18-request receipt, and three selected debug fragments",
+    "C:\\msys64\\mingw64\\bin\\python3.14.exe -B .agents/work-items/evidence/ACI-0409/test-native-permission-inspector.py",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base d7540f3191e2ff7b405aee48e2ff50c10264b32e",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the runtime-evidence document and request ledger",
+    "Ajv validation of six source JSON contracts"
+  ],
+  "results": [
+    {
+      "command": "Final source e0fb001a review_base d7540f31 tree bc6a3b52: cumulative 38 bindings match and contain no business or control code; AP-040801 binds 5c6a3053 and 38 paths while the original unverified sentences and activation FAIL stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0409-VR-040901/conclusion.md",
+        "integrity_sha256": "48457d6e46e0340d3bb845053dec8bf848e9398f69e6bdd6a60ec0937cb68c9f"
+      }
+    },
+    {
+      "command": "Twenty-eight captured sources and twenty-four raw slices match; the private receipt has one login POST and seventeen GET requests, all HTTP 200, with three equal six-role diagnostics and native read true",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0409-VR-040901/conclusion.md",
+        "integrity_sha256": "48457d6e46e0340d3bb845053dec8bf848e9398f69e6bdd6a60ec0937cb68c9f"
+      }
+    },
+    {
+      "command": "Only the fixed Permission Inspector debug call was executed; the six-role sample matches the stored 401 roles plus automatic roles and does not prove cache freshness, merged hooks, script cache, query filters, or an atomic snapshot",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0409-VR-040901/conclusion.md",
+        "integrity_sha256": "48457d6e46e0340d3bb845053dec8bf848e9398f69e6bdd6a60ec0937cb68c9f"
+      }
+    },
+    {
+      "command": "Five collector tests, governance, Ajv on six JSON contracts, and 25 requirement contracts pass; no new HTTP, credential scan, framework import, or database connection was performed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0409-VR-040901/conclusion.md",
+        "integrity_sha256": "48457d6e46e0340d3bb845053dec8bf848e9398f69e6bdd6a60ec0937cb68c9f"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0409-VR-040901/conclusion.md",
+        "integrity_sha256": "48457d6e46e0340d3bb845053dec8bf848e9398f69e6bdd6a60ec0937cb68c9f"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate e0fb001a09423df841f1a9ecc70e5a3115c21328 parent d7540f3191e2ff7b405aee48e2ff50c10264b32e review_base d7540f3191e2ff7b405aee48e2ff50c10264b32e tree bc6a3b529591882787db08b40242dbb6332d054b",
+    "Evidence commit 20194450cd3533eff561e16cc18598fb6cc4e646 is not the reviewed source",
+    "Limited prior acceptance AP-040801 of 5c6a305377a33d7fae8211a8c913841daf02fc49 and VR-040801",
+    "Native Permission Inspector read of the same three Items under the existing management login; no new ERP call in this review and no PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0409 was not granted and was not signed by this review",
+    "This software PASS does not lift BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS or authorize a history read",
+    "The six-role result is one role-cache sample compatible with the 401 stored roles plus All, Guest, and Desk User; it is not cache freshness or a fresh Has Role reread",
+    "Merged hook overrides, permission script cache, full query filters, and a no-business-change consistency snapshot remain unproven",
+    "The 28 bound sources contain no export of the loaded merged-hook or script-cache configuration; session and permission clearing methods were not called and are not a read path",
+    "Generic document hooks, notifications, webhooks, and server scripts were not exported, so this review makes no absolute-zero database or external side-effect claim",
+    "Unselected debug text is hash-only and cannot be replayed",
+    "The five ACI-0408 completeness requirements remain NOT_SATISFIED",
+    "Real history, reservations, batch quantity and value, audited backup and rollback, write authorization, and clinical or Release gates remain unproven",
+    "No new HTTP, SSH, credential scan, framework import, database or Redis connection, PG, FHIR, clinical E2E, remote CI, build, merge, or deployment was run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0409-VR-040901/conclusion.md",
+      "integrity_sha256": "48457d6e46e0340d3bb845053dec8bf848e9398f69e6bdd6a60ec0937cb68c9f"
+    }
+  ],
+  "integrity_sha256": "c1c6c5ba02c4c27d553e1b8a7f0988ebe6c0c82a3cc6debb8932d3c063b6fe75"
+}

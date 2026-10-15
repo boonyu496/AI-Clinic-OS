@@ -1,0 +1,7 @@
+## codex@host | 2026-10-15T12:53:01.452906+08:00 | ACI0409签收 / ACI0410已加载hook脚本cache导出路径待独立复核
+
+AP040901接受VR040901/e0fb001a09423df841f1a9ecc70e5a3115c21328全38，仅原Inventory角色缓存/三Item read诊断；原unverified/FAIL/historyBLOCKED逐字保留，408分类器不改。410 W12/B1按409交接，用当前继续指令授权源码查找，2次SSH只读索引1212Frappe非测试py/8直接词匹配白名单候选/25原源，非全平台穷尽，仅25完整原字节可离线重放，8候选逐项排除非目标或mutation/external。核get_hooks app/request/site/ClientCache与server_script_map MISS读配置填cache、doc_events请求展开/query条件执行/handler override与_api链；进程ClientCache跨请求，另起bench或仅Redis不是已有worker已加载状态。
+
+完成export-plan具体维护方能力合同，未实现/未授权执行，commands/endpoints空；需固定scope的现有worker覆盖/代际/有序目标+wildcard权限hook和脚本map/raw code hash/cache层MISS或UNKNOWN，MISS不可重建，禁止任意method/key/script或debugger/dump。新增扩展需受控后继/适用ADR/独立review与部署授权，不能仅提高读权假定能力。前后相等非中间无变化/atomic证明。4索引测试、strict6/raw/治理25需求/fullscope见verification；私有C:/Temp/ACI-0410-private-review.md。
+
+410 DRAFT/AWAITING_VALIDATION，独立exactsource/25源8候选/raw链/具体方案后owner；真实运行态export/角色新鲜度/hooks脚本cache/queryfilter/一致性/完整历史预留/批次数量价值/备份审计回退/写权/临床Release未证，408五项NOT_SATISFIED保持。0ERP HTTP/login凭据/框架DBRedis/清cache赋权/业务UI/API/schema迁移依赖控制代码/库存临床写/PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验，ERP经营/Medplum临床/Knowledge及权限审计医生确认UI7旧原件保持，SSH认证日志不当临床审计。建议karpathy-guidelines，GO_LIVE_WITHHELD。

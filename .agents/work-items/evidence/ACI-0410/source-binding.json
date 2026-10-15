@@ -1,0 +1,504 @@
+{
+  "work_item_id": "ACI-0410",
+  "level": "DEPLOYED_SOURCE_CAPTURE_ONLY_NOT_LOADED_WORKER_STATE",
+  "root": "apps/frappe/frappe",
+  "inventory_count": 1212,
+  "direct_lexical_candidates": 8,
+  "selected_source_count": 25,
+  "all_inventory_AST_parsed": true,
+  "files": [
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "private_name": "apps__frappe__frappe____init__.py"
+    },
+    {
+      "path": "apps/frappe/frappe/api/v1.py",
+      "raw_sha256": "93996b93c3aa647df279cf0f14641262bacdf3d28aa84d4cdd03f1f409827abc",
+      "private_name": "apps__frappe__frappe__api__v1.py"
+    },
+    {
+      "path": "apps/frappe/frappe/apps.py",
+      "raw_sha256": "0848d2d8cae4936f1a909122b6ca5c559c7861e9a9a554fa90c694c71019ea52",
+      "private_name": "apps__frappe__frappe__apps.py"
+    },
+    {
+      "path": "apps/frappe/frappe/boot.py",
+      "raw_sha256": "5e9e7ac1cfe9ae03242e6f497f39e9dcb8a375e745744173768a65b754d37d23",
+      "private_name": "apps__frappe__frappe__boot.py"
+    },
+    {
+      "path": "apps/frappe/frappe/client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "private_name": "apps__frappe__frappe__client.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/server_script/server_script.py",
+      "raw_sha256": "43303da178c77fc97e7605e76ef90769a69e12ca3486c485085592280f5ebceb",
+      "private_name": "apps__frappe__frappe__core__doctype__server_script__server_script.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/sms_settings/sms_settings.py",
+      "raw_sha256": "c14320552efe3d9da416e7dde0e8f384e41ae46d5e7832e97f6fa4c3973b3a9f",
+      "private_name": "apps__frappe__frappe__core__doctype__sms_settings__sms_settings.py"
+    },
+    {
+      "path": "apps/frappe/frappe/desk/form/load.py",
+      "raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e",
+      "private_name": "apps__frappe__frappe__desk__form__load.py"
+    },
+    {
+      "path": "apps/frappe/frappe/desk/form/meta.py",
+      "raw_sha256": "78673f7a35c8460e6d203cd9ba413b25638a72553e262043266e6df14c7f2440",
+      "private_name": "apps__frappe__frappe__desk__form__meta.py"
+    },
+    {
+      "path": "apps/frappe/frappe/desk/reportview.py",
+      "raw_sha256": "43bf9b90c5619bb654ecf03a3a522a50139c0f999cff484885201506a53f5c8c",
+      "private_name": "apps__frappe__frappe__desk__reportview.py"
+    },
+    {
+      "path": "apps/frappe/frappe/desk/search.py",
+      "raw_sha256": "472e4a84bfdfca199438d8c13c94facc7d9be9e162c37cdc5860c675d4990246",
+      "private_name": "apps__frappe__frappe__desk__search.py"
+    },
+    {
+      "path": "apps/frappe/frappe/handler.py",
+      "raw_sha256": "e6b9eca77668a8715629db50d16067a6cb731f12d4386ad46949e0042ad5e4f8",
+      "private_name": "apps__frappe__frappe__handler.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/db_query.py",
+      "raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac",
+      "private_name": "apps__frappe__frappe__model__db_query.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/document.py",
+      "raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "private_name": "apps__frappe__frappe__model__document.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/meta.py",
+      "raw_sha256": "08d79824ae6a6fef9ce9e67c5abbbc2e5bd37b85bf11b06c6b1b4f2cf0a72445",
+      "private_name": "apps__frappe__frappe__model__meta.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/workflow.py",
+      "raw_sha256": "dca11d1ba5fd98b0ab394a91fff97dfd7d31792f53771d097954ce88811dcee4",
+      "private_name": "apps__frappe__frappe__model__workflow.py"
+    },
+    {
+      "path": "apps/frappe/frappe/permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "private_name": "apps__frappe__frappe__permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/sessions.py",
+      "raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+      "private_name": "apps__frappe__frappe__sessions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/templates/includes/comments/comments.py",
+      "raw_sha256": "6b841b3623119f5eb779c02b1b2049edbff476db060b45541702d2bc6bc6416a",
+      "private_name": "apps__frappe__frappe__templates__includes__comments__comments.py"
+    },
+    {
+      "path": "apps/frappe/frappe/utils/caching.py",
+      "raw_sha256": "95260b7ea1bda8133e1ac127a4bd90628f688450af4a7020e469bb57600329a5",
+      "private_name": "apps__frappe__frappe__utils__caching.py"
+    },
+    {
+      "path": "apps/frappe/frappe/utils/change_log.py",
+      "raw_sha256": "4dbe5b1d265c730f2b1fd496b3682ff29e4761535f326de7b544f3e39a235ff0",
+      "private_name": "apps__frappe__frappe__utils__change_log.py"
+    },
+    {
+      "path": "apps/frappe/frappe/utils/redis_wrapper.py",
+      "raw_sha256": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c",
+      "private_name": "apps__frappe__frappe__utils__redis_wrapper.py"
+    },
+    {
+      "path": "apps/frappe/frappe/utils/safe_exec.py",
+      "raw_sha256": "4a39981bbcee8e01848fc19e93b53dd4b497792c56139dda17a46a712d690c88",
+      "private_name": "apps__frappe__frappe__utils__safe_exec.py"
+    },
+    {
+      "path": "apps/frappe/frappe/workflow/doctype/workflow/workflow.py",
+      "raw_sha256": "14d5ad07aaa7b4c4ed320ac29b1f1fe5aff31f0a3e1d47519b3f6daa50d10a00",
+      "private_name": "apps__frappe__frappe__workflow__doctype__workflow__workflow.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/server_script/server_script_utils.py",
+      "raw_sha256": "a428201c350584d35651a42a2171b5586b263c1674ffeed4b04144ae468dc324",
+      "private_name": "apps__frappe__frappe__core__doctype__server_script__server_script_utils.py"
+    }
+  ],
+  "raw_slices": [
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "private_name": "apps__frappe__frappe____init__.py",
+      "function": "get_hooks",
+      "start_line": 992,
+      "end_line": 1014,
+      "raw_sha256": "00814eea8a8f8d4994fd063c79b50c29237bb4dbefb585e12fd7e590fe147da9",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "private_name": "apps__frappe__frappe____init__.py",
+      "function": "_load_app_hooks",
+      "start_line": 962,
+      "end_line": 985,
+      "raw_sha256": "fec1297c75798049399dbce1474ccf4ca03274f6a677e3d19f4ad89faefa8b16",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "private_name": "apps__frappe__frappe____init__.py",
+      "function": "get_doc_hooks",
+      "start_line": 945,
+      "end_line": 959,
+      "raw_sha256": "c895efd348b4515b827968beffe8b882ce7a706feeffe1ecb666ecbaf5532964",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "private_name": "apps__frappe__frappe____init__.py",
+      "function": "override_whitelisted_method",
+      "start_line": 1577,
+      "end_line": 1580,
+      "raw_sha256": "fc6705f52259e0d2fabac24ed3bac99c7f9a727247f446a5d2931a40bb6ea9ae",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "private_name": "apps__frappe__frappe____init__.py",
+      "function": "is_whitelisted",
+      "start_line": 479,
+      "end_line": 494,
+      "raw_sha256": "f1196a6576524186916a83866203892bddabf4b4d1cf1b61a00b62b0cba66639",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/server_script/server_script_utils.py",
+      "private_name": "apps__frappe__frappe__core__doctype__server_script__server_script_utils.py",
+      "function": "get_server_script_map",
+      "start_line": 52,
+      "end_line": 88,
+      "raw_sha256": "f213e02c7159c7ac95a1a69349275b3a2e976bbcbff5c44798a3adbc4601067b",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/server_script/server_script_utils.py",
+      "private_name": "apps__frappe__frappe__core__doctype__server_script__server_script_utils.py",
+      "function": "run_server_script_for_doc_event",
+      "start_line": 34,
+      "end_line": 49,
+      "raw_sha256": "8915606870064e3a7920ebf6fcd67168509c084fbaca4405a5019bea610de3b4",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/utils/redis_wrapper.py",
+      "private_name": "apps__frappe__frappe__utils__redis_wrapper.py",
+      "function": "RedisWrapper.get_value",
+      "start_line": 79,
+      "end_line": 112,
+      "raw_sha256": "aa210023e7fcd27384a54c0324d4a4f0a67be1184e986784c7280647fbf6fa69",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/utils/redis_wrapper.py",
+      "private_name": "apps__frappe__frappe__utils__redis_wrapper.py",
+      "function": "ClientCache.get_value",
+      "start_line": 518,
+      "end_line": 557,
+      "raw_sha256": "c7d2688558fb345deca74f94710a96d5e714769b05108ff9af7ede0fbee324de",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/utils/redis_wrapper.py",
+      "private_name": "apps__frappe__frappe__utils__redis_wrapper.py",
+      "function": "ClientCache.set_value",
+      "start_line": 559,
+      "end_line": 570,
+      "raw_sha256": "4f65602a2eb0bba087d020871e053462cb331867d4d609e520c936c6e40e9d0f",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/utils/caching.py",
+      "private_name": "apps__frappe__frappe__utils__caching.py",
+      "function": "request_cache",
+      "start_line": 26,
+      "end_line": 75,
+      "raw_sha256": "14c377f3f4baa7a25eb72ff07d3a4f1063b32ecb1af7d092957726d1b540a98e",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/utils/caching.py",
+      "private_name": "apps__frappe__frappe__utils__caching.py",
+      "function": "site_cache",
+      "start_line": 78,
+      "end_line": 167,
+      "raw_sha256": "6bef8d8576570a3dc33f9a4209de5fc7db3bd8168257a6afdfe84163f0ce4323",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/model/db_query.py",
+      "private_name": "apps__frappe__frappe__model__db_query.py",
+      "function": "DatabaseQuery.get_permission_query_conditions",
+      "start_line": 1159,
+      "end_line": 1182,
+      "raw_sha256": "5c2b83b897a7fc84cfda133b0e5c0a24bf797c766f5a7e52bf72688bda432aa2",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/permissions.py",
+      "private_name": "apps__frappe__frappe__permissions.py",
+      "function": "has_controller_permissions",
+      "start_line": 481,
+      "end_line": 498,
+      "raw_sha256": "80f0568623b280c17cb66870bf7370df74039e1b912a27416d5f523bfd6714b0",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/handler.py",
+      "private_name": "apps__frappe__frappe__handler.py",
+      "function": "execute_cmd",
+      "start_line": 65,
+      "end_line": 86,
+      "raw_sha256": "9fc59c1ecdead69caab8c9eabca1a368dd546b8f2c8886e75938d60cafc6304f",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/handler.py",
+      "private_name": "apps__frappe__frappe__handler.py",
+      "function": "run_doc_method",
+      "start_line": 272,
+      "end_line": 330,
+      "raw_sha256": "0c1e2af168e432861fbdf75d0f90f4605551b151c7bdca645ef9b10a06a31148",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/server_script/server_script.py",
+      "private_name": "apps__frappe__frappe__core__doctype__server_script__server_script.py",
+      "function": "ServerScript.get_permission_query_conditions",
+      "start_line": 214,
+      "end_line": 231,
+      "raw_sha256": "45f7c08be68765d74ceb6e6f028758ccaddb4627d218041bb4a03a4701aa331f",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/server_script/server_script.py",
+      "private_name": "apps__frappe__frappe__core__doctype__server_script__server_script.py",
+      "function": "ServerScript.clear_cache",
+      "start_line": 95,
+      "end_line": 97,
+      "raw_sha256": "2f2edd53fb20d0d633373dfd0bb4a592faf2ea2e17bce71e5d1ef45b497175df",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/server_script/server_script.py",
+      "private_name": "apps__frappe__frappe__core__doctype__server_script__server_script.py",
+      "function": "get_autocompletion_items",
+      "start_line": 247,
+      "end_line": 264,
+      "raw_sha256": "deaa17a3b7e6a56483c2fdbd2a1540a45aea002fecc07cd2b174806ecbbd2c57",
+      "decorators": [
+        "frappe.whitelist()",
+        "http_cache(max_age=10 * 60, stale_while_revalidate=6 * 60 * 60)"
+      ]
+    },
+    {
+      "path": "apps/frappe/frappe/desk/form/load.py",
+      "private_name": "apps__frappe__frappe__desk__form__load.py",
+      "function": "getdoctype",
+      "start_line": 60,
+      "end_line": 77,
+      "raw_sha256": "8b53bd68a29567399110e5f80e503ba6251c090ce86674592c550da4e61f7462",
+      "decorators": [
+        "frappe.whitelist()"
+      ]
+    },
+    {
+      "path": "apps/frappe/frappe/desk/form/load.py",
+      "private_name": "apps__frappe__frappe__desk__form__load.py",
+      "function": "get_meta_bundle",
+      "start_line": 80,
+      "end_line": 87,
+      "raw_sha256": "0813eb556f2bc7151b1c351786712f5f66d44e2a1e5efa7daa15ca0c2a9c2842",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/sessions.py",
+      "private_name": "apps__frappe__frappe__sessions.py",
+      "function": "get",
+      "start_line": 127,
+      "end_line": 189,
+      "raw_sha256": "b27eb66868723fed5f73712de9cf9a55d90b17b1a0f4eb99eaa8973c29ded385",
+      "decorators": []
+    },
+    {
+      "path": "apps/frappe/frappe/sessions.py",
+      "private_name": "apps__frappe__frappe__sessions.py",
+      "function": "clear",
+      "start_line": 29,
+      "end_line": 34,
+      "raw_sha256": "d0c1bd418f7daf18764e2446b841339494250f3d9e6df6a4b92bc6c97daae26f",
+      "decorators": [
+        "frappe.whitelist()"
+      ]
+    },
+    {
+      "path": "apps/frappe/frappe/model/document.py",
+      "private_name": "apps__frappe__frappe__model__document.py",
+      "function": "Document.hook",
+      "start_line": 1611,
+      "end_line": 1661,
+      "raw_sha256": "944b5300f871e4df5c99fc0026156a36deaf7b8eb6a666e0f373f73820021ed3",
+      "decorators": [
+        "staticmethod"
+      ]
+    },
+    {
+      "path": "apps/frappe/frappe/model/document.py",
+      "private_name": "apps__frappe__frappe__model__document.py",
+      "function": "Document.run_method",
+      "start_line": 1243,
+      "end_line": 1264,
+      "raw_sha256": "d0b445fa5d1e45d936a555a93afc2a53e99d8e375f0fd85bb3874128bba92270",
+      "decorators": []
+    }
+  ],
+  "source_indexer_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0410/loaded-export-source-index.py",
+    "integrity_sha256": "986a47acd3537457ce61be2069dbd650cf888b7aab44d9d7d4f287dfa0a28345",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "indexer_raw_sha256": "986a47acd3537457ce61be2069dbd650cf888b7aab44d9d7d4f287dfa0a28345",
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0410/source-discovery-private.json",
+      "raw_sha256": "1b183114404e3fe3633ec04e364911f163be4af3f60553dc4a2aaff97b67ddbe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/script-map-source-private.json",
+      "raw_sha256": "763bb0f6d7bb53ca098c297c053e6bd3dd29c1211764a6dd34f7c145150c5a4b"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/source-discovery-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe____init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__api__v1.py",
+      "raw_sha256": "93996b93c3aa647df279cf0f14641262bacdf3d28aa84d4cdd03f1f409827abc"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__apps.py",
+      "raw_sha256": "0848d2d8cae4936f1a909122b6ca5c559c7861e9a9a554fa90c694c71019ea52"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__boot.py",
+      "raw_sha256": "5e9e7ac1cfe9ae03242e6f497f39e9dcb8a375e745744173768a65b754d37d23"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__core__doctype__server_script__server_script.py",
+      "raw_sha256": "43303da178c77fc97e7605e76ef90769a69e12ca3486c485085592280f5ebceb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__core__doctype__sms_settings__sms_settings.py",
+      "raw_sha256": "c14320552efe3d9da416e7dde0e8f384e41ae46d5e7832e97f6fa4c3973b3a9f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__desk__form__load.py",
+      "raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__desk__form__meta.py",
+      "raw_sha256": "78673f7a35c8460e6d203cd9ba413b25638a72553e262043266e6df14c7f2440"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__desk__reportview.py",
+      "raw_sha256": "43bf9b90c5619bb654ecf03a3a522a50139c0f999cff484885201506a53f5c8c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__desk__search.py",
+      "raw_sha256": "472e4a84bfdfca199438d8c13c94facc7d9be9e162c37cdc5860c675d4990246"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__handler.py",
+      "raw_sha256": "e6b9eca77668a8715629db50d16067a6cb731f12d4386ad46949e0042ad5e4f8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__model__db_query.py",
+      "raw_sha256": "0d5dc899777698d02153347b68722c8536924e15ec8843038f78be481684c4ac"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__model__document.py",
+      "raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__model__meta.py",
+      "raw_sha256": "08d79824ae6a6fef9ce9e67c5abbbc2e5bd37b85bf11b06c6b1b4f2cf0a72445"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__model__workflow.py",
+      "raw_sha256": "dca11d1ba5fd98b0ab394a91fff97dfd7d31792f53771d097954ce88811dcee4"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__sessions.py",
+      "raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__templates__includes__comments__comments.py",
+      "raw_sha256": "6b841b3623119f5eb779c02b1b2049edbff476db060b45541702d2bc6bc6416a"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__utils__caching.py",
+      "raw_sha256": "95260b7ea1bda8133e1ac127a4bd90628f688450af4a7020e469bb57600329a5"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__utils__change_log.py",
+      "raw_sha256": "4dbe5b1d265c730f2b1fd496b3682ff29e4761535f326de7b544f3e39a235ff0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__utils__redis_wrapper.py",
+      "raw_sha256": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__utils__safe_exec.py",
+      "raw_sha256": "4a39981bbcee8e01848fc19e93b53dd4b497792c56139dda17a46a712d690c88"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__workflow__doctype__workflow__workflow.py",
+      "raw_sha256": "14d5ad07aaa7b4c4ed320ac29b1f1fe5aff31f0a3e1d47519b3f6daa50d10a00"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0410/apps__frappe__frappe__core__doctype__server_script__server_script_utils.py",
+      "raw_sha256": "a428201c350584d35651a42a2171b5586b263c1674ffeed4b04144ae468dc324"
+    }
+  ],
+  "discovery_limitations": [
+    "Lexical direct-decorator candidates only; aliases, dynamic registration and transitive calls are not exhaustive",
+    "Source bytes are not loaded process, merged hooks, cache values or runtime API availability",
+    "Only selected25 raw files retained;1212 inventory has hashes and declarations,not a raw archive and cannot all be re-indexed offline",
+    "Only Frappe Python tree;not ERPNext/Healthcare/custom apps/JS/dynamic or runtime route registry completeness",
+    "Two source captures are not atomic or process-loaded proof"
+  ],
+  "framework_import_DB_Redis_HTTP_credentials": false,
+  "vendor_source_in_first_party": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "479f36776492472d6e37d9da501623d5c541cfa634a619bea028f2a252ba40d3"
+}

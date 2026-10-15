@@ -381,3 +381,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0409原生运行态权限诊断](./governance/ACI-0409-W12-RUNTIME-EVIDENCE-READONLY-ENTRY.md)：DRAFT/AWAITING_VALIDATION；1login+17GET、三Item原Inventory同6角色/readtrue，28源；不清cache新鲜度/mergedhooks/queryfilter/snapshot/历史门禁。
+
+
+- [ACI0410已加载hook与脚本缓存导出路径](./governance/ACI-0410-W12-LOADED-HOOK-CACHE-EXPORT-PATH.md)：DRAFT/AWAITING_VALIDATION；1212索引/8候选/25原源及具体维护方导出合同；未建立现有worker原生运行态导出。

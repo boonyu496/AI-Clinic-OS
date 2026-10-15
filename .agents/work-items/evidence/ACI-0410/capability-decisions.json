@@ -1,0 +1,187 @@
+{
+  "work_item_id": "ACI-0410",
+  "candidates": [
+    {
+      "path": "apps/frappe/frappe/apps.py",
+      "file_raw_sha256": "0848d2d8cae4936f1a909122b6ca5c559c7861e9a9a554fa90c694c71019ea52",
+      "function": "get_apps",
+      "start_line": 19,
+      "end_line": 52,
+      "decorators": [
+        "frappe.whitelist()",
+        "request_cache"
+      ],
+      "raw_sha256": "060ce0cb7512ed3e50e35a4409c3e56de082669aaae23e2b70f4a4f00a9fdd97",
+      "matched_terms": [
+        "get_hooks"
+      ],
+      "status": "REQUIRES_MANUAL_CALL_CHAIN_REVIEW_NO_EXECUTION",
+      "decision": "APP_SCREEN_METADATA_ONLY",
+      "reason": "Returns filtered name/logo/title/route from add_to_apps_screen and may call app permission hooks;not loaded permission/doc event map",
+      "executed": false
+    },
+    {
+      "path": "apps/frappe/frappe/apps.py",
+      "file_raw_sha256": "0848d2d8cae4936f1a909122b6ca5c559c7861e9a9a554fa90c694c71019ea52",
+      "function": "get_incomplete_setup_route",
+      "start_line": 103,
+      "end_line": 121,
+      "decorators": [
+        "frappe.whitelist()"
+      ],
+      "raw_sha256": "99492c6181cb49bd647d1ad50550caa88e34bd33d59716ebf919e54f4eea28e0",
+      "matched_terms": [
+        "get_hooks"
+      ],
+      "status": "REQUIRES_MANUAL_CALL_CHAIN_REVIEW_NO_EXECUTION",
+      "decision": "SETUP_ROUTE_ONLY",
+      "reason": "Returns app route;not merged permission hooks/cache",
+      "executed": false
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/sms_settings/sms_settings.py",
+      "file_raw_sha256": "c14320552efe3d9da416e7dde0e8f384e41ae46d5e7832e97f6fa4c3973b3a9f",
+      "function": "send_sms",
+      "start_line": 71,
+      "end_line": 95,
+      "decorators": [
+        "frappe.whitelist()"
+      ],
+      "raw_sha256": "9d6d7bb7e859756f080d95581f2192b8182f25e877507b9609648a839f789fe3",
+      "matched_terms": [
+        "get_hooks"
+      ],
+      "status": "REQUIRES_MANUAL_CALL_CHAIN_REVIEW_NO_EXECUTION",
+      "decision": "EXTERNAL_SEND_PATH_REJECTED",
+      "reason": "Calls send_sms override/gateway;no diagnostic invocation authorized",
+      "executed": false
+    },
+    {
+      "path": "apps/frappe/frappe/desk/search.py",
+      "file_raw_sha256": "472e4a84bfdfca199438d8c13c94facc7d9be9e162c37cdc5860c675d4990246",
+      "function": "search_widget",
+      "start_line": 78,
+      "end_line": 275,
+      "decorators": [
+        "frappe.whitelist()"
+      ],
+      "raw_sha256": "28f651e3e3ef80a50452ff30cba214c32ce165ce8edf4fc4b407104b6b8b792f",
+      "matched_terms": [
+        "get_hooks"
+      ],
+      "status": "REQUIRES_MANUAL_CALL_CHAIN_REVIEW_NO_EXECUTION",
+      "decision": "QUERY_RESULTS_NOT_HOOK_EXPORT",
+      "reason": "Uses standard_queries and may call whitelisted custom query;returns search values,not permission hook map;no probing arbitrary query",
+      "executed": false
+    },
+    {
+      "path": "apps/frappe/frappe/model/workflow.py",
+      "file_raw_sha256": "dca11d1ba5fd98b0ab394a91fff97dfd7d31792f53771d097954ce88811dcee4",
+      "function": "apply_workflow",
+      "start_line": 119,
+      "end_line": 227,
+      "decorators": [
+        "frappe.whitelist()"
+      ],
+      "raw_sha256": "361a44fe0628533b542750468c08ab3ef57d9e4f58c6fb7e91b013d4b5b0ce87",
+      "matched_terms": [
+        "get_hooks"
+      ],
+      "status": "REQUIRES_MANUAL_CALL_CHAIN_REVIEW_NO_EXECUTION",
+      "decision": "BUSINESS_MUTATION_PATH_REJECTED",
+      "reason": "Saves/submits/cancels/adds comment/enqueues transition tasks;not read export",
+      "executed": false
+    },
+    {
+      "path": "apps/frappe/frappe/templates/includes/comments/comments.py",
+      "file_raw_sha256": "6b841b3623119f5eb779c02b1b2049edbff476db060b45541702d2bc6bc6416a",
+      "function": "add_comment",
+      "start_line": 26,
+      "end_line": 90,
+      "decorators": [
+        "frappe.whitelist(allow_guest=True)",
+        "rate_limit(limit=get_limit, seconds=60 * 60)"
+      ],
+      "raw_sha256": "3785138ef1a8e7af90f3ca6efdb161693204ef496a41da4519f332751bc6d6ae",
+      "matched_terms": [
+        "get_hooks"
+      ],
+      "status": "REQUIRES_MANUAL_CALL_CHAIN_REVIEW_NO_EXECUTION",
+      "decision": "COMMENT_WRITE_CACHE_CLEAR_PATH_REJECTED",
+      "reason": "Adds comment/db_set published/clear web cache;not read export",
+      "executed": false
+    },
+    {
+      "path": "apps/frappe/frappe/utils/change_log.py",
+      "file_raw_sha256": "4dbe5b1d265c730f2b1fd496b3682ff29e4761535f326de7b544f3e39a235ff0",
+      "function": "get_versions",
+      "start_line": 104,
+      "end_line": 147,
+      "decorators": [
+        "frappe.whitelist()"
+      ],
+      "raw_sha256": "7f25d18a7b58af8b3e57bac0d94a8d758121865331a379ef632c786564a8600a",
+      "matched_terms": [
+        "get_hooks",
+        "app_hooks"
+      ],
+      "status": "REQUIRES_MANUAL_CALL_CHAIN_REVIEW_NO_EXECUTION",
+      "decision": "APP_VERSION_PRESENTATION_ONLY",
+      "reason": "Per-app hooks projected to title/description/branch/color/logo/version;not merged target permission/doc events or script cache",
+      "executed": false
+    },
+    {
+      "path": "apps/frappe/frappe/workflow/doctype/workflow/workflow.py",
+      "file_raw_sha256": "14d5ad07aaa7b4c4ed320ac29b1f1fe5aff31f0a3e1d47519b3f6daa50d10a00",
+      "function": "get_workflow_methods",
+      "start_line": 138,
+      "end_line": 140,
+      "decorators": [
+        "frappe.whitelist(methods=['GET'])"
+      ],
+      "raw_sha256": "dac968291e6d465d8091c762a3b22706d17147597ff2444992d8f52f2f179638",
+      "matched_terms": [
+        "get_hooks"
+      ],
+      "status": "REQUIRES_MANUAL_CALL_CHAIN_REVIEW_NO_EXECUTION",
+      "decision": "WORKFLOW_TASK_NAMES_ONLY",
+      "reason": "Returns workflow method names plus defaults,not permission/script/loaded worker cache",
+      "executed": false
+    }
+  ],
+  "supplemental_paths": [
+    {
+      "path": "frappe.get_hooks / get_doc_hooks / server_script_utils.get_server_script_map",
+      "decision": "INTERNAL_NOT_WHITELISTED_IN_SELECTED_SOURCE",
+      "executed": false
+    },
+    {
+      "path": "frappe.sessions.get / clear",
+      "decision": "BOOT_NOT_WHITELISTED_AND_CACHE_MUTATING;CLEAR_UPDATES_SESSION_NOT_READ_EXPORT",
+      "executed": false
+    },
+    {
+      "path": "frappe.desk.form.load.getdoctype",
+      "decision": "SCHEMA_FRONTEND_META_BUNDLE_NOT_MERGED_PERMISSION_HOOK_OR_SERVER_SCRIPT_MAP",
+      "executed": false
+    },
+    {
+      "path": "server_script.get_autocompletion_items",
+      "decision": "SAFE_GLOBAL_NAMES_CACHE_NOT_ACTIVE_PERMISSION_SCRIPT_MAP",
+      "executed": false
+    }
+  ],
+  "native_diagnostic_HTTP": 0,
+  "supported_sufficient_export_proven": false,
+  "platform_wide_absence_proven": false,
+  "next_result": "CONCRETE_MAINTAINER_CAPABILITY_REQUEST_NOT_AN_EXECUTABLE_EXPORT",
+  "history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0410/source-binding.json",
+    "integrity_sha256": "c3ae79063eae7a1986497d6814e8ec48edd43b5c6fdabdf5c4136ae53c74979f",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "go_live": "WITHHELD",
+  "integrity_sha256": "e76849a8ce4d1a68839f4fd53859bdedb712676cd430a019b7464dcc9aa715e8"
+}

@@ -464,3 +464,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0409/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0408-VR-040801.* -text -whitespace
 .agents/work-items/evidence/ACI-0408-VR-040801/** -text -whitespace
+
+
+# ACI0410 loaded hook and script cache path evidence
+.agents/work-items/evidence/ACI-0410/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0409-VR-040901.* -text -whitespace
+.agents/work-items/evidence/ACI-0409-VR-040901/** -text -whitespace

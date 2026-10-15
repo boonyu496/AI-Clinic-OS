@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0410",
+  "correlation_id": "b7ae6ad0-979b-4f1c-8117-526b8ce70a0e",
+  "causation_id": "c9474139-0ae6-4401-be16-3f37c84b7102",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0410/owner-authorization.md",
+        "integrity_sha256": "e55833f18b1be7ba1ebe83fa8fa6d95efa4f27cc330f551682bedd2146699bef",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "f0bb397e244a3be8b446a467c6a8281a0e272a992b96fbda9da34bf97c685bd7"
+    }
+  },
+  "message_id": "e95c7f76-6387-444d-938c-00a092dfa96d",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0410/owner-authorization.md",
+      "integrity_sha256": "e55833f18b1be7ba1ebe83fa8fa6d95efa4f27cc330f551682bedd2146699bef",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0410-1",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0410-2",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W12/B1沿409交接，查找并核实已加载合并hook与权限脚本缓存的受支持只读导出路径；从部署源绑定加载/缓存/白名单/访问控制/副作用，现成安全路径可用则限定取证，否则给出可审最小运维方案和具体未获能力。",
+  "non_goals": [
+    "不将源码或配置表当已加载缓存/合并hook快照；不改已接受408分类器放行",
+    "不猜API/调用清会话清权限重置角色/bench/DBRedis/导入框架或清cache/赋权/停业务；额外运维能力只能给具体方案",
+    "不重发历史空查询/403或重复409诊断，不新增管理员登录或读取凭据，不改业务UI/API/schema/迁移/部署",
+    "有界源码搜索不能证明全平台没有其它导出；history/临床/Release保持阻断"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0409.json",
+    ".agents/work-items/handoffs/ACI-0409.md",
+    ".agents/work-items/approvals/ACI-0409-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0409-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0409-VR-040901.*",
+    ".agents/work-items/evidence/ACI-0409-VR-040901/*",
+    ".agents/work-items/ACI-0410.json",
+    ".agents/work-items/task-requests/ACI-0410.json",
+    ".agents/work-items/agent-outputs/ACI-0410.json",
+    ".agents/work-items/handoffs/ACI-0410.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0410/*",
+    "docs/governance/ACI-0410-W12-LOADED-HOOK-CACHE-EXPORT-PATH.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不将源码或配置表当已加载缓存/合并hook快照；不改已接受408分类器放行",
+    "不猜API/调用清会话清权限重置角色/bench/DBRedis/导入框架或清cache/赋权/停业务；额外运维能力只能给具体方案",
+    "不重发历史空查询/403或重复409诊断，不新增管理员登录或读取凭据，不改业务UI/API/schema/迁移/部署",
+    "有界源码搜索不能证明全平台没有其它导出；history/临床/Release保持阻断"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0410/owner-authorization.md",
+      "integrity_sha256": "e55833f18b1be7ba1ebe83fa8fa6d95efa4f27cc330f551682bedd2146699bef",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "AP040901接受VR040901 exact38，原unverified/FAIL/historyBLOCKED与408分类器旧证据保持",
+    "有界部署源码发现真实get_hooks/脚本缓存调用链、原生候选及权限/副作用；源码声明不冒充已加载运行态",
+    "安全支持入口确证或逐候选排除并完成固定最小导出方案/必要授权；无支持不猜API不执行framework/DBRedis/清cache/赋权",
+    "来源raw/schema/self/治理25需求与累计scope通过，独立review后owner；0业务/UI/权限/库存/临床/发布写"
+  ],
+  "acceptance_criteria": [
+    "AP040901接受VR040901 exact38，原unverified/FAIL/historyBLOCKED与408分类器旧证据保持",
+    "有界部署源码发现真实get_hooks/脚本缓存调用链、原生候选及权限/副作用；源码声明不冒充已加载运行态",
+    "安全支持入口确证或逐候选排除并完成固定最小导出方案/必要授权；无支持不猜API不执行framework/DBRedis/清cache/赋权",
+    "来源raw/schema/self/治理25需求与累计scope通过，独立review后owner；0业务/UI/权限/库存/临床/发布写"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "3dd6a035a3bc7ecb28cfc4587ddbc1c077571e0886fb6d9deb12daed22723c0a"
+}

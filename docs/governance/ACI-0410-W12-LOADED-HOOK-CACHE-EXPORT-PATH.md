@@ -1,0 +1,35 @@
+# ACI-0410 W12已加载hook与脚本缓存原生导出路径
+
+状态：DRAFT / SOURCE_PATH_INVESTIGATION_AND_CONCRETE_EXPORT_PLAN / AWAITING_VALIDATION。W12/B1按409交接，完成有界部署源码入口查找及最小补件方案，未取得已加载worker运行态导出，历史读取仍BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS。
+
+## ACI-0409签收
+
+AP040901接受Cursor VR040901/source e0fb001a09423df841f1a9ecc70e5a3115c21328全38，parent/review_base d7540f3191e2ff7b405aee48e2ff50c10264b32e、tree bc6a3b529591882787db08b40242dbb6332d054b。仅接受原生Inspector的原Inventory角色缓存样本与同三Item read判定；原unverified和范围外FAIL逐字保留。409已有1loginPOST+17GET不是本轮新调用；408五项NOT_SATISFIED和分类器不改。410基于后置证据HEAD 20194450cd3533eff561e16cc18598fb6cc4e646。
+
+## 查找范围与结果
+
+通过已授权SSH只读部署Frappe源码，不导入框架。索引apps/frappe/frappe下1212个非test_且非tests目录Python文件，全部AST解析；按直接whitelist装饰器函数中的get_hooks/get_server_script_map/app_hooks/server_script_enabled词筛8项。保存24份固定或候选源码，再沿真实import补server_script_utils一份，共25份源。1212索引保留路径/hash/声明，只有25份有完整私有原字节；不能声称全1212离线重跑或全平台穷尽。别名、动态注册、间接调用、ERPNext/Healthcare/custom app和JS未穷尽。源码时间样本也不证明服务进程已加载同一字节。
+
+8候选逐项排除记录于capability-decisions.json：get_apps及get_incomplete_setup_route仅应用屏与安装route；get_versions投影每app标题/版本等；get_workflow_methods只workflow名称。search_widget返回查询结果，还可调用受白名单约束的自定义查询，不能取作hook导出。send_sms会外发，apply_workflow会save/submit/cancel/comment/queue，add_comment会写评论/db_set/清web cache，全部未执行。它们使用hook不等于返回目标完整合并hook。getdoctype是schema/frontend meta bundle；自动补全是safe globals名称，均非有效权限脚本map。
+
+## 加载链与关键区别
+
+get_hooks未在所查源加whitelist。app_name分支为请求cache装载指定app，developer_mode走site_cache；普通合并分支用client_cache app_hooks，MISS才_load_app_hooks并set_value。_load_app_hooks按已安装app导入hooks模块并append_hook合并。get_doc_hooks再把doc_events含tuple key展开到请求local.doc_events_hooks；单一app hooks.py或静态配置不等同这些合并层。
+
+get_server_script_map位于真实导入的server_script_utils，未whitelist；读取client_cache server_script_map，MISS会查启用Server Script构造permission_query/事件/API map并set_value。DatabaseQuery.get_permission_query_conditions合并目标及* hook，再使用map选Server Script并执行其权限条件；源码显示此调用链，不代表脚本cache当前内容已经导出。handler在普通方法白名单检查前先做override_whitelisted_method及_api脚本选择，不能靠猜内部函数URL绕过取证边界。
+
+ClientCache在进程内跨请求保存值，带TTL/命中状态并可回退RedisWrapper；get_value在MISS或generator路径可能产生缓存元数据变化。另起bench/Python新进程或仅读Redis不等同现有各worker进程内缓存，也不证明409当时请求的cache新鲜度。sessions.get不在所查whitelist，boot会填cache及扩展hook；sessions.clear会更新session并清user cache，均不调用。没有通过清cache重新计算来冒充原运行态。
+
+## 可审最小下一步
+
+export-plan.json是平台维护方能力补件合同，不是已实现或可执行脚本，commands/endpoints均空。现有查找未证实充分安全原生入口，不能只增加管理员读取权就假定获得。优先请维护方确认可支持的原生观测设施；若必须新增平台扩展，先独立受控后继/适用ADR/安全复核与部署授权，不改vendored源、不临时加API Server Script、不注入debugger或dump进程。
+
+所需设施必须枚举实际服务worker与generation，在已有worker内取得scope固定的已加载app_hooks、server_script_map和请求doc_events展开；MISS按UNAVAILABLE，不自动重建/清理/预热。私有返回目标及*的有序has_permission/permission_query_conditions/doc_events、固定409方法override/_api关联和所选代码hash、cache层/TTL/UNKNOWN、时间窗和worker覆盖证明；不取凭据/患者/全量cache，不运行hook或脚本。不是给任意user/doctype/method/key参数的通用管理后门。
+
+一致性必须有可验证机制与变更/代际证据；前后投影相等只能说明两个时点相等，不能证明中间无变化、跨worker一致或原子性。能力缺失、cache miss、worker缺失、generation变化、scope拒绝均结构化保留，不把未知当空。410没有实现或获准运行此设施；单独的授权也不会凭空产生支持能力。该方案具备具体输入/最小输出/失败/回退与独立验收条件，供后续能力选择，而非再做一轮无意义空历史查询。全部400要求仍需分别核证，408不会自动放行。
+
+## 验证与影响
+
+4个离线索引测试覆盖原字节行边界、危险候选只列不执行、alias/间接/坏语法不作不存在证明、路径/重复/容量拒绝。25私有原源可重新索引并复比8候选及选中raw函数；治理25需求、strict6/schema/self/raw、全候选scope见verification。本轮2次SSH源码采集，0ERP HTTP/login/凭据读取/框架导入/DBRedis/清cache/赋权/业务或临床写。SSH常规认证日志不是临床审计验证。未PG/FHIR/临床E2E/build/remoteCI/push/merge/deploy，业务UI未改不重复26/106UI测试或截图。
+
+ERP经营/Medplum临床/Knowledge所有权及权限、审计、医生确认不变；0业务/UI/API/schema/迁移/依赖/控制代码改动，既有UI7及旧AP/VR/原件保持。独立review本410source、25源/索引8候选/raw加载链/具体导出方案后owner。GO_LIVE_WITHHELD。

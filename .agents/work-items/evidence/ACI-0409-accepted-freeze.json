@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0409",
+  "acceptance_id": "AP-040901",
+  "candidate_sha": "e0fb001a09423df841f1a9ecc70e5a3115c21328",
+  "parent_sha": "d7540f3191e2ff7b405aee48e2ff50c10264b32e",
+  "review_base_sha": "d7540f3191e2ff7b405aee48e2ff50c10264b32e",
+  "tree_sha": "bc6a3b529591882787db08b40242dbb6332d054b",
+  "tag": "freeze/aci-0409-native-inspector-accepted-20261015",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0409-owner-final-acceptance.json",
+    "integrity_sha256": "7f633b7561f2e4029cf8cfbc6923a4df58196def721ae0dac2d50387c783799a"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0409/candidate.json",
+    "integrity_sha256": "c34410c9bb2de051a15be886d90cb411828f9b645057cff2907e84643b974376"
+  },
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "a9cec6012487550149acf38402c30fe8a7775c82a16f61461e4899727bd1d408"
+}

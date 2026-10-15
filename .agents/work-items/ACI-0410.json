@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0410",
+  "title": "W12已加载hook与脚本缓存原生导出路径核证",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/B1沿409交接，查找并核实已加载合并hook与权限脚本缓存的受支持只读导出路径；从部署源绑定加载/缓存/白名单/访问控制/副作用，现成安全路径可用则限定取证，否则给出可审最小运维方案和具体未获能力。",
+  "non_goals": [
+    "不将源码或配置表当已加载缓存/合并hook快照；不改已接受408分类器放行",
+    "不猜API/调用清会话清权限重置角色/bench/DBRedis/导入框架或清cache/赋权/停业务；额外运维能力只能给具体方案",
+    "不重发历史空查询/403或重复409诊断，不新增管理员登录或读取凭据，不改业务UI/API/schema/迁移/部署",
+    "有界源码搜索不能证明全平台没有其它导出；history/临床/Release保持阻断"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0409.json",
+    ".agents/work-items/handoffs/ACI-0409.md",
+    ".agents/work-items/approvals/ACI-0409-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0409-accepted-freeze.json",
+    ".agents/work-items/validation-reports/ACI-0409-VR-040901.*",
+    ".agents/work-items/evidence/ACI-0409-VR-040901/*",
+    ".agents/work-items/ACI-0410.json",
+    ".agents/work-items/task-requests/ACI-0410.json",
+    ".agents/work-items/agent-outputs/ACI-0410.json",
+    ".agents/work-items/handoffs/ACI-0410.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0410/*",
+    "docs/governance/ACI-0410-W12-LOADED-HOOK-CACHE-EXPORT-PATH.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+  ],
+  "forbidden_actions": [
+    "不将源码或配置表当已加载缓存/合并hook快照；不改已接受408分类器放行",
+    "不猜API/调用清会话清权限重置角色/bench/DBRedis/导入框架或清cache/赋权/停业务；额外运维能力只能给具体方案",
+    "不重发历史空查询/403或重复409诊断，不新增管理员登录或读取凭据，不改业务UI/API/schema/迁移/部署",
+    "有界源码搜索不能证明全平台没有其它导出；history/临床/Release保持阻断"
+  ],
+  "acceptance_criteria": [
+    "AP040901接受VR040901 exact38，原unverified/FAIL/historyBLOCKED与408分类器旧证据保持",
+    "有界部署源码发现真实get_hooks/脚本缓存调用链、原生候选及权限/副作用；源码声明不冒充已加载运行态",
+    "安全支持入口确证或逐候选排除并完成固定最小导出方案/必要授权；无支持不猜API不执行framework/DBRedis/清cache/赋权",
+    "来源raw/schema/self/治理25需求与累计scope通过，独立review后owner；0业务/UI/权限/库存/临床/发布写"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0410.json",
+    "integrity_sha256": "40303c8db49311a80d2a7a932fd6178e07f625e73877651beeb19553f9a1d937"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0410/owner-authorization.md",
+    "integrity_sha256": "e55833f18b1be7ba1ebe83fa8fa6d95efa4f27cc330f551682bedd2146699bef"
+  },
+  "integrity_sha256": "8958dc2503785cb71f21dc340d19b9aa05a5bf6b3a0effe5b2753b939a92c83d",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0410.json",
+    "integrity_sha256": "473ece4d8513f54ef2919f6a149e3e593b4a29590acf347a7838e46054f2cb3f"
+  }
+}
