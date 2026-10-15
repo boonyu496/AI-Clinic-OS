@@ -1,0 +1,13 @@
+{
+  "source_sha": "12327330f74c200f5badd20c75be122cc1cec5fd",
+  "review_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+  "bundle_sha256": "b7dd92cab6bd62ea9acc7b40de93bfe99e5ef9abc90560b7a920cd254a695e77",
+  "execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "run_id": "aci0411_r5_7bf0b9bdccc38aade773f628",
+  "decision": "APPROVED_ONE_ATTEMPT_ONLY",
+  "owner_approval_raw_sha256": "05b038356b304c02d8550fe1a383ac098c2347da44a7249d206fda65a851e006",
+  "owner_message_raw_sha256": "015c4cdaf63340f8bac15a0bb05791475161cc692dd9869042fb49ccc24667d3",
+  "expires_at": 1792072208,
+  "accepted_ADR052_scope": "This single private native backup job only; no historical/whole411 gate close",
+  "integrity_sha256": "aec3049d049626c63aec7fef806bfdb12b420019cd175423b174a9bf65e4e2d2"
+}

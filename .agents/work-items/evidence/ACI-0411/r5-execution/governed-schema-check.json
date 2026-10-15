@@ -1,0 +1,20 @@
+{
+  "checks": {
+    ".agents/work-items/task-requests/ACI-0411-r5-execution.json": {
+      "schema": "task-request",
+      "errors": [],
+      "raw_sha256": "17183d817c09c6666be8bd424960159807986c67fe1ef844c9bb786d13fc0450"
+    },
+    ".agents/work-items/agent-outputs/ACI-0411-r5-execution.json": {
+      "schema": "agent-output",
+      "errors": [],
+      "raw_sha256": "5c18ca9ea7b7e1a754f2c869579c224521b6311ab3b9103ea8c06353981c74cf"
+    },
+    ".agents/work-items/ACI-0411.json": {
+      "schema": "work-item",
+      "errors": [],
+      "raw_sha256": "96ae68fce4886aabf0715e0f858da12284dcbba4e8bd839d445c3617814b7e32"
+    }
+  },
+  "integrity_sha256": "7f5515ae92ab62da9562f8ac42c0eb7f2f39a2b50385cf604086e59263ac68f6"
+}

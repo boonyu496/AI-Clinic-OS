@@ -1,0 +1,31 @@
+{
+  "run_id": "aci0411_r5_7bf0b9bdccc38aade773f628",
+  "source_sha": "12327330f74c200f5badd20c75be122cc1cec5fd",
+  "authorized_launch_attempts": 1,
+  "automatic_retries": 0,
+  "native_dump_started": false,
+  "native_backup_connection_proven": false,
+  "global_lock_acquired": false,
+  "state": "FAILED_CLOSED_BEFORE_NATIVE_START",
+  "failure": "R5 real-plan token replacement makes stage SyntaxError; missing sys import adds CLI NameError",
+  "new_native_archive_created": false,
+  "archive_replay": "NOT_POSSIBLE_NO_ARCHIVE",
+  "archive_R4_value_equivalence": "BLOCKED_NO_ARCHIVE",
+  "existing_R4_signed_replay": "PASS_2_WORKERS_32_RECEIPTS",
+  "old_R4_database_freshness_proven": false,
+  "old409_database_freshness_proven": false,
+  "all_ten_services_unchanged": true,
+  "raw_SQL_exported_to_workstation": false,
+  "grants_or_root_DB_fallback_or_restart": false,
+  "all400requirements_proven": false,
+  "history_read_authorized": false,
+  "whole411_closed": false,
+  "GO_LIVE_WITHHELD": true,
+  "remaining": [
+    "Authorized native-job successful completion/archive/13 tables/engine/new cutoff not obtained",
+    "Existing site native lock privilege remains UNKNOWN, not tested",
+    "R5 successor software needs new reviewed version; this exact run must not be retried"
+  ],
+  "review_request": "Independently review actual failed attempt and unchanged runtime; do not bless missing native evidence",
+  "integrity_sha256": "90ebf4cddc1781d939a041d9e3cfa62d82792d55ce0d1a0578e26fd21b674054"
+}

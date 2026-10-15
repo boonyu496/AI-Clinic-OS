@@ -1,0 +1,27 @@
+{
+  "existing_R4_replay_completed": true,
+  "result": {
+    "state": "CORRELATED_REQUEST_LOCAL_OBSERVATIONS_VERIFIED",
+    "workers": 2,
+    "receipts": 32,
+    "source_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+    "request_local_capture_proven": true,
+    "database_cache_freshness_proven": false,
+    "global_history_snapshot_proven": false,
+    "all400requirements_proven": false,
+    "history_read_authorized": false
+  },
+  "manifest_sha256": "0e58f1d063ed415f23eb655a5ff541f1778c8791dd7fa7aa5471efcbdcc02879",
+  "capture_sha256": "2f9fe049ad35bd0cd43c439bfa163f71554e7f49e418e9e02aade85066670eab",
+  "frozen_reader_source_hashes": {
+    "worker_snapshot.py": "5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46",
+    "r2/request_evidence.py": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+    "r2/verify_evidence.py": "b4f61ebfcd5b66eaf6c112577a9e2000c3a43259433b7c1ebee25e165b17cb4d"
+  },
+  "new_archive_value_equivalence": "BLOCKED_NO_NATIVE_ARCHIVE",
+  "new_backup_started": false,
+  "DB_Redis_API": false,
+  "history_read_authorized": false,
+  "whole411_closed": false,
+  "integrity_sha256": "30ebae6d7311b566f66686187fba270b8e9a45531be05f5d7607aa597f1996f5"
+}

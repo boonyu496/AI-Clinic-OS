@@ -1,0 +1,27 @@
+{
+  "compile_passed": false,
+  "exception": "SyntaxError",
+  "message": "invalid syntax. Perhaps you forgot a comma?",
+  "line": 3,
+  "offset": 58,
+  "actual_plan_contains_RUN_token": 20,
+  "actual_plan_contains_BUNDLE_token": 0,
+  "affected_input_keys": [
+    "owner-approval.json",
+    "r4-configuration.json"
+  ],
+  "affected_bundle_keys": [
+    "r2/request_evidence.py",
+    "r2/snapshot_evidence.py",
+    "r2/verify_evidence.py",
+    "r5/job_contract.py",
+    "r5/launch_job.py",
+    "r5/native_job.py",
+    "worker_snapshot.py"
+  ],
+  "cause": "Reviewed stage performs sequential global .replace after embedding the real plan; later token replacement mutates embedded base64 bytes and yields invalid Python. No stage docker exec or native launch is reached.",
+  "cli_secondary_defect": "Reviewed launch_job.py uses sys.exit without importing sys, producing NameError after the typed failed result.",
+  "native_backup_invocations_observed": 0,
+  "do_not_retry_under_current_authorization": true,
+  "integrity_sha256": "b2e95afe67182ce12332e71cea8390021c83889dbf88bb36658e1206ce42d7de"
+}

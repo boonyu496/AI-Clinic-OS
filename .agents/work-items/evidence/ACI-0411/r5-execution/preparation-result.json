@@ -1,0 +1,21 @@
+{
+  "source_sha": "12327330f74c200f5badd20c75be122cc1cec5fd",
+  "run_id": "aci0411_r5_7bf0b9bdccc38aade773f628",
+  "plan_sha256": "b809e84c35416ff5780afb54b410bb3940c2c2c93096d8ca4e490ed6fd0272b4",
+  "bundle_sha256": "b7dd92cab6bd62ea9acc7b40de93bfe99e5ef9abc90560b7a920cd254a695e77",
+  "execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "owner_approval_raw_sha256": "05b038356b304c02d8550fe1a383ac098c2347da44a7249d206fda65a851e006",
+  "private_input_hashes": {
+    "native-layout.json": "85a843c3945d38fa845c17742ab6bb3ffd2b815fe3bcd3c8cffbee3b282f01d3",
+    "config-loader-source.json": "ed98936c01dfcdd9fddff0c2f66ea529bfd09cf2b86a4efb990978ad94ce77ae",
+    "r4-deployment.json": "1e19073fdb92fcf65aa780b02bd1466050bf4bc1e371ee71d094b3603726c2f6",
+    "owner-approval.json": "05b038356b304c02d8550fe1a383ac098c2347da44a7249d206fda65a851e006",
+    "independent-review.md": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+    "original-items.json": "4c2cb417806134f85bdada369bcc8bc5f7647687992bf821606761def928a4f7",
+    "r4-configuration.json": "dd577a0f4976536f787de438dba0ef5663ecc39ac3fa64bf3600f54f135ac2c1"
+  },
+  "native_job_executed": false,
+  "protected_shared_files": 10296,
+  "local_preparation_path_issue": "WSL uses explicit shared GIT_DIR to read the same Windows Git objects; single local process retains private inputs through plan creation. Reviewed software unchanged; no prior attempt contacted ERP.",
+  "integrity_sha256": "c01a5f71ffc243c7e854939c7988397e48b63fc50a8f0d1c6f8c401ca00458f4"
+}

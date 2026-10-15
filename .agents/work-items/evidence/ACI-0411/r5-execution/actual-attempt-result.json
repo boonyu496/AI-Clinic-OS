@@ -1,0 +1,23 @@
+{
+  "kind": "ONE_SHOT_OWNER_AUTHORIZED_NATIVE_JOB_DISPATCH",
+  "source_sha": "12327330f74c200f5badd20c75be122cc1cec5fd",
+  "review_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+  "run_id": "aci0411_r5_7bf0b9bdccc38aade773f628",
+  "plan_sha256": "b809e84c35416ff5780afb54b410bb3940c2c2c93096d8ca4e490ed6fd0272b4",
+  "owner_approval_sha256": "05b038356b304c02d8550fe1a383ac098c2347da44a7249d206fda65a851e006",
+  "started_at_UTC": "2026-10-15T12:53:16.025417+00:00",
+  "automatic_retry": false,
+  "finished_at_UTC": "2026-10-15T12:53:47.716790+00:00",
+  "elapsed_seconds": 31.688483470119536,
+  "launch_returncode": 1,
+  "launcher_stdout_sha256": "23c6f5cc89fa5eaa0c8665039e3498673f445812bd7ee423f3fbce881e585c8f",
+  "launcher_stderr_sha256": "ba4741bd2287b80f870b344aa5e0f8dcdc9498b14f5d11c1b59c8b5c560c55ba",
+  "result": {
+    "state": "FAILED_CLOSED_PRIVATE_EVIDENCE_RETAINED",
+    "history_read_authorized": false
+  },
+  "raw_archive_returned_to_workstation": false,
+  "history_read_authorized": false,
+  "whole411_closed": false,
+  "integrity_sha256": "da255a304e234e8b88bb9d6f6c2d6cbb6c80848010bc7db76c07b5bf0b60077d"
+}

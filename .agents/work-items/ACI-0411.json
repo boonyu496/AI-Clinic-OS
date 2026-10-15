@@ -65,7 +65,10 @@
     ".agents/work-items/agent-outputs/ACI-0411-r5.json",
     ".agents/work-items/evidence/ACI-0411/r5/*",
     "infra/operations/aci-0411/r5/*",
-    "docs/adr/ADR-052-NATIVE-CONSISTENT-EVIDENCE-JOB.md"
+    "docs/adr/ADR-052-NATIVE-CONSISTENT-EVIDENCE-JOB.md",
+    ".agents/work-items/task-requests/ACI-0411-r5-execution.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r5-execution.json",
+    ".agents/work-items/evidence/ACI-0411/r5-execution/*"
   ],
   "forbidden_actions": [
     "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
@@ -73,7 +76,8 @@
     "不修改vendor/注入debugger或dump进程，不将fixture/新worker/重启后的状态追认为旧409当时证据",
     "未独立安全复核和部署授权不装入ERP现有worker；无库存/临床/Release写，不自行最终验收",
     "原runtime阶段只允许其runtime TaskRequest路径；R2当前只允许R2 TaskRequest新增路径；旧allowed_paths保留用于历史账本追溯，不授权重写原8py/旧397至411证据或旧APVR。",
-    "R5只实施候选与只读固定native能力核实；未有exact审查+owner全局锁单次执行许可不运行备份。旧R2/backend/400历史门禁冻结。"
+    "R5只实施候选与只读固定native能力核实；未有exact审查+owner全局锁单次执行许可不运行备份。旧R2/backend/400历史门禁冻结。",
+    "R5授权run已调用一次并失败关闭，不得重跑本run或以本次owner授权重试/改源；后继软件/新执行须另受控审定。"
   ],
   "acceptance_criteria": [
     "AP041001接受VR041001 exact39，原unverified/FAIL与408分类器旧证据保持",
@@ -86,17 +90,17 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
-    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r5.json",
-    "integrity_sha256": "9417033e1c66ea9906098c09c8eb910085d328ff4c5089e169a6b59c3f4366dd"
+    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r5-execution.json",
+    "integrity_sha256": "17183d817c09c6666be8bd424960159807986c67fe1ef844c9bb786d13fc0450"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
-    "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/owner-authorization.md",
+    "integrity_sha256": "015c4cdaf63340f8bac15a0bb05791475161cc692dd9869042fb49ccc24667d3"
   },
-  "integrity_sha256": "697978f6fee9e074892f5d362b54cf7d2ca6d53a358df877b1f2fb9b5c585ace",
+  "integrity_sha256": "5afd79eff8d02dbe5ca26904bdadd32add1d1658bf6543ee7eccf33555843d1f",
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5.json",
-    "integrity_sha256": "427a5e79ad68cb956d30ca8c29ee38e46f1f9ea48cc6869535dbad8a731272ce"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5-execution.json",
+    "integrity_sha256": "5c18ca9ea7b7e1a754f2c869579c224521b6311ab3b9103ea8c06353981c74cf"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/independent-pre-execution-review.md",
