@@ -1,0 +1,5 @@
+## codex@host | 2026-10-15T10:03:45.105336+08:00 | ACI0405签收 / ACI0406生产分包预留结构待独立复核
+
+AP040501接受Cursor VR040501/403209804651195cef4ca49b27d37b46b3e1f631全38，仅已知Item正控制/最小原件，原unverified/激活FAIL/旧APVR/UI保持。406final20GET200：八类生产分包预留metadata、前后scope单位默认公司/配置companywarehouse两个最小快照一致；18当前source/八core JSON所有字段类型关联匹配，raw关系见source-binding。初轮10GET200遇WorkOrder合法重复子表停止，1诊断后仅合并字段完全相同子表、冲突拒绝；初轮与对应collector/诊断/final共31GET原件保留。22mock只证collector。strict6/raw/治理25需求/fullscope见verification，私有C:/Temp/ACI-0406-private-review.md。
+
+406 DRAFT/AWAITING_VALIDATION，独立exactsource/native后owner。结构存在不当本诊所已用/未用或全生产分包/历史预留清除；legacyPO/其它适用流程、父单scope/cachehooks/atomic/批次数量价值/审计备份回退/写权仍未证，禁止update_reserved等dryrun写方法。0业务UI/API/schema/迁移依赖/控制改动，ERP经营/Medplum临床/Knowledge及权限审计医生确认UI7/server保持，三包装不重问；未Adminlogin/赋权/DBRedis/库存临床写/PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验。建议karpathy-guidelines，GO_LIVE_WITHHELD。

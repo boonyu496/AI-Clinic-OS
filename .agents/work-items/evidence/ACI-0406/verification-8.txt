@@ -1,0 +1,120 @@
+TAP version 13
+# Subtest: 20 fixedGETs:8 minimal schema bundles plus2 scope snapshots;not live usage/permission proof
+ok 1 - 20 fixedGETs:8 minimal schema bundles plus2 scope snapshots;not live usage/permission proof
+  ---
+  duration_ms: 5.5261
+  ...
+# Subtest: identity mismatch
+ok 2 - identity mismatch
+  ---
+  duration_ms: 0.3027
+  ...
+# Subtest: Item scope mismatch
+ok 3 - Item scope mismatch
+  ---
+  duration_ms: 0.2473
+  ...
+# Subtest: default company missing
+ok 4 - default company missing
+  ---
+  duration_ms: 0.188
+  ...
+# Subtest: warehouse company mismatch
+ok 5 - warehouse company mismatch
+  ---
+  duration_ms: 0.8775
+  ...
+# Subtest: after unit drift
+ok 6 - after unit drift
+  ---
+  duration_ms: 0.5047
+  ...
+# Subtest: missing docs
+ok 7 - missing docs
+  ---
+  duration_ms: 0.2952
+  ...
+# Subtest: wrong root
+ok 8 - wrong root
+  ---
+  duration_ms: 0.2252
+  ...
+# Subtest: duplicate schema
+ok 9 - duplicate schema
+  ---
+  duration_ms: 0.4314
+  ...
+# Subtest: fields missing
+ok 10 - fields missing
+  ---
+  duration_ms: 0.4596
+  ...
+# Subtest: field type invalid
+ok 11 - field type invalid
+  ---
+  duration_ms: 0.3065
+  ...
+# Subtest: field name invalid
+ok 12 - field name invalid
+  ---
+  duration_ms: 0.1993
+  ...
+# Subtest: Link option invalid
+ok 13 - Link option invalid
+  ---
+  duration_ms: 0.5893
+  ...
+# Subtest: missing child
+ok 14 - missing child
+  ---
+  duration_ms: 0.2022
+  ...
+# Subtest: duplicate fields
+ok 15 - duplicate fields
+  ---
+  duration_ms: 0.3551
+  ...
+# Subtest: HTTP403 notabsence
+ok 16 - HTTP403 notabsence
+  ---
+  duration_ms: 0.1941
+  ...
+# Subtest: transport/parse failure doesnot leak secrets
+ok 17 - transport/parse failure doesnot leak secrets
+  ---
+  duration_ms: 0.1982
+  ...
+# Subtest: public endpoint
+ok 18 - public endpoint
+  ---
+  duration_ms: 0.4196
+  ...
+# Subtest: URL credentials
+ok 19 - URL credentials
+  ---
+  duration_ms: 0.1001
+  ...
+# Subtest: configuredscope mismatch
+ok 20 - configuredscope mismatch
+  ---
+  duration_ms: 0.0623
+  ...
+# Subtest: same child schema referenced twice by table fields is deduplicated with exact normalized field equality
+ok 21 - same child schema referenced twice by table fields is deduplicated with exact normalized field equality
+  ---
+  duration_ms: 0.6656
+  ...
+# Subtest: conflicting duplicate child schema fails closed
+ok 22 - conflicting duplicate child schema fails closed
+  ---
+  duration_ms: 0.3253
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.4684

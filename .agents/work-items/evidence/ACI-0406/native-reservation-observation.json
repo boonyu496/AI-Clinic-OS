@@ -1,0 +1,147 @@
+{
+  "work_item_id": "ACI-0406",
+  "implementation_principal": "codex@host",
+  "level": "BOUNDED_PRODUCTION_SUBCONTRACT_RESERVATION_SCHEMA_SOURCE_OBSERVED_NOT_LIVE_USAGE",
+  "actual_final_GET_requests": 20,
+  "all_final_HTTP200": true,
+  "metadata_requests": 8,
+  "scope_before_after_GETs": 12,
+  "minimal_snapshots": 2,
+  "same_scope_before_after": true,
+  "requested_doctypes": [
+    "Item",
+    "Bin",
+    "Stock Reservation Entry",
+    "Work Order",
+    "Production Plan",
+    "Subcontracting Order",
+    "Subcontracting Receipt",
+    "Stock Entry"
+  ],
+  "source_core_schema_fields_match_native": true,
+  "metadata_source_comparison_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0406/source-binding.json",
+    "integrity_sha256": "18d12b1bcc3fce9e2e9f754c0cc2f7cfcfccd3058b318ebef34f149788a778d6",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "collector_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0406/collect-reservation-schema.mjs",
+    "integrity_sha256": "b33f3aee21aca3050d07276bbf480837dc7c801e3d38e71b5f3a59f7d7e50d43",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "initial_incomplete_GETs": 10,
+  "initial_HTTP200": true,
+  "initial_completed": false,
+  "initial_error": "METADATA_BUNDLE_INVALID",
+  "diagnostic_GETs": 1,
+  "diagnostic_HTTP200": true,
+  "root_cause": "WORK_ORDER_REFERENCES_SAME_CHILD_TYPE_TWICE;FINAL_DEDUPLICATES_IDENTICAL_MINIMAL_FIELDS_ONLY;CONFLICTS_FAIL_CLOSED",
+  "actual_all_GET_requests": 31,
+  "history_empty_or_Script403_reissued": false,
+  "Administrator_login_used": false,
+  "business_mutations_requested": 0,
+  "metadata_read_not_permission_or_usage_proof": true,
+  "global_history_visibility_proven": false,
+  "atomic_snapshot": false,
+  "recorded_at_utc": "2026-10-15T02:01:07.436Z",
+  "finished_at_utc": "2026-10-15T02:01:08.237Z",
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0406/reservation-metadata-private.json",
+      "raw_sha256": "f00ae4e813394904d508c336259abab556a59c36931d43e01f41018c3025aa63"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/reservation-metadata-initial-private.json",
+      "raw_sha256": "72b55aa3e317b8e9101e4f4d01289f0b923157803db8e3cf9eba72f9245c1273"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/metadata-envelope-diagnostic.json",
+      "raw_sha256": "1704a12878eaeb1d4222a71bbc386f9c21b584a3dc0e74796c369bf0eaa9c451"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/collector-initial.mjs",
+      "raw_sha256": "be27c745baf2f9536959f01d5d4cb23ae47f296d1acc7bca5734bbd65fba2eea"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/reservation-source-private.json",
+      "raw_sha256": "7aa06d2ee3370d0d1131a10afc299b355c567fc314b815a98ce8dbfb6c89a54f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__frappe__frappe__desk__form__load.py",
+      "raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__frappe__frappe__desk__form__meta.py",
+      "raw_sha256": "78673f7a35c8460e6d203cd9ba413b25638a72553e262043266e6df14c7f2440"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__stock__doctype__item__item.json",
+      "raw_sha256": "73dbe4ceaabf3c65475d6e93b2deeb422218a119f654d391511142f70cccaf39"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__stock__doctype__item__item.py",
+      "raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__stock__doctype__bin__bin.json",
+      "raw_sha256": "5c4bcd9eb0174e9f7494658bb049a40a2a5044e6f0e3274ff06c37ed118384bb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__stock__doctype__bin__bin.py",
+      "raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__stock__doctype__stock_reservation_entry__stock_reservation_entry.json",
+      "raw_sha256": "8afba85681aff04cb2e84dc5bdd9f1c9abc6f7fa8b01a0e05ec9a72aa0fcdae4"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__stock__doctype__stock_reservation_entry__stock_reservation_entry.py",
+      "raw_sha256": "b03816ad879f9ff413999f51d63ca1804281931b4725e66d2f657d6b33e5198b"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__manufacturing__doctype__work_order__work_order.json",
+      "raw_sha256": "5f35e7712adbc7956635df9eaa276be95944a2b5928e1a5c9fed364e85d5abcc"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__manufacturing__doctype__work_order__work_order.py",
+      "raw_sha256": "4ad598720f24a839d332a52aee4cb9daa6be52a8d64233ec8f99b600fa319916"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__manufacturing__doctype__production_plan__production_plan.json",
+      "raw_sha256": "01e8e6fe9b696e36664316e539a998fcc2b2668ef957c7d2f40545dd356abfed"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__manufacturing__doctype__production_plan__production_plan.py",
+      "raw_sha256": "957e4ab95b2b24642e8e1545890c25cf45e8d0adde6e1d2c0c5dc3bc14edabc0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__subcontracting__doctype__subcontracting_order__subcontracting_order.json",
+      "raw_sha256": "f6bff711983dfe610beab60bdea1942703022db50733fec823e04bbe8a176b99"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__subcontracting__doctype__subcontracting_order__subcontracting_order.py",
+      "raw_sha256": "0e021f79e1275e5ca43274e53e0ca7066256167e74b8a694f64222ffc3349226"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__subcontracting__doctype__subcontracting_receipt__subcontracting_receipt.json",
+      "raw_sha256": "a032c36ff9eb4121c0cff8cedc8bd86a4553a63b14f41509a7974482f19a2787"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__subcontracting__doctype__subcontracting_receipt__subcontracting_receipt.py",
+      "raw_sha256": "65ad930f097219f404559fe8d96c13ae11f4f5f404d992907997ad03c3cb23f2"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__stock__doctype__stock_entry__stock_entry.json",
+      "raw_sha256": "6522eb0bacb63b815967aa050bb57db9107671887ecdba301ba7ae1d1f29bd2c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0406/apps__erpnext__erpnext__stock__doctype__stock_entry__stock_entry.py",
+      "raw_sha256": "b830b43201347570a39785fd33fb1d3b9f883ff24d9db30262d718ffda3dc013"
+    }
+  ],
+  "own_independent_review": "NOT_PERFORMED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "dc091009474a637ee054201a014193c247832bce1816e4bafdb5a360d3014e1e"
+}

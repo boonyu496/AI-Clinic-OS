@@ -440,3 +440,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0405/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0404-VR-040401.* -text -whitespace
 .agents/work-items/evidence/ACI-0404-VR-040401/** -text -whitespace
+
+
+# ACI0406 production/subcontract reservation evidence
+.agents/work-items/evidence/ACI-0406/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0405-VR-040501.* -text -whitespace
+.agents/work-items/evidence/ACI-0405-VR-040501/** -text -whitespace

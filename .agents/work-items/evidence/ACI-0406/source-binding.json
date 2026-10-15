@@ -1,0 +1,1925 @@
+{
+  "work_item_id": "ACI-0406",
+  "files": [
+    {
+      "path": "apps/frappe/frappe/desk/form/load.py",
+      "raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e",
+      "private_name": "apps__frappe__frappe__desk__form__load.py"
+    },
+    {
+      "path": "apps/frappe/frappe/desk/form/meta.py",
+      "raw_sha256": "78673f7a35c8460e6d203cd9ba413b25638a72553e262043266e6df14c7f2440",
+      "private_name": "apps__frappe__frappe__desk__form__meta.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/item/item.json",
+      "raw_sha256": "73dbe4ceaabf3c65475d6e93b2deeb422218a119f654d391511142f70cccaf39",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__item__item.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/item/item.py",
+      "raw_sha256": "04f92cd3bcf410d4b02dec94045c847348c0ca0324ee3a7fa0bb7d772637d279",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__item__item.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/bin/bin.json",
+      "raw_sha256": "5c4bcd9eb0174e9f7494658bb049a40a2a5044e6f0e3274ff06c37ed118384bb",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__bin__bin.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/bin/bin.py",
+      "raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__bin__bin.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.json",
+      "raw_sha256": "8afba85681aff04cb2e84dc5bdd9f1c9abc6f7fa8b01a0e05ec9a72aa0fcdae4",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__stock_reservation_entry__stock_reservation_entry.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py",
+      "raw_sha256": "b03816ad879f9ff413999f51d63ca1804281931b4725e66d2f657d6b33e5198b",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__stock_reservation_entry__stock_reservation_entry.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/manufacturing/doctype/work_order/work_order.json",
+      "raw_sha256": "5f35e7712adbc7956635df9eaa276be95944a2b5928e1a5c9fed364e85d5abcc",
+      "private_name": "apps__erpnext__erpnext__manufacturing__doctype__work_order__work_order.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/manufacturing/doctype/work_order/work_order.py",
+      "raw_sha256": "4ad598720f24a839d332a52aee4cb9daa6be52a8d64233ec8f99b600fa319916",
+      "private_name": "apps__erpnext__erpnext__manufacturing__doctype__work_order__work_order.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/manufacturing/doctype/production_plan/production_plan.json",
+      "raw_sha256": "01e8e6fe9b696e36664316e539a998fcc2b2668ef957c7d2f40545dd356abfed",
+      "private_name": "apps__erpnext__erpnext__manufacturing__doctype__production_plan__production_plan.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/manufacturing/doctype/production_plan/production_plan.py",
+      "raw_sha256": "957e4ab95b2b24642e8e1545890c25cf45e8d0adde6e1d2c0c5dc3bc14edabc0",
+      "private_name": "apps__erpnext__erpnext__manufacturing__doctype__production_plan__production_plan.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/subcontracting/doctype/subcontracting_order/subcontracting_order.json",
+      "raw_sha256": "f6bff711983dfe610beab60bdea1942703022db50733fec823e04bbe8a176b99",
+      "private_name": "apps__erpnext__erpnext__subcontracting__doctype__subcontracting_order__subcontracting_order.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/subcontracting/doctype/subcontracting_order/subcontracting_order.py",
+      "raw_sha256": "0e021f79e1275e5ca43274e53e0ca7066256167e74b8a694f64222ffc3349226",
+      "private_name": "apps__erpnext__erpnext__subcontracting__doctype__subcontracting_order__subcontracting_order.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/subcontracting/doctype/subcontracting_receipt/subcontracting_receipt.json",
+      "raw_sha256": "a032c36ff9eb4121c0cff8cedc8bd86a4553a63b14f41509a7974482f19a2787",
+      "private_name": "apps__erpnext__erpnext__subcontracting__doctype__subcontracting_receipt__subcontracting_receipt.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/subcontracting/doctype/subcontracting_receipt/subcontracting_receipt.py",
+      "raw_sha256": "65ad930f097219f404559fe8d96c13ae11f4f5f404d992907997ad03c3cb23f2",
+      "private_name": "apps__erpnext__erpnext__subcontracting__doctype__subcontracting_receipt__subcontracting_receipt.py"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/stock_entry/stock_entry.json",
+      "raw_sha256": "6522eb0bacb63b815967aa050bb57db9107671887ecdba301ba7ae1d1f29bd2c",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__stock_entry__stock_entry.json"
+    },
+    {
+      "path": "apps/erpnext/erpnext/stock/doctype/stock_entry/stock_entry.py",
+      "raw_sha256": "b830b43201347570a39785fd33fb1d3b9f883ff24d9db30262d718ffda3dc013",
+      "private_name": "apps__erpnext__erpnext__stock__doctype__stock_entry__stock_entry.py"
+    }
+  ],
+  "raw_slices": [
+    {
+      "file": "apps__frappe__frappe__desk__form__load.py",
+      "file_raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e",
+      "function": "getdoctype",
+      "start_line": 60,
+      "end_line": 77,
+      "raw_sha256": "8b53bd68a29567399110e5f80e503ba6251c090ce86674592c550da4e61f7462",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__desk__form__load.py",
+      "file_raw_sha256": "4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e",
+      "function": "get_meta_bundle",
+      "start_line": 80,
+      "end_line": 87,
+      "raw_sha256": "0813eb556f2bc7151b1c351786712f5f66d44e2a1e5efa7daa15ca0c2a9c2842",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__desk__form__meta.py",
+      "file_raw_sha256": "78673f7a35c8460e6d203cd9ba413b25638a72553e262043266e6df14c7f2440",
+      "function": "get_meta",
+      "start_line": 33,
+      "end_line": 48,
+      "raw_sha256": "8021ae72511e9edb3b3cf4c5996fe2e3cbf1ed19743f30f5e799017848548ed4",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__doctype__bin__bin.py",
+      "file_raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8",
+      "function": "set_projected_qty",
+      "start_line": 78,
+      "end_line": 88,
+      "raw_sha256": "d017f6c0d5e95656b66185f0692a67714d8a38cbde1e9799e54d33e05c24233d",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__doctype__bin__bin.py",
+      "file_raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8",
+      "function": "update_reserved_qty_for_production_plan",
+      "start_line": 90,
+      "end_line": 115,
+      "raw_sha256": "e79622c9c4f4b8a7b4320b669847a7467a6f7d95c5d4a3c12b0edf5e9cfbbf77",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__doctype__bin__bin.py",
+      "file_raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8",
+      "function": "update_reserved_qty_for_for_sub_assembly",
+      "start_line": 117,
+      "end_line": 136,
+      "raw_sha256": "2186c761089fdb3acaa4ec3b0e05a3ef9c39a08b968ad2e7be29a52fc65bdb8f",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__doctype__bin__bin.py",
+      "file_raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8",
+      "function": "update_reserved_qty_for_production",
+      "start_line": 138,
+      "end_line": 152,
+      "raw_sha256": "85d9aa5b8f61c1f3f45ec26d30f0c25af2ec9c53bc88908e73fca89a61c5ec2f",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__doctype__bin__bin.py",
+      "file_raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8",
+      "function": "update_reserved_qty_for_sub_contracting",
+      "start_line": 154,
+      "end_line": 237,
+      "raw_sha256": "f1a4eae575fa28599d9efb0d0454f4dd1103e192b583ceafbcb467a30a9d603f",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__doctype__bin__bin.py",
+      "file_raw_sha256": "1546b6dd63e6acb43c0d8194656adc1276acf63e168665492b58566504b106d8",
+      "function": "update_reserved_stock",
+      "start_line": 239,
+      "end_line": 248,
+      "raw_sha256": "054b09366173502b4b30438745a2efeff3da283a010076e695e545cbfeef5fd1",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__doctype__stock_reservation_entry__stock_reservation_entry.py",
+      "file_raw_sha256": "b03816ad879f9ff413999f51d63ca1804281931b4725e66d2f657d6b33e5198b",
+      "function": "get_sre_reserved_qty_for_item_and_warehouse",
+      "start_line": 780,
+      "end_line": 800,
+      "raw_sha256": "7c8960164b1e8641e4fb81b03c6082e5dc3d03a550913a905ae940e46d7e1b53",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__manufacturing__doctype__work_order__work_order.py",
+      "file_raw_sha256": "4ad598720f24a839d332a52aee4cb9daa6be52a8d64233ec8f99b600fa319916",
+      "function": "get_reserved_qty_for_production",
+      "start_line": 3043,
+      "end_line": 3089,
+      "raw_sha256": "3992d8a91dc05031300364919606c150b8aa04ef124e122690e45ad231d9336b",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__manufacturing__doctype__work_order__work_order.py",
+      "file_raw_sha256": "4ad598720f24a839d332a52aee4cb9daa6be52a8d64233ec8f99b600fa319916",
+      "function": "update_reserved_qty_for_production",
+      "start_line": 1680,
+      "end_line": 1685,
+      "raw_sha256": "3329bdee12488eecefcd74c84cff34a38a65fc987ef98fe7f7805770dd1b5c6c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__manufacturing__doctype__production_plan__production_plan.py",
+      "file_raw_sha256": "957e4ab95b2b24642e8e1545890c25cf45e8d0adde6e1d2c0c5dc3bc14edabc0",
+      "function": "get_reserved_qty_for_production_plan",
+      "start_line": 2010,
+      "end_line": 2055,
+      "raw_sha256": "e636cdcd01a61ca7cc60084e7d6898deb5c97204e23c6f41ff4149b97a7efafc",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__manufacturing__doctype__production_plan__production_plan.py",
+      "file_raw_sha256": "957e4ab95b2b24642e8e1545890c25cf45e8d0adde6e1d2c0c5dc3bc14edabc0",
+      "function": "get_reserved_qty_for_sub_assembly",
+      "start_line": 2200,
+      "end_line": 2228,
+      "raw_sha256": "122ddd8735028901ecd50f10356ccbe7a6634b33cb3c19bd8535171314759e28",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__subcontracting__doctype__subcontracting_order__subcontracting_order.py",
+      "file_raw_sha256": "0e021f79e1275e5ca43274e53e0ca7066256167e74b8a694f64222ffc3349226",
+      "function": "update_reserved_qty_for_subcontracting",
+      "start_line": 221,
+      "end_line": 228,
+      "raw_sha256": "e365500394722edcdf844354b7cc23dacb751bcb077ffec30d95930afb29a73e",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__erpnext__erpnext__stock__doctype__stock_entry__stock_entry.py",
+      "file_raw_sha256": "b830b43201347570a39785fd33fb1d3b9f883ff24d9db30262d718ffda3dc013",
+      "function": "reserve_stock_for_subcontracting",
+      "start_line": 2487,
+      "end_line": 2509,
+      "raw_sha256": "fb5170cbfe8bb714c21ce785e3b1511c900d4622c51f9e32acca994b28254b42",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    }
+  ],
+  "capture_timing": "CURRENT_SELECTED_SOURCE_BEFORE_NATIVE_METADATA;NOT_ATOMIC_OR_LOADED_PROCESS_PROOF",
+  "raw_slice_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/native-history-proof.py",
+    "integrity_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+  },
+  "replay_python": "3.14.3",
+  "source_native_core_field_comparisons": [
+    {
+      "doctype": "Item",
+      "source_json_file": "apps__erpnext__erpnext__stock__doctype__item__item.json",
+      "source_fields": 132,
+      "native_fields": 137,
+      "source_fields_matching_native": 132,
+      "source_field_mismatches": [],
+      "extra_native_field_names": [
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_manufacturer",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_specification",
+        "custom_ai_clinic_tenant_id"
+      ],
+      "native_child_schema_names": [
+        "Item Default",
+        "UOM Conversion Detail",
+        "Item Tax",
+        "Item Barcode",
+        "Item Reorder",
+        "Item Variant Attribute",
+        "Item Supplier",
+        "Item Customer Detail"
+      ],
+      "duplicate_child_schema_entries_identical": 0
+    },
+    {
+      "doctype": "Bin",
+      "source_json_file": "apps__erpnext__erpnext__stock__doctype__bin__bin.json",
+      "source_fields": 26,
+      "native_fields": 26,
+      "source_fields_matching_native": 26,
+      "source_field_mismatches": [],
+      "extra_native_field_names": [],
+      "native_child_schema_names": [],
+      "duplicate_child_schema_entries_identical": 0
+    },
+    {
+      "doctype": "Stock Reservation Entry",
+      "source_json_file": "apps__erpnext__erpnext__stock__doctype__stock_reservation_entry__stock_reservation_entry.json",
+      "source_fields": 34,
+      "native_fields": 34,
+      "source_fields_matching_native": 34,
+      "source_field_mismatches": [],
+      "extra_native_field_names": [],
+      "native_child_schema_names": [
+        "Serial and Batch Entry"
+      ],
+      "duplicate_child_schema_entries_identical": 0
+    },
+    {
+      "doctype": "Work Order",
+      "source_json_file": "apps__erpnext__erpnext__manufacturing__doctype__work_order__work_order.json",
+      "source_fields": 86,
+      "native_fields": 86,
+      "source_fields_matching_native": 86,
+      "source_field_mismatches": [],
+      "extra_native_field_names": [],
+      "native_child_schema_names": [
+        "Work Order Operation",
+        "Work Order Item",
+        "Work Order Additional Item"
+      ],
+      "duplicate_child_schema_entries_identical": 1
+    },
+    {
+      "doctype": "Production Plan",
+      "source_json_file": "apps__erpnext__erpnext__manufacturing__doctype__production_plan__production_plan.json",
+      "source_fields": 58,
+      "native_fields": 58,
+      "source_fields_matching_native": 58,
+      "source_field_mismatches": [],
+      "extra_native_field_names": [],
+      "native_child_schema_names": [
+        "Production Plan Sales Order",
+        "Production Plan Material Request",
+        "Production Plan Item",
+        "Production Plan Item Reference",
+        "Production Plan Sub Assembly Item",
+        "Material Request Plan Item",
+        "Production Plan Material Request Warehouse"
+      ],
+      "duplicate_child_schema_entries_identical": 0
+    },
+    {
+      "doctype": "Subcontracting Order",
+      "source_json_file": "apps__erpnext__erpnext__subcontracting__doctype__subcontracting_order__subcontracting_order.json",
+      "source_fields": 57,
+      "native_fields": 57,
+      "source_fields_matching_native": 57,
+      "source_field_mismatches": [],
+      "extra_native_field_names": [],
+      "native_child_schema_names": [
+        "Subcontracting Order Item",
+        "Subcontracting Order Service Item",
+        "Subcontracting Order Supplied Item",
+        "Landed Cost Taxes and Charges"
+      ],
+      "duplicate_child_schema_entries_identical": 0
+    },
+    {
+      "doctype": "Subcontracting Receipt",
+      "source_json_file": "apps__erpnext__erpnext__subcontracting__doctype__subcontracting_receipt__subcontracting_receipt.json",
+      "source_fields": 80,
+      "native_fields": 80,
+      "source_fields_matching_native": 80,
+      "source_field_mismatches": [],
+      "extra_native_field_names": [],
+      "native_child_schema_names": [
+        "Subcontracting Receipt Item",
+        "Subcontracting Receipt Supplied Item",
+        "Landed Cost Taxes and Charges"
+      ],
+      "duplicate_child_schema_entries_identical": 0
+    },
+    {
+      "doctype": "Stock Entry",
+      "source_json_file": "apps__erpnext__erpnext__stock__doctype__stock_entry__stock_entry.json",
+      "source_fields": 87,
+      "native_fields": 94,
+      "source_fields_matching_native": 87,
+      "source_field_mismatches": [],
+      "extra_native_field_names": [
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_correlation_id",
+        "custom_ai_clinic_mapping_version",
+        "custom_ai_clinic_operation_hash",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_tenant_id",
+        "inpatient_medication_entry"
+      ],
+      "native_child_schema_names": [
+        "Stock Entry Detail",
+        "Landed Cost Taxes and Charges"
+      ],
+      "duplicate_child_schema_entries_identical": 0
+    }
+  ],
+  "metadata_field_relations": [
+    {
+      "requested_doctype": "Item",
+      "schema": "Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "item_group",
+          "fieldtype": "Link",
+          "options": "Item Group"
+        },
+        {
+          "fieldname": "is_stock_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "is_sales_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "allow_alternative_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "is_purchase_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "is_customer_provided_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "item_defaults",
+          "fieldtype": "Table",
+          "options": "Item Default"
+        },
+        {
+          "fieldname": "min_order_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "supplier_items",
+          "fieldtype": "Table",
+          "options": "Item Supplier"
+        },
+        {
+          "fieldname": "customer_items",
+          "fieldtype": "Table",
+          "options": "Item Customer Detail"
+        },
+        {
+          "fieldname": "include_item_in_manufacturing",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "is_sub_contracted_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "default_bom",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "total_projected_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "default_item_manufacturer",
+          "fieldtype": "Link",
+          "options": "Manufacturer"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Item",
+      "schema": "Item Default",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "company",
+          "fieldtype": "Link",
+          "options": "Company"
+        },
+        {
+          "fieldname": "default_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Item",
+      "schema": "UOM Conversion Detail",
+      "scope_reservation_fields": []
+    },
+    {
+      "requested_doctype": "Item",
+      "schema": "Item Tax",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_tax_template",
+          "fieldtype": "Link",
+          "options": "Item Tax Template"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Item",
+      "schema": "Item Barcode",
+      "scope_reservation_fields": []
+    },
+    {
+      "requested_doctype": "Item",
+      "schema": "Item Reorder",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "warehouse_group",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "warehouse_reorder_level",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "warehouse_reorder_qty",
+          "fieldtype": "Float"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Item",
+      "schema": "Item Variant Attribute",
+      "scope_reservation_fields": []
+    },
+    {
+      "requested_doctype": "Item",
+      "schema": "Item Supplier",
+      "scope_reservation_fields": []
+    },
+    {
+      "requested_doctype": "Item",
+      "schema": "Item Customer Detail",
+      "scope_reservation_fields": []
+    },
+    {
+      "requested_doctype": "Bin",
+      "schema": "Bin",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "actual_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "planned_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "indented_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "ordered_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reserved_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reserved_qty_for_production",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reserved_qty_for_sub_contract",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reserved_qty_for_production_plan",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "projected_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reserved_stock",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "company",
+          "fieldtype": "Link",
+          "options": "Company"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Stock Reservation Entry",
+      "schema": "Stock Reservation Entry",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "voucher_type",
+          "fieldtype": "Select"
+        },
+        {
+          "fieldname": "voucher_no",
+          "fieldtype": "Dynamic Link"
+        },
+        {
+          "fieldname": "voucher_detail_no",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "voucher_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "available_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reserved_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "delivered_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "from_voucher_type",
+          "fieldtype": "Select"
+        },
+        {
+          "fieldname": "from_voucher_no",
+          "fieldtype": "Dynamic Link"
+        },
+        {
+          "fieldname": "from_voucher_detail_no",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "transferred_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "consumed_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reservation_based_on",
+          "fieldtype": "Select"
+        },
+        {
+          "fieldname": "company",
+          "fieldtype": "Link",
+          "options": "Company"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Stock Reservation Entry",
+      "schema": "Serial and Batch Entry",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "delivered_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reference_for_reservation",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "voucher_type",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "voucher_no",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "voucher_detail_no",
+          "fieldtype": "Data"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Work Order",
+      "schema": "Work Order",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "company",
+          "fieldtype": "Link",
+          "options": "Company"
+        },
+        {
+          "fieldname": "production_item",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "bom_no",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reserve_stock",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "max_producible_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "additional_transferred_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "produced_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "process_loss_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "disassembled_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "source_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "wip_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "fg_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "scrap_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "required_items",
+          "fieldtype": "Table",
+          "options": "Work Order Item"
+        },
+        {
+          "fieldname": "allow_alternative_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "use_multi_level_bom",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "from_wip_warehouse",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "non_stock_items",
+          "fieldtype": "Table",
+          "options": "Work Order Additional Item"
+        },
+        {
+          "fieldname": "secondary_items",
+          "fieldtype": "Table",
+          "options": "Work Order Additional Item"
+        },
+        {
+          "fieldname": "subcontracting_inward_order",
+          "fieldtype": "Link",
+          "options": "Subcontracting Inward Order"
+        },
+        {
+          "fieldname": "production_plan",
+          "fieldtype": "Link",
+          "options": "Production Plan"
+        },
+        {
+          "fieldname": "material_request_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "subcontracting_inward_order_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "sales_order_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "production_plan_sub_assembly_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "production_plan_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "product_bundle_item",
+          "fieldtype": "Link",
+          "options": "Item"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Work Order",
+      "schema": "Work Order Operation",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "completed_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "process_loss_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "pending_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "bom",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "bom_no",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "is_subcontracted",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "backflush_from_wip_warehouse",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "source_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "wip_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "fg_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Work Order",
+      "schema": "Work Order Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "source_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "allow_alternative_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "include_item_in_manufacturing",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "required_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "transferred_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "consumed_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "returned_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "available_qty_at_source_warehouse",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "available_qty_at_wip_warehouse",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "stock_reserved_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "is_additional_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "is_customer_provided_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "voucher_detail_reference",
+          "fieldtype": "Data"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Work Order",
+      "schema": "Work Order Additional Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Production Plan",
+      "schema": "Production Plan",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "company",
+          "fieldtype": "Link",
+          "options": "Company"
+        },
+        {
+          "fieldname": "get_items_from",
+          "fieldtype": "Select"
+        },
+        {
+          "fieldname": "reserve_stock",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "combine_items",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "po_items",
+          "fieldtype": "Table",
+          "options": "Production Plan Item"
+        },
+        {
+          "fieldname": "sub_assembly_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "skip_available_sub_assembly_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "combine_sub_items",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "sub_assembly_items",
+          "fieldtype": "Table",
+          "options": "Production Plan Sub Assembly Item"
+        },
+        {
+          "fieldname": "include_non_stock_items",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "include_subcontracted_items",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "consider_minimum_order_qty",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "ignore_existing_ordered_qty",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "for_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "mr_items",
+          "fieldtype": "Table",
+          "options": "Material Request Plan Item"
+        },
+        {
+          "fieldname": "total_planned_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "total_produced_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "warehouses",
+          "fieldtype": "Table MultiSelect",
+          "options": "Production Plan Material Request Warehouse"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Production Plan",
+      "schema": "Production Plan Sales Order",
+      "scope_reservation_fields": []
+    },
+    {
+      "requested_doctype": "Production Plan",
+      "schema": "Production Plan Material Request",
+      "scope_reservation_fields": []
+    },
+    {
+      "requested_doctype": "Production Plan",
+      "schema": "Production Plan Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "include_exploded_items",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "bom_no",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "planned_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "pending_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "ordered_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "produced_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "sales_order_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "material_request_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "product_bundle_item",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "item_reference",
+          "fieldtype": "Data"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Production Plan",
+      "schema": "Production Plan Item Reference",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_reference",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "sales_order_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Production Plan",
+      "schema": "Production Plan Sub Assembly Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "production_item",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "fg_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "parent_item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "bom_no",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "bom_level",
+          "fieldtype": "Int"
+        },
+        {
+          "fieldname": "required_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "projected_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "sales_order_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "production_plan_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "wo_produced_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "stock_reserved_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "ordered_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "received_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "actual_qty",
+          "fieldtype": "Float"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Production Plan",
+      "schema": "Material Request Plan Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "from_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "from_bom",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "main_item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "required_bom_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "projected_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "stock_reserved_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "min_order_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "sub_assembly_item_reference",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "actual_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "requested_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "reserved_qty_for_production",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "ordered_qty",
+          "fieldtype": "Float"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Production Plan",
+      "schema": "Production Plan Material Request Warehouse",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Order",
+      "schema": "Subcontracting Order",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "supplier_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "company",
+          "fieldtype": "Link",
+          "options": "Company"
+        },
+        {
+          "fieldname": "set_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "items",
+          "fieldtype": "Table",
+          "options": "Subcontracting Order Item"
+        },
+        {
+          "fieldname": "total_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "service_items",
+          "fieldtype": "Table",
+          "options": "Subcontracting Order Service Item"
+        },
+        {
+          "fieldname": "set_reserve_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "reserve_stock",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "supplied_items",
+          "fieldtype": "Table",
+          "options": "Subcontracting Order Supplied Item"
+        },
+        {
+          "fieldname": "production_plan",
+          "fieldtype": "Data"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Order",
+      "schema": "Subcontracting Order Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "bom",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "include_exploded_items",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "received_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "returned_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "rm_cost_per_qty",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "service_cost_per_qty",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "additional_cost_per_qty",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "material_request_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "purchase_order_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "subcontracting_conversion_factor",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "production_plan_sub_assembly_item",
+          "fieldtype": "Data"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Order",
+      "schema": "Subcontracting Order Service Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "fg_item",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "fg_item_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "purchase_order_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "material_request_item",
+          "fieldtype": "Data"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Order",
+      "schema": "Subcontracting Order Supplied Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "main_item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "rm_item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "reserve_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "bom_detail_no",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "required_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "supplied_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "stock_reserved_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "consumed_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "returned_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "total_supplied_qty",
+          "fieldtype": "Float"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Order",
+      "schema": "Landed Cost Taxes and Charges",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Receipt",
+      "schema": "Subcontracting Receipt",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "company",
+          "fieldtype": "Link",
+          "options": "Company"
+        },
+        {
+          "fieldname": "set_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "rejected_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "supplier_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "items",
+          "fieldtype": "Table",
+          "options": "Subcontracting Receipt Item"
+        },
+        {
+          "fieldname": "total_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "supplied_items",
+          "fieldtype": "Table",
+          "options": "Subcontracting Receipt Supplied Item"
+        },
+        {
+          "fieldname": "represents_company",
+          "fieldtype": "Link",
+          "options": "Company"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Receipt",
+      "schema": "Subcontracting Receipt Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "is_legacy_scrap_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "received_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "rejected_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "returned_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "process_loss_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "landed_cost_voucher_amount",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "rm_cost_per_qty",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "service_cost_per_qty",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "additional_cost_per_qty",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "secondary_items_cost_per_qty",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "subcontracting_order",
+          "fieldtype": "Link",
+          "options": "Subcontracting Order"
+        },
+        {
+          "fieldname": "subcontracting_order_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "subcontracting_receipt_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "rejected_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "bom",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "include_exploded_items",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "purchase_order_item",
+          "fieldtype": "Data"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Receipt",
+      "schema": "Subcontracting Receipt Supplied Item",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "main_item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "rm_item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "bom_detail_no",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "available_qty_for_consumption",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "required_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "consumed_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "subcontracting_order",
+          "fieldtype": "Link",
+          "options": "Subcontracting Order"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Subcontracting Receipt",
+      "schema": "Landed Cost Taxes and Charges",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Stock Entry",
+      "schema": "Stock Entry",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "company",
+          "fieldtype": "Link",
+          "options": "Company"
+        },
+        {
+          "fieldname": "work_order",
+          "fieldtype": "Link",
+          "options": "Work Order"
+        },
+        {
+          "fieldname": "subcontracting_order",
+          "fieldtype": "Link",
+          "options": "Subcontracting Order"
+        },
+        {
+          "fieldname": "from_bom",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "use_multi_level_bom",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "bom_no",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "fg_completed_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "process_loss_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "from_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "source_warehouse_address",
+          "fieldtype": "Link",
+          "options": "Address"
+        },
+        {
+          "fieldname": "to_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "target_warehouse_address",
+          "fieldtype": "Link",
+          "options": "Address"
+        },
+        {
+          "fieldname": "last_scanned_warehouse",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "items",
+          "fieldtype": "Table",
+          "options": "Stock Entry Detail"
+        },
+        {
+          "fieldname": "subcontracting_inward_order",
+          "fieldtype": "Link",
+          "options": "Subcontracting Inward Order"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Stock Entry",
+      "schema": "Stock Entry Detail",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "has_item_scanned",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "s_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "t_warehouse",
+          "fieldtype": "Link",
+          "options": "Warehouse"
+        },
+        {
+          "fieldname": "item_code",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "item_name",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "is_finished_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "is_legacy_scrap_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "subcontracted_item",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "item_group",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "transfer_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "customer_provided_item_cost",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "landed_cost_voucher_amount",
+          "fieldtype": "Currency"
+        },
+        {
+          "fieldname": "actual_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "transferred_qty",
+          "fieldtype": "Float"
+        },
+        {
+          "fieldname": "bom_no",
+          "fieldtype": "Link",
+          "options": "BOM"
+        },
+        {
+          "fieldname": "allow_alternative_item",
+          "fieldtype": "Check"
+        },
+        {
+          "fieldname": "material_request_item",
+          "fieldtype": "Link",
+          "options": "Material Request Item"
+        },
+        {
+          "fieldname": "pick_list_item",
+          "fieldtype": "Link",
+          "options": "Pick List Item"
+        },
+        {
+          "fieldname": "original_item",
+          "fieldtype": "Link",
+          "options": "Item"
+        },
+        {
+          "fieldname": "job_card_item",
+          "fieldtype": "Data"
+        },
+        {
+          "fieldname": "bom_secondary_item",
+          "fieldtype": "Data"
+        }
+      ]
+    },
+    {
+      "requested_doctype": "Stock Entry",
+      "schema": "Landed Cost Taxes and Charges",
+      "scope_reservation_fields": [
+        {
+          "fieldname": "qty",
+          "fieldtype": "Float"
+        }
+      ]
+    }
+  ],
+  "usage_or_business_permissions_proven": false,
+  "runtime_cache_hooks_exported": false,
+  "vendor_source_in_first_party": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "d5697d5dfc760e563fad57cb756446f310809b95e549f4c4c805647f47630e5d"
+}

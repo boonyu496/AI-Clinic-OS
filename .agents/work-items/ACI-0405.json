@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0405",
   "title": "W12原Inventory精确Item查询正控制与最小范围原件",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -102,12 +102,16 @@
     "integrity_sha256": "969b8a05862b97082967009184c568da9c1a86d1b3599a1ba17dc25db64c5310"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0405/owner-authorization.md",
-    "integrity_sha256": "8650ef49bc39f3bdc87aa3e162cb11438a93c1ad02bc7ecf83a6e753eae1b070"
+    "uri": "repo://.agents/work-items/approvals/ACI-0405-owner-final-acceptance.json",
+    "integrity_sha256": "b454f762a7b637a8c76d520f6f7e493aba1b30d38235a2420ffa038115cb13a9"
   },
-  "integrity_sha256": "65295e2f49f3651876d7a2cc52ca7559195724b64d851806ce95cf0eecf4f570",
+  "integrity_sha256": "1debd6681c08fe91b92407778288821d62586ac75d00a221b47eeea5a33e4955",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0405.json",
     "integrity_sha256": "2d5106599b6a12c415c9190b00d19bf90c504961da82f5f4e5cc657ff2932846"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0405-VR-040501.json",
+    "integrity_sha256": "6930a49a6b179a82ee0ea122d8a27b2ad46f9894bdd5d6b97c5a537a612888c1"
   }
 }

@@ -620,3 +620,8 @@ AP040301接受403全38；404原Inventory32GET200，十类通用read/select九tru
 ## ACI0404签收 / ACI0405查询正控制待独立复核
 
 AP040401接受404全38；405原Inventory18GET200，三精确Item list/count各1、两个最小字段快照前后一致。当前8源九raw/静态hooks绑定及19mock；独立exactsource/原件review后owner。已知正样本不清全历史/parent/角色合并hookcache/atomic/预留批次事务写权，不能重复空历史代替门禁。UI/三包装保持，GO_LIVE_WITHHELD。
+
+
+## ACI0405签收 / ACI0406生产分包预留结构待独立复核
+
+AP040501接受405全38；406final20GET200/八metadata/18source和core字段匹配，初轮10+诊断1/合法重复子表修复均保留，22mock。独立exactsource/raw/native后owner；结构不证实际使用或全预留/历史，legacyPO/其它适用流程/父单scope/cachehooks/atomic/批次审计备份回退/写权仍未验，不得重复空历史或执行更新dryrun。UI与三包装保持，GO_LIVE_WITHHELD。

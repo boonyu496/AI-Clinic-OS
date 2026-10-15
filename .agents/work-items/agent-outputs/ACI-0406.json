@@ -1,0 +1,140 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0406",
+  "correlation_id": "a13ebeac-0577-46af-bce5-60b06a3b76ab",
+  "causation_id": "79ec676d-61ba-41d5-9029-69c149043126",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0406/owner-authorization.md",
+        "integrity_sha256": "c92b26c059529ef0534e24f9a13a6fd7b583fb736bdd0c808b9c3ff051254838",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "b25b66e4a386e1c1851f22db498d1915dbf56783a000bcedd87903370e6524f9"
+    }
+  },
+  "message_id": "ca0e62fd-3c0c-4d9a-97c6-76ffff70361a",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "verification-release"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0406/owner-authorization.md",
+      "integrity_sha256": "c92b26c059529ef0534e24f9a13a6fd7b583fb736bdd0c808b9c3ff051254838",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0404-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0404-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP040501接受405全38。406最终20GET200取得八类生产/分包/预留metadata和前后最小scope快照；18部署源及八core schema逐字段对应。初轮10GET因合法重复子表停止，1diagnostic后改为同字段重复合并/冲突拒绝，合计31GET均保留。22契约测，非业务使用/全预留/历史或写许可，待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0406-W12-PRODUCTION-SUBCONTRACT-RESERVATION-SCOPE.md",
+      "integrity_sha256": "f788b0fc89e37f942c3165c1f093b293e76e6df752dc347c601303436e5a8e42",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0406/native-reservation-observation.json",
+      "integrity_sha256": "efe587f9813822ea53653b55a79f492841f6ee3f683a610f90c980c4d01f8b42",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0406/source-binding.json",
+      "integrity_sha256": "18d12b1bcc3fce9e2e9f754c0cc2f7cfcfccd3058b318ebef34f149788a778d6",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0406/continuity-checks.json",
+      "integrity_sha256": "1426807c90e5e3274f553725522d58202fd0bb4c22458ff9e5e75a46d5d04737",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BoundedProductionSubcontractReservationNativeSchemaAndSource@ACI-0406"
+  ],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP040501接受VR040501 exact38，原unverified/FAIL及旧原件UI保持",
+      "先核getdoctype来源安全语义，原Inventory固定20GET取八DocType及scope前后最小字段，拒绝/坏envelope/漂移不伪装不存在或完成",
+      "部署生产/分包/预留controller和schema原字节，raw函数/字段关系可复现；原生字段关系与所选源对应，不执行更新或框架DB操作",
+      "契约负例/strict6/self/raw/治理25需求及累计scope通过，独立复核后owner；0业务UI权限库存临床发布写"
+    ],
+    "blocked_by": [
+      "Independent406 exactsource/raw/native metadata review and owner acceptance pending",
+      "Bounded schema/source not business usage/permission/complete reservation/atomic/cache proof",
+      "Legacy PurchaseOrder and other applicable production/subcontract flows not cleared;no write authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0406/native-reservation-observation.json",
+      "integrity_sha256": "efe587f9813822ea53653b55a79f492841f6ee3f683a610f90c980c4d01f8b42",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0406-W12-PRODUCTION-SUBCONTRACT-RESERVATION-SCOPE.md",
+      "integrity_sha256": "f788b0fc89e37f942c3165c1f093b293e76e6df752dc347c601303436e5a8e42",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0406/owner-authorization.md",
+      "integrity_sha256": "c92b26c059529ef0534e24f9a13a6fd7b583fb736bdd0c808b9c3ff051254838",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "16b181f0059135fabe6d2a3937c1fc8b82eac98441fd37bce4922117ac2c03d4"
+}

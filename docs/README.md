@@ -369,3 +369,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0405精确Item查询正控制](./governance/ACI-0405-W12-ITEM-QUERY-POSITIVE-CONTROL.md)：DRAFT/AWAITING_VALIDATION；18GET/三个正样本list=count=1及最小快照可复比，非全历史/缓存核证。
+
+
+- [ACI0406生产分包预留范围](./governance/ACI-0406-W12-PRODUCTION-SUBCONTRACT-RESERVATION-SCOPE.md)：DRAFT/AWAITING_VALIDATION；八原生metadata/18部署源/字段对应，final20GET与初轮10诊断1分开，非业务使用/全预留。
