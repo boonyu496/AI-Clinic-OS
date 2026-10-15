@@ -46,6 +46,30 @@
       "integrity_sha256": "186fdb95be2751fd4f3a5e8d95dcb7f713e5618b270156f3cc863adf1802b052",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/independent-software-review.md",
+      "integrity_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/source-binding.json",
+      "integrity_sha256": "64b138b5e9bc4ff7df0112ba08859d78d80b1c838080b0e973956ee8a93d1fde",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/pending-new-execution-request.json",
+      "integrity_sha256": "a84a71e1c4923193ee2a4f69f2a81697512b169e7f5c420c9dcc45f6b8e8298c",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/governance-checks.json",
+      "integrity_sha256": "96fbe3c5b3c452e1d18b624f954ec484521ead165eb7a50c0db9b71ed751da0e",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "approval_plan": {
@@ -75,7 +99,7 @@
     ]
   },
   "claim_status": "DRAFT",
-  "summary": "R5-R1启动器最小返修已自测，实际旧plan红绿对比及5新增+19原有Linux回归通过；待独立软件复核，未执行新备份/全局锁/部署，整体411仍REQUEST_CHANGES。",
+  "summary": "R5-R1启动器两缺陷已修复，5新增+19原有Linux回归及实际旧plan红绿对比通过，exact14路径独立软件复核PASS；无新native/ERP调用，真实执行另待新明确单次许可，整体411仍REQUEST_CHANGES。",
   "artifacts": [
     {
       "uri": "repo://infra/operations/aci-0411/r5/launch_job.py",
@@ -105,15 +129,22 @@
       "原限制与一次授权不可复用；只交软件独立复核，不提升native/400/历史/整体411/GO_LIVE证据等级。"
     ],
     "blocked_by": [
-      "后继软件独立复核尚待完成",
-      "新source/bundle/review/context/run尚无owner单次执行许可",
-      "Native权限/锁/真实格式引擎/归档/cutoff及400/历史/整体411/GO_LIVE仍未证"
+      "后继真实运行尚无owner exact新source/bundle/review/context/新run的一次执行许可",
+      "Native权限/锁/真实格式引擎/归档/cutoff及400/历史/整体411/GO_LIVE仍未证",
+      "全仓格式4处既有文件FAIL；本次scope格式PASS，未修改冻结范围外文件"
     ]
   },
   "approval_status": {
     "state": "AWAITING",
     "safe_default_active": true,
-    "gate_receipts": []
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/independent-software-review.md",
+        "integrity_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+        "kind": "audit",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
   },
   "segregation_attestation": {
     "implementation_principal_ref": {
@@ -123,11 +154,10 @@
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/independent-review-request.md",
-      "integrity_sha256": "e9f45f52d1bff5379c7906bfa6d818e598e18a6d1ecd1b14e730ac221d9e979a",
-      "kind": "spec",
-      "classification": "NO_PATIENT_DATA",
-      "note": "Pending independent review request only; no independent PASS claimed"
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/independent-software-review.md",
+      "integrity_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
     },
     "approval_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/continuation-scope.md",
@@ -137,5 +167,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "bc3ca263da9cd61bd5e14b26c64496600d3a1dcd306fdf65729f0439dff4d4d4"
+  "integrity_sha256": "30b684a7312542a7d563de0ce2f0a4cc1560e1eafc0080e3bf7849ef305e8c45"
 }

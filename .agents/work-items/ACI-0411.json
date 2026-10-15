@@ -100,16 +100,16 @@
     "integrity_sha256": "4d74a3999bcc20dbbceba6d87821a463abe56183fe650baa65e7e5f670b3b5a6"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/owner-authorization.md",
-    "integrity_sha256": "015c4cdaf63340f8bac15a0bb05791475161cc692dd9869042fb49ccc24667d3"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/pending-new-execution-request.json",
+    "integrity_sha256": "a84a71e1c4923193ee2a4f69f2a81697512b169e7f5c420c9dcc45f6b8e8298c"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5-r1.json",
-    "integrity_sha256": "6966cb4fe75710638c54c7bc82a236e7b808e75ef8021ebfd05580e9ded04047"
+    "integrity_sha256": "bf44434be205bd5121bbb0acba6e3ecd86e442a526f8f8c405895992db387bb5"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/independent-execution-review.md",
-    "integrity_sha256": "649e7bdfbf314f23e4b508a544b9724b1a072fe5e22152111b837a1701001981"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/independent-software-review.md",
+    "integrity_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e"
   },
-  "integrity_sha256": "67aafd73ef656bf22495237674f1af980b3012d2a471227cd248292524cd0daa"
+  "integrity_sha256": "5baef3284e59acbb8244594cadd2f1fd4b8eadad7cfc4793ad80d369e27c5d31"
 }

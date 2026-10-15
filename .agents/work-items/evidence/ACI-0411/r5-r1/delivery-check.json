@@ -1,0 +1,38 @@
+{
+  "software_source": "7d3db230a47ea703e027d40fa9673a416d128348",
+  "checks": {
+    "isolated:.agents/work-items/ACI-0411.json": {
+      "errors": [],
+      "self_hash_valid": true
+    },
+    "isolated:.agents/work-items/task-requests/ACI-0411-r5-r1.json": {
+      "errors": [],
+      "self_hash_valid": true
+    },
+    "isolated:.agents/work-items/agent-outputs/ACI-0411-r5-r1.json": {
+      "errors": [],
+      "self_hash_valid": true
+    },
+    "shared:.agents/work-items/ACI-0411.json": {
+      "errors": [],
+      "self_hash_valid": true
+    },
+    "shared:.agents/work-items/task-requests/ACI-0411-r5-r1.json": {
+      "errors": [],
+      "self_hash_valid": true
+    },
+    "shared:.agents/work-items/agent-outputs/ACI-0411-r5-r1.json": {
+      "errors": [],
+      "self_hash_valid": true
+    }
+  },
+  "independent_report_raw_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+  "protected_existing_shared_files": 10317,
+  "out_of_scope_changed": [],
+  "no_changes_to_reviewed_operations_after_source": true,
+  "native_attempts_this_turn": 0,
+  "owner_new_execution_decision": "PENDING",
+  "whole411": "REQUEST_CHANGES",
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "879f0a9957c1d34015beb5192986baa41e2e0ff13a2b0e0cc83aff9935316468"
+}

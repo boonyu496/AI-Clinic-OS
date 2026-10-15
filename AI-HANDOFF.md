@@ -22577,3 +22577,14 @@ ERP经营/Medplum临床/Knowledge与权限审计医生确认不变，0业务UI/A
 - 证据/检查：仅新增r5-execution目录/TaskRequest/output/当前工单与交接。私有host launch root保留计划/源/唯一dispatch/result/原stderr，job root保留plan/host-witness。10服务ID/image/start/restarts/状态均不变，backend healthy，无本run native残留。原R4原件hash保持、冻结reader离线重放2worker32签名通过；无新归档所以archive重放/新快照R4值对账BLOCKED。SQL/备份原件未回传工作站，未连DBRedis API、发HTTP、赋权/root DB、清cache、重启或改R2/backend。
 - 独立复核：实际证据source cccce5e4a1482edfaf70fd92546fa2ee30c97403，他方子代理只读核实执行原件/精确绑定/模板复现/CLI/服务/R4；报告rawSHA 649e7bdfbf314f23e4b508a544b9724b1a072fe5e22152111b837a1701001981，r5-execution/independent-execution-review.md逐字保留。没有把预执行PASS改写成真实取证PASS，不冒签Cursor/owner；host总耗时不冒称持全局锁。
 - 余项与下一步：本次单次授权已停止使用，绝不重跑本run或自动换run。需R5新受控后继修真实payload渲染/CLI导入，并补真实payload及token碰撞、完整CLI退出回归，重新独立审定；新执行许可须另行明确，不复用此次。原site锁权限、真实格式/体积/耗时/非InnoDB/13表新截面均UNKNOWN/未证，不提权求绿。旧R4/409 freshness、400五项、历史BLOCKED、GO_LIVE_WITHHELD保持。建议技能karpathy-guidelines。
+
+
+## codex@host | 2026-10-15T21:22:17.653115+08:00 | ACI-0411 R5-R1 启动器受控后继
+
+- 状态与目标：同一411/W12取证前置（REQ-W12发布批次B3）修原R5失败；软件已实施/自测、他方独立软件复核PASS，未执行新的native作业；整体REQUEST_CHANGES/AWAITING_VALIDATION，GO_LIVE_WITHHELD。
+- 完成与范围：最小修launch_job.py四处脚本数据插入，去除对已嵌入payload的递归replace，补sys及main退出入口；新增test_launcher.py五项完整bundle/token碰撞/脚本/CLI回归。原真实plan哈希b809e84c35416ff5780afb54b410bb3940c2c2c93096d8ca4e490ed6fd0272b4离线红绿对比：旧SyntaxError行3/offset58及NameError重现，后继compile/11源和plan值一致、拒绝exit2无traceback。旧原件/审定source/APVR/R2/backend/V1/R4和原19测试不改。
+- 固定候选：source 7d3db230a47ea703e027d40fa9673a416d128348 / base 2f79d7f6f50b88ee064c4a77d0d7af0f29cb42ca / tree 77775d545a6713e522b92e94cdba82d541ce97f6，14路径；bundle d1c517941f4269a198f053a2f964b118fe2f86361971664e6840a9acdc8dc804；独立软件报告rawSHA 52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e，见r5-r1/independent-software-review.md。不是Cursor正式VR、owner签收或实际native运行验收；后置metadata提交不是被审软件源。
+- 实际检查：Linux合成5新增+19原有通过；3schema/selfhash、治理/工单/交接、敏感扫描、25需求合同、exact-base需求31/14路径及diff通过；初次exact差异门禁漏登记3R5路径，已只追加REQ-W12三个精确路径，原需求/接受链/状态/B3不改。全仓format仍FAIL四个旧Git对象（ADR-INDEX/NEXT-TASK-ROADMAP/docs README/owner-approval.template）；本次scope格式PASS。未跑应用lint/typecheck/build、第三方集成/临床E2E：本次仅Python运维软件，未改业务/依赖/API/迁移。
+- 变更与保护：仅本后继软件/README、需求账本3路径和411当前引用/新r5-r1证据/TaskRequest/output、交接/锁；隔离本地提交，无push/merge。共享HEAD35428保持，其他共享资产逐hash保全；共享ledger/WorkItem原有不同内容仅窄同步，不称共享脏树为clean候选。
+- 数据归属/权限/审计/临床安全：ERP经营/Medplum临床/Knowledge归属与权限/医生确认不变，无SSH/ERPHTTP/DBRedis/backup/SQL/全局锁/清cache/赋权/部署/重启。保持30秒/128MiB、host-only见证/审计和失败关闭；此轮未取得新运行态证明。
+- 下一步与剩余：旧run一次许可已耗尽，绝不重用。新请求r5-r1/pending-new-execution-request.json拟定run aci0411_r5_53eba5f7de9d450fd9b1e98c，decision=PENDING；既有context仅历史固定承诺，本轮未现场刷新。owner明确许可后先核现场layout/源/10服务和新私有plan，再只执行新run一次，归档/R4值对账及最终独立运行复核。权限/真实格式引擎/新archive/cutoff、旧freshness/400五项/历史BLOCKED/整体411仍不放行。建议技能diagnosing-bugs、karpathy-guidelines。

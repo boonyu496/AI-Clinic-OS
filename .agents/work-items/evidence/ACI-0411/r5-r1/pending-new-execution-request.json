@@ -1,0 +1,28 @@
+{
+  "kind": "ACI0411_R5_R1_PENDING_NEW_EXECUTION_REQUEST",
+  "decision": "PENDING_NOT_AUTHORIZED",
+  "source_sha": "7d3db230a47ea703e027d40fa9673a416d128348",
+  "review_base": "2f79d7f6f50b88ee064c4a77d0d7af0f29cb42ca",
+  "tree_sha": "77775d545a6713e522b92e94cdba82d541ce97f6",
+  "bundle_sha256": "d1c517941f4269a198f053a2f964b118fe2f86361971664e6840a9acdc8dc804",
+  "review_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+  "proposed_new_unique_run": "aci0411_r5_53eba5f7de9d450fd9b1e98c",
+  "old_run_consumed": "aci0411_r5_7bf0b9bdccc38aade773f628",
+  "old_authorization_reusable": false,
+  "max_seconds": 30,
+  "max_bytes": 134217728,
+  "existing_site_identity_only": true,
+  "native_backup_connection_and_global_write_DDL_block_need_explicit_owner_permission": true,
+  "prior_execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "context_status": "HISTORICAL_FIXED_CONTEXT_ONLY_NOT_LIVE_REVERIFIED_THIS_TURN",
+  "before_execution": [
+    "owner明确批准本exact新source/bundle/review/context和唯一新run，仅一次；本文件不是批准",
+    "复验原固定layout/二进制/配置与十服务身份/健康；任何drift失败关闭，不替换context偷跑",
+    "使用新私有APPROVED原件/plan与排他run；失败不重试、不赋权、不用root DB、不延长30秒",
+    "运行后保留private原件，archive/R4值对账及他方最终运行复核；不自动解除整体门禁"
+  ],
+  "whole411_closed": false,
+  "history_read_authorized": false,
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "faf30cc1f991ede40576962680d766e9a554a80409ff107787a122e345dc0207"
+}

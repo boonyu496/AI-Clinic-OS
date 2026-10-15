@@ -1,0 +1,25 @@
+{
+  "candidate_source": "7d3db230a47ea703e027d40fa9673a416d128348",
+  "agent_governance": "PASS",
+  "work_items": "PASS",
+  "handoffs": "PASS tasks=275",
+  "sensitive_log_selftest_and_scan": "PASS",
+  "request_contract_tests": "PASS 25/25",
+  "exact_base_requirement_gate": "PASS requirements=31 changed_paths=14",
+  "first_exact_base_gate": "FAIL: three R5 paths unregistered; corrected by exact path append to REQ-W12",
+  "scoped_prettier": "PASS",
+  "full_prettier": {
+    "state": "FAIL_PREEXISTING",
+    "files": [
+      "docs/adr/ADR-INDEX.md",
+      "docs/governance/NEXT-TASK-ROADMAP.md",
+      "docs/README.md",
+      "infra/operations/aci-0411/r5/owner-approval.template.json"
+    ],
+    "all_four_equal_review_base": true
+  },
+  "diff_whitespace": "PASS",
+  "application_lint_typecheck_build_E2E": "NOT_RUN: no frontend/service/API/schema/migration/dependency edits; Python/local operational tests only",
+  "new_native_backup_or_ERP_call": false,
+  "integrity_sha256": "4145c12afaf3dade1d064de24bb01cc3142961314f92051c95528597796076ac"
+}

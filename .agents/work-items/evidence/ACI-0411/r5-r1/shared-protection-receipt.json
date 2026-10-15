@@ -1,0 +1,11 @@
+{
+  "baseline_files": 10317,
+  "out_of_scope_changed": [],
+  "shared_HEAD": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+  "shared_candidate_runtime_matches": true,
+  "shared_metadata_preserved_by_surgical_append": true,
+  "shared_tree_is_clean": false,
+  "source_sha": "7d3db230a47ea703e027d40fa9673a416d128348",
+  "independent_report_raw_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+  "integrity_sha256": "118a2dd18e094a42cea3d9e8f875a1a9894242f6e3813938289ab36a6e447b03"
+}
