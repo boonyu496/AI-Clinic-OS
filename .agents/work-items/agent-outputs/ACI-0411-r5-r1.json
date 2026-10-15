@@ -12,7 +12,7 @@
     "authorization_proof": {
       "proof_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/continuation-scope.md",
-        "integrity_sha256": "f1c1aff628a08f0f1c05da25a2d081418358d773dd3432c90d207fe6bc27c69a",
+        "integrity_sha256": "0e54a6b2fb0517f4cbb489c23f6d6c34ccda1f13559e28205d6f2134a9f92792",
         "kind": "decision",
         "classification": "NO_PATIENT_DATA"
       },
@@ -31,7 +31,7 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/continuation-scope.md",
-      "integrity_sha256": "f1c1aff628a08f0f1c05da25a2d081418358d773dd3432c90d207fe6bc27c69a",
+      "integrity_sha256": "0e54a6b2fb0517f4cbb489c23f6d6c34ccda1f13559e28205d6f2134a9f92792",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     },
@@ -131,11 +131,11 @@
     },
     "approval_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/continuation-scope.md",
-      "integrity_sha256": "f1c1aff628a08f0f1c05da25a2d081418358d773dd3432c90d207fe6bc27c69a",
+      "integrity_sha256": "0e54a6b2fb0517f4cbb489c23f6d6c34ccda1f13559e28205d6f2134a9f92792",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "25e8ec208bd43d3cbb77a23d4181fb2aee4419a95d080d070fe258eadc04e352"
+  "integrity_sha256": "bc3ca263da9cd61bd5e14b26c64496600d3a1dcd306fdf65729f0439dff4d4d4"
 }

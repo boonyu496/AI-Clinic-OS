@@ -7055,7 +7055,10 @@
         "infra/operations/aci-0411/r2/request_evidence.py",
         "infra/operations/aci-0411/r2/snapshot_evidence.py",
         "infra/operations/aci-0411/r2/test_evidence.py",
-        "infra/operations/aci-0411/r2/verify_evidence.py"
+        "infra/operations/aci-0411/r2/verify_evidence.py",
+        "infra/operations/aci-0411/r5/README.md",
+        "infra/operations/aci-0411/r5/launch_job.py",
+        "infra/operations/aci-0411/r5/test_launcher.py"
       ],
       "release_batch_id": "B3",
       "target_environment": "https://clinic.boonai.cn/",
