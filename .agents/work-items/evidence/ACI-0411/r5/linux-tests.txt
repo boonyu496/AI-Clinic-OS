@@ -19,6 +19,6 @@ test_owner_exact_layout_gate (__main__.ProtocolTests.test_owner_exact_layout_gat
 test_strict_json (__main__.ProtocolTests.test_strict_json) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 1.497s
+Ran 19 tests in 1.697s
 
 OK

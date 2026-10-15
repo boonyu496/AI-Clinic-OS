@@ -166,6 +166,10 @@ class ArchiveTests(unittest.TestCase):
     def test_bad_schema_scope_sql_or_missing_footer_rejected(self):
         sql = fixture_sql()
         variants = [sql.replace('ENGINE=InnoDB', 'ENGINE=MyISAM', 1), sql.replace('CREATE TABLE `tabUser`', 'CREATE TABLE `otherUser`'),
+                    sql.replace('ENGINE=InnoDB', "ENGINE=MyISAM COMMENT='ENGINE=InnoDB'", 1),
+                    sql.replace('`parent` text', "`parent` text COMMENT 'ENGINE=InnoDB'").replace('ENGINE=InnoDB;', 'ENGINE=MyISAM;', 1),
+                    sql.replace('ENGINE=InnoDB', 'ENGINE=InnoDB ENGINE=MyISAM', 1),
+                    sql.replace('ENGINE=InnoDB', 'DEFAULT CHARSET=utf8mb4', 1),
                     sql[:sql.index('-- Dump completed')], sql.replace(SCOPE['tenant'], 'wrong-tenant'),
                     sql.replace('ENGINE=InnoDB', 'ENGINE=InnoDB;\nCREATE TABLE `tabUser` (\n `name` text\n) ENGINE=InnoDB', 1),
                     sql.replace('-- Dump completed', 'SELECT 1;\n-- Dump completed'),
@@ -175,6 +179,7 @@ class ArchiveTests(unittest.TestCase):
         for i, variant in enumerate(variants):
             with self.subTest(case=i), self.assertRaises(ValueError):
                 self.project(variant)
+        self.project(sql.replace('ENGINE=InnoDB', "ENGINE=InnoDB COMMENT='ENGINE=MyISAM, a ) fake close'", 1))
 
     def test_crc_hash_size_symlink_and_mode_rejected(self):
         self.project()

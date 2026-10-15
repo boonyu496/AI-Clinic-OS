@@ -11,6 +11,39 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'r2'))
 from snapshot_evidence import statements, tuples
 from job_contract import TABLES, LIMIT, canonical, strict_json
 
+def validate_engine(statement, columns_start):
+    """Read actual options after the balanced column list, never COMMENT text."""
+    quote, depth, end, masked, i = None, 1, None, list(statement), columns_start
+    while i < len(statement):
+        ch = statement[i]
+        if quote:
+            masked[i] = ' '
+            if ch == '\\' and quote != '`':
+                if i + 1 >= len(statement):
+                    raise ValueError('UNSUPPORTED_CREATE_ESCAPE')
+                masked[i + 1] = ' '; i += 2; continue
+            if ch == quote:
+                if i + 1 < len(statement) and statement[i + 1] == quote:
+                    masked[i + 1] = ' '; i += 2; continue
+                quote = None
+        elif ch in "'\"`":
+            quote = ch; masked[i] = ' '
+        elif end is None:
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+        i += 1
+    if quote or end is None:
+        raise ValueError('UNSUPPORTED_CREATE_LAYOUT')
+    options = ''.join(masked[end:])
+    engines = re.findall(r'\bENGINE\s*=\s*([A-Za-z0-9_]+)', options, re.I)
+    if (len(engines) != 1 or engines[0].lower() != 'innodb'
+            or not re.match(r'\s*ENGINE\s*=\s*InnoDB\b', options, re.I)):
+        raise ValueError('DUPLICATE_OR_NON_INNODB_SCHEMA')
+
 def project_archive(path, expected_hash, scope, original_items):
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, 'rb') as archive:
@@ -43,8 +76,9 @@ def project_archive(path, expected_hash, scope, original_items):
                 create = re.match(r'CREATE TABLE `([^`]+)`\s*\(', statement, re.I)
                 if create:
                     table = create[1]
-                    if table in schemas or not re.search(r'\bENGINE\s*=\s*InnoDB\b', statement, re.I):
+                    if table in schemas:
                         raise ValueError('DUPLICATE_OR_NON_INNODB_SCHEMA')
+                    validate_engine(statement, create.end())
                     columns = re.findall(r'^\s*`([^`]+)`\s+', statement, re.M)
                     if not columns or len(columns) != len(set(columns)) or re.search(r'\bGENERATED\s+ALWAYS\b', statement, re.I):
                         raise ValueError('UNSUPPORTED_SCHEMA_OR_GENERATED_COLUMN')

@@ -31,13 +31,13 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/implementation-evidence.json",
-      "integrity_sha256": "79f1f7dd9df69a3680b7cd6d78448ecfd02d37fee4115bb62e695d020264bf7e",
+      "integrity_sha256": "bf2923fabdaab2608350cd26a40d554d52acec6d44e9db50e0e4d13e345c4234",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/execution-bindings.json",
-      "integrity_sha256": "9bf06b79521a5e45ba1800e718ccfb0900b17227817f280b399bcba631fbcb59",
+      "integrity_sha256": "50b3d012a5e051a6d74f4ba59780e8a0473c9a4225b326bb40114c3063d517aa",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
@@ -123,7 +123,7 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/implementation-evidence.json",
-      "integrity_sha256": "79f1f7dd9df69a3680b7cd6d78448ecfd02d37fee4115bb62e695d020264bf7e",
+      "integrity_sha256": "bf2923fabdaab2608350cd26a40d554d52acec6d44e9db50e0e4d13e345c4234",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
@@ -141,5 +141,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "d67f5c97e4b6a4ba99000a3d9558ec1c9b5c6a4ef0224c61c141816320f564a7"
+  "integrity_sha256": "7f9e1137ebd8fa80552ecb1de40e05bec51e930fec02950aaac7031920fbe180"
 }

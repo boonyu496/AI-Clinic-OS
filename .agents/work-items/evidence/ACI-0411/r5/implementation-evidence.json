@@ -15,7 +15,7 @@
   "checks": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/linux-tests.txt",
-      "integrity_sha256": "04956d653415e28df9af173806d030ca36e0fa1822c3535252b807e13da4c434",
+      "integrity_sha256": "de6ea8b9d96ead37dd1263b8228b7beecdcf47ea2f384e7b9a0c4224bea6566c",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
@@ -39,7 +39,7 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/execution-bindings.json",
-      "integrity_sha256": "9bf06b79521a5e45ba1800e718ccfb0900b17227817f280b399bcba631fbcb59",
+      "integrity_sha256": "50b3d012a5e051a6d74f4ba59780e8a0473c9a4225b326bb40114c3063d517aa",
       "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     }
@@ -49,5 +49,5 @@
     "Native privilege/catalog query: forbidden in candidate preparation",
     "Original R2 software/backend repair: user explicitly excludes repeat remediation"
   ],
-  "integrity_sha256": "e39a4a5df864f75589821af2db867abe5cf5c996e5fe98755f3aa0062d404655"
+  "integrity_sha256": "cbca43cd5c2a7dc938cb8d72bd3cffc4293776ba547431887cfa086979a43a26"
 }
