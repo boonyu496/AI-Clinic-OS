@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-041001",
+  "work_item_id": "ACI-0410",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "6ad541606678144369984b9a4f3c618a04c95c92",
+  "commands": [
+    "detached checkout of final source 6ad54160 parent and review_base 20194450 tree c4e32726; evidence commit ffe3a85f was not the review source",
+    "independent binding of cumulative 39 paths and AP-040901 38 paths at e0fb001a",
+    "offline replay of the 1212-file index metadata, 25 retained sources, eight candidates, 25 raw slices, and the unimplemented export plan",
+    "C:\\msys64\\mingw64\\bin\\python3.14.exe -B .agents/work-items/evidence/ACI-0410/test-loaded-export-source-index.py",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 20194450cd3533eff561e16cc18598fb6cc4e646",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the loaded-hook document and request ledger",
+    "Ajv validation of six source JSON contracts"
+  ],
+  "results": [
+    {
+      "command": "Final source 6ad54160 review_base 20194450 tree c4e32726: cumulative 39 bindings match and contain no business or control code; AP-040901 binds e0fb001a and 38 paths while the original unverified sentences and activation FAIL stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0410-VR-041001/conclusion.md",
+        "integrity_sha256": "17734338e2fbe1c73b44961cf315991a597fb2d476a88ca1a1f0862bd05fa9d0"
+      }
+    },
+    {
+      "command": "Twenty-five retained sources reindex to the same eight candidates, and twenty-five raw slices match; all eight candidates and the supplemental internal paths are marked not executed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0410-VR-041001/conclusion.md",
+        "integrity_sha256": "17734338e2fbe1c73b44961cf315991a597fb2d476a88ca1a1f0862bd05fa9d0"
+      }
+    },
+    {
+      "command": "get_hooks and get_server_script_map are not whitelisted and write cache on the load path; the export plan has no commands or endpoints and is not authorized for execution",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0410-VR-041001/conclusion.md",
+        "integrity_sha256": "17734338e2fbe1c73b44961cf315991a597fb2d476a88ca1a1f0862bd05fa9d0"
+      }
+    },
+    {
+      "command": "Four index tests, governance, Ajv on six JSON contracts, and 25 requirement contracts pass; no new ERP HTTP, credential scan, framework import, or database connection was performed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0410-VR-041001/conclusion.md",
+        "integrity_sha256": "17734338e2fbe1c73b44961cf315991a597fb2d476a88ca1a1f0862bd05fa9d0"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0410-VR-041001/conclusion.md",
+        "integrity_sha256": "17734338e2fbe1c73b44961cf315991a597fb2d476a88ca1a1f0862bd05fa9d0"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 6ad541606678144369984b9a4f3c618a04c95c92 parent 20194450cd3533eff561e16cc18598fb6cc4e646 review_base 20194450cd3533eff561e16cc18598fb6cc4e646 tree c4e327260008d5715c0e07efd2930d833e3353e3",
+    "Evidence commit ffe3a85ffa68246420d0f6cded160dcff0dc9776 is not the reviewed source",
+    "Limited prior acceptance AP-040901 of e0fb001a09423df841f1a9ecc70e5a3115c21328 and VR-040901",
+    "Offline source-index replay and export-plan review only; no loaded-worker observation, PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0410 was not granted and was not signed by this review",
+    "This software PASS does not lift BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS or authorize a history read",
+    "The 1212-file result is an index; 1187 files have no retained source bytes and cannot be replayed",
+    "The search is not a platform-wide proof that no other export exists",
+    "No already-loaded worker app_hooks, server_script_map, or doc_events expansion was observed",
+    "get_hooks and get_server_script_map regenerate cache on miss, so they are not a pure read of the loaded map",
+    "The export plan is not implemented and was not executed; commands and endpoints are empty",
+    "The recorded two SSH captures do not have two retained session transcripts in the reviewed artifacts",
+    "The five ACI-0408 completeness requirements remain NOT_SATISFIED",
+    "Real history, reservations, batch quantity and value, audited backup and rollback, write authorization, and clinical or Release gates remain unproven",
+    "No new ERP HTTP, login, credential scan, framework import, database or Redis connection, PG, FHIR, clinical E2E, remote CI, build, merge, or deployment was run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0410-VR-041001/conclusion.md",
+      "integrity_sha256": "17734338e2fbe1c73b44961cf315991a597fb2d476a88ca1a1f0862bd05fa9d0"
+    }
+  ],
+  "integrity_sha256": "c57409db93af3b8128a96b2c661b7c85384a5b7c44a868806210e59b06c60bf3"
+}

@@ -1,0 +1,45 @@
+{
+  "work_item_id": "ACI-0411",
+  "original_contract_raw_sha256": "3dd3c58d17c3dbd50d4ac713ef6285bae6a6221b2da24c9667c0515d0d06d52b",
+  "requirements": [
+    {
+      "requirement": 1,
+      "original_requirement": "Effective role set including automatic/profile roles and cache state for same Inventory identity; actor provenance private",
+      "status": "NOT_SATISFIED",
+      "reason": "ERP原用户有效角色/cache新鲜度尚未重取；fixture身份不能替代"
+    },
+    {
+      "requirement": 2,
+      "original_requirement": "Effective DocPerm including owner restrictions, User Permission/cache and sharing/query hooks applicability for target doctype and item/company/warehouse scope",
+      "status": "NOT_SATISFIED",
+      "reason": "当前DocPerm/UserPermission/sharing/query适用性尚未形成同窗ERP对账"
+    },
+    {
+      "requirement": 3,
+      "original_requirement": "Active Permission Query scripts metadata/content hashes and applicability; no false empty from403 or row filtering",
+      "status": "NOT_SATISFIED",
+      "reason": "实际活动Permission Query脚本原件/hash/适用性尚未补齐"
+    },
+    {
+      "requirement": 4,
+      "original_requirement": "Merged enabled-app hooks/overrides and permission script cache state at recorded time; source/runtime inclusion",
+      "status": "NOT_SATISFIED",
+      "reason": "取证器已实现并真实Gunicorn合成集成，但未装入ERP服务worker，未采得真实app_hooks/scriptmap；request-local展开仍不支持"
+    },
+    {
+      "requirement": 5,
+      "original_requirement": "A reproducible no-business-change snapshot or version consistency method for following full-history/order export; do not freeze operating business without separate authorization",
+      "status": "NOT_SATISFIED",
+      "reason": "一致性检查已实现worker inventory/投影分歧拒绝，但非全局原子性；后续历史导出的一致性方法仍待真实核证"
+    }
+  ],
+  "implemented_result": "EXECUTABLE_RESIDENT_CACHE_OBSERVER_AND_RECEIPT_VERIFIER;NOT_JUST_A_PLAN",
+  "all5_satisfied": false,
+  "whole_work_item_complete": false,
+  "history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "future_phase_same_work_item": "After exact candidate independent security review and owner deployment decision,install only reviewed fixedconfig and collect real ERP receipts;complete400reconciliation and final independent runtime review in ACI0411",
+  "no_automatic_clearance": true,
+  "old408_classifier_changed": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "e4066f53752e86f1057094885c2e149c106588aa7b2c92b44c7590e911344e3b"
+}

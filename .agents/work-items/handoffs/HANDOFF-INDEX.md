@@ -550,3 +550,7 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 - ACI0409：AP040901接受VR040901/e0fb001a全38，historyBLOCKED保持。
 - [ACI0410](ACI-0410.md)：已加载hook/cache导出路径及具体补件方案，AWAITING_VALIDATION。
+
+
+- ACI0410：AP041001接受VR041001/6ad54160全39，historyBLOCKED保持。
+- [ACI0411](ACI-0411.md)：可执行取证器实施/真实Linuxfixture通过，待部署前安全复核；实际ERP阶段未完成，同工单继续。

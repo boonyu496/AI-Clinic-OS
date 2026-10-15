@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0410",
   "title": "W12已加载hook与脚本缓存原生导出路径核证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,12 +60,16 @@
     "integrity_sha256": "40303c8db49311a80d2a7a932fd6178e07f625e73877651beeb19553f9a1d937"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0410/owner-authorization.md",
-    "integrity_sha256": "e55833f18b1be7ba1ebe83fa8fa6d95efa4f27cc330f551682bedd2146699bef"
+    "uri": "repo://.agents/work-items/approvals/ACI-0410-owner-final-acceptance.json",
+    "integrity_sha256": "ca5638ef1371757bf500dcece4744a6e61c92db762f2a655b52d5c2d55ebe24f"
   },
-  "integrity_sha256": "8958dc2503785cb71f21dc340d19b9aa05a5bf6b3a0effe5b2753b939a92c83d",
+  "integrity_sha256": "558ab1ddb976219b78ae4967f5116df4a09e8d4236ff6689fc54c8cd3703e47c",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0410.json",
     "integrity_sha256": "473ece4d8513f54ef2919f6a149e3e593b4a29590acf347a7838e46054f2cb3f"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0410-VR-041001.json",
+    "integrity_sha256": "7a2b2fac52cd591624f492c8e8845785815c856d975629f64f4f10cd69219dfc"
   }
 }

@@ -1,0 +1,198 @@
+{
+  "work_item_id": "ACI-0411",
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-0.txt",
+        "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-1.txt",
+        "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-2.txt",
+        "integrity_sha256": "6673bdf5f6440f5611a452ffc3d5faa3f84491ccbdb541b26c8f5fc761ea8fe5"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-3.txt",
+        "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-4.txt",
+        "integrity_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-5.txt",
+        "integrity_sha256": "6656f02620f69e56285940971aad138488c78e5adabaa52d74634795b588e8e8"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        "C:/Temp/aci0399-empty-ignore",
+        "docs/governance/ACI-0411-W12-WORKER-EVIDENCE-IMPLEMENTATION.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        "infra/operations/aci-0411/README.md",
+        "docs/adr/ADR-050-WORKER-LOCAL-READONLY-EVIDENCE.md"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-6.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-7.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "C:\\Users\\陈雨\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
+        "-B",
+        "infra/operations/aci-0411/test_worker_snapshot.py"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/verification-8.txt",
+        "integrity_sha256": "e5d7bd76ebc2092330f0add789850748409eb2305e6c8f30954644d475a3f444"
+      }
+    }
+  ],
+  "strict_schemas": 6,
+  "schema_self_raw": "PASS",
+  "request_contracts": 25,
+  "unit_tests": 11,
+  "verifier_failure_subcases": 11,
+  "additional_MISS_expired_divergent_tuple_auth_native_audit_failure_checks": true,
+  "actual_Linux_Gunicorn": "23.0.0_ISOLATED_SYNTHETIC_CACHE_FIXTURE_NOT_ERP",
+  "fixture_workers": 2,
+  "fixture_HTTP_GETs": 8,
+  "fixture_all_HTTP200_expected_actor": true,
+  "fixture_receipts_HMAC_native_nonce_identity_inventory_replayed": true,
+  "fixture_file_modes_and_unsafe_modes_rejected": true,
+  "ERP_process_before_after": "3_IDENTITIES_EQUAL_NOT_CACHE_OR_BUSINESS_PROOF",
+  "actual_ERP_cache_export": "NOT_PERFORMED_PENDING_PREDEPLOYMENT_REVIEW_AND_DEPLOYMENT_DECISION",
+  "overall411_actual_goal": "NOT_COMPLETE",
+  "all5_400_requirements": "NOT_SATISFIED",
+  "accepted410_full39": "GIT_RAW_BOUND_OWNER_AP041001_WITH_ORIGINAL_UNVERIFIED_FAIL_PRESERVED",
+  "operational_python_files": 8,
+  "selected_runtime_sources": 5,
+  "old397_through410evidence": "BYTE_UNCHANGED",
+  "acceptedUI7_and_business_source": "BYTE_UNCHANGED",
+  "business_UI_API_schema_migration_dependency_changes": 0,
+  "private_hash_marker_scan": "PASS",
+  "AST_imports_and_no_framework_DB_redis_getter_exec": {
+    "worker_snapshot.py": [
+      "hashlib",
+      "hmac",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "re",
+      "stat",
+      "sys",
+      "threading",
+      "time"
+    ],
+    "gunicorn_observer.py": [
+      "os",
+      "worker_snapshot"
+    ],
+    "native_collect.py": [
+      "argparse",
+      "json",
+      "os",
+      "pathlib",
+      "secrets",
+      "stat",
+      "time",
+      "urllib.error",
+      "urllib.request",
+      "worker_snapshot"
+    ],
+    "verify_receipts.py": [
+      "argparse",
+      "hashlib",
+      "hmac",
+      "json",
+      "re",
+      "pathlib",
+      "worker_snapshot"
+    ],
+    "prepare_run.py": [
+      "argparse",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "secrets",
+      "time",
+      "worker_snapshot"
+    ],
+    "gunicorn.conf.py": [
+      "pathlib",
+      "sys",
+      "gunicorn_observer"
+    ]
+  },
+  "actual_history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "independent_review_requested": "PREDEPLOYMENT_SECURITY_ONLY_KEEP_SAME411_OPEN_THEN_REAL_RUNTIME_AND_FINAL_REVIEW",
+  "own_independent_review": "NOT_PERFORMED",
+  "not_run": "ERP installation/reload/restart/ERPnativeHTTP/login/credentials/loadedcacheexport/fullhistory/ERPframework/DBRedis/clearcache/permissionchange/stockwrite/PG/FHIR/clinicalE2E/businessbuild/remoteCI/push/merge/deploy;unchanged oldUI tests/screenshots not repeated",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "40a598129141c1eb52568582231d24eb1b10f023232eb400c314fc3c33223efa"
+}

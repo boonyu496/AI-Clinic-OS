@@ -1,0 +1,18 @@
+{
+  "work_item_id": "ACI-0411",
+  "accepted_UI_source_raw_sha256": {
+    "apps/doctor-web/src/AppDrugErpMappingPanel.tsx": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76",
+    "apps/doctor-web/src/AppDrugErpMappingPanel.css": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+    "apps/doctor-web/src/api/clinic-api.ts": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc",
+    "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5",
+    "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f"
+  },
+  "business_UI_API_schema_migration_dependency_changes": 0,
+  "new_operational_python_files": 8,
+  "old397_through410_and408classifier": "BYTE_UNCHANGED",
+  "ERP_Medplum_Knowledge_ownership_permissions_audit_confirmation": "UNCHANGED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "ba50c59859a5bcfef87d183c5760fb50bfa3a008f87670968bdf729e684599a0"
+}

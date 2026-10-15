@@ -645,3 +645,8 @@ AP040801接受408全38，historyBLOCKED保持。409原生PermissionInspector deb
 ## ACI0409签收 / ACI0410已加载hook与脚本cache导出路径待独立复核
 
 AP040901接受409全38，历史BLOCKED保持。410源码查找1212索引/8直接候选/25完整源与raw加载链，候选非目标或mutation/external不执行；现有worker进程ClientCache不能由新bench/仅Redis/配置表代替，未证明受支持充分原生export。具体export-plan未实现未授权运行，交维护方确认固定scope/已有worker coverage与代际/只观测MISS不重建/一致性能力；新增扩展需受控后继、适用ADR、安全独立review与部署授权，不改vendor/加临时ServerScript或注入dump。独立410exactsource/25源8候选/raw及方案后owner。不重复空历史/清cache/赋权或DBRedis/库存临床发布写。
+
+
+## ACI0410签收 / ACI0411可执行取证器待部署前安全复核，运行目标未完成
+
+AP041001接受410全39。411在infra/operations/aci-0411实现8py取证器/短时固定scope签名/只peek驻留缓存/私有回执与native身份/worker覆盖对账；11unit和真实Linux Gunicorn23合成2worker8GET通过，不是ERP。先独立安全复核/ADR050和owner exact部署决定，再在同一411审实际启动差异/hook组合后装入服务、采真实ERP/400逐项对账/最终独立运行态复核；不要把软件PASS终验411或另开只做方案的工单。当前五项仍NOT_SATISFIED、历史BLOCKED；无ERP安装/reload/DBRedis/清cache/赋权/库存临床发布写。

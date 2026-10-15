@@ -1,0 +1,218 @@
+{
+  "work_item_id": "ACI-0411",
+  "phase": "SOFTWARE_IMPLEMENTED_AND_TESTED_PREDEPLOYMENT_SECURITY_REVIEW_REQUIRED",
+  "overall_actual_evidence_goal_complete": false,
+  "actual_ERP_cache_export": "NOT_EXECUTED_PENDING_INDEPENDENT_SAFETY_REVIEW_AND_DEPLOYMENT_DECISION",
+  "operational_source_bindings": [
+    {
+      "path": "infra/operations/aci-0411/gunicorn.conf.py",
+      "raw_sha256": "787cbf82c0177391e3397193f9bfdbac4a59cbc8df2b896a3698da8acfbcf840"
+    },
+    {
+      "path": "infra/operations/aci-0411/gunicorn_observer.py",
+      "raw_sha256": "bcae6a480816f5bd289d7241a866cebc3067b58c08366f438586d5d4943b223f"
+    },
+    {
+      "path": "infra/operations/aci-0411/linux_fixture.py",
+      "raw_sha256": "4e9b1b0e2ef4fe654b05b3ad34849eba99145bde0d43b76f1d2eb79df98384c4"
+    },
+    {
+      "path": "infra/operations/aci-0411/native_collect.py",
+      "raw_sha256": "1fb6b073ce6ef38e59c6da61d6fd6c4fc593218a0e03c2ca31bc5a7d600dd9b8"
+    },
+    {
+      "path": "infra/operations/aci-0411/prepare_run.py",
+      "raw_sha256": "908a63b16ad7852fbecb2871fa027b44709d7e446b09db3300c85f7e805d8b1b"
+    },
+    {
+      "path": "infra/operations/aci-0411/test_worker_snapshot.py",
+      "raw_sha256": "e74692c3b1726c7228c11cd64c9508fc0da86778f8b21f30aa43295305525eb6"
+    },
+    {
+      "path": "infra/operations/aci-0411/verify_receipts.py",
+      "raw_sha256": "7ab27eb89136ba230ce8fe50ddcfef09c3705f84d968883346daf3ca0414d612"
+    },
+    {
+      "path": "infra/operations/aci-0411/worker_snapshot.py",
+      "raw_sha256": "5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46"
+    }
+  ],
+  "selected_runtime_sources": [
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "private_name": "apps__frappe__frappe____init__.py"
+    },
+    {
+      "path": "apps/frappe/frappe/utils/redis_wrapper.py",
+      "raw_sha256": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c",
+      "private_name": "apps__frappe__frappe__utils__redis_wrapper.py"
+    },
+    {
+      "path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/config.py",
+      "raw_sha256": "d40e807c14036170de31054649c11b69533adba49a7e3075e1e5334761b7fbda",
+      "private_name": "__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__config.py"
+    },
+    {
+      "path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/workers/base.py",
+      "raw_sha256": "78cf4c4cb3fd3dd58bd0f9b95796f2c81962fabf331763121068de7ebdf2f763",
+      "private_name": "__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__workers__base.py"
+    },
+    {
+      "path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/workers/gthread.py",
+      "raw_sha256": "392003363b5a1261cb6952990a5b64ed3339905585921e4ff742b974b87983eb",
+      "private_name": "__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__workers__gthread.py"
+    }
+  ],
+  "cache_layout_sources_equal_accepted410": true,
+  "independent_410_scope": "ACCEPTED_SOURCE_SEARCH_AND_PLAN_ONLY_ALL39",
+  "fixture_grade": "ACTUAL_LINUX_GUNICORN_SYNTHETIC_CACHE_INTEGRATION_NOT_ERP",
+  "fixture_Gunicorn_version": "23.0.0",
+  "fixture_workers": 2,
+  "fixture_HTTP_identity_GETs": 8,
+  "fixture_result": {
+    "all5_400_requirements_proven": false,
+    "atomic_snapshot_proven": false,
+    "cache_freshness_against_DB_proven": false,
+    "history_read_authorized": false,
+    "past409_state_proven": false,
+    "projection_sha256": "2cfe3fc0d4a2c47daa58273bf1cd8a564e873b11f2b09075539de0169989dfb7",
+    "request_local_doc_events_observed": false,
+    "samples": 8,
+    "status": "CORRELATED_RESIDENT_SAMPLES_VERIFIED",
+    "workers": 2
+  },
+  "fixture_security_checks": {
+    "private_receipt_mode0600": true,
+    "append_only_replay_rejected": true,
+    "world_readable_manifest_rejected": true,
+    "nonprivate_export_directory_rejected": true,
+    "prepare_run_private_permissions_and_frozen_hash_rejection": true
+  },
+  "existing_ERP_process_inventory_before_after": "3_PROCESS_IDENTITIES_EQUAL_ONLY_NOT_CACHE_OR_BUSINESS_STATE_PROOF",
+  "initial_failures": "SYSTEM_PYTHON_NO_GUNICORN;THEN_CONFIG_IMPORT_BEFORE_PYTHONPATH;STDERR_RETAINED;FIXED_VENV_AND_EXPLICIT_CONFIG_PATH",
+  "fixture_iterations": "Prior successful drafts retained separately;only final source-matching receipt is claimed for final code",
+  "native_ERP_HTTP_or_login": 0,
+  "ERP_configuration_worker_reload_or_restart": false,
+  "framework_DB_Redis_credentials_used": false,
+  "private_artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0411/__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__config.py",
+      "raw_sha256": "d40e807c14036170de31054649c11b69533adba49a7e3075e1e5334761b7fbda"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__workers__base.py",
+      "raw_sha256": "78cf4c4cb3fd3dd58bd0f9b95796f2c81962fabf331763121068de7ebdf2f763"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__workers__gthread.py",
+      "raw_sha256": "392003363b5a1261cb6952990a5b64ed3339905585921e4ff742b974b87983eb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/adapter-source-ssh-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/apps__frappe__frappe____init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/apps__frappe__frappe__utils__redis_wrapper.py",
+      "raw_sha256": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt1-fixture-exec-stderr.txt",
+      "raw_sha256": "6795ce9bf021a1e370db167c77854857bf79ad0bfa6e7dd4e2a71800c7dc1878"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt1-fixture-ssh-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt1-fixture-ssh-stdout.json",
+      "raw_sha256": "793f2e9b26da456790261d8b8763a01f4d7805c462993ae4d5d7e16dfc092b25"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt2-fixture-exec-stderr.txt",
+      "raw_sha256": "9ed2a6bd1cdec88d886c7344b3ca0ae4a20d71f090dc8b8e4a4de980e27cc8f2"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt2-fixture-ssh-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt2-fixture-ssh-stdout.json",
+      "raw_sha256": "c780b2058b388350f5e41ae9d8ca57a513e8c1aa24b60c8efd17cd3abbe46310"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt3-fixture-exec-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt3-fixture-ssh-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt3-fixture-ssh-stdout.json",
+      "raw_sha256": "e85b886b599da5a6795ad87279a42f1b643d1bd718117d6a48d8151c6aa9ca19"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt3-linux-fixture-private.json",
+      "raw_sha256": "d5e09aa0420b078946e6a20af7b8eb0d7d3356c8f428df29703f8b4f262d8999"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt4-fixture-exec-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt4-fixture-ssh-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt4-fixture-ssh-stdout.json",
+      "raw_sha256": "44482ab61016a2b794344864a19eef1fd2267f15232de5a6c1f06e55eea202d3"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt4-linux-fixture-private.json",
+      "raw_sha256": "617ae5cab7d3d22e6331aa9f5f84ce9e715640729935cb9246b4ba3b1f477940"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt5-fixture-exec-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt5-fixture-ssh-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt5-fixture-ssh-stdout.json",
+      "raw_sha256": "714e03bb26c3e08fa06acab543f505b8f586f8c107007ecd0d42a3837ec85fa1"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/attempt5-linux-fixture-private.json",
+      "raw_sha256": "9f7bfb8cd8ac71209802879747f94a03ba29245411a979fe7413643934fbabf0"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/fixture-exec-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/fixture-ssh-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/fixture-ssh-stdout.json",
+      "raw_sha256": "e43f9437dc70f527baf715cfb2197268eda242feee5f0c8e6da5c53b60d50c73"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/linux-fixture-private.json",
+      "raw_sha256": "52b82d1fbcce28b4ac7b93a8f60ec27253bb3f2d3d65b8318cdd252cb169f1f8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime-adapter-source-private.json",
+      "raw_sha256": "8f82d7ae03895c8595b1ccc519c44a5cb771708c980a2285565effd5797a8bb7"
+    }
+  ],
+  "go_live": "WITHHELD",
+  "integrity_sha256": "48ec47faa2a152dec672bb4659e0aab837f9228492895373d48448511bac72ef"
+}

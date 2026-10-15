@@ -384,3 +384,7 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0410已加载hook与脚本缓存导出路径](./governance/ACI-0410-W12-LOADED-HOOK-CACHE-EXPORT-PATH.md)：DRAFT/AWAITING_VALIDATION；1212索引/8候选/25原源及具体维护方导出合同；未建立现有worker原生运行态导出。
+
+
+- [ACI0411服务worker取证实现](./governance/ACI-0411-W12-WORKER-EVIDENCE-IMPLEMENTATION.md)：DRAFT/部署前安全复核；8py已实现、11unit/真实Linux隔离fixture通过；实际ERP阶段未完成，不能终验411。
+- [ADR050 worker只观察取证](./adr/ADR-050-WORKER-LOCAL-READONLY-EVIDENCE.md)：DRAFT，特权运维观察能力待独立安全复核及owner部署决定。

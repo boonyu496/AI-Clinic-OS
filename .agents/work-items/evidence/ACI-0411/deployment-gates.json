@@ -1,0 +1,19 @@
+{
+  "work_item_id": "ACI-0411",
+  "implementation_authorization_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/owner-authorization.md",
+    "integrity_sha256": "5577b18c47116cc60fec8e15f8fdbc538ea84b9ea89948a5bb4a2563506252e8",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "independent_predeployment_security_review": "PENDING",
+  "ADR050": "DRAFT_PENDING_REVIEW",
+  "owner_exact_deployment_decision": "NOT_RECORDED",
+  "runtime_installation": "NOT_PERFORMED",
+  "actual_ERP_evidence": "NOT_COLLECTED",
+  "clinical_stock_release_authorized": false,
+  "rule_source": "AGENTS.md risk separation and deployment boundary;accepted410export-plan preferred_delivery and rollback;MULTI-AI-COLLABORATION-PROTOCOL.md section5",
+  "required_handoff": "PREDEPLOYMENT_SECURITY_REVIEW_ONLY_DO_NOT_CLOSE_ACI0411;then runtime and final independent review in same work item",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "08433a194ce4f1c6d8d0f3d85c8cc187b590e4af3caca2369ae4f9b7b33ab880"
+}
