@@ -1,0 +1,62 @@
+{
+  "operation": "INDEPENDENT_EXISTING_WORKER_PROC_READ_ONLY",
+  "started_at_UTC": "2026-10-15T12:34:45.333783+00:00",
+  "backup_started": false,
+  "HTTP_requests": 0,
+  "DB_Redis_connection": false,
+  "capabilities_changed": false,
+  "workers_restarted": false,
+  "results": {
+    "0": {
+      "exit": 0,
+      "result": {
+        "uid": 0,
+        "effective_caps": "00000000a80425fb",
+        "targets": [
+          {
+            "pid": "11",
+            "stat": "READABLE",
+            "cmdline": "READABLE",
+            "exe": {
+              "errno": 13,
+              "type": "PermissionError"
+            }
+          },
+          {
+            "pid": "12",
+            "stat": "READABLE",
+            "cmdline": "READABLE",
+            "exe": {
+              "errno": 13,
+              "type": "PermissionError"
+            }
+          }
+        ],
+        "native_binary_sha256": "e1d968b6f2e2f7f7f3630cbd0c0bf616ddc2e6c97c6cc81d3b6113f668e46fff"
+      }
+    },
+    "1000": {
+      "exit": 0,
+      "result": {
+        "uid": 1000,
+        "effective_caps": "0000000000000000",
+        "targets": [
+          {
+            "pid": "11",
+            "stat": "READABLE",
+            "cmdline": "READABLE",
+            "exe": "READABLE"
+          },
+          {
+            "pid": "12",
+            "stat": "READABLE",
+            "cmdline": "READABLE",
+            "exe": "READABLE"
+          }
+        ],
+        "native_binary_sha256": "e1d968b6f2e2f7f7f3630cbd0c0bf616ddc2e6c97c6cc81d3b6113f668e46fff"
+      }
+    }
+  },
+  "finished_at_UTC": "2026-10-15T12:34:45.584389+00:00"
+}

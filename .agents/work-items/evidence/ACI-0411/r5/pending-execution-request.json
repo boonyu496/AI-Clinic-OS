@@ -1,0 +1,26 @@
+{
+  "kind": "ACI0411_R5_NATIVE_JOB_EXECUTION_REQUEST",
+  "decision": "PENDING",
+  "source_sha": "12327330f74c200f5badd20c75be122cc1cec5fd",
+  "review_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+  "bundle_sha256": "b7dd92cab6bd62ea9acc7b40de93bfe99e5ef9abc90560b7a920cd254a695e77",
+  "execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "run_id": "aci0411_r5_7bf0b9bdccc38aade773f628",
+  "actions": [
+    "Once: existing-site native dump connection and global write/DDL block for at most30s; entire site archive kept private on operations host",
+    "Verify true process/archive/job chain and compare with existing frozen R4 receipts; submit final independent review"
+  ],
+  "constraints": [
+    "No generic SQL/DB/Redis API",
+    "No role grant/root DB fallback",
+    "No cache clear or ERP restart",
+    "No R2/backend repair",
+    "No raw SQL returned to workstation",
+    "Stop after this one attempt; any unknown privilege/format/size/time failure remains failed, no downgrade or retry"
+  ],
+  "not_authorized_by_prior_backend_restart_decision": true,
+  "new_cutoff_does_not_prove_old_freshness": true,
+  "history_read_authorized": false,
+  "whole411_closed": false,
+  "integrity_sha256": "cc17aa2bed4e52ba78533395a84c1fcfd92fc5a5afb271ea86711ad4deb73998"
+}

@@ -22558,3 +22558,13 @@ ERP经营/Medplum临床/Knowledge与权限审计医生确认不变，0业务UI/A
 变更：411 r2 metadata/evidence/code/README/ADR051/doc。冻结V1八文件、旧runtime/APVR/408分类器/UI7不改；无业务API/schema/迁移/依赖变更。结束时10服务ID/image/start/restart、原8py和healthy核对不变，R2未装入；无直接DBRedis/清cache/赋权/restart/库存临床写/历史查询。native auth/dispatch可能更改会话cache/日志及执行既有hooks，不称无全局副作用。
 
 剩余：实际R2局部值与独立真实native-job/快照一致性尚缺，四项/400五项及历史BLOCKED、GO_LIVE_WITHHELD保持。原VR041102 CONDITIONAL_PASS/REQUEST_CHANGES及未证/FAIL逐字保留，不作整体签收。下一位cursor按r2/candidate完整source/parent/tree审8py/25unit/Linuxfixture/真实补件和backup解析反例；这是部署前安全复核，owner不重启约束下不安装。私有C:/Temp/ACI-0411-R2-private-review.md。建议karpathy-guidelines。
+
+
+## codex@host | 2026-10-15T20:42:43.040890+08:00 | ACI-0411 R5 原生一致性作业候选独立复核
+
+- 状态与目标：同一411完成原生作业可审候选并修正独立发现；预执行软件安全独立子代理PASS，执行决定PENDING，整体REQUEST_CHANGES/AWAITING_VALIDATION。未新增工单、未冒签Cursor/owner。
+- 完成：7runtime、严格归档/13表投影、原生进程见证、host-only HMAC、R4对账、失败回执/30s guard/父死保护、审批模板及ADR052 DRAFT。source 12327330f74c200f5badd20c75be122cc1cec5fd / tree bbecebb45443d2301d7113a114eba0a2726533dc，累计base 7c5ad720199a4e783c9e115f3a580722e944576c；后置审核/交接提交不属于运行软件源。
+- 检查：19项本地Linux root合成标准库测试（无ERP/DB/Docker真实边界）及3份治理schema通过；只读实测native binary/help/config mode644/无extra/env override，独立既有worker /proc证实UID0读exe拒绝、固定UID1000 probe可读，host-root签名/创建ack，无新增cap。独立报告rawSHA 8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c，r5/independent-pre-execution-review.md逐字保留。修过引擎COMMENT伪装、生成脚本缩进、早期stderr、host symlink、JSON/布局/失败取证等；未把已修初版写成最终缺陷。
+- 变更：仅r5新runtime/tests/evidence/request/output、当前411引用、ADR052/索引/交接/锁；R2/V1/R4旧原件/APVR/UI不改。共享受保护10266逐hash复验另记，HEAD35428保持；隔离本地提交，无push/merge。
+- 影响与余项：ERP/Medplum归属、权限/临床确认/审计不变量保持。未执行新备份、SQL/DBRedis、清cache、赋权、重启/部署。新作业若获准会由原site身份建立native备份连接并全实例写入/DDL阻塞最多30秒，raw SQL仅留operations私有目录；未知RELOAD权限/真实格式/大小/非InnoDB均失败关闭，无root DB回退。新cutoff不能追认旧R4/409时间新鲜度；全catalog/400历史/GO_LIVE保持未放行。
+- 下一步：owner须对pending-execution-request中的exact source/review/bundle/context和唯一run aci0411_r5_7bf0b9bdccc38aade773f628明确单次执行许可；获准后准备私有APPROVED原件和新run、只跑一次、对账32份既有回执，交最终独立复核。既审R2和backend不重复返修。建议技能karpathy-guidelines。

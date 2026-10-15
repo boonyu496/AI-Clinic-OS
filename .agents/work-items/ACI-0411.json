@@ -93,13 +93,13 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
     "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022"
   },
-  "integrity_sha256": "04c73a76078fdb5fe13fea8820d699b7137bc9eeecf3d739b3cfd510e2938fbf",
+  "integrity_sha256": "697978f6fee9e074892f5d362b54cf7d2ca6d53a358df877b1f2fb9b5c585ace",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5.json",
-    "integrity_sha256": "74bcb3cc48b41053b1f6ded9e2039b211125bf16fd574b980b1f626461f173dc"
+    "integrity_sha256": "427a5e79ad68cb956d30ca8c29ee38e46f1f9ea48cc6869535dbad8a731272ce"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0411-VR-041102.json",
-    "integrity_sha256": "ac529f9eefff63856fcec94255b9fcead81b428ea18cdbdfe75bdee77af1782c"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/independent-pre-execution-review.md",
+    "integrity_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c"
   }
 }

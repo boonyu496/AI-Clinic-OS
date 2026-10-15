@@ -1,0 +1,17 @@
+{
+  "source_sha": "12327330f74c200f5badd20c75be122cc1cec5fd",
+  "parent_sha": "d18b4bb09491dc9cb0256576e899d711c43bc976",
+  "tree_sha": "bbecebb45443d2301d7113a114eba0a2726533dc",
+  "scope": "R5 pre-execution software safety only; excludes ERP native dump completion, R2/backend and final whole411 acceptance",
+  "bundle_sha256": "b7dd92cab6bd62ea9acc7b40de93bfe99e5ef9abc90560b7a920cd254a695e77",
+  "execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "independent_report_raw_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+  "independent_proc_raw_sha256": "ad697fa0015852bbd8ab454ecd807b287b1e6a5a56c7fd00ed895378f9be7668",
+  "native_dump_executed": false,
+  "candidate_review": "PASS",
+  "owner_native_execution_decision": "PENDING",
+  "whole411": "REQUEST_CHANGES",
+  "history": "BLOCKED",
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "11fd036ff774e43d2a55631fb094e2a02a18b197739a306c1092530849c9a714"
+}

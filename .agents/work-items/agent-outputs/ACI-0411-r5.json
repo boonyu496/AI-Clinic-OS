@@ -46,6 +46,24 @@
       "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/independent-pre-execution-review.md",
+      "integrity_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/reviewed-candidate.json",
+      "integrity_sha256": "4f46a1e8633d7d85badf972b2bd90f65bd7e16a9563990986ed02bc1998d777c",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/pending-execution-request.json",
+      "integrity_sha256": "00ef6773106381771312109ba9982813c1a4e77f6b669e8f095fdb431c9d9005",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "approval_plan": {
@@ -75,7 +93,7 @@
     ]
   },
   "claim_status": "DRAFT",
-  "summary": "R5原生一致性作业已实现并通过19项Linux合成回归/只读原生布局核实；备份未执行，待exact-SHA独立安全审核与owner全局写阻塞/原生连接明确授权。保留R2/R4已通过范围和所有历史门禁。",
+  "summary": "R5完整原生一致性作业已实现，19项Linux回归/3份治理schema通过，经独立子代理exact-SHA预执行安全复核PASS；实际备份尚未执行，待owner对新连接/全局锁明确单次授权。R2/backend不重修，整体411仍REQUEST_CHANGES。",
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/implementation-evidence.json",
@@ -110,15 +128,22 @@
       "exact SHA独立安全审核，待owner单次执行决定；真实执行后再对账/终审"
     ],
     "blocked_by": [
-      "Independent exact-SHA review pending",
-      "Explicit reviewed native-job execution authorization absent",
-      "Actual native privilege/format/cutoff archive/R4 equality not yet exercised"
+      "Explicit exact reviewed native-job execution decision PENDING",
+      "Actual native lock/privilege/archive/cutoff/R4 value reconciliation and post-execution independent review not yet exercised",
+      "Old R4/409 freshness, full catalog visibility and history gates not closed"
     ]
   },
   "approval_status": {
     "state": "AWAITING",
     "safe_default_active": true,
-    "gate_receipts": []
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/independent-pre-execution-review.md",
+        "integrity_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+        "kind": "audit",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
   },
   "segregation_attestation": {
     "implementation_principal_ref": {
@@ -128,9 +153,9 @@
       "classification": "NO_PATIENT_DATA"
     },
     "validation_principal_ref": {
-      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
-      "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022",
-      "kind": "spec",
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/independent-pre-execution-review.md",
+      "integrity_sha256": "8bcad67433ae2501c07a80dad2120b7c7594d2a395c61b5840f8e81541d1708c",
+      "kind": "audit",
       "classification": "NO_PATIENT_DATA"
     },
     "approval_principal_ref": {
@@ -141,5 +166,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "7f9e1137ebd8fa80552ecb1de40e05bec51e930fec02950aaac7031920fbe180"
+  "integrity_sha256": "d197de0631c0e3384d607b6efaf7a06db560d48f2ffb628ff335df034de01f56"
 }
