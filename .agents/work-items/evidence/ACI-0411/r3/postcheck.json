@@ -1,0 +1,66 @@
+{
+  "work_item_id": "ACI-0411",
+  "updated_at": "2026-10-15T19:10:58.244410+08:00",
+  "status": "INCOMPLETE_REMEDIATION_OWNER_DECISION_REQUIRED",
+  "candidate_source": "f2148c6348126c7f11fe362dfada92d10395e95e",
+  "parent": "9be19bad065503f5db8dca258d0a66765b75dfab",
+  "tree": "d210bf6d169ff94abe6d6d9fb546a806e7b61c47",
+  "source_paths": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r3/compose-validation.json",
+      "raw_sha256": "239ecc037349862189207b0bce8ae7ceed1b338a691fe45cea0db3f67877cab1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r3/enablement-candidate.json",
+      "raw_sha256": "2cec6fd94817ee6b9f65848f4a8d1cb2d749e4f36aa603979ac337517ef35b58"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r3/native-job-search.json",
+      "raw_sha256": "573284b0b58c49549483c5ff367dd0649741efec231952ab0c64c062501fb8ff"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r3/r2-enable.compose.json",
+      "raw_sha256": "48845d683aadbb24fab42aceae6fb65c31368be7cbca2c6da2117106a28c1485"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/r3/review-request.md",
+      "raw_sha256": "f12cfa1f91a2fdfb9cbc26872ded91a01a31b50a8004b41f4513a0db31309a01"
+    }
+  ],
+  "reviewer": "independent_subagent_/root/aci0411_enablement_review",
+  "review_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r3/independent-review.md",
+    "raw_sha256": "f6d0b01b522a75ec047e99abdbcfe99d647da6db0af0832c9669cb90a94c9909"
+  },
+  "review_scope": "NEW_ENABLEMENT_CONFIGURATION_AND_BOUNDED_EXISTING_JOB_SEARCH_ONLY",
+  "whole_workitem": "REQUEST_CHANGES",
+  "all_four_gaps_closed": false,
+  "R2_installed": false,
+  "actual_R2_ERP_samples": 0,
+  "native_consistent_job_proof": "NOT_PROVIDED_NOT_PROVEN",
+  "new_native_consistent_job_facility_implemented": false,
+  "owner_restart_exception_requested_but_not_received": true,
+  "checks": {
+    "real_host_compose_config_only": "PASS",
+    "shared_protected_files": 10247,
+    "shared_protected_files_changed": 0,
+    "shared_HEAD_unchanged": true,
+    "R2_V1_and_old_VR_AP_files_unchanged": true,
+    "governance": "PASS",
+    "work_items": "PASS",
+    "handoffs_tasks": 281,
+    "sensitive_logs": "PASS",
+    "request_fulfillment_requirements": 31,
+    "request_fulfillment_changed_paths": 5,
+    "diff_check": "PASS"
+  },
+  "not_run": {
+    "unit_and_Linux_fixture": "No R2 code change; prior 25 unit and fixture evidence not promoted to real ERP proof",
+    "ERP_deployment": "Existing owner no-restart restriction; no new exception received",
+    "SQL_or_DB_Redis": "Forbidden; no connection",
+    "new_native_backup": "No reviewed actual consistency job and no execution authorization",
+    "clinical_E2E_business_build_merge_push": "Outside scope"
+  },
+  "history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "go_live": "WITHHELD"
+}
