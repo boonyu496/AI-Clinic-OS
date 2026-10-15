@@ -87,20 +87,16 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0411-r5.json",
-    "integrity_sha256": "9417033e1c66ea9906098c09c8eb910085d328ff4c5089e169a6b59c3f4366dd",
-    "kind": "spec",
-    "classification": "NO_PATIENT_DATA"
+    "integrity_sha256": "9417033e1c66ea9906098c09c8eb910085d328ff4c5089e169a6b59c3f4366dd"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
     "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022"
   },
-  "integrity_sha256": "5c32a36fb5e0198d5e5dc39467daf49f4dc9a555d6bf6fc6f8755a559d4f3c91",
+  "integrity_sha256": "04c73a76078fdb5fe13fea8820d699b7137bc9eeecf3d739b3cfd510e2938fbf",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5.json",
-    "integrity_sha256": "74bcb3cc48b41053b1f6ded9e2039b211125bf16fd574b980b1f626461f173dc",
-    "kind": "audit",
-    "classification": "NO_PATIENT_DATA"
+    "integrity_sha256": "74bcb3cc48b41053b1f6ded9e2039b211125bf16fd574b980b1f626461f173dc"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0411-VR-041102.json",

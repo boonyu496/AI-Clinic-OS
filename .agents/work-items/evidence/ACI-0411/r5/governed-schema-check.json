@@ -8,14 +8,14 @@
     ".agents/work-items/agent-outputs/ACI-0411-r5.json": {
       "schema": "agent-output",
       "errors": [],
-      "raw_sha256": "7f4cf0f766bc582260f0987f1820cab8dbb56618104681a47f1d249a4c2aefdb"
+      "raw_sha256": "74bcb3cc48b41053b1f6ded9e2039b211125bf16fd574b980b1f626461f173dc"
     },
     ".agents/work-items/ACI-0411.json": {
       "schema": "work-item",
       "errors": [],
-      "raw_sha256": "c1257497ef839fe263df872a13f3db7b5539b86f3c8ba10d095ad8dacd2a9045"
+      "raw_sha256": "80f8fab9516472f6f5e85453d8137e15e149fca0eead76e6068197e2037df671"
     }
   },
   "scope_hash_method": "SHA256 canonical scope without authorization_proof; not a native-job execution approval",
-  "integrity_sha256": "7b7fd41106b9317739cd5e73f60e929f3d8ead4e0d5ce838124a9b63944bb534"
+  "integrity_sha256": "c1672198215d6703fc5be3b8c4b5c27b13c3ccdf577b9d8c278d7c9eea16c95f"
 }
