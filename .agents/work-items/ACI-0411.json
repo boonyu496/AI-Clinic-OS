@@ -60,14 +60,20 @@
     ".agents/work-items/evidence/ACI-0411/r4/*",
     ".agents/work-items/task-requests/ACI-0411-r4.json",
     ".agents/work-items/agent-outputs/ACI-0411-r4.json",
-    ".agents/work-items/approvals/ACI-0411-r4-deployment-authorization.json"
+    ".agents/work-items/approvals/ACI-0411-r4-deployment-authorization.json",
+    ".agents/work-items/task-requests/ACI-0411-r5.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r5.json",
+    ".agents/work-items/evidence/ACI-0411/r5/*",
+    "infra/operations/aci-0411/r5/*",
+    "docs/adr/ADR-052-NATIVE-CONSISTENT-EVIDENCE-JOB.md"
   ],
   "forbidden_actions": [
     "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
     "不直连DBRedis、不调用get_hooks/get_server_script_map/get_value生成器、清cache/角色重置或运行脚本/任意查询，不导出患者/全量cache/凭据",
     "不修改vendor/注入debugger或dump进程，不将fixture/新worker/重启后的状态追认为旧409当时证据",
     "未独立安全复核和部署授权不装入ERP现有worker；无库存/临床/Release写，不自行最终验收",
-    "原runtime阶段只允许其runtime TaskRequest路径；R2当前只允许R2 TaskRequest新增路径；旧allowed_paths保留用于历史账本追溯，不授权重写原8py/旧397至411证据或旧APVR。"
+    "原runtime阶段只允许其runtime TaskRequest路径；R2当前只允许R2 TaskRequest新增路径；旧allowed_paths保留用于历史账本追溯，不授权重写原8py/旧397至411证据或旧APVR。",
+    "R5只实施候选与只读固定native能力核实；未有exact审查+owner全局锁单次执行许可不运行备份。旧R2/backend/400历史门禁冻结。"
   ],
   "acceptance_criteria": [
     "AP041001接受VR041001 exact39，原unverified/FAIL与408分类器旧证据保持",
@@ -80,17 +86,23 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
-    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r4.json",
-    "integrity_sha256": "8520af580de2a9068c904c9efdc5cd2c3caddabfe92447e57df78be2aa0e9e08"
+    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r5.json",
+    "integrity_sha256": "2af772c011a09167ccf659bf21e3585ae9fb318d5210a377b0dd1b8e0587d4fb",
+    "kind": "spec",
+    "classification": "NO_PATIENT_DATA"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/owner-authorization.md",
-    "integrity_sha256": "9403bf189c7484248d0f4f4bfb574917874aaa19489286a4a815d9799aa58084"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
+    "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA"
   },
-  "integrity_sha256": "64c7087710295cff33cea9150fb6aa19def5f74cfcb0fde07cb5c651f54de094",
+  "integrity_sha256": "a5ee42d2220e2897c2dfc51597bfddf9ae26dd2c37345f65d91dc0f177db346b",
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r4.json",
-    "integrity_sha256": "8965f5e61dfe63b711591555e05068f5faf85d81efab7ad878168c878d81a9df"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5.json",
+    "integrity_sha256": "aa0aafb2aa768f0de9c690159f6ff87d48aaf0c0b6cce82767e6d8df0900e54a",
+    "kind": "audit",
+    "classification": "NO_PATIENT_DATA"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0411-VR-041102.json",

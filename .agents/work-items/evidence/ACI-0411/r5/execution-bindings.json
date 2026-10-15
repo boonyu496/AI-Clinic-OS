@@ -1,0 +1,37 @@
+{
+  "kind": "R5_REVIEW_CANDIDATE_BINDINGS",
+  "isolated_base": "7c5ad720199a4e783c9e115f3a580722e944576c",
+  "runtime_source_map": {
+    "r5/archive_projection.py": "0238139fbc547a2297e78ccfc87e6f16efe297ef7ef659e43b39c2f8e3ec802d",
+    "r5/job_contract.py": "e5e9fcb60c272a198f353d25768c20fab64d4164b5b003b161f5bb3152bdda97",
+    "r5/launch_job.py": "4a6c3aadb0bee804679eb4d8126d343f37cd7e4b8d0b340bd1e2f5abe77c2fbb",
+    "r5/native_job.py": "a170333a6b61592adb76a7575163d83e788a36d5856fb6f142404871619e98ed",
+    "r5/prepare_job.py": "19aaef9c4f582705a45d228ddc9e18a534d7dd6b33216972b0c5f46a256f8a23",
+    "r5/process_guard.py": "6f3691b56e89baf7468dd23e6327ca809f93e167b887f8be612b00114a823068",
+    "r5/reconcile.py": "f01a80d8cdc2de3092dd6ea646a94020265982fbb9ea1c418cc27a747a5740e6",
+    "worker_snapshot.py": "5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46",
+    "r2/request_evidence.py": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+    "r2/snapshot_evidence.py": "f84b1d48b8c31de49a03a1daa0cd25cda48eda02bc7fa027e1e9838ffdd254e7",
+    "r2/verify_evidence.py": "b4f61ebfcd5b66eaf6c112577a9e2000c3a43259433b7c1ebee25e165b17cb4d"
+  },
+  "bundle_sha256": "4fc8b044d709d339d32e6be700eb8f4c03fab1c0acd3e448e58850a122d9377d",
+  "execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "scope_sha256": "bd8581f0b199624b0acfbde0d86f881eeb314058e6335600479b5748eee6b675",
+  "fixed_input_hashes": {
+    "original-items.json": {
+      "sha256": "4c2cb417806134f85bdada369bcc8bc5f7647687992bf821606761def928a4f7"
+    },
+    "r4-configuration.json": {
+      "sha256": "dd577a0f4976536f787de438dba0ef5663ecc39ac3fa64bf3600f54f135ac2c1"
+    }
+  },
+  "native_binary_sha256": "e1d968b6f2e2f7f7f3630cbd0c0bf616ddc2e6c97c6cc81d3b6113f668e46fff",
+  "r4_generation": "aci0411_r2_ec9172a9c5c6e334c601aeb1",
+  "candidate_execution_authorized": false,
+  "native_backup_executed": false,
+  "owner_approval_template": "PENDING",
+  "single_transaction": false,
+  "max_seconds": 30,
+  "whole411_closed": false,
+  "integrity_sha256": "97e2929cc2ebdb5e8c890943f3c5bfc6417933b4765a99a4bf7c7b7be6f9df75"
+}

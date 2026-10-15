@@ -1,0 +1,53 @@
+{
+  "work_item_id": "ACI-0411",
+  "revision": "R5",
+  "implemented": true,
+  "tested": "18 Linux synthetic standard-library tests; generated scripts compile; real generic process/pipe/watchdog; archive protocol replay",
+  "native_integration_verified": false,
+  "native_dump_executed": false,
+  "database_or_Redis_API_used": false,
+  "ERP_restart": false,
+  "existing_R2_or_R4_modified": false,
+  "new_worker_fixture_is_actual_ERP": false,
+  "whole411_closed": false,
+  "history_read_authorized": false,
+  "GO_LIVE_WITHHELD": true,
+  "checks": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/linux-tests.txt",
+      "integrity_sha256": "85536c4bb45f3f40606acac23e942b4ad4622f52e757d27a327381fea432f9b6",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/native-capability.json",
+      "integrity_sha256": "62d34c325f88969ca4862aa72aea6ddd90422dab9cb14f74e5429c8171540d13",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/native-options.json",
+      "integrity_sha256": "bb7cf8f89cac332e77edcffde1e6481aff4ac9b1e1d8c50d29da2613c7d79c58",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/native-file-preconditions.json",
+      "integrity_sha256": "202633357a9192c1751ee4bd00b25fa6dfea35f78aab2b9530bc51577c01f8c5",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/execution-bindings.json",
+      "integrity_sha256": "0db3e575389c9a4fde22137c2012b37a08abfc386bef11b10f4e47356e04bbc1",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "not_run": [
+    "Actual native dump/global lock: exact reviewed owner permission absent",
+    "Native privilege/catalog query: forbidden in candidate preparation",
+    "Original R2 software/backend repair: user explicitly excludes repeat remediation"
+  ],
+  "integrity_sha256": "78b011463246f4ea7c4ff8733812c1b965b07c717044bb1f15b8f249c6054203"
+}

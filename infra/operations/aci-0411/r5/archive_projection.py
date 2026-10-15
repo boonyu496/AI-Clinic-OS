@@ -1,0 +1,104 @@
+"""Offline projection using the frozen R2 SQL lexer, never the R2 job attestation."""
+import gzip
+import hashlib
+import io
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'r2'))
+from snapshot_evidence import statements, tuples
+from job_contract import TABLES, LIMIT, canonical, strict_json
+
+def project_archive(path, expected_hash, scope, original_items):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as archive:
+        before = os.fstat(archive.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_mode & 0o077 or before.st_uid not in (0, os.geteuid()) or before.st_size > LIMIT:
+            raise ValueError('PRIVATE_ARCHIVE_REQUIRED')
+        if hashlib.file_digest(archive, 'sha256').hexdigest() != expected_hash:
+            raise ValueError('ARCHIVE_HASH_MISMATCH')
+        archive.seek(0)
+        with gzip.GzipFile(fileobj=archive, mode='rb') as stream:
+            size, tail = 0, b''
+            for chunk in iter(lambda: stream.read(65536), b''):
+                size += len(chunk)
+                if size > LIMIT:
+                    raise ValueError('ARCHIVE_EXPANDED_BOUND')
+                tail = (tail + chunk)[-4096:]
+        if not re.search(rb'-- Dump completed on [^\r\n]+\s*\Z', tail):
+            raise ValueError('NATIVE_DUMP_COMPLETION_MARKER_MISSING')
+        archive.seek(0)
+        selected = {'user': [], 'roles': [], 'user_permissions': [], 'installed_apps': [], 'items': []}
+        schemas, counts, commitments, engines = {}, {}, {}, {}
+        bases = {x['item_code']: x['stock_uom'] for x in original_items}
+        if len(bases) != 3 or len(original_items) != 3:
+            raise ValueError('THREE_ORIGINAL_ITEM_BASES_REQUIRED')
+        text = io.TextIOWrapper(gzip.GzipFile(fileobj=archive, mode='rb'), encoding='utf-8', errors='strict', newline='')
+        try:
+            for statement in statements(text):
+                if re.match(r'SET\b', statement, re.I) and re.search(r'\bNO_BACKSLASH_ESCAPES\b', statement, re.I):
+                    raise ValueError('UNSUPPORTED_SQL_MODE')
+                create = re.match(r'CREATE TABLE `([^`]+)`\s*\(', statement, re.I)
+                if create:
+                    table = create[1]
+                    if table in schemas or not re.search(r'\bENGINE\s*=\s*InnoDB\b', statement, re.I):
+                        raise ValueError('DUPLICATE_OR_NON_INNODB_SCHEMA')
+                    columns = re.findall(r'^\s*`([^`]+)`\s+', statement, re.M)
+                    if not columns or len(columns) != len(set(columns)) or re.search(r'\bGENERATED\s+ALWAYS\b', statement, re.I):
+                        raise ValueError('UNSUPPORTED_SCHEMA_OR_GENERATED_COLUMN')
+                    schemas[table], engines[table] = columns, 'InnoDB'
+                    counts[table], commitments[table] = 0, hashlib.sha256()
+                    continue
+                insert = re.match(r'INSERT INTO `([^`]+)`\s*(?:\(([^)]*)\))?\s+VALUES\s*(.*)\Z', statement, re.I | re.S)
+                if insert:
+                    table = insert[1]
+                    if table not in schemas:
+                        raise ValueError('INSERT_WITHOUT_SCHEMA')
+                    columns = re.findall(r'`([^`]+)`', insert[2]) if insert[2] else schemas[table]
+                    if columns != schemas[table]:
+                        raise ValueError('PARTIAL_OR_REORDERED_INSERT')
+                    for values in tuples(insert[3]):
+                        if len(values) != len(columns):
+                            raise ValueError('ROW_WIDTH_MISMATCH')
+                        counts[table] += 1
+                        commitments[table].update(canonical(values) + b'\n')
+                        row = dict(zip(columns, values))
+                        if table == 'tabUser' and row.get('name') == scope['user']:
+                            selected['user'].append({k: row.get(k) for k in ['name', 'enabled', 'user_type', 'modified', 'role_profile_name']})
+                        elif table == 'tabHas Role' and row.get('parenttype') == 'User' and row.get('parent') == scope['user']:
+                            selected['roles'].append(row.get('role'))
+                        elif table == 'tabUser Permission' and row.get('user') == scope['user']:
+                            selected['user_permissions'].append({k: row.get(k) for k in ['allow', 'for_value', 'applicable_for', 'is_default', 'hide_descendants', 'modified']})
+                        elif table == 'tabDefaultValue' and row.get('parent') == '__global' and row.get('defkey') == 'installed_apps':
+                            selected['installed_apps'].append(strict_json(row['defvalue']))
+                        elif table == 'tabItem' and row.get('item_code') in bases:
+                            if (row.get('name') != row['item_code'] or row.get('stock_uom') != bases[row['item_code']]
+                                    or row.get('disabled') != '0' or row.get('custom_ai_clinic_tenant_id') != scope['tenant']
+                                    or row.get('custom_ai_clinic_clinic_id') != scope['clinic'] or not row.get('modified')):
+                                raise ValueError('ITEM_SCOPE_OR_BASIS_MISMATCH')
+                            selected['items'].append({'item_code': row['item_code'], 'modified': row['modified']})
+                    continue
+                if not (re.match(r'(?:SET |USE |DROP TABLE IF EXISTS |LOCK TABLES |UNLOCK TABLES)', statement, re.I)
+                        or re.fullmatch(r'ALTER TABLE `[^`]+` (?:ENABLE|DISABLE) KEYS', statement, re.I)):
+                    raise ValueError('UNSUPPORTED_NATIVE_STATEMENT')
+        finally:
+            text.detach().close()
+        if (not TABLES <= set(schemas) or len(selected['user']) != 1 or len(selected['installed_apps']) != 1
+                or len(selected['items']) != 3 or {x['item_code'] for x in selected['items']} != set(bases)):
+            raise ValueError('CONTRACT_TABLE_OR_SUBJECT_COVERAGE_MISSING')
+        after = os.fstat(archive.fileno())
+        archive.seek(0)
+        if ((before.st_ino, before.st_dev, before.st_size, before.st_mtime_ns) != (after.st_ino, after.st_dev, after.st_size, after.st_mtime_ns)
+                or hashlib.file_digest(archive, 'sha256').hexdigest() != expected_hash):
+            raise ValueError('ARCHIVE_CHANGED')
+        return {'kind': 'IMMUTABLE_NATIVE_BACKUP_PERMISSION_SLICE', 'scope': scope,
+                'snapshot_id': 'native-global-lock:' + expected_hash, 'archive_sha256': expected_hash,
+                'consistency_method': 'NATIVE_LOCK_ALL_TABLES', 'single_transaction': False,
+                'selected_configuration': selected,
+                'table_inventory': {k: {'engine': engines[k], 'rows': counts[k], 'sha256': commitments[k].hexdigest()} for k in sorted(schemas)},
+                'required_tables': sorted(TABLES), 'required_tables_complete': True,
+                'entire_database_catalog_visibility_proven': False,
+                'history_rows_exported': 0, 'historical_cache_freshness_proven': False,
+                'history_read_authorized': False}

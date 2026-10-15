@@ -72,3 +72,5 @@
 
 
 - [ADR051 请求局部观察/原生快照补证](ADR-051-REQUEST-EVIDENCE-AND-NATIVE-SNAPSHOT.md)：DRAFT/同一ACI0411 R2；新受控能力未安装，无新增DB连接，不覆盖ADR050或V1原件。
+
+- [ADR052 原生一致性取证作业](ADR-052-NATIVE-CONSISTENT-EVIDENCE-JOB.md)：DRAFT / ACI0411 R5；一次受控 native dump 与新cutoff/R4值对账，新增执行须独立审查及owner明确授权，不改变历史门禁。

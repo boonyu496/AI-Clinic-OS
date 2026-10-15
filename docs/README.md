@@ -394,3 +394,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0411 R2四项返修](./governance/ACI-0411-W12-R2-REMEDIATION.md)：DRAFT/部署前独立安全复核；设施已实现/软件验证与真实补件分开，当前不重启、不部署，四项门禁未解除。
+
+- [ADR052 原生一致性取证作业](./adr/ADR-052-NATIVE-CONSISTENT-EVIDENCE-JOB.md)：DRAFT / ACI0411 R5 可执行候选；未执行 ERP 备份，独立审核后须针对全局锁/原生备份连接的明确授权，R2/backend不返修。

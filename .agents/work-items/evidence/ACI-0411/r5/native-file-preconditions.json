@@ -1,0 +1,33 @@
+{
+  "layout": [
+    {
+      "path": "/home/frappe/frappe-bench/sites/common_site_config.json",
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o644",
+      "regular": true,
+      "canonical": true,
+      "extra_config_present": false
+    },
+    {
+      "path": "/home/frappe/frappe-bench/sites/erp.internal/site_config.json",
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o644",
+      "regular": true,
+      "canonical": true,
+      "extra_config_present": false
+    },
+    {
+      "path": "/usr/bin/mariadb-dump",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "regular": true,
+      "canonical": true
+    }
+  ],
+  "db_env_override_names_present": [],
+  "binary_capabilities_present": false,
+  "integrity_sha256": "054a56bdfcd4f1667a86d7fd39b5c24ca7fb6659dbbe323cba5c3cc928d00f08"
+}

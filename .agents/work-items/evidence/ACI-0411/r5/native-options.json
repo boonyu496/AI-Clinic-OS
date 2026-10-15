@@ -1,0 +1,10 @@
+{
+  "path": "frappe/config.py",
+  "raw_sha256": "70047184964bd113ff99e5e91eac0f4233299a65254c950b42a0bf3d8a87aab0",
+  "native_option_parse_exit": 0,
+  "native_effective_help_sha256": "71bed744a37d45d2007442f92d2fddba8fb3b218275691e5d3afe0366901f6ab",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "global_lock_true": true,
+  "single_transaction_false": true,
+  "ordinary_lock_tables_false": true
+}

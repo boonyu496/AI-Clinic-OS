@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0411",
+  "correlation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "causation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
+        "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "e147855a03a058f17f037aed36c7902aca635e79dfeb558fec48c8b2eaa63ef1"
+    }
+  },
+  "message_id": "bb328081-ea27-49c6-b24f-a9fc7702af93",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
+      "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0411-1",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0411-2",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "同一ACI-0411 R5实现完整原配置native全局锁dump/真实进程见证/严格归档投影/R4对账可审候选；独立审后另获精确执行授权，不重复返修既审R2/backend。",
+  "non_goals": [
+    "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
+    "不直连DBRedis、不调用get_hooks/get_server_script_map/get_value生成器、清cache/角色重置或运行脚本/任意查询，不导出患者/全量cache/凭据",
+    "不修改vendor/注入debugger或dump进程，不将fixture/新worker/重启后的状态追认为旧409当时证据",
+    "未独立安全复核和部署授权不装入ERP现有worker；无库存/临床/Release写，不自行最终验收",
+    "不重启其他ERP服务；不新建backup/伪造native-job一致性，不凭本次部署采样签收整个411。"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0411.json",
+    ".agents/work-items/handoffs/ACI-0411.md",
+    ".agents/work-items/task-requests/ACI-0411-r5.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r5.json",
+    ".agents/work-items/evidence/ACI-0411/r5/*",
+    "infra/operations/aci-0411/r5/*",
+    "docs/adr/ADR-052-NATIVE-CONSISTENT-EVIDENCE-JOB.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/README.md"
+  ],
+  "forbidden_actions": [
+    "本轮不运行ERP backup/SQL/DBRedis、不清cache、不赋权、不重启、不修改既审R2/backend/原证据/APVR。",
+    "审后owner明确授权前不可运行新nativejob；不得以backend许可/候选实施许可替代全局锁和备份连接的单次许可。",
+    "不得用新cutoff或值相等追认旧409/R4时间新鲜度、未知全catalog或历史业务读取资格；不得自行签收整体411。"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
+      "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/independent-runtime-review.md",
+      "integrity_sha256": "b3b2e7301a70ec3f38f18b8287f742e0e28f095687d4d32c9bab0ada11b047d3",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "可执行闭合7runtime+测试/ADR052/门禁模板和固定输入来源",
+    "18项Linux回归及只读原生binary/config/help实测",
+    "exact SHA独立安全审核，待owner单次执行决定；真实执行后再对账/终审"
+  ],
+  "acceptance_criteria": [
+    "AP041001接受VR041001 exact39，原unverified/FAIL与408分类器旧证据保持",
+    "实现可执行只观察设施，不调用框架resolver/DBRedis/清cache/任意method或脚本；固定服务端scope、短时认证、私有回执、cacheMISS或过期明确失败",
+    "验证实际worker绑定/并发一致性限制/覆盖对账/安全失败/审计失败、真实Linux Gunicorn隔离fixture区分ERP证据；提供可执行检查/安装差异/回退",
+    "真实ERP已加载缓存与400要求形成原件/hash/身份/时间/范围/coverage对账；若独立安全复核或部署授权未到，明确实际缺口未完成、不得拿fixture代替；完成后交独立复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "4c2faf082a3d5386f239109dbb3e4ab3fd955fae0b97bea60fd18e18eea8be28"
+}

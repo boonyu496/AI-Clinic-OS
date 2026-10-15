@@ -1,0 +1,34 @@
+{
+  "uid": 1000,
+  "gid": 1000,
+  "native_binary_path": "/usr/bin/mariadb-dump",
+  "native_binary_sha256": "e1d968b6f2e2f7f7f3630cbd0c0bf616ddc2e6c97c6cc81d3b6113f668e46fff",
+  "native_binary_version": "mariadb-dump  Ver 10.19 Distrib 10.11.18-MariaDB, for debian-linux-gnu (x86_64)",
+  "native_help_sha256": "fd5d0b4dd3bf5eb4df7dc17b611a5ce4c05ea221515fcf52acf50adb19540ba7",
+  "required_help_flags_present": false,
+  "database_identity_sha256": "03ec53a48db4519548a4ca5d31b640246e29ad66bd2a3dc63c9e0847245bd876",
+  "r4_manifest_sha256": "0e58f1d063ed415f23eb655a5ff541f1778c8791dd7fa7aa5471efcbdcc02879",
+  "r4_capture_sha256": "2f9fe049ad35bd0cd43c439bfa163f71554e7f49e418e9e02aade85066670eab",
+  "r4_generation": "aci0411_r2_ec9172a9c5c6e334c601aeb1",
+  "native_backup_lock_privilege": "UNKNOWN_NOT_QUERIED",
+  "native_archive_format": "NOT_EXERCISED_NO_BACKUP_RUN",
+  "ten_services_equal_R4_after": true,
+  "native_sources": [
+    {
+      "path": "frappe/__init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "path": "frappe/database/__init__.py",
+      "raw_sha256": "c78ea57b3fee7ca4299ece3e384dd62fa6e655e8d9c6e42f31307db4c20b7b29"
+    },
+    {
+      "path": "frappe/commands/utils.py",
+      "raw_sha256": "b94ca959b2e54ce652dc1ab8d799a2240bd9886b69b47ba7fd9cf869da963b62"
+    }
+  ],
+  "initial_help_check_included_unsupported_connect_timeout": true,
+  "execution_uses_connect_timeout_option": false,
+  "fixed_lock_and_defaults_flags_present": true,
+  "help_check_explanation": "Original four-option discovery included unsupported --connect-timeout; the effective fixed option probe exited 0. Runtime uses a kernel parent-death binding plus an independent 30-second watchdog, not that option."
+}
