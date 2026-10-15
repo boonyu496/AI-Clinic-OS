@@ -55,7 +55,8 @@ def verify_job(m, manifest_hash, run):
         raise ValueError('FROZEN_ORIGINAL_SCOPE_CHANGED')
     snapshot = project_archive(run / 'archive.sql.gz', x['archive_sha256'], m['scope'],
                     [{'item_code': v['item_code'], 'stock_uom': v['stock_uom']} for v in original['items']])
-    if digest(snapshot['table_inventory']) != a.get('table_inventory_sha256') or snapshot['required_tables'] != a.get('required_tables'):
+    if (digest(snapshot['table_inventory']) != a.get('table_inventory_sha256') or snapshot['required_tables'] != a.get('required_tables')
+            or digest(snapshot['non_snapshot_objects']) != a.get('non_snapshot_objects_sha256')):
         raise ValueError('TABLE_COMMITMENTS_CHANGED')
     snapshot['cutoff'] = {'kind': 'NATIVE_INNODB_TRANSACTION_START_WITHIN_JOB_INTERVAL_SCHEMA_STABILITY_UNPROVEN',
                           'started_at_epoch': start['epoch'], 'finished_at_epoch': exited['epoch'],

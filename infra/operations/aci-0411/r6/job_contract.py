@@ -12,11 +12,15 @@ import time
 PROTOCOL = 'ACI0411_INNODB_TRANSACTION_SNAPSHOT_V1'
 PROOF_BOUNDARY = {'global_read_lock': False, 'concurrent_ddl_absence_proven': False,
                   'schema_stability_proven': False, 'global_history_snapshot_proven': False,
-                  'consistency_precondition': 'INNODB_ONLY_AND_NO_CONCURRENT_DDL',
-                  'exact_server_snapshot_timestamp_proven': False}
+                  'consistency_precondition': 'SNAPSHOT_OBJECTS_INNODB_AND_NO_CONCURRENT_DDL',
+                  'exact_server_snapshot_timestamp_proven': False,
+                  'non_snapshot_tables_consistent': False, 'sequence_values_consistent': False}
 TABLES = frozenset({'tabUser', 'tabHas Role', 'tabUser Permission', 'tabDefaultValue', 'tabItem',
     'tabStock Ledger Entry', 'tabStock Reservation Entry', 'tabSales Order', 'tabSales Order Item',
     'tabPurchase Order', 'tabPurchase Order Item', 'tabMaterial Request', 'tabMaterial Request Item'})
+# Frappe-native non-transactional tables, never contract evidence; reported outside the snapshot.
+NON_SNAPSHOT_TABLES = {'__global_search': 'MyISAM', 'tabData Import Log': 'MyISAM', 'tabError Log': 'MyISAM'}
+assert not TABLES & set(NON_SNAPSHOT_TABLES)
 FLAGS = ['--skip-lock-all-tables', '--single-transaction', '--skip-lock-tables', '--quick',
          '--skip-add-locks', '--skip-disable-keys', '--no-tablespaces', '--comments', '--dump-date']
 FROZEN_R2 = {'worker_snapshot.py': '5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46',

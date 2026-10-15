@@ -260,7 +260,8 @@ def run(manifest_path, expected_manifest_sha256, owner_approval_sha256, review_s
                                 'exact_server_timestamp_proven': False}
         write_new(run / 'snapshot.json', canonical(projection) + b'\n')
         journal.emit('ARCHIVE_VALIDATED', archive_sha256=result['archive_sha256'], snapshot_sha256=source_hash(run / 'snapshot.json'),
-                     table_inventory_sha256=digest(projection['table_inventory']), required_tables=sorted(projection['required_tables']))
+                     table_inventory_sha256=digest(projection['table_inventory']), required_tables=sorted(projection['required_tables']),
+                     non_snapshot_objects_sha256=digest(projection['non_snapshot_objects']))
         os.link(archive, run / 'archive.sql.gz', follow_symlinks=False)
         archive.unlink()
         journal.emit('JOB_COMPLETED', archive_sha256=result['archive_sha256'], method='NATIVE_INNODB_SINGLE_TRANSACTION',
@@ -268,7 +269,9 @@ def run(manifest_path, expected_manifest_sha256, owner_approval_sha256, review_s
         return {'status': 'NATIVE_JOB_COMPLETED_REVIEW_REQUIRED', 'archive_sha256': result['archive_sha256'],
                 'consistency_protocol': PROTOCOL, 'method': 'NATIVE_INNODB_SINGLE_TRANSACTION',
                 'single_transaction': True, 'proof_boundary': dict(PROOF_BOUNDARY),
-                'required_tables': len(projection['required_tables']), 'all_tables_in_archive': len(projection['table_inventory']),
+                'required_tables': len(projection['required_tables']), 'snapshot_tables_in_archive': len(projection['table_inventory']),
+                'non_snapshot_tables': len(projection['non_snapshot_objects']['tables']),
+                'sequences': len(projection['non_snapshot_objects']['sequences']),
                 'entire_database_catalog_visibility_proven': False, 'history_read_authorized': False}
     except Exception as error:
         code = str(error) if isinstance(error, ValueError) and str(error).isupper() else 'NATIVE_JOB_INTERNAL_FAILURE'

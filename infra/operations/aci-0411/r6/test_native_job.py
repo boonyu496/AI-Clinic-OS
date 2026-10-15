@@ -244,7 +244,8 @@ class ArchiveTests(unittest.TestCase):
         journal.emit('NATIVE_EXITED', exit_code=0, gzip_close_and_fsync_completed=True, guard=guard,
                      stderr_sha256=source_hash(run / 'native.stderr'), archive_sha256=source_hash(self.p), host_witness_sha256='6' * 64)
         journal.emit('ARCHIVE_VALIDATED', archive_sha256=source_hash(self.p), snapshot_sha256=source_hash(run / 'snapshot.json'),
-                     table_inventory_sha256=digest(snapshot['table_inventory']), required_tables=sorted(TABLES))
+                     table_inventory_sha256=digest(snapshot['table_inventory']), required_tables=sorted(TABLES),
+                     non_snapshot_objects_sha256=digest(snapshot['non_snapshot_objects']))
         journal.emit('JOB_COMPLETED', archive_sha256=source_hash(self.p), method='NATIVE_INNODB_SINGLE_TRANSACTION', single_transaction=True, proof_boundary=dict(PROOF_BOUNDARY),
                      history_read_authorized=False, historical_cache_freshness_proven=False); journal.close()
         with patch('reconcile.root_witness', return_value=(witness, '6' * 64)):
@@ -255,7 +256,9 @@ class ArchiveTests(unittest.TestCase):
             events = [json.loads(line) for line in original_audit.splitlines()]
             for field, value in [('method', 'NATIVE_LOCK_ALL_TABLES'), ('single_transaction', False),
                                  ('proof_boundary', {**PROOF_BOUNDARY, 'global_read_lock': True}),
-                                 ('proof_boundary', {**PROOF_BOUNDARY, 'schema_stability_proven': True})]:
+                                 ('proof_boundary', {**PROOF_BOUNDARY, 'schema_stability_proven': True}),
+                                 ('proof_boundary', {**PROOF_BOUNDARY, 'non_snapshot_tables_consistent': True}),
+                                 ('proof_boundary', {**PROOF_BOUNDARY, 'sequence_values_consistent': True})]:
                 # Re-sign a synthetically false completion: the consumer must
                 # reject its meaning, not only detect a broken signature.
                 (run / 'audit.jsonl').unlink(); changed = Journal(run / 'audit.jsonl', m)
@@ -265,6 +268,13 @@ class ArchiveTests(unittest.TestCase):
                 changed.close()
                 with self.subTest(false_completion=field), self.assertRaisesRegex(ValueError, 'PROVENANCE'):
                     verify_job(m, '5' * 64, run)
+            (run / 'audit.jsonl').unlink(); changed = Journal(run / 'audit.jsonl', m)
+            for row in events:
+                data = {**row['data'], 'non_snapshot_objects_sha256': '0' * 64} if row['event'] == 'ARCHIVE_VALIDATED' else row['data']
+                changed.emit(row['event'], **data)
+            changed.close()
+            with self.assertRaisesRegex(ValueError, 'TABLE_COMMITMENTS_CHANGED'):
+                verify_job(m, '5' * 64, run)
             (run / 'audit.jsonl').write_bytes(original_audit)
             witness['observation']['manifest_sha256'] = '0' * 64
             with self.assertRaisesRegex(ValueError, 'PROVENANCE'):

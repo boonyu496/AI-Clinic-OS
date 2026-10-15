@@ -6,11 +6,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from job_contract import (PROTOCOL, PROOF_BOUNDARY, FLAGS, FROZEN_R2, SOURCE_FILES,
+from job_contract import (PROTOCOL, PROOF_BOUNDARY, FLAGS, FROZEN_R2, SOURCE_FILES, TABLES,
                           canonical, digest, validate_gate, validate_plan, source_hash, execution_context)
 from native_job import native_argv
 from archive_projection import project_archive
@@ -70,6 +71,56 @@ class TransactionSnapshotTests(unittest.TestCase):
         self.assertFalse(result['proof_boundary']['schema_stability_proven'])
         self.assertFalse(result['history_read_authorized'])
         self.assertFalse(result['entire_database_catalog_visibility_proven'])
+
+    def project_text(self, text):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'synthetic.sql.gz'
+            path.write_bytes(gzip.compress(text.encode(), mtime=0)); path.chmod(0o600)
+            return project_archive(path, source_hash(path), SCOPE, ITEMS)
+
+    def test_allowlisted_myisam_and_sequences_reported_outside_snapshot(self):
+        extra = ('DROP TABLE IF EXISTS `tabError Log`;\nCREATE TABLE `tabError Log` (\n `name` text\n) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4;\n'
+                 "INSERT INTO `tabError Log` VALUES ('SYNTHETIC-ERROR');\n"
+                 'CREATE TABLE `__global_search` (\n `name` text\n) ENGINE=MyISAM;\n'
+                 'DROP SEQUENCE IF EXISTS `fixture_id_seq`;\n'
+                 'CREATE SEQUENCE `fixture_id_seq` start with 1 minvalue 1 maxvalue 9223372036854775806 increment by 1 nocache nocycle ENGINE=InnoDB;\n'
+                 'DO SETVAL(`fixture_id_seq`, 1, 0);\n')
+        result = self.project_text(fixture_sql().replace('-- Dump completed', extra + '-- Dump completed'))
+        self.assertEqual(set(result['table_inventory']), set(TABLES))
+        tables = result['non_snapshot_objects']['tables']
+        self.assertEqual(set(tables), {'tabError Log', '__global_search'})
+        self.assertEqual((tables['tabError Log']['engine'], tables['tabError Log']['rows']), ('MyISAM', 1))
+        self.assertTrue(all(v['in_transaction_snapshot'] is False for v in tables.values()))
+        sequence = result['non_snapshot_objects']['sequences']['fixture_id_seq']
+        self.assertEqual(sequence['engine'], 'InnoDB')
+        self.assertIs(sequence['value_in_transaction_snapshot'], False)
+        self.assertFalse(result['proof_boundary']['non_snapshot_tables_consistent'])
+        self.assertFalse(result['proof_boundary']['sequence_values_consistent'])
+        self.assertNotIn('SYNTHETIC-ERROR', json.dumps(result))
+
+    def test_non_allowlisted_engine_and_malformed_sequences_fail_closed(self):
+        create = 'CREATE SEQUENCE `s` start with 1 minvalue 1 maxvalue 9 increment by 1 nocache nocycle ENGINE=InnoDB;\n'
+        cases = ['CREATE TABLE `tabError Log` (\n `name` text\n) ENGINE=Aria;\n',
+                 'CREATE TABLE `tabError Logs` (\n `name` text\n) ENGINE=MyISAM;\n',
+                 create.replace('ENGINE=InnoDB', 'ENGINE=MyISAM') + 'DO SETVAL(`s`, 1, 0);\n',
+                 create,
+                 'DO SETVAL(`s`, 1, 0);\n',
+                 create + 'DO SETVAL(`s`, 1, 0);\nDO SETVAL(`s`, 2, 0);\n',
+                 create + 'DO SETVAL(`s`, 1, 2);\n',
+                 create + 'DO SETVAL(`s`, (SELECT 1), 0);\n',
+                 create + create + 'DO SETVAL(`s`, 1, 0);\n',
+                 create.replace('`s`', '`tabItem`') + 'DO SETVAL(`tabItem`, 1, 0);\n',
+                 create.replace('nocycle', 'nocycle COMMENT \'x\'') + 'DO SETVAL(`s`, 1, 0);\n',
+                 create + 'DO SETVAL(`s`, 1, 0);\nCREATE TABLE `s` (\n `name` text\n) ENGINE=InnoDB;\n',
+                 'DROP SEQUENCE `s`;\n']
+        for i, extra in enumerate(cases):
+            with self.subTest(case=i), self.assertRaises(ValueError):
+                self.project_text(fixture_sql().replace('-- Dump completed', extra + '-- Dump completed'))
+        for table in sorted(TABLES):
+            sql = re.sub(r'(CREATE TABLE `' + re.escape(table) + r'` \([^;]*\) )ENGINE=InnoDB', r'\1ENGINE=MyISAM', fixture_sql(), count=1)
+            self.assertNotEqual(sql, fixture_sql())
+            with self.subTest(table=table), self.assertRaises(ValueError):
+                self.project_text(sql)
 
     def test_frozen_launcher_guard_and_r2_bytes_preserved(self):
         root = Path(__file__).parent

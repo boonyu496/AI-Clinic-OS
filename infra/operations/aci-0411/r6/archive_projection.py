@@ -9,7 +9,7 @@ import stat
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'r2'))
 from snapshot_evidence import statements, tuples
-from job_contract import TABLES, LIMIT, canonical, strict_json, PROOF_BOUNDARY
+from job_contract import TABLES, NON_SNAPSHOT_TABLES, LIMIT, canonical, strict_json, PROOF_BOUNDARY
 
 def validate_engine(statement, columns_start):
     """Read actual options after the balanced column list, never COMMENT text."""
@@ -40,9 +40,22 @@ def validate_engine(statement, columns_start):
         raise ValueError('UNSUPPORTED_CREATE_LAYOUT')
     options = ''.join(masked[end:])
     engines = re.findall(r'\bENGINE\s*=\s*([A-Za-z0-9_]+)', options, re.I)
-    if (len(engines) != 1 or engines[0].lower() != 'innodb'
-            or not re.match(r'\s*ENGINE\s*=\s*InnoDB\b', options, re.I)):
+    first = re.match(r'\s*ENGINE\s*=\s*([A-Za-z0-9_]+)\b', options, re.I)
+    if len(engines) != 1 or not first:
         raise ValueError('DUPLICATE_OR_NON_INNODB_SCHEMA')
+    return first[1]
+
+def table_engine(table, engine):
+    """InnoDB is in the snapshot; only the fixed allowlist may be MyISAM, outside it."""
+    if engine.lower() == 'innodb':
+        return 'InnoDB'
+    if table not in TABLES and NON_SNAPSHOT_TABLES.get(table) == engine:
+        return engine
+    raise ValueError('DUPLICATE_OR_NON_INNODB_SCHEMA')
+
+SEQUENCE_CREATE = re.compile(r'CREATE SEQUENCE `([^`]+)` start with -?\d+ minvalue -?\d+ maxvalue -?\d+ '
+                             r'increment by -?\d+ (?:nocache|cache \d+) (?:nocycle|cycle) ENGINE=([A-Za-z0-9_]+)', re.I)
+SEQUENCE_SETVAL = re.compile(r'DO SETVAL\(`([^`]+)`, (-?\d+), ([01])\)', re.I)
 
 def project_archive(path, expected_hash, scope, original_items):
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -64,7 +77,7 @@ def project_archive(path, expected_hash, scope, original_items):
             raise ValueError('NATIVE_DUMP_COMPLETION_MARKER_MISSING')
         archive.seek(0)
         selected = {'user': [], 'roles': [], 'user_permissions': [], 'installed_apps': [], 'items': []}
-        schemas, counts, commitments, engines = {}, {}, {}, {}
+        schemas, counts, commitments, engines, sequences = {}, {}, {}, {}, {}
         bases = {x['item_code']: x['stock_uom'] for x in original_items}
         if len(bases) != 3 or len(original_items) != 3:
             raise ValueError('THREE_ORIGINAL_ITEM_BASES_REQUIRED')
@@ -76,13 +89,13 @@ def project_archive(path, expected_hash, scope, original_items):
                 create = re.match(r'CREATE TABLE `([^`]+)`\s*\(', statement, re.I)
                 if create:
                     table = create[1]
-                    if table in schemas:
+                    if table in schemas or table in sequences:
                         raise ValueError('DUPLICATE_OR_NON_INNODB_SCHEMA')
-                    validate_engine(statement, create.end())
+                    engine = table_engine(table, validate_engine(statement, create.end()))
                     columns = re.findall(r'^\s*`([^`]+)`\s+', statement, re.M)
                     if not columns or len(columns) != len(set(columns)) or re.search(r'\bGENERATED\s+ALWAYS\b', statement, re.I):
                         raise ValueError('UNSUPPORTED_SCHEMA_OR_GENERATED_COLUMN')
-                    schemas[table], engines[table] = columns, 'InnoDB'
+                    schemas[table], engines[table] = columns, engine
                     counts[table], commitments[table] = 0, hashlib.sha256()
                     continue
                 insert = re.match(r'INSERT INTO `([^`]+)`\s*(?:\(([^)]*)\))?\s+VALUES\s*(.*)\Z', statement, re.I | re.S)
@@ -114,6 +127,22 @@ def project_archive(path, expected_hash, scope, original_items):
                                 raise ValueError('ITEM_SCOPE_OR_BASIS_MISMATCH')
                             selected['items'].append({'item_code': row['item_code'], 'modified': row['modified']})
                     continue
+                sequence = SEQUENCE_CREATE.fullmatch(statement)
+                if sequence:
+                    name = sequence[1]
+                    if (name in sequences or name in schemas or name in TABLES or name in NON_SNAPSHOT_TABLES
+                            or sequence[2].lower() != 'innodb'):
+                        raise ValueError('UNSUPPORTED_SEQUENCE')
+                    sequences[name] = {'engine': 'InnoDB', 'definition': statement, 'setval': None}
+                    continue
+                setval = SEQUENCE_SETVAL.fullmatch(statement)
+                if setval:
+                    if setval[1] not in sequences or sequences[setval[1]]['setval'] is not None:
+                        raise ValueError('UNSUPPORTED_SEQUENCE')
+                    sequences[setval[1]]['setval'] = [setval[2], setval[3]]
+                    continue
+                if re.fullmatch(r'DROP SEQUENCE IF EXISTS `[^`]+`', statement, re.I):
+                    continue
                 if re.match(r'(?:LOCK TABLES|UNLOCK TABLES|FLUSH )', statement, re.I):
                     raise ValueError('LOCK_OR_FLUSH_STATEMENT_NOT_ALLOWED_IN_TRANSACTION_DUMP')
                 if not (re.match(r'(?:SET |USE |DROP TABLE IF EXISTS )', statement, re.I)
@@ -124,6 +153,8 @@ def project_archive(path, expected_hash, scope, original_items):
         if (not TABLES <= set(schemas) or len(selected['user']) != 1 or len(selected['installed_apps']) != 1
                 or len(selected['items']) != 3 or {x['item_code'] for x in selected['items']} != set(bases)):
             raise ValueError('CONTRACT_TABLE_OR_SUBJECT_COVERAGE_MISSING')
+        if any(v['setval'] is None for v in sequences.values()):
+            raise ValueError('UNSUPPORTED_SEQUENCE')
         after = os.fstat(archive.fileno())
         archive.seek(0)
         if ((before.st_ino, before.st_dev, before.st_size, before.st_mtime_ns) != (after.st_ino, after.st_dev, after.st_size, after.st_mtime_ns)
@@ -134,7 +165,15 @@ def project_archive(path, expected_hash, scope, original_items):
                 'consistency_method': 'NATIVE_INNODB_SINGLE_TRANSACTION', 'single_transaction': True,
                 'proof_boundary': dict(PROOF_BOUNDARY),
                 'selected_configuration': selected,
-                'table_inventory': {k: {'engine': engines[k], 'rows': counts[k], 'sha256': commitments[k].hexdigest()} for k in sorted(schemas)},
+                'table_inventory': {k: {'engine': engines[k], 'rows': counts[k], 'sha256': commitments[k].hexdigest()}
+                                    for k in sorted(schemas) if engines[k] == 'InnoDB'},
+                'non_snapshot_objects': {
+                    'tables': {k: {'engine': engines[k], 'rows': counts[k], 'sha256': commitments[k].hexdigest(),
+                                   'in_transaction_snapshot': False}
+                               for k in sorted(schemas) if engines[k] != 'InnoDB'},
+                    'sequences': {k: {'engine': v['engine'], 'value_in_transaction_snapshot': False,
+                                      'sha256': hashlib.sha256(canonical([v['definition'], v['setval']])).hexdigest()}
+                                  for k, v in sorted(sequences.items())}},
                 'required_tables': sorted(TABLES), 'required_tables_complete': True,
                 'entire_database_catalog_visibility_proven': False,
                 'history_rows_exported': 0, 'historical_cache_freshness_proven': False,
