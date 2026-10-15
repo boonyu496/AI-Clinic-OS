@@ -9,7 +9,7 @@
 ## 决定
 
 - **固定放行三张非事务表**：仅当表名精确属于 `NON_SNAPSHOT_TABLES` 且引擎精确为 MyISAM 时接受；它们不进入 `table_inventory`，而是在 `non_snapshot_objects.tables` 中记录引擎、行数、行承诺并标 `in_transaction_snapshot=false`。合同表与任何其他表非 InnoDB 仍失败关闭；名单与合同表在常量层断言不相交。
-- **序列只接受三种固定语句**：`DROP SEQUENCE IF EXISTS`、字段固定的 `CREATE SEQUENCE … ENGINE=InnoDB`、`DO SETVAL(\`x\`, 整数, 0|1)`。SETVAL 须针对此前已建序列且恰好一次；序列不得与表或合同/名单表重名；任何其他形状失败。序列在 `non_snapshot_objects.sequences` 中记录并标 `value_in_transaction_snapshot=false`。
+- **序列只接受三种固定语句**：`DROP SEQUENCE IF EXISTS`、字段固定的 `CREATE SEQUENCE … ENGINE=InnoDB`、``DO SETVAL(`x`, 整数, 0|1)``。SETVAL 须针对此前已建序列且恰好一次；序列不得与表或合同/名单表重名；任何其他形状失败。序列在 `non_snapshot_objects.sequences` 中记录并标 `value_in_transaction_snapshot=false`。
 - `proof_boundary` 前提改为 `SNAPSHOT_OBJECTS_INNODB_AND_NO_CONCURRENT_DDL`，并新增 `non_snapshot_tables_consistent=false`、`sequence_values_consistent=false`；`ARCHIVE_VALIDATED` 签名事件新增 `non_snapshot_objects_sha256`，消费者重投影后必须一致。
 - 不改导出参数、数据库、身份权限、启动器、process guard 或 R2 冻结源。
 
