@@ -650,3 +650,6 @@ AP040901接受409全38，历史BLOCKED保持。410源码查找1212索引/8直接
 ## ACI0410签收 / ACI0411可执行取证器待部署前安全复核，运行目标未完成
 
 AP041001接受410全39。411在infra/operations/aci-0411实现8py取证器/短时固定scope签名/只peek驻留缓存/私有回执与native身份/worker覆盖对账；11unit和真实Linux Gunicorn23合成2worker8GET通过，不是ERP。先独立安全复核/ADR050和owner exact部署决定，再在同一411审实际启动差异/hook组合后装入服务、采真实ERP/400逐项对账/最终独立运行态复核；不要把软件PASS终验411或另开只做方案的工单。当前五项仍NOT_SATISFIED、历史BLOCKED；无ERP安装/reload/DBRedis/清cache/赋权/库存临床发布写。
+
+
+- ACI0411同一工单继续到最终运行态独立复核：[真实ERP取证](ACI-0411-W12-REAL-ERP-EVIDENCE.md)已执行2/2worker24回执、70配置/18诊断/20源。剩余角色/UserPermission cachefreshness和历史版本一致性按400原要求处理，不新开仅方案工单、不自动放行历史。

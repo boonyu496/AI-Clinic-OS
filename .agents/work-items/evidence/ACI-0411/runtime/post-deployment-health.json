@@ -1,0 +1,70 @@
+{
+  "at_epoch": 1792047037.3572054,
+  "manifest_expires_at_epoch": 1792047030,
+  "manifest_expired_by_time": true,
+  "renewal_performed": false,
+  "healthy_ping200_pong": true,
+  "all_project_containers_running": false,
+  "all_expected_services_running_configurator_completed": true,
+  "all_container_ID_image_start_restart_unchanged_since_deployment": true,
+  "observer_mount_readonly": true,
+  "installed_files": [
+    {
+      "name": "README.md",
+      "raw_sha256": "dfeadc8434257f13eb818dddeb96dac02a9772ffde47b962d4e4d1ebc65ee519"
+    },
+    {
+      "name": "gunicorn.conf.py",
+      "raw_sha256": "787cbf82c0177391e3397193f9bfdbac4a59cbc8df2b896a3698da8acfbcf840"
+    },
+    {
+      "name": "gunicorn_observer.py",
+      "raw_sha256": "bcae6a480816f5bd289d7241a866cebc3067b58c08366f438586d5d4943b223f"
+    },
+    {
+      "name": "linux_fixture.py",
+      "raw_sha256": "4e9b1b0e2ef4fe654b05b3ad34849eba99145bde0d43b76f1d2eb79df98384c4"
+    },
+    {
+      "name": "native_collect.py",
+      "raw_sha256": "1fb6b073ce6ef38e59c6da61d6fd6c4fc593218a0e03c2ca31bc5a7d600dd9b8"
+    },
+    {
+      "name": "prepare_run.py",
+      "raw_sha256": "908a63b16ad7852fbecb2871fa027b44709d7e446b09db3300c85f7e805d8b1b"
+    },
+    {
+      "name": "test_worker_snapshot.py",
+      "raw_sha256": "e74692c3b1726c7228c11cd64c9508fc0da86778f8b21f30aa43295305525eb6"
+    },
+    {
+      "name": "verify_receipts.py",
+      "raw_sha256": "7ab27eb89136ba230ce8fe50ddcfef09c3705f84d968883346daf3ca0414d612"
+    },
+    {
+      "name": "worker_snapshot.py",
+      "raw_sha256": "5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46"
+    }
+  ],
+  "run_mode": "0o700",
+  "run_uid": 1000,
+  "manifest_mode": "0o600",
+  "manifest_uid": 1000,
+  "receipts_mode": "0o700",
+  "receipts_uid": 1000,
+  "all_raw_receipt_files_mode0600": true,
+  "independent_review_key_retention": "HOST_PRIVATE_TIMEBOUNDED_MANIFEST_NO_EXPORT",
+  "host_offline_replay": {
+    "status": "CORRELATED_RESIDENT_SAMPLES_VERIFIED",
+    "workers": 2,
+    "samples": 24,
+    "projection_sha256": "fb2f3857bb5223cbf5c8d1b7ae0d15a6c879dbf456ed4e657923c0e5c2735050",
+    "atomic_snapshot_proven": false,
+    "cache_freshness_against_DB_proven": false,
+    "past409_state_proven": false,
+    "request_local_doc_events_observed": false,
+    "all5_400_requirements_proven": false,
+    "history_read_authorized": false
+  },
+  "integrity_sha256": "7f1982c7294e9497a96909417b953749dddbd9bbf15ab359d1d12a796cf19f87"
+}

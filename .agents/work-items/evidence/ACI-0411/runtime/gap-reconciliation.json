@@ -1,0 +1,61 @@
+{
+  "work_item_id": "ACI-0411",
+  "original_contract_raw_sha256": "3dd3c58d17c3dbd50d4ac713ef6285bae6a6221b2da24c9667c0515d0d06d52b",
+  "requirements": [
+    {
+      "requirement": 1,
+      "original_requirement": "Effective role set including automatic/profile roles and cache state for same Inventory identity; actor provenance private",
+      "formal_gate_status": "NOT_SATISFIED",
+      "actual_verified_components": "3原Item同一Inventory原生诊断有效6角色；显式3/自动角色与profile配置原件，配置前后相等。",
+      "remaining_gap": "角色缓存自身及其DB新鲜度未观察，不能把native get_roles结果当DB一致性证明。",
+      "next_evidence_or_remediation": "REQUIRES_NEW_REVIEWED_SCOPE_FOR_ROLE_CACHE_OR_MAINTAINER_NATIVE_FRESHNESS_ATTESTATION"
+    },
+    {
+      "requirement": 2,
+      "original_requirement": "Effective DocPerm including owner restrictions, User Permission/cache and sharing/query hooks applicability for target doctype and item/company/warehouse scope",
+      "formal_gate_status": "NOT_SATISFIED",
+      "actual_verified_components": "10doctype原生有效meta与live配置匹配；scope内User Permission/DocShare两次count/list均0；3Item native read true；resident权限/query hooks投影为空。",
+      "remaining_gap": "User Permission缓存新鲜度/后续完整历史查询可见性未证，条目权限不等于列表全可见。",
+      "next_evidence_or_remediation": "REQUIRES_NATIVE_USER_PERMISSION_CACHE_FRESHNESS_AND_TARGET_HISTORY_QUERY_COMPLETENESS_EVIDENCE"
+    },
+    {
+      "requirement": 3,
+      "original_requirement": "Active Permission Query scripts metadata/content hashes and applicability; no false empty from403 or row filtering",
+      "formal_gate_status": "NOT_SATISFIED",
+      "actual_verified_components": "管理员两窗受控原生count/list均0活动Permission Query与所有活动Server Script；2worker resident script map各section为空，无403或部分分页误判。",
+      "remaining_gap": "仅声明本scope/记录窗口的配置与resident观察；没有全局原子时点及DB新鲜度证明；无脚本故无可哈希脚本文本，不造空脚本hash。",
+      "next_evidence_or_remediation": "SCOPED_ZERO_SCRIPT_OBSERVATIONS_VERIFIED_RETAIN_GLOBAL_CONSISTENCY_LIMIT"
+    },
+    {
+      "requirement": 4,
+      "original_requirement": "Merged enabled-app hooks/overrides and permission script cache state at recorded time; source/runtime inclusion",
+      "formal_gate_status": "NOT_SATISFIED",
+      "actual_verified_components": "已部署原source并真实观察2/2 worker、24回执；app_hooks和server_script_map均healthy/unexpired、投影完全相同；20静态源文件绑定，28doc_event函数引用。",
+      "remaining_gap": "仅固定scope resident投影；request-local展开doc_events、enabled-app列表自身缓存及与DB一致性未观察，不追认旧409状态。",
+      "next_evidence_or_remediation": "RESIDENT_MERGED_HOOK_AND_SCRIPT_CACHE_CAPTURE_GAP_RESOLVED_OTHER_APPLICABILITY_LIMITS_RETAINED"
+    },
+    {
+      "requirement": 5,
+      "original_requirement": "A reproducible no-business-change snapshot or version consistency method for following full-history/order export; do not freeze operating business without separate authorization",
+      "formal_gate_status": "NOT_SATISFIED",
+      "actual_verified_components": "worker PID-starttick前后一致、24签名回执/原生身份nonce/时间完全关联；配置两窗相等，投影跨worker和两批相等，脚本/count分页完整。",
+      "remaining_gap": "该方法可重复地核取证窗口一致，不证明全业务数据不变或原子/版本化完整历史导出；没有权限绕过或经营冻结授权。",
+      "next_evidence_or_remediation": "REQUIRES_ERP_SUPPORTED_VERSION_OR_SNAPSHOT_CONSISTENT_HISTORY_EXPORT_CONTRACT"
+    }
+  ],
+  "actual_deployment_and_resident_capture_completed": true,
+  "same_workitem_runtime_collection_and_reconciliation_packet": "READY_FOR_FINAL_INDEPENDENT_RUNTIME_REVIEW",
+  "whole_work_item_accepted": false,
+  "all5_satisfied": false,
+  "history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "old408_classifier_and_original_readiness_BYTE_UNCHANGED": true,
+  "original_VR041101_unverified_FAIL_retained_in_authorization_record": true,
+  "no_auto_history_grant": true,
+  "no_new_workitem_created": true,
+  "go_live": "WITHHELD",
+  "evidence_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/actual-runtime-evidence.json",
+    "integrity_sha256": "18e4661f232c712a95d015c6c6e7a750184b5f0ea6c0408f7dbedf93446172f0"
+  },
+  "integrity_sha256": "7bb12a90697386c2b66e9b127b7ae93464568c2cd8449fb7b8af3e0a25f6a257"
+}

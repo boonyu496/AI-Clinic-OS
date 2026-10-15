@@ -1,0 +1,222 @@
+{
+  "work_item_id": "ACI-0411",
+  "evidence_grade": "ACTUAL_DEPLOYED_ERP_NATIVE_IDENTITY_AND_RESIDENT_CACHE_NOT_FIXTURE",
+  "generation": "aci0411-ec968-89026355d33ffaad",
+  "manifest_without_key_sha256": "b1499eb0d6a0985b14e4e6ab1c3e12b88421da87070cdc5bd00a28b6d7e89e4b",
+  "manifest_created_at_epoch": 1792046130,
+  "manifest_expires_at_epoch": 1792047030,
+  "manifest_ttl_seconds": 900,
+  "actual_external_proc_workers": 2,
+  "actual_registered_workers": 2,
+  "actual_samples": 24,
+  "actual_signed_identity_GETs": 24,
+  "all200_expected_original_inventory_actor": true,
+  "worker_inventory_before_after_equal": true,
+  "receipt_signature_native_nonce_time_scope_source_fullworker_coverage_replay": {
+    "status": "CORRELATED_RESIDENT_SAMPLES_VERIFIED",
+    "workers": 2,
+    "samples": 24,
+    "projection_sha256": "fb2f3857bb5223cbf5c8d1b7ae0d15a6c879dbf456ed4e657923c0e5c2735050",
+    "atomic_snapshot_proven": false,
+    "cache_freshness_against_DB_proven": false,
+    "past409_state_proven": false,
+    "request_local_doc_events_observed": false,
+    "all5_400_requirements_proven": false,
+    "history_read_authorized": false,
+    "actual_requests": 24,
+    "all200_expected_actor": true,
+    "actual_registrations": 2,
+    "actual_samples": 24,
+    "worker_inventory_stable": true
+  },
+  "projection_entry_counts": {
+    "app_hooks": {
+      "doc_events": 2,
+      "has_permission": 0,
+      "override_whitelisted_methods": 0,
+      "permission_query_conditions": 0
+    },
+    "server_script_map": {
+      "_api": 0,
+      "doc_events": 0,
+      "permission_query": 0
+    }
+  },
+  "every_sample_both_maps_healthy_resident_unexpired": true,
+  "native_metadata_reads": {
+    "before": 35,
+    "after": 35,
+    "each_login_POST": 1,
+    "all_HTTP200": true,
+    "selected_payloads_equal_excluding_time_and_correlation": true,
+    "effective_meta_vs_live_permissions_matching_doctypes": 10,
+    "explicit_roles": 3,
+    "active_permission_scripts": 0,
+    "active_server_scripts": 0,
+    "scoped_user_permissions": 0,
+    "scoped_shares": 0
+  },
+  "native_permission_inspector": {
+    "requests": 18,
+    "login_POST": 1,
+    "GET": 17,
+    "all200": true,
+    "same_original_inventory_subject_diagnostics": 3,
+    "effective_roles_each": 6,
+    "all3_read_true": true,
+    "role_sets_equal": true,
+    "scope_snapshot_before_after_preserved_by_collector": true
+  },
+  "static_runtime_sources": [
+    {
+      "path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/config.py",
+      "actual_path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/config.py",
+      "raw_sha256": "d40e807c14036170de31054649c11b69533adba49a7e3075e1e5334761b7fbda",
+      "private_name": "__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__config.py.source"
+    },
+    {
+      "path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/workers/base.py",
+      "actual_path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/workers/base.py",
+      "raw_sha256": "78cf4c4cb3fd3dd58bd0f9b95796f2c81962fabf331763121068de7ebdf2f763",
+      "private_name": "__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__workers__base.py.source"
+    },
+    {
+      "path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/workers/gthread.py",
+      "actual_path": "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/gunicorn/workers/gthread.py",
+      "raw_sha256": "392003363b5a1261cb6952990a5b64ed3339905585921e4ff742b974b87983eb",
+      "private_name": "__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__workers__gthread.py.source"
+    },
+    {
+      "path": "apps/erpnext/erpnext/hooks.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/erpnext/erpnext/hooks.py",
+      "raw_sha256": "d2b710d9043882dffb0ddc18d018e09534f3dbc3f374f41e0d3c014181d49e13",
+      "private_name": "apps__erpnext__erpnext__hooks.py.source"
+    },
+    {
+      "path": "apps/erpnext/erpnext/setup/doctype/transaction_deletion_record/transaction_deletion_record.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/erpnext/erpnext/setup/doctype/transaction_deletion_record/transaction_deletion_record.py",
+      "raw_sha256": "d64bbdab8030dea5ca6c4a4d233820c629620e1e1ff17990544757ff01e52b9b",
+      "private_name": "apps__erpnext__erpnext__setup__doctype__transaction_deletion_record__transaction_deletion_record.py.source"
+    },
+    {
+      "path": "apps/erpnext/erpnext/support/doctype/service_level_agreement/service_level_agreement.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/erpnext/erpnext/support/doctype/service_level_agreement/service_level_agreement.py",
+      "raw_sha256": "64490465bee6168e46af3a60ba8d4c04ec3fa9e8c6a35dda62ade09ad7fc869a",
+      "private_name": "apps__erpnext__erpnext__support__doctype__service_level_agreement__service_level_agreement.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/__init__.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/__init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "private_name": "apps__frappe__frappe____init__.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/automation/doctype/assignment_rule/assignment_rule.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/automation/doctype/assignment_rule/assignment_rule.py",
+      "raw_sha256": "39483ea35c9eb35d5d129a18638f35808b580ff4eba5be6cb3811829f7e7e933",
+      "private_name": "apps__frappe__frappe__automation__doctype__assignment_rule__assignment_rule.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/automation/doctype/milestone_tracker/milestone_tracker.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/automation/doctype/milestone_tracker/milestone_tracker.py",
+      "raw_sha256": "9393b4bcd85f7dd9c9bcf06cdbb0a3c1e59b2862ba5ef548392d32b4362afa27",
+      "private_name": "apps__frappe__frappe__automation__doctype__milestone_tracker__milestone_tracker.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/file/utils.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/core/doctype/file/utils.py",
+      "raw_sha256": "bf265586243d4cad58f0e7462c6d27dc601f6ab749fcbfe6016cebefda83e564",
+      "private_name": "apps__frappe__frappe__core__doctype__file__utils.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/permission_log/permission_log.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/core/doctype/permission_log/permission_log.py",
+      "raw_sha256": "bc039754303f6d730ec7d28f1ad9f761b3d64160eeb282b0be28c68288bd3d00",
+      "private_name": "apps__frappe__frappe__core__doctype__permission_log__permission_log.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/user_type/user_type.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/core/doctype/user_type/user_type.py",
+      "raw_sha256": "ab276c1ec53c04fe2689f82c7c899988452be08a0f9ddba78a4497e49dc9a3e9",
+      "private_name": "apps__frappe__frappe__core__doctype__user_type__user_type.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/desk/notifications.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/desk/notifications.py",
+      "raw_sha256": "abcccf27f66f4e8f1efb4903c6b277b89ca5c93cc76d776c4ead0cf80e1b1333",
+      "private_name": "apps__frappe__frappe__desk__notifications.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/hooks.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/hooks.py",
+      "raw_sha256": "1e0b3523d6e554dde1d514f36bdcfac8fc11c44de3971fc34995bc55ce4e8c2e",
+      "private_name": "apps__frappe__frappe__hooks.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/search/sqlite_search.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/search/sqlite_search.py",
+      "raw_sha256": "20ef6afc30fa3e76f1a39e163c75abee03d2b5767f59ebc41dc200ac1eaceb9d",
+      "private_name": "apps__frappe__frappe__search__sqlite_search.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/utils/redis_wrapper.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py",
+      "raw_sha256": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c",
+      "private_name": "apps__frappe__frappe__utils__redis_wrapper.py.source"
+    },
+    {
+      "path": "apps/frappe/frappe/workflow/doctype/workflow_action/workflow_action.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/frappe/frappe/workflow/doctype/workflow_action/workflow_action.py",
+      "raw_sha256": "23ce2b8e0f51e96509f964d729c2193d081e42ed1fcd00138865d3c32ed8b33d",
+      "private_name": "apps__frappe__frappe__workflow__doctype__workflow_action__workflow_action.py.source"
+    },
+    {
+      "path": "apps/healthcare/healthcare/healthcare/doctype/patient_history_settings/patient_history_settings.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/healthcare/healthcare/healthcare/doctype/patient_history_settings/patient_history_settings.py",
+      "raw_sha256": "7186d5e9647a97a8f2290a5a8939463d357ed7fb71f21d2d3a1736e2fc406880",
+      "private_name": "apps__healthcare__healthcare__healthcare__doctype__patient_history_settings__patient_history_settings.py.source"
+    },
+    {
+      "path": "apps/healthcare/healthcare/healthcare/utils.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/healthcare/healthcare/healthcare/utils.py",
+      "raw_sha256": "0b12d1f2908625338ad4b6851aa48811c604cb2b5833332f8ae7ee859abb1645",
+      "private_name": "apps__healthcare__healthcare__healthcare__utils.py.source"
+    },
+    {
+      "path": "apps/healthcare/healthcare/hooks.py",
+      "actual_path": "/home/frappe/frappe-bench/apps/healthcare/healthcare/hooks.py",
+      "raw_sha256": "b622085f9a988d59c96997361362bcd05b1b69599962438d302af85af7135150",
+      "private_name": "apps__healthcare__healthcare__hooks.py.source"
+    }
+  ],
+  "transport": {
+    "existing_inventory_API_token_used_only_in_existing_integration_container": true,
+    "new_password_or_role_or_permission_change": false,
+    "signed_proofs_transferred_only_over_SSH_and_in_memory": true,
+    "frozen_sid_collector_not_modified": true,
+    "actual_HTTP_adapter_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/native-inventory-transport.mjs",
+      "integrity_sha256": "e0b6473e6faabec5259e99fd275240e149d2df53c8d57416a1151fd41678b3e3"
+    },
+    "first_fetch_batch": {
+      "identity_GETs": 12,
+      "all200_expected_actor": true,
+      "resident_samples": 0,
+      "accepted_cache_evidence": false,
+      "cause": "Host handling of fetch inferred from same observer/proxy/window success after explicit node:http Host;actual upstream headers were not dumped"
+    },
+    "successful_node_http_batches": 2,
+    "successful_identity_GETs_total": 24,
+    "total_original_inventory_identity_GETs_including_failed_evidence_batch": 36
+  },
+  "native_authentication_and_dispatch_cache_log_metadata_may_change": true,
+  "observer_does_not_warm_or_rebuild_cache": true,
+  "global_business_data_unchanged_proven": false,
+  "full_history_order_export_reads": 0,
+  "go_live": "WITHHELD",
+  "private_evidence_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/private-evidence-index.json",
+    "integrity_sha256": "cd33a635339b379f8ec1edf4665a30af53bb4fe03953f15deb721d12c8446cef"
+  },
+  "integrity_sha256": "6999a0e38a69f2fc53a82542eb7615f8e12c0a5d8f8fea9a8f01c7a4e0d4be6f"
+}

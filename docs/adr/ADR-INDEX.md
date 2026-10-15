@@ -66,3 +66,6 @@
 
 
 - [ADR050 worker只观察取证](ADR-050-WORKER-LOCAL-READONLY-EVIDENCE.md)：DRAFT/ACI0411软件实现待独立安全复核；真实ERP设施未部署、缺口未闭环。
+
+
+- ADR050后续owner决定：DEPLOY041101基于VR041101仅批准ec968完整observer实际部署/取证，已执行。原ADR050 DRAFT原件不改，见[实际部署证据](../governance/ACI-0411-W12-REAL-ERP-EVIDENCE.md)。此决定不批准整体历史/临床上线。

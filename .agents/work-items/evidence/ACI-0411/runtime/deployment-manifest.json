@@ -1,0 +1,45 @@
+{
+  "work_item_id": "ACI-0411",
+  "source_sha": "ec968f7d2e27c0d1ae4aed8fd57e8c20eaa6964c",
+  "source_tree_sha": "5c4a79be3024685967726afada3bbdf2d12e2547",
+  "predeployment_review_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0411-VR-041101.json",
+    "integrity_sha256": "0e5d98f50e8e31aeb958e24fb426dfee5f3c7858f46856f7f3c91b51c8fc0636"
+  },
+  "deployment_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0411-runtime-deployment-authorization.json",
+    "integrity_sha256": "7e3b42e65f7c25a3b0ac2133eb0c3fbcbb6e795e1ef642752836fb7383b1c69e"
+  },
+  "image_name": "clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+  "image_ID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+  "generation": "aci0411-ec968-89026355d33ffaad",
+  "base_compose_sha256": "3a83802d9ca755e0e4e26cd3d680e0c9af3f1697315b34c424910a4cb390c71f",
+  "overlay_sha256": "6d119e68e4030621b6ab5a9d6648aba5d62357660fbc6a04bba0dc2d69ed90bb",
+  "changes": [
+    "GUNICORN_CMD_ARGS",
+    "ACI0411_MANIFEST",
+    "immutable_code_bind_ro",
+    "private_run_bind_rw"
+  ],
+  "base_model_equals_merged_minus_diagnostic": true,
+  "backend_recreated": true,
+  "workers": 2,
+  "threads_per_worker": 2,
+  "timeout_seconds": 120,
+  "actual_code_readonly_mount": true,
+  "persistent_volume_sources_preserved": true,
+  "non_backend_services_unchanged": true,
+  "loopback_ping200_pong": true,
+  "frontend_native_reload": false,
+  "rollback_prepared": true,
+  "rollback_executed": false,
+  "rollback_private_plan": "secure://erp-host/ACI-0411/deployment/plan.json",
+  "observer_source8_byte_unchanged": true,
+  "business_schema_migration_changes": 0,
+  "private_evidence_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/private-evidence-index.json",
+    "integrity_sha256": "cd33a635339b379f8ec1edf4665a30af53bb4fe03953f15deb721d12c8446cef"
+  },
+  "go_live": "WITHHELD",
+  "integrity_sha256": "38a6b7cc704438eb2e9e7c09bd926fe3dbadca70e0f729ca56a565552ecc3a4c"
+}

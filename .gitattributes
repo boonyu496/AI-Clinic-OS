@@ -476,3 +476,8 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0411/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0410-VR-041001.* -text -whitespace
 .agents/work-items/evidence/ACI-0410-VR-041001/** -text -whitespace
+
+
+# ACI0411 deployment security review originals
+.agents/work-items/validation-reports/ACI-0411-VR-041101.* -text -whitespace
+.agents/work-items/evidence/ACI-0411-VR-041101/** -text -whitespace

@@ -40,13 +40,21 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     "infra/operations/aci-0411/*",
     "docs/adr/ADR-050-WORKER-LOCAL-READONLY-EVIDENCE.md",
-    "docs/adr/ADR-INDEX.md"
+    "docs/adr/ADR-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0411-runtime.json",
+    ".agents/work-items/agent-outputs/ACI-0411-runtime.json",
+    ".agents/work-items/approvals/ACI-0411-runtime-deployment-authorization.json",
+    ".agents/work-items/validation-reports/ACI-0411-VR-041101.*",
+    ".agents/work-items/evidence/ACI-0411-VR-041101/*",
+    ".agents/work-items/evidence/ACI-0411/runtime/*",
+    "docs/governance/ACI-0411-W12-REAL-ERP-EVIDENCE.md"
   ],
   "forbidden_actions": [
     "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
     "不直连DBRedis、不调用get_hooks/get_server_script_map/get_value生成器、清cache/角色重置或运行脚本/任意查询，不导出患者/全量cache/凭据",
     "不修改vendor/注入debugger或dump进程，不将fixture/新worker/重启后的状态追认为旧409当时证据",
-    "未独立安全复核和部署授权不装入ERP现有worker；无库存/临床/Release写，不自行最终验收"
+    "未独立安全复核和部署授权不装入ERP现有worker；无库存/临床/Release写，不自行最终验收",
+    "当前runtime续作只允许runtime TaskRequest新增路径；旧allowed_paths保留用于历史账本追溯，不授权重写原8py/旧397至411证据或旧APVR。"
   ],
   "acceptance_criteria": [
     "AP041001接受VR041001 exact39，原unverified/FAIL与408分类器旧证据保持",
@@ -59,16 +67,16 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
-    "uri": "repo://.agents/work-items/task-requests/ACI-0411.json",
-    "integrity_sha256": "bc7f29c2ca824e7a985d4bf73f28ffb8f2d2084c64eba5ad051e7b75dec6c870"
+    "uri": "repo://.agents/work-items/task-requests/ACI-0411-runtime.json",
+    "integrity_sha256": "18059190442226452d446bbbb57e93d4ba62b46490d8f844ec2208833ff57fb1"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/owner-authorization.md",
-    "integrity_sha256": "5577b18c47116cc60fec8e15f8fdbc538ea84b9ea89948a5bb4a2563506252e8"
+    "uri": "repo://.agents/work-items/approvals/ACI-0411-runtime-deployment-authorization.json",
+    "integrity_sha256": "7e3b42e65f7c25a3b0ac2133eb0c3fbcbb6e795e1ef642752836fb7383b1c69e"
   },
-  "integrity_sha256": "83759d99ef5dffcfbc53b2d5496e8640f707ed3671573c341db6237396f1e1d1",
+  "integrity_sha256": "1b57c64d87a30602597edf3b3e0e0e8c21c58e75a46d727cee2de3cd8ad1b518",
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411.json",
-    "integrity_sha256": "e6585915f50b4a9d4fd2e191e103205f37d866b69faf287348f4487c4656a685"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-runtime.json",
+    "integrity_sha256": "cfe6eb371931a25a0100611a9ccc919fb06b0cea18f24803f2b619153a98f470"
   }
 }

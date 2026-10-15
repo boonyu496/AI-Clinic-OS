@@ -1,0 +1,3 @@
+# codex@host | 2026-10-15T14:46:51.050616+08:00 | ACI0411真实ERP部署取证完成到待独立复核
+
+目标：按owner授权部署已审ec968候选并实际补证。完成：2worker/24签名驻留回执，70原生配置读取两窗相等、18诊断3Item同6角色/readtrue、20静态源。第一fetch12GET200零回执作为失败保留，显式Host原生HTTP后采得24。变更：411 runtime metadata/evidence/newdoc、部署授权/VR041101原件；既审8py和旧APVR/408分类器/业务UI不改。实际检查见runtime/verification.json和deployment-manifest；最终候选SHA见runtime/candidate.json。数据归属/权限/审计/临床确认规则不改，原生auth/dispatch可更新缓存会话日志，无业务库存/权限/临床写或历史导出；无迁移/API/依赖。当前400严格五项不满足，角色/UserPermission缓存DB新鲜度、requestlocal/installedappcache/全局历史一致性仍未证；不是整体终验/生产就绪。下一步cursor独立复核完整运行阶段和主机HMAC原件，保留原VR041101未知/范围外FAIL；不自动放行。建议karpathy-guidelines，证据复算按私有安全说明，GO_LIVE_WITHHELD。

@@ -22544,3 +22544,8 @@ AP041001接受VR041001/6ad541606678144369984b9a4f3c618a04c95c92全39，仅410源
 ACI0411整体NOT_COMPLETED，当前AWAITING_VALIDATION只为部署前安全复核。ADR050 DRAFT，按AGENTS高风险独立和410已接受export-plan先独立安全review及owner exact部署决定，实施者不得绕过。不要把软件PASS终验411。之后在同一411按README审启动差异/hook组合/固定runscope与站点prefix/既有原用户session/外部worker清单，采真实ERP并完成400逐项对账与最终独立运行复核；不另开只做方案的工单。当前400五项NOT_SATISFIED，角色DB新鲜度/requestlocal展开/globalatomic/完整历史预留批次数量价值备份审计回退写权/临床Release未证，408分类器旧回执保持。
 
 ERP经营/Medplum临床/Knowledge与权限审计医生确认不变，0业务UI/API/schema迁移依赖改变；新运维代码不是0infra改动。旧UI7/397-410证据/APVR原件保留，0ERPHTTP/login凭据/PGFHIR/临床E2E/业务build/remoteCI/push/merge/deploy/自身独立终验。fixture仅停止自建临时进程组/目录；私有诊断回执不当临床审计。建议karpathy-guidelines，GO_LIVE_WITHHELD。
+
+
+# codex@host | 2026-10-15T14:46:51.050616+08:00 | ACI0411真实ERP部署取证完成到待独立复核
+
+目标：按owner授权部署已审ec968候选并实际补证。完成：2worker/24签名驻留回执，70原生配置读取两窗相等、18诊断3Item同6角色/readtrue、20静态源。第一fetch12GET200零回执作为失败保留，显式Host原生HTTP后采得24。变更：411 runtime metadata/evidence/newdoc、部署授权/VR041101原件；既审8py和旧APVR/408分类器/业务UI不改。实际检查见runtime/verification.json和deployment-manifest；最终候选SHA见runtime/candidate.json。数据归属/权限/审计/临床确认规则不改，原生auth/dispatch可更新缓存会话日志，无业务库存/权限/临床写或历史导出；无迁移/API/依赖。当前400严格五项不满足，角色/UserPermission缓存DB新鲜度、requestlocal/installedappcache/全局历史一致性仍未证；不是整体终验/生产就绪。下一步cursor独立复核完整运行阶段和主机HMAC原件，保留原VR041101未知/范围外FAIL；不自动放行。建议karpathy-guidelines，证据复算按私有安全说明，GO_LIVE_WITHHELD。

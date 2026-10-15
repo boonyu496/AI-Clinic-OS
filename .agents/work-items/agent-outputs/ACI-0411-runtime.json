@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0411",
+  "correlation_id": "b12ff8d7-0d4a-4043-852f-83d2b9e565f3",
+  "causation_id": "544ea9e2-7fb8-4c97-9dcc-1430f954ec86",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/owner-deployment-authorization.md",
+        "integrity_sha256": "a0b09bc8ab3c46d9afa11b36112f9ea1ee9084235ab7c822c78fe4618bbd9f2d",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "35ca5d878295c781a616f3027ca8ebc43ae13a85cc6c3ce56d1ad6e198b4b86a"
+    }
+  },
+  "message_id": "a2de75c6-6a57-4db6-b50f-9d97a42fa430",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "verification-release"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/owner-deployment-authorization.md",
+      "integrity_sha256": "a0b09bc8ab3c46d9afa11b36112f9ea1ee9084235ab7c822c78fe4618bbd9f2d",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0411-1",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0411-2",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "已获部署授权并部署ec968完整已审observer；实际ERP2worker/24身份GET及24签名驻留map回执核验通过；70管理读取前后配置相同、18原生诊断3Item同6角色readtrue、20源绑定。第一12GET200零回执失败保留。实际取证/400对账包交最终独立运行复核；缓存DB新鲜度和全局历史一致性仍未证，411未最终接受/历史BLOCKED。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0411-W12-REAL-ERP-EVIDENCE.md",
+      "integrity_sha256": "88f5b5ffb2e2254c802b53ede591bd853cb4b9c15ee890748d1f455a89f3ba42",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/deployment-manifest.json",
+      "integrity_sha256": "9b052321937822a65c9682e682cc20f2293c213df648f598c936c0ce11ff26fd",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/actual-runtime-evidence.json",
+      "integrity_sha256": "18e4661f232c712a95d015c6c6e7a750184b5f0ea6c0408f7dbedf93446172f0",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/gap-reconciliation.json",
+      "integrity_sha256": "e630cb0926663647f9c3d342f0a3a692e3b567001298de66f435c8b09c395985",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/private-evidence-index.json",
+      "integrity_sha256": "cd33a635339b379f8ec1edf4665a30af53bb4fe03953f15deb721d12c8446cef",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/independent-review-request.md",
+      "integrity_sha256": "a2c5b674c176d63c324ef90b9be6fb808a72e033fc7824708fb1f8e55b798180",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ACI0411ActualERPResidentSamples@V1_SCOPED_OBSERVATION_ONLY"
+  ],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP041001接受VR041001 exact39，原unverified/FAIL与408分类器旧证据保持",
+      "实现可执行只观察设施，不调用框架resolver/DBRedis/清cache/任意method或脚本；固定服务端scope、短时认证、私有回执、cacheMISS或过期明确失败",
+      "验证实际worker绑定/并发一致性限制/覆盖对账/安全失败/审计失败、真实Linux Gunicorn隔离fixture区分ERP证据；提供可执行检查/安装差异/回退",
+      "真实ERP已加载缓存与400要求形成原件/hash/身份/时间/范围/coverage对账；若独立安全复核或部署授权未到，明确实际缺口未完成、不得拿fixture代替；完成后交独立复核"
+    ],
+    "blocked_by": [
+      "Final independent runtime review and owner final411acceptance pending",
+      "Strict400gates retain unknown role/UserPermission cache freshness and request-local/installedapp/globalhistory consistency;no automatic history authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/actual-runtime-evidence.json",
+      "integrity_sha256": "18e4661f232c712a95d015c6c6e7a750184b5f0ea6c0408f7dbedf93446172f0",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/independent-review-request.md",
+      "integrity_sha256": "a2c5b674c176d63c324ef90b9be6fb808a72e033fc7824708fb1f8e55b798180",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/runtime/owner-deployment-authorization.md",
+      "integrity_sha256": "a0b09bc8ab3c46d9afa11b36112f9ea1ee9084235ab7c822c78fe4618bbd9f2d",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "cd69b6d71733c185f568ceb9e5a09b93b97e5a9801beb833dc34931778c7ea7f"
+}

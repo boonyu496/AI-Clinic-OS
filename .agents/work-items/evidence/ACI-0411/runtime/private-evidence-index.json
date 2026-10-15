@@ -1,0 +1,356 @@
+{
+  "work_item_id": "ACI-0411",
+  "artifacts": [
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__config.py.source",
+      "raw_sha256": "d40e807c14036170de31054649c11b69533adba49a7e3075e1e5334761b7fbda"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__workers__base.py.source",
+      "raw_sha256": "78cf4c4cb3fd3dd58bd0f9b95796f2c81962fabf331763121068de7ebdf2f763"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/__home__frappe__frappe-bench__env__lib__python3.14__site-packages__gunicorn__workers__gthread.py.source",
+      "raw_sha256": "392003363b5a1261cb6952990a5b64ed3339905585921e4ff742b974b87983eb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/aci0411_runtime_capture.py",
+      "raw_sha256": "af3b230bf5013ccac00eebe55c9edee799756e500f23669bc2a4e9e2bbc25e66"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/aci0411_runtime_deploy.py",
+      "raw_sha256": "ed4ae071afb7f85c86e8435740e0b2f88b693957797bcc05350ddfb266e01eb8"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/aci0411_runtime_inspector.py",
+      "raw_sha256": "101316bafb1965c5fe5473d02a6428b14ccbec1f73fb4952ae31b276f8ae1c61"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/aci0411_runtime_metadata.py",
+      "raw_sha256": "637ddffd9302212456a7da7c6fe160371b820d39514821f4100e1466cac8a79b"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/aci0411_runtime_sources.py",
+      "raw_sha256": "3a4a169beccdfbd14127c5ddd5d8b72be72995fb081f7249a609f70f4270cd73"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/actual-capture-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/actual-capture-stdout.json",
+      "raw_sha256": "c75bd0074444a1eff0e04ed5d164dfab7a6b9806b31ca634eaea986e4288ebcb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/actual-deployment-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/actual-deployment-stdout.json",
+      "raw_sha256": "7ebf36ddb15c9846822d4a1c3ac54890d01871a90e9151ed52fea8c3cd414ebb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__erpnext__erpnext__hooks.py.source",
+      "raw_sha256": "d2b710d9043882dffb0ddc18d018e09534f3dbc3f374f41e0d3c014181d49e13"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__erpnext__erpnext__setup__doctype__transaction_deletion_record__transaction_deletion_record.py.source",
+      "raw_sha256": "d64bbdab8030dea5ca6c4a4d233820c629620e1e1ff17990544757ff01e52b9b"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__erpnext__erpnext__support__doctype__service_level_agreement__service_level_agreement.py.source",
+      "raw_sha256": "64490465bee6168e46af3a60ba8d4c04ec3fa9e8c6a35dda62ade09ad7fc869a"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe____init__.py.source",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__automation__doctype__assignment_rule__assignment_rule.py.source",
+      "raw_sha256": "39483ea35c9eb35d5d129a18638f35808b580ff4eba5be6cb3811829f7e7e933"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__automation__doctype__milestone_tracker__milestone_tracker.py.source",
+      "raw_sha256": "9393b4bcd85f7dd9c9bcf06cdbb0a3c1e59b2862ba5ef548392d32b4362afa27"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__core__doctype__file__utils.py.source",
+      "raw_sha256": "bf265586243d4cad58f0e7462c6d27dc601f6ab749fcbfe6016cebefda83e564"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__core__doctype__permission_log__permission_log.py.source",
+      "raw_sha256": "bc039754303f6d730ec7d28f1ad9f761b3d64160eeb282b0be28c68288bd3d00"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__core__doctype__user_type__user_type.py.source",
+      "raw_sha256": "ab276c1ec53c04fe2689f82c7c899988452be08a0f9ddba78a4497e49dc9a3e9"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__desk__notifications.py.source",
+      "raw_sha256": "abcccf27f66f4e8f1efb4903c6b277b89ca5c93cc76d776c4ead0cf80e1b1333"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__hooks.py.source",
+      "raw_sha256": "1e0b3523d6e554dde1d514f36bdcfac8fc11c44de3971fc34995bc55ce4e8c2e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__search__sqlite_search.py.source",
+      "raw_sha256": "20ef6afc30fa3e76f1a39e163c75abee03d2b5767f59ebc41dc200ac1eaceb9d"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__utils__redis_wrapper.py.source",
+      "raw_sha256": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__frappe__frappe__workflow__doctype__workflow_action__workflow_action.py.source",
+      "raw_sha256": "23ce2b8e0f51e96509f964d729c2193d081e42ed1fcd00138865d3c32ed8b33d"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__healthcare__healthcare__healthcare__doctype__patient_history_settings__patient_history_settings.py.source",
+      "raw_sha256": "7186d5e9647a97a8f2290a5a8939463d357ed7fb71f21d2d3a1736e2fc406880"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__healthcare__healthcare__healthcare__utils.py.source",
+      "raw_sha256": "0b12d1f2908625338ad4b6851aa48811c604cb2b5833332f8ae7ee859abb1645"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/apps__healthcare__healthcare__hooks.py.source",
+      "raw_sha256": "b622085f9a988d59c96997361362bcd05b1b69599962438d302af85af7135150"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/bundle-and-preflight-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/bundle-and-preflight-stdout.json",
+      "raw_sha256": "f34b226b6486695f637919eb8d98960b16ff68a533047cc9cc56a997bbcd5325"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/capture-diagnosis-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/capture-diagnosis-stdout.json",
+      "raw_sha256": "559aade4ffa22ccd860b6a6fca4a49f0d9636f99608191cb8175ea3017845734"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/current-runtime-source-bindings-private.json",
+      "raw_sha256": "d7422bf29ccb66f464fe43bc0854b47bdf810976445f4bf1796e1b08365ae120"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/current-runtime-sources-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/current-runtime-sources-stdout.json",
+      "raw_sha256": "ec5eb6a285b6d2ec198b282bd9ee76f4eda2343b3770a2916b57bb9b155d3fbc"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/existing-entrypoint-private.sh",
+      "raw_sha256": "28c301d43cd50b750a050c1706dadf17cce87807e66d2db4a9713d6e6d30af85"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/existing-start-private.sh",
+      "raw_sha256": "194a7225d6fb0a49dc0591d1ac450e3ff8060b93ee4a47be503ef40e61bbb48a"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/first-fetch-capture-private.json",
+      "raw_sha256": "0a8752b94aaed6248ec6aedd748cbd0d314bb9d40042a2b0021471743d1e82a7"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/metadata-after-wrapper-private.py",
+      "raw_sha256": "1754b54f9896961f0c6b04e193d305cff46846bfc26585c333b8b055c9cd7b0e"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/metadata-before-wrapper-private.py",
+      "raw_sha256": "ddb464af4139e95559032fff97e46f25ba942b846cd606f738d38410b78b8ccb"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-inspector-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-inspector-stdout.json",
+      "raw_sha256": "bb05d1a79b37d61d36652499adac3690d40c49b2ec64889468c61ca1161e86da"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-inspector-wrapper-private.py",
+      "raw_sha256": "46794ae8a8c97f37efbc0c9298dc383455a84675304ce73589c1099cf93fee3f"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-metadata-after-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-metadata-after-stdout.json",
+      "raw_sha256": "5546d4009620de62ba11e226c40179986dc687c8993cbc5694ec99dc9220d0c9"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-metadata-before-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-metadata-before-stdout.json",
+      "raw_sha256": "8905ff355b9eb3745c324b96c418c4d0d4bc0c5c0dec6524933577dc1b8c8f35"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-proxy-config-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-proxy-config-stdout.json",
+      "raw_sha256": "ba62a1cce2273dbe75f2126e98acdf9963efdb79383e70872c1f713324a7c804"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/native-transcript-private.json",
+      "raw_sha256": "b145f9ed64b14634b1bcf68b8553c926adb34502699a78a0168a4b704a13d38c"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/post-deployment-check-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/post-deployment-check-stdout.json",
+      "raw_sha256": "dd9c4cace680616c677272366801cdd93f8ebf497c0a602f1da364a2b740c808"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/preflight-config-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/preflight-config-stdout.json",
+      "raw_sha256": "f7074662b1d29a5f4d4ee77df6115efad8a0c39a29619acf4edf5a91a2f423c6"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/preflight-inspect-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/preflight-inspect-stdout.json",
+      "raw_sha256": "a65f693ddaea466c92c691c8490f28c6ac7841b440a7f996c732b30b5c48bfd2"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/preflight-start-stderr.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/preflight-start-stdout.json",
+      "raw_sha256": "bed14c21674e3b2c81076d6a39226ff4d6fd8bfff6ca0196ceb0cab747686577"
+    },
+    {
+      "secure_ref": "secure://local/ACI-0411/runtime/successful-batch1-private.json",
+      "raw_sha256": "52f65041a9fef7a798fe9e34c617e2c5af43eb9293819621b387475bed17d748"
+    }
+  ],
+  "secret_key_location": "ERP_HOST_PRIVATE_RUN_MANIFEST_ONLY_NOT_EXPORTED",
+  "raw_receipts": [
+    {
+      "file": "sample-12-221132969-0446ca376c8c87a3193ff8d666afa015.json",
+      "sha256": "14b5ffe0981e16de1f411718037d8ace014745657d3e2cd192458c5cc1c2e7b9"
+    },
+    {
+      "file": "sample-12-221132969-15ccb77f4a1d0a3a0ed3bcdeec2fe573.json",
+      "sha256": "5befad3d90f4d95b1b2b83dca96d0744242d2df6124e43dd8af1a2add4b9730f"
+    },
+    {
+      "file": "sample-12-221132969-4c6cddb6728a468d64eb30be34de5ad7.json",
+      "sha256": "a27a185f7ba83f697b42674ae70820a09029e1c90f3832615f3d87b444e9e2b0"
+    },
+    {
+      "file": "sample-12-221132969-694058c68f2a5a6d652683f5f903bb88.json",
+      "sha256": "ec306a7a70ff7ba801d9fc7a718c29a2a8563a16b413df2e4fcd8f20c9caf7db"
+    },
+    {
+      "file": "sample-12-221132969-b68fe3917bf08d24122a8d775b6aa4db.json",
+      "sha256": "4b229495e2bf50a5730668394efdcf7671fd4f590db99f24617112c8234b16e0"
+    },
+    {
+      "file": "sample-12-221132969-b862c754dca8d22c356405e8a6b08492.json",
+      "sha256": "ebc8ab74c2a804f8868a832cab6eb557c11c9436d28eb163d2d1d7865489e2c4"
+    },
+    {
+      "file": "sample-12-221132969-d0b9020e400d0aa88abb60ec55054020.json",
+      "sha256": "e9b310bcbaab952a0219815eb87d6753c400a47c8aaf719573d978233e0c0944"
+    },
+    {
+      "file": "sample-12-221132969-daa7ac37960083a6a604c4396f5855e4.json",
+      "sha256": "53ba74351c83be1517b9b151a3f4ee7be818e47549ee44be64633fe21ff6e561"
+    },
+    {
+      "file": "sample-12-221132969-e3a2eb2542f745b69030602f4282d72c.json",
+      "sha256": "ab37d21d1f707d9f6c4c69e396b7a9fb57796eb2dc3bcd703c661725efdb077e"
+    },
+    {
+      "file": "sample-13-221132978-09ec389a52c346d1f2d66c954069a9c6.json",
+      "sha256": "365b73cabc0e93bc58c9bd954da47e1f97962c82b9149b5fb8a59d6c10d07602"
+    },
+    {
+      "file": "sample-13-221132978-2acfc3c9f3b262912b66852eb742069c.json",
+      "sha256": "7609ff8ff495f29e8a948009793e1f40f9b26d14a3cbf2fb77b8ee0bb75720e2"
+    },
+    {
+      "file": "sample-13-221132978-3d1e6a7d73931c8ba7a0d036d1f60ad7.json",
+      "sha256": "8b9c82d915309d43238de6a0d3713fe0ff6fa65005c70c2097210b35bcc68689"
+    },
+    {
+      "file": "sample-13-221132978-3f412261854914c1ee39ea27f013c4c2.json",
+      "sha256": "b1a5a233a7484e1a1c097a8d8ece03892da459a2031132a768654f1ac0b4abb5"
+    },
+    {
+      "file": "sample-13-221132978-4da5330ae75ce4c6b8e948d95d967228.json",
+      "sha256": "e8162ec615eb9f82cd6c45b3fb1376b1b20cd09a72e75d5a524cf6d0e1ed7cab"
+    },
+    {
+      "file": "sample-13-221132978-52c9453e1ff1c9d579bbac93d77483ab.json",
+      "sha256": "5716a98493bd5fd06b4a0f3bc7f423143701aadc7cc949c6fe14adc5261b97f2"
+    },
+    {
+      "file": "sample-13-221132978-57a3e74a1b3378c3927f76d44b96f030.json",
+      "sha256": "383f7c55e3383637e839f33edba4a7648054180147756e56c9035f2deb267018"
+    },
+    {
+      "file": "sample-13-221132978-7519317cb793fb51feb45aec970ad8c8.json",
+      "sha256": "f11ad824db8a47c1ee80240713cbc54466903ae83730af10c8d2febcce1d0c55"
+    },
+    {
+      "file": "sample-13-221132978-80793491cc070bef9642af324a16c0d0.json",
+      "sha256": "27c51166dbfd9e0a67e50ec862c838324ecb07d7ec07708b26fd846042abfc53"
+    },
+    {
+      "file": "sample-13-221132978-84a065941dc26ca72b3303b0dce22787.json",
+      "sha256": "6abe7da1b5bcf266e8cb2e8787b56a24a94ae5743bc026ee8d40b7b2e9e00e03"
+    },
+    {
+      "file": "sample-13-221132978-8fe56b067ce8bb5ca859be8c20db4e73.json",
+      "sha256": "8e430216123c881fedc49b7e1d91b8333507a02e68c7eb445f343b2e48381284"
+    },
+    {
+      "file": "sample-13-221132978-a61411c235bd9bce0a7f4800e99c844f.json",
+      "sha256": "3eb253d425bbc5c1b4d9c7bb427faa2f26504d6f9564349f6af76afe471111a7"
+    },
+    {
+      "file": "sample-13-221132978-a9e6fe62695b6d140b184fceaa2c72ff.json",
+      "sha256": "8c1b430fd2568d3d4fbab9945dad3727e2aa66a841922843c1cc8b4cf2990dc6"
+    },
+    {
+      "file": "sample-13-221132978-b9683da64623fb516c3ae27d2d10667b.json",
+      "sha256": "e4759f49dfd967ebeba823e9e5e0590ce2a06ee6e54b74c2ac4c16a83cd9030c"
+    },
+    {
+      "file": "sample-13-221132978-fe570b276cbc75a1e88c97172a8600e0.json",
+      "sha256": "a731aafdcac7937439aab89dac5f96316bf5ca0c00a1ba2ac6626c1c2cf09afd"
+    },
+    {
+      "file": "worker-12-221132969.json",
+      "sha256": "db8fc74d21aec73f12eb98c10e64699e2b908ed9f6e1136338e3942b3e00051a"
+    },
+    {
+      "file": "worker-13-221132978.json",
+      "sha256": "21211b7910dfcbffe8cd392a42bcbdd5d79d3777d2b79733f023c7b638e587ed"
+    }
+  ],
+  "review_access_guide": "C:/Temp/ACI-0411-runtime-private-review.md",
+  "raw_native_scope_and_cache_maps": "CONTROLLED_PRIVATE_ONLY",
+  "credentials_or_signed_proof_values_persisted_locally": false,
+  "integrity_sha256": "09b524d30ac11cf3abd901bcefa43831db7518f7270ee4247ce7e8cde5dcb1ba"
+}

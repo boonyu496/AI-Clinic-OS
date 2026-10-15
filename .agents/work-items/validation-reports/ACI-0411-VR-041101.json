@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-041101",
+  "work_item_id": "ACI-0411",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "ec968f7d2e27c0d1ae4aed8fd57e8c20eaa6964c",
+  "commands": [
+    "detached checkout of final source ec968f7d parent and review_base ffe3a85f tree 5c4a79be; evidence commit ddcddb7f was not the review source",
+    "independent binding of cumulative 49 paths, AP-041001 39 paths, eight operational Python files, ADR-050, and five runtime adapter sources",
+    "C:\\msys64\\mingw64\\bin\\python3.14.exe -B infra/operations/aci-0411/test_worker_snapshot.py",
+    "WSL Python 3.12 with temporary Gunicorn 23.0.0: python3 -B infra/operations/aci-0411/linux_fixture.py",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base ffe3a85ffa68246420d0f6cded160dcff0dc9776",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the worker-evidence document, README, ADR-050, and request ledger",
+    "Ajv validation of six source JSON contracts"
+  ],
+  "results": [
+    {
+      "command": "Final source ec968f7d review_base ffe3a85f tree 5c4a79be: cumulative 49 bindings match and contain no business UI API schema or migration code; AP-041001 binds 6ad54160 and 39 paths while the original unverified sentences and activation FAIL stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041101/conclusion.md",
+        "integrity_sha256": "a6ef1a24137e1605dadcb2d50c8244a0120cd87d63a3c190e076cee8ba5295d5"
+      }
+    },
+    {
+      "command": "Server-side manifest scope, tuple and wildcard order, MISS expiry and unhealthy rejection, worker-local lock, and receipt correlation reject native-200-only, replay, identity, worker, source, generation, divergence, and disk-failure success",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041101/conclusion.md",
+        "integrity_sha256": "a6ef1a24137e1605dadcb2d50c8244a0120cd87d63a3c190e076cee8ba5295d5"
+      }
+    },
+    {
+      "command": "Eleven unit tests pass and an independent WSL Gunicorn 23.0.0 fixture records two workers and eight GETs with signed receipts, external process coverage, and permission-failure rejection; synthetic cache is not ERP",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041101/conclusion.md",
+        "integrity_sha256": "a6ef1a24137e1605dadcb2d50c8244a0120cd87d63a3c190e076cee8ba5295d5"
+      }
+    },
+    {
+      "command": "Five reconciliation requirements remain NOT_SATISFIED, role-database freshness and request-local expansion remain unproven, and diagnostic failure does not turn the native read into a successful receipt",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041101/conclusion.md",
+        "integrity_sha256": "a6ef1a24137e1605dadcb2d50c8244a0120cd87d63a3c190e076cee8ba5295d5"
+      }
+    },
+    {
+      "command": "ACI-0411 overall runtime goal remains NOT_COMPLETE; this predeployment security PASS does not authorize installation, history clearance, or final acceptance",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041101/conclusion.md",
+        "integrity_sha256": "a6ef1a24137e1605dadcb2d50c8244a0120cd87d63a3c190e076cee8ba5295d5"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041101/conclusion.md",
+        "integrity_sha256": "a6ef1a24137e1605dadcb2d50c8244a0120cd87d63a3c190e076cee8ba5295d5"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate ec968f7d2e27c0d1ae4aed8fd57e8c20eaa6964c parent ffe3a85ffa68246420d0f6cded160dcff0dc9776 review_base ffe3a85ffa68246420d0f6cded160dcff0dc9776 tree 5c4a79be3024685967726afada3bbdf2d12e2547",
+    "Evidence commit ddcddb7f16fe030483023304d95363673bacdaff is not the reviewed source",
+    "Limited prior acceptance AP-041001 of 6ad541606678144369984b9a4f3c618a04c95c92 and VR-041001",
+    "PREDEPLOYMENT_SECURITY_ONLY of the resident observer, receipt verifier, ADR-050 draft, and isolated Linux synthetic fixture; no ERP installation"
+  ],
+  "unverified_items": [
+    "Owner acceptance and the exact deployment decision for ACI-0411 were not granted and were not signed by this review",
+    "ACI-0411 overall runtime goal remains NOT_COMPLETE; this software security PASS is not final acceptance",
+    "The actual ERP facility is not installed, reloaded, or restarted, and no real resident cache receipt was collected",
+    "All five ACI-0400 completeness requirements remain NOT_SATISFIED",
+    "Role-database freshness and request-local doc_events expansion remain unproven",
+    "The worker lock is not a global atomic snapshot",
+    "Live startup arguments, same-name hook composition, immutable diagnostic mount, and rollback copy were not compared with the running configuration; the new config must not overwrite the existing one",
+    "Early fixture attempts 3 through 5 do not match the final eight source hashes and are not the reviewed runtime result",
+    "The retained three-process ERP identity window was not rechecked here and is not cache or business proof",
+    "No ERP HTTP, login, credential scan, framework import, database or Redis connection, PG, FHIR, clinical E2E, business build, merge, or deployment was run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411-VR-041101/conclusion.md",
+      "integrity_sha256": "a6ef1a24137e1605dadcb2d50c8244a0120cd87d63a3c190e076cee8ba5295d5"
+    }
+  ],
+  "integrity_sha256": "073dcf24abff6d3c17e3357f46070fa7d158d7502c8985f21b1f08adcde4c66c"
+}
