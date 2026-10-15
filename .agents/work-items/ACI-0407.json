@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0407",
   "title": "W12旧采购分包与SRE凭证关联结构范围核证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -122,12 +122,16 @@
     "integrity_sha256": "0a932881b90c3306830e8f788e90b5a382d83d2d2e6a73c199e004595f092827"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0407/owner-authorization.md",
-    "integrity_sha256": "31601a33696253c2cac29999c24bf8eed619e3bac01e668a62507e9e066d13ff"
+    "uri": "repo://.agents/work-items/approvals/ACI-0407-owner-final-acceptance.json",
+    "integrity_sha256": "19e6516ba15bce12d3e1ff17e166cef01ad991c188dc79415e8f187d45809d4d"
   },
-  "integrity_sha256": "d3c8fcf2b88b95d7f165d62491ab73d182d4b0e1689f9c33dccb91a6c3654e33",
+  "integrity_sha256": "fe8718e77f9edc92e7d1038f4487f2c1a8d057df38593e4d80a3c2daabf4244e",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0407.json",
     "integrity_sha256": "246090b5229b92b09bfc06f252798c86501b2cc9f524c74d7d47c14b973e9379"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0407-VR-040701.json",
+    "integrity_sha256": "89122851705688274b5c61c68310f13c3efc4fc805acd1c90760bce78f6e2e71"
   }
 }

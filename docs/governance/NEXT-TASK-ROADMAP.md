@@ -630,3 +630,8 @@ AP040501接受405全38；406final20GET200/八metadata/18source和core字段匹�
 ## ACI0406签收 / ACI0407旧分包与SRE引用结构待独立复核
 
 AP040601接受406全38；407actual20GET/八metadata/20source和core字段、指定枚举对应，406+407共15根覆盖所查SRE声明引用，26mock且保留每次子表最小数组。独立exactsource/raw/native后owner；结构不证业务使用/全ERP流程/全历史预留/父单scope/runtime角色cachehooks/atomic/批次审计备份回退写权，不重复空历史或执行更新dryrun。UI与三包装保持，GO_LIVE_WITHHELD。
+
+
+## ACI0407签收 / ACI0408离线证据门禁待独立复核
+
+AP040701接受407全38；408落实397/400原合同，当前401-407七观察+来源/scope9包离线绑定，397三原计划整个JSON重放相同。软件已自测待独立review/owner；400五项完整性均NOT_SATISFIED，实际历史读取BLOCKED。后续补有效角色/完整权限/脚本/合并cachehooks及可复现无业务变动一致性方法；现有授权原生路径不能导出时先明确支持入口/具体授权，不再用空列表/metadata替代。无新HTTP/SSH/库存临床UI发布写，GO_LIVE_WITHHELD。

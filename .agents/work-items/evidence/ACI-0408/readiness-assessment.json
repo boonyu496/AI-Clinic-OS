@@ -1,0 +1,90 @@
+{
+  "work_item_id": "ACI-0408",
+  "implementation_principal": "codex@host",
+  "classification": "FROZEN_OBSERVATIONS_VALID_BUT_COMPLETENESS_NOT_SATISFIED",
+  "history_readiness": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "requirements": [
+    {
+      "requirement_id": "EFFECTIVE_ROLES_AND_CACHE",
+      "contract_requirement_index": 0,
+      "requirement": "Effective role set including automatic/profile roles and cache state for same Inventory identity; actor provenance private",
+      "status": "NOT_SATISFIED",
+      "observed_inputs": [
+        "admin_config",
+        "runtime_sources"
+      ],
+      "next_evidence": "EXISTING_AUTHORIZED_OPERATOR_RUNTIME_EVIDENCE_AND_INDEPENDENT_REVIEW_REQUIRED"
+    },
+    {
+      "requirement_id": "EFFECTIVE_SCOPED_PERMISSIONS_AND_QUERY_FILTERS",
+      "contract_requirement_index": 1,
+      "requirement": "Effective DocPerm including owner restrictions, User Permission/cache and sharing/query hooks applicability for target doctype and item/company/warehouse scope",
+      "status": "NOT_SATISFIED",
+      "observed_inputs": [
+        "admin_config",
+        "item_permissions",
+        "general_predicates",
+        "positive_queries"
+      ],
+      "next_evidence": "EXISTING_AUTHORIZED_OPERATOR_RUNTIME_EVIDENCE_AND_INDEPENDENT_REVIEW_REQUIRED"
+    },
+    {
+      "requirement_id": "ACTIVE_PERMISSION_QUERY_SCRIPTS_AND_APPLICABILITY",
+      "contract_requirement_index": 2,
+      "requirement": "Active Permission Query scripts metadata/content hashes and applicability; no false empty from403 or row filtering",
+      "status": "NOT_SATISFIED",
+      "observed_inputs": [
+        "admin_config"
+      ],
+      "next_evidence": "EXISTING_AUTHORIZED_OPERATOR_RUNTIME_EVIDENCE_AND_INDEPENDENT_REVIEW_REQUIRED"
+    },
+    {
+      "requirement_id": "MERGED_HOOK_OVERRIDES_AND_PERMISSION_SCRIPT_CACHE",
+      "contract_requirement_index": 3,
+      "requirement": "Merged enabled-app hooks/overrides and permission script cache state at recorded time; source/runtime inclusion",
+      "status": "NOT_SATISFIED",
+      "observed_inputs": [
+        "runtime_sources",
+        "reference_source"
+      ],
+      "next_evidence": "EXISTING_AUTHORIZED_OPERATOR_RUNTIME_EVIDENCE_AND_INDEPENDENT_REVIEW_REQUIRED"
+    },
+    {
+      "requirement_id": "REPRODUCIBLE_NO_BUSINESS_CHANGE_SNAPSHOT_OR_VERSION_METHOD",
+      "contract_requirement_index": 4,
+      "requirement": "A reproducible no-business-change snapshot or version consistency method for following full-history/order export; do not freeze operating business without separate authorization",
+      "status": "NOT_SATISFIED",
+      "observed_inputs": [
+        "scope_receipt"
+      ],
+      "next_evidence": "EXISTING_AUTHORIZED_OPERATOR_RUNTIME_EVIDENCE_AND_INDEPENDENT_REVIEW_REQUIRED"
+    }
+  ],
+  "narrow_observation_ids": [
+    "ACI-0401",
+    "ACI-0402",
+    "ACI-0403",
+    "ACI-0404",
+    "ACI-0405",
+    "ACI-0406",
+    "ACI-0407"
+  ],
+  "reused_397_draft_plans": 3,
+  "history_requests_authorized": false,
+  "migration_authorized": false,
+  "business_writes": 0,
+  "new_HTTP_or_SSH_requests": 0,
+  "automatic_acceptance_of_future_evidence": false,
+  "go_live": "WITHHELD",
+  "binding_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0408/replay-bindings.json",
+    "integrity_sha256": "794dd4d1e85011b1e664e3fde92cb3b27002504eedcae53628f7a20877930446"
+  },
+  "assessment_raw_sha256": "da5a13547e608b399fa43a11b08749858a85a91365b7724ee1e800f9dc426340",
+  "plan_replay_raw_sha256": "05a34042edd47b6be0be57553b0f6ce967cb9fab70853d59aaef143763330dae",
+  "397_source_unchanged": true,
+  "397_plan_replay_equal_original": true,
+  "software_status": "IMPLEMENTED_AND_SELF_TESTED_NOT_INDEPENDENTLY_VALIDATED",
+  "own_independent_review": "NOT_PERFORMED",
+  "integrity_sha256": "658cf787aa7c4b933a266866f306791259d67ee023ec090a91a3fec533524cde"
+}

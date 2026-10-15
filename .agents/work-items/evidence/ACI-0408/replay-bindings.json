@@ -1,0 +1,83 @@
+{
+  "work_item_id": "ACI-0408",
+  "contract": {
+    "secure_ref": "secure://local/ACI-0400/权限核证补件请求-private.json",
+    "raw_sha256": "3dd3c58d17c3dbd50d4ac713ef6285bae6a6221b2da24c9667c0515d0d06d52b"
+  },
+  "397_source": {
+    "secure_ref": "secure://local/ACI-0393/final/package-evidence-private.json",
+    "raw_sha256": "3e51b032b3a9b7296534abfdc905238adad7789b071d98fce1a1a24d79b82699"
+  },
+  "397_snapshot": {
+    "secure_ref": "secure://local/ACI-0397/erp-basis-history-private.json",
+    "raw_sha256": "4c2cb417806134f85bdada369bcc8bc5f7647687992bf821606761def928a4f7"
+  },
+  "397_original_plan": {
+    "secure_ref": "secure://local/ACI-0397/inventory-basis-plans-private.json",
+    "raw_sha256": "d7962b3b96b195f270eea071e168a381991c86a732f63afaf6767d92778a0e96"
+  },
+  "packets": {
+    "admin_config": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0401/R1/native-admin-observation.json",
+      "integrity_sha256": "e532116aa27602d22c5d0df32aeb025c7729c7082fc486b0d77cd0ad6f0e1b10"
+    },
+    "runtime_sources": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0402/R1/runtime-observation.json",
+      "integrity_sha256": "e85dc095beca9fcfc436166b666318630cc5b3c08d166f08fa28f14a14b23175"
+    },
+    "item_permissions": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0403/native-read-observation.json",
+      "integrity_sha256": "354fef93cd7800aed882f7e9508d01b1883bfd550335f9e767efa494ec0794fc"
+    },
+    "general_predicates": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0404/native-general-observation.json",
+      "integrity_sha256": "e5638a619a9a9b9a86bfffb0261d31d93ae6cafd6ec867209129b91cd0e3e241"
+    },
+    "positive_queries": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0405/native-query-observation.json",
+      "integrity_sha256": "284558957d243f1cc88286f4b89485df08f6d5d14b277561436795b84ef8d590"
+    },
+    "reservation_schema": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0406/native-reservation-observation.json",
+      "integrity_sha256": "efe587f9813822ea53653b55a79f492841f6ee3f683a610f90c980c4d01f8b42"
+    },
+    "reference_schema": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0407/native-reference-observation.json",
+      "integrity_sha256": "471fbaf23a333ecbfcd609199e153dabbc6942cad0163297dc70717746c0da85"
+    },
+    "reference_source": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0407/source-binding.json",
+      "integrity_sha256": "595e120b2627aa30a6b94e93b72297662776c2e8942c74884f95afb848732e4b"
+    }
+  },
+  "407_scope_receipt": {
+    "secure_ref": "secure://local/ACI-0407/reservation-references-private.json",
+    "raw_sha256": "ea7a74df8f82b0cc9f2553e66d719f0758dff124947f59f06e91bb50331b5530"
+  },
+  "packet_digests": {
+    "admin_config": "e532116aa27602d22c5d0df32aeb025c7729c7082fc486b0d77cd0ad6f0e1b10",
+    "runtime_sources": "e85dc095beca9fcfc436166b666318630cc5b3c08d166f08fa28f14a14b23175",
+    "item_permissions": "354fef93cd7800aed882f7e9508d01b1883bfd550335f9e767efa494ec0794fc",
+    "general_predicates": "e5638a619a9a9b9a86bfffb0261d31d93ae6cafd6ec867209129b91cd0e3e241",
+    "positive_queries": "284558957d243f1cc88286f4b89485df08f6d5d14b277561436795b84ef8d590",
+    "reservation_schema": "efe587f9813822ea53653b55a79f492841f6ee3f683a610f90c980c4d01f8b42",
+    "reference_schema": "471fbaf23a333ecbfcd609199e153dabbc6942cad0163297dc70717746c0da85",
+    "reference_source": "595e120b2627aa30a6b94e93b72297662776c2e8942c74884f95afb848732e4b",
+    "scope_receipt": "ea7a74df8f82b0cc9f2553e66d719f0758dff124947f59f06e91bb50331b5530"
+  },
+  "gate_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0408/history-readiness.py",
+    "integrity_sha256": "6e6784fcf3d1df7f7c85b04a5e26f955be96228cf9631f60f990881f5e601e6a"
+  },
+  "reused_preflight_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0397/inventory-basis-preflight.py",
+    "integrity_sha256": "365f3a9cef262696387097acd137032df35f3025a1f356b44e22ccdd352a6cf8"
+  },
+  "contract_hash_bound_to_accepted400_private_artifacts": true,
+  "packets_byte_equal_frozen_base": "7bf434c57c7a20a30c2eb0351751c3a39fc639f0",
+  "scope_receipt_hash_bound_to_accepted407": true,
+  "397_plans_replayed_equal": true,
+  "new_HTTP_SSH_or_credentials": 0,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "5541f96476cdae34530c2ffbba1184980c0e49b038a68ce9fd31bdc416542d70"
+}
