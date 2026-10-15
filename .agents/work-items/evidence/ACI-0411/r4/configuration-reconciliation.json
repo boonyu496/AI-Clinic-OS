@@ -1,0 +1,37 @@
+{
+  "work_item_id": "ACI-0411",
+  "before_configuration_HTTP": 17,
+  "after_configuration_GET": 16,
+  "configuration_all200": true,
+  "selected_configuration_equal_across_deployment_and_sampling": true,
+  "User_and_original_three_Item_versions_equal": true,
+  "actual_role_cache_native_configuration_equivalence": {
+    "requests": 24,
+    "all_equal": true
+  },
+  "actual_UserPermission_cache_empty_value_and_native_full_user_rule_list_equivalence": {
+    "requests": 24,
+    "all_equal": true,
+    "native_rule_count": 0
+  },
+  "actual_installed_app_cache_native_order_equivalence": {
+    "requests": 8,
+    "all_equal": true
+  },
+  "request_local_hooks_replayed_by_R2_verifier": true,
+  "database_cache_freshness_proven": false,
+  "global_history_consistency_proven": false,
+  "independently_approved_native_job": "NOT_PROVIDED_NOT_PROVEN",
+  "scope_limit": "Observed current request values match fixed native REST configurations and stable selected versions; no global atomic/temporal proof",
+  "before_private_ref": {
+    "secure_ref": "secure://local/ACI-0411/r4/configuration-before-stdout.json",
+    "raw_sha256": "d2fe0c1b46aa092b55a87042ce8b270d59ca9258a44c4dc5fcdc43f0096fc0c2"
+  },
+  "after_private_ref": {
+    "secure_ref": "secure://local/ACI-0411/r4/configuration-after-stdout.json",
+    "raw_sha256": "dd577a0f4976536f787de438dba0ef5663ecc39ac3fa64bf3600f54f135ac2c1"
+  },
+  "history_read_authorized": false,
+  "all_four_gaps_closed": false,
+  "go_live": "WITHHELD"
+}

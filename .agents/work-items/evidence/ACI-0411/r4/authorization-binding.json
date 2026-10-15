@@ -1,0 +1,16 @@
+{
+  "work_item_id": "ACI-0411",
+  "kind": "OWNER_AUTHORIZED_DEPLOYMENT_NOT_FINAL_ACCEPTANCE",
+  "software_source": "a964340dee534a3a5cf7301471764f3e0d145065",
+  "configuration_source": "f2148c6348126c7f11fe362dfada92d10395e95e",
+  "configuration_raw_sha256": "48845d683aadbb24fab42aceae6fb65c31368be7cbca2c6da2117106a28c1485",
+  "software_review": "VR-041103_PREDEPLOYMENT_SECURITY_ONLY",
+  "configuration_review": "r3/independent-review.md",
+  "allowed_service": "erpnext-backend",
+  "allowed_environment": "EXISTING_SYNTHETIC_ERP",
+  "failure_rollback_authorized": true,
+  "new_native_backup_authorized": false,
+  "DB_Redis_direct_connection_authorized": false,
+  "whole_workitem_acceptance": false,
+  "go_live": "WITHHELD"
+}

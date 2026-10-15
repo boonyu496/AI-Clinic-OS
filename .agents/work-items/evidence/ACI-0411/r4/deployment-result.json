@@ -1,0 +1,21 @@
+{
+  "software_source": "a964340dee534a3a5cf7301471764f3e0d145065",
+  "configuration_source": "f2148c6348126c7f11fe362dfada92d10395e95e",
+  "generation": "aci0411_r2_ec9172a9c5c6e334c601aeb1",
+  "manifest_created": true,
+  "manifest_expires_at": 1792064244,
+  "new_private_uid": 1000,
+  "new_private_gid": 1000,
+  "deployment_authorized_by_owner": true,
+  "rollback_authorized_by_owner": true,
+  "deployment_success": true,
+  "rollback_executed": false,
+  "after_backend_ID": "898af4249ff008db6198a9a0f92febd2b071a61cd222d296089dbccf9c316438",
+  "all_other_nine_services_unchanged": true,
+  "image_ID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+  "backend_health": "healthy",
+  "loopback_8104_ping200_pong": true,
+  "code_readonly_mount": true,
+  "existing_persistent_mounts_preserved": true,
+  "ERP_services_other_than_backend_restarted": false
+}

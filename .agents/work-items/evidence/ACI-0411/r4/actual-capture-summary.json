@@ -1,0 +1,52 @@
+{
+  "work_item_id": "ACI-0411",
+  "software_source": "a964340dee534a3a5cf7301471764f3e0d145065",
+  "configuration_source": "f2148c6348126c7f11fe362dfada92d10395e95e",
+  "generation": "aci0411_r2_ec9172a9c5c6e334c601aeb1",
+  "actual_ERP": true,
+  "workers_external_inventory": 2,
+  "worker_inventory_stable": true,
+  "collector": {
+    "requests": 32,
+    "all200": true,
+    "native_verification_failures": 0,
+    "unsigned_Admin_identity_GETs": 2
+  },
+  "actual_signed_receipts": 32,
+  "captured_states": {
+    "doc_events": {
+      "REQUEST_RESIDENT": 24,
+      "MISS": 8
+    },
+    "installed_apps": {
+      "REQUEST_RESIDENT": 32
+    },
+    "roles": {
+      "REQUEST_RESIDENT": 24,
+      "MISS": 8
+    },
+    "user_permissions": {
+      "REQUEST_RESIDENT": 24,
+      "MISS": 8
+    }
+  },
+  "verification": {
+    "state": "CORRELATED_REQUEST_LOCAL_OBSERVATIONS_VERIFIED",
+    "workers": 2,
+    "receipts": 32,
+    "source_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+    "request_local_capture_proven": true,
+    "database_cache_freshness_proven": false,
+    "global_history_snapshot_proven": false,
+    "all400requirements_proven": false,
+    "history_read_authorized": false
+  },
+  "raw_private_ref": {
+    "secure_ref": "secure://local/ACI-0411/r4/capture-stdout.json",
+    "raw_sha256": "806cac8a4a7a3cf726adf7fabc7ef0ce0c6ee8dcf1b3eb0f7044a0a3239084fb"
+  },
+  "global_consistent_native_job_proof": false,
+  "whole_workitem_closed": false,
+  "history_read_authorized": false,
+  "go_live": "WITHHELD"
+}

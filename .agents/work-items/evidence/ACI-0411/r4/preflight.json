@@ -1,0 +1,114 @@
+{
+  "software_source": "a964340dee534a3a5cf7301471764f3e0d145065",
+  "config_source": "f2148c6348126c7f11fe362dfada92d10395e95e",
+  "uid": 1000,
+  "gid": 1000,
+  "native_source_bindings": [
+    {
+      "path": "frappe/app.py",
+      "raw_sha256": "5701c5f2a9556e8874860546828b5dcc2f85533cf52383381f1d2012bf04f2ec"
+    },
+    {
+      "path": "frappe/utils/caching.py",
+      "raw_sha256": "95260b7ea1bda8133e1ac127a4bd90628f688450af4a7020e469bb57600329a5"
+    },
+    {
+      "path": "frappe/utils/redis_wrapper.py",
+      "raw_sha256": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c"
+    },
+    {
+      "path": "frappe/permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0"
+    },
+    {
+      "path": "frappe/cache_manager.py",
+      "raw_sha256": "2aad57d7aa7cd80c2717e11ff292b602fde5e6695fbae174e2a242d614e09a25"
+    },
+    {
+      "path": "frappe/database/database.py",
+      "raw_sha256": "45f269d55aeed098460e537053d5d78c4be5820acd0e09d3fa1247a704d4e329"
+    },
+    {
+      "path": "frappe/client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80"
+    },
+    {
+      "path": "frappe/core/doctype/user_permission/user_permission.py",
+      "raw_sha256": "20975385a6d2a52e107b5f5998bd4f130d386bc75c610d5bd826c89968372098"
+    },
+    {
+      "path": "frappe/core/doctype/installed_applications/installed_applications.py",
+      "raw_sha256": "99d511d623dff8389e90c791a716e880315b3d879a6844749c13007b5adef970"
+    },
+    {
+      "path": "frappe/core/doctype/permission_inspector/permission_inspector.py",
+      "raw_sha256": "f517ded483a12b42fb139feac9049041bbcf04973313541ba6d5eb8c8674369c"
+    },
+    {
+      "path": "frappe/__init__.py",
+      "raw_sha256": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe"
+    },
+    {
+      "path": "frappe/utils/local.py",
+      "raw_sha256": "c0dc5f20ab71154962428150dc91b6e863666f62516a69c9d0b9b7b9d00e9c48"
+    },
+    {
+      "path": "frappe/utils/backups.py",
+      "raw_sha256": "04647dc5d8abc6f7b7a2e59086949405c3de1f5ae70c120a4a75dc58a2064a76"
+    },
+    {
+      "path": "frappe/database/mariadb/database.py",
+      "raw_sha256": "171c716f070ce2df0049ae3f721c348096bc6f66ce95f1321bf2c39658f99eb1"
+    },
+    {
+      "path": "frappe/database/__init__.py",
+      "raw_sha256": "c78ea57b3fee7ca4299ece3e384dd62fa6e655e8d9c6e42f31307db4c20b7b29"
+    }
+  ],
+  "native_start_sh_sha256": "194a7225d6fb0a49dc0591d1ac450e3ff8060b93ee4a47be503ef40e61bbb48a",
+  "overlay_raw_sha256": "48845d683aadbb24fab42aceae6fb65c31368be7cbca2c6da2117106a28c1485",
+  "bundle_files": [
+    {
+      "path": "infra/operations/aci-0411/r2/linux_fixture.py",
+      "raw_sha256": "79d29abb9906d10a300c4998599ff8e92458162203e1e502d08ed45c2521ecda"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/native_collect.py",
+      "raw_sha256": "9b05842d96411c83bbc4f2792143dafe267913d24c5535cf9aa8780e99566182"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/native_configuration.py",
+      "raw_sha256": "e13134c3acd1e1ef37b9e3b6b4c474336cd56b3491010c372c076be378a131ea"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/prepare_run.py",
+      "raw_sha256": "fbd9cdf0d82e9244b29446a9f6bd3f269645667f34121ab807163b8e9d419d46"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/request_evidence.py",
+      "raw_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/snapshot_evidence.py",
+      "raw_sha256": "f84b1d48b8c31de49a03a1daa0cd25cda48eda02bc7fa027e1e9838ffdd254e7"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/test_evidence.py",
+      "raw_sha256": "7478d7819b5a0a4266462998f22e66b36bc87baf8f4cd77c5224ffd215189f70"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/verify_evidence.py",
+      "raw_sha256": "b4f61ebfcd5b66eaf6c112577a9e2000c3a43259433b7c1ebee25e165b17cb4d"
+    },
+    {
+      "path": "infra/operations/aci-0411/worker_snapshot.py",
+      "raw_sha256": "5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46"
+    }
+  ],
+  "base_compose_sha256": "3a83802d9ca755e0e4e26cd3d680e0c9af3f1697315b34c424910a4cb390c71f",
+  "prior_overlay_sha256": "6d119e68e4030621b6ab5a9d6648aba5d62357660fbc6a04bba0dc2d69ed90bb",
+  "image_ID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+  "base_environment_matches_runtime": true,
+  "fresh_compose_diff_verified": true,
+  "ERP_recreated": false
+}

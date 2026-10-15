@@ -1,0 +1,35 @@
+{
+  "work_item_id": "ACI-0411",
+  "retained_review": "VR-041102_REQUEST_CHANGES_AND_VR-041103_PREDEPLOYMENT_ONLY",
+  "requirements": [
+    {
+      "id": "R2-ROLE-FRESHNESS",
+      "new_real_evidence": "24 actual signed request-resident role values, same roles as native persisted configuration before/after with unchanged selected versions",
+      "remaining": "Independent native snapshot/provenance/temporal proof of persisted database freshness",
+      "closed": false
+    },
+    {
+      "id": "R2-USERPERMISSION-FRESHNESS",
+      "new_real_evidence": "24 actual signed request-resident full-value hashes equal empty native original-user count/list 0 across all rules; no doctype prefilter",
+      "remaining": "Independent native consistent snapshot and temporal proof; nonempty native expansion still not exercised",
+      "closed": false
+    },
+    {
+      "id": "R2-REQUEST-LOCAL-AND-INSTALLED-APPS",
+      "new_real_evidence": "24 actual doc_events local/resident expanded hooks comparisons and 8 actual installed-app requests; both workers each cover three original Items and apps; native app order matches",
+      "remaining": "Persisted snapshot/temporal link remains unproven; new generation does not prove original409 state",
+      "closed": false
+    },
+    {
+      "id": "R2-HISTORY-CONSISTENCY",
+      "new_real_evidence": "Prior two archive hashes/headers and bounded job-log search retained, no additional snapshot claims",
+      "remaining": "Independently audited native consistent job with producer, transaction, DDL exclusion, engine and complete tables, cutoff and original archive",
+      "closed": false
+    }
+  ],
+  "all_four_closed": false,
+  "all_five_ACI0400": "NOT_SATISFIED",
+  "history": "BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS",
+  "no_new_backup_or_job_audit_manufactured": true,
+  "go_live": "WITHHELD"
+}

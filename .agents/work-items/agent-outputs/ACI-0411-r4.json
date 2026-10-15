@@ -1,0 +1,163 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0411",
+  "correlation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "causation_id": "fb41a573-d7a8-4702-ab8b-9dfcb13a3dfc",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/owner-authorization.md",
+        "integrity_sha256": "9403bf189c7484248d0f4f4bfb574917874aaa19489286a4a815d9799aa58084",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "8f1e804d3c150ab46adca021cd7ce27a3d1e3c3cc5124c04ff95bd848edb770b"
+    }
+  },
+  "message_id": "9bbd67a8-4e3a-4837-b85f-9eced20b9992",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "verification-release"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/owner-authorization.md",
+      "integrity_sha256": "9403bf189c7484248d0f4f4bfb574917874aaa19489286a4a815d9799aa58084",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/deployment-result.json",
+      "integrity_sha256": "b4659322648e9301bf24856e633939d1cb31dfdbbb781c059dd21bba18a10de4",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/actual-capture-summary.json",
+      "integrity_sha256": "3cf5235e9b579e0a47dec6d425d83943f67b1b5a741e13294d0dde9e716f435c",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/configuration-reconciliation.json",
+      "integrity_sha256": "860838d41db8f0f8afc57e76ce4a77baf4f5956bf919c0ba016cbf3d33c4bbef",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/runtime-postcheck.json",
+      "integrity_sha256": "28b8a550fc7400a5f3e7630c114d9ceab2a606109922252dc1bcac4e6cfead19",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/gap-reconciliation.json",
+      "integrity_sha256": "71a6386040d48863c22fbd55e91d66674b541381f50ceb750296bec51e2794f6",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0411-1",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0411-2",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "按owner明确例外成功部署既审R2和精确配置，实际2worker32签名回执+2身份GET，33配置HTTP跨部署/采样版本相等；24角色/空UP/hook和8apps原生对应通过，其他9服务保持。数据库时效/全局一致性与真实native-job审计未证，整体411不签收，交独立运行复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/implementation-evidence.json",
+      "integrity_sha256": "faa96fc6ceba31f868e9a9b4a9310e6ec38f9927885e5a4b8cdfd777d2d6637e",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/gap-reconciliation.json",
+      "integrity_sha256": "71a6386040d48863c22fbd55e91d66674b541381f50ceb750296bec51e2794f6",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/independent-review-request.md",
+      "integrity_sha256": "9640ba7073b77856318d4a3fabd7605f4a1247793426ed079de758a6c60e9755",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ACI0411RequestContextObserver@R2_ACTUAL_NEW_GENERATION_SCOPED_EVIDENCE"
+  ],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；同步分支可审，不等于合并/独立终验/上线。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP041001接受VR041001 exact39，原unverified/FAIL与408分类器旧证据保持",
+      "实现可执行只观察设施，不调用框架resolver/DBRedis/清cache/任意method或脚本；固定服务端scope、短时认证、私有回执、cacheMISS或过期明确失败",
+      "验证实际worker绑定/并发一致性限制/覆盖对账/安全失败/审计失败、真实Linux Gunicorn隔离fixture区分ERP证据；提供可执行检查/安装差异/回退",
+      "真实ERP已加载缓存与400要求形成原件/hash/身份/时间/范围/coverage对账；若独立安全复核或部署授权未到，明确实际缺口未完成、不得拿fixture代替；完成后交独立复核"
+    ],
+    "blocked_by": [
+      "Independent review of this actual new-generation deployment and signed ERP evidence pending",
+      "Native-job transaction/DDL/engine/table/cutoff proof absent;database freshness and global snapshot gates remain open"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/implementation-evidence.json",
+      "integrity_sha256": "faa96fc6ceba31f868e9a9b4a9310e6ec38f9927885e5a4b8cdfd777d2d6637e",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/independent-review-request.md",
+      "integrity_sha256": "9640ba7073b77856318d4a3fabd7605f4a1247793426ed079de758a6c60e9755",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/owner-authorization.md",
+      "integrity_sha256": "9403bf189c7484248d0f4f4bfb574917874aaa19489286a4a815d9799aa58084",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "9482579c4ad2f0a65a62bd07ac8282746a8125ae2e2d7c340b116899107a6cae"
+}

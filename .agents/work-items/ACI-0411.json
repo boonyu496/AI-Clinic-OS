@@ -56,7 +56,11 @@
     ".agents/work-items/evidence/ACI-0411/r2/*",
     "infra/operations/aci-0411/r2/*",
     "docs/governance/ACI-0411-W12-R2-REMEDIATION.md",
-    "docs/adr/ADR-051-REQUEST-EVIDENCE-AND-NATIVE-SNAPSHOT.md"
+    "docs/adr/ADR-051-REQUEST-EVIDENCE-AND-NATIVE-SNAPSHOT.md",
+    ".agents/work-items/evidence/ACI-0411/r4/*",
+    ".agents/work-items/task-requests/ACI-0411-r4.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r4.json",
+    ".agents/work-items/approvals/ACI-0411-r4-deployment-authorization.json"
   ],
   "forbidden_actions": [
     "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
@@ -76,17 +80,17 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
-    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r2.json",
-    "integrity_sha256": "60855a0f4945a5795b7c81d1e877ff3857940ad9181cc323689edabc4e12bdce"
+    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r4.json",
+    "integrity_sha256": "8520af580de2a9068c904c9efdc5cd2c3caddabfe92447e57df78be2aa0e9e08"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r2/owner-r2-authorization.md",
-    "integrity_sha256": "dc8618aa249e8f342ada2dd2a21c99645a5d8e0ea9f49f61c3375a5816415abe"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/owner-authorization.md",
+    "integrity_sha256": "9403bf189c7484248d0f4f4bfb574917874aaa19489286a4a815d9799aa58084"
   },
-  "integrity_sha256": "c098751fc8c05a2794dbcb7624680acb808927422bd55471dc0bf89366f1a190",
+  "integrity_sha256": "64c7087710295cff33cea9150fb6aa19def5f74cfcb0fde07cb5c651f54de094",
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r2.json",
-    "integrity_sha256": "f10becb1ecdf91638564ca482d5358e352a9b622ca499174785e97c8f16a38b5"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r4.json",
+    "integrity_sha256": "8965f5e61dfe63b711591555e05068f5faf85d81efab7ad878168c878d81a9df"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0411-VR-041102.json",
