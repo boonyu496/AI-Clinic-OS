@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0408",
   "title": "W12历史预留读取前置证据核验与精确DRAFT计划重放",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -132,12 +132,16 @@
     "integrity_sha256": "91837a891b4ad3ec427763e9d6e164eb0ab0e8c5ffc7e1aa1bd510742991fc2b"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0408/owner-authorization.md",
-    "integrity_sha256": "b981696425a15be61c782fec1512ee256d9bda0e63135e8385fe12f77679b05b"
+    "uri": "repo://.agents/work-items/approvals/ACI-0408-owner-final-acceptance.json",
+    "integrity_sha256": "deba3ec62997b3c3823e9474050ca507e9d939278a10eed10783bdebe60c1e2b"
   },
-  "integrity_sha256": "ea8fb817f7130e65e83f49dc937f35133773724180374ee70e595b16b963ca4a",
+  "integrity_sha256": "8d01345857cec5cb252f5a6c4a7d51ae417d91ae32ce63b6b08684a68f9cd9e5",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0408.json",
     "integrity_sha256": "99b4dade035d96a8d942a6722fa982f95b34f7f3ce0a01903bb169812a11c274"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0408-VR-040801.json",
+    "integrity_sha256": "1e0cf67353fd7b9274620d9dc4caa7a8acffe016c32ab3f0a4cc7762434fd5ea"
   }
 }

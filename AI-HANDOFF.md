@@ -22517,3 +22517,10 @@ AP040601接受Cursor VR040601/95fee2f73a160db4a885ccc3eabc17d6d83c4cb2全38，�
 AP040701接受Cursor VR040701/2c033d8402371dd584463457ce26d384b5cafb52全38，仅旧分包/SRE声明结构，原unverified/激活FAIL/旧APVR/UI保持。408离线400原合同5要求hash回绑已接受400、401-407七观察及407来源/scope共9包逐原字节绑定；复用397原工具重放3计划与原整个JSON相同，DRAFT_BLOCKED_NO_WRITE/无提交/交易/临床unitversion保持。当前5项NOT_SATISFIED、实际历史读取BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS；软件实现/测试不是完整性通过，分类器不自动接受未来证据或授读取/库存写权。6顶层含27语义反例+实际私有重放，strict6/raw/治理25需求/fullscope见verification；私有C:/Temp/ACI-0408-private-review.md。
 
 408 DRAFT/AWAITING_VALIDATION，独立exactsource/400合同/9包/397原计划重放后owner。后续必须补400五项当前角色/权限/脚本/合并cachehooks及无业务变动一致性方法；现有授权原生路径不能导出时先明确支持入口/具体授权，不能再加空列表/metadata冒充完整。0新HTTP/SSH/凭据/业务UI/API/schema/迁移依赖/控制改动，ERP经营/Medplum临床/Knowledge与权限审计医生确认UI7/server保持。初始化隔离路径曾误改旧406两文件，已从base原字节恢复，旧Git/tag和共享旧证据未改。批次数量价值/审计备份回退/写权和临床Release保留；未PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验。建议karpathy-guidelines，GO_LIVE_WITHHELD。
+
+
+## codex@host | 2026-10-15T12:17:24.286689+08:00 | ACI0408签收 / ACI0409原生运行态权限诊断待独立复核
+
+AP040801接受Cursor VR040801/5c6a305377a33d7fae8211a8c913841daf02fc49全38，仅离线核验/397重放，原unverified/激活FAIL/historyBLOCKED和408分类器原字节保持。409发现原生PermissionInspector virtual白名单debug及native文档权限检查，固定同三Item/read/显式原Inventory用户，沿401既有管理员只读权限配置授权，1loginPOST+17GET全200，三诊断同6运行态角色/read均true、scope两个快照一致。28所选source/raw链及私有选中角色/权限片段绑定，非有效角色cache新鲜度/全queryfilter/hookcache或atomic证明。最初旧引用校验在登录前失败0HTTP/stderr保留，后按401已验证selectedlocator仅读固定字段成功，不扫凭据不赋权。5顶层/12失败子例和实际18分开，strict6/raw/治理25需求/fullscope见verification；私有C:/Temp/ACI-0409-private-review.md。
+
+409 DRAFT/AWAITING_VALIDATION，独立exactsource/native后owner。Document.run_method通用hooks/notifications/webhooks/server-script实际配置未导出，不宣称绝对零DB/外部副作用；只发固定诊断和读取，0业务库存权限mutation请求。合并hook/scriptcache/范围查询过滤/一致性方法/父单/完整历史预留/批次数量价值/备份审计回退/写权和临床Release保持未验，不改408旧五项输出使其放行。ERP经营/Medplum临床/Knowledge和权限审计医生确认UI7/server/旧APVR原件保持；未框架DBRedis/清cache/赋权/业务UI/API/schema/迁移依赖/控制代码/库存临床写/PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验。建议karpathy-guidelines，GO_LIVE_WITHHELD。

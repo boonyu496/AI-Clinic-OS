@@ -1,0 +1,979 @@
+{
+  "work_item_id": "ACI-0409",
+  "files": [
+    {
+      "path": "apps/frappe/frappe/boot.py",
+      "raw_sha256": "5e9e7ac1cfe9ae03242e6f497f39e9dcb8a375e745744173768a65b754d37d23",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__boot.py"
+    },
+    {
+      "path": "apps/frappe/frappe/client.py",
+      "raw_sha256": "642a8b465d1fde2ccb5b4483a73965ffbeba7439619060732ff413fc7ab00a80",
+      "whitelisted_declarations": [
+        {
+          "function": "get_list",
+          "start_line": 26,
+          "end_line": 75,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_count",
+          "start_line": 78,
+          "end_line": 91,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get",
+          "start_line": 94,
+          "end_line": 117,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_value",
+          "start_line": 120,
+          "end_line": 172,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_single_value",
+          "start_line": 175,
+          "end_line": 180,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "set_value",
+          "start_line": 183,
+          "end_line": 217,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "insert",
+          "start_line": 220,
+          "end_line": 228,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "insert_many",
+          "start_line": 231,
+          "end_line": 242,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "save",
+          "start_line": 245,
+          "end_line": 256,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "rename_doc",
+          "start_line": 259,
+          "end_line": 267,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "submit",
+          "start_line": 270,
+          "end_line": 281,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "cancel",
+          "start_line": 284,
+          "end_line": 293,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "delete",
+          "start_line": 296,
+          "end_line": 302,
+          "decorators": [
+            "frappe.whitelist(methods=['DELETE', 'POST'])"
+          ]
+        },
+        {
+          "function": "bulk_update",
+          "start_line": 305,
+          "end_line": 321,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "has_permission",
+          "start_line": 324,
+          "end_line": 332,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_doc_permissions",
+          "start_line": 335,
+          "end_line": 343,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_password",
+          "start_line": 346,
+          "end_line": 355,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_time_zone",
+          "start_line": 363,
+          "end_line": 366,
+          "decorators": [
+            "frappe.whitelist(allow_guest=True)"
+          ]
+        },
+        {
+          "function": "attach_file",
+          "start_line": 369,
+          "end_line": 411,
+          "decorators": [
+            "frappe.whitelist(methods=['POST', 'PUT'])"
+          ]
+        },
+        {
+          "function": "is_document_amended",
+          "start_line": 414,
+          "end_line": 423,
+          "decorators": [
+            "frappe.whitelist()",
+            "http_cache(max_age=10 * 60)"
+          ]
+        },
+        {
+          "function": "validate_link_and_fetch",
+          "start_line": 426,
+          "end_line": 525,
+          "decorators": [
+            "frappe.whitelist(methods=['GET', 'POST'])"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__client.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/permission_inspector/permission_inspector.py",
+      "raw_sha256": "f517ded483a12b42fb139feac9049041bbcf04973313541ba6d5eb8c8674369c",
+      "whitelisted_declarations": [
+        {
+          "function": "debug",
+          "start_line": 45,
+          "end_line": 55,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__permission_inspector__permission_inspector.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/permission_log/permission_log.py",
+      "raw_sha256": "bc039754303f6d730ec7d28f1ad9f761b3d64160eeb282b0be28c68288bd3d00",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__permission_log__permission_log.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/permission_type/permission_type.py",
+      "raw_sha256": "9f0e7b2d7fca3c13e421631c587fd8829f3e71b638038904f0508b4850bdc941",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__permission_type__permission_type.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/role/role.py",
+      "raw_sha256": "e38191e21ac32c8a163ab16d080d2ed9a7fa7c8f651452d32cd1313dc6064d2e",
+      "whitelisted_declarations": [
+        {
+          "function": "role_query",
+          "start_line": 127,
+          "end_line": 142,
+          "decorators": [
+            "frappe.whitelist()",
+            "frappe.validate_and_sanitize_search_inputs"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__role__role.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/role_permission_for_page_and_report/role_permission_for_page_and_report.py",
+      "raw_sha256": "fed1b3a28fff2737d9597af7937f6a7fb11386cc59a39bd2974e7f278237870a",
+      "whitelisted_declarations": [
+        {
+          "function": "set_report_page_data",
+          "start_line": 27,
+          "end_line": 30,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "reset_roles",
+          "start_line": 55,
+          "end_line": 60,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "update_report_page_data",
+          "start_line": 62,
+          "end_line": 65,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__role_permission_for_page_and_report__role_permission_for_page_and_report.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/role_profile/role_profile.py",
+      "raw_sha256": "4da2aba6e4b545a5937572773fb944c656a1f5714b8332f41035554db2c588ba",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__role_profile__role_profile.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/server_script/server_script.py",
+      "raw_sha256": "43303da178c77fc97e7605e76ef90769a69e12ca3486c485085592280f5ebceb",
+      "whitelisted_declarations": [
+        {
+          "function": "get_autocompletion_items",
+          "start_line": 247,
+          "end_line": 264,
+          "decorators": [
+            "frappe.whitelist()",
+            "http_cache(max_age=10 * 60, stale_while_revalidate=6 * 60 * 60)"
+          ]
+        },
+        {
+          "function": "enabled",
+          "start_line": 285,
+          "end_line": 288,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__server_script__server_script.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/user/user.py",
+      "raw_sha256": "a6b021144b88230779f66d0b23c6ec9944ad2bff07722cd69141feb4fe9221d0",
+      "whitelisted_declarations": [
+        {
+          "function": "get_timezones",
+          "start_line": 884,
+          "end_line": 886,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_all_roles",
+          "start_line": 896,
+          "end_line": 917,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_perm_info",
+          "start_line": 920,
+          "end_line": 925,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "update_password",
+          "start_line": 928,
+          "end_line": 978,
+          "decorators": [
+            "frappe.whitelist(allow_guest=True, methods=['POST'])"
+          ]
+        },
+        {
+          "function": "test_password_strength",
+          "start_line": 981,
+          "end_line": 1017,
+          "decorators": [
+            "frappe.whitelist(allow_guest=True)"
+          ]
+        },
+        {
+          "function": "has_email_account",
+          "start_line": 1020,
+          "end_line": 1022,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_email_awaiting",
+          "start_line": 1025,
+          "end_line": 1034,
+          "decorators": [
+            "frappe.whitelist(allow_guest=False)"
+          ]
+        },
+        {
+          "function": "verify_password",
+          "start_line": 1089,
+          "end_line": 1091,
+          "decorators": [
+            "frappe.whitelist(methods=['POST'])"
+          ]
+        },
+        {
+          "function": "sign_up",
+          "start_line": 1094,
+          "end_line": 1144,
+          "decorators": [
+            "frappe.whitelist(allow_guest=True)"
+          ]
+        },
+        {
+          "function": "reset_password",
+          "start_line": 1147,
+          "end_line": 1174,
+          "decorators": [
+            "frappe.whitelist(allow_guest=True, methods=['POST'])",
+            "rate_limit(limit=get_password_reset_limit, seconds=60 * 60)"
+          ]
+        },
+        {
+          "function": "user_query",
+          "start_line": 1177,
+          "end_line": 1208,
+          "decorators": [
+            "frappe.whitelist()",
+            "frappe.validate_and_sanitize_search_inputs"
+          ]
+        },
+        {
+          "function": "get_module_profile",
+          "start_line": 1347,
+          "end_line": 1350,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "generate_keys",
+          "start_line": 1427,
+          "end_line": 1444,
+          "decorators": [
+            "frappe.whitelist(methods=['POST'])"
+          ]
+        },
+        {
+          "function": "switch_theme",
+          "start_line": 1447,
+          "end_line": 1450,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "impersonate",
+          "start_line": 1461,
+          "end_line": 1497,
+          "decorators": [
+            "frappe.whitelist(methods=['POST'])"
+          ]
+        },
+        {
+          "function": "clear_session",
+          "start_line": 1500,
+          "end_line": 1514,
+          "decorators": [
+            "frappe.whitelist()",
+            "rate_limit(limit=10, seconds=60 * 60, methods='POST')"
+          ]
+        },
+        {
+          "function": "populate_role_profile_roles",
+          "start_line": 262,
+          "end_line": 278,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__user__user.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/user_permission/user_permission.py",
+      "raw_sha256": "20975385a6d2a52e107b5f5998bd4f130d386bc75c610d5bd826c89968372098",
+      "whitelisted_declarations": [
+        {
+          "function": "get_user_permissions",
+          "start_line": 88,
+          "end_line": 148,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_applicable_for_doctype_list",
+          "start_line": 162,
+          "end_line": 184,
+          "decorators": [
+            "frappe.whitelist()",
+            "frappe.validate_and_sanitize_search_inputs"
+          ]
+        },
+        {
+          "function": "check_applicable_doc_perm",
+          "start_line": 197,
+          "end_line": 226,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "clear_user_permissions",
+          "start_line": 229,
+          "end_line": 244,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "add_user_permissions",
+          "start_line": 247,
+          "end_line": 295,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__doctype__user_permission__user_permission.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/page/permission_manager/permission_manager.py",
+      "raw_sha256": "7e51a9b7868c770f35434e4979868f5dc02ff473f79aa19be3aaa15e3cc7f0d8",
+      "whitelisted_declarations": [
+        {
+          "function": "get_roles_and_doctypes",
+          "start_line": 29,
+          "end_line": 76,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_permissions",
+          "start_line": 79,
+          "end_line": 112,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "add",
+          "start_line": 115,
+          "end_line": 118,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "update",
+          "start_line": 121,
+          "end_line": 158,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "remove",
+          "start_line": 161,
+          "end_line": 175,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "reset",
+          "start_line": 178,
+          "end_line": 182,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_users_with_role",
+          "start_line": 185,
+          "end_line": 188,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_standard_permissions",
+          "start_line": 191,
+          "end_line": 201,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__page__permission_manager__permission_manager.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/report/user_doctype_permissions/user_doctype_permissions.py",
+      "raw_sha256": "e8ea3ce1f3eaefd191c04bd7428ae0c19e20f8367d3355164fb2069dca2d7c51",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__core__report__user_doctype_permissions__user_doctype_permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/desk/doctype/onboarding_permission/onboarding_permission.py",
+      "raw_sha256": "f8d64c1d7e37be87cfe0d6455c8a8a590484d6cdf852b72aa6e15561a6aa1b8f",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__desk__doctype__onboarding_permission__onboarding_permission.py"
+    },
+    {
+      "path": "apps/frappe/frappe/patches/v11_0/delete_duplicate_user_permissions.py",
+      "raw_sha256": "0951d53e0ff66f74b0f218d26c8d97295f4bfab1b3be2050b9461776e2a262f5",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__patches__v11_0__delete_duplicate_user_permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/patches/v11_0/drop_column_apply_user_permissions.py",
+      "raw_sha256": "ef71c3dd07782267657374f8d1fb3e141a70ab238cb99712efe551085292cf2c",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__patches__v11_0__drop_column_apply_user_permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/patches/v11_0/remove_doctype_user_permissions_for_page_and_report.py",
+      "raw_sha256": "9007d0c4837e47b9f6e86a7aa88ad819edef735ac7aace86adc4ea089b26db37",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__patches__v11_0__remove_doctype_user_permissions_for_page_and_report.py"
+    },
+    {
+      "path": "apps/frappe/frappe/patches/v11_0/replicate_old_user_permissions.py",
+      "raw_sha256": "525103776fa828c87ea15d8f0b34d729b1d702cd8cf3d863cd0dd2782af5bb29",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__patches__v11_0__replicate_old_user_permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/patches/v11_0/set_missing_creation_and_modified_value_for_user_permissions.py",
+      "raw_sha256": "24976401ddc7f9d3387de555ff485970dc30e5bcc39d7339a50802e3db299eae",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__patches__v11_0__set_missing_creation_and_modified_value_for_user_permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/permissions.py",
+      "raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__permissions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/sessions.py",
+      "raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+      "whitelisted_declarations": [
+        {
+          "function": "clear",
+          "start_line": 29,
+          "end_line": 34,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        },
+        {
+          "function": "get_boot_assets_json",
+          "start_line": 192,
+          "end_line": 194,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__sessions.py"
+    },
+    {
+      "path": "apps/frappe/frappe/utils/telemetry/pulse/client.py",
+      "raw_sha256": "4eaab1b439608f739f402312ce72b740c723347590e014e46e7353571dc23464",
+      "whitelisted_declarations": [
+        {
+          "function": "boot_config",
+          "start_line": 23,
+          "end_line": 63,
+          "decorators": [
+            "frappe.whitelist(allow_guest=True)"
+          ]
+        },
+        {
+          "function": "get_debug_info",
+          "start_line": 159,
+          "end_line": 180,
+          "decorators": [
+            "frappe.whitelist()"
+          ]
+        }
+      ],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__utils__telemetry__pulse__client.py"
+    },
+    {
+      "path": "apps/frappe/frappe/utils/user.py",
+      "raw_sha256": "3ab503571223e040912996cc5fcd0af6b25cc2ca8d173110af3ea9bb7ff9b56f",
+      "whitelisted_declarations": [],
+      "parser_status": "OK",
+      "private_name": "apps__frappe__frappe__utils__user.py"
+    },
+    {
+      "path": "apps/frappe/frappe/handler.py",
+      "raw_sha256": "e6b9eca77668a8715629db50d16067a6cb731f12d4386ad46949e0042ad5e4f8",
+      "private_name": "apps__frappe__frappe__handler.py"
+    },
+    {
+      "path": "apps/frappe/frappe/model/document.py",
+      "raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "private_name": "apps__frappe__frappe__model__document.py"
+    },
+    {
+      "path": "apps/frappe/frappe/api/v1.py",
+      "raw_sha256": "93996b93c3aa647df279cf0f14641262bacdf3d28aa84d4cdd03f1f409827abc",
+      "private_name": "apps__frappe__frappe__api__v1.py"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/permission_inspector/permission_inspector.json",
+      "raw_sha256": "b5fef95831800e340871a7c64cd8ea8d7fff71b27ab666171fee84c43a2e1bd7",
+      "private_name": "apps__frappe__frappe__core__doctype__permission_inspector__permission_inspector.json"
+    },
+    {
+      "path": "apps/frappe/frappe/core/doctype/permission_inspector/permission_inspector.js",
+      "raw_sha256": "761ac973d6f644b888442665091432cde6d77cdfb9ac8ec789fe9f97261dea35",
+      "private_name": "apps__frappe__frappe__core__doctype__permission_inspector__permission_inspector.js"
+    }
+  ],
+  "raw_slices": [
+    {
+      "file": "apps__frappe__frappe__core__doctype__permission_inspector__permission_inspector.py",
+      "file_raw_sha256": "f517ded483a12b42fb139feac9049041bbcf04973313541ba6d5eb8c8674369c",
+      "function": "debug",
+      "start_line": 45,
+      "end_line": 55,
+      "raw_sha256": "53e112280968b23286d624478035101536f66e85750326ce54a4ec5a4907a333",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__core__doctype__permission_inspector__permission_inspector.py",
+      "file_raw_sha256": "f517ded483a12b42fb139feac9049041bbcf04973313541ba6d5eb8c8674369c",
+      "function": "load_from_db",
+      "start_line": 58,
+      "end_line": 59,
+      "raw_sha256": "4f0c09d04564e124a11235be93d6a9848061f23cab174ad442c3b18e00a54bc6",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__core__doctype__permission_inspector__permission_inspector.py",
+      "file_raw_sha256": "f517ded483a12b42fb139feac9049041bbcf04973313541ba6d5eb8c8674369c",
+      "function": "db_insert",
+      "start_line": 61,
+      "end_line": 61,
+      "raw_sha256": "db70ab92a961af41082e1fac973c8acdf897ed9ecff136f7be457d99d082964f",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__core__doctype__permission_inspector__permission_inspector.py",
+      "file_raw_sha256": "f517ded483a12b42fb139feac9049041bbcf04973313541ba6d5eb8c8674369c",
+      "function": "db_update",
+      "start_line": 63,
+      "end_line": 63,
+      "raw_sha256": "728499af5e91cbf59efc57254e7c60877ffa5796f80256a7c79a1a3558e8fc28",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__core__doctype__user__user.py",
+      "file_raw_sha256": "a6b021144b88230779f66d0b23c6ec9944ad2bff07722cd69141feb4fe9221d0",
+      "function": "get_all_roles",
+      "start_line": 896,
+      "end_line": 917,
+      "raw_sha256": "fae9d8b70017bfeb4bbca30ce256a088c2bb58e5fb85f8c23884e88b441fcdca",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__core__doctype__user__user.py",
+      "file_raw_sha256": "a6b021144b88230779f66d0b23c6ec9944ad2bff07722cd69141feb4fe9221d0",
+      "function": "get_perm_info",
+      "start_line": 920,
+      "end_line": 925,
+      "raw_sha256": "ae7e425494cd5b348414fdabf9f54e025356ea0f810dd012a0dae99dcdeb81f8",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__core__doctype__user_permission__user_permission.py",
+      "file_raw_sha256": "20975385a6d2a52e107b5f5998bd4f130d386bc75c610d5bd826c89968372098",
+      "function": "get_user_permissions",
+      "start_line": 88,
+      "end_line": 148,
+      "raw_sha256": "4cc60c91b6778a2dd3445ebd63930ce34138aa1759ec6ccde2401089344ec2a2",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "has_permission",
+      "start_line": 79,
+      "end_line": 224,
+      "raw_sha256": "3a250a20fe297a8228cd7fb3d63c6deb2418d5fd41ec1da50a1b1e51a17af6fd",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_doc_permissions",
+      "start_line": 227,
+      "end_line": 279,
+      "raw_sha256": "c825ae94f6825068b4928b3801cf5638bffc6ec2bacbac9626127ce64608180c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_role_permissions",
+      "start_line": 282,
+      "end_line": 342,
+      "raw_sha256": "350819631e5417085a79986a7a4eeb55c172052e054f3fc8017071724119d50c",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "get_roles",
+      "start_line": 535,
+      "end_line": 569,
+      "raw_sha256": "867fb9a7e2650f10edff1e6f66218cbb73880389f61bdd09beaa7433d11cf9fb",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "_debug_log",
+      "start_line": 66,
+      "end_line": 69,
+      "raw_sha256": "e2e3e259320e842be4966d2b8708abb56988d303da44172543a29f9a2fd0448d",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__permissions.py",
+      "file_raw_sha256": "473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0",
+      "function": "_pop_debug_log",
+      "start_line": 72,
+      "end_line": 76,
+      "raw_sha256": "d7e499c334f9491388dafc73ecbe5cb27b003f869dd5b232dad411b2110949be",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__sessions.py",
+      "file_raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+      "function": "get",
+      "start_line": 127,
+      "end_line": 189,
+      "raw_sha256": "b27eb66868723fed5f73712de9cf9a55d90b17b1a0f4eb99eaa8973c29ded385",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__sessions.py",
+      "file_raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+      "function": "clear",
+      "start_line": 29,
+      "end_line": 34,
+      "raw_sha256": "d0c1bd418f7daf18764e2446b841339494250f3d9e6df6a4b92bc6c97daae26f",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__sessions.py",
+      "file_raw_sha256": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+      "function": "get_boot_assets_json",
+      "start_line": 192,
+      "end_line": 194,
+      "raw_sha256": "d0de4a2a2d58f7758c56075ce27b7d9c414f7bdf758a86ebdcc769bcc9e7f08d",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__handler.py",
+      "file_raw_sha256": "e6b9eca77668a8715629db50d16067a6cb731f12d4386ad46949e0042ad5e4f8",
+      "function": "execute_cmd",
+      "start_line": 65,
+      "end_line": 86,
+      "raw_sha256": "9fc59c1ecdead69caab8c9eabca1a368dd546b8f2c8886e75938d60cafc6304f",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__handler.py",
+      "file_raw_sha256": "e6b9eca77668a8715629db50d16067a6cb731f12d4386ad46949e0042ad5e4f8",
+      "function": "run_doc_method",
+      "start_line": 272,
+      "end_line": 330,
+      "raw_sha256": "0c1e2af168e432861fbdf75d0f90f4605551b151c7bdca645ef9b10a06a31148",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__handler.py",
+      "file_raw_sha256": "e6b9eca77668a8715629db50d16067a6cb731f12d4386ad46949e0042ad5e4f8",
+      "function": "is_valid_http_method",
+      "start_line": 99,
+      "end_line": 110,
+      "raw_sha256": "a101f89d2056f59e23b28f56ee3c6e419bc7dd210b9e44db631628bbad0da1a3",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__handler.py",
+      "file_raw_sha256": "e6b9eca77668a8715629db50d16067a6cb731f12d4386ad46949e0042ad5e4f8",
+      "function": "get_attr",
+      "start_line": 256,
+      "end_line": 269,
+      "raw_sha256": "0dd37a3b88f2f62bb208007a5d0d924e149be737891f75981d202ff3ced74fda",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__model__document.py",
+      "file_raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "function": "run_method",
+      "start_line": 1243,
+      "end_line": 1264,
+      "raw_sha256": "d0b445fa5d1e45d936a555a93afc2a53e99d8e375f0fd85bb3874128bba92270",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__model__document.py",
+      "file_raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "function": "check_permission",
+      "start_line": 395,
+      "end_line": 398,
+      "raw_sha256": "beb09dda363548c4cd9392474d566851833757c3ddafcde063d73c29fcab3dbb",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__model__document.py",
+      "file_raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "function": "check_if_latest",
+      "start_line": 1086,
+      "end_line": 1115,
+      "raw_sha256": "5a94d509b3d5d9269f70eaaf01f69cc09e8b1c119e8603c68c1ef66869c91f97",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    },
+    {
+      "file": "apps__frappe__frappe__model__document.py",
+      "file_raw_sha256": "3a50920d6a2f820ed180a2e4de716ba1083b50b2a554e2e3e06c0536121ba150",
+      "function": "apply_fieldlevel_read_permissions",
+      "start_line": 955,
+      "end_line": 985,
+      "raw_sha256": "b4d4dde80ac6f8a5b927a336b5db92de489d502a60ab2ede6036601f34e41521",
+      "slice_mode": "INCLUSIVE_LINES_PRESERVE_INDENT_AND_LINE_ENDINGS"
+    }
+  ],
+  "discovery_scope": "23 deployed Python modules with permission/user/role/boot/session/server_script/client names;plus5Inspector transport/schema/frontend files;not global API capability proof",
+  "capabilities": [
+    {
+      "endpoint": "frappe.handler.run_doc_method",
+      "fixed_document_type": "Permission Inspector",
+      "fixed_method": "debug",
+      "fixed_target_doctype": "Item",
+      "fixed_permission_type": "read",
+      "mode": "NATIVE_VIRTUAL_DIAGNOSTIC_WITH_NATIVE_DOCUMENT_PERMISSION_AND_METHOD_WHITELIST",
+      "executed": true
+    },
+    {
+      "endpoint": "frappe.core.doctype.user.user.get_all_roles",
+      "mode": "GLOBAL_ACTIVE_ROLE_CATALOG_NOT_TARGET_EFFECTIVE_ROLE_SET",
+      "executed": false
+    },
+    {
+      "endpoint": "frappe.core.doctype.user.user.get_perm_info",
+      "mode": "ROLE_PERMISSION_CATALOG_NOT_CURRENT_USER_ROLE_SET",
+      "executed": false
+    },
+    {
+      "endpoint": "frappe.core.doctype.user_permission.user_permission.get_user_permissions",
+      "mode": "PER_USER_PERMISSION_CACHE_NOT_FULL_MERGED_HOOK_CACHE_OR_SNAPSHOT",
+      "executed": false
+    },
+    {
+      "endpoint": "frappe.sessions.get",
+      "mode": "NO_WHITELIST_IN_INSPECTED_SOURCE_BOOT_HAS_METADATA_SIDE_EFFECTS",
+      "executed": false
+    },
+    {
+      "endpoint": "frappe.sessions.clear",
+      "mode": "SESSION_UPDATE_COMMIT_NOT_READ_ONLY",
+      "executed": false
+    }
+  ],
+  "virtual_schema": {
+    "is_virtual": 1,
+    "issingle": 1,
+    "declared_read_role": "System Manager",
+    "db_insert_db_update": "NO_OP_IN_SELECTED_CONTROLLER",
+    "frontend": "DISABLE_SAVE_AND_FIXED_FRM_CALL_DEBUG"
+  },
+  "native_transport": "run_doc_method constructs document check_permission=True;checks bound debug whitelist+HTTP method;field read filtering on return",
+  "runtime_read_chain": "PermissionInspector.debug -> has_permission(debug=True,explicit_original_user,Itemdoc) -> get_doc_permissions -> get_role_permissions(debug=True) -> get_roles uses role cache and automatic roles",
+  "side_effect_boundary": "NO_STOCK_OR_PERMISSION_MUTATION_REQUEST;normal auth/cache/log metadata may occur;Document.run_method invokes generic hooks/notifications/webhooks/server_script hooks,actual merged hook/webhook configuration not exported so no absolute zero DB or external side-effect claim",
+  "source_capture_timing": "CURRENT_SELECTED_SOURCE_BEFORE_NATIVE_DIAGNOSTIC;NOT_ATOMIC_OR_LOADED_PROCESS_PROOF",
+  "raw_slice_tool_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0398/native-history-proof.py",
+    "integrity_sha256": "072763f01f6b4e3e77bc099ab06438f0e972f5dc6d4906a8ec5bc93096378e67"
+  },
+  "replay_python": "3.14.3",
+  "framework_DB_Redis_import_or_direct_access": false,
+  "vendor_source_in_first_party": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "4304180a08fa946f1bff8339e6aa1e8ebfea4021750a06081d82082bd5776a35"
+}

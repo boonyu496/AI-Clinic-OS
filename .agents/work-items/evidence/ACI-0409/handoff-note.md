@@ -1,0 +1,5 @@
+## codex@host | 2026-10-15T12:17:24.286689+08:00 | ACI0408签收 / ACI0409原生运行态权限诊断待独立复核
+
+AP040801接受Cursor VR040801/5c6a305377a33d7fae8211a8c913841daf02fc49全38，仅离线核验/397重放，原unverified/激活FAIL/historyBLOCKED和408分类器原字节保持。409发现原生PermissionInspector virtual白名单debug及native文档权限检查，固定同三Item/read/显式原Inventory用户，沿401既有管理员只读权限配置授权，1loginPOST+17GET全200，三诊断同6运行态角色/read均true、scope两个快照一致。28所选source/raw链及私有选中角色/权限片段绑定，非有效角色cache新鲜度/全queryfilter/hookcache或atomic证明。最初旧引用校验在登录前失败0HTTP/stderr保留，后按401已验证selectedlocator仅读固定字段成功，不扫凭据不赋权。5顶层/12失败子例和实际18分开，strict6/raw/治理25需求/fullscope见verification；私有C:/Temp/ACI-0409-private-review.md。
+
+409 DRAFT/AWAITING_VALIDATION，独立exactsource/native后owner。Document.run_method通用hooks/notifications/webhooks/server-script实际配置未导出，不宣称绝对零DB/外部副作用；只发固定诊断和读取，0业务库存权限mutation请求。合并hook/scriptcache/范围查询过滤/一致性方法/父单/完整历史预留/批次数量价值/备份审计回退/写权和临床Release保持未验，不改408旧五项输出使其放行。ERP经营/Medplum临床/Knowledge和权限审计医生确认UI7/server/旧APVR原件保持；未框架DBRedis/清cache/赋权/业务UI/API/schema/迁移依赖/控制代码/库存临床写/PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验。建议karpathy-guidelines，GO_LIVE_WITHHELD。

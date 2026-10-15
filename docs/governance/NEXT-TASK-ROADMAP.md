@@ -635,3 +635,8 @@ AP040601接受406全38；407actual20GET/八metadata/20source和core字段、指�
 ## ACI0407签收 / ACI0408离线证据门禁待独立复核
 
 AP040701接受407全38；408落实397/400原合同，当前401-407七观察+来源/scope9包离线绑定，397三原计划整个JSON重放相同。软件已自测待独立review/owner；400五项完整性均NOT_SATISFIED，实际历史读取BLOCKED。后续补有效角色/完整权限/脚本/合并cachehooks及可复现无业务变动一致性方法；现有授权原生路径不能导出时先明确支持入口/具体授权，不再用空列表/metadata替代。无新HTTP/SSH/库存临床UI发布写，GO_LIVE_WITHHELD。
+
+
+## ACI0408签收 / ACI0409原生运行态权限诊断待独立复核
+
+AP040801接受408全38，historyBLOCKED保持。409原生PermissionInspector debug，沿401既有管理只读授权1loginPOST+17GET200，显式原Inventory三Item同6有效角色/readtrue，scope前后一致，28源及原选中片段保留。独立exactsource/native后owner；不是cache freshness/mergedhooks/scriptcache/queryfilter全集/atomic/历史清除，通用doc事件外部副作用未导出不称绝对零DB。继续受支持运行态导出与一致性方法，不猜API/DBRedis/清cache/赋权或库存临床发布写。

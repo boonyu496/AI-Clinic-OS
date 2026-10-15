@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-040801",
+  "work_item_id": "ACI-0408",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "5c6a305377a33d7fae8211a8c913841daf02fc49",
+  "commands": [
+    "detached checkout of final source 5c6a3053 parent and review_base 7bf434c5 tree 3dfd8e4f; evidence commit d7540f31 was not the review source",
+    "independent binding of cumulative 38 paths and AP-040701 38 paths at 2c033d84",
+    "offline replay of the original 400 contract, nine frozen packets, and the unchanged 397 prepare_plan against three original plans",
+    "C:\\msys64\\mingw64\\bin\\python3.14.exe -B .agents/work-items/evidence/ACI-0408/test-history-readiness.py",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 7bf434c57c7a20a30c2eb0351751c3a39fc639f0",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the history-readiness document and request ledger",
+    "Ajv validation of six source JSON contracts"
+  ],
+  "results": [
+    {
+      "command": "Final source 5c6a3053 review_base 7bf434c5 tree 3dfd8e4f: cumulative 38 bindings match and contain no business or control code; AP-040701 binds 2c033d84 and 38 paths while the original unverified sentences and activation FAIL stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0408-VR-040801/conclusion.md",
+        "integrity_sha256": "999e342b62724e4af6a967cffd8e64c558b8d0ea7fb1a033796ce6385d814bc9"
+      }
+    },
+    {
+      "command": "Nine frozen packets match their bindings and the review base; the unchanged 397 tool replays three plans whose entire JSON equals the original plans",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0408-VR-040801/conclusion.md",
+        "integrity_sha256": "999e342b62724e4af6a967cffd8e64c558b8d0ea7fb1a033796ce6385d814bc9"
+      }
+    },
+    {
+      "command": "The classifier keeps all five completeness requirements NOT_SATISFIED and history reading BLOCKED; it has no branch that grants future completeness, history reads, or writes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0408-VR-040801/conclusion.md",
+        "integrity_sha256": "999e342b62724e4af6a967cffd8e64c558b8d0ea7fb1a033796ce6385d814bc9"
+      }
+    },
+    {
+      "command": "Six readiness tests including 27 semantic rejections, governance, Ajv on six JSON contracts, and 25 requirement contracts pass; no new HTTP, SSH, or credential read was performed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0408-VR-040801/conclusion.md",
+        "integrity_sha256": "999e342b62724e4af6a967cffd8e64c558b8d0ea7fb1a033796ce6385d814bc9"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0408-VR-040801/conclusion.md",
+        "integrity_sha256": "999e342b62724e4af6a967cffd8e64c558b8d0ea7fb1a033796ce6385d814bc9"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 5c6a305377a33d7fae8211a8c913841daf02fc49 parent 7bf434c57c7a20a30c2eb0351751c3a39fc639f0 review_base 7bf434c57c7a20a30c2eb0351751c3a39fc639f0 tree 3dfd8e4fe617cb89ea1fdfb1290279b6cd39be62",
+    "Evidence commit d7540f3191e2ff7b405aee48e2ff50c10264b32e is not the reviewed source",
+    "Limited prior acceptance AP-040701 of 2c033d8402371dd584463457ce26d384b5cafb52 and VR-040701",
+    "Offline classification of frozen observations and the original 397 plan tool only; no new ERP call, PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0408 was not granted and was not signed by this review",
+    "This software PASS does not lift BLOCKED_PERMISSION_AND_SNAPSHOT_COMPLETENESS or authorize a history read",
+    "The five current runtime requirements remain NOT_SATISFIED: effective roles and cache, scoped permissions and query filters, permission-query scripts, merged hooks and script cache, and a no-business-change consistency method",
+    "Digest equality proves the frozen bytes were replayed; it does not prove semantic completeness of roles, permissions, scripts, or hooks",
+    "The accidental isolated edit of two 406 files was not present in the committed diff; committed 406 evidence bytes equal the review base",
+    "Real history, reservations, batch quantity and value, audited backup and rollback, write authorization, and clinical or Release gates remain unproven",
+    "No new HTTP, SSH, credential use, PG, FHIR, clinical E2E, remote CI, build, merge, or deployment was run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0408-VR-040801/conclusion.md",
+      "integrity_sha256": "999e342b62724e4af6a967cffd8e64c558b8d0ea7fb1a033796ce6385d814bc9"
+    }
+  ],
+  "integrity_sha256": "0d1ca7542274f438bc579b8b107d8ddd7b90f69efe47bfab3c9b5c754de703ca"
+}

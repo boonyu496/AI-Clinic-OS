@@ -378,3 +378,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0408历史读取前置证据核验](./governance/ACI-0408-W12-HISTORY-READINESS-EVIDENCE-GATE.md)：DRAFT/AWAITING_VALIDATION；400五要求/401-407包分类及397三原计划离线重放；实际历史读取BLOCKED，不产生新权限或库存授权。
+
+
+- [ACI0409原生运行态权限诊断](./governance/ACI-0409-W12-RUNTIME-EVIDENCE-READONLY-ENTRY.md)：DRAFT/AWAITING_VALIDATION；1login+17GET、三Item原Inventory同6角色/readtrue，28源；不清cache新鲜度/mergedhooks/queryfilter/snapshot/历史门禁。
