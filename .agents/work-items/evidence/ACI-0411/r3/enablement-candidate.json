@@ -1,0 +1,137 @@
+{
+  "work_item_id": "ACI-0411",
+  "kind": "R2_ENABLEMENT_CONFIGURATION_CANDIDATE_NOT_DEPLOYED",
+  "R2_source": "a964340dee534a3a5cf7301471764f3e0d145065",
+  "R2_source_approval_scope": "VR-041103_PREDEPLOYMENT_SECURITY_ONLY",
+  "prior_deployed_source": "ec968f7d2e27c0d1ae4aed8fd57e8c20eaa6964c",
+  "review_base_evidence_commit": "9be19bad065503f5db8dca258d0a66765b75dfab",
+  "base_compose_sha256": "3a83802d9ca755e0e4e26cd3d680e0c9af3f1697315b34c424910a4cb390c71f",
+  "prior_overlay_sha256": "6d119e68e4030621b6ab5a9d6648aba5d62357660fbc6a04bba0dc2d69ed90bb",
+  "native_start_sh_sha256": "194a7225d6fb0a49dc0591d1ac450e3ff8060b93ee4a47be503ef40e61bbb48a",
+  "image_ID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+  "image_name": "clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+  "read_only_bundle": "/opt/clinic-os/diagnostics/aci0411/a964340dee534a3a5cf7301471764f3e0d145065",
+  "private_run_root_must_not_exist_before_prepare": "/var/lib/clinic-os/aci0411/r2-run-a964340d",
+  "bundle_files": [
+    {
+      "path": "infra/operations/aci-0411/r2/linux_fixture.py",
+      "raw_sha256": "79d29abb9906d10a300c4998599ff8e92458162203e1e502d08ed45c2521ecda"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/native_collect.py",
+      "raw_sha256": "9b05842d96411c83bbc4f2792143dafe267913d24c5535cf9aa8780e99566182"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/native_configuration.py",
+      "raw_sha256": "e13134c3acd1e1ef37b9e3b6b4c474336cd56b3491010c372c076be378a131ea"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/prepare_run.py",
+      "raw_sha256": "fbd9cdf0d82e9244b29446a9f6bd3f269645667f34121ab807163b8e9d419d46"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/request_evidence.py",
+      "raw_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/snapshot_evidence.py",
+      "raw_sha256": "f84b1d48b8c31de49a03a1daa0cd25cda48eda02bc7fa027e1e9838ffdd254e7"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/test_evidence.py",
+      "raw_sha256": "7478d7819b5a0a4266462998f22e66b36bc87baf8f4cd77c5224ffd215189f70"
+    },
+    {
+      "path": "infra/operations/aci-0411/r2/verify_evidence.py",
+      "raw_sha256": "b4f61ebfcd5b66eaf6c112577a9e2000c3a43259433b7c1ebee25e165b17cb4d"
+    },
+    {
+      "path": "infra/operations/aci-0411/worker_snapshot.py",
+      "raw_sha256": "5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46"
+    }
+  ],
+  "same_workers_threads_timeout_preload": {
+    "workers": 2,
+    "threads": 2,
+    "timeout": 120,
+    "preload": true
+  },
+  "preserve_existing_V1_overlay_and_hooks": true,
+  "enablement_changes": [
+    "erpnext-backend.command",
+    "erpnext-backend.environment.ACI0411_R2_MANIFEST",
+    "erpnext-backend.volumes+readonly_R2_code",
+    "erpnext-backend.volumes+private_R2_run"
+  ],
+  "command_review_only": [
+    "/home/frappe/frappe-bench/env/bin/gunicorn",
+    "--chdir=/home/frappe/frappe-bench/sites",
+    "--bind=0.0.0.0:8000",
+    "--threads=2",
+    "--workers=2",
+    "--worker-class=gthread",
+    "--worker-tmp-dir=/dev/shm",
+    "--timeout=120",
+    "--preload",
+    "--pythonpath=/opt/clinic-os/diagnostics/aci0411/a964340dee534a3a5cf7301471764f3e0d145065/r2",
+    "request_evidence:create_app()"
+  ],
+  "apply_requires_owner_exception_to_no_restart": true,
+  "apply_requires_independent_review_of_this_overlay": true,
+  "new_generation_cannot_prove_old_409_or_411_cache_state": true,
+  "deployment_argv_REVIEW_ONLY": [
+    "docker",
+    "compose",
+    "--env-file",
+    "/etc/clinic-os/operations.env",
+    "-p",
+    "clinic-os-production-operations",
+    "-f",
+    "/etc/clinic-os/production/compose.operations.yml",
+    "-f",
+    "/var/lib/clinic-os/aci0411/deployment-20261015-ec968/observer.compose.json",
+    "-f",
+    "/var/lib/clinic-os/aci0411/r2-enable-a964340d.compose.json",
+    "up",
+    "-d",
+    "--no-deps",
+    "--no-build",
+    "erpnext-backend"
+  ],
+  "rollback_argv_REVIEW_ONLY": [
+    "docker",
+    "compose",
+    "--env-file",
+    "/etc/clinic-os/operations.env",
+    "-p",
+    "clinic-os-production-operations",
+    "-f",
+    "/etc/clinic-os/production/compose.operations.yml",
+    "-f",
+    "/var/lib/clinic-os/aci0411/deployment-20261015-ec968/observer.compose.json",
+    "up",
+    "-d",
+    "--no-deps",
+    "--no-build",
+    "erpnext-backend"
+  ],
+  "rollback_requires_same_owner_window": true,
+  "rollback_restores_configuration_not_prior_worker_memory": true,
+  "run_budget_seconds": 900,
+  "signed_GET_budget": 32,
+  "independent_worker_inventory_required": true,
+  "failure_conditions": [
+    "any source/image/config drift",
+    "unexpected existing run root or symlink or broad permissions",
+    "native health or service failure",
+    "missing per-worker per-item/apps request receipts",
+    "signature, source, actor, scope, version or time mismatch"
+  ],
+  "history_gap_not_solved_by_enablement": true,
+  "native_job_audit_proof_still_required": true,
+  "installation_performed": false,
+  "fresh_run_created": false,
+  "four_gaps_closed": false,
+  "history_read_authorized": false,
+  "go_live": "WITHHELD"
+}

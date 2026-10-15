@@ -1,0 +1,36 @@
+{
+  "work_item_id": "ACI-0411",
+  "native_probe_UTC": "2026-10-15T11:03:01.408555+00:00",
+  "log_directories_inventoried": 2,
+  "log_files_inventoried": 18,
+  "first_probe_selected_scheduler_worker_backup_files": 0,
+  "second_probe_fixed_file": "bench.log",
+  "second_probe_bytes_read": 24488,
+  "second_probe_raw_sha256": "6150e156820a9844cc3ac311898639aa3ba391c1145624f1e5e737cfc99bbaac",
+  "backup_related_markers": 2,
+  "archive_correlated_markers": 0,
+  "DDL_exclusion_markers": 0,
+  "producer_command_markers": 0,
+  "scope_limit": "Only existing bench and site log directories and bench.log; not a claim of global absence",
+  "native_job_consistency_evidence": "NOT_FOUND_IN_BOUNDED_SEARCH_NOT_PROVEN",
+  "SQL_rows_read": 0,
+  "raw_log_text_exported": false,
+  "new_backup_generated": false,
+  "R2_ERP_samples": 0,
+  "all_four_gaps_closed": false,
+  "ten_services_identity_start_image_restart_unchanged": true,
+  "backend_health": "healthy",
+  "new_HTTP_business_requests": 0,
+  "ERP_restart": false,
+  "DB_Redis_connection": false,
+  "cache_clear": false,
+  "permission_grant": false,
+  "raw_private_ref": {
+    "secure_ref": "secure://local/ACI-0411/r3/native-probe-private.json",
+    "raw_sha256": "cf3017872e01caef4874e9129b2972b7fe88a17354951e5f35d523f5ceaf2ff0"
+  },
+  "bench_followup_private_ref": {
+    "secure_ref": "secure://local/ACI-0411/r3/native-bench-followup-private.json",
+    "raw_sha256": "e72e8a153fd6b51b69ac6e01358b4f1053f095cb60d2e53ee91d7308aa6fc9ee"
+  }
+}

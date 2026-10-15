@@ -1,0 +1,36 @@
+{
+  "services": {
+    "erpnext-backend": {
+      "command": [
+        "/home/frappe/frappe-bench/env/bin/gunicorn",
+        "--chdir=/home/frappe/frappe-bench/sites",
+        "--bind=0.0.0.0:8000",
+        "--threads=2",
+        "--workers=2",
+        "--worker-class=gthread",
+        "--worker-tmp-dir=/dev/shm",
+        "--timeout=120",
+        "--preload",
+        "--pythonpath=/opt/clinic-os/diagnostics/aci0411/a964340dee534a3a5cf7301471764f3e0d145065/r2",
+        "request_evidence:create_app()"
+      ],
+      "environment": {
+        "ACI0411_R2_MANIFEST": "/var/lib/clinic-os/aci0411/r2-run-a964340d/manifest.json"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/opt/clinic-os/diagnostics/aci0411/a964340dee534a3a5cf7301471764f3e0d145065",
+          "target": "/opt/clinic-os/diagnostics/aci0411/a964340dee534a3a5cf7301471764f3e0d145065",
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "/var/lib/clinic-os/aci0411/r2-run-a964340d",
+          "target": "/var/lib/clinic-os/aci0411/r2-run-a964340d",
+          "read_only": false
+        }
+      ]
+    }
+  }
+}

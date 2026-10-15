@@ -1,0 +1,24 @@
+{
+  "compose_config_only": true,
+  "base_and_v1_overlay_hashes_match": true,
+  "merged_model_minus_exact_R2_changes_equals_current": true,
+  "all_other_service_models_equal": true,
+  "image_unchanged": true,
+  "same_entrypoint": true,
+  "existing_volumes_and_environments_preserved": true,
+  "changed_fields": [
+    "erpnext-backend.command",
+    "erpnext-backend.environment.ACI0411_R2_MANIFEST",
+    "erpnext-backend.volumes+readonly_R2_code",
+    "erpnext-backend.volumes+private_R2_run"
+  ],
+  "ERP_recreated_reloaded_restarted": false,
+  "deployment_authorized": false,
+  "fresh_manifest_created": false,
+  "raw_private_ref": {
+    "secure_ref": "secure://local/ACI-0411/r3/compose-validate-private.json",
+    "raw_sha256": "57aab272685060e4fd3057524852d34ad1b4c047b037506ef27054ec80fe1941"
+  },
+  "reviewed_R2_source": "a964340dee534a3a5cf7301471764f3e0d145065",
+  "new_overlay_security_review": "PENDING"
+}
