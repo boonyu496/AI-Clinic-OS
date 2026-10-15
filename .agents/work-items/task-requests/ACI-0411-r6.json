@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0411",
+  "correlation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "causation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r6/owner-candidate-scope.md",
+        "integrity_sha256": "71661ebea880f164dfe84e6aa295935be7f7b0aacd0865aeab1c7f39e4d4bddc",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "d23dde24-9588-4dbe-ae4d-0d6dbe0dd22e",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r6/owner-candidate-scope.md",
+      "integrity_sha256": "71661ebea880f164dfe84e6aa295935be7f7b0aacd0865aeab1c7f39e4d4bddc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0411-1",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0411-2",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "同一ACI-0411/W12只准备R6原身份InnoDB事务快照可审候选，拒非InnoDB与全局/DDL证明升级，保持已审启动器/R2/backend，独立复核后owner另批一次；本轮不执行。",
+  "non_goals": [
+    "不准备扩权全局锁路线，不改任何身份权限，不运行真实DB/ERP/SSH/native/旧run",
+    "不返修/重审启动器，不改R5/R2/backend或原APVR/报告",
+    "不把事务导出升级为DDL排除/全局历史/400或整体411通过"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0411.json",
+    ".agents/work-items/handoffs/ACI-0411.md",
+    ".agents/work-items/task-requests/ACI-0411-r6.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r6.json",
+    ".agents/work-items/evidence/ACI-0411/r6/*",
+    "infra/operations/aci-0411/r6/*",
+    "docs/adr/ADR-053-INNODB-TRANSACTION-EVIDENCE.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/README.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "third-party-reference/ACI-0411-R6-MARIADB-SOURCE.md"
+  ],
+  "forbidden_actions": [
+    "不给RELOAD、不root DB、不fallback全局锁、不重启/部署/清cache",
+    "无真实执行许可，不创建真实APPROVED原件/私有可执行plan或新run；不复用已耗尽run",
+    "不声称账号当前必能全量导出/无DDL/全catalog可见，不用合成结果替代实际证据"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://docs/adr/ADR-053-INNODB-TRANSACTION-EVIDENCE.md",
+      "integrity_sha256": "c2f600ff4a63db3e8423bd78ed59da02eaf2d262164bd6ab826cab87b88a0a87",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/independent-execution-review.md",
+      "integrity_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "单一事务路线的完整候选/ADR053/证明边界",
+    "25项本地候选合同/管道回归，复用启动器字节/来源/哈希和治理检查",
+    "exact候选独立软件复核，执行决定仍PENDING，整体门禁保持"
+  ],
+  "acceptance_criteria": [
+    "仅InnoDB单事务；任何出现非InnoDB/未知引擎/缺表/坏归档失败，无过滤或fallback",
+    "新协议/新审批/context区分旧全局锁许可，限制确认/不扩权/不全局锁必填",
+    "输出明确事务前提、schema/DDL未知和全部原门禁；当前权限及工具效果未实测不虚报",
+    "启动器/guard逐字节复用，原R5/R2/backend不改；仅本地相称验证并交他方独立审查"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "b16ed9acc7da576b7403ae247d904196a9f0fd5890c4bc287599854b2706814e"
+}

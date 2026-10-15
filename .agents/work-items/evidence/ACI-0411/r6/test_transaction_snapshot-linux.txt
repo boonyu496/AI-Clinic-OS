@@ -1,0 +1,11 @@
+test_actual_plan_builder_selects_r6_source_but_frozen_transport_layout (__main__.TransactionSnapshotTests.test_actual_plan_builder_selects_r6_source_but_frozen_transport_layout) ... ok
+test_approval_rejects_old_global_lock_or_expanded_permission (__main__.TransactionSnapshotTests.test_approval_rejects_old_global_lock_or_expanded_permission) ... ok
+test_frozen_launcher_guard_and_r2_bytes_preserved (__main__.TransactionSnapshotTests.test_frozen_launcher_guard_and_r2_bytes_preserved) ... ok
+test_non_innodb_anywhere_in_archive_and_lock_statements_fail_closed (__main__.TransactionSnapshotTests.test_non_innodb_anywhere_in_archive_and_lock_statements_fail_closed) ... ok
+test_only_single_transaction_flags_no_global_lock_or_flush (__main__.TransactionSnapshotTests.test_only_single_transaction_flags_no_global_lock_or_flush) ... ok
+test_snapshot_label_never_claims_global_lock_or_ddl_exclusion (__main__.TransactionSnapshotTests.test_snapshot_label_never_claims_global_lock_or_ddl_exclusion) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.076s
+
+OK

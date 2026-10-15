@@ -77,7 +77,13 @@
     "infra/operations/aci-0411/r5/README.md",
     ".agents/work-items/task-requests/ACI-0411-r5-r1-execution.json",
     ".agents/work-items/agent-outputs/ACI-0411-r5-r1-execution.json",
-    ".agents/work-items/evidence/ACI-0411/r5-r1-execution/*"
+    ".agents/work-items/evidence/ACI-0411/r5-r1-execution/*",
+    ".agents/work-items/task-requests/ACI-0411-r6.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r6.json",
+    ".agents/work-items/evidence/ACI-0411/r6/*",
+    "infra/operations/aci-0411/r6/*",
+    "docs/adr/ADR-053-INNODB-TRANSACTION-EVIDENCE.md",
+    "third-party-reference/ACI-0411-R6-MARIADB-SOURCE.md"
   ],
   "forbidden_actions": [
     "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
@@ -99,20 +105,20 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
-    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r5-r1-execution.json",
-    "integrity_sha256": "43ef4bbf2e8010126a6d9bf78d4c0543b95ce2b58592220ca99d68ecdd26a1b7"
+    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r6.json",
+    "integrity_sha256": "14446f1e3e869f51e9aaf9703c682eed0d50494d67a1915315e165261010165f"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/owner-authorization.md",
-    "integrity_sha256": "261062a2ff5a454df4aff2585befc722aadd89dd1d490fddcf972b5bacde6c55"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r6/owner-candidate-scope.md",
+    "integrity_sha256": "71661ebea880f164dfe84e6aa295935be7f7b0aacd0865aeab1c7f39e4d4bddc"
   },
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5-r1-execution.json",
-    "integrity_sha256": "a515869573d9b4ac22480280001ce4ccc9744058bf44214d7b88ac372e6f1507"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r6.json",
+    "integrity_sha256": "d8a2076ba466540c50f15a02b7ff158c9e5398d66c494cbaae5e5e1fbdcdbed6"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/independent-execution-review.md",
     "integrity_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0"
   },
-  "integrity_sha256": "a973910344fb91da61260269a3366bf12c46d9e710ae7206538690fe16b0462d"
+  "integrity_sha256": "9ca73c2c9b51adbfbcb33b2376751dd2deee48d688e691002b573f0e0a3465f9"
 }

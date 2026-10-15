@@ -1,0 +1,25 @@
+{
+  "kind": "ACI0411_R6_INNODB_SNAPSHOT_EXECUTION_APPROVAL",
+  "decision": "PENDING",
+  "principal": "project_owner@ai-clinic-os",
+  "source_sha": "REPLACE_WITH_EXACT_INDEPENDENTLY_REVIEWED_40_CHAR_SHA",
+  "review_sha256": "REPLACE_WITH_RAW_INDEPENDENT_PASS_REPORT_HASH",
+  "bundle_sha256": "REPLACE_WITH_REVIEWED_CLOSED_SOURCE_MAP_CANONICAL_HASH",
+  "execution_context_sha256": "REPLACE_WITH_REVIEWED_LAYOUT_AND_INPUT_CONTEXT_HASH",
+  "scope": {
+    "tenant": "FIXED_EXISTING_TENANT",
+    "clinic": "FIXED_EXISTING_CLINIC",
+    "user": "FIXED_ORIGINAL_INSPECTOR"
+  },
+  "run_id": "aci0411_r5_REPLACE_WITH_24_HEX_UNIQUE_ID",
+  "max_seconds": 30,
+  "expires_at": 0,
+  "native_backup_connection_acknowledged": false,
+  "existing_site_identity_only": true,
+  "no_grant_or_root_fallback": true,
+  "decision_evidence": "PENDING_ACTUAL_OWNER_REPLY_AFTER_INDEPENDENT_REVIEW",
+  "transaction_snapshot_limitations_acknowledged": false,
+  "permission_expansion_authorized": false,
+  "global_read_lock_authorized": false,
+  "no_global_lock_fallback": true
+}

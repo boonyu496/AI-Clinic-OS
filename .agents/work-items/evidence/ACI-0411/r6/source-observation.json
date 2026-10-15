@@ -1,0 +1,18 @@
+{
+  "official_doc": "https://mariadb.com/docs/server/clients-and-utilities/backup-restore-and-import-clients/mariadb-dump",
+  "upstream_fixed_observation": {
+    "commit": "1716bf8fc941cf95aa2c7653bd8fcdfb305f7697",
+    "url": "https://raw.githubusercontent.com/MariaDB/server/1716bf8fc941cf95aa2c7653bd8fcdfb305f7697/client/mysqldump.c",
+    "sha256": "7cbb348656bda083973f8c6f50bf4061a58defa96ed583792829cfe8797abe62",
+    "installed_binary_source_equivalence_proven": false
+  },
+  "source_use": "STATIC_OPTION_PATH_INSPECTION_ONLY_NO_VENDOR_CODE_IN_RUNTIME",
+  "upstream_license": "GPL-2.0-only",
+  "old_native_capability_raw_sha256": "85a843c3945d38fa845c17742ab6bb3ffd2b815fe3bcd3c8cffbee3b282f01d3",
+  "old_help_sha256": "fd5d0b4dd3bf5eb4df7dc17b611a5ce4c05ea221515fcf52acf50adb19540ba7",
+  "single_transaction_present_in_old_help": true,
+  "no_tablespaces_present_in_old_help": true,
+  "current_site_export_privileges_verified": false,
+  "actual_native_job_this_turn": false,
+  "integrity_sha256": "204584886607feb0f636b00127a820d6e00304394c03692e648154bcd7941e34"
+}

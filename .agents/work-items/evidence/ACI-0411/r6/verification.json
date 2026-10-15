@@ -1,0 +1,75 @@
+{
+  "tests": {
+    "test_native_job.py": {
+      "exit": 0,
+      "tests": 19,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-24.04",
+        "-u",
+        "root",
+        "--",
+        "python3",
+        "-B",
+        "/mnt/c/Temp/c411-runtime/infra/operations/aci-0411/r6/test_native_job.py"
+      ],
+      "boundary": "LOCAL_LINUX_SYNTHETIC_ONLY_NO_NATIVE_DATABASE"
+    },
+    "test_transaction_snapshot.py": {
+      "exit": 0,
+      "tests": 6,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-24.04",
+        "-u",
+        "root",
+        "--",
+        "python3",
+        "-B",
+        "/mnt/c/Temp/c411-runtime/infra/operations/aci-0411/r6/test_transaction_snapshot.py"
+      ],
+      "boundary": "LOCAL_LINUX_SYNTHETIC_ONLY_NO_NATIVE_DATABASE"
+    }
+  },
+  "total_tests": 25,
+  "new_protocol": "ACI0411_INNODB_TRANSACTION_SNAPSHOT_V1",
+  "flags": [
+    "--skip-lock-all-tables",
+    "--single-transaction",
+    "--skip-lock-tables",
+    "--quick",
+    "--skip-add-locks",
+    "--skip-disable-keys",
+    "--no-tablespaces",
+    "--comments",
+    "--dump-date"
+  ],
+  "proof_boundary": {
+    "global_read_lock": false,
+    "concurrent_ddl_absence_proven": false,
+    "schema_stability_proven": false,
+    "global_history_snapshot_proven": false,
+    "consistency_precondition": "INNODB_ONLY_AND_NO_CONCURRENT_DDL",
+    "exact_server_snapshot_timestamp_proven": false
+  },
+  "new_runtime_hashes": {
+    "archive_projection.py": "59f36d107a179bd34bb82ebcee378200e86292ca0f753f52822d9e4dc01adf83",
+    "job_contract.py": "f7a7d7311dd3dd97f1e36b06dde117dd2e437ebfb10975ddc3b7e3b5009d285d",
+    "launch_job.py": "0a52ebea36f37a47c6a396a0ea0fa8636b1d7b8751574df494eacd0144ce82c7",
+    "native_job.py": "149275fb92178ed6e566bb99ad52ab3f11d685fe20947762b7aaf93061afe1f2",
+    "prepare_job.py": "7d84d6cdb5a2db18033c3b341358228c099727659f0909f438cef46cd708944a",
+    "process_guard.py": "6f3691b56e89baf7468dd23e6327ca809f93e167b887f8be612b00114a823068",
+    "reconcile.py": "27de4952d2e269eb51d3d4b2b9470773c145bd8857cb58927d793040053fcd83"
+  },
+  "bundle_sha256": "96c983f6b23092025302015496d549b81dcdf66346f2eb74ca68c4a79575396a",
+  "launcher_and_guard_reused_verbatim_from": "7d3db230a47ea703e027d40fa9673a416d128348",
+  "old_r5_r2_backend_unchanged": true,
+  "upstream_or_synthetic_evidence_is_not_real_permission_or_DB_snapshot_proof": true,
+  "native_DB_ERP_SSH_calls": 0,
+  "real_approval_plan_or_run_created": false,
+  "independent_review": "PENDING",
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "f51f9a56954240c7ec303f845ee939d2c6b1c14565d5040c4b418b53afd44de6"
+}
