@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0406",
+  "acceptance_id": "AP-040601",
+  "candidate_sha": "95fee2f73a160db4a885ccc3eabc17d6d83c4cb2",
+  "parent_sha": "7b86805a568ad654d90a81aeb86df60762f2bd14",
+  "review_base_sha": "7b86805a568ad654d90a81aeb86df60762f2bd14",
+  "tree_sha": "ff142945ae6f4bac73380b62f835e918509ed28f",
+  "tag": "freeze/aci-0406-reservation-schema-accepted-20261015",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0406-owner-final-acceptance.json",
+    "integrity_sha256": "dcef4623380990ca35f25b1f9010ca675c84f420ec3fd43feeda43fc670b90f4"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0406/candidate.json",
+    "integrity_sha256": "bd40d6aa2c402ffc0dd188e22ec14674a36187f0d2ce91fa91bde47471b8b866"
+  },
+  "activation_authorized": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "af958ca4d0f319d469c2e557be186c0d28bf00d4157a9803b2adf820bfe830c6"
+}

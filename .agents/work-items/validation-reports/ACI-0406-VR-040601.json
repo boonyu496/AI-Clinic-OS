@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-040601",
+  "work_item_id": "ACI-0406",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "95fee2f73a160db4a885ccc3eabc17d6d83c4cb2",
+  "commands": [
+    "detached checkout of final source 95fee2f7 parent and review_base 7b86805a tree ff142945; evidence commit 94788bd3 was not the review source",
+    "independent binding of cumulative 38 paths and AP-040501 38 paths at 40320980",
+    "private receipt comparison of 31 GETs, eight metadata bundles, two minimal snapshots, and the Work Order child duplicate",
+    "replay of 18 source files and 16 raw slices without importing or executing reservation update functions",
+    "node --test .agents/work-items/evidence/ACI-0406/collect-reservation-schema.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 7b86805a568ad654d90a81aeb86df60762f2bd14",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "prettier --check on the reservation-scope document, request ledger, and collector scripts",
+    "Ajv validation of six source JSON contracts"
+  ],
+  "results": [
+    {
+      "command": "Final source 95fee2f7 review_base 7b86805a tree ff142945: cumulative 38 bindings match and contain no business or control code; AP-040501 binds 40320980 and 38 paths while the original unverified sentences and activation FAIL stay verbatim",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0406-VR-040601/conclusion.md",
+        "integrity_sha256": "aedd4d92dd84e1bcf80038b5aafb35b8e956fa407610389b5561bff10fd1390b"
+      }
+    },
+    {
+      "command": "Saved 31 GETs are all HTTP 200; the initial 10 stop incomplete, one diagnostic is retained, and the final 20 include eight metadata bundles and two equal minimal snapshots",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0406-VR-040601/conclusion.md",
+        "integrity_sha256": "aedd4d92dd84e1bcf80038b5aafb35b8e956fa407610389b5561bff10fd1390b"
+      }
+    },
+    {
+      "command": "Work Order source JSON references Work Order Additional Item twice; the initial unique-name check fails closed, and the final collector merges only identical minimal child fields",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0406-VR-040601/conclusion.md",
+        "integrity_sha256": "aedd4d92dd84e1bcf80038b5aafb35b8e956fa407610389b5561bff10fd1390b"
+      }
+    },
+    {
+      "command": "Eighteen selected source files and sixteen function slices reproduce; nine update or reserve functions were hashed and not executed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0406-VR-040601/conclusion.md",
+        "integrity_sha256": "aedd4d92dd84e1bcf80038b5aafb35b8e956fa407610389b5561bff10fd1390b"
+      }
+    },
+    {
+      "command": "Twenty-two collector-contract tests, governance, Ajv on six JSON contracts, and 25 requirement contracts pass; the 31 GETs were not reissued",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0406-VR-040601/conclusion.md",
+        "integrity_sha256": "aedd4d92dd84e1bcf80038b5aafb35b8e956fa407610389b5561bff10fd1390b"
+      }
+    },
+    {
+      "command": "Formal activation acceptance, actual Release and clinical gates remain withheld; this compatibility PASS does not authorize build, merge, or deploy",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0406-VR-040601/conclusion.md",
+        "integrity_sha256": "aedd4d92dd84e1bcf80038b5aafb35b8e956fa407610389b5561bff10fd1390b"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 95fee2f73a160db4a885ccc3eabc17d6d83c4cb2 parent 7b86805a568ad654d90a81aeb86df60762f2bd14 review_base 7b86805a568ad654d90a81aeb86df60762f2bd14 tree ff142945ae6f4bac73380b62f835e918509ed28f",
+    "Evidence commit 94788bd3ff16cd57ee18ce53836d99664b7d34ee is not the reviewed source",
+    "Limited prior acceptance AP-040501 of 403209804651195cef4ca49b27d37b46b3e1f631 and VR-040501",
+    "Saved native reservation metadata receipt and offline source slices only; no new ERP call, PostgreSQL, FHIR, or clinic workflow"
+  ],
+  "unverified_items": [
+    "Owner acceptance of ACI-0406 was not granted and was not signed by this review",
+    "The 31 native GETs were re-read from the private receipts and were not reissued",
+    "Schema presence and matching field types are not live business use, unused-process clearance, or clearance of every production or subcontract reservation",
+    "The two raw Work Order Additional Item field arrays were not both retained; the diagnostic keeps equal field counts and the final receipt records one identical minimal-field merge",
+    "The selected source was declared before the native metadata reads; this is not an atomic snapshot or loaded-process proof",
+    "Runtime cache, merged hooks, parent-document scope, global history, batch quantity and value, audited rollback, and write authorization remain unproven",
+    "Legacy purchase-order and other applicable production or subcontract flows remain reserved",
+    "Native reads can leave cache or log metadata, and getdoctype also places user settings on the HTTP response; those settings were not retained and were not a stock write",
+    "Real ERP writes, PG, FHIR, clinical E2E, remote CI, build, merge, and deployment were not run"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0406-VR-040601/conclusion.md",
+      "integrity_sha256": "aedd4d92dd84e1bcf80038b5aafb35b8e956fa407610389b5561bff10fd1390b"
+    }
+  ],
+  "integrity_sha256": "e43e8cbcf809902e9afb4361b4189e3da16df8191741babb09f864ea2f96233b"
+}

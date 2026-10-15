@@ -1,0 +1,140 @@
+TAP version 13
+# Subtest: 20 fixedGETs:8 minimal schema bundles plus2 scope snapshots;not live usage/permission proof
+ok 1 - 20 fixedGETs:8 minimal schema bundles plus2 scope snapshots;not live usage/permission proof
+  ---
+  duration_ms: 4.9397
+  ...
+# Subtest: identity mismatch
+ok 2 - identity mismatch
+  ---
+  duration_ms: 0.308
+  ...
+# Subtest: Item scope mismatch
+ok 3 - Item scope mismatch
+  ---
+  duration_ms: 0.2192
+  ...
+# Subtest: default company missing
+ok 4 - default company missing
+  ---
+  duration_ms: 0.7887
+  ...
+# Subtest: warehouse company mismatch
+ok 5 - warehouse company mismatch
+  ---
+  duration_ms: 0.3217
+  ...
+# Subtest: after unit drift
+ok 6 - after unit drift
+  ---
+  duration_ms: 0.5021
+  ...
+# Subtest: missing docs
+ok 7 - missing docs
+  ---
+  duration_ms: 0.3115
+  ...
+# Subtest: wrong root
+ok 8 - wrong root
+  ---
+  duration_ms: 0.3447
+  ...
+# Subtest: duplicate schema
+ok 9 - duplicate schema
+  ---
+  duration_ms: 0.4609
+  ...
+# Subtest: fields missing
+ok 10 - fields missing
+  ---
+  duration_ms: 0.4737
+  ...
+# Subtest: field type invalid
+ok 11 - field type invalid
+  ---
+  duration_ms: 0.3262
+  ...
+# Subtest: field name invalid
+ok 12 - field name invalid
+  ---
+  duration_ms: 0.2139
+  ...
+# Subtest: Link option invalid
+ok 13 - Link option invalid
+  ---
+  duration_ms: 0.7749
+  ...
+# Subtest: missing child
+ok 14 - missing child
+  ---
+  duration_ms: 0.256
+  ...
+# Subtest: duplicate fields
+ok 15 - duplicate fields
+  ---
+  duration_ms: 0.491
+  ...
+# Subtest: HTTP403 notabsence
+ok 16 - HTTP403 notabsence
+  ---
+  duration_ms: 0.2547
+  ...
+# Subtest: transport/parse failure doesnot leak secrets
+ok 17 - transport/parse failure doesnot leak secrets
+  ---
+  duration_ms: 0.3007
+  ...
+# Subtest: public endpoint
+ok 18 - public endpoint
+  ---
+  duration_ms: 0.4969
+  ...
+# Subtest: URL credentials
+ok 19 - URL credentials
+  ---
+  duration_ms: 0.1172
+  ...
+# Subtest: configuredscope mismatch
+ok 20 - configuredscope mismatch
+  ---
+  duration_ms: 0.081
+  ...
+# Subtest: same child schema referenced twice by table fields is deduplicated with exact normalized field equality
+ok 21 - same child schema referenced twice by table fields is deduplicated with exact normalized field equality
+  ---
+  duration_ms: 0.9052
+  ...
+# Subtest: conflicting duplicate child schema fails closed
+ok 22 - conflicting duplicate child schema fails closed
+  ---
+  duration_ms: 0.4307
+  ...
+# Subtest: all repeated minimal child field arrays remain retained for independent comparison
+ok 23 - all repeated minimal child field arrays remain retained for independent comparison
+  ---
+  duration_ms: 1.5833
+  ...
+# Subtest: dynamic link and targeted SRE Select options are retained as exact strings
+ok 24 - dynamic link and targeted SRE Select options are retained as exact strings
+  ---
+  duration_ms: 0.6458
+  ...
+# Subtest: Dynamic Link options malformed fail closed
+ok 25 - Dynamic Link options malformed fail closed
+  ---
+  duration_ms: 0.4337
+  ...
+# Subtest: Select options malformed fail closed
+ok 26 - Select options malformed fail closed
+  ---
+  duration_ms: 0.2727
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.9467

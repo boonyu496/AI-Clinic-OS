@@ -625,3 +625,8 @@ AP040401接受404全38；405原Inventory18GET200，三精确Item list/count各1�
 ## ACI0405签收 / ACI0406生产分包预留结构待独立复核
 
 AP040501接受405全38；406final20GET200/八metadata/18source和core字段匹配，初轮10+诊断1/合法重复子表修复均保留，22mock。独立exactsource/raw/native后owner；结构不证实际使用或全预留/历史，legacyPO/其它适用流程/父单scope/cachehooks/atomic/批次审计备份回退/写权仍未验，不得重复空历史或执行更新dryrun。UI与三包装保持，GO_LIVE_WITHHELD。
+
+
+## ACI0406签收 / ACI0407旧分包与SRE引用结构待独立复核
+
+AP040601接受406全38；407actual20GET/八metadata/20source和core字段、指定枚举对应，406+407共15根覆盖所查SRE声明引用，26mock且保留每次子表最小数组。独立exactsource/raw/native后owner；结构不证业务使用/全ERP流程/全历史预留/父单scope/runtime角色cachehooks/atomic/批次审计备份回退写权，不重复空历史或执行更新dryrun。UI与三包装保持，GO_LIVE_WITHHELD。

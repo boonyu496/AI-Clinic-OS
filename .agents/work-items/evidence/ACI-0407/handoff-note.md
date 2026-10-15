@@ -1,0 +1,5 @@
+## codex@host | 2026-10-15T10:31:07.684028+08:00 | ACI0406签收 / ACI0407旧采购分包与SRE结构引用待独立复核
+
+AP040601接受Cursor VR040601/95fee2f73a160db4a885ccc3eabc17d6d83c4cb2全38，仅八类结构来源，原unverified/激活FAIL/406重复数组限制和旧APVR/UI保留。407actual20GET200/八metadata/两个scope单位默认公司配置快照一致；20部署源/八core所有字段、DynamicLink与指定Select匹配。当前407+406共15根覆盖所查SRE voucher/from-voucher声明枚举，legacyPO/拣货/收货/JobCard/入站分包/领料关联结构登记，非实际业务或全流程预留清除。逐次schema_occurrences最小数组保留可独立比对。首次源SSH失败只有工具断言，exit/rawstderr未存；同既有入口重试成功未改网络权限，1原生batch20。26mock只证collector，strict6/raw/治理25需求/fullscope见verification，私有C:/Temp/ACI-0407-private-review.md。
+
+407 DRAFT/AWAITING_VALIDATION，独立exactsource/native后owner。业务使用/父单scope/全历史预留/runtime角色cachehooks/atomic/批次数量价值/审计备份回退/写权未验，不能重复空历史或执行计算更新dryrun。0业务UI/API/schema/迁移依赖/控制改动；ERP经营/Medplum临床/Knowledge及权限审计医生确认UI7/server保持，三包装沿用，未Adminlogin/赋权/DBRedis/库存临床写/PGFHIR/临床E2E/build/push/merge/deploy/自身独立终验。建议karpathy-guidelines，GO_LIVE_WITHHELD。

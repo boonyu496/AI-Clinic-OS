@@ -372,3 +372,6 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 
 - [ACI0406生产分包预留范围](./governance/ACI-0406-W12-PRODUCTION-SUBCONTRACT-RESERVATION-SCOPE.md)：DRAFT/AWAITING_VALIDATION；八原生metadata/18部署源/字段对应，final20GET与初轮10诊断1分开，非业务使用/全预留。
+
+
+- [ACI0407旧采购分包与SRE引用](./governance/ACI-0407-W12-LEGACY-RESERVATION-REFERENCE-SCOPE.md)：DRAFT/AWAITING_VALIDATION；20GET/八metadata/20源、406+407共15根覆盖所查SRE枚举，最小重复数组保留，非业务使用/全流程预留。

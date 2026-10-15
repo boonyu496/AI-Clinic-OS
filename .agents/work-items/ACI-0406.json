@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0406",
   "title": "W12生产分包预留来源与原生schema范围核证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -112,12 +112,16 @@
     "integrity_sha256": "a703b48b752ddbf63a5cce7656ef57b1588c68b0aebcf9f65f0df17963a7e419"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0406/owner-authorization.md",
-    "integrity_sha256": "c92b26c059529ef0534e24f9a13a6fd7b583fb736bdd0c808b9c3ff051254838"
+    "uri": "repo://.agents/work-items/approvals/ACI-0406-owner-final-acceptance.json",
+    "integrity_sha256": "dcef4623380990ca35f25b1f9010ca675c84f420ec3fd43feeda43fc670b90f4"
   },
-  "integrity_sha256": "5ec603b509fb8dcadeb28b623c97d7efd81b38fcdb1a9cb4aab551a47265acc7",
+  "integrity_sha256": "dcfd2cdf4200f335ac03d8a022c614b5c7efd3700390f979f8f5fcec0f348569",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0406.json",
     "integrity_sha256": "440d6bc7950ab091ab77fe093b96240131afb38bc09dd7f109b373a66772e573"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0406-VR-040601.json",
+    "integrity_sha256": "1e60d8223996ed683f35d4dea76aea7e08518c1142ec1c5a3e627a599342dc26"
   }
 }

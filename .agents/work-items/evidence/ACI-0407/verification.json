@@ -1,0 +1,144 @@
+{
+  "work_item_id": "ACI-0407",
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-0.txt",
+        "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-1.txt",
+        "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-2.txt",
+        "integrity_sha256": "91648b124367b9217fe6e4b451580c6a9bfedfa40c8d985ebea22d3219c82c21"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-3.txt",
+        "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+      }
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-4.txt",
+        "integrity_sha256": "6875fc5f2da36228836665fba8d7cae64802412917274242797d977070f92b12"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-5.txt",
+        "integrity_sha256": "7312646ebab8f2bcac2e412f4604f4a3971ae7d73ffdaadcce578e9d7ea1d7e7"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "C:/Temp/aci0379/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "--ignore-path",
+        "C:/Temp/aci0399-empty-ignore",
+        "docs/governance/ACI-0407-W12-LEGACY-RESERVATION-REFERENCE-SCOPE.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/evidence/ACI-0407/collect-reservation-references.mjs",
+        ".agents/work-items/evidence/ACI-0407/collect-reservation-references.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-6.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-7.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/work-items/evidence/ACI-0407/collect-reservation-references.test.mjs"
+      ],
+      "exit_code": 0,
+      "raw_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0407/verification-8.txt",
+        "integrity_sha256": "3fa153487a57c13c039675410444193ba2165356e2e18eef6304f5d1e1b7c3ca"
+      }
+    }
+  ],
+  "strict_schemas": 6,
+  "schema_self_raw": "PASS",
+  "request_contracts": 25,
+  "collector_contract_negative_tests": 26,
+  "mock_boundary": "COLLECTOR_ONLY_ACTUAL_NATIVE20_SEPARATE",
+  "actual_original_Inventory_GETs": 20,
+  "all_HTTP200": true,
+  "native_metadata_types": 8,
+  "source_files": 20,
+  "raw_functions": 16,
+  "private_minimal_snapshots": 2,
+  "minimal_fields_replayed_and_equal": true,
+  "all8_core_JSON_fields_match_native_types_options_and_targeted_Select": true,
+  "all_schema_occurrences_retained_and_verified_against_deduplicated_minimum_fields": true,
+  "SRE_declared_voucher_from_voucher_enums_covered_by_406_407_bounded_union": true,
+  "bounded_union_root_types": 15,
+  "not_global_ERP_workflow_or_business_usage_clearance": true,
+  "first_source_SSH_failure": "SESSION_TOOL_ASSERTION_ONLY_EXIT_STDERR_NOT_SAVED_SECOND_SAME_ENTRY_SUCCEEDED",
+  "source_timing": "CURRENT_SELECTED_SOURCE_BEFORE_NATIVE_METADATA_NOT_ATOMIC_OR_LOADED_PROCESS_PROOF",
+  "accepted406_full38": "GIT_RAW_BOUND_OWNER_AP040601_WITH_ORIGINAL_UNVERIFIED_FAIL_PRESERVED",
+  "old406_405_404_403_402_401_400evidence": "BYTE_UNCHANGED",
+  "acceptedUI7_and_server": "BYTE_UNCHANGED",
+  "source_business_control_paths_changed": 0,
+  "private_hash_marker_scan": "PASS",
+  "current407_status": "AWAITING_VALIDATION_BOUNDED_LEGACY_AND_SRE_REFERENCE_STRUCTURE_ONLY",
+  "business_usage_full_history_parent_cache_hooks_atomic_stock_contract": "NOT_VERIFIED",
+  "own_independent_review": "NOT_PERFORMED",
+  "not_run": "BusinessUsage/historyempty/Script403/Adminlogin/DB/Redis/reservation_functions_or_writes/stockwrite/PG/FHIR/clinicalE2E/build/remoteCI/push/merge/deploy;unchanged old22/106UI tests/screenshots not repeated",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "9aa0b4c9cf4597e1403b0480020180d311dfa2221eab388c17454a735f1f2bb1"
+}
