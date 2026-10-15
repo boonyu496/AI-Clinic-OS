@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0411",
+  "correlation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "causation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/owner-authorization.md",
+        "integrity_sha256": "261062a2ff5a454df4aff2585befc722aadd89dd1d490fddcf972b5bacde6c55",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T14:27:48+00:00",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "10724825-e57c-4140-9050-1d16bf0d57bb",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/owner-authorization.md",
+      "integrity_sha256": "261062a2ff5a454df4aff2585befc722aadd89dd1d490fddcf972b5bacde6c55",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/owner-decision-binding.json",
+      "integrity_sha256": "6b86150c6cb67d078af6d294ab1ef7c1cc6e5d6e319794cb9e6a2a459b67879c",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0411-1",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0411-2",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "按owner新明确许可，对已审R5-R1固定新run先核context后只执行一次，归档/R4对账和独立运行复核；不重审启动器、不修改context或R2/backend。",
+  "non_goals": [
+    "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
+    "不直连DBRedis、不调用get_hooks/get_server_script_map/get_value生成器、清cache/角色重置或运行脚本/任意查询，不导出患者/全量cache/凭据",
+    "不修改vendor/注入debugger或dump进程，不将fixture/新worker/重启后的状态追认为旧409当时证据",
+    "未独立安全复核和部署授权不装入ERP现有worker；无库存/临床/Release写，不自行最终验收",
+    "不重启其他ERP服务；不新建backup/伪造native-job一致性，不凭本次部署采样签收整个411。"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0411.json",
+    ".agents/work-items/handoffs/ACI-0411.md",
+    ".agents/work-items/task-requests/ACI-0411-r5-r1-execution.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r5-r1-execution.json",
+    ".agents/work-items/evidence/ACI-0411/r5-r1-execution/*"
+  ],
+  "forbidden_actions": [
+    "旧run/旧许可不得复用；新run最多一次launcher/native，无自动重试",
+    "context不一致失败关闭，不改context后继续；不修改已审代码/R2/backend/旧证据",
+    "仅原site身份native自身连接/30秒/128MiB；不DBRedisAPI/清cache/赋权/root DB/降级锁/重启",
+    "rawSQL不得回传工作站，不关闭400/411/历史/GO_LIVE门禁"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/pending-new-execution-request.json",
+      "integrity_sha256": "a84a71e1c4923193ee2a4f69f2a81697512b169e7f5c420c9dcc45f6b8e8298c",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/independent-software-review.md",
+      "integrity_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "实际context/layout/源/十服务与新plan核对",
+    "唯一执行记录及真实归档/失败原件、native退出与服务后检",
+    "归档和32份既有R4回执对账、非实施者最终运行复核"
+  ],
+  "acceptance_criteria": [
+    "固定新source/review/bundle/run/context与owner原话绑定，旧run不复用",
+    "现场context不变后最多一次执行，原site身份/上限/失败关闭与服务保护保持",
+    "真实结果和原件逐hash、归档重放及R4对账如实分级；无归档则明确阻断",
+    "他方独立运行复核；整体411/400/历史/GO_LIVE不放行"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "8068f23a6edd7480edd3eacf07960970f9b89373712cffc2619a0caa8be1c359"
+}

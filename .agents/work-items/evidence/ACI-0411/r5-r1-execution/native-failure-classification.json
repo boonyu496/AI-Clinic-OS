@@ -1,0 +1,28 @@
+{
+  "raw_stderr_sha256": "8064145c5ed2b220bb5ab4092a656783f97cbfdae6ea926f96f5028cfc42de7f",
+  "raw_bytes": 157,
+  "native_access_denied": true,
+  "privilege_RELOAD_required": true,
+  "mariadb_error_1227": true,
+  "flush_tables_statement_mentioned": true,
+  "flush_tables_with_read_lock_mentioned": false,
+  "raw_stderr_returned": false,
+  "archive_exists": false,
+  "partial_archive_bytes": 0,
+  "private_client_option_retained": false,
+  "audit_event_names": [
+    "JOB_STARTED",
+    "CONFIG_BOUND",
+    "NATIVE_STARTED",
+    "JOB_FAILED"
+  ],
+  "native_started_count": 1,
+  "host_live_witness_ack_exists": false,
+  "successful_lock_acquisition_proven": false,
+  "lock_hold_duration_proven": false,
+  "host_elapsed_is_not_lock_hold_time": true,
+  "review_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+  "source_sha": "7d3db230a47ea703e027d40fa9673a416d128348",
+  "run_id": "aci0411_r5_53eba5f7de9d450fd9b1e98c",
+  "integrity_sha256": "927ea6da0f296fa69dbb5563872a7bf0c5269e06dec05821175cc26deff12abb"
+}

@@ -1,0 +1,505 @@
+{
+  "read_only": true,
+  "native_backup_started_by_readback": false,
+  "host_job_root_exists": true,
+  "host_artifacts": [
+    {
+      "name": "archive.partial.sql.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "audit.jsonl",
+      "bytes": 3170,
+      "sha256": "a87d79853f51ce631964d62970647fc6ecb352baca64ce567796d8a9da895891",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "execute.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "execute.stdout",
+      "bytes": 105,
+      "sha256": "f6acf2bf1047a0394c2a9028b96bba0392dfe990e269e6f9a7a129fbd09468f3",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "guard.json",
+      "bytes": 101,
+      "sha256": "e2b97e0f6d59190409c10f119dd6f3b984b4099849af4f7990f158e18deb0477",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "host-witness-key.hex",
+      "bytes": 64,
+      "sha256": "ce17728921eb1972a0d3f7132f854ef548310dbda584e7cb6f3c5f947a4755ab",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "host-witness.json",
+      "bytes": 7157,
+      "sha256": "192457b73ef5cfb589f3c16305a88df1dd09f74e2b7bc65dd8a25967d7de4528",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "launch-plan.json",
+      "bytes": 200774,
+      "sha256": "238def19f7c680adcd818d111ef3226457d7d6821d971f44fd171501ceb12eb9",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 7582,
+      "sha256": "fd48f4e9dba4bfa967860c39617c4e53269005bf01161778cb371cb08555b5ad",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "native.stderr",
+      "bytes": 157,
+      "sha256": "8064145c5ed2b220bb5ab4092a656783f97cbfdae6ea926f96f5028cfc42de7f",
+      "uid": 0,
+      "mode": "0o600"
+    },
+    {
+      "name": "stage.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 0,
+      "mode": "0o600"
+    }
+  ],
+  "host_execution_witness": {
+    "after": {
+      "clinic-os-production-operations-erpnext-backend-1": {
+        "ID": "898af4249ff008db6198a9a0f92febd2b071a61cd222d296089dbccf9c316438",
+        "health": "healthy",
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-10-15T11:22:25.964858226Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-configurator-1": {
+        "ID": "6b7333e81c3189caf62fa6f721ae2086ead749b28f5d72eac0e0f7f6d1e9ff75",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:25.13107425Z",
+        "state": "exited"
+      },
+      "clinic-os-production-operations-erpnext-frontend-1": {
+        "ID": "ad924ed35ecd01980e83590e5ae2f477511bd26b8132f2bd9197d94344910ba2",
+        "health": "healthy",
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:37.648424335Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-queue-long-1": {
+        "ID": "e303bdf94658526897c415c1718d1df5cc1b6313e0969516d655f27aff58e31c",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:31.03666844Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-queue-short-1": {
+        "ID": "6abc99dec884efcbd6ba893e1f0cb9509f30b58d662c52f9e79f5341013eec4d",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:31.218765074Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-redis-cache-1": {
+        "ID": "9e708f8a80788beb04b40c510d9b5b8ffe7ea56dcd93e2af610d67fa7c1c96ab",
+        "health": "healthy",
+        "image": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+        "restarts": 0,
+        "started": "2026-09-20T04:41:58.244734134Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-redis-queue-1": {
+        "ID": "aef35afa5b1cf54ec23ce307b5df51ddd930c982abca5175551484fed237cbcc",
+        "health": "healthy",
+        "image": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+        "restarts": 0,
+        "started": "2026-09-20T04:41:58.069908293Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-scheduler-1": {
+        "ID": "4c9acd9d3e21fbb8a60974f4ffd2998ce29b2523e82a67870648c9e82acbea6c",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:30.855368765Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-websocket-1": {
+        "ID": "9a7f2e3dee30ec4a5b31bf11c574bb09a2cddf88feec49fe3f37d1da4eefba71",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:31.507085532Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-mariadb-1": {
+        "ID": "67c7447dcd51d426537405516c406ba1a34967c7522e2fb706301b69a0d7b4c9",
+        "health": "healthy",
+        "image": "sha256:79d59758afc91b89b120b0a8904d637f5a3b3e1c4900f29b740d6d46c72fef68",
+        "restarts": 0,
+        "started": "2026-09-20T04:41:58.398289956Z",
+        "state": "running"
+      }
+    },
+    "all_ten_services_unchanged": true,
+    "before": {
+      "clinic-os-production-operations-erpnext-backend-1": {
+        "ID": "898af4249ff008db6198a9a0f92febd2b071a61cd222d296089dbccf9c316438",
+        "health": "healthy",
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-10-15T11:22:25.964858226Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-configurator-1": {
+        "ID": "6b7333e81c3189caf62fa6f721ae2086ead749b28f5d72eac0e0f7f6d1e9ff75",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:25.13107425Z",
+        "state": "exited"
+      },
+      "clinic-os-production-operations-erpnext-frontend-1": {
+        "ID": "ad924ed35ecd01980e83590e5ae2f477511bd26b8132f2bd9197d94344910ba2",
+        "health": "healthy",
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:37.648424335Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-queue-long-1": {
+        "ID": "e303bdf94658526897c415c1718d1df5cc1b6313e0969516d655f27aff58e31c",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:31.03666844Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-queue-short-1": {
+        "ID": "6abc99dec884efcbd6ba893e1f0cb9509f30b58d662c52f9e79f5341013eec4d",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:31.218765074Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-redis-cache-1": {
+        "ID": "9e708f8a80788beb04b40c510d9b5b8ffe7ea56dcd93e2af610d67fa7c1c96ab",
+        "health": "healthy",
+        "image": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+        "restarts": 0,
+        "started": "2026-09-20T04:41:58.244734134Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-redis-queue-1": {
+        "ID": "aef35afa5b1cf54ec23ce307b5df51ddd930c982abca5175551484fed237cbcc",
+        "health": "healthy",
+        "image": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+        "restarts": 0,
+        "started": "2026-09-20T04:41:58.069908293Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-scheduler-1": {
+        "ID": "4c9acd9d3e21fbb8a60974f4ffd2998ce29b2523e82a67870648c9e82acbea6c",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:30.855368765Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-erpnext-websocket-1": {
+        "ID": "9a7f2e3dee30ec4a5b31bf11c574bb09a2cddf88feec49fe3f37d1da4eefba71",
+        "health": null,
+        "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "restarts": 0,
+        "started": "2026-09-23T07:08:31.507085532Z",
+        "state": "running"
+      },
+      "clinic-os-production-operations-mariadb-1": {
+        "ID": "67c7447dcd51d426537405516c406ba1a34967c7522e2fb706301b69a0d7b4c9",
+        "health": "healthy",
+        "image": "sha256:79d59758afc91b89b120b0a8904d637f5a3b3e1c4900f29b740d6d46c72fef68",
+        "restarts": 0,
+        "started": "2026-09-20T04:41:58.398289956Z",
+        "state": "running"
+      }
+    },
+    "failure": null,
+    "history_read_authorized": false,
+    "kind": "NATIVE_JOB_HOST_EXECUTION_WITNESS",
+    "live_root_native_witness_observed": false,
+    "native_job_exit": 2,
+    "native_termination_postcheck": {
+      "native_processes_remaining": 0
+    },
+    "owner_approval_sha256": "2a95e4f8666598b377786cb55cf682d8df3b75ebc711d4e97dd642052dd43362",
+    "plan_sha256": "238def19f7c680adcd818d111ef3226457d7d6821d971f44fd171501ceb12eb9",
+    "private_artifacts": [
+      {
+        "name": "manifest.json",
+        "sha256": "fd48f4e9dba4bfa967860c39617c4e53269005bf01161778cb371cb08555b5ad"
+      },
+      {
+        "name": "audit.jsonl",
+        "sha256": "a87d79853f51ce631964d62970647fc6ecb352baca64ce567796d8a9da895891"
+      },
+      {
+        "name": "native.stderr",
+        "sha256": "8064145c5ed2b220bb5ab4092a656783f97cbfdae6ea926f96f5028cfc42de7f"
+      },
+      {
+        "name": "guard.json",
+        "sha256": "e2b97e0f6d59190409c10f119dd6f3b984b4099849af4f7990f158e18deb0477"
+      },
+      {
+        "name": "archive.partial.sql.gz",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "raw_archive_exported_to_workstation": false,
+    "review_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+    "source_sha": "7d3db230a47ea703e027d40fa9673a416d128348"
+  },
+  "failure_diagnostics": {
+    "stage.stderr": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "leaf": "PRIVATE_STDERR_REQUIRES_LOCAL_REVIEW"
+    },
+    "launcher.stderr": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "leaf": "PRIVATE_STDERR_REQUIRES_LOCAL_REVIEW"
+    }
+  },
+  "container": {
+    "run_exists": true,
+    "bundle_exists": true,
+    "native_auth_file_present": false,
+    "raw_SQL_returned": false,
+    "artifacts": [
+      {
+        "name": "archive.partial.sql.gz",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "uid": 1000,
+        "mode": "0o600"
+      },
+      {
+        "name": "audit.jsonl",
+        "sha256": "a87d79853f51ce631964d62970647fc6ecb352baca64ce567796d8a9da895891",
+        "bytes": 3170,
+        "uid": 1000,
+        "mode": "0o600"
+      },
+      {
+        "name": "guard.json",
+        "sha256": "e2b97e0f6d59190409c10f119dd6f3b984b4099849af4f7990f158e18deb0477",
+        "bytes": 101,
+        "uid": 1000,
+        "mode": "0o600"
+      },
+      {
+        "name": "independent-review.md",
+        "sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+        "bytes": 9041,
+        "uid": 1000,
+        "mode": "0o600"
+      },
+      {
+        "name": "manifest.json",
+        "sha256": "fd48f4e9dba4bfa967860c39617c4e53269005bf01161778cb371cb08555b5ad",
+        "bytes": 7582,
+        "uid": 1000,
+        "mode": "0o600"
+      },
+      {
+        "name": "native.stderr",
+        "sha256": "8064145c5ed2b220bb5ab4092a656783f97cbfdae6ea926f96f5028cfc42de7f",
+        "bytes": 157,
+        "uid": 1000,
+        "mode": "0o600"
+      },
+      {
+        "name": "original-items.json",
+        "sha256": "4c2cb417806134f85bdada369bcc8bc5f7647687992bf821606761def928a4f7",
+        "bytes": 3443,
+        "uid": 1000,
+        "mode": "0o600"
+      },
+      {
+        "name": "owner-approval.json",
+        "sha256": "2a95e4f8666598b377786cb55cf682d8df3b75ebc711d4e97dd642052dd43362",
+        "bytes": 962,
+        "uid": 1000,
+        "mode": "0o600"
+      },
+      {
+        "name": "r4-configuration.json",
+        "sha256": "dd577a0f4976536f787de438dba0ef5663ecc39ac3fa64bf3600f54f135ac2c1",
+        "bytes": 3384,
+        "uid": 1000,
+        "mode": "0o600"
+      }
+    ],
+    "manifest": {
+      "source_sha": "7d3db230a47ea703e027d40fa9673a416d128348",
+      "run_id": "aci0411_r5_53eba5f7de9d450fd9b1e98c",
+      "sha256": "fd48f4e9dba4bfa967860c39617c4e53269005bf01161778cb371cb08555b5ad",
+      "owner_approval_sha256": "2a95e4f8666598b377786cb55cf682d8df3b75ebc711d4e97dd642052dd43362",
+      "review_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e"
+    },
+    "archive_R4_replay": {
+      "completed": false,
+      "code": "JOB_NOT_COMPLETED_OR_AUDIT_EVENT_SET_INVALID"
+    },
+    "audit": {
+      "signatures_and_chain_valid": true,
+      "events": [
+        "JOB_STARTED",
+        "CONFIG_BOUND",
+        "NATIVE_STARTED",
+        "JOB_FAILED"
+      ],
+      "codes": [
+        "NATIVE_EXITED_BEFORE_LIVE_ROOT_WITNESS"
+      ],
+      "native_started_events": 1
+    },
+    "guard": {
+      "reason": "NATIVE_EXITED",
+      "native_identity": "3231-223621636",
+      "parent_identity": "3220-223621624"
+    },
+    "native_error_classification": {
+      "access_denied": true,
+      "reload_mentioned": true,
+      "lock_denied": false,
+      "option_error": false,
+      "raw_sha256": "8064145c5ed2b220bb5ab4092a656783f97cbfdae6ea926f96f5028cfc42de7f"
+    },
+    "existing_R4_replay": {
+      "completed": true,
+      "result": {
+        "state": "CORRELATED_REQUEST_LOCAL_OBSERVATIONS_VERIFIED",
+        "workers": 2,
+        "receipts": 32,
+        "source_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+        "request_local_capture_proven": true,
+        "database_cache_freshness_proven": false,
+        "global_history_snapshot_proven": false,
+        "all400requirements_proven": false,
+        "history_read_authorized": false
+      },
+      "manifest_sha256": "0e58f1d063ed415f23eb655a5ff541f1778c8791dd7fa7aa5471efcbdcc02879",
+      "capture_sha256": "2f9fe049ad35bd0cd43c439bfa163f71554e7f49e418e9e02aade85066670eab"
+    }
+  },
+  "native_termination_postcheck": {
+    "native_processes_remaining": 0
+  },
+  "current_services": {
+    "clinic-os-production-operations-erpnext-backend-1": {
+      "ID": "898af4249ff008db6198a9a0f92febd2b071a61cd222d296089dbccf9c316438",
+      "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "started": "2026-10-15T11:22:25.964858226Z",
+      "restarts": 0,
+      "state": "running",
+      "health": "healthy"
+    },
+    "clinic-os-production-operations-erpnext-frontend-1": {
+      "ID": "ad924ed35ecd01980e83590e5ae2f477511bd26b8132f2bd9197d94344910ba2",
+      "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "started": "2026-09-23T07:08:37.648424335Z",
+      "restarts": 0,
+      "state": "running",
+      "health": "healthy"
+    },
+    "clinic-os-production-operations-erpnext-scheduler-1": {
+      "ID": "4c9acd9d3e21fbb8a60974f4ffd2998ce29b2523e82a67870648c9e82acbea6c",
+      "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "started": "2026-09-23T07:08:30.855368765Z",
+      "restarts": 0,
+      "state": "running",
+      "health": null
+    },
+    "clinic-os-production-operations-erpnext-websocket-1": {
+      "ID": "9a7f2e3dee30ec4a5b31bf11c574bb09a2cddf88feec49fe3f37d1da4eefba71",
+      "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "started": "2026-09-23T07:08:31.507085532Z",
+      "restarts": 0,
+      "state": "running",
+      "health": null
+    },
+    "clinic-os-production-operations-erpnext-queue-short-1": {
+      "ID": "6abc99dec884efcbd6ba893e1f0cb9509f30b58d662c52f9e79f5341013eec4d",
+      "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "started": "2026-09-23T07:08:31.218765074Z",
+      "restarts": 0,
+      "state": "running",
+      "health": null
+    },
+    "clinic-os-production-operations-erpnext-queue-long-1": {
+      "ID": "e303bdf94658526897c415c1718d1df5cc1b6313e0969516d655f27aff58e31c",
+      "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "started": "2026-09-23T07:08:31.03666844Z",
+      "restarts": 0,
+      "state": "running",
+      "health": null
+    },
+    "clinic-os-production-operations-erpnext-configurator-1": {
+      "ID": "6b7333e81c3189caf62fa6f721ae2086ead749b28f5d72eac0e0f7f6d1e9ff75",
+      "image": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "started": "2026-09-23T07:08:25.13107425Z",
+      "restarts": 0,
+      "state": "exited",
+      "health": null
+    },
+    "clinic-os-production-operations-erpnext-redis-queue-1": {
+      "ID": "aef35afa5b1cf54ec23ce307b5df51ddd930c982abca5175551484fed237cbcc",
+      "image": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+      "started": "2026-09-20T04:41:58.069908293Z",
+      "restarts": 0,
+      "state": "running",
+      "health": "healthy"
+    },
+    "clinic-os-production-operations-erpnext-redis-cache-1": {
+      "ID": "9e708f8a80788beb04b40c510d9b5b8ffe7ea56dcd93e2af610d67fa7c1c96ab",
+      "image": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+      "started": "2026-09-20T04:41:58.244734134Z",
+      "restarts": 0,
+      "state": "running",
+      "health": "healthy"
+    },
+    "clinic-os-production-operations-mariadb-1": {
+      "ID": "67c7447dcd51d426537405516c406ba1a34967c7522e2fb706301b69a0d7b4c9",
+      "image": "sha256:79d59758afc91b89b120b0a8904d637f5a3b3e1c4900f29b740d6d46c72fef68",
+      "started": "2026-09-20T04:41:58.398289956Z",
+      "restarts": 0,
+      "state": "running",
+      "health": "healthy"
+    }
+  },
+  "integrity_sha256": "3e7006d806ad9c192aac98e41fcd2bdb1a0b4d80dba26639d42e21c4ec23617a"
+}

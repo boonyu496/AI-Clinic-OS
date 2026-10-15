@@ -1,0 +1,111 @@
+{
+  "read_only_preflight": true,
+  "fixed_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "native_backup_started": false,
+  "checked_at_epoch": 1792070988.2193956,
+  "container": {
+    "state": "FIXED_CONTAINER_LAYOUT_AND_NATIVE_SOURCES_MATCH",
+    "layout": {
+      "database_identity_sha256": "03ec53a48db4519548a4ca5d31b640246e29ad66bd2a3dc63c9e0847245bd876",
+      "gid": 1000,
+      "native_binary_path": "/usr/bin/mariadb-dump",
+      "native_binary_sha256": "e1d968b6f2e2f7f7f3630cbd0c0bf616ddc2e6c97c6cc81d3b6113f668e46fff",
+      "native_binary_version": "mariadb-dump  Ver 10.19 Distrib 10.11.18-MariaDB, for debian-linux-gnu (x86_64)",
+      "r4_capture_sha256": "2f9fe049ad35bd0cd43c439bfa163f71554e7f49e418e9e02aade85066670eab",
+      "r4_manifest_sha256": "0e58f1d063ed415f23eb655a5ff541f1778c8791dd7fa7aa5471efcbdcc02879",
+      "site_host": "erp.internal",
+      "uid": 1000
+    },
+    "native_sources": {
+      "frappe/__init__.py": "37c71569cc11c8b4dde82a58fa8277640680e69c3de0460b66a162025fde36fe",
+      "frappe/commands/utils.py": "b94ca959b2e54ce652dc1ab8d799a2240bd9886b69b47ba7fd9cf869da963b62",
+      "frappe/config.py": "70047184964bd113ff99e5e91eac0f4233299a65254c950b42a0bf3d8a87aab0",
+      "frappe/database/__init__.py": "c78ea57b3fee7ca4299ece3e384dd62fa6e655e8d9c6e42f31307db4c20b7b29"
+    },
+    "config_raw_hashes": {
+      "/home/frappe/frappe-bench/sites/common_site_config.json": "101860680d0e0b6015142cfe2df05464c0cfbf35b51ada1f8b07463167227dee",
+      "/home/frappe/frappe-bench/sites/erp.internal/site_config.json": "075aa162f899d7c223070846156c8eef2fa1a2b6602edef088ad353feb582ef6"
+    },
+    "version_only_probe_not_backup": true,
+    "native_backup_started": false,
+    "new_bundle_and_run_absent": true
+  },
+  "state": "PREFLIGHT_PASS_NO_NATIVE_RUN",
+  "services": {
+    "clinic-os-production-operations-erpnext-backend-1": {
+      "ID": "898af4249ff008db6198a9a0f92febd2b071a61cd222d296089dbccf9c316438",
+      "ImageID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "StartedAt": "2026-10-15T11:22:25.964858226Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-erpnext-frontend-1": {
+      "ID": "ad924ed35ecd01980e83590e5ae2f477511bd26b8132f2bd9197d94344910ba2",
+      "ImageID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "StartedAt": "2026-09-23T07:08:37.648424335Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-erpnext-scheduler-1": {
+      "ID": "4c9acd9d3e21fbb8a60974f4ffd2998ce29b2523e82a67870648c9e82acbea6c",
+      "ImageID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "StartedAt": "2026-09-23T07:08:30.855368765Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-erpnext-websocket-1": {
+      "ID": "9a7f2e3dee30ec4a5b31bf11c574bb09a2cddf88feec49fe3f37d1da4eefba71",
+      "ImageID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "StartedAt": "2026-09-23T07:08:31.507085532Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-erpnext-queue-short-1": {
+      "ID": "6abc99dec884efcbd6ba893e1f0cb9509f30b58d662c52f9e79f5341013eec4d",
+      "ImageID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "StartedAt": "2026-09-23T07:08:31.218765074Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-erpnext-queue-long-1": {
+      "ID": "e303bdf94658526897c415c1718d1df5cc1b6313e0969516d655f27aff58e31c",
+      "ImageID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "StartedAt": "2026-09-23T07:08:31.03666844Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-erpnext-configurator-1": {
+      "ID": "6b7333e81c3189caf62fa6f721ae2086ead749b28f5d72eac0e0f7f6d1e9ff75",
+      "ImageID": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "StartedAt": "2026-09-23T07:08:25.13107425Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-erpnext-redis-queue-1": {
+      "ID": "aef35afa5b1cf54ec23ce307b5df51ddd930c982abca5175551484fed237cbcc",
+      "ImageID": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+      "StartedAt": "2026-09-20T04:41:58.069908293Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-erpnext-redis-cache-1": {
+      "ID": "9e708f8a80788beb04b40c510d9b5b8ffe7ea56dcd93e2af610d67fa7c1c96ab",
+      "ImageID": "sha256:520775a41a63e77e06c73e35d2fd9cc15921a609516818796b4ecbb813078bc7",
+      "StartedAt": "2026-09-20T04:41:58.244734134Z",
+      "RestartCount": 0
+    },
+    "clinic-os-production-operations-mariadb-1": {
+      "ID": "67c7447dcd51d426537405516c406ba1a34967c7522e2fb706301b69a0d7b4c9",
+      "ImageID": "sha256:79d59758afc91b89b120b0a8904d637f5a3b3e1c4900f29b740d6d46c72fef68",
+      "StartedAt": "2026-09-20T04:41:58.398289956Z",
+      "RestartCount": 0
+    }
+  },
+  "backend_healthy": true,
+  "deployed_R2_source_hashes": {
+    "infra/operations/aci-0411/r2/linux_fixture.py": "79d29abb9906d10a300c4998599ff8e92458162203e1e502d08ed45c2521ecda",
+    "infra/operations/aci-0411/r2/native_collect.py": "9b05842d96411c83bbc4f2792143dafe267913d24c5535cf9aa8780e99566182",
+    "infra/operations/aci-0411/r2/native_configuration.py": "e13134c3acd1e1ef37b9e3b6b4c474336cd56b3491010c372c076be378a131ea",
+    "infra/operations/aci-0411/r2/prepare_run.py": "fbd9cdf0d82e9244b29446a9f6bd3f269645667f34121ab807163b8e9d419d46",
+    "infra/operations/aci-0411/r2/request_evidence.py": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+    "infra/operations/aci-0411/r2/snapshot_evidence.py": "f84b1d48b8c31de49a03a1daa0cd25cda48eda02bc7fa027e1e9838ffdd254e7",
+    "infra/operations/aci-0411/r2/test_evidence.py": "7478d7819b5a0a4266462998f22e66b36bc87baf8f4cd77c5224ffd215189f70",
+    "infra/operations/aci-0411/r2/verify_evidence.py": "b4f61ebfcd5b66eaf6c112577a9e2000c3a43259433b7c1ebee25e165b17cb4d",
+    "infra/operations/aci-0411/worker_snapshot.py": "5a2d96988c0d4c2076b598f1437fed9a44e6f9149999ac6fdc8009b529cbfc46"
+  },
+  "actual_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "context_not_modified": true,
+  "integrity_sha256": "df08cfed9e1dc746822344a7f8af5b57213cc3064ea9a487cce5a245e6639c6d"
+}

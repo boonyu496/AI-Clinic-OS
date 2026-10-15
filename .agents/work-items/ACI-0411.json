@@ -74,7 +74,10 @@
     ".agents/work-items/evidence/ACI-0411/r5-r1/*",
     "infra/operations/aci-0411/r5/launch_job.py",
     "infra/operations/aci-0411/r5/test_launcher.py",
-    "infra/operations/aci-0411/r5/README.md"
+    "infra/operations/aci-0411/r5/README.md",
+    ".agents/work-items/task-requests/ACI-0411-r5-r1-execution.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r5-r1-execution.json",
+    ".agents/work-items/evidence/ACI-0411/r5-r1-execution/*"
   ],
   "forbidden_actions": [
     "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
@@ -96,20 +99,20 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
-    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r5-r1.json",
-    "integrity_sha256": "4d74a3999bcc20dbbceba6d87821a463abe56183fe650baa65e7e5f670b3b5a6"
+    "uri": "repo://.agents/work-items/task-requests/ACI-0411-r5-r1-execution.json",
+    "integrity_sha256": "43ef4bbf2e8010126a6d9bf78d4c0543b95ce2b58592220ca99d68ecdd26a1b7"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/pending-new-execution-request.json",
-    "integrity_sha256": "a84a71e1c4923193ee2a4f69f2a81697512b169e7f5c420c9dcc45f6b8e8298c"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/owner-authorization.md",
+    "integrity_sha256": "261062a2ff5a454df4aff2585befc722aadd89dd1d490fddcf972b5bacde6c55"
   },
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5-r1.json",
-    "integrity_sha256": "bf44434be205bd5121bbb0acba6e3ecd86e442a526f8f8c405895992db387bb5"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r5-r1-execution.json",
+    "integrity_sha256": "4c1345686c9801f7d7e6662c2116f847e89e87a68c409cedac04097c563683ff"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/independent-software-review.md",
     "integrity_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e"
   },
-  "integrity_sha256": "5baef3284e59acbb8244594cadd2f1fd4b8eadad7cfc4793ad80d369e27c5d31"
+  "integrity_sha256": "02af31a8675d8550785baef6584e5371aee0c17caa0f93395f68e2b38922bcf7"
 }

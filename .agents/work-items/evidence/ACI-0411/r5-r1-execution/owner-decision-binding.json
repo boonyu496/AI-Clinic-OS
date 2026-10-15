@@ -1,0 +1,13 @@
+{
+  "source_sha": "7d3db230a47ea703e027d40fa9673a416d128348",
+  "review_sha256": "52c30603c0b344233a8f6609e4a791c13dcf39dfd9734ec783ae8bd528b1c65e",
+  "bundle_sha256": "d1c517941f4269a198f053a2f964b118fe2f86361971664e6840a9acdc8dc804",
+  "execution_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "run_id": "aci0411_r5_53eba5f7de9d450fd9b1e98c",
+  "decision": "APPROVED_ONE_NEW_ATTEMPT_ONLY",
+  "owner_approval_raw_sha256": "2a95e4f8666598b377786cb55cf682d8df3b75ebc711d4e97dd642052dd43362",
+  "owner_message_raw_sha256": "261062a2ff5a454df4aff2585befc722aadd89dd1d490fddcf972b5bacde6c55",
+  "expires_at": 1792074468,
+  "old_run_authorization_reusable": false,
+  "integrity_sha256": "6b816b6ba863df32625489470b06facd0b955d549ec5a00305358655a004ad81"
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "R5-R1 actual single-run result only; no launcher rereview",
+  "preflight_context": "MATCHED_FIXED_CONTEXT_NO_CHANGE",
+  "stage_and_CLI": "REACHED_NATIVE_NO_STAGE_SYNTAX_OR_CLI_SYS_ERROR",
+  "native_backup": "FAILED_RELOAD_PRIVILEGE_ERROR_1227_DURING_FLUSH_TABLES",
+  "native_audit": [
+    "JOB_STARTED",
+    "CONFIG_BOUND",
+    "NATIVE_STARTED",
+    "JOB_FAILED"
+  ],
+  "producer_failure_code": "NATIVE_EXITED_BEFORE_LIVE_ROOT_WITNESS",
+  "host_live_native_witness": "NOT_OBTAINED_PROCESS_EXITED_BEFORE_ACK",
+  "archive_replay": "BLOCKED_NO_NEW_ARCHIVE",
+  "existing_R4_replay": {
+    "completed": true,
+    "result": {
+      "state": "CORRELATED_REQUEST_LOCAL_OBSERVATIONS_VERIFIED",
+      "workers": 2,
+      "receipts": 32,
+      "source_sha256": "d7f02e737a3897a72cea2d3b5d9b2fbbcaa4303da0ebe7ab5a4eb411ac9724b6",
+      "request_local_capture_proven": true,
+      "database_cache_freshness_proven": false,
+      "global_history_snapshot_proven": false,
+      "all400requirements_proven": false,
+      "history_read_authorized": false
+    },
+    "manifest_sha256": "0e58f1d063ed415f23eb655a5ff541f1778c8791dd7fa7aa5471efcbdcc02879",
+    "capture_sha256": "2f9fe049ad35bd0cd43c439bfa163f71554e7f49e418e9e02aade85066670eab"
+  },
+  "new_snapshot_R4_value_reconciliation": "BLOCKED_NO_NEW_ARCHIVE",
+  "ten_services_unchanged": true,
+  "backend_healthy": true,
+  "native_remaining": 0,
+  "option_file_removed": true,
+  "successful_global_lock_acquisition_or_hold_duration": "NOT_PROVEN",
+  "source_or_R2_backend_modified": false,
+  "all400requirements_proven": false,
+  "old409_R4_freshness_proven": false,
+  "full_catalog_or_history_proven": false,
+  "whole411": "REQUEST_CHANGES",
+  "history": "BLOCKED",
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "fdfca21bef20802b8eddff9b1f48b6eec8c6aed4e74c527fc8c0746c4075dc04"
+}
