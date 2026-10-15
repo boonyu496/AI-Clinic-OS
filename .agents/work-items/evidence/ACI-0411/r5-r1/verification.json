@@ -1,0 +1,45 @@
+{
+  "tests": {
+    "test_launcher.py": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-24.04",
+        "-u",
+        "root",
+        "--",
+        "python3",
+        "-B",
+        "/mnt/c/Temp/c411-runtime/infra/operations/aci-0411/r5/test_launcher.py"
+      ],
+      "exit": 0,
+      "test_count": 5,
+      "boundary": "local Linux root; synthetic processes/mocked Docker; no ERP/database/native dump"
+    },
+    "test_native_job.py": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-24.04",
+        "-u",
+        "root",
+        "--",
+        "python3",
+        "-B",
+        "/mnt/c/Temp/c411-runtime/infra/operations/aci-0411/r5/test_native_job.py"
+      ],
+      "exit": 0,
+      "test_count": 19,
+      "boundary": "local Linux root; synthetic processes/mocked Docker; no ERP/database/native dump"
+    }
+  },
+  "original_regressions_unchanged": true,
+  "new_actual_plan_replay": "actual-plan-red-green.json",
+  "new_backup_attempts": 0,
+  "SSH_or_ERP_requests": 0,
+  "deployment_or_restart": false,
+  "whole411": "REQUEST_CHANGES",
+  "history": "BLOCKED",
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "b59ae2f9f7cf1a332cde9d1b184b0e558260fcbb7bbf0f4e2f619dc2d24a5838"
+}

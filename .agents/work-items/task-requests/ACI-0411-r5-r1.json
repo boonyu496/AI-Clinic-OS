@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0411",
+  "correlation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "causation_id": "b15e3958-027c-49da-8ec9-9f482a613874",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/continuation-scope.md",
+        "integrity_sha256": "f1c1aff628a08f0f1c05da25a2d081418358d773dd3432c90d207fe6bc27c69a",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-20T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "6f8957c7-a112-4844-8cd9-9ff20eb27509",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1/continuation-scope.md",
+      "integrity_sha256": "f1c1aff628a08f0f1c05da25a2d081418358d773dd3432c90d207fe6bc27c69a",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-execution/independent-execution-review.md",
+      "integrity_sha256": "649e7bdfbf314f23e4b508a544b9724b1a072fe5e22152111b837a1701001981",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0411-1",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0411-2",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "同一ACI-0411 / W12 B1 的R5-R1软件受控后继：修真实payload递归替换与CLI sys缺失，实际脚本/CLI回归及独立软件复核；不运行native备份。",
+  "non_goals": [
+    "不改变业务权限/租户临床审计医生确认规则，不改408旧分类器放行",
+    "不直连DBRedis、不调用get_hooks/get_server_script_map/get_value生成器、清cache/角色重置或运行脚本/任意查询，不导出患者/全量cache/凭据",
+    "不修改vendor/注入debugger或dump进程，不将fixture/新worker/重启后的状态追认为旧409当时证据",
+    "未独立安全复核和部署授权不装入ERP现有worker；无库存/临床/Release写，不自行最终验收",
+    "不重启其他ERP服务；不新建backup/伪造native-job一致性，不凭本次部署采样签收整个411。"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0411.json",
+    ".agents/work-items/handoffs/ACI-0411.md",
+    ".agents/work-items/task-requests/ACI-0411-r5-r1.json",
+    ".agents/work-items/agent-outputs/ACI-0411-r5-r1.json",
+    ".agents/work-items/evidence/ACI-0411/r5-r1/*",
+    "infra/operations/aci-0411/r5/launch_job.py",
+    "infra/operations/aci-0411/r5/test_launcher.py",
+    "infra/operations/aci-0411/r5/README.md"
+  ],
+  "forbidden_actions": [
+    "不得执行SSH/ERP/DBRedis/native备份/SQL/全局锁/重启/部署/清cache/赋权。",
+    "不得重用旧run或旧一次许可，真实执行须新source/bundle/review/context/新run的明确单次授权。",
+    "不得改旧审定提交/证据/APVR、R2/backend/V1/R4、原测试或原安全限制；不得签收整体411。"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r5/owner-candidate-authorization.md",
+      "integrity_sha256": "0a23c17db9c41ea7b982ebcf84d93ceb868da954ca5dbb25c1cf8c5d25846022",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0411/r4/independent-runtime-review.md",
+      "integrity_sha256": "b3b2e7301a70ec3f38f18b8287f742e0e28f095687d4d32c9bab0ada11b047d3",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "launch_job.py最小修复与独立test_launcher.py回归",
+    "真实旧plan离线红绿对比及原19项Linux回归",
+    "完整SHA后继/独立软件审核与无执行许可交接"
+  ],
+  "acceptance_criteria": [
+    "原真实plan渲染稳定复现旧SyntaxError；后继compile且plan/11源base64逐值hash不变。",
+    "原CLI复现NameError；后继实际CLI拒绝exit2/稳定JSON/无traceback，替代执行边界success0/failure2。",
+    "新增完整payload/token碰撞/路径引号换行及执行/探针/退出检查回归；旧19项不改且通过。",
+    "原限制与一次授权不可复用；只交软件独立复核，不提升native/400/历史/整体411/GO_LIVE证据等级。"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "476db7af5bfe3ea334929e5cf435420c0093c816b86643dc0046a794d7ac8cb5"
+}

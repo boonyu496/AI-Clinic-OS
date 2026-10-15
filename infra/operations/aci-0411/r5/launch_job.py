@@ -14,6 +14,7 @@ import stat
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 import textwrap
 from job_contract import canonical, digest, private_read, source_hash, write_new, strict_json, validate_plan, LIMIT
@@ -129,9 +130,8 @@ def launch(plan_file, expected_plan_hash, owner_hash, review_hash):
 def confirm_native_exit(run, binary_hash):
     # Host-root controls this fixed script, using the native UID for /proc
     # access without adding CAP_SYS_PTRACE. Never signal an unrelated PID.
-    code = """from pathlib import Path
+    code = 'target=' + repr('--defaults-file=' + run + '/native-client.cnf') + '\nexpected=' + repr(binary_hash) + '\n' + """from pathlib import Path
 import hashlib,json,os
-target=TARGET;expected=EXPECTED
 remaining=0
 for proc in Path('/proc').iterdir():
  if not proc.name.isdigit():continue
@@ -142,16 +142,16 @@ for proc in Path('/proc').iterdir():
   remaining+=1
  except (FileNotFoundError,ProcessLookupError):pass
 print(json.dumps({'native_processes_remaining':remaining}))
-""".replace('TARGET', repr('--defaults-file=' + run + '/native-client.cnf')).replace('EXPECTED', repr(binary_hash))
+"""
     result = subprocess.run(['docker', 'exec', '-u', '1000', '-i', BACKEND, 'python', '-B', '-'], input=code.encode(), capture_output=True, timeout=10)
     if result.returncode:
         raise ValueError('NATIVE_TERMINATION_POSTCHECK_FAILED')
     return strict_json(result.stdout)
 
 def execute_job(plan, bundle, run, host_root, before):
-    stage = '''from pathlib import Path
+    stage = 'p=' + repr(plan) + '\nbundle_path=' + repr(bundle) + '\nrun_path=' + repr(run) + '\n' + '''from pathlib import Path
 import base64,hashlib,json,os,sys
-p=PLAN;root=Path(BUNDLE)
+root=Path(bundle_path)
 assert root.resolve()==root and not root.exists()
 assert os.geteuid()==0
 root.mkdir(mode=0o755);(root/'r5').mkdir();(root/'r2').mkdir()
@@ -166,9 +166,9 @@ for relative,row in p['bundle_files'].items():
 os.setgid(p['layout']['gid']);os.setuid(p['layout']['uid'])
 sys.path.insert(0,str(root/'r5'))
 from prepare_job import make_manifest
-result=make_manifest(p,RUN)
+result=make_manifest(p,run_path)
 print(json.dumps(result))
-'''.replace('PLAN', repr(plan)).replace('BUNDLE', repr(bundle)).replace('RUN', repr(run))
+'''
     compile(stage, '<fixed-native-job-stage>', 'exec')
     staged = subprocess.run(['docker', 'exec', '-u', '0', '-i', BACKEND, 'python', '-B', '-'], input=stage.encode(),
                             capture_output=True, timeout=20)
@@ -176,12 +176,11 @@ print(json.dumps(result))
     if staged.returncode:
         raise ValueError('NATIVE_JOB_STAGE_OR_OWNER_GATE_REFUSED')
     prepared = json.loads(staged.stdout)
-    execute = '''import sys,json
-sys.path.insert(0,BUNDLE+'/r5')
+    execute = 'p=' + repr(prepared) + '\nbundle_path=' + repr(bundle) + '\n' + '''import sys,json
+sys.path.insert(0,bundle_path+'/r5')
 from native_job import run
 from job_contract import canonical,write_new
 from pathlib import Path
-p=PREPARED
 result=run(p['manifest_path'],p['manifest_sha256'],p['owner_approval_sha256'],p['review_sha256'])
 if result['status']=='NATIVE_JOB_COMPLETED_REVIEW_REQUIRED':
  from reconcile import reconcile
@@ -193,7 +192,7 @@ if result['status']=='NATIVE_JOB_COMPLETED_REVIEW_REQUIRED':
   result['reconciliation']='FAILED_NEEDS_REVIEW'
 print(json.dumps(result))
 sys.exit(0 if result['status']=='NATIVE_JOB_COMPLETED_REVIEW_REQUIRED' and result.get('reconciliation')=='PRIOR_R4_VALUE_EQUIVALENCE_VERIFIED' else 2)
-'''.replace('BUNDLE', repr(bundle)).replace('PREPARED', repr(prepared))
+'''
     compile(execute, '<fixed-native-job-execute>', 'exec')
     witness_key = secrets.token_bytes(32)
     write_new(host_root / 'host-witness-key.hex', witness_key.hex().encode())
@@ -207,10 +206,10 @@ sys.exit(0 if result['status']=='NATIVE_JOB_COMPLETED_REVIEW_REQUIRED' and resul
             deadline = time.monotonic() + 70
             while child.poll() is None and time.monotonic() < deadline:
                 if observation is None:
-                    probe = '''
+                    probe = 'run_path=' + repr(run) + '\nexpected_exe=' + repr(plan['layout']['native_binary_sha256']) + '\n' + textwrap.dedent('''
     from pathlib import Path
     import json,hashlib,os,time
-    run=Path(RUN)
+    run=Path(run_path)
     audit=run/'audit.jsonl'
     if not audit.exists():print('{"state":"WAIT"}');raise SystemExit(0)
     rows=[json.loads(v)for v in audit.read_bytes().splitlines()]
@@ -222,11 +221,10 @@ sys.exit(0 if result['status']=='NATIVE_JOB_COMPLETED_REVIEW_REQUIRED' and resul
      exe=hashlib.sha256(Path('/proc/'+str(pid)+'/exe').read_bytes()).hexdigest()
     except FileNotFoundError:print('{"state":"NATIVE_GONE"}');raise SystemExit(0)
     canonical=lambda v:json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
-    assert str(pid)+'-'+stat==n['identity'] and exe==EXPECTED_EXE and argv==n['effective_argv']
+    assert str(pid)+'-'+stat==n['identity'] and exe==expected_exe and argv==n['effective_argv']
     mraw=(run/'manifest.json').read_bytes();m=json.loads(mraw)
     print(json.dumps({'state':'LIVE_NATIVE_OBSERVED','run_id':m['run_id'],'manifest_sha256':hashlib.sha256(mraw).hexdigest(),'native_identity':n['identity'],'native_exe_sha256':exe,'native_argv_sha256':hashlib.sha256(canonical(argv)).hexdigest(),'observed_at_epoch':time.time()}))
-    '''.replace('RUN', repr(run)).replace('EXPECTED_EXE', repr(plan['layout']['native_binary_sha256']))
-                    probe = textwrap.dedent(probe).lstrip()
+    ''').lstrip()
                     compile(probe, '<fixed-live-root-probe>', 'exec')
                     checked = subprocess.run(['docker', 'exec', '-u', '1000', '-i', BACKEND, 'python', '-B', '-'], input=probe.encode(), capture_output=True, timeout=5)
                     if checked.returncode == 0:
@@ -289,14 +287,18 @@ def verify_host(host_root):
         raise ValueError('COMPLETE_HOST_ARTIFACT_SET_REQUIRED')
     return {'host_signature_and_artifact_bindings_verified': True, 'history_read_authorized': False, 'whole411_closed': False}
 
-if __name__ == '__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser()
     for key in ['plan', 'plan-sha256', 'owner-approval-sha256', 'review-sha256']:
         parser.add_argument('--' + key, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         result = launch(args.plan, args.plan_sha256, args.owner_approval_sha256, args.review_sha256)
     except Exception:
         result = {'state': 'FAILED_CLOSED_PRIVATE_EVIDENCE_RETAINED', 'history_read_authorized': False}
     print(json.dumps(result))
-    sys.exit(0 if result['state'] == 'NATIVE_JOB_AND_VALUE_RECONCILIATION_COMPLETED_REVIEW_REQUIRED' else 2)
+    return 0 if result['state'] == 'NATIVE_JOB_AND_VALUE_RECONCILIATION_COMPLETED_REVIEW_REQUIRED' else 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

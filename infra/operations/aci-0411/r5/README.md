@@ -1,5 +1,20 @@
 # ACI-0411 R5 原生一致性作业候选
 
+## R5-R1 软件后继（2026-10-15）
+
+原候选 `12327330f74c200f5badd20c75be122cc1cec5fd` 的一次授权启动已因计划渲染与 CLI 缺少导入失败，native 未启动。旧源码、独立报告、失败原件和 run 保留在其固定提交及 `r5-execution` 证据中；不得复用旧 run 或执行授权。
+
+本后继仅修 `launch_job.py`：计划及路径先以 Python 字面量一次写入固定变量，后接固定脚本，不再对嵌入数据做占位符替换；补齐 `sys` 并提取可测试的 CLI 退出入口。新增 `test_launcher.py` 在实际 subprocess 边界截取全部计划、执行、进程探针及退出检查脚本，验证完整 11 文件来源包、base64 占位符冲突、引号/换行、数据哈希、实际 CLI 拒绝退出及替代执行边界。原 19 项回归保持，不以空字典模板测试替代实际计划渲染。
+
+运行软件回归（Linux）：
+
+```text
+python3 -B infra/operations/aci-0411/r5/test_launcher.py
+python3 -B infra/operations/aci-0411/r5/test_native_job.py
+```
+
+范围和验证见 `.agents/work-items/evidence/ACI-0411/r5-r1/`。后继须独立软件复核；真实执行另需 owner 对新 source、bundle、review、context 和唯一新 run 的明确单次许可。本次仅离线回归，未访问 ERP/数据库、部署或启动备份。R2/backend、原六事件审计、30 秒/128 MiB 限制及全部历史/临床门禁保持。
+
 本目录实现可运行的原配置 native dump、严格离线归档投影、真实进程见证、R4 对账与失败回执；不是另一份空方案。状态仍为 **候选，未运行 ERP 备份**。ADR-052 是 DRAFT，R2 软件和已完成 backend 重建均冻结。
 
 执行者必须先阅读仓库 `AI-ONDUTY.md`、工单/最新 handoff、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、ADR-052 及 exact-SHA 独立报告。不能用先前 backend 重建许可批准本作业。需要 owner 对审定 commit/来源 bundle、execution_context hash、review hash、唯一 run ID 明确批准：一次原生备份连接、全实例写入/DDL 阻塞最多 30 秒。现有 site 身份权限不足则失败，不授予 RELOAD、不用 root 数据库账号、不重试。

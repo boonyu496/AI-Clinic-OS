@@ -1,0 +1,35 @@
+{
+  "actual_historical_plan_raw_sha256": "b809e84c35416ff5780afb54b410bb3940c2c2c93096d8ca4e490ed6fd0272b4",
+  "historical_run_reused": false,
+  "network_or_Docker_called": false,
+  "old_actual_plan": {
+    "exception": "SyntaxError",
+    "line": 3,
+    "offset": 58,
+    "message": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  "successor_actual_plan": {
+    "compile": true,
+    "all_plan_values_equal": true,
+    "bundle_hashes_equal": true,
+    "bundle_files": 11
+  },
+  "old_cli": {
+    "exit": 1,
+    "typed_json": {
+      "state": "FAILED_CLOSED_PRIVATE_EVIDENCE_RETAINED",
+      "history_read_authorized": false
+    },
+    "stderr_empty": false,
+    "missing_sys": true
+  },
+  "new_cli": {
+    "exit": 2,
+    "typed_json": {
+      "state": "FAILED_CLOSED_PRIVATE_EVIDENCE_RETAINED",
+      "history_read_authorized": false
+    },
+    "stderr_empty": true,
+    "missing_sys": false
+  }
+}

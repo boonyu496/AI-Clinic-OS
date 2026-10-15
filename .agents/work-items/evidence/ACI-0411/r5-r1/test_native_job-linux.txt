@@ -1,0 +1,24 @@
+test_bad_schema_scope_sql_or_missing_footer_rejected (__main__.ArchiveTests.test_bad_schema_scope_sql_or_missing_footer_rejected) ... ok
+test_complete_contract_has_no_history_rows_or_old_freshness (__main__.ArchiveTests.test_complete_contract_has_no_history_rows_or_old_freshness) ... ok
+test_complete_replay_and_independent_witness_mismatch (__main__.ArchiveTests.test_complete_replay_and_independent_witness_mismatch) ... ok
+test_crc_hash_size_symlink_and_mode_rejected (__main__.ArchiveTests.test_crc_hash_size_symlink_and_mode_rejected) ... ok
+test_nonempty_up_requires_native_expansion (__main__.ArchiveTests.test_nonempty_up_requires_native_expansion) ... ok
+test_private_fifo_rejected_without_blocking (__main__.ArchiveTests.test_private_fifo_rejected_without_blocking) ... ok
+test_container_symlink_and_hardlink_never_followed_or_chmod (__main__.HostFailureTests.test_container_symlink_and_hardlink_never_followed_or_chmod) ... ok
+test_host_only_hmac_and_artifact_tampering (__main__.HostFailureTests.test_host_only_hmac_and_artifact_tampering) ... ok
+test_timeout_retains_failure_record_and_postcheck (__main__.HostFailureTests.test_timeout_retains_failure_record_and_postcheck) ... ok
+test_kernel_parent_death_before_guard_spawn (__main__.ProcessTests.test_kernel_parent_death_before_guard_spawn) ... ok
+test_missing_witness_preserves_early_native_error (__main__.ProcessTests.test_missing_witness_preserves_early_native_error) ... ok
+test_nonzero_bound_and_deadline_fail (__main__.ProcessTests.test_nonzero_bound_and_deadline_fail) ... ok
+test_real_linux_pipe_compress_exit_guard (__main__.ProcessTests.test_real_linux_pipe_compress_exit_guard) ... ok
+test_audit_mutation_and_failure_never_complete (__main__.ProtocolTests.test_audit_mutation_and_failure_never_complete) ... ok
+test_closed_plan_refuses_before_stage (__main__.ProtocolTests.test_closed_plan_refuses_before_stage) ... ok
+test_generated_stage_execute_probe_and_postcheck_compile (__main__.ProtocolTests.test_generated_stage_execute_probe_and_postcheck_compile) ... ok
+test_native_argv_and_password_not_in_argv (__main__.ProtocolTests.test_native_argv_and_password_not_in_argv) ... ok
+test_owner_exact_layout_gate (__main__.ProtocolTests.test_owner_exact_layout_gate) ... ok
+test_strict_json (__main__.ProtocolTests.test_strict_json) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.787s
+
+OK

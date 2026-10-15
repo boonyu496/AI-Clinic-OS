@@ -1,0 +1,8 @@
+{
+  "errors": {
+    ".agents/work-items/ACI-0411.json": [],
+    ".agents/work-items/task-requests/ACI-0411-r5-r1.json": [],
+    ".agents/work-items/agent-outputs/ACI-0411-r5-r1.json": []
+  },
+  "integrity_sha256": "9735e0c2e7d43078ac421144be870528510745a45bcb05af6c53815c777e4f22"
+}
