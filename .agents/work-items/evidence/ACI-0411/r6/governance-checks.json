@@ -1,0 +1,17 @@
+{
+  "source": "73e6bd020593047c68b201f6ab51008c21f8a3f0",
+  "agent_governance": "PASS",
+  "work_items": "PASS",
+  "handoffs": "PASS tasks=275",
+  "schema_checks": "PASS 3 objects",
+  "sensitive_logs": "PASS selftest and scan",
+  "exact_requirement_gate": "PASS requirements=31 changed_paths=27",
+  "scoped_new_files_prettier": "PASS",
+  "old_index_prefixes": "preserved; baseline format issues remain, no broad format",
+  "full_repo_format": "NOT_RERUN: 4 prior baseline issues remain; no full-green claim",
+  "diff_whitespace": "PASS",
+  "real_execution_or_site_call": "NONE",
+  "application_lint_typecheck_build_or_clinical_E2E": "NOT_RUN: isolated operational candidate only",
+  "software_review": "PENDING",
+  "integrity_sha256": "6a9e1baf8e437eac50e43535752e305c656b4f95e2c770629e689c6cef9c1103"
+}

@@ -114,11 +114,11 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0411-r6.json",
-    "integrity_sha256": "d8a2076ba466540c50f15a02b7ff158c9e5398d66c494cbaae5e5e1fbdcdbed6"
+    "integrity_sha256": "03280b7ca830b34743132540809b7902c48210dc8b5386c52d0617abf32c37a7"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0411/r5-r1-execution/independent-execution-review.md",
-    "integrity_sha256": "5032688135904508d54f2edb1efc92d4d8c9e538a0c3c2f39e0219d2ab5e33c0"
+    "uri": "repo://.agents/work-items/evidence/ACI-0411/r6/independent-candidate-review.md",
+    "integrity_sha256": "2e1032de83111bfa9286060245af8d3e0cac3f7a8d8371d06d0eb8897ead362d"
   },
-  "integrity_sha256": "9ca73c2c9b51adbfbcb33b2376751dd2deee48d688e691002b573f0e0a3465f9"
+  "integrity_sha256": "e65bafe6b33190fac4510bba3e63c4178ce4f099896b592ed7d6b3bf17fe6751"
 }

@@ -1,0 +1,22 @@
+{
+  "decision": "PENDING_NOT_AUTHORIZED",
+  "candidate_source": "73e6bd020593047c68b201f6ab51008c21f8a3f0",
+  "tree": "aa0726c78ffee50a15c9591501affa72c360639f",
+  "bundle_sha256": "96c983f6b23092025302015496d549b81dcdf66346f2eb74ca68c4a79575396a",
+  "consistency_protocol": "ACI0411_INNODB_TRANSACTION_SNAPSHOT_V1",
+  "historical_fixed_context_sha256": "5f1c945a4c3328594e3180114b8ca9f73f2bc512cffb39309b9369203b792215",
+  "prospective_new_protocol_context_sha256": "da41f306c2966a57f9b59a259d7861436dc99e686a6657ab89fb7797ebdc3597",
+  "context_status": "HISTORICAL_VALUES_PROJECTED_TO_NEW_PROTOCOL_NOT_LIVE_VERIFIED",
+  "derivation": "R6 execution_context includes consistency_protocol; all other fields retained from fixed historical inputs",
+  "source_plan_raw_sha256": "238def19f7c680adcd818d111ef3226457d7d6821d971f44fd171501ceb12eb9",
+  "existing_owner_authorizations_reusable": false,
+  "run_id": "NOT_ALLOCATED",
+  "real_approved_plan_created": false,
+  "actual_execution_permitted": false,
+  "future_preflight": "Owner must separately approve new source/review/bundle/context and one unique new run; any live drift from approved context fails closed; never change context and continue",
+  "permission_expansion": false,
+  "global_read_lock": false,
+  "GO_LIVE_WITHHELD": true,
+  "integrity_sha256": "fec0617e1f4d6f56237002381bb7fdd6681a90a23b7a76f6d7101ce88996d4b8",
+  "independent_candidate_report_raw_sha256": "2e1032de83111bfa9286060245af8d3e0cac3f7a8d8371d06d0eb8897ead362d"
+}
