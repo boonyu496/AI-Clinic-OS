@@ -19,7 +19,7 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-20T16:00:00Z",
-      "scope_hash": "e147855a03a058f17f037aed36c7902aca635e79dfeb558fec48c8b2eaa63ef1"
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
     }
   },
   "message_id": "530e3566-7e5b-44a7-b229-bb664475455b",
@@ -141,5 +141,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "3b3c7835bcc119da322b1698e888c77e9c0c1981827a8a255e05f52166a4095b"
+  "integrity_sha256": "d67f5c97e4b6a4ba99000a3d9558ec1c9b5c6a4ef0224c61c141816320f564a7"
 }

@@ -19,7 +19,7 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-20T16:00:00Z",
-      "scope_hash": "e147855a03a058f17f037aed36c7902aca635e79dfeb558fec48c8b2eaa63ef1"
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
     }
   },
   "message_id": "bb328081-ea27-49c6-b24f-a9fc7702af93",
@@ -112,5 +112,5 @@
     "真实ERP已加载缓存与400要求形成原件/hash/身份/时间/范围/coverage对账；若独立安全复核或部署授权未到，明确实际缺口未完成、不得拿fixture代替；完成后交独立复核"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "eb06ae47c5d0573b9a768332af32f877698f8ee7b7ec5d6583a919e956aa2faa"
+  "integrity_sha256": "77c9c9dca34abdb27550aa8b5d4db88276759e52112b2693fa45df83926febc1"
 }
