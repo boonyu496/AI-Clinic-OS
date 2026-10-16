@@ -107,3 +107,11 @@ finally只删除本次创建且inode、owner、单链接和字节仍匹配的私
 未选用密码登录路线：上游[Frappe v16认证源码](https://raw.githubusercontent.com/frappe/frappe/version-16/frappe/auth.py)显示login可能清理用户cache，且配置可使登录清除其他session。因此不能把常规登录泛称无副作用。该上游分支只是风险参考，不是当前安装源码证明；本机拟核对认证源码的SSH连接超时并已停止。未选用草案与初轮17项合成检查摘要保留在r6-r8/password-login-not-selected，不纳入候选或执行路径。
 
 15项实际Linux UID1000私有文件/fork与模拟ERP测试，以及6项实际root/合成原件选择测试分别执行。它们验证复制/清理/拒绝/审计/单次约束，不证明当前真实session有效或真实ERP取证成功。无新依赖、迁移、API、平台连接、业务规则或临床/库存/财务动作；host外部witness和其他AI独立复核仍必需，五项要求、历史与GO_LIVE门禁保持。
+
+## R6-R9：原生会话取得方案返修（DRAFT，未实施认证执行器）
+
+R6-R8实际前置已确认固定原件在R4收尾清理，原批准和失败保留。owner要求修正会话取得方案。本后继不修改已接受会话副本软件，不复用停止的nonce/路径/窗口；选择独占Administrator认证窗口内的单次原生登录、原UID1000采集和仅本次SID的POST登出。详细门禁、安装源码承诺、未知策略与生命周期、timeout-after-success、CSRF及清理未确认规则见[会话取得修正方案](../governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md)。
+
+本轮实际只读取得六份当前安装源码及声明凭据文件root/0600元数据，未读凭据内容，无ERPHTTP。安装版logout只允许POST，Guest身份接口受whitelist拒绝；密码登录确会清用户cache，条件满足时可清其他同账号session，且服务端TTL未核值。因此禁止把普通登录说成零副作用或短期TTL。独占窗口未确认时不登录；不临时改策略、关闭MFA、重新创建旧session文件或扫描备用凭据。
+
+该文档仅为DRAFT方案，认证执行器NOT_IMPLEMENTED，没有新的APPROVED/nonce/deadline。方案、实施和独立复核都不替代新的确切登录执行批准；旧PASS/旧批准不能扩大到新的POST或原生副作用。400五项、历史与GO_LIVE门禁不变。
