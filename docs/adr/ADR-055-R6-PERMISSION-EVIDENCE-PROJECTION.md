@@ -57,3 +57,20 @@ VR-041111 已独立复算原合同同归档四表观察；本次 owner 确认复
 输出始终为 `ARCHIVE_CONFIGURED_READ_RULE_CANDIDATES_ONLY`，`authorization_decision=NOT_PERFORMED`；有效角色、profile 完整性、实际 ownership、User Permission 原生展开、controller/hooks/cache、当前库新鲜度均未证明。正数不是授权，零不是拒绝，空表不是完整读权限结论。已有 DDL/schema/history 等 false 标志原样保留。
 
 这是同一 ACI-0411 第 2 项证据的准备软件；不改已有消费者、R2、启动器、服务或业务 API，无新依赖、迁移或部署。本轮只做本地合成测试并冻结候选，须其他 AI 独立安全复核后再决定新消费者的主机只读执行，不借前次已耗用的归档投影许可直接运行新代码。
+
+
+## R6-R6：保留原生接口实际序列化的权限行
+
+VR-041116 仅核证既有两批原生响应的六字段相等。旧采集器未保留的字段无法离线补回；本后继在同一 ACI-0411 实现下一次受控读取可使用的消费模块，不继续把六字段相等扩大为完整权限证明。原版本与证据保留，新模块须独立安全复核，真实执行尚未授权或发生。
+
+`native_permission_metadata.py` 复用原合同十目标绑定，以已授权 reader 接口调用前后两个既有 Administrator 身份 GET，以及每目标 `frappe.desk.form.load.getdoctype`、`frappe.core.page.permission_manager.permission_manager.get_permissions` 各一次，共22次固定路径读取。不登录、不查找凭据、不接受任意URL/方法或域外目标。reader 负责原生鉴权、Host/TLS、超时、重定向限制和传输层大小约束；本模块校验返回结构与消费大小，不把调用者传入的 scope/hash 当成授权证明。
+
+未来实际执行前，调用方仍须按新 exact source 的执行范围绑定原合同 raw、原scope、原三Item与单位、运行源/服务代际及已有身份；用既有受控 native configuration 前后核对用户/物品范围。该执行封装不在本软件中假装完成。本轮没有新的运行或部署许可，不沿用已耗用的 native run，也不读取旧密钥或session。普通原生GET可能触发框架用户设置、cache或审计行为，不能声称新调用全局零DB变动。
+
+私有返回值保留两种来源实际序列化的权限行全部字段、原顺序、重复行和NULL，并记录完整响应体承诺；关联DocType字典允许合法空格名称。只对权限行顶层字段名、最低字段形状、可选parent、JSON深度/数量/字节约束校验，不转默认值、不合并两表、不做native选择算法。缺失permissions/message、错误target/parent/身份、非200、非法值或越界均失败，不能输出“零条”。已观测空数组仍记0，不代表权限拒绝或全局缺席。
+
+常规日志只可使用 summary；private_evidence 含角色和原始权限行，未来执行必须存入单独受控私有回执，不能公开提交或打印。摘要仅行数、字段名和承诺，不含主体、角色或权限行原值。scope输入副本在调用前固定；没有业务API、数据库连接、依赖或服务变化，经营归属和原生权限/审计边界保持。
+
+该软件仅解决“采集器丢弃已返回字段”的缺口；没有证明数据库未序列化列齐全、native Custom DocPerm替换执行、原主体实际读权、owner/UP展开、cacheDB新鲜度/ABA、旧409、DDL/schema、归档同窗或历史读取。全部相关放行标志保持false，authorization_decision=NOT_PERFORMED。新测试均用合成reader，不是ERP集成。
+
+原生来源只作接口/边界依据，不复制vendor实现：ACI-0400 load.py raw 4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e；ACI-0409 permission_manager.py raw 7e51a9b7868c770f35434e4979868f5dc02ff473f79aa19be3aaa15e3cc7f0d8；meta.py raw 08d79824ae6a6fef9ce9e67c5abbbc2e5bd37b85bf11b06c6b1b4f2cf0a72445。保留normal flags/cache及替换分支限制，不以源码存在替代真实执行证明。
