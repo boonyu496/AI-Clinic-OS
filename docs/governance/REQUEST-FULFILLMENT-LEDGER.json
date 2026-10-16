@@ -270,7 +270,8 @@
         "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts",
         "services/integration/src/database/aci0412-scribe-recovery.postgres.test.ts",
         "services/integration/src/routes/aci0412-scribe-recovery.test.ts",
-        "docs/05-INTEGRATION-CONTRACT.md"
+        "docs/05-INTEGRATION-CONTRACT.md",
+        ".gitattributes"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",

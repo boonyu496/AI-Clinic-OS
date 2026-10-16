@@ -122,6 +122,7 @@
   "overrides": {
     ".agents/scripts/overall-test-version.mjs": "259a191e57f7f8ecb03b39b80ac9e2b2f89534b54c0433155f978dfc20d46e62",
     ".agents/scripts/overall-test-version.test.mjs": "f62562b50b2b6f7d9d82f306b1226b8c680e340e38e68b41393dc218e7724a35",
+    ".gitattributes": "1c7ce10f9940298e77f993bfb640ecfe2b8c90fe3cfbe7751c908bb34d1de7d0",
     "package.json": "99da2137e8359ae590f2ae9a828ccffc5243f51a9616e7f83cbfd7cf86c0e856",
     "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts": "2d28628819bcf20275c9190be45cf4f78d589d4a5610d937b0438928b6a7bc93",
     "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts": "909da19ea6409f33e92b692753ff05e974573dc5490304f55140dc4488b6accc",

@@ -44,7 +44,8 @@
     "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
     "services/integration/src/database/aci0412-scribe-recovery.postgres.test.ts",
     "services/integration/src/routes/aci0412-scribe-recovery.test.ts",
-    "docs/05-INTEGRATION-CONTRACT.md"
+    "docs/05-INTEGRATION-CONTRACT.md",
+    ".gitattributes"
   ],
   "forbidden_actions": [
     "不重写录音/处方/收费/库存/知识业务，不改变原正式registry/发布guard/selector/APVR或冻结候选",
@@ -64,7 +65,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0412.json",
-    "integrity_sha256": "311b2176e94411c51974309fe4b7c90965d43c054257892f87011d79b51bf7ac"
+    "integrity_sha256": "61202b405982765872321e6125cb538c2a495e0ff07e72af1f74e0aaf8c4316d"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0412/owner-authorization.md",
@@ -72,7 +73,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0412.json",
-    "integrity_sha256": "e27d433e800d20496c91af4ff0b7fe301a56ea8e5242a159301329652b00afc4"
+    "integrity_sha256": "5e38ccef4cf7dbdb2cac5ef372101f8e1bf607f4ffe35d6d5d3ef2b6a5a3fa1c"
   },
-  "integrity_sha256": "a26afdde0f8bdc060acc4e4a59cf8f4379b0f6ab887056e06cefcdab154d7563"
+  "integrity_sha256": "1fc931bc39c5ac4dfa83e934ea47d544d6a86b4dc3fce5337605d5d5b2069204"
 }

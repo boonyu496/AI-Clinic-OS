@@ -486,3 +486,11 @@ output/playwright/aci0361*/** -text -whitespace
 # ACI0411 runtime independent review originals
 .agents/work-items/validation-reports/ACI-0411-VR-041102.* -text -whitespace
 .agents/work-items/evidence/ACI-0411-VR-041102/** -text -whitespace
+
+
+# ACI-0412 raw test and governance receipt custody; preserve original log bytes.
+.agents/work-items/ACI-0412.json -text -whitespace
+.agents/work-items/task-requests/ACI-0412.json -text -whitespace
+.agents/work-items/agent-outputs/ACI-0412.json -text -whitespace
+.agents/work-items/handoffs/ACI-0412.md -text -whitespace
+.agents/work-items/evidence/ACI-0412/** -text -whitespace

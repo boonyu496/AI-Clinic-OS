@@ -19,7 +19,7 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-20T16:00:00Z",
-      "scope_hash": "e76071efb628ef241d11b0aed42fb5da8c1c98a985b9fb452fb77304e488c0ff"
+      "scope_hash": "9104b725a5b15bba624a1db45c692eb613eaf242bf59f66e0433c6e764d6e2b9"
     }
   },
   "message_id": "65c0b17c-5a64-4d7e-8912-a27d8d5a57ef",
@@ -93,7 +93,8 @@
     "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
     "services/integration/src/database/aci0412-scribe-recovery.postgres.test.ts",
     "services/integration/src/routes/aci0412-scribe-recovery.test.ts",
-    "docs/05-INTEGRATION-CONTRACT.md"
+    "docs/05-INTEGRATION-CONTRACT.md",
+    ".gitattributes"
   ],
   "forbidden_actions": [
     "不重写录音/处方/收费/库存/知识业务，不改变原正式registry/发布guard/selector/APVR或冻结候选",
@@ -123,5 +124,5 @@
     "候选clean exact交付和非实施者独立复核入口；旧Release拒绝/411 pending/GO_LIVE门禁保持"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "f27d80fc222f6154aa76f6d199e5fef4b4a34bbaca77631c4d224d911bf2f1c5"
+  "integrity_sha256": "37a641c5daf6503416c4c24dc3458c31c934cf0d7768f4ce0d5bbd19b42ce06a"
 }
