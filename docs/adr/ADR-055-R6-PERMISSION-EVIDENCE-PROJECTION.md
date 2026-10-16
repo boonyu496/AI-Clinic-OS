@@ -115,3 +115,17 @@ R6-R8实际前置已确认固定原件在R4收尾清理，原批准和失败保�
 本轮实际只读取得六份当前安装源码及声明凭据文件root/0600元数据，未读凭据内容，无ERPHTTP。安装版logout只允许POST，Guest身份接口受whitelist拒绝；密码登录确会清用户cache，条件满足时可清其他同账号session，且服务端TTL未核值。因此禁止把普通登录说成零副作用或短期TTL。独占窗口未确认时不登录；不临时改策略、关闭MFA、重新创建旧session文件或扫描备用凭据。
 
 该文档仅为DRAFT方案，认证执行器NOT_IMPLEMENTED，没有新的APPROVED/nonce/deadline。方案、实施和独立复核都不替代新的确切登录执行批准；旧PASS/旧批准不能扩大到新的POST或原生副作用。400五项、历史与GO_LIVE门禁不变。
+
+## R6-R10：按VR-041120审定方案实施认证执行器（软件候选，真实认证未运行）
+
+本后继依据owner接受VR-041120后继续的指令，新增native_authentication.py与authenticated_observation.py及两组测试。R6-R9的NOT_IMPLEMENTED是当时方案阶段快照；本候选实施并自测，不代表独立软件验收或登录许可。原九份运行源码、原停止执行/批准、旧PASS及原件清理记录不改。
+
+新的外层manifest绑定VR120 raw、未来软件review、原VR118/117、冻结九源、两新源、R6-R9六份安装源码hash、原十服务context承诺、原scope与三个输入、nested collector与唯一parent。owner批准另绑定整个manifest与软件review，须逐项为JSON true明确确认独占Admin窗口、没有必须保留的共享会话、原生cache/session/hooks/审计副作用及未知TTL/清理风险。旧停止的nonce和parent/子目录拒绝；新截止必须是该次新决定epoch+1800，不能延长。没有当前APPROVED或确认窗口。
+
+host仅在authorized_password通过新门禁后选择既有声明字段；真实UID1000消费者只接受私有stdin密码，不接受session输入。开始O_EXCL/私有审计成功后才登录；原生HTTP只允许login POST、identity GET、logout POST、verify GET。每个认证调用以专用进程POSIX SIGALRM总截止最多12秒，保留既有alarm而拒绝嵌套；不只依赖socket timeout。原collector保留父进程120秒watchdog。正常58请求/最大68；认证body限16KiB，header总大小在stdlib解析后检查16KiB，不声称传输层在读取header前就截断。原32MiB观察预算保持。
+
+SID必须来自本次无Cookie登录的唯一合法Set-Cookie，重复/缺失/Guest不猜。拿到后在解析body/状态前保留内存归属并立即私有写入/读回，以便body失败或超时仍能定向清理。200挑战/302/身份错误不运行采集器；SID未知而请求可能到达服务器时记录SESSION_CREATION_OUTCOME_UNKNOWN，不扫描或重试。所有认证响应正文、Cookie、口令、CSRF和原异常文本都不进入日志/结果。实例在取证前后重核代际/源码，外部host服务witness仍不可省略，容器状态不自称验证host。
+
+已知SID的finally使用独立24秒清理尾段，仅POST当前SID、不指定user/force，不造Origin或绕过CSRF。核验须为403/PermissionError且原SID已被框架回退到Guest cookie，拒绝200/Guest、500、其他错误、仍有原SID或矛盾的Administrator身份；这是安装源码推导并由mock验证的保守合同，真实HTTP未证。只有核验完成才删除匹配inode/owner/nlink/字节的本次私有副本。未确认或私有审计失败不返回成功，保留本次凭据供另行批准的定向收尾；不能把删除文件当服务端TTL。SIGKILL/主机故障可阻止finally，缺失完成记录同样属于未确认，不能保证自动清理。
+
+Linux UID1000新35项真实私有文件/fork/信号与mock HTTP、root新11项临时合成凭据选择测试分别PASS/0skip；正常用例贯通原54 GET及四次认证。原始initial/final/final2日志保留。真实口令、策略/共享session、动态hook、MFA、CSRF、TTL和真实登出仍未核；没有SSH、真实认证/ERPHTTP/DBRedis。无API/迁移/新依赖或业务规则改动。实施者不自终验，下一步由其他AI审完整后继差异；owner另批具体proposal与独占窗口后才执行，所有400/历史/GO_LIVE门禁不变。

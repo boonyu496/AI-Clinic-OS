@@ -400,3 +400,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 - [ADR053 / ACI0411 R6事务快照候选](./adr/ADR-053-INNODB-TRANSACTION-EVIDENCE.md)：DRAFT/仅原身份InnoDB事务快照候选；非InnoDB失败，schema/DDL稳定性未证，不是全局锁。启动器/R2/backend冻结，未执行，独立复核后owner另批。
 
 - [ACI0411 R6-R9会话取得修正方案](./governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md)：DRAFT/仅方案；独占管理员窗口内新原生认证与仅本次SID的POST登出，当前认证执行器未实施，旧停止执行不可复用。
+
+- [ACI0411 R6-R10认证执行器后继](./adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md)：DRAFT/软件已实施自测46项；R6-R9条目为当时方案快照。当前候选待独立软件复核，真实认证与独占窗口仍待确切批准，旧停止执行不复用。
