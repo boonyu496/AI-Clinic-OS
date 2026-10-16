@@ -45,3 +45,15 @@ R6-R2-R1 主机只读干跑用的是错误的十项范围，其“DocShare 2 行
 仅补齐 ACI-0400 已绑定原生 schema 的第五类型 Workflow Task（server_script.json raw SHA-256 3379a8fe6b56636a3542714ad4f7617cf54fd1d7d1ddcfd825071507c903e718）。它是合法非 Permission Query，启用或禁用均不增加 PQ total/applicable，也不要求 reference_doctype。NULL/空/未知类型与非法 disabled 仍失败关闭。新增完整五项集合比较、Workflow Task 启用/禁用、混合计数与非法 disabled 回归；本地合成检查只作为实施者自测，原 VR-041109/父候选 8f3e30cf 保留，后继须交其他 AI 独立复核。
 
 本次不重投影真实归档，不运行 native job，不改原合同、旧回执或 DDL 证明边界。原合同同归档适用性回执仍 NOT_RUN，400 五项 NOT_SATISFIED、历史 BLOCKED、GO_LIVE_WITHHELD。
+
+## R6-R3：原身份的归档读规则配置依据
+
+VR-041111 已独立复算原合同同归档四表观察；本次 owner 确认复核通过并要求继续。已证的归档截面观察通过新差距后继记入，原报告和差距原件保留，400 第 2/3 项仍为部分证据，不升级为已满足。
+
+下一软件切片 `configured_read_basis.py` 仅统计同归档原身份的配置候选：绑定原合同十项目标和原 scope 的 canonical SHA-256，校验 User、Has Role、DocPerm、Custom DocPerm 的列和值，按原生来源中普通用户的显式角色与固定自动角色得到归档候选角色集，分别统计两张权限表的 level 0 角色匹配、read 行及 if_owner 行。不返回角色名、用户身份或原始权限行。
+
+两张权限表分别展示，绝不相加代替原生 Custom DocPerm 的替换语义；本切片也不选择实际加载的 metadata。原生语义来源仍是 ACI-0400 已绑定的 permissions.py（raw 473ff424611e2056df3cf88bf0adbd023b5cf820857d97538c0f717cd6597ae0）与 model/meta.py（raw 08d79824ae6a6fef9ce9e67c5abbbc2e5bd37b85bf11b06c6b1b4f2cf0a72445），仅记录来源 hash，不复制 vendor 源码或实现第二套业务权限算法。
+
+输出始终为 `ARCHIVE_CONFIGURED_READ_RULE_CANDIDATES_ONLY`，`authorization_decision=NOT_PERFORMED`；有效角色、profile 完整性、实际 ownership、User Permission 原生展开、controller/hooks/cache、当前库新鲜度均未证明。正数不是授权，零不是拒绝，空表不是完整读权限结论。已有 DDL/schema/history 等 false 标志原样保留。
+
+这是同一 ACI-0411 第 2 项证据的准备软件；不改已有消费者、R2、启动器、服务或业务 API，无新依赖、迁移或部署。本轮只做本地合成测试并冻结候选，须其他 AI 独立安全复核后再决定新消费者的主机只读执行，不借前次已耗用的归档投影许可直接运行新代码。
