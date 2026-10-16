@@ -181,4 +181,5 @@ def project_archive(path, expected_hash, scope, original_items, collect_tables=(
                 'entire_database_catalog_visibility_proven': False,
                 'history_rows_exported': 0, 'historical_cache_freshness_proven': False,
                 'history_read_authorized': False,
-                **({'collected_rows': collected} if collect_tables else {})}
+                **({'collected_rows': {t: {'columns': schemas.get(t, []), 'rows': collected[t]}
+                                      for t in collect_tables}} if collect_tables else {})}
