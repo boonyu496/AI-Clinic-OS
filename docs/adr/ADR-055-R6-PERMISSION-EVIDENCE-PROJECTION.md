@@ -93,3 +93,17 @@ manifest绑定source文件、scope、原软件review、代际、nonce、唯一pr
 本次只做现有服务/原生source/proc只读预采和软件测试，无ERPHTTP。预采调用已审service_state，其内部加载Docker inspect元数据再投影；不提取/使用/持久化Env或credential值，不把这一事实写成字节级未触及Docker内部Env。当前状态不能替代实际执行时的前后核对。
 
 新增UID1000测试使用合成HTTP边界和真实POSIX私有文件/父子进程，原73项在root环境单独回归，不换root执行新envelope。没有新依赖声明、API、数据库、迁移、provider、服务或临床/经营动作。输出保持原消费模块的全部false证明标志；native选择/Custom替换、当前授权、owner/UP、cacheDBfreshness/ABA、旧409、DDL/schema/全历史仍未证。
+
+## R6-R8：委托选择既有会话的单次私有副本（待独立复核）
+
+owner在VR-041118后授权实施者代办最佳会话方案。本后继仅解决operator未指定session文件的问题，不改R6-R7九份运行源码、十目标、原三输入、User/Item配置窗口、UID1000、请求预算、watchdog或证据等级。原proposal、空截止模板和未执行状态均保留，不把VR-041118改写为新范围的执行许可。
+
+已知原件只取此前R4实际认证脚本明确写入的 `/var/lib/clinic-os/aci0411/r4-deployment-a964340d/existing-admin-session.json`，不搜索其他session或密码，不自动登录、续期、重置密码或注销服务器session。原件当前是否存在、是否有效、服务端到期时间均未核实；后续如缺失、格式错误、首次身份GET不是Administrator或收到拒绝，按原单次约束停止，无备用身份或重试。本后继明确改变原proposal的“不得复用旧session”前置条件，必须由其他AI审本新增范围，并由owner接受该确切后继后才落地新delegation与执行manifest；本次不落地APPROVED记录。
+
+新增selected_session.py只由原host operator读取上述固定root/0600/单链接/无symlink原件，再经既有SSH及docker exec私有stdin交给现有容器UID1000。值不进argv、普通日志或仓库。UID1000在原manifest唯一parent下创建selected-session/0700和新文件0600，started及复制读回成功后调用原execute_guarded。准备和采集各自O_EXCL，任一失败保留claim；同批准不能换parent或重复准备。
+
+finally只删除本次创建且inode、owner、单链接和字节仍匹配的私有副本，不删除或撤销调用方原件。清理失败或完成审计失败不得返回成功，保留失败回执和人工清理路径。正常仍54 GET，无新增ERP认证请求；不以删除副本证明服务器session过期或撤销。新delegation绑定整个manifest、VR-041118 raw、新独立review raw、本helper raw和唯一原件路径。
+
+未选用密码登录路线：上游[Frappe v16认证源码](https://raw.githubusercontent.com/frappe/frappe/version-16/frappe/auth.py)显示login可能清理用户cache，且配置可使登录清除其他session。因此不能把常规登录泛称无副作用。该上游分支只是风险参考，不是当前安装源码证明；本机拟核对认证源码的SSH连接超时并已停止。未选用草案与初轮17项合成检查摘要保留在r6-r8/password-login-not-selected，不纳入候选或执行路径。
+
+15项实际Linux UID1000私有文件/fork与模拟ERP测试，以及6项实际root/合成原件选择测试分别执行。它们验证复制/清理/拒绝/审计/单次约束，不证明当前真实session有效或真实ERP取证成功。无新依赖、迁移、API、平台连接、业务规则或临床/库存/财务动作；host外部witness和其他AI独立复核仍必需，五项要求、历史与GO_LIVE门禁保持。
