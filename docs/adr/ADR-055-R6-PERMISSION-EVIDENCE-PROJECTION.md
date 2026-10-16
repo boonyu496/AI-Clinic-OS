@@ -74,3 +74,22 @@ VR-041116 仅核证既有两批原生响应的六字段相等。旧采集器未�
 该软件仅解决“采集器丢弃已返回字段”的缺口；没有证明数据库未序列化列齐全、native Custom DocPerm替换执行、原主体实际读权、owner/UP展开、cacheDB新鲜度/ABA、旧409、DDL/schema、归档同窗或历史读取。全部相关放行标志保持false，authorization_decision=NOT_PERFORMED。新测试均用合成reader，不是ERP集成。
 
 原生来源只作接口/边界依据，不复制vendor实现：ACI-0400 load.py raw 4e69f92b1249e7e8fc7dbc001fe1eb03e1b3ccdd5a9cd7eea461d59ce5524b6e；ACI-0409 permission_manager.py raw 7e51a9b7868c770f35434e4979868f5dc02ff473f79aa19be3aaa15e3cc7f0d8；meta.py raw 08d79824ae6a6fef9ce9e67c5abbbc2e5bd37b85bf11b06c6b1b4f2cf0a72445。保留normal flags/cache及替换分支限制，不以源码存在替代真实执行证明。
+
+
+## R6-R7：新采集器的一次性执行封装
+
+VR-041117 只通过R6-R6消费软件，没有批准真实执行。本后继补齐reader传输、原始输入与原三Item/User前后范围、原生源码/进程代际、一次性尝试和私有回执约束；不改已审消费模块、native configuration或业务服务。实际collector调用仍NOT_RUN。
+
+`permission_native_reader.py`仅连同一既有ERP容器的127.0.0.1:8000，以固定Host erp.internal和明确提供的既有短时Administrator session读取；不登录、不扫描凭据、不接受URL/POST或重定向。无外部明文传输路径，loopback段本身不声称TLS。allowlist仅原合同两权限接口、身份、installed-app顺序、原User与原三Item、原用户完整User Permission的count/list。UP原始配置为空，若变非空直接停止，不扩大读取/原生展开范围。每响应2MiB、全程32MiB、至多64请求；正常固定链54请求。
+
+`permission_execution.py`只允许既有UID1000。三份输入raw绑定ACI0397原items、R4无key的capture与原配置窗口；其摘要和scope从既有独立复核链派生，不接受替换user/items。前后分别调用已审native_configuration窗口，原用户/三Item版本、角色/profile、空UP和apps顺序必须仍等于冻结原配置。原19份native source与三Gunicorn进程身份/命令承诺在读取前后匹配预采context；本身不读取DB/Redis或调用hook/cache resolver。
+
+manifest绑定source文件、scope、原软件review、代际、nonce和截止时间；外部owner决定另绑定新封装review与整个manifest摘要，不允许把软件PASS当执行许可。独立父进程在120秒截止后只终止本次新建取证子进程，最多2秒TERM及1秒KILL等待，不接触ERP worker。既有socket超时不能替代该父进程watchdog，慢速头/响应体也受父进程截止约束。模块仅对自己的新私有目录作O_EXCL一次性claim；无全局业务锁。失败/超时/过期/漂移均不自动重试或更换身份。
+
+私有parent必须UID1000/0700/绝对无symlink，新attempt目录0700，started/failed/receipt/summary及父guard记录0600、O_EXCL/O_NOFOLLOW、fsync与receipt读回。receipt最多8MiB。开始记录失败时不发HTTP，完成记录失败不能返回成功。失败保留状态/请求状态数，不含错误正文、Cookie或token。session原件不写入回执，也不删除调用方原件；未来operator只能提供审定临时副本并按owner批准的生命周期收回本次副本。
+
+容器receipt成功仅标记CONTAINER_COMPLETE_AWAITING_EXTERNAL_HOST_WITNESS_AND_INDEPENDENT_REVIEW。已授权operator仍须在固定经营机/固定backend上核10服务ID/image/start/restart/health前后同批准context，记录外部dispatch及本容器receipt摘要；本模块明确host_services_verified_by_this_module=false。预采的相等仅是两个观察点相同，不证明间隙无变或ABA。执行包中的该外部步骤沿用已审service_state只读入口，不要求部署、root切换、重启、赋权或数据库读取。
+
+本次只做现有服务/原生source/proc只读预采和软件测试，无ERPHTTP。预采调用已审service_state，其内部加载Docker inspect元数据再投影；不提取/使用/持久化Env或credential值，不把这一事实写成字节级未触及Docker内部Env。当前状态不能替代实际执行时的前后核对。
+
+新增UID1000测试使用合成HTTP边界和真实POSIX私有文件/父子进程，原73项在root环境单独回归，不换root执行新envelope。没有新依赖声明、API、数据库、迁移、provider、服务或临床/经营动作。输出保持原消费模块的全部false证明标志；native选择/Custom替换、当前授权、owner/UP、cacheDBfreshness/ABA、旧409、DDL/schema/全历史仍未证。
