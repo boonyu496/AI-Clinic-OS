@@ -20,8 +20,8 @@ CONTRACT_RAW_SHA256 = '3dd3c58d17c3dbd50d4ac713ef6285bae6a6221b2da24c9667c0515d0
 CONTRACT_DOCTYPES = ('Item', 'Stock Ledger Entry', 'Bin', 'Stock Reservation Entry', 'Sales Order',
                      'Purchase Order', 'Material Request', 'Company', 'Warehouse', 'Server Script')
 SCRIPT_TYPE = 'Permission Query'
-# Frappe Server Script.script_type options; anything else is undecidable.
-KNOWN_SCRIPT_TYPES = frozenset({'DocType Event', 'Scheduler Event', 'Permission Query', 'API'})
+# ACI-0400 hash-pinned native Server Script.script_type options; unknowns fail closed.
+KNOWN_SCRIPT_TYPES = frozenset({'DocType Event', 'Scheduler Event', 'Permission Query', 'API', 'Workflow Task'})
 
 REQUIRED_COLUMNS = {
     'tabDocPerm': ('parent', 'role', 'permlevel', 'read', 'if_owner'),

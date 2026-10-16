@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from job_contract import TABLES, source_hash
 from archive_projection import project_archive
-from permission_projection import CONTRACT_DOCTYPES, CONTRACT_RAW_SHA256, project_permission_evidence
+from permission_projection import CONTRACT_DOCTYPES, CONTRACT_RAW_SHA256, KNOWN_SCRIPT_TYPES, project_permission_evidence
 from test_native_job import fixture_sql, SCOPE, ITEMS
 
 def evidence_sql(rows):
@@ -85,6 +85,21 @@ class PermissionProjectionTests(unittest.TestCase):
         evidence = self.project(contract={**CONTRACT, 'target_doctypes': list(reversed(ORIGINAL_TARGETS))})
         self.assertEqual(evidence['permission_evidence']['contract_binding']['target_doctypes'], list(CONTRACT_DOCTYPES))
 
+    def test_known_script_types_match_pinned_native_schema(self):
+        # ACI-0400 source-binding: server_script.json raw SHA-256
+        # 3379a8fe6b56636a3542714ad4f7617cf54fd1d7d1ddcfd825071507c903e718.
+        self.assertEqual(KNOWN_SCRIPT_TYPES, {
+            'DocType Event', 'Scheduler Event', 'Permission Query', 'API', 'Workflow Task'})
+
+    def test_workflow_task_is_valid_non_permission_query(self):
+        for disabled in ('0', '1'):
+            rows = with_rows(scripts=[('workflow', 'Workflow Task', None, disabled, 'x')])
+            with self.subTest(disabled=disabled):
+                evidence = self.project(rows)['permission_evidence']
+                self.assertEqual(evidence['permission_query_scripts_enabled_total'], 0)
+                self.assertEqual(evidence['permission_query_scripts_for_contract_doctypes'], 0)
+                self.assertEqual(evidence['tables']['tabServer Script']['rows'], 1)
+
     def test_every_contract_target_counts_script_and_share(self):
         for target in ORIGINAL_TARGETS:
             rows = with_rows(shares=[(target, 'other@example.invalid', '1')],
@@ -134,14 +149,16 @@ class PermissionProjectionTests(unittest.TestCase):
             ('pq_disabled_unset', 'Permission Query', None, '1', 'c'),
             ('event', 'DocType Event', 'Item', '0', 'd'),
             ('api', 'API', None, '0', 'e'),
+            ('workflow', 'Workflow Task', None, '0', 'g'),
+            ('workflow_disabled', 'Workflow Task', None, '1', 'h'),
             ('scheduler', 'Scheduler Event', '', '0', 'f')])
         evidence = self.project(rows)['permission_evidence']
         self.assertEqual(evidence['permission_query_scripts_enabled_total'], 2)
         self.assertEqual(evidence['permission_query_scripts_for_contract_doctypes'], 1)
-        self.assertEqual(evidence['tables']['tabServer Script']['rows'], 7)
+        self.assertEqual(evidence['tables']['tabServer Script']['rows'], 9)
 
     def test_non_permission_query_scripts_never_count(self):
-        for script_type in ('DocType Event', 'API', 'Scheduler Event'):
+        for script_type in ('DocType Event', 'API', 'Scheduler Event', 'Workflow Task'):
             rows = with_rows(scripts=[('s1', script_type, 'Item', '0', 'x')])
             with self.subTest(script_type=script_type):
                 evidence = self.project(rows)['permission_evidence']
@@ -174,6 +191,11 @@ class PermissionProjectionTests(unittest.TestCase):
         rows = with_rows(scripts=[('s1', 'API', None, None, 'z')])
         with self.assertRaises(ValueError):
             self.project(rows)
+
+        for bad in (None, '2', 'x'):
+            rows = with_rows(scripts=[('workflow', 'Workflow Task', None, bad, 'z')])
+            with self.subTest(workflow_disabled=bad), self.assertRaises(ValueError):
+                self.project(rows)
 
     def test_missing_required_column_fails_closed(self):
         rows = list(BASE_ROWS)

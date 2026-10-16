@@ -6,11 +6,11 @@
 
 ACI-0400 第 2、3 项（DocPerm/Custom DocPerm/DocShare 与 Permission Query 脚本）不在 R6 的 13 张合同表内，此前无证据。owner 2026-10-15T23:31 授权：用已保留的同一不可变归档离线读取这些表，不新 run、不连库。
 
-## 决定（含 R6-R2-R1、R6-R2-R2 返修）
+## 决定（含 R6-R2-R1、R6-R2-R2、R6-R2-R3 返修）
 
 - `project_archive` 增加可选 `collect_tables`；不传时返回值与已审版本逐字段相同（既有回归保持）。收集时同时返回各表的列清单，供缺列检测。
 - 合同 doctype 固定为原权限合同（raw SHA-256 `3dd3c58d17c3dbd50d4ac713ef6285bae6a6221b2da24c9667c0515d0d06d52b`）的 exact `target_doctypes`：Item、Stock Ledger Entry、Bin、Stock Reservation Entry、Sales Order、Purchase Order、Material Request、Company、Warehouse、Server Script。调用方必须传入合同绑定 `{contract_raw_sha256, target_doctypes}`；哈希不符、缺项、多项、替换、重复、非文本或多余键均失败关闭（`PERMISSION_CONTRACT_BINDING_MISMATCH`），输出携带 `contract_binding`。R6-R2-R1 从快照表 `TABLES` 推导的十项（混入 User、Has Role、User Permission、DefaultValue，漏 Bin、Company、Warehouse、Server Script）作废：快照表是备份消费范围，不是权限核证合同。
-- 字段严格校验：四张证据表的必需列必须齐全，缺列失败关闭；布尔列（如 `disabled`）必须为 `'0'` 或 `'1'`，NULL 或非法值失败关闭。逐行语义校验参与判定的值：`script_type` 必须是 Frappe Server Script 的四个选项之一（DocType Event、Scheduler Event、Permission Query、API），NULL、空或未知值失败关闭（`UNKNOWN_SERVER_SCRIPT_TYPE`）；启用的 Permission Query 的 `reference_doctype` 与每条 DocShare 的 `share_doctype` 必须是无首尾空白的非空文本，否则失败关闭（`NULL_OR_BLANK_DOCTYPE_REFERENCE`）。API、Scheduler Event 等不参与 doctype 判定的类型不要求 `reference_doctype`；已禁用的 Permission Query 不适用，其 `reference_doctype` 不参与判定。不把无法判定当作“零条适用”。
+- 字段严格校验：四张证据表的必需列必须齐全，缺列失败关闭；布尔列（如 `disabled`）必须为 `'0'` 或 `'1'`，NULL 或非法值失败关闭。逐行语义校验参与判定的值：`script_type` 必须是 Frappe Server Script 的五个选项之一（DocType Event、Scheduler Event、Permission Query、API、Workflow Task），NULL、空或未知值失败关闭（`UNKNOWN_SERVER_SCRIPT_TYPE`）；启用的 Permission Query 的 `reference_doctype` 与每条 DocShare 的 `share_doctype` 必须是无首尾空白的非空文本，否则失败关闭（`NULL_OR_BLANK_DOCTYPE_REFERENCE`）。API、Scheduler Event、Workflow Task 等不参与 doctype 判定的类型不要求 `reference_doctype`；已禁用的 Permission Query 不适用，其 `reference_doctype` 不参与判定。不把无法判定当作“零条适用”。
 - `permission_query_scripts_enabled_total` 只计启用的 Permission Query 脚本（R6-R2-R1 误计全部启用 Server Script，已更正）；`permission_query_scripts_for_contract_doctypes` 是其中目标属于合同 doctype 的子集。
 - 新 `permission_projection.py` 输出行数与按固定字段的承诺哈希，以及合同 doctype 范围内的计数：启用的 Permission Query 脚本总数与命中数、DocShare 总数与命中数、范围用户的 User Permission 数量。
 - 输出明确 `absence_scope=CONTRACT_DOCTYPES_ONLY_NOT_GLOBAL`：计数为零只说明这些 doctype 上没有，不证明全局不存在。不返回角色名、分享对象或脚本正文。
@@ -39,3 +39,9 @@ ERP 仍为经营真相源；投影只在主机临时目录读归档，读后删�
 R6-R2-R2 WSL 合成测试：权限投影 14 项（原合同 set equality 与十项逐一命中、域外目标、合同绑定漂移、未知/空适用性值、Permission Query 总数只计启用的 Permission Query、缺列与非法 `disabled`）通过，既有 19+8 项保持通过（root 下 41 项 0 skip）。
 
 R6-R2-R1 主机只读干跑用的是错误的十项范围，其“DocShare 2 行均命中合同 doctype”等适用性结论作废，不得沿用；四表行数与承诺哈希不依赖范围，仅作对照。原合同范围下的同一归档适用性回执尚未重出，须在 owner 授权的只读重投影后另行记录。干跑不是作业成功。详见 `.agents/work-items/evidence/ACI-0411/r6-r2/`。
+
+## R6-R2-R3：VR-041109 F05 后继
+
+仅补齐 ACI-0400 已绑定原生 schema 的第五类型 Workflow Task（server_script.json raw SHA-256 3379a8fe6b56636a3542714ad4f7617cf54fd1d7d1ddcfd825071507c903e718）。它是合法非 Permission Query，启用或禁用均不增加 PQ total/applicable，也不要求 reference_doctype。NULL/空/未知类型与非法 disabled 仍失败关闭。新增完整五项集合比较、Workflow Task 启用/禁用、混合计数与非法 disabled 回归；本地合成检查只作为实施者自测，原 VR-041109/父候选 8f3e30cf 保留，后继须交其他 AI 独立复核。
+
+本次不重投影真实归档，不运行 native job，不改原合同、旧回执或 DDL 证明边界。原合同同归档适用性回执仍 NOT_RUN，400 五项 NOT_SATISFIED、历史 BLOCKED、GO_LIVE_WITHHELD。
