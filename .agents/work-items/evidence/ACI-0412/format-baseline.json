@@ -1,0 +1,60 @@
+{
+  "status": "INHERITED_FORMAT_BLOCKERS_NOT_SUPPRESSED",
+  "base": "727512eea09cd1c00e9a241caa7cdf6ee43d3e0e",
+  "rows": [
+    {
+      "path": "docs/adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md",
+      "base_sha256": "a16f82a5cb49ebe5f806cc419b855b5f51f73142f65f8249bb02ee18345356d4",
+      "current_raw_sha256": "a16f82a5cb49ebe5f806cc419b855b5f51f73142f65f8249bb02ee18345356d4",
+      "unchanged_source": true,
+      "prior_bytes_prefix_preserved": true,
+      "base_already_needs_format": true,
+      "current_needs_format": true
+    },
+    {
+      "path": "docs/adr/ADR-INDEX.md",
+      "base_sha256": "8da95b494f6db7fdbe9a4d524ba79d2d62ed6088707f4950fcbb0af4f78c4142",
+      "current_raw_sha256": "8da95b494f6db7fdbe9a4d524ba79d2d62ed6088707f4950fcbb0af4f78c4142",
+      "unchanged_source": true,
+      "prior_bytes_prefix_preserved": true,
+      "base_already_needs_format": true,
+      "current_needs_format": true
+    },
+    {
+      "path": "docs/governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md",
+      "base_sha256": "c78eaea86819094a6a143b3fe85a7de6c6ea43ffd5fa15944ab2fb66983a7493",
+      "current_raw_sha256": "c78eaea86819094a6a143b3fe85a7de6c6ea43ffd5fa15944ab2fb66983a7493",
+      "unchanged_source": true,
+      "prior_bytes_prefix_preserved": true,
+      "base_already_needs_format": true,
+      "current_needs_format": true
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "base_sha256": "b8d9a712e5123ca7d4eb531c6e9c50651e91f560ee72737a4cb14268973f07ba",
+      "current_raw_sha256": "b8d9a712e5123ca7d4eb531c6e9c50651e91f560ee72737a4cb14268973f07ba",
+      "unchanged_source": true,
+      "prior_bytes_prefix_preserved": true,
+      "base_already_needs_format": true,
+      "current_needs_format": true
+    },
+    {
+      "path": "docs/README.md",
+      "base_sha256": "7de2727eef669cce9d1e5d73f29ed89bff2c99cbbbb7813df65d68581e45890a",
+      "current_raw_sha256": "a5a3cc5bd6463e3e044534b8bdbae2f42b28acc6d229ab613936d26531e9fbb6",
+      "unchanged_source": false,
+      "prior_bytes_prefix_preserved": true,
+      "base_already_needs_format": true,
+      "current_needs_format": true
+    },
+    {
+      "path": "infra/operations/aci-0411/r5/owner-approval.template.json",
+      "base_sha256": "3c80f6006d6b4190d2199e9a3fb0aaebe084ed1ac9a7ac2b4e62fc97349173ba",
+      "current_raw_sha256": "3c80f6006d6b4190d2199e9a3fb0aaebe084ed1ac9a7ac2b4e62fc97349173ba",
+      "unchanged_source": true,
+      "prior_bytes_prefix_preserved": true,
+      "base_already_needs_format": true,
+      "current_needs_format": true
+    }
+  ]
+}

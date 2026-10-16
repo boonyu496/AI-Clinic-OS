@@ -1,0 +1,106 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/application/clinical-record-catalog.test.ts [ src/application/clinical-record-catalog.test.ts ]
+Error: Pinned official 2022 workbook required; no skipped evidence
+ ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9
+     18| const file = process.env.ACI0365_TEST_WORKBOOK_PATH;
+     19| if (!file)
+     20|   throw new Error(
+       |         ^
+     21|     "Pinned official 2022 workbook required; no skipped evidence",
+     22|   );
+ ❯ src/application/clinical-record-catalog.test.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/application/diagnosis-catalog-formal-service.test.ts [ src/application/diagnosis-catalog-formal-service.test.ts ]
+Error: Pinned official 2022 workbook required; no skipped evidence
+ ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9
+     18| const file = process.env.ACI0365_TEST_WORKBOOK_PATH;
+     19| if (!file)
+     20|   throw new Error(
+       |         ^
+     21|     "Pinned official 2022 workbook required; no skipped evidence",
+     22|   );
+ ❯ src/application/diagnosis-catalog-formal-service.test.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/database/diagnosis-catalog-release-repository.pg.test.ts [ src/database/diagnosis-catalog-release-repository.pg.test.ts ]
+Error: Pinned official 2022 workbook required; no skipped evidence
+ ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9
+     18| const file = process.env.ACI0365_TEST_WORKBOOK_PATH;
+     19| if (!file)
+     20|   throw new Error(
+       |         ^
+     21|     "Pinned official 2022 workbook required; no skipped evidence",
+     22|   );
+ ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts:22:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/database/diagnosis-material-draft-repository.pg.test.ts [ src/database/diagnosis-material-draft-repository.pg.test.ts ]
+Error: Explicit isolated localhost PG required; no skipped evidence
+ ❯ src/database/diagnosis-material-draft-repository.pg.test.ts:19:11
+     17|   const url = process.env.DIAGNOSIS_MATERIAL_TEST_DATABASE_URL;
+     18|   if (!url || !["127.0.0.1", "localhost"].includes(new URL(url).hostna…
+     19|     throw Error("Explicit isolated localhost PG required; no skipped e…
+       |           ^
+     20|   const admin = new Pool({ connectionString: url });
+     21|   try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/domain/diagnosis-catalog-admission.test.ts [ src/domain/diagnosis-catalog-admission.test.ts ]
+Error: Pinned official 2022 workbook required; no skipped evidence
+ ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9
+     18| const file = process.env.ACI0365_TEST_WORKBOOK_PATH;
+     19| if (!file)
+     20|   throw new Error(
+       |         ^
+     21|     "Pinned official 2022 workbook required; no skipped evidence",
+     22|   );
+ ❯ src/domain/diagnosis-catalog-admission.test.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/routes/diagnosis-catalog-formal.test.ts [ src/routes/diagnosis-catalog-formal.test.ts ]
+Error: Pinned official 2022 workbook required; no skipped evidence
+ ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9
+     18| const file = process.env.ACI0365_TEST_WORKBOOK_PATH;
+     19| if (!file)
+     20|   throw new Error(
+       |         ^
+     21|     "Pinned official 2022 workbook required; no skipped evidence",
+     22|   );
+ ❯ src/routes/diagnosis-catalog-formal.test.ts:3:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts [ src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts ]
+Error: Pinned official 2022 workbook required; no skipped evidence
+ ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9
+     18| const file = process.env.ACI0365_TEST_WORKBOOK_PATH;
+     19| if (!file)
+     20|   throw new Error(
+       |         ^
+     21|     "Pinned official 2022 workbook required; no skipped evidence",
+     22|   );
+ ❯ src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts:7:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/adapters/medplum/medplum-clinical-catalog.test.ts [ src/adapters/medplum/medplum-clinical-catalog.test.ts ]
+Error: Pinned official 2022 workbook required; no skipped evidence
+ ❯ src/application/diagnosis-catalog-formal.test-fixtures.ts:20:9
+     18| const file = process.env.ACI0365_TEST_WORKBOOK_PATH;
+     19| if (!file)
+     20|   throw new Error(
+       |         ^
+     21|     "Pinned official 2022 workbook required; no skipped evidence",
+     22|   );
+ ❯ src/adapters/medplum/medplum-clinical-catalog.test.ts:7:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+

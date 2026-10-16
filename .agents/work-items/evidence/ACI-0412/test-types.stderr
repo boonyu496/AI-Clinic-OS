@@ -1,0 +1,1 @@
+$ corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.audit-test.json

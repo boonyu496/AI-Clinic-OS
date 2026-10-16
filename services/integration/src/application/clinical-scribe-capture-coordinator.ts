@@ -76,6 +76,20 @@ export class ClinicalScribeCaptureCoordinator {
     });
   }
 
+  readActiveRun(input: Identity) {
+    return this.dependencies.repository.readActiveRun({
+      ...input,
+      occurredAt: this.now().toISOString(),
+    });
+  }
+
+  releaseStaleEmptyRun(input: Identity & { sessionId: string }) {
+    return this.dependencies.repository.releaseStaleEmptyRun({
+      ...input,
+      occurredAt: this.now().toISOString(),
+    });
+  }
+
   setActiveEncounter(
     input: Identity & {
       deviceId: string;

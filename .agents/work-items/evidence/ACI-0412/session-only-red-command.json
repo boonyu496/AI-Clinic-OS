@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "corepack.cmd",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/routes/aci0412-scribe-recovery.test.ts",
+    "--maxWorkers=1"
+  ],
+  "exit_code": 1,
+  "seconds": 3.5
+}

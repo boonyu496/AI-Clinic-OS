@@ -1,0 +1,2 @@
+$ node .agents/scripts/check-source-lint.mjs
+SOURCE_LINT=FAIL LINT_NEW_DIAGNOSTIC:.agents/work-items/evidence/ACI-0405/collect-item-query-control.mjs

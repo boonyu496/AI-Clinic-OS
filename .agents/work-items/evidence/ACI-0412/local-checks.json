@@ -1,0 +1,58 @@
+[
+  {
+    "name": "frontend",
+    "argv": [
+      "corepack.cmd",
+      "pnpm",
+      "--filter",
+      "@ai-clinic/doctor-web",
+      "exec",
+      "vitest",
+      "run",
+      "--maxWorkers=1",
+      "--reporter=verbose"
+    ],
+    "exit_code": 0,
+    "seconds": 235.797
+  },
+  {
+    "name": "typecheck",
+    "argv": [
+      "corepack.cmd",
+      "pnpm",
+      "typecheck"
+    ],
+    "exit_code": 0,
+    "seconds": 13.187
+  },
+  {
+    "name": "test-types",
+    "argv": [
+      "corepack.cmd",
+      "pnpm",
+      "test:audit-test-types"
+    ],
+    "exit_code": 0,
+    "seconds": 2.891
+  },
+  {
+    "name": "build",
+    "argv": [
+      "corepack.cmd",
+      "pnpm",
+      "build"
+    ],
+    "exit_code": 0,
+    "seconds": 14.36
+  },
+  {
+    "name": "lint",
+    "argv": [
+      "corepack.cmd",
+      "pnpm",
+      "lint"
+    ],
+    "exit_code": 1,
+    "seconds": 41.046
+  }
+]

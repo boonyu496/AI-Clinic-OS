@@ -434,6 +434,51 @@ export function registerClinicalScribeRoutes(
     return { data: { device: device ?? null }, correlationId: request.id };
   });
 
+  app.get("/v1/clinical-scribe/capture-runs/current", async (request) => {
+    z.object({}).strict().parse(request.query);
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.CLINICAL_SCRIBE_READ,
+    );
+    const capture = await captureCoordinatorFrom(options).readActiveRun({
+      context: authorized.context,
+      actor: authorized.actor,
+      correlationId: request.id,
+    });
+    return {
+      data: { capture: publicCaptureRun(capture) },
+      correlationId: request.id,
+    };
+  });
+
+  app.post(
+    "/v1/clinical-scribe/capture-runs/stale-empty/release",
+    async (request) => {
+      const body = z
+        .object({ sessionId: recordingSessionIdSchema })
+        .strict()
+        .parse(request.body);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+      );
+      const capture = await captureCoordinatorFrom(
+        options,
+      ).releaseStaleEmptyRun({
+        context: authorized.context,
+        actor: authorized.actor,
+        correlationId: request.id,
+        sessionId: body.sessionId,
+      });
+      return {
+        data: { capture: publicCaptureRun(capture) },
+        correlationId: request.id,
+      };
+    },
+  );
+
   const captureActiveEncounterBodySchema = z
     .object({
       deviceId: z.string().uuid(),

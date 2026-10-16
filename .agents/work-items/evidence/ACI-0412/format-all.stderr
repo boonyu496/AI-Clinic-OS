@@ -1,0 +1,9 @@
+[warn] docs/16-TEST-STRATEGY.md
+[warn] docs/adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md
+[warn] docs/adr/ADR-INDEX.md
+[warn] docs/governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md
+[warn] docs/governance/NEXT-TASK-ROADMAP.md
+[warn] docs/README.md
+[warn] infra/operations/aci-0411/r5/owner-approval.template.json
+[warn] package.json
+[warn] Code style issues found in 8 files. Run Prettier with --write to fix.

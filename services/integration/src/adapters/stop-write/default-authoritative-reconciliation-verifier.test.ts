@@ -14,7 +14,7 @@ import type {
   PaperDispenseDetails,
   PaperReconcileDetails,
 } from "../../domain/stop-write-latch.js";
-import type { ClinicalEncounter } from "../../domain/clinical-notes.js";
+type ClinicalEncounter = Awaited<ReturnType<ClinicalGateway["getEncounter"]>>;
 import type { PrescriptionDraft } from "../../domain/prescription.js";
 import type { BillingCharge, DailySummary } from "../../domain/billing.js";
 import type { DispenseVerificationRecord } from "../../domain/dispensing.js";
@@ -178,7 +178,10 @@ describe("DefaultAuthoritativeReconciliationVerifier - Candidate R8 Comprehensiv
 
   describe("2. PAPER-VISIT Authoritative Verification", () => {
     const mockClinicalGateway: ClinicalGateway = {
-      getEncounter: async (_scope, encounterId) => {
+      getEncounter: async (
+        _scope: Parameters<ClinicalGateway["getEncounter"]>[0],
+        encounterId: string,
+      ) => {
         if (encounterId === "enc-valid-1") {
           return {
             id: "enc-valid-1",
@@ -333,7 +336,9 @@ describe("DefaultAuthoritativeReconciliationVerifier - Candidate R8 Comprehensiv
 
   describe("3. PAPER-RX Authoritative Verification", () => {
     const mockPrescriptionRepo: PrescriptionDraftRepository = {
-      findDraft: async ({ encounterId }) => {
+      findDraft: async ({
+        encounterId,
+      }: Parameters<PrescriptionDraftRepository["findDraft"]>[0]) => {
         if (encounterId === "enc-rx-valid") {
           return {
             id: "draft-local-1",
@@ -470,7 +475,7 @@ describe("DefaultAuthoritativeReconciliationVerifier - Candidate R8 Comprehensiv
         businessDetails: {
           ...validRxDetails,
           lines: [
-            ...validRxDetails.lines,
+            ...validRxDetails.lines!,
             {
               drugCode: "DRUG-EXTRA",
               quantity: 1,
@@ -509,7 +514,10 @@ describe("DefaultAuthoritativeReconciliationVerifier - Candidate R8 Comprehensiv
 
   describe("4. PAPER-CHARGE Authoritative Verification", () => {
     const mockBillingProvider: BillingProvider = {
-      getCharge: async (_context, chargeId) => {
+      getCharge: async (
+        _context: Parameters<BillingProvider["getCharge"]>[0],
+        chargeId: string,
+      ) => {
         if (chargeId === "chg-formal-1") {
           return {
             id: "chg-formal-1",
@@ -602,7 +610,9 @@ describe("DefaultAuthoritativeReconciliationVerifier - Candidate R8 Comprehensiv
 
   describe("5. PAPER-DISPENSE Authoritative Verification", () => {
     const mockDispenseRepo: DispenseVerificationRepository = {
-      findByEncounter: async ({ encounterId }) => {
+      findByEncounter: async ({
+        encounterId,
+      }: Parameters<DispenseVerificationRepository["findByEncounter"]>[0]) => {
         if (encounterId === "enc-disp-1") {
           return {
             id: "ver-1",
@@ -616,7 +626,9 @@ describe("DefaultAuthoritativeReconciliationVerifier - Candidate R8 Comprehensiv
     } as unknown as DispenseVerificationRepository;
 
     const mockStockRepo: StockPostingRepository = {
-      listByEncounter: async ({ encounterId }) => {
+      listByEncounter: async ({
+        encounterId,
+      }: Parameters<StockPostingRepository["listByEncounter"]>[0]) => {
         if (encounterId === "enc-disp-1") {
           return [
             {
@@ -715,7 +727,10 @@ describe("DefaultAuthoritativeReconciliationVerifier - Candidate R8 Comprehensiv
 
   describe("6. PAPER-RECONCILE Authoritative Verification", () => {
     const mockBillingProvider: BillingProvider = {
-      getDailySummary: async (_context, { date }) => {
+      getDailySummary: async (
+        _context: Parameters<BillingProvider["getDailySummary"]>[0],
+        { date }: Parameters<BillingProvider["getDailySummary"]>[1],
+      ) => {
         if (date === "2026-09-30") {
           return {
             businessDate: "2026-09-30",
@@ -797,7 +812,10 @@ describe("DefaultAuthoritativeReconciliationVerifier - Candidate R8 Comprehensiv
 
   describe("7. Discrepancy Resolution & Causality Verification (F3)", () => {
     const mockPrescriptionRepo: PrescriptionDraftRepository = {
-      findDraft: async ({ encounterId, patientId }) => {
+      findDraft: async ({
+        encounterId,
+        patientId,
+      }: Parameters<PrescriptionDraftRepository["findDraft"]>[0]) => {
         if (encounterId === "enc-corr-valid" && patientId === "pat-1") {
           return {
             id: "draft-corr-1",

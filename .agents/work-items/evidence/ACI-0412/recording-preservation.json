@@ -1,0 +1,1132 @@
+{
+  "status": "PRESERVATION_CHECK_ONLY_NOT_NEW_FIELD_ACCEPTANCE",
+  "accepted_business_source": "00f85edeb7eab05c9a556747359633f43d5136a9",
+  "recording_source": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "all_frontend_paths": 199,
+  "frontend_git_diff_empty": true,
+  "recording_paths": [
+    {
+      "path": "apps/doctor-web/src/AppScribeRuntimePanel.test.tsx",
+      "sha256": "46565a967086cf7612555ad38c71283627f5ee05d4df5bd9fa1eef3c10bc9953"
+    },
+    {
+      "path": "apps/doctor-web/src/AppScribeRuntimePanel.tsx",
+      "sha256": "cca33fe7bd015b2d8d269a181b217ed272c9d708a30f668763823f94527106b3"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
+      "sha256": "daac1f87b2f7847cf3d8dee6cb0a97007dfd87f8ee1d6195f57c6743e93e8377"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "sha256": "e0454522937461cff5b8721cd71750cde66b4d2b2bb585ba9c02be188e0fd32d"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "sha256": "e2bd492bfb0f752143f7015898244bff3ef5ed8818b4b4ad1ca9c9c900a4b265"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx",
+      "sha256": "078c8daeaec9ba7895c9d9c82496f00011bb42ca70112d6eb4cea98a92bb2c19"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+      "sha256": "1748c86c9bf6e1b87a0898b3042027afc2029c8e625af98fb7460a070e0ed690"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.test.tsx",
+      "sha256": "35058ac5ff68658c118367b846d5f1fa1e4787cece75c885a91158ea39abffa4"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.tsx",
+      "sha256": "ad4902c458348216efe73183080cb2f7d8d5a2abd6c309a6db7f4efed721cf61"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+      "sha256": "bb619b93803004790c591ea40114161adeaf24d403d3de3fa245388d38da67f9"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/mic-glyph.svg",
+      "sha256": "bb59208ef39a2039b741b4da16c9e529a16abae42b07e0281b47dae36fbccca3"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/mic-inner.svg",
+      "sha256": "1e55839f2a4b9d2dcb802f08fd571d7aaeac3910a3910d7e223aa7b16c481a12"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/mic-ring.svg",
+      "sha256": "3ec93968a416f88f9b96831ab9b4f46154a6fc72923944f4c92d5802939561a7"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/processing-ring.svg",
+      "sha256": "7a81132c446b4f067bc8d7f3c7ccc511930f8b78935987bf58a7f998beb79f15"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/processing-spinner.svg",
+      "sha256": "30c6a9df79de74ca092fca283f7dbb514836b77df066cd3367ba22f352a758c4"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/sent-check.svg",
+      "sha256": "80bc581b2ef2ad6ed488ece4cb865252d3601a4ebfbb3d2021e0a1f29aa8bbac"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/waveform.svg",
+      "sha256": "60caae41afe3be754fbd114f1fbbd3b19bc4526b9c240cd307a44d9a3b54a667"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/browser-pcm-wav.test.ts",
+      "sha256": "b10d8c427ccaf46f3f3d0ca814dffb0f66b5361a7627d484e1fcaf6f7005defb"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/browser-pcm-wav.ts",
+      "sha256": "5a0bf346e76a00bffe8c7092a29c40e9d88310d6c7d900a5588d883533aeb9f8"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+      "sha256": "36236addd794b3b5fbdfec5ccb54fe0f8f818b15f89e4fcef35e3b27c5f386f1"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+      "sha256": "80e8352452e15c7db32088be95845eebfe78fc651ae20514ee591a847e5753ce"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+      "sha256": "26186d33164caa1f47d1f3087d366dbfb45021d61c644c2deef6433daa9721f9"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+      "sha256": "28d0566506c320d8450f85a12d09e3fd3eb2b23df084eb484bd457c756de975c"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+      "sha256": "7b2ecb47d3f889d51f3909c7fe66d0adb0c28414adc2baa5c748355296dd0428"
+    }
+  ],
+  "exports": [
+    {
+      "name": "getCurrentClinicalScribeCaptureRun",
+      "original_sha256": "000e0f28b151f64982b18b71b1eb3fd589ed12b01a4467d1ad2d14c5487d875b",
+      "candidate_sha256": "000e0f28b151f64982b18b71b1eb3fd589ed12b01a4467d1ad2d14c5487d875b"
+    },
+    {
+      "name": "releaseStaleEmptyClinicalScribeCapture",
+      "original_sha256": "137cf228dea0c6dfd579db2b9f0c0192b82fa8b3b1377dc8a4b35a351c877baa",
+      "candidate_sha256": "137cf228dea0c6dfd579db2b9f0c0192b82fa8b3b1377dc8a4b35a351c877baa"
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0362-VR-036202.json",
+      "sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+      "sha256": "285f84f67d2de6b1093c1388903c5d07ab30a14ee5e71b58778e796cc1cb8cd8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-review.json",
+      "sha256": "fe3d21a525f8cfec094161404b09404bd462d2f82620dc10a45e6b414fb36f3b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-owner-acceptance-and-next-request.md",
+      "sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f"
+    }
+  ],
+  "working_file_diagnostics": [
+    {
+      "path": "apps/doctor-web/drug-import-ocr-assets.ts",
+      "accepted_git_blob_sha256": "9ca46e38922a375ded14060c019681b34918ba1f5f26b71e221e04f321d0d3df",
+      "candidate_working_sha256": "9ca46e38922a375ded14060c019681b34918ba1f5f26b71e221e04f321d0d3df"
+    },
+    {
+      "path": "apps/doctor-web/e2e/cloud-full-workflow.spec.ts",
+      "accepted_git_blob_sha256": "c9cbb43df909f1dfb2039da24e3a1e66edd26bd8d11f539131f3959c5fc89568",
+      "candidate_working_sha256": "c9cbb43df909f1dfb2039da24e3a1e66edd26bd8d11f539131f3959c5fc89568"
+    },
+    {
+      "path": "apps/doctor-web/e2e/live.spec.ts",
+      "accepted_git_blob_sha256": "96568d38b80a360c05a8a2b194bced168272eb431b63b6eca2777b2f73859b85",
+      "candidate_working_sha256": "96568d38b80a360c05a8a2b194bced168272eb431b63b6eca2777b2f73859b85"
+    },
+    {
+      "path": "apps/doctor-web/e2e/unconfigured.spec.ts",
+      "accepted_git_blob_sha256": "56e04760555612352d2aa5ddb0505d5a53d8bd0cb38696afa9a95f28e340c069",
+      "candidate_working_sha256": "56e04760555612352d2aa5ddb0505d5a53d8bd0cb38696afa9a95f28e340c069"
+    },
+    {
+      "path": "apps/doctor-web/index.html",
+      "accepted_git_blob_sha256": "ab45b9dc54b21fcda475905c3d10683bf56e9953fbe1d796ef57f23e2e1ed20d",
+      "candidate_working_sha256": "ab45b9dc54b21fcda475905c3d10683bf56e9953fbe1d796ef57f23e2e1ed20d"
+    },
+    {
+      "path": "apps/doctor-web/package.json",
+      "accepted_git_blob_sha256": "43d1bd8c5331ea3f3b4d21b4f301687593f526cb4f5e96bcc7e1437cebe8d6a3",
+      "candidate_working_sha256": "43d1bd8c5331ea3f3b4d21b4f301687593f526cb4f5e96bcc7e1437cebe8d6a3"
+    },
+    {
+      "path": "apps/doctor-web/playwright.config.ts",
+      "accepted_git_blob_sha256": "af4ef772c13386845db96e98af9f52bf6f1b3e97f9d8daf430609dfc743bea52",
+      "candidate_working_sha256": "af4ef772c13386845db96e98af9f52bf6f1b3e97f9d8daf430609dfc743bea52"
+    },
+    {
+      "path": "apps/doctor-web/src/App.session-restore.test.tsx",
+      "accepted_git_blob_sha256": "3fbe198fa8e8834bbaf5a923cd8d06567bb4238fc40e91d916b44fde00b5a1f8",
+      "candidate_working_sha256": "3fbe198fa8e8834bbaf5a923cd8d06567bb4238fc40e91d916b44fde00b5a1f8"
+    },
+    {
+      "path": "apps/doctor-web/src/App.test.tsx",
+      "accepted_git_blob_sha256": "eac77e6d8fdc10bb682b4cee59ee838c5fb4f7d7703c1bb2ad62350c6cf89d64",
+      "candidate_working_sha256": "eac77e6d8fdc10bb682b4cee59ee838c5fb4f7d7703c1bb2ad62350c6cf89d64"
+    },
+    {
+      "path": "apps/doctor-web/src/App.tsx",
+      "accepted_git_blob_sha256": "b10f1cc62fb0f4f70eb26164695640b7bb11b2f78844c154d8a4d56c22cb9b01",
+      "candidate_working_sha256": "b10f1cc62fb0f4f70eb26164695640b7bb11b2f78844c154d8a4d56c22cb9b01"
+    },
+    {
+      "path": "apps/doctor-web/src/AppBillingPanel.test.tsx",
+      "accepted_git_blob_sha256": "ec6a1e749add2f7741da3c1b79b12422ec0a3808a2db1715b24ee6fe8b104fa7",
+      "candidate_working_sha256": "ec6a1e749add2f7741da3c1b79b12422ec0a3808a2db1715b24ee6fe8b104fa7"
+    },
+    {
+      "path": "apps/doctor-web/src/AppBillingPanel.tsx",
+      "accepted_git_blob_sha256": "41397a21fd9737556eea907800768963282ceeeb6bf2d09d3e0591622791f69a",
+      "candidate_working_sha256": "41397a21fd9737556eea907800768963282ceeeb6bf2d09d3e0591622791f69a"
+    },
+    {
+      "path": "apps/doctor-web/src/AppDrugErpMappingPanel.css",
+      "accepted_git_blob_sha256": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1",
+      "candidate_working_sha256": "bbf433898af9bd7a205df9161cc94da27c3f6c410768079e6dcde825a502bbe1"
+    },
+    {
+      "path": "apps/doctor-web/src/AppDrugErpMappingPanel.test.tsx",
+      "accepted_git_blob_sha256": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76",
+      "candidate_working_sha256": "262f4c6ebc2f477af370f8cac380b3bc640feff550f7b413550953c4b6153a76"
+    },
+    {
+      "path": "apps/doctor-web/src/AppDrugErpMappingPanel.tsx",
+      "accepted_git_blob_sha256": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68",
+      "candidate_working_sha256": "b63f0de18518fc324425848c75536aae7fd525427ad0ff37f20dbb41bc1c2f68"
+    },
+    {
+      "path": "apps/doctor-web/src/AppInventoryRemindersPanel.tsx",
+      "accepted_git_blob_sha256": "cb17c5728ef0e8c666a145528b6b47f3c212b984e53ec54ec1fc89c085685a6b",
+      "candidate_working_sha256": "cb17c5728ef0e8c666a145528b6b47f3c212b984e53ec54ec1fc89c085685a6b"
+    },
+    {
+      "path": "apps/doctor-web/src/AppOpsDevicesPanel.tsx",
+      "accepted_git_blob_sha256": "471698f317220c70761baa665bbedee8cab5d3a04e88e3e40ce8069d1cbccb0a",
+      "candidate_working_sha256": "471698f317220c70761baa665bbedee8cab5d3a04e88e3e40ce8069d1cbccb0a"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPlatformProviderSecretsPanel.test.tsx",
+      "accepted_git_blob_sha256": "cdf75f82620f65266acf9d0af36c05f67a2abf1dbfde7111a69aa5d958ab7c23",
+      "candidate_working_sha256": "cdf75f82620f65266acf9d0af36c05f67a2abf1dbfde7111a69aa5d958ab7c23"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPlatformProviderSecretsPanel.tsx",
+      "accepted_git_blob_sha256": "be01f335ac5cfa8430f24350d4643518df7f56f5c5e233f52e59409bebf84cf2",
+      "candidate_working_sha256": "be01f335ac5cfa8430f24350d4643518df7f56f5c5e233f52e59409bebf84cf2"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+      "accepted_git_blob_sha256": "4f99d9cd7d8c2034cf75b31a46ade4308d584449e2f6bdde3226ea12f2e45856",
+      "candidate_working_sha256": "4f99d9cd7d8c2034cf75b31a46ade4308d584449e2f6bdde3226ea12f2e45856"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "accepted_git_blob_sha256": "afe6170454d4a5f8903ab51fd039b467b027e0a659bdb4843a0c748605d00ca6",
+      "candidate_working_sha256": "afe6170454d4a5f8903ab51fd039b467b027e0a659bdb4843a0c748605d00ca6"
+    },
+    {
+      "path": "apps/doctor-web/src/AppScribeRuntimePanel.test.tsx",
+      "accepted_git_blob_sha256": "46565a967086cf7612555ad38c71283627f5ee05d4df5bd9fa1eef3c10bc9953",
+      "candidate_working_sha256": "46565a967086cf7612555ad38c71283627f5ee05d4df5bd9fa1eef3c10bc9953"
+    },
+    {
+      "path": "apps/doctor-web/src/AppScribeRuntimePanel.tsx",
+      "accepted_git_blob_sha256": "cca33fe7bd015b2d8d269a181b217ed272c9d708a30f668763823f94527106b3",
+      "candidate_working_sha256": "cca33fe7bd015b2d8d269a181b217ed272c9d708a30f668763823f94527106b3"
+    },
+    {
+      "path": "apps/doctor-web/src/AppTodayBoardPanel.tsx",
+      "accepted_git_blob_sha256": "41c46f50459d85ee465a5fcb57ac95949c2c393181586d45690f3a1ec52dbc5e",
+      "candidate_working_sha256": "41c46f50459d85ee465a5fcb57ac95949c2c393181586d45690f3a1ec52dbc5e"
+    },
+    {
+      "path": "apps/doctor-web/src/AppointmentBookingDialog.test.tsx",
+      "accepted_git_blob_sha256": "272257a70cc4f78cd7961a957a145d021714a257ee64b4cb9759153b71a8277d",
+      "candidate_working_sha256": "272257a70cc4f78cd7961a957a145d021714a257ee64b4cb9759153b71a8277d"
+    },
+    {
+      "path": "apps/doctor-web/src/AppointmentBookingDialog.tsx",
+      "accepted_git_blob_sha256": "6373ae21858e51590ca54b2d25d84f49d74a04d1315f0321b1e375146cf5c81e",
+      "candidate_working_sha256": "6373ae21858e51590ca54b2d25d84f49d74a04d1315f0321b1e375146cf5c81e"
+    },
+    {
+      "path": "apps/doctor-web/src/AppointmentQueuePanel.test.tsx",
+      "accepted_git_blob_sha256": "be09e378b7c0d4b1946e89e4004bc0bb90775096d8590d2507ee5029ef694104",
+      "candidate_working_sha256": "be09e378b7c0d4b1946e89e4004bc0bb90775096d8590d2507ee5029ef694104"
+    },
+    {
+      "path": "apps/doctor-web/src/AppointmentQueuePanel.tsx",
+      "accepted_git_blob_sha256": "100a6230583bb72969319240774c253e5b586dc4b4f165b2fbe85f6e13051052",
+      "candidate_working_sha256": "100a6230583bb72969319240774c253e5b586dc4b4f165b2fbe85f6e13051052"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
+      "accepted_git_blob_sha256": "daac1f87b2f7847cf3d8dee6cb0a97007dfd87f8ee1d6195f57c6743e93e8377",
+      "candidate_working_sha256": "daac1f87b2f7847cf3d8dee6cb0a97007dfd87f8ee1d6195f57c6743e93e8377"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "accepted_git_blob_sha256": "e0454522937461cff5b8721cd71750cde66b4d2b2bb585ba9c02be188e0fd32d",
+      "candidate_working_sha256": "e0454522937461cff5b8721cd71750cde66b4d2b2bb585ba9c02be188e0fd32d"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "accepted_git_blob_sha256": "e2bd492bfb0f752143f7015898244bff3ef5ed8818b4b4ad1ca9c9c900a4b265",
+      "candidate_working_sha256": "e2bd492bfb0f752143f7015898244bff3ef5ed8818b4b4ad1ca9c9c900a4b265"
+    },
+    {
+      "path": "apps/doctor-web/src/FollowUpPanel.test.tsx",
+      "accepted_git_blob_sha256": "9d026130d8c8ad243438dbd9550a3f7c9175ff94376275fb09c68684df79df10",
+      "candidate_working_sha256": "9d026130d8c8ad243438dbd9550a3f7c9175ff94376275fb09c68684df79df10"
+    },
+    {
+      "path": "apps/doctor-web/src/FollowUpPanel.tsx",
+      "accepted_git_blob_sha256": "c50c65d24130851042a181d23310343de892512e0644ed2a63c27c664953d752",
+      "candidate_working_sha256": "c50c65d24130851042a181d23310343de892512e0644ed2a63c27c664953d752"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx",
+      "accepted_git_blob_sha256": "078c8daeaec9ba7895c9d9c82496f00011bb42ca70112d6eb4cea98a92bb2c19",
+      "candidate_working_sha256": "078c8daeaec9ba7895c9d9c82496f00011bb42ca70112d6eb4cea98a92bb2c19"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+      "accepted_git_blob_sha256": "1748c86c9bf6e1b87a0898b3042027afc2029c8e625af98fb7460a070e0ed690",
+      "candidate_working_sha256": "1748c86c9bf6e1b87a0898b3042027afc2029c8e625af98fb7460a070e0ed690"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.test.tsx",
+      "accepted_git_blob_sha256": "35058ac5ff68658c118367b846d5f1fa1e4787cece75c885a91158ea39abffa4",
+      "candidate_working_sha256": "35058ac5ff68658c118367b846d5f1fa1e4787cece75c885a91158ea39abffa4"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.tsx",
+      "accepted_git_blob_sha256": "ad4902c458348216efe73183080cb2f7d8d5a2abd6c309a6db7f4efed721cf61",
+      "candidate_working_sha256": "ad4902c458348216efe73183080cb2f7d8d5a2abd6c309a6db7f4efed721cf61"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+      "accepted_git_blob_sha256": "bb619b93803004790c591ea40114161adeaf24d403d3de3fa245388d38da67f9",
+      "candidate_working_sha256": "bb619b93803004790c591ea40114161adeaf24d403d3de3fa245388d38da67f9"
+    },
+    {
+      "path": "apps/doctor-web/src/a11y-layout.test.tsx",
+      "accepted_git_blob_sha256": "f45201ba8fcc2a4196953b884bb35ceda6029c68225c086bccc10fa950eed6cd",
+      "candidate_working_sha256": "f45201ba8fcc2a4196953b884bb35ceda6029c68225c086bccc10fa950eed6cd"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.test.ts",
+      "accepted_git_blob_sha256": "39cceae11cba003d92158a755b49e42b251b6ec756b85b30f50c080a828ed701",
+      "candidate_working_sha256": "39cceae11cba003d92158a755b49e42b251b6ec756b85b30f50c080a828ed701"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "accepted_git_blob_sha256": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc",
+      "candidate_working_sha256": "45d4d3533b5a691e33d96c1d32389ce1830d799e56baa4ff0236a26ef790b1cc"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.unit-basis.test.ts",
+      "accepted_git_blob_sha256": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33",
+      "candidate_working_sha256": "61d7ff540a778d28a38f490b9f9cc9b1f498931fd91c4bfd33e9c3fe5a42bc33"
+    },
+    {
+      "path": "apps/doctor-web/src/api/diagnosis-catalog-api.test.ts",
+      "accepted_git_blob_sha256": "533b7b132e1d7bf0b0eea14984ad62ef924ce2eb4c0b16d02e2eaa4373b4d8ac",
+      "candidate_working_sha256": "533b7b132e1d7bf0b0eea14984ad62ef924ce2eb4c0b16d02e2eaa4373b4d8ac"
+    },
+    {
+      "path": "apps/doctor-web/src/api/diagnosis-catalog-contract.ts",
+      "accepted_git_blob_sha256": "8b4bc0066d3a50fe490d9fd55101f49db83e992b7eaf1fe5c1543baf7c72f917",
+      "candidate_working_sha256": "8b4bc0066d3a50fe490d9fd55101f49db83e992b7eaf1fe5c1543baf7c72f917"
+    },
+    {
+      "path": "apps/doctor-web/src/api/diagnosis-material-api.test.ts",
+      "accepted_git_blob_sha256": "ff4a02a7df0eb7dc269460b413413ed5d913df7c6d83469961a23bef47919e50",
+      "candidate_working_sha256": "ff4a02a7df0eb7dc269460b413413ed5d913df7c6d83469961a23bef47919e50"
+    },
+    {
+      "path": "apps/doctor-web/src/api/drug-erp-mapping-write-gate.test.ts",
+      "accepted_git_blob_sha256": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f",
+      "candidate_working_sha256": "2e30e5c6522017c84c78ee0009a4d9143a2eb1757ed93d2b61d41294fd595e1f"
+    },
+    {
+      "path": "apps/doctor-web/src/api/drug-erp-mapping-write-gate.ts",
+      "accepted_git_blob_sha256": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5",
+      "candidate_working_sha256": "3a036869cf445bec377c092b063e20295628f9e55dfd6e2b7c8d10eb43d226c5"
+    },
+    {
+      "path": "apps/doctor-web/src/api/encounter-draft-write-gate.test.ts",
+      "accepted_git_blob_sha256": "5f9dcb6229fc1f0466129d6e669cbbfa31d3f86502fbe5f5479f414a2828d949",
+      "candidate_working_sha256": "5f9dcb6229fc1f0466129d6e669cbbfa31d3f86502fbe5f5479f414a2828d949"
+    },
+    {
+      "path": "apps/doctor-web/src/api/encounter-draft-write-gate.ts",
+      "accepted_git_blob_sha256": "d8d3be8d94be1d764ee94bfefe68927dd3c91f0bd6477498cf582fc8d61b9dac",
+      "candidate_working_sha256": "d8d3be8d94be1d764ee94bfefe68927dd3c91f0bd6477498cf582fc8d61b9dac"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/nav-billing.svg",
+      "accepted_git_blob_sha256": "219235aecb9939fa22afc39ae6e1570dd5b153a2e04645d85bf7ef3d9b9a7d2b",
+      "candidate_working_sha256": "219235aecb9939fa22afc39ae6e1570dd5b153a2e04645d85bf7ef3d9b9a7d2b"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/nav-drug.svg",
+      "accepted_git_blob_sha256": "3bb8b9665283ac52285329afe081a1491bcd58092542235a364b4362802fc27d",
+      "candidate_working_sha256": "3bb8b9665283ac52285329afe081a1491bcd58092542235a364b4362802fc27d"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/nav-icons.tsx",
+      "accepted_git_blob_sha256": "1037ccbdfc3f41547bf9472edec4a1354c6c9ef085caab1fde975daaed0f4985",
+      "candidate_working_sha256": "1037ccbdfc3f41547bf9472edec4a1354c6c9ef085caab1fde975daaed0f4985"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/nav-patient.svg",
+      "accepted_git_blob_sha256": "97f750c44bc43dc2de10732f9a567e1032a6e121364dbe7e486149c4d38f8da0",
+      "candidate_working_sha256": "97f750c44bc43dc2de10732f9a567e1032a6e121364dbe7e486149c4d38f8da0"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/nav-settings.svg",
+      "accepted_git_blob_sha256": "672c8b84a15ed5363197d0253e70fb6978cb57b43e95d84b2a22864afe1d7c62",
+      "candidate_working_sha256": "672c8b84a15ed5363197d0253e70fb6978cb57b43e95d84b2a22864afe1d7c62"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/nav-today.svg",
+      "accepted_git_blob_sha256": "139b2955bf4cc0b8a4f71d1eb5956f7d400bd0019bda6b5b0cda252a1753d895",
+      "candidate_working_sha256": "139b2955bf4cc0b8a4f71d1eb5956f7d400bd0019bda6b5b0cda252a1753d895"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/mic-glyph.svg",
+      "accepted_git_blob_sha256": "bb59208ef39a2039b741b4da16c9e529a16abae42b07e0281b47dae36fbccca3",
+      "candidate_working_sha256": "bb59208ef39a2039b741b4da16c9e529a16abae42b07e0281b47dae36fbccca3"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/mic-inner.svg",
+      "accepted_git_blob_sha256": "1e55839f2a4b9d2dcb802f08fd571d7aaeac3910a3910d7e223aa7b16c481a12",
+      "candidate_working_sha256": "1e55839f2a4b9d2dcb802f08fd571d7aaeac3910a3910d7e223aa7b16c481a12"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/mic-ring.svg",
+      "accepted_git_blob_sha256": "3ec93968a416f88f9b96831ab9b4f46154a6fc72923944f4c92d5802939561a7",
+      "candidate_working_sha256": "3ec93968a416f88f9b96831ab9b4f46154a6fc72923944f4c92d5802939561a7"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/processing-ring.svg",
+      "accepted_git_blob_sha256": "7a81132c446b4f067bc8d7f3c7ccc511930f8b78935987bf58a7f998beb79f15",
+      "candidate_working_sha256": "7a81132c446b4f067bc8d7f3c7ccc511930f8b78935987bf58a7f998beb79f15"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/processing-spinner.svg",
+      "accepted_git_blob_sha256": "30c6a9df79de74ca092fca283f7dbb514836b77df066cd3367ba22f352a758c4",
+      "candidate_working_sha256": "30c6a9df79de74ca092fca283f7dbb514836b77df066cd3367ba22f352a758c4"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/sent-check.svg",
+      "accepted_git_blob_sha256": "80bc581b2ef2ad6ed488ece4cb865252d3601a4ebfbb3d2021e0a1f29aa8bbac",
+      "candidate_working_sha256": "80bc581b2ef2ad6ed488ece4cb865252d3601a4ebfbb3d2021e0a1f29aa8bbac"
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe/waveform.svg",
+      "accepted_git_blob_sha256": "60caae41afe3be754fbd114f1fbbd3b19bc4526b9c240cd307a44d9a3b54a667",
+      "candidate_working_sha256": "60caae41afe3be754fbd114f1fbbd3b19bc4526b9c240cd307a44d9a3b54a667"
+    },
+    {
+      "path": "apps/doctor-web/src/auth/LocalRoleSwitcher.tsx",
+      "accepted_git_blob_sha256": "ea51b6cfe044bfa74f7649e8e3ca33c965532fd80bc8ff6af2022fde67540516",
+      "candidate_working_sha256": "ea51b6cfe044bfa74f7649e8e3ca33c965532fd80bc8ff6af2022fde67540516"
+    },
+    {
+      "path": "apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+      "accepted_git_blob_sha256": "6d7267f1444e3aba4bcd83ed8048ea38febcbf6247cdbd684e43c4d566bd41a4",
+      "candidate_working_sha256": "6d7267f1444e3aba4bcd83ed8048ea38febcbf6247cdbd684e43c4d566bd41a4"
+    },
+    {
+      "path": "apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "accepted_git_blob_sha256": "d39b260ccea63a3f683a33fd2ba06cbd9e11146a16e2409034ce61c5ce694601",
+      "candidate_working_sha256": "d39b260ccea63a3f683a33fd2ba06cbd9e11146a16e2409034ce61c5ce694601"
+    },
+    {
+      "path": "apps/doctor-web/src/auth/oidc-client.test.ts",
+      "accepted_git_blob_sha256": "47781cab83d32cd73af762b413964111c3fa5347590e8ac4da1fdaa2e15b5b5d",
+      "candidate_working_sha256": "47781cab83d32cd73af762b413964111c3fa5347590e8ac4da1fdaa2e15b5b5d"
+    },
+    {
+      "path": "apps/doctor-web/src/auth/oidc-client.ts",
+      "accepted_git_blob_sha256": "e5f3238b26ac97981b33a8778caca8dde73c9835ef71bc6d73394c66e8b412a2",
+      "candidate_working_sha256": "e5f3238b26ac97981b33a8778caca8dde73c9835ef71bc6d73394c66e8b412a2"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+      "accepted_git_blob_sha256": "253614b0ce1674ff7a847110bbd59d2b128533a34a80ea134e6d2bf4ff25a021",
+      "candidate_working_sha256": "253614b0ce1674ff7a847110bbd59d2b128533a34a80ea134e6d2bf4ff25a021"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.tsx",
+      "accepted_git_blob_sha256": "1adc2226baf6a72da14bd1b79aa3ae80d5de8944336764e19ca005807d9a93aa",
+      "candidate_working_sha256": "1adc2226baf6a72da14bd1b79aa3ae80d5de8944336764e19ca005807d9a93aa"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-note/clinic-note-api.test.ts",
+      "accepted_git_blob_sha256": "06f9cb16bc9bc494af0310beaecc6bb1d8c615553c5e15ec55e788b56d725cb0",
+      "candidate_working_sha256": "06f9cb16bc9bc494af0310beaecc6bb1d8c615553c5e15ec55e788b56d725cb0"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/browser-pcm-wav.test.ts",
+      "accepted_git_blob_sha256": "b10d8c427ccaf46f3f3d0ca814dffb0f66b5361a7627d484e1fcaf6f7005defb",
+      "candidate_working_sha256": "b10d8c427ccaf46f3f3d0ca814dffb0f66b5361a7627d484e1fcaf6f7005defb"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/browser-pcm-wav.ts",
+      "accepted_git_blob_sha256": "5a0bf346e76a00bffe8c7092a29c40e9d88310d6c7d900a5588d883533aeb9f8",
+      "candidate_working_sha256": "5a0bf346e76a00bffe8c7092a29c40e9d88310d6c7d900a5588d883533aeb9f8"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+      "accepted_git_blob_sha256": "36236addd794b3b5fbdfec5ccb54fe0f8f818b15f89e4fcef35e3b27c5f386f1",
+      "candidate_working_sha256": "36236addd794b3b5fbdfec5ccb54fe0f8f818b15f89e4fcef35e3b27c5f386f1"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+      "accepted_git_blob_sha256": "80e8352452e15c7db32088be95845eebfe78fc651ae20514ee591a847e5753ce",
+      "candidate_working_sha256": "80e8352452e15c7db32088be95845eebfe78fc651ae20514ee591a847e5753ce"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+      "accepted_git_blob_sha256": "26186d33164caa1f47d1f3087d366dbfb45021d61c644c2deef6433daa9721f9",
+      "candidate_working_sha256": "26186d33164caa1f47d1f3087d366dbfb45021d61c644c2deef6433daa9721f9"
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+      "accepted_git_blob_sha256": "28d0566506c320d8450f85a12d09e3fd3eb2b23df084eb484bd457c756de975c",
+      "candidate_working_sha256": "28d0566506c320d8450f85a12d09e3fd3eb2b23df084eb484bd457c756de975c"
+    },
+    {
+      "path": "apps/doctor-web/src/display/FontScaleControl.test.tsx",
+      "accepted_git_blob_sha256": "242c9619dc7d025f28eaba1e0abd397f30d4eaa3dc81ee23bc63d20bd5df3006",
+      "candidate_working_sha256": "242c9619dc7d025f28eaba1e0abd397f30d4eaa3dc81ee23bc63d20bd5df3006"
+    },
+    {
+      "path": "apps/doctor-web/src/display/FontScaleControl.tsx",
+      "accepted_git_blob_sha256": "335632b51f9baaaad61fc96ce437de5a2b2f5fd8af7a33b53f7bbf4718ecb252",
+      "candidate_working_sha256": "335632b51f9baaaad61fc96ce437de5a2b2f5fd8af7a33b53f7bbf4718ecb252"
+    },
+    {
+      "path": "apps/doctor-web/src/display/design-tokens-font-scale.d.ts",
+      "accepted_git_blob_sha256": "89ffc617dbf6d87307a0c0ddfae8087a4d49d6b77ba94d19125ec1e2d66598b9",
+      "candidate_working_sha256": "89ffc617dbf6d87307a0c0ddfae8087a4d49d6b77ba94d19125ec1e2d66598b9"
+    },
+    {
+      "path": "apps/doctor-web/src/display/font-scale-preference.ts",
+      "accepted_git_blob_sha256": "b464894da9ad26048e75f2104c97d8699548a94ef857986b26822ea7582f29d4",
+      "candidate_working_sha256": "b464894da9ad26048e75f2104c97d8699548a94ef857986b26822ea7582f29d4"
+    },
+    {
+      "path": "apps/doctor-web/src/main.tsx",
+      "accepted_git_blob_sha256": "1715b425603694928cb5514311789034ffeb3028dbf9becc9db7d9b8e1f1a6dc",
+      "candidate_working_sha256": "1715b425603694928cb5514311789034ffeb3028dbf9becc9db7d9b8e1f1a6dc"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/ClinicAdminPage.tsx",
+      "accepted_git_blob_sha256": "f5d52b8e31d8e66b290f7fb85e0061cb54c5e20d9c8e7e28ea7b18be1dc7b526",
+      "candidate_working_sha256": "f5d52b8e31d8e66b290f7fb85e0061cb54c5e20d9c8e7e28ea7b18be1dc7b526"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+      "accepted_git_blob_sha256": "7b2ecb47d3f889d51f3909c7fe66d0adb0c28414adc2baa5c748355296dd0428",
+      "candidate_working_sha256": "7b2ecb47d3f889d51f3909c7fe66d0adb0c28414adc2baa5c748355296dd0428"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+      "accepted_git_blob_sha256": "31f4547ed9cdd979665ebaefb6ac7688f9a2d8f2f0c88ccae6e29b9b70aba28a",
+      "candidate_working_sha256": "31f4547ed9cdd979665ebaefb6ac7688f9a2d8f2f0c88ccae6e29b9b70aba28a"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugCatalogImportDialog.tsx",
+      "accepted_git_blob_sha256": "8912dea1087a4c56d72c4fb60a06745ff7dc4967a221710bbdecca26f76d9e92",
+      "candidate_working_sha256": "8912dea1087a4c56d72c4fb60a06745ff7dc4967a221710bbdecca26f76d9e92"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugCatalogManualDialog.tsx",
+      "accepted_git_blob_sha256": "16d318a95577cc68b07c04ebfb297a4885126028ec38b8d4680523edd45c2c72",
+      "candidate_working_sha256": "16d318a95577cc68b07c04ebfb297a4885126028ec38b8d4680523edd45c2c72"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugCatalogPage.test.tsx",
+      "accepted_git_blob_sha256": "43a1adfe131806d16b27f1ed6cdfe93d2006cf27432732e9cdde76af12e1e7f5",
+      "candidate_working_sha256": "43a1adfe131806d16b27f1ed6cdfe93d2006cf27432732e9cdde76af12e1e7f5"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugCatalogPage.tsx",
+      "accepted_git_blob_sha256": "c087827dc4649e3fa5f0d7bb460171f36918338707cc01759599ef5dfe4b4a6a",
+      "candidate_working_sha256": "c087827dc4649e3fa5f0d7bb460171f36918338707cc01759599ef5dfe4b4a6a"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugIntakeWorkbench.tsx",
+      "accepted_git_blob_sha256": "3bd8f79a7409251e285133da56dd8cd39867e89ab93488df7375883a6cd787cf",
+      "candidate_working_sha256": "3bd8f79a7409251e285133da56dd8cd39867e89ab93488df7375883a6cd787cf"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+      "accepted_git_blob_sha256": "ef382b2e4447feea9d0a4f34371c8e797c725687b89d23bc9c44edbfaaf447d3",
+      "candidate_working_sha256": "ef382b2e4447feea9d0a4f34371c8e797c725687b89d23bc9c44edbfaaf447d3"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugShelfLocationsWorkbench.tsx",
+      "accepted_git_blob_sha256": "e7170e626276b0c0d8ac2a8a0c06779a4c8a3466b4730bf05ade2bc8a02d65b7",
+      "candidate_working_sha256": "e7170e626276b0c0d8ac2a8a0c06779a4c8a3466b4730bf05ade2bc8a02d65b7"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugStockMovesWorkbench.tsx",
+      "accepted_git_blob_sha256": "0cb51ffa127ff1068d152fdfe101a134099e87b8fde87765b63783125380d494",
+      "candidate_working_sha256": "0cb51ffa127ff1068d152fdfe101a134099e87b8fde87765b63783125380d494"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/QuickVisit.test.tsx",
+      "accepted_git_blob_sha256": "9bf039ec6635d2dd7a784ce98479c320493bb52001ebea5110a633f41f2c1bde",
+      "candidate_working_sha256": "9bf039ec6635d2dd7a784ce98479c320493bb52001ebea5110a633f41f2c1bde"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/QuickVisit.tsx",
+      "accepted_git_blob_sha256": "1686e0d09d77ff4bee04c7db3d3d600eac7b367e8a0a103bf85228a389bad8f9",
+      "candidate_working_sha256": "1686e0d09d77ff4bee04c7db3d3d600eac7b367e8a0a103bf85228a389bad8f9"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-document-ocr.test.ts",
+      "accepted_git_blob_sha256": "f112082d2a0f487313b82636a1db7f890c74ba56f9444ac4c42435eefa922cb1",
+      "candidate_working_sha256": "f112082d2a0f487313b82636a1db7f890c74ba56f9444ac4c42435eefa922cb1"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-document-ocr.ts",
+      "accepted_git_blob_sha256": "0a24b0dfa54e98607052cec23bb869b2d51b1a6d1bbb934fc30fdb9c06ffe562",
+      "candidate_working_sha256": "0a24b0dfa54e98607052cec23bb869b2d51b1a6d1bbb934fc30fdb9c06ffe562"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-image-ocr.ts",
+      "accepted_git_blob_sha256": "bccdd5cc2ccde68647b1615cc1cfebba6ddb6b57cfbdbc0f1f6bfdc1c1fb9f82",
+      "candidate_working_sha256": "bccdd5cc2ccde68647b1615cc1cfebba6ddb6b57cfbdbc0f1f6bfdc1c1fb9f82"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-spreadsheet.test.ts",
+      "accepted_git_blob_sha256": "7f98866fb709c15470867a9cfbc8fa7515b3162754e362ee71843d4b9f6791e9",
+      "candidate_working_sha256": "7f98866fb709c15470867a9cfbc8fa7515b3162754e362ee71843d4b9f6791e9"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-spreadsheet.ts",
+      "accepted_git_blob_sha256": "04a1f6411a4d7361ce6e8c030ab8b00a075b19f798ecfe996278112bfbb0110b",
+      "candidate_working_sha256": "04a1f6411a4d7361ce6e8c030ab8b00a075b19f798ecfe996278112bfbb0110b"
+    },
+    {
+      "path": "apps/doctor-web/src/styles.css",
+      "accepted_git_blob_sha256": "a247fc713dd2d4285881e5bb0c4ccdc8d0a20faa5877304c8b144c90e19f30d9",
+      "candidate_working_sha256": "a247fc713dd2d4285881e5bb0c4ccdc8d0a20faa5877304c8b144c90e19f30d9"
+    },
+    {
+      "path": "apps/doctor-web/src/test/setup.ts",
+      "accepted_git_blob_sha256": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409",
+      "candidate_working_sha256": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409"
+    },
+    {
+      "path": "apps/doctor-web/src/useFocusTrap.test.tsx",
+      "accepted_git_blob_sha256": "cb377477ef116d6e5cf84638354a573c5de59e4dca073fa6951495677ac1b195",
+      "candidate_working_sha256": "cb377477ef116d6e5cf84638354a573c5de59e4dca073fa6951495677ac1b195"
+    },
+    {
+      "path": "apps/doctor-web/src/useFocusTrap.ts",
+      "accepted_git_blob_sha256": "40a6dd48fb3d58f3aedfdfc3c688f0910f6cdf46576f92cb3e0566eadb7659b5",
+      "candidate_working_sha256": "40a6dd48fb3d58f3aedfdfc3c688f0910f6cdf46576f92cb3e0566eadb7659b5"
+    },
+    {
+      "path": "apps/doctor-web/src/vite-env.d.ts",
+      "accepted_git_blob_sha256": "e1d72a8e8ca486e67687ebdfd9ccf35f5dc8a90fc87442b70fd8dc00ca964232",
+      "candidate_working_sha256": "e1d72a8e8ca486e67687ebdfd9ccf35f5dc8a90fc87442b70fd8dc00ca964232"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/BillingShellPage.test.tsx",
+      "accepted_git_blob_sha256": "984b43d47eb21a2bad60986429f8556117a36af31afe252e0367281b673a7cab",
+      "candidate_working_sha256": "984b43d47eb21a2bad60986429f8556117a36af31afe252e0367281b673a7cab"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/BillingShellPage.tsx",
+      "accepted_git_blob_sha256": "8914e3eca9b84042adc16202afe5461998091a72b97df9a212c66214f7d80c7d",
+      "candidate_working_sha256": "8914e3eca9b84042adc16202afe5461998091a72b97df9a212c66214f7d80c7d"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/CapabilityGapPanel.tsx",
+      "accepted_git_blob_sha256": "823287ff479572318368177f95f696bf175e025849b98f1e3e82e884861c5f42",
+      "candidate_working_sha256": "823287ff479572318368177f95f696bf175e025849b98f1e3e82e884861c5f42"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/ClinicAdminWorkspaceView.tsx",
+      "accepted_git_blob_sha256": "0c8da95770cc63dee874c7f5138b3adcc5c98a6ffe6e312999e45469f3670d6a",
+      "candidate_working_sha256": "0c8da95770cc63dee874c7f5138b3adcc5c98a6ffe6e312999e45469f3670d6a"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/ClinicFormulaAuthoringPanel.test.tsx",
+      "accepted_git_blob_sha256": "6d272a92ef77391b0531849521d15671c55343e67e6c7ff55818c304163bad03",
+      "candidate_working_sha256": "6d272a92ef77391b0531849521d15671c55343e67e6c7ff55818c304163bad03"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/ClinicFormulaAuthoringPanel.tsx",
+      "accepted_git_blob_sha256": "198181aafda5205502edefd6354cddcb2bce511fed57ca90c7f834d34d4268c7",
+      "candidate_working_sha256": "198181aafda5205502edefd6354cddcb2bce511fed57ca90c7f834d34d4268c7"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/CrossPanelDraftLock.test.tsx",
+      "accepted_git_blob_sha256": "f78f1f957bc2adbda79e7e4c61bdf69169c0cd91d1ad9b6f8844cd7ff1c7786a",
+      "candidate_working_sha256": "f78f1f957bc2adbda79e7e4c61bdf69169c0cd91d1ad9b6f8844cd7ff1c7786a"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DiagnosisMaterialDraftPanel.test.tsx",
+      "accepted_git_blob_sha256": "0d87423aa71dc5900bef3bee15825504c8f8483a08986d06bb0024c88d8e23a5",
+      "candidate_working_sha256": "0d87423aa71dc5900bef3bee15825504c8f8483a08986d06bb0024c88d8e23a5"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DiagnosisMaterialDraftPanel.tsx",
+      "accepted_git_blob_sha256": "842b391ed7d95fd795ff416aa28e691bea821788e88da136e67364da20e98df3",
+      "candidate_working_sha256": "842b391ed7d95fd795ff416aa28e691bea821788e88da136e67364da20e98df3"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DispenseVerificationWriteGate.test.ts",
+      "accepted_git_blob_sha256": "27c0ded16a405f399dad47d4a995ccea5a51c2a30cda5b2c47a0c4bfc7901b4e",
+      "candidate_working_sha256": "27c0ded16a405f399dad47d4a995ccea5a51c2a30cda5b2c47a0c4bfc7901b4e"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DispenseVerificationWriteGate.ts",
+      "accepted_git_blob_sha256": "21954ba7e2d7d555486199b8c3b3352344347837d8b878cf3ff2cc484c5d44b7",
+      "candidate_working_sha256": "21954ba7e2d7d555486199b8c3b3352344347837d8b878cf3ff2cc484c5d44b7"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DispenseWorkspaceView.tsx",
+      "accepted_git_blob_sha256": "bf171d65e253d884d097a8f23e82de533fb2f74e6757b592cfdfb6f1d5a13a61",
+      "candidate_working_sha256": "bf171d65e253d884d097a8f23e82de533fb2f74e6757b592cfdfb6f1d5a13a61"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+      "accepted_git_blob_sha256": "a891415e0435c260fea724b884f25b64348ea8961a6a7132b6cd48b2900a8249",
+      "candidate_working_sha256": "a891415e0435c260fea724b884f25b64348ea8961a6a7132b6cd48b2900a8249"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+      "accepted_git_blob_sha256": "431dfcaaf8d8b5209b73fcae2692e957922995f890ecbcff84acc0cb6ea92b75",
+      "candidate_working_sha256": "431dfcaaf8d8b5209b73fcae2692e957922995f890ecbcff84acc0cb6ea92b75"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorWorkspaceView.test.tsx",
+      "accepted_git_blob_sha256": "ffe7813878752b5dc655d35c2882eea04ea0b073af0775a6fea0a2d7a26d1da9",
+      "candidate_working_sha256": "ffe7813878752b5dc655d35c2882eea04ea0b073af0775a6fea0a2d7a26d1da9"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorWorkspaceView.tsx",
+      "accepted_git_blob_sha256": "ac3b3a5560745dff243a105bed52b822b6897351cf585801e664d9a19834e61a",
+      "candidate_working_sha256": "ac3b3a5560745dff243a105bed52b822b6897351cf585801e664d9a19834e61a"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+      "accepted_git_blob_sha256": "9c03e9dc15322ddb821154e1ce867c43960f8c1863342ce48edce0149044894b",
+      "candidate_working_sha256": "9c03e9dc15322ddb821154e1ce867c43960f8c1863342ce48edce0149044894b"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+      "accepted_git_blob_sha256": "3ed46c2bc3f4e4952c7e60248d5cd6302681b36fef20c9e87366a39539b47a06",
+      "candidate_working_sha256": "3ed46c2bc3f4e4952c7e60248d5cd6302681b36fef20c9e87366a39539b47a06"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.test.tsx",
+      "accepted_git_blob_sha256": "c2c0f7961878f45d4bb1ac3f6698d6f9c0465f5fea3e178f74580c0893438860",
+      "candidate_working_sha256": "c2c0f7961878f45d4bb1ac3f6698d6f9c0465f5fea3e178f74580c0893438860"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.tsx",
+      "accepted_git_blob_sha256": "d43bffaf67ee4cc403b24d079929b60119297ddc67d31b0d4b19656368a30ebd",
+      "candidate_working_sha256": "d43bffaf67ee4cc403b24d079929b60119297ddc67d31b0d4b19656368a30ebd"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/KnowledgeRetrievalPanel.test.tsx",
+      "accepted_git_blob_sha256": "7fb0cd59fa848dad434da503bcd9248770d15b081e1e6ab9a81f48260431b654",
+      "candidate_working_sha256": "7fb0cd59fa848dad434da503bcd9248770d15b081e1e6ab9a81f48260431b654"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/KnowledgeRetrievalPanel.tsx",
+      "accepted_git_blob_sha256": "d97af61c99907d099368c9519df54ebea9e5ba987989cf448c2be1ffbd31f83d",
+      "candidate_working_sha256": "d97af61c99907d099368c9519df54ebea9e5ba987989cf448c2be1ffbd31f83d"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/KnowledgeReviewPanel.test.tsx",
+      "accepted_git_blob_sha256": "6260151c227b02f8cea5246a2c40b165231c96669335b3cecee45befe9ee72ef",
+      "candidate_working_sha256": "6260151c227b02f8cea5246a2c40b165231c96669335b3cecee45befe9ee72ef"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/KnowledgeReviewPanel.tsx",
+      "accepted_git_blob_sha256": "142693a2f3c8ab5983d2bf11eb3bbec9f12e5aaf9f9eb8bc53f29a45c50b9815",
+      "candidate_working_sha256": "142693a2f3c8ab5983d2bf11eb3bbec9f12e5aaf9f9eb8bc53f29a45c50b9815"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/KnowledgeSourcesPanel.test.tsx",
+      "accepted_git_blob_sha256": "de57c3729b43a327ee15ef7f06f6bf879df88c70fc268cdaf5993e3af4b1b8ef",
+      "candidate_working_sha256": "de57c3729b43a327ee15ef7f06f6bf879df88c70fc268cdaf5993e3af4b1b8ef"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/KnowledgeSourcesPanel.tsx",
+      "accepted_git_blob_sha256": "ae49d71da97f182af3efd3f44ea9a975a1a1eaa422c55ed9b6325c776f4ffc73",
+      "candidate_working_sha256": "ae49d71da97f182af3efd3f44ea9a975a1a1eaa422c55ed9b6325c776f4ffc73"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/MedicalPrescriptionPad.test.tsx",
+      "accepted_git_blob_sha256": "c6e6bbffdee57eace19b6604fd5d02a82d852a25fe305bcc85472028ceca9887",
+      "candidate_working_sha256": "c6e6bbffdee57eace19b6604fd5d02a82d852a25fe305bcc85472028ceca9887"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/MedicalPrescriptionPad.tsx",
+      "accepted_git_blob_sha256": "63989e2a86ba6d113b041615b8fb677a8b1178bcfb4332863c91694d6bae806d",
+      "candidate_working_sha256": "63989e2a86ba6d113b041615b8fb677a8b1178bcfb4332863c91694d6bae806d"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/MedicationCandidatesPanel.test.tsx",
+      "accepted_git_blob_sha256": "37c430f61179bd7a213d9b486a6d900a7922807e47642c4982ed36aa145e2847",
+      "candidate_working_sha256": "37c430f61179bd7a213d9b486a6d900a7922807e47642c4982ed36aa145e2847"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx",
+      "accepted_git_blob_sha256": "64bd7adbdba8766b9cee464aae72a5fa267a92299551913e65ad90b52d99a469",
+      "candidate_working_sha256": "64bd7adbdba8766b9cee464aae72a5fa267a92299551913e65ad90b52d99a469"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/NeedEncounter.tsx",
+      "accepted_git_blob_sha256": "f94cffc4841c0408b795ffee20a69f5e55e3de063f20ea8a8ee432a952290177",
+      "candidate_working_sha256": "f94cffc4841c0408b795ffee20a69f5e55e3de063f20ea8a8ee432a952290177"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/NurseVitalsPanel.test.tsx",
+      "accepted_git_blob_sha256": "c7f8f33c679ab72b7a6d3f148076a7ab5813c062c0005dd8d8fa859aa954155b",
+      "candidate_working_sha256": "c7f8f33c679ab72b7a6d3f148076a7ab5813c062c0005dd8d8fa859aa954155b"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/NurseVitalsPanel.tsx",
+      "accepted_git_blob_sha256": "b4c5ff1180ab1282fa69225e970324d1f9d0c8b54c2e35d3e5d9e9cd823b78da",
+      "candidate_working_sha256": "b4c5ff1180ab1282fa69225e970324d1f9d0c8b54c2e35d3e5d9e9cd823b78da"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/NurseWorkspaceView.test.tsx",
+      "accepted_git_blob_sha256": "784c1ef6289ff4819ddcec609a343df0e67453a82969f92d129ee328f3e81c3f",
+      "candidate_working_sha256": "784c1ef6289ff4819ddcec609a343df0e67453a82969f92d129ee328f3e81c3f"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/NurseWorkspaceView.tsx",
+      "accepted_git_blob_sha256": "3f77f4506fd5b90accc24b2f856279ef87a2af5090987b6166aef2b7b186154b",
+      "candidate_working_sha256": "3f77f4506fd5b90accc24b2f856279ef87a2af5090987b6166aef2b7b186154b"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/PaperContinuityPanel.test.tsx",
+      "accepted_git_blob_sha256": "8ba1ce2491826161c2a7f073a7306ba4e18cc0c5c6e160da12097c4c0fed65be",
+      "candidate_working_sha256": "8ba1ce2491826161c2a7f073a7306ba4e18cc0c5c6e160da12097c4c0fed65be"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/PaperContinuityPanel.tsx",
+      "accepted_git_blob_sha256": "3e7f91d1e3856d6c1138de1b2b807a9999553ad9ec33957a6b30cf7b09e9e414",
+      "candidate_working_sha256": "3e7f91d1e3856d6c1138de1b2b807a9999553ad9ec33957a6b30cf7b09e9e414"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/PatientDirectoryPage.tsx",
+      "accepted_git_blob_sha256": "f96a71cb68e8e738252ca4eca95427f056c60a614c577e99c0858cf4d85a51f3",
+      "candidate_working_sha256": "f96a71cb68e8e738252ca4eca95427f056c60a614c577e99c0858cf4d85a51f3"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/PlatformAdminWorkspaceView.test.tsx",
+      "accepted_git_blob_sha256": "b78eb464b752f015339e2b26032721dade204bd1c7ce22a9777712ddd35b34cd",
+      "candidate_working_sha256": "b78eb464b752f015339e2b26032721dade204bd1c7ce22a9777712ddd35b34cd"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/PlatformAdminWorkspaceView.tsx",
+      "accepted_git_blob_sha256": "eca9bf8c7ccfb199e850cd5a3007d2c69c1b9207ea8840abe4a6e270ba66e58f",
+      "candidate_working_sha256": "eca9bf8c7ccfb199e850cd5a3007d2c69c1b9207ea8840abe4a6e270ba66e58f"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/PlatformClinicDirectoryPanel.test.tsx",
+      "accepted_git_blob_sha256": "bc3d09eea8bc4d830b7c293112ba079fda06f3c03d4d35a6cc4314e03795f13d",
+      "candidate_working_sha256": "bc3d09eea8bc4d830b7c293112ba079fda06f3c03d4d35a6cc4314e03795f13d"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/PlatformClinicDirectoryPanel.tsx",
+      "accepted_git_blob_sha256": "eac2fa294013f89cef5eda9035326349484364435ebdec6c8f472f971d6fef06",
+      "candidate_working_sha256": "eac2fa294013f89cef5eda9035326349484364435ebdec6c8f472f971d6fef06"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/SyntheticAiDraftTool.test.tsx",
+      "accepted_git_blob_sha256": "c5496d4685c3388c5cd306db88d08cc3764ccfb6e54248af6595602c71281018",
+      "candidate_working_sha256": "c5496d4685c3388c5cd306db88d08cc3764ccfb6e54248af6595602c71281018"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/SyntheticAiDraftTool.tsx",
+      "accepted_git_blob_sha256": "7d64b64ae2dcfecf7e790bc6856308df317a0639b38ee9dc4824fac4d66ca32f",
+      "candidate_working_sha256": "7d64b64ae2dcfecf7e790bc6856308df317a0639b38ee9dc4824fac4d66ca32f"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/VisiblePrescriptionDraftTable.test.tsx",
+      "accepted_git_blob_sha256": "a9a92e0cd69194516ce18c07146a56879c934e661c0fb987809c8483b7cc6032",
+      "candidate_working_sha256": "a9a92e0cd69194516ce18c07146a56879c934e661c0fb987809c8483b7cc6032"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/VisiblePrescriptionDraftTable.tsx",
+      "accepted_git_blob_sha256": "fe1eeb12c96568285ba887d31393ade223ab9df5a50757a6e25d37fe3fb4176f",
+      "candidate_working_sha256": "fe1eeb12c96568285ba887d31393ade223ab9df5a50757a6e25d37fe3fb4176f"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/VisitHistoryCompanionCard.test.tsx",
+      "accepted_git_blob_sha256": "d47e0ecd532630f0d02add40c291604602ad570a0ba078a1e0cd45b897e2d7ca",
+      "candidate_working_sha256": "d47e0ecd532630f0d02add40c291604602ad570a0ba078a1e0cd45b897e2d7ca"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/VisitHistoryCompanionCard.tsx",
+      "accepted_git_blob_sha256": "270598122bd0688a7598eeaddcc88be0c74f917d4a9110c964b8459b5a8f28f5",
+      "candidate_working_sha256": "270598122bd0688a7598eeaddcc88be0c74f917d4a9110c964b8459b5a8f28f5"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/VisitSafetyCheckPanel.test.tsx",
+      "accepted_git_blob_sha256": "6d7a30a3cb8c53261ed739aed582d052a7a92ed71c1f292914b2bd3be44a3380",
+      "candidate_working_sha256": "6d7a30a3cb8c53261ed739aed582d052a7a92ed71c1f292914b2bd3be44a3380"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/VisitSafetyCheckPanel.tsx",
+      "accepted_git_blob_sha256": "5f8c66fcbd2272b60dac54b876255e2c14120f404e563ecd99277cd9c307c3a3",
+      "candidate_working_sha256": "5f8c66fcbd2272b60dac54b876255e2c14120f404e563ecd99277cd9c307c3a3"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/WorkspaceChrome.tsx",
+      "accepted_git_blob_sha256": "d60d678a717a46421227443ff5322480965d682f8f60f00d00e4ee476c9ff7b9",
+      "candidate_working_sha256": "d60d678a717a46421227443ff5322480965d682f8f60f00d00e4ee476c9ff7b9"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/candidate-apply-gate.test.ts",
+      "accepted_git_blob_sha256": "05d48409ae0902df825f43135e9b140244bb50803a61bd26383754ca96f73894",
+      "candidate_working_sha256": "05d48409ae0902df825f43135e9b140244bb50803a61bd26383754ca96f73894"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/candidate-apply-gate.ts",
+      "accepted_git_blob_sha256": "e7e24df0a49a01c560470bb1ff1a74b3c1f11e3e2d8bcea2b1fd39711b0cb926",
+      "candidate_working_sha256": "e7e24df0a49a01c560470bb1ff1a74b3c1f11e3e2d8bcea2b1fd39711b0cb926"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/clinic-medical-profile.test.ts",
+      "accepted_git_blob_sha256": "369027cb4cc865b5ef85ed5ec3bfb4e8aa8a1c297adaf566021eeb632f8bd02c",
+      "candidate_working_sha256": "369027cb4cc865b5ef85ed5ec3bfb4e8aa8a1c297adaf566021eeb632f8bd02c"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/clinic-medical-profile.ts",
+      "accepted_git_blob_sha256": "8e92adf60aa1406a0e2039febf7e6e81ce2943d445374023729568c1e7a647c1",
+      "candidate_working_sha256": "8e92adf60aa1406a0e2039febf7e6e81ce2943d445374023729568c1e7a647c1"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/clinical-readiness.tsx",
+      "accepted_git_blob_sha256": "f764b6cdca14fc3caba22541efec0824f9b230411a4d519329d88e2010dc6ae9",
+      "candidate_working_sha256": "f764b6cdca14fc3caba22541efec0824f9b230411a4d519329d88e2010dc6ae9"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/in-progress-encounter.test.ts",
+      "accepted_git_blob_sha256": "3d8b72be617ca0dcb5821edaf36a243566182664abd703784b98dd01f1f420a5",
+      "candidate_working_sha256": "3d8b72be617ca0dcb5821edaf36a243566182664abd703784b98dd01f1f420a5"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/in-progress-encounter.ts",
+      "accepted_git_blob_sha256": "8e5fc0dee962e6b7ca809130d74584c0ac728f2f4a40058d2b40f67573de67b4",
+      "candidate_working_sha256": "8e5fc0dee962e6b7ca809130d74584c0ac728f2f4a40058d2b40f67573de67b4"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/knowledge-review-write.ts",
+      "accepted_git_blob_sha256": "fbd98b173521337b5544476287d8be00b1f46646274673ab44199a2016e7b0a7",
+      "candidate_working_sha256": "fbd98b173521337b5544476287d8be00b1f46646274673ab44199a2016e7b0a7"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/local-role-switcher.test.ts",
+      "accepted_git_blob_sha256": "92fcc8c75d158cab5d9188a066e5819cd3596e832b5572a580f969d36ddb93d8",
+      "candidate_working_sha256": "92fcc8c75d158cab5d9188a066e5819cd3596e832b5572a580f969d36ddb93d8"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/local-role-switcher.ts",
+      "accepted_git_blob_sha256": "7dfa5fe613320bd89d42e7b271a694130f92721af7b493f101c6f5c82fb447df",
+      "candidate_working_sha256": "7dfa5fe613320bd89d42e7b271a694130f92721af7b493f101c6f5c82fb447df"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/medication-candidate-copy.ts",
+      "accepted_git_blob_sha256": "d423a2996529d47d2fbbf592a92eb90d1d6959064cf12ced570e6a2511c3bfd8",
+      "candidate_working_sha256": "d423a2996529d47d2fbbf592a92eb90d1d6959064cf12ced570e6a2511c3bfd8"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/prescription-print-window.test.ts",
+      "accepted_git_blob_sha256": "00f28044378060a938130c6d3e732c2e24fe2165dedea6bced4e3f07b5f0d4eb",
+      "candidate_working_sha256": "00f28044378060a938130c6d3e732c2e24fe2165dedea6bced4e3f07b5f0d4eb"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/prescription-print-window.ts",
+      "accepted_git_blob_sha256": "c152373982cb9538a892814d1318aa8517311678a45637737f12bcf667b5df79",
+      "candidate_working_sha256": "c152373982cb9538a892814d1318aa8517311678a45637737f12bcf667b5df79"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/prescription-reuse.test.ts",
+      "accepted_git_blob_sha256": "67df31212a527a48116d77ed986083ab437f953d32a908a8ca7946ff76fbbcf8",
+      "candidate_working_sha256": "67df31212a527a48116d77ed986083ab437f953d32a908a8ca7946ff76fbbcf8"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/prescription-reuse.ts",
+      "accepted_git_blob_sha256": "045bd3fe2d1ef9ad5ec69eb4c2021e174fc2c12871a2d30c1efbfcd7986d2e28",
+      "candidate_working_sha256": "045bd3fe2d1ef9ad5ec69eb4c2021e174fc2c12871a2d30c1efbfcd7986d2e28"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/prescription-usage-copy.test.ts",
+      "accepted_git_blob_sha256": "32fd1c05a307507de8f618e34fd0a7fe8c9dc3d531098989fd0e630edf0fe3c3",
+      "candidate_working_sha256": "32fd1c05a307507de8f618e34fd0a7fe8c9dc3d531098989fd0e630edf0fe3c3"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/prescription-usage-copy.ts",
+      "accepted_git_blob_sha256": "70e8f79364cb0fdf776e3cfa656579480140c15fb4887c8b512e8b4a4e8731ee",
+      "candidate_working_sha256": "70e8f79364cb0fdf776e3cfa656579480140c15fb4887c8b512e8b4a4e8731ee"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/today-board-visit-headers.test.tsx",
+      "accepted_git_blob_sha256": "c4b71ebe21e575970bd1a9a46df3b3c424bd399f3c87771cabddf7e5f7d9854b",
+      "candidate_working_sha256": "c4b71ebe21e575970bd1a9a46df3b3c424bd399f3c87771cabddf7e5f7d9854b"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+      "accepted_git_blob_sha256": "16af07288265c74516ca32c65a2d4148b51d82f66311f050e1a1d5649f2baf91",
+      "candidate_working_sha256": "16af07288265c74516ca32c65a2d4148b51d82f66311f050e1a1d5649f2baf91"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/ui-helpers.test.ts",
+      "accepted_git_blob_sha256": "46c64f4965138ca5f8f46a02ade9ee1e7e77fc85ce89e32b23ad525dd6a20f29",
+      "candidate_working_sha256": "46c64f4965138ca5f8f46a02ade9ee1e7e77fc85ce89e32b23ad525dd6a20f29"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/ui-helpers.ts",
+      "accepted_git_blob_sha256": "18b735cae45f8d8875eb5dd15b1afe92cc63de019a4c43e3b521d5b33eb977f5",
+      "candidate_working_sha256": "18b735cae45f8d8875eb5dd15b1afe92cc63de019a4c43e3b521d5b33eb977f5"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/use-clinic-medical-profile.ts",
+      "accepted_git_blob_sha256": "3861839b6553b3c689f80739fba13f2fbbd8511502a0db0db91c7b220df863d9",
+      "candidate_working_sha256": "3861839b6553b3c689f80739fba13f2fbbd8511502a0db0db91c7b220df863d9"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/use-encounter-draft-write-gate.ts",
+      "accepted_git_blob_sha256": "ae993e9578362d8f57b77929ed8aff1a70049250e04e13566ce6a10106b45e77",
+      "candidate_working_sha256": "ae993e9578362d8f57b77929ed8aff1a70049250e04e13566ce6a10106b45e77"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visible-prescription-draft.test.ts",
+      "accepted_git_blob_sha256": "4d3ba6a6e22d5fcc6064b8c01ea3559ea6bbb6972cc9a37bf76965c79f554205",
+      "candidate_working_sha256": "4d3ba6a6e22d5fcc6064b8c01ea3559ea6bbb6972cc9a37bf76965c79f554205"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visible-prescription-draft.ts",
+      "accepted_git_blob_sha256": "acff346f79a80eddef240b1ea973fb8a0b1fc85da9242b2a28c582e500743942",
+      "candidate_working_sha256": "acff346f79a80eddef240b1ea973fb8a0b1fc85da9242b2a28c582e500743942"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-fact-copy.test.ts",
+      "accepted_git_blob_sha256": "d8536ad6b247d2204c908b887ec6f159d3ea5acefe2312f0fef6f42d60065c2a",
+      "candidate_working_sha256": "d8536ad6b247d2204c908b887ec6f159d3ea5acefe2312f0fef6f42d60065c2a"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-fact-copy.ts",
+      "accepted_git_blob_sha256": "02f475ac4c222a017bd65c542ad53eeece5f5cd6d25997c30f4ed48d42f74f34",
+      "candidate_working_sha256": "02f475ac4c222a017bd65c542ad53eeece5f5cd6d25997c30f4ed48d42f74f34"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-safety-tone.test.ts",
+      "accepted_git_blob_sha256": "337eb2eda35b7447a0bc77838227445141779c6369d64cd37f14e3bdbdce0f73",
+      "candidate_working_sha256": "337eb2eda35b7447a0bc77838227445141779c6369d64cd37f14e3bdbdce0f73"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-safety-tone.ts",
+      "accepted_git_blob_sha256": "d11f8152d69e66bd7acbf1616e6ba6258f6fe4e61780c61b42f1d4e4eb27cc1f",
+      "candidate_working_sha256": "d11f8152d69e66bd7acbf1616e6ba6258f6fe4e61780c61b42f1d4e4eb27cc1f"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-v4-status.test.ts",
+      "accepted_git_blob_sha256": "da3660d2421326934eba687323e9956d536856b37fad1f68f90c3185737ca493",
+      "candidate_working_sha256": "da3660d2421326934eba687323e9956d536856b37fad1f68f90c3185737ca493"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-v4-status.ts",
+      "accepted_git_blob_sha256": "8cc298d66d35e9a637b3f1f548725c2ca6e5e5e33c52af7137e3957861fc422e",
+      "candidate_working_sha256": "8cc298d66d35e9a637b3f1f548725c2ca6e5e5e33c52af7137e3957861fc422e"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-workspace.test.ts",
+      "accepted_git_blob_sha256": "0bdf9f5f3b7fbdb4545ae6e4c5609ef26844b5b9f68d39226d6687666f1be1e5",
+      "candidate_working_sha256": "0bdf9f5f3b7fbdb4545ae6e4c5609ef26844b5b9f68d39226d6687666f1be1e5"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-workspace.ts",
+      "accepted_git_blob_sha256": "d6bc160934b5befb2935ef7b038ce59a8a2f7e9a8e8050ebec76d2c568167c9a",
+      "candidate_working_sha256": "d6bc160934b5befb2935ef7b038ce59a8a2f7e9a8e8050ebec76d2c568167c9a"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/workspace-model.test.ts",
+      "accepted_git_blob_sha256": "872a0b1f4684c006b4518455248333313ef89e8174a8e5c189c21952493484c4",
+      "candidate_working_sha256": "872a0b1f4684c006b4518455248333313ef89e8174a8e5c189c21952493484c4"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/workspace-model.ts",
+      "accepted_git_blob_sha256": "ea324d1b25eec04799777b5156f6762385fd8f4e07007394c7ee705ee3830186",
+      "candidate_working_sha256": "ea324d1b25eec04799777b5156f6762385fd8f4e07007394c7ee705ee3830186"
+    },
+    {
+      "path": "apps/doctor-web/testing/accepted-integration-print/fixtures.json",
+      "accepted_git_blob_sha256": "45d51f022033c901ce70d639ca623f04b860670af40c8b383013f21b93309eda",
+      "candidate_working_sha256": "45d51f022033c901ce70d639ca623f04b860670af40c8b383013f21b93309eda"
+    },
+    {
+      "path": "apps/doctor-web/testing/accepted-integration-print/index.html",
+      "accepted_git_blob_sha256": "3137abc15053b9611620734217045237d11d593cb14fecc6f83a67e560875c48",
+      "candidate_working_sha256": "3137abc15053b9611620734217045237d11d593cb14fecc6f83a67e560875c48"
+    },
+    {
+      "path": "apps/doctor-web/testing/accepted-integration-print/main.ts",
+      "accepted_git_blob_sha256": "47ec89bb46de10424f659a8fa7aaec7d68a18bf0cb4ef8a24f02b66df15b90f2",
+      "candidate_working_sha256": "47ec89bb46de10424f659a8fa7aaec7d68a18bf0cb4ef8a24f02b66df15b90f2"
+    },
+    {
+      "path": "apps/doctor-web/testing/drug-import/index.html",
+      "accepted_git_blob_sha256": "5126b4eb44e3cd422c79c51891aece1b901a31a3868c2b2649ba98d082227871",
+      "candidate_working_sha256": "5126b4eb44e3cd422c79c51891aece1b901a31a3868c2b2649ba98d082227871"
+    },
+    {
+      "path": "apps/doctor-web/testing/drug-import/main.tsx",
+      "accepted_git_blob_sha256": "c1f08813ba2b2d2f54337f6cf721d8d89661a085025d32dbb6aad04321e90470",
+      "candidate_working_sha256": "c1f08813ba2b2d2f54337f6cf721d8d89661a085025d32dbb6aad04321e90470"
+    },
+    {
+      "path": "apps/doctor-web/testing/drug-import/vite.config.ts",
+      "accepted_git_blob_sha256": "88e6042c24b805808369382c7ba29ab0b8fb77fc53f4fe15c8e9a27794dd7d03",
+      "candidate_working_sha256": "88e6042c24b805808369382c7ba29ab0b8fb77fc53f4fe15c8e9a27794dd7d03"
+    },
+    {
+      "path": "apps/doctor-web/tsconfig.json",
+      "accepted_git_blob_sha256": "72ef3d642ddd409fa117f98834c49ab9f9a56964c185bda294a8597e413a9d3b",
+      "candidate_working_sha256": "72ef3d642ddd409fa117f98834c49ab9f9a56964c185bda294a8597e413a9d3b"
+    },
+    {
+      "path": "apps/doctor-web/vite.config.ts",
+      "accepted_git_blob_sha256": "cd61d12eaa92aa8f8011cc55528a616410f9f24e16448856d82e3e7f5fc3674b",
+      "candidate_working_sha256": "cd61d12eaa92aa8f8011cc55528a616410f9f24e16448856d82e3e7f5fc3674b"
+    },
+    {
+      "path": "apps/doctor-web/vitest.config.ts",
+      "accepted_git_blob_sha256": "76a87df8cb28c8d1ae04f78ca281d8478aad541cf13a3ccc2a451c4092a1fb1f",
+      "candidate_working_sha256": "76a87df8cb28c8d1ae04f78ca281d8478aad541cf13a3ccc2a451c4092a1fb1f"
+    }
+  ]
+}

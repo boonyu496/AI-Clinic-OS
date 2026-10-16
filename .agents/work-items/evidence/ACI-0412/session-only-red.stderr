@@ -1,0 +1,42 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/routes/aci0412-scribe-recovery.test.ts > ACI0412 historical APIs safely reconnected > refuses to overwrite SESSION_ONLY while the synthetic session read is pending
+AssertionError: promise resolved "{ …(13) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "acknowledgedCommandVersion": 0,
++   "activeRecordingMs": 0,
++   "command": {
++     "action": "START",
++     "encounterId": "encounter-1",
++     "sessionId": "7edacd5a-9229-4fe9-bc55-62ade722d7aa",
++     "version": 1,
++   },
++   "commandIssuedAt": "2026-10-16T10:00:00.000Z",
++   "commandVersion": 1,
++   "deviceId": "7358c6c0-0b23-4302-9552-9b141e6fa9bb",
++   "encounterId": "encounter-1",
++   "failureCode": "CAPTURE_AUDIO_INCOMPLETE",
++   "lastHeartbeatAt": "2026-10-16T10:00:00.000Z",
++   "microphoneReady": false,
++   "scope": "tenant-a:clinic-a:doctor-1",
++   "sessionId": "7edacd5a-9229-4fe9-bc55-62ade722d7aa",
++   "state": "FAILED",
+  }
+
+ ❯ src/routes/aci0412-scribe-recovery.test.ts:575:30
+    573|       });
+    574|       finish();
+    575|       await expect(releasing).rejects.toMatchObject({
+       |                              ^
+    576|         code: "CAPTURE_RECOVERY_NOT_READY",
+    577|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

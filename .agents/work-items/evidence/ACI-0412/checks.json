@@ -1,0 +1,119 @@
+{
+  "status": "IMPLEMENTATION_SELFTEST_NOT_INDEPENDENT_ACCEPTANCE",
+  "base": "727512eea09cd1c00e9a241caa7cdf6ee43d3e0e",
+  "recorded_at": "2026-10-16T23:42:05+08:00",
+  "isolated_postgres": {
+    "version": "17.10",
+    "test_files": 7,
+    "passed": 110,
+    "failed": 0,
+    "skipped": 0,
+    "shared_or_clinic_database_used": false,
+    "stopped": true
+  },
+  "recovered_http_frontend_contract": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "kind": "Fastify inject and unchanged frontend client; synthetic identity/audio, no real network browser or microphone"
+  },
+  "session_drift_regression": {
+    "before": "1 failed, 12 passed; session-only withdrawal incorrectly permitted release",
+    "after": "13 passed, 0 skipped",
+    "production_pg_changed_in_this_increment": false
+  },
+  "other_local_checks": [
+    {
+      "name": "frontend",
+      "argv": [
+        "corepack.cmd",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "--maxWorkers=1",
+        "--reporter=verbose"
+      ],
+      "exit_code": 0,
+      "seconds": 235.797
+    },
+    {
+      "name": "typecheck",
+      "argv": [
+        "corepack.cmd",
+        "pnpm",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 13.187
+    },
+    {
+      "name": "test-types",
+      "argv": [
+        "corepack.cmd",
+        "pnpm",
+        "test:audit-test-types"
+      ],
+      "exit_code": 0,
+      "seconds": 2.891
+    },
+    {
+      "name": "build",
+      "argv": [
+        "corepack.cmd",
+        "pnpm",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 14.36
+    },
+    {
+      "name": "lint",
+      "argv": [
+        "corepack.cmd",
+        "pnpm",
+        "lint"
+      ],
+      "exit_code": 1,
+      "seconds": 41.046
+    }
+  ],
+  "backend_full_attempt": {
+    "passed": 2218,
+    "skipped": 78,
+    "suite_setup_failures": 1,
+    "reason": "missing DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH alias; inherited actual test was not skipped or weakened",
+    "resolution": "reran all 7 PG suites with both workbook aliases:110/0/0; 11 catalog cases now executed. Separately retested current route13 after simulation-only correction. Full command was not reclassified as PASS."
+  },
+  "historical_harness_failure": {
+    "frontend": "first 240-second harness timeout; no raw partial output retained; no PASS claimed. Subsequent run uses live files and 900-second limit.",
+    "postgres": "first pg_ctl pipe capture timeout; own fixture subsequently stopped; later starts log to files; never changed Clinic services."
+  },
+  "not_verified": [
+    "67 other full-backend opt-in cases remain unexecuted after resolving catalog prerequisite (78-11); no whole-system PASS",
+    "actual OIDC/FHIR/ERP/provider boundaries",
+    "authenticated browser P0",
+    "physical PC/phone audio and current-version semantic field acceptance",
+    "actual release/config/runtime/migration/recovery; old consumed411 run not reused",
+    "formal Cursor review and owner acceptance of this successor",
+    "full CI remains blocked by inherited lint/format; no baseline loosening or old evidence editing"
+  ],
+  "release_authorized": false,
+  "go_live": "WITHHELD",
+  "version_contract": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "changed_source_lint": {
+    "exit_code": 0,
+    "source_type_import_issue_fixed": true
+  },
+  "inherited_ci_blockers": {
+    "root_lint": "4 unchanged historical evidence files, 7 diagnostics outside old0340 accepted baseline; baseline/old artifacts/rules unchanged",
+    "format": "remaining inherited files and append-only README style; see format-baseline.json and final formatting receipt",
+    "full_verify": "not claimed; known inherited lint/format block CI, dependencies audit and all root verify stages were not rerun"
+  }
+}

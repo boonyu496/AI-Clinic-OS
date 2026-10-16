@@ -560,3 +560,6 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 
 - ACI0411 R2四类返修：8新增运维py/25unit/实际WSL2worker32合成签名+2身份GET/CLI；真实17读取/15源/2备份hash，待独立安全复核，R2未装入且整体未关闭。
+
+
+| ACI-0412 | AWAITING_VALIDATION | W01/W02/W24统一整体测试版本/录音保全；base727，owner授权，未独立验收。 |

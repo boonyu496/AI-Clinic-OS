@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 E:/Clinic-Work/candidates/aci0412-overall-test-version/services/integration
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  23:29:27
+   Duration  2.32s (transform 1.10s, setup 0ms, import 1.64s, tests 462ms, environment 0ms)
+

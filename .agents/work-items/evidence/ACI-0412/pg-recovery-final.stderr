@@ -1,0 +1,15 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/diagnosis-catalog-release-repository.pg.test.ts [ src/database/diagnosis-catalog-release-repository.pg.test.ts ]
+Error: Explicit isolated localhost test DB and pinned workbook path required
+ ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts:39:11
+     37|     !["127.0.0.1", "localhost"].includes(new URL(url).hostname)
+     38|   )
+     39|     throw new Error(
+       |           ^
+     40|       "Explicit isolated localhost test DB and pinned workbook path re…
+     41|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

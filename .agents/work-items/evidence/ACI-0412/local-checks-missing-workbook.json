@@ -1,0 +1,17 @@
+[
+  {
+    "name": "backend",
+    "argv": [
+      "corepack.cmd",
+      "pnpm",
+      "--filter",
+      "@ai-clinic/integration",
+      "exec",
+      "vitest",
+      "run",
+      "--maxWorkers=1"
+    ],
+    "exit_code": 1,
+    "seconds": 127.672
+  }
+]

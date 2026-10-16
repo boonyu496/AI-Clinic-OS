@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    ".",
+    "--format",
+    "json",
+    "--output-file",
+    "D:/chengxu/Clinic Management System/.agents/work-items/evidence/ACI-0412/lint-raw.json"
+  ],
+  "exit_code": 1,
+  "seconds": 13.56199999999808
+}

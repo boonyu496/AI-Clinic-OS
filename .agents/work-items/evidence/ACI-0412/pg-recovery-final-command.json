@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "corepack.cmd",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "--maxWorkers=1"
+  ],
+  "exit_code": 1,
+  "seconds": 150.5,
+  "fixture": "new own PostgreSQL17.10 loopback55412; synthetic schemas only",
+  "password_in_argv_or_evidence": false
+}

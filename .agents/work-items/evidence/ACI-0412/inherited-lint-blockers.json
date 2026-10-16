@@ -1,0 +1,129 @@
+{
+  "status": "BLOCKED_INHERITED_EVIDENCE_NO_BASELINE_OR_RULE_WEAKENING",
+  "frozen_0340_baseline_changed": false,
+  "rows": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0405/collect-item-query-control.mjs",
+      "source": "727512eea09cd1c00e9a241caa7cdf6ee43d3e0e",
+      "base_blob_sha256": "1270aea9c760e1fa326eb9e7b81a7f4f2ad811a0496bbbf7343de31bb29b2036",
+      "working_raw_sha256": "1270aea9c760e1fa326eb9e7b81a7f4f2ad811a0496bbbf7343de31bb29b2036",
+      "unchanged_source": true,
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'b' is assigned a value but never used.",
+          "line": 237,
+          "column": 18,
+          "messageId": "unusedVar",
+          "endLine": 237,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'a' is assigned a value but never used.",
+          "line": 238,
+          "column": 14,
+          "messageId": "unusedVar",
+          "endLine": 238,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0406/collect-reservation-schema.mjs",
+      "source": "727512eea09cd1c00e9a241caa7cdf6ee43d3e0e",
+      "base_blob_sha256": "b33f3aee21aca3050d07276bbf480837dc7c801e3d38e71b5f3a59f7d7e50d43",
+      "working_raw_sha256": "b33f3aee21aca3050d07276bbf480837dc7c801e3d38e71b5f3a59f7d7e50d43",
+      "unchanged_source": true,
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'b' is assigned a value but never used.",
+          "line": 278,
+          "column": 18,
+          "messageId": "unusedVar",
+          "endLine": 278,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'a' is assigned a value but never used.",
+          "line": 279,
+          "column": 14,
+          "messageId": "unusedVar",
+          "endLine": 279,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0407/collect-reservation-references.mjs",
+      "source": "727512eea09cd1c00e9a241caa7cdf6ee43d3e0e",
+      "base_blob_sha256": "a19ac3f8ec2c687e8d19ac8872a30c955d7a89edc845e8cfe5067da566fbf2e0",
+      "working_raw_sha256": "a19ac3f8ec2c687e8d19ac8872a30c955d7a89edc845e8cfe5067da566fbf2e0",
+      "unchanged_source": true,
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'b' is assigned a value but never used.",
+          "line": 295,
+          "column": 18,
+          "messageId": "unusedVar",
+          "endLine": 295,
+          "endColumn": 19
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'a' is assigned a value but never used.",
+          "line": 296,
+          "column": 14,
+          "messageId": "unusedVar",
+          "endLine": 296,
+          "endColumn": 15
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0411/runtime/native-inventory-transport.mjs",
+      "source": "727512eea09cd1c00e9a241caa7cdf6ee43d3e0e",
+      "base_blob_sha256": "e0b6473e6faabec5259e99fd275240e149d2df53c8d57416a1151fd41678b3e3",
+      "working_raw_sha256": "e0b6473e6faabec5259e99fd275240e149d2df53c8d57416a1151fd41678b3e3",
+      "unchanged_source": true,
+      "diagnostics": [
+        {
+          "ruleId": "no-empty",
+          "severity": 2,
+          "message": "Empty block statement.",
+          "line": 63,
+          "column": 17,
+          "messageId": "unexpected",
+          "endLine": 63,
+          "endColumn": 19,
+          "suggestions": [
+            {
+              "messageId": "suggestComment",
+              "data": {
+                "type": "block"
+              },
+              "fix": {
+                "range": [
+                  2434,
+                  2434
+                ],
+                "text": " /* empty */ "
+              },
+              "desc": "Add comment inside empty block statement."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "new_0412_type_import_diagnostic": "corrected using explicit import type; changed-lint exit0"
+}

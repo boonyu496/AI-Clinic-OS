@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "corepack.cmd",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/database/aci0412-scribe-recovery.postgres.test.ts",
+    "src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "src/database/clinical-scribe-transcript.postgres.test.ts",
+    "src/database/clinical-scribe-retention.postgres.test.ts",
+    "src/database/clinical-note-correction.postgres.test.ts",
+    "src/database/diagnosis-catalog-release-repository.pg.test.ts",
+    "src/database/diagnosis-material-draft-repository.pg.test.ts",
+    "--maxWorkers=1",
+    "--reporter=json",
+    "--outputFile=D:/chengxu/Clinic Management System/.agents/work-items/evidence/ACI-0412/pg-verified-vitest.json"
+  ],
+  "exit_code": 0,
+  "seconds": 56.0,
+  "fixture": "new own PostgreSQL17.10 loopback55412; synthetic schemas only",
+  "password_in_argv_or_evidence": false
+}

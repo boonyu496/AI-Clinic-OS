@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    ".agents/scripts/overall-test-version.mjs",
+    ".agents/scripts/overall-test-version.test.mjs",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts",
+    "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+    "services/integration/src/routes/clinical-scribe.ts",
+    "services/integration/src/routes/aci0412-scribe-recovery.test.ts",
+    "services/integration/src/database/aci0412-scribe-recovery.postgres.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 2.1560000000026776
+}

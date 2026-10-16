@@ -208,3 +208,7 @@ ACI-0371：64前端+344相关后端=408项/27文件0skip，实际本地组件typ
 ACI-0372准备：现有准入/HTTP合同3文件52/0skip，仅准备与只读观察；Medplum/PG/真实浏览器NOT_RUN，旧ACI0139 live app未接新版catalogSelection，不能冒充同版目录真实验证。
 
 ACI0373新软件自测：465/33files/0skip含22本次真PG，材料浏览器实际PG/buildApp+合成身份，临床浏览器mock非FHIR；三档字号/桌面手机/状态/键盘，源Doc只读及真实签署未验证不升格。
+
+## ACI-0412 整体测试版本与历史录音API恢复（DRAFT）
+
+整体测试从同一个完整source/tree与干净候选执行，入口见testing/overall/README.md；七组证据分别记录NOT_RUN/skip，默认单测或unconfigured浏览器不代表真实PG/OIDC/FHIR/ERP/实体采音。类型夹具检查进入verify。录音当前查看/陈旧空段释放按既有05合同恢复，保留0362所有UI与现场原件，新增并发/审计/跨范围复验。软件实施自测不等于正式独立验收。

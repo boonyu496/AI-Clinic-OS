@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0412",
+  "purpose": "Exact integrated test version only; not a new formal release registry or acceptance",
+  "base_source": "727512eea09cd1c00e9a241caa7cdf6ee43d3e0e",
+  "accepted_business_source": "00f85edeb7eab05c9a556747359633f43d5136a9",
+  "recording_source": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "formal_release_activation": "UNCHANGED_WITHHELD",
+  "groups": [
+    {
+      "id": "local",
+      "commands": ["corepack pnpm verify"],
+      "prerequisites": [
+        "exact source/version check before the suite",
+        "isolated candidate; D cache; resources C3/D10/RAM2 GiB",
+        "report external skip counts separately; this group cannot close real boundaries",
+        "reuse the existing legally controlled ACI0365_TEST_WORKBOOK_PATH; pinned SHA256 b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623; absence is a failure, not a skip",
+        "DIAGNOSIS_CATALOG_TEST_DATABASE_URL and DIAGNOSIS_MATERIAL_TEST_DATABASE_URL must target the explicitly controlled isolated PostgreSQL; DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH aliases the same pinned workbook; ordinary local tests do not silently skip these prerequisites"
+      ]
+    },
+    {
+      "id": "scribe",
+      "commands": [
+        "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/clinical-scribe src/routes/aci0412-scribe-recovery src/application/clinical-scribe src/adapters/scribe src/domain/clinical-scribe",
+        "corepack pnpm --filter @ai-clinic/doctor-web test"
+      ],
+      "prerequisites": [
+        "0362 accepted UI and microphone lifecycle retained",
+        "synthetic data only; no live model or recording session"
+      ]
+    },
+    {
+      "id": "postgres",
+      "commands": [
+        "corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/aci0412-scribe-recovery.postgres.test.ts src/database/clinical-scribe-capture-binding.postgres.test.ts src/database/clinical-scribe-transcript.postgres.test.ts src/database/clinical-scribe-retention.postgres.test.ts src/database/clinical-note-correction.postgres.test.ts src/database/diagnosis-catalog-release-repository.pg.test.ts src/database/diagnosis-material-draft-repository.pg.test.ts --maxWorkers=1"
+      ],
+      "prerequisites": [
+        "own isolated PostgreSQL; verified target; no Clinic DB",
+        "set each existing suite test URL to that fixture only",
+        "zero skips; scope/rollback/audit/concurrent upload-release probes",
+        "reuse the pinned official workbook with both ACI0365_TEST_WORKBOOK_PATH and DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH; synthetic PostgreSQL schemas only"
+      ]
+    },
+    {
+      "id": "oidc-fhir-erp",
+      "commands": [
+        "corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live"
+      ],
+      "prerequisites": [
+        "authorized isolated synthetic lab for actual OIDC/FHIR/ERP credentials and migrations",
+        "do not load shared or production .env; record which boundary flags enabled",
+        "reconcile patient/Encounter/ERP documents/audit; no skip may count PASS"
+      ]
+    },
+    {
+      "id": "browser-p0",
+      "commands": [
+        "corepack pnpm test:e2e:staff-login",
+        "corepack pnpm test:e2e:cloud"
+      ],
+      "prerequisites": [
+        "staff-login default is negative-only; select live lab explicitly for authenticated proof",
+        "CLOUD_E2E=true; authorized synthetic target; fixed source/static/runtime hashes",
+        "full Quick Visit/note/diagnosis/prescription/billing/dispensing/stock/completion assertions; no skipped auth cases"
+      ]
+    },
+    {
+      "id": "physical-audio",
+      "commands": [
+        "Follow the existing ACI-0362 authorized field matrix: PC controls + physical phone microphone + pause/resume + repeated segments + transcript/draft readback"
+      ],
+      "prerequisites": [
+        "owner/onsite authorization and current same-version fingerprint",
+        "notice/consent and no real patient content in evidence",
+        "reuse prior accepted evidence at its original scope; new version evidence or byte-equivalence review required"
+      ]
+    },
+    {
+      "id": "operations-recovery",
+      "commands": [
+        "corepack pnpm test:recovery-drill",
+        "corepack pnpm test:migration-lab",
+        "Existing ACI-0411 Linux UID1000/root synthetic test commands in r6-r11 evidence; actual runtime remains separately authorized"
+      ],
+      "prerequisites": [
+        "synthetic self-tests are distinct from real restore/rollback receipts",
+        "do not rerun consumed411 proposal/parent/window",
+        "bind applicable rule/knowledge/config/migration versions and preserve audit evidence"
+      ]
+    }
+  ],
+  "preserved_evidence": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-accepted-freeze.json",
+      "sha256": "f56f4ef68a2ebd81f4343214c8cd559d38b3df12532393198ca7f9bcc8eb32e8"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+      "sha256": "285f84f67d2de6b1093c1388903c5d07ab30a14ee5e71b58778e796cc1cb8cd8"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0362-VR-036202.json",
+      "sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0396-accepted-freeze.json",
+      "sha256": "875fb4e0262df06f1713685f2b2e431c88b59f6babedafeac7bb6c7ce08df768"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0396-owner-final-acceptance.json",
+      "sha256": "02aa363ad06dcb95be20c608356c408e04bd3dee3aef0d7bb632769a7b668784"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0383/formal-registry.json",
+      "sha256": "f3262817cb7cb43ceb95df3a32b4e0a5dc4ca660fe72f319fa72324695d250f2"
+    },
+    {
+      "path": ".agents/work-items/evidence/accepted-scope-active.json",
+      "sha256": "89f466177d7fecbbe9697c301973002301347bbd7dcee4f3da03ee0ea798d1d6"
+    }
+  ],
+  "overrides": {
+    ".agents/scripts/overall-test-version.mjs": "259a191e57f7f8ecb03b39b80ac9e2b2f89534b54c0433155f978dfc20d46e62",
+    ".agents/scripts/overall-test-version.test.mjs": "f62562b50b2b6f7d9d82f306b1226b8c680e340e38e68b41393dc218e7724a35",
+    "package.json": "99da2137e8359ae590f2ae9a828ccffc5243f51a9616e7f83cbfd7cf86c0e856",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts": "2d28628819bcf20275c9190be45cf4f78d589d4a5610d937b0438928b6a7bc93",
+    "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts": "909da19ea6409f33e92b692753ff05e974573dc5490304f55140dc4488b6accc",
+    "services/integration/src/application/clinical-scribe-capture-coordinator.ts": "3b516401e92f49059ede24cf61031a512f25ffb99fa86f26f2f4f7ff5e861812",
+    "services/integration/src/database/aci0412-scribe-recovery.postgres.test.ts": "3c54a42e77033e4b845257f222170b08ed053793499d84de01c497cc14cb2ba4",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts": "d884aa56bf54a543cf25f2dc7b8cd9042c062a8fb490467dd06d82f91cb25182",
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts": "4c24365af5b7ea996e44d19250a746838c030d5efaffab5dda7b6ae7a01ead0e",
+    "services/integration/src/routes/aci0412-scribe-recovery.test.ts": "5bcf81211282829bff153c8d4b7f4ec6a292ef00580d355fa790ce4067e66a04",
+    "services/integration/src/routes/clinical-scribe.ts": "87d480f7a75d142ad4cee2fdf48a4fb10232fe4ffc670440d8b0baf9b9e87f46",
+    "services/integration/tsconfig.audit-test.json": "0e0331eaa5f75d0476907637fe21b544259ae629b5e133aedc049f157032569f",
+    "testing/overall/README.md": "e779782db5bb5db8b9a36a7b5b69f47c94d3c512ba011262cc834b267cc2f6c7"
+  }
+}

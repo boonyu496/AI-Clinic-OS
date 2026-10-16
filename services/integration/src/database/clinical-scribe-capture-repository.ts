@@ -31,6 +31,8 @@ import type {
   ReadCaptureChunksInput,
   ReadCaptureDeviceInput,
   ReadCaptureRunInput,
+  ReadActiveCaptureRunInput,
+  ReleaseStaleEmptyCaptureRunInput,
   SetActiveEncounterInput,
   UpdateCaptureRunStateInput,
   WriteCaptureChunkInput,
@@ -224,6 +226,146 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
     encryptionKeyHex: string,
   ) {
     this.key = keyFromHex(encryptionKeyHex);
+  }
+
+  async readActiveRun(
+    input: ReadActiveCaptureRunInput,
+  ): Promise<CaptureRunView | undefined> {
+    return this.database.transaction(async (transaction) => {
+      const result = await transaction.query<RunRow>(
+        `SELECT ${RUN_COLUMNS} FROM clinical_scribe_capture_run
+         WHERE tenant_id=$1 AND clinic_id=$2 AND doctor_id=$3
+           AND state NOT IN ('DRAFT_READY','FAILED','CONSENT_WITHDRAWN')
+           AND failure_code IS DISTINCT FROM 'CAPTURE_ENCOUNTER_CHANGED'
+         ORDER BY updated_at DESC LIMIT 1`,
+        [input.context.tenantId, input.context.clinicId, input.actor.id],
+      );
+      const row = result.rows[0];
+      if (!row) return undefined;
+      await appendAudit(transaction, {
+        tenantId: input.context.tenantId,
+        clinicId: input.context.clinicId,
+        encounterId: row.encounter_id,
+        sessionId: row.session_id,
+        eventType: "CAPTURE_ACTIVE_RUN_VIEWED",
+        actorId: input.actor.id,
+        actorRole: input.actor.role,
+        correlationId: input.correlationId,
+      });
+      return toRun(row);
+    });
+  }
+
+  async releaseStaleEmptyRun(
+    input: ReleaseStaleEmptyCaptureRunInput,
+  ): Promise<CaptureRunView> {
+    return this.database
+      .transaction(async (transaction) => {
+        const values = [
+          input.context.tenantId,
+          input.context.clinicId,
+          input.actor.id,
+          input.sessionId,
+        ];
+        // Existing heartbeat/binding lock device before run. NOWAIT fails closed
+        // against inverse session/run retention locks instead of introducing a wait cycle.
+        const lockedDevice = await transaction.query<{ id: string }>(
+          `SELECT device.id FROM clinical_scribe_capture_device AS device
+         JOIN clinical_scribe_capture_run AS run ON run.device_id=device.id
+         WHERE run.tenant_id=$1 AND run.clinic_id=$2 AND run.doctor_id=$3 AND run.session_id=$4
+           AND device.tenant_id=run.tenant_id AND device.clinic_id=run.clinic_id AND device.doctor_id=run.doctor_id
+         FOR UPDATE OF device NOWAIT`,
+          values,
+        );
+        const result = await transaction.query<RunRow>(
+          `SELECT ${RUN_COLUMNS} FROM clinical_scribe_capture_run
+         WHERE tenant_id=$1 AND clinic_id=$2 AND doctor_id=$3 AND session_id=$4
+         FOR UPDATE NOWAIT`,
+          values,
+        );
+        const row = result.rows[0];
+        const reject = () =>
+          new AppError(
+            409,
+            "CAPTURE_RECOVERY_NOT_READY",
+            "录音仍可能在上传，请返回原就诊核对。",
+            false,
+          );
+        if (
+          !lockedDevice.rows[0] ||
+          !row ||
+          row.state !== "UPLOADING" ||
+          row.failure_code === "CAPTURE_ENCOUNTER_CHANGED" ||
+          Date.parse(input.occurredAt) - row.last_heartbeat_at.getTime() <
+            60_000
+        )
+          throw reject();
+        const session = await transaction.query<{ id: string }>(
+          `SELECT id FROM clinical_scribe_session
+         WHERE tenant_id=$1 AND clinic_id=$2 AND actor_id=$3 AND id=$4 AND encounter_id=$5
+           AND actor_role='DOCTOR' AND status='STOPPED' AND storage_state='READY'
+         FOR UPDATE NOWAIT`,
+          [...values, row.encounter_id],
+        );
+        if (!session.rows[0]) throw reject();
+        const chunks = await transaction.query<{ present: boolean }>(
+          `SELECT EXISTS(SELECT 1 FROM clinical_scribe_audio_chunk WHERE session_id=$1) AS present`,
+          [input.sessionId],
+        );
+        if (chunks.rows[0]?.present)
+          throw new AppError(
+            409,
+            "CAPTURE_RECOVERY_HAS_AUDIO",
+            "已有加密音频，不能作为空录音释放。",
+            false,
+          );
+        const updated = await transaction.query<RunRow>(
+          `UPDATE clinical_scribe_capture_run SET state='FAILED',failure_code='CAPTURE_AUDIO_INCOMPLETE',updated_at=$5::timestamptz
+         WHERE tenant_id=$1 AND clinic_id=$2 AND doctor_id=$3 AND session_id=$4 RETURNING ${RUN_COLUMNS}`,
+          [...values, input.occurredAt],
+        );
+        await transaction.query(
+          `UPDATE clinical_scribe_capture_device AS device SET state='READY',updated_at=$5::timestamptz
+         WHERE device.tenant_id=$1 AND device.clinic_id=$2 AND device.doctor_id=$3 AND device.id=$4 AND device.state='BUSY'
+         AND NOT EXISTS(SELECT 1 FROM clinical_scribe_capture_run AS active
+           WHERE active.device_id=device.id AND active.state NOT IN ('DRAFT_READY','FAILED','CONSENT_WITHDRAWN'))`,
+          [
+            input.context.tenantId,
+            input.context.clinicId,
+            input.actor.id,
+            row.device_id,
+            input.occurredAt,
+          ],
+        );
+        await appendAudit(transaction, {
+          tenantId: input.context.tenantId,
+          clinicId: input.context.clinicId,
+          encounterId: row.encounter_id,
+          sessionId: row.session_id,
+          eventType: "CAPTURE_FAILED",
+          outcome: "FAILED",
+          actorId: input.actor.id,
+          actorRole: input.actor.role,
+          correlationId: input.correlationId,
+          failureCode: "CAPTURE_AUDIO_INCOMPLETE",
+        });
+        return toRun(updated.rows[0]!);
+      })
+      .catch((error: unknown) => {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "code" in error &&
+          error.code === "55P03"
+        )
+          throw new AppError(
+            409,
+            "CAPTURE_RECOVERY_NOT_READY",
+            "录音仍在处理，请返回原就诊核对。",
+            false,
+          );
+        throw error;
+      });
   }
 
   async armDevice(input: ArmCaptureDeviceInput) {

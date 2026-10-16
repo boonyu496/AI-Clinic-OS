@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: source inclusion covers root test/build settings and tooling as well as applications
+ok 1 - source inclusion covers root test/build settings and tooling as well as applications
+  ---
+  duration_ms: 1.0397
+  ...
+# Subtest: local runner uses only D runtime output and all eleven scoped cache paths
+ok 2 - local runner uses only D runtime output and all eleven scoped cache paths
+  ---
+  duration_ms: 0.9196
+  ...
+# Subtest: runner requires an exact source and unambiguous arguments before any command
+ok 3 - runner requires an exact source and unambiguous arguments before any command
+  ---
+  duration_ms: 0.3747
+  ...
+# Subtest: accepted files are preserved and only exact declared successors are allowed
+ok 4 - accepted files are preserved and only exact declared successors are allowed
+  ---
+  duration_ms: 0.3117
+  ...
+# Subtest: all required real boundary groups, zero skips and raw evidence are mandatory
+ok 5 - all required real boundary groups, zero skips and raw evidence are mandatory
+  ---
+  duration_ms: 12.307
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.5369

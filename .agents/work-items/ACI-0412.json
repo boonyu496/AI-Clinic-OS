@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0412",
+  "title": "统一整体测试版本及接线保全",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W01/W02/W24：从727干净后继统一整体测试版本，复用0396已接受业务和0362录音，修测试类型错误，补精确源/包含/路由保全/分组执行与NOT_RUN门禁；保留两个前端API导出原字节，复用历史骨架安全恢复五层后端，不原样回退旧FAIL实现。",
+  "non_goals": [
+    "不重写录音/处方/收费/库存/知识业务，不改变原正式registry/发布guard/selector/APVR或冻结候选",
+    "不连接Clinic/共享DB或Redis，不执行真实录音/Provider/FHIR/ERP/生产部署或复用旧411run；仅本任务新私有合成PG按明确目标验证，资料/临床前置保持",
+    "不把本地单元/静态/模拟通过当真实集成或最终签收"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0412.json",
+    ".agents/work-items/task-requests/ACI-0412.json",
+    ".agents/work-items/agent-outputs/ACI-0412.json",
+    ".agents/work-items/handoffs/ACI-0412.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0412/*",
+    "package.json",
+    "docs/README.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0412-OVERALL-TEST-VERSION.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/scripts/overall-test-version.mjs",
+    ".agents/scripts/overall-test-version.test.mjs",
+    "testing/overall/plan.json",
+    "testing/overall/README.md",
+    "services/integration/tsconfig.audit-test.json",
+    "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts",
+    "services/integration/src/routes/clinical-scribe.ts",
+    "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/aci0412-scribe-recovery.postgres.test.ts",
+    "services/integration/src/routes/aci0412-scribe-recovery.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md"
+  ],
+  "forbidden_actions": [
+    "不重写录音/处方/收费/库存/知识业务，不改变原正式registry/发布guard/selector/APVR或冻结候选",
+    "不连接Clinic/共享DB或Redis，不执行真实录音/Provider/FHIR/ERP/生产部署或复用旧411run；仅本任务新私有合成PG按明确目标验证，资料/临床前置保持",
+    "不把本地单元/静态/模拟通过当真实集成或最终签收"
+  ],
+  "acceptance_criteria": [
+    "基线与0396业务/0362录音/411原件有可复算SHA/tree/file绑定，wrong-source/dirty/缺文件/未知业务与测试组漏项失败关闭",
+    "类型夹具使用实际ClinicalGateway返回类型并编译；现有安全拒绝断言不弱化",
+    "两个前端录音导出和已验UI原字节保持；现有安全合同下五层read/release恢复，实际路由/合成PG scope与上传释放并发/审计回滚及0362相关回归通过",
+    "整体测试按本地/真实PG/OIDC-FHIR-ERP/浏览器P0/实体采音/运维恢复分列，缺组/skip不冒称全链通过",
+    "候选clean exact交付和非实施者独立复核入口；旧Release拒绝/411 pending/GO_LIVE门禁保持"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0412.json",
+    "integrity_sha256": "311b2176e94411c51974309fe4b7c90965d43c054257892f87011d79b51bf7ac"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0412/owner-authorization.md",
+    "integrity_sha256": "5abc81798313ff617719fc63039a8049632717ce072269c67c35fe1fcc21435e"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0412.json",
+    "integrity_sha256": "e27d433e800d20496c91af4ff0b7fe301a56ea8e5242a159301329652b00afc4"
+  },
+  "integrity_sha256": "a26afdde0f8bdc060acc4e4a59cf8f4379b0f6ab887056e06cefcdab154d7563"
+}

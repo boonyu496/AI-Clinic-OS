@@ -1,0 +1,14 @@
+
+ RUN  v4.1.10 E:/Clinic-Work/candidates/aci0412-overall-test-version/services/integration
+
+ ❯ src/database/diagnosis-material-draft-repository.pg.test.ts (11 tests | 11 skipped) 4ms
+ ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts (11 tests | 11 skipped) 5ms
+
+ Test Files  2 failed | 245 passed | 23 skipped (270)
+      Tests  2119 passed | 177 skipped (2296)
+   Start at  23:17:01
+   Duration  152.48s (transform 5.59s, setup 0ms, import 58.23s, tests 38.61s, environment 20ms)
+
+undefined
+E:\Clinic-Work\candidates\aci0412-overall-test-version\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run "--maxWorkers=1"

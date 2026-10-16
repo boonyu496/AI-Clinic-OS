@@ -1,0 +1,14 @@
+
+ RUN  v4.1.10 E:/Clinic-Work/candidates/aci0412-overall-test-version/services/integration
+
+ ❯ src/routes/aci0412-scribe-recovery.test.ts (13 tests | 1 failed) 484ms
+     × refuses to overwrite SESSION_ONLY while the synthetic session read is pending 7ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  23:29:15
+   Duration  2.52s (transform 1.12s, setup 0ms, import 1.79s, tests 484ms, environment 0ms)
+
+undefined
+E:\Clinic-Work\candidates\aci0412-overall-test-version\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/routes/aci0412-scribe-recovery.test.ts "--maxWorkers=1"

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "node",
+    "node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "."
+  ],
+  "exit_code": 1,
+  "seconds": 17.406000000002678
+}

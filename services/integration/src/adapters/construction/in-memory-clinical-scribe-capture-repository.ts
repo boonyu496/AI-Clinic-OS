@@ -9,6 +9,7 @@ import {
   type CaptureRunView,
 } from "../../domain/clinical-scribe-capture.js";
 import { AppError } from "../../errors.js";
+import type { ClinicalScribeRepository } from "../../ports/clinical-scribe-repository.js";
 import type {
   ArmCaptureDeviceInput,
   BindCaptureRunInput,
@@ -19,6 +20,8 @@ import type {
   ReadCaptureChunksInput,
   ReadCaptureDeviceInput,
   ReadCaptureRunInput,
+  ReadActiveCaptureRunInput,
+  ReleaseStaleEmptyCaptureRunInput,
   SetActiveEncounterInput,
   UpdateCaptureRunStateInput,
   WriteCaptureChunkInput,
@@ -53,6 +56,96 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     string,
     { sessionId: string; action: QueueCaptureCommandInput["action"] }
   >();
+
+  constructor(
+    private readonly sessionReader?: Pick<
+      ClinicalScribeRepository,
+      "findScopedSession"
+    >,
+  ) {}
+
+  async readActiveRun(
+    input: ReadActiveCaptureRunInput,
+  ): Promise<CaptureRunView | undefined> {
+    const run = [...this.runs.values()].find(
+      (run) =>
+        run.scope === scope(input) &&
+        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(run.state) &&
+        run.failureCode !== "CAPTURE_ENCOUNTER_CHANGED",
+    );
+    if (!run) return undefined;
+    this.audit("CAPTURE_ACTIVE_RUN_VIEWED");
+    return structuredClone(run);
+  }
+
+  async releaseStaleEmptyRun(
+    input: ReleaseStaleEmptyCaptureRunInput,
+  ): Promise<CaptureRunView> {
+    const run = this.runs.get(input.sessionId);
+    if (!run || run.scope !== scope(input))
+      throw new AppError(
+        409,
+        "CAPTURE_RECOVERY_NOT_READY",
+        "录音仍可能在处理。",
+        false,
+      );
+    const observed = JSON.stringify(run);
+    const session = await this.sessionReader?.findScopedSession({
+      ...input,
+      encounterId: run.encounterId,
+    });
+    const currentSession = await this.sessionReader?.findScopedSession({
+      ...input,
+      encounterId: run.encounterId,
+    });
+    if (
+      JSON.stringify(currentSession) !== JSON.stringify(session) ||
+      JSON.stringify(this.runs.get(input.sessionId)) !== observed ||
+      !session ||
+      session.status !== "STOPPED" ||
+      session.storageState !== "READY" ||
+      session.actorRole !== "DOCTOR" ||
+      session.actorId !== input.actor.id ||
+      session.tenantId !== input.context.tenantId ||
+      session.clinicId !== input.context.clinicId ||
+      session.encounterId !== run.encounterId ||
+      run.state !== "UPLOADING" ||
+      run.failureCode === "CAPTURE_ENCOUNTER_CHANGED" ||
+      Date.parse(input.occurredAt) - Date.parse(run.lastHeartbeatAt) < 60_000
+    )
+      throw new AppError(
+        409,
+        "CAPTURE_RECOVERY_NOT_READY",
+        "录音仍可能在处理。",
+        false,
+      );
+    if (this.chunks.get(input.sessionId)?.size)
+      throw new AppError(
+        409,
+        "CAPTURE_RECOVERY_HAS_AUDIO",
+        "已有加密音频，不能释放。",
+        false,
+      );
+    this.audit("CAPTURE_FAILED");
+    const next = {
+      ...run,
+      state: "FAILED" as const,
+      failureCode: "CAPTURE_AUDIO_INCOMPLETE" as const,
+    };
+    this.runs.set(input.sessionId, next);
+    const device = this.devices.get(run.deviceId);
+    if (
+      device?.scope === scope(input) &&
+      device.state === "BUSY" &&
+      ![...this.runs.values()].some(
+        (other) =>
+          other.deviceId === run.deviceId &&
+          !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(other.state),
+      )
+    )
+      this.devices.set(run.deviceId, { ...device, state: "READY" });
+    return structuredClone(next);
+  }
 
   async armDevice(input: ArmCaptureDeviceInput): Promise<CaptureDeviceView> {
     this.audit("DEVICE_ARMED");

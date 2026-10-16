@@ -1,0 +1,27 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/diagnosis-catalog-release-repository.pg.test.ts [ src/database/diagnosis-catalog-release-repository.pg.test.ts ]
+Error: Explicit isolated localhost test DB and pinned workbook path required
+ ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts:39:11
+     37|     !["127.0.0.1", "localhost"].includes(new URL(url).hostname)
+     38|   )
+     39|     throw new Error(
+       |           ^
+     40|       "Explicit isolated localhost test DB and pinned workbook path re…
+     41|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/database/diagnosis-material-draft-repository.pg.test.ts [ src/database/diagnosis-material-draft-repository.pg.test.ts ]
+Error: Explicit isolated localhost PG required; no skipped evidence
+ ❯ src/database/diagnosis-material-draft-repository.pg.test.ts:19:11
+     17|   const url = process.env.DIAGNOSIS_MATERIAL_TEST_DATABASE_URL;
+     18|   if (!url || !["127.0.0.1", "localhost"].includes(new URL(url).hostna…
+     19|     throw Error("Explicit isolated localhost PG required; no skipped e…
+       |           ^
+     20|   const admin = new Pool({ connectionString: url });
+     21|   try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

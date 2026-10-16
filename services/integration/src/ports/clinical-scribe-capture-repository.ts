@@ -25,6 +25,14 @@ export interface ReadCaptureDeviceInput extends CaptureIdentity {
   occurredAt: string;
 }
 
+export interface ReadActiveCaptureRunInput extends CaptureIdentity {
+  occurredAt: string;
+}
+
+export interface ReleaseStaleEmptyCaptureRunInput extends ReadActiveCaptureRunInput {
+  sessionId: string;
+}
+
 export interface SetActiveEncounterInput extends CaptureIdentity {
   deviceId: string;
   expectedBindingVersion: number;
@@ -105,6 +113,12 @@ export interface ExpireCaptureChunksInput {
 }
 
 export interface ClinicalScribeCaptureRepository {
+  readActiveRun(
+    input: ReadActiveCaptureRunInput,
+  ): Promise<CaptureRunView | undefined>;
+  releaseStaleEmptyRun(
+    input: ReleaseStaleEmptyCaptureRunInput,
+  ): Promise<CaptureRunView>;
   armDevice(input: ArmCaptureDeviceInput): Promise<CaptureDeviceView>;
   readDevice(
     input: ReadCaptureDeviceInput,

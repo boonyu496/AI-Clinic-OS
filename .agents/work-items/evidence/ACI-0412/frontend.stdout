@@ -1,0 +1,621 @@
+
+ RUN  v4.1.10 E:/Clinic-Work/candidates/aci0412-overall-test-version/apps/doctor-web
+
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ClinicalScribeCapturePage > 1. 启用麦克风后呈现「待命」状态 110ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ClinicalScribeCapturePage > 2. 接收 START 命令后进入录音状态 1024ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ClinicalScribeCapturePage > 3. 接收 PAUSE 命令后进入已暂停状态 2028ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ClinicalScribeCapturePage > 4. 接收 STOP 命令 → 上传分片 + finalize → 显示完成提示 2036ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ClinicalScribeCapturePage > 5. 接收 WITHDRAW_CONSENT → 同意撤回提示，不上传音频 2041ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ClinicalScribeCapturePage > 6. 录音中页面隐藏 → state 变为 interrupted 1022ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ClinicalScribeCapturePage > 7. 心跳返回当前患者时展示脱敏患者卡片与已对接徽章 24ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ClinicalScribeCapturePage > 8. 电脑端切换患者时触发换人 Toast 并无缝漫游切换卡片 1032ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ACI0311: switching encounter with the same masked label stops old recording 1034ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > waits for deferred old recorder stop and discards its bytes before new START 2050ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > discards conversion completing after a same-label encounter switch 2019ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > an in-flight upload retains old identity and cannot advance the next session counters 2022ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > late finalization cannot reset or overwrite a new patient's recording 2035ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > does not replace a live microphone stream through reconnect while capture is still active 1033ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > clearing the binding discards recording and never runs a stale START 1033ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > label correction in the same encounter does not stop or restart recording 1020ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 STOP acknowledges actual stop while conversion is pending, never finalizes early 1031ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 STOP acknowledgement does not wait for the tail upload response 1053ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 STOP overtakes a PAUSE waiting for conversion without losing the prior tail 2046ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 empty recorder output remains visible and never requests AI finalization 1024ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 STOP waits for the physical stop event and drains a superseded PAUSE tail 2121ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 conversion failure after physical STOP is visible and cannot finalize 2045ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 upload failure after physical STOP is visible and cannot finalize 2040ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 successful earlier chunk does not hide a failed resumed tail 3039ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > W11 rejected STOP acknowledgement never finalizes an uploaded tail 1037ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ACI0358 page presence > heartbeats and docks on open without microphone permission or another scan 1056ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ACI0358 page presence > never acknowledges recording from presence alone without a microphone 1082ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ACI0359 starts the next segment in the same encounter after finalize without an empty heartbeat 3057ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ACI0359 heartbeat echoes do not count the same recording interval twice 3039ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ACI0360 hidden page acknowledges interruption after the START command has already cleared 3047ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ACI0360 finalization failure preserves the server processing phase instead of acknowledging FAILED 3131ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > ACI0360 withdrawal freezes already reported duration and discards audio even when capture is interrupted 2061ms
+stdout | src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: delayed reconnect must not stop the stream after START becomes active
+INDEPENDENT_RECONNECT_RACE { starts: 1, oldTrackStops: 0 }
+
+stdout | src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: late microphone permission after unmount releases its new stream
+INDEPENDENT_UNMOUNT_LATE_STREAM { trackStops: 1 }
+
+ ✓ src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: delayed reconnect must not stop the stream after START becomes active 2049ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: late microphone permission after unmount releases its new stream 8ms
+stdout | src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: late permission rejection must not hide active recording
+INDEPENDENT_RECONNECT_RACE { starts: 1, oldTrackStops: 0 }
+
+stdout | src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: overlapping microphone acquisitions are single flight
+INDEPENDENT_MIC_CONCURRENT_REQUESTS { calls: 1 }
+
+ ✓ src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: late permission rejection must not hide active recording 2025ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: overlapping microphone acquisitions are single flight 5ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > R1 microphone compatibility: initial permission can finish after idle Encounter binding changes 1020ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > R1 microphone compatibility: current permission denial remains visible and can be retried 29ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > R1 microphone compatibility: an idle replacement ignores the former track ended event 1032ms
+ ✓ src/ClinicalScribeCapturePage.test.tsx > R1 microphone compatibility: double click keeps the first acquisition and a later idle reconnect can proceed 1033ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > shows readiness only after the clinical platform probe succeeds 180ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > keeps manual clinical entry available when only an unrelated readiness check is degraded 71ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > keeps Quick Visit closed to data entry when Medplum is unconfigured 56ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > requires a human click before starting an existing patient encounter 196ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > creates a minimal patient and direct encounter when no match exists 186ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > renders the confirmed workspace safety information, scoped history, and only supported task states 309ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > shows a confirmed diagnosis only for a Condition bound to the active encounter 76ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > allows a doctor to confirm an encounter condition and refreshes diagnosis state 190ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > shows recorded identity confirmation for this encounter without exposing a receipt id 110ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > shows no-history and workspace error states without retaining patient details 173ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > clears stale workspace data when the active encounter changes before an earlier read resolves 130ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > lets a clinician save a manual note draft only after a human-confirmed encounter 244ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > does not post note-confirm until the doctor explicitly confirms a saved draft 332ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > loads a confirmed note as read-only formal documentation 162ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > loads a signed prescription without posting a new sign request 291ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > restores paid billing and posted dispense facts in separate encounter task rows 212ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > allows a doctor to expand the billing panel, create a charge, post and record full cash payment, and complete the encounter 517ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > surfaces completion blockers, opens billing immediately, and does not skip missing contracts 270ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > uses a single AI charting card and does not expose synthetic generation in the daily workspace 136ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > restores a pending manual note after remount without synthetic AI generation 144ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > keeps the visit usable when the AI candidate workflow is not assembled 43ms
+ ✓ src/App.test.tsx > Doctor Web patient slice > keeps manual note recovery and saving available when pending recovery is forbidden or generation provider fails 163ms
+ ✓ src/App.test.tsx > Drug Catalog page > lets a doctor search the local catalog and inspect read-only details 131ms
+ ✓ src/App.test.tsx > Drug Catalog page > shows an explicit catalog read failure without suggesting inventory or a prescription 65ms
+ ✓ src/App.test.tsx > Billing Contract Shell page > binds a newly created charge to the active encounter 29ms
+ ✓ src/App.test.tsx > Billing Contract Shell page > shows the explicit unconfigured source state without billing data or actions 85ms
+ ✓ src/App.test.tsx > Billing Contract Shell page > creates a charge from ERP prices and records a cash payment 204ms
+ ✓ src/App.test.tsx > Clinic Admin read-only page > shows configured clinic data, existing staff projections, and UI-only capability scope 95ms
+ ✓ src/App.test.tsx > Clinic Admin read-only page > shows not-configured and unavailable states without inventing staff or write actions 89ms
+ ✓ src/App.test.tsx > Today task board > shows unconfigured empty copy until a projection source is available 21ms
+ ✓ src/App.test.tsx > Today task board > renders aggregated open work without clinical or financial bodies 105ms
+ ✓ src/App.test.tsx > Today task board > opens the existing encounter from the today table instead of Quick Visit 315ms
+ ✓ src/App.test.tsx > Today task board > asks to confirm leaving when the visit note is unsaved and does not store the draft locally 226ms
+ ✓ src/App.test.tsx > Today task board > asks to confirm before opening Quick Visit when the visit note is unsaved 178ms
+ ✓ src/App.test.tsx > Today task board > binds V4 visit chrome to real facts instead of decorative demo content 289ms
+ ✓ src/App.test.tsx > Doctor Web login and patient-search accessibility > shows a labeled font-size control and opens patient search from the workspace 26ms
+ ✓ src/App.test.tsx > four-role workspace shell > keeps SOLO doctors on clinical intake and switches perspectives without 7 mixed tabs 102ms
+ ✓ src/App.test.tsx > four-role workspace shell > renders nurse, clinic-admin and platform-admin shells without prescription signing copy as the home view 61ms
+ ✓ src/App.test.tsx > four-role workspace shell > automatically triggers prescription safety evaluation when safety facts are confirmed after draft is loaded 361ms
+ ✓ src/App.test.tsx > four-role workspace shell > automatically triggers prescription safety evaluation when safety facts are confirmed first and draft loads after 293ms
+ ✓ src/App.test.tsx > four-role workspace shell > keeps prescription unsigned and non-repeatable when safety evaluation fails 203ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > does not show an uncertain save when storage blocked this request before sending 577ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > shows an unsent deactivation without an audit nonce and rechecks storage on the next human action 76ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > keeps uncertainty across unmount/reload and does not unlock on an exact current list 390ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > displays corrupt recovery state and permits only current-list reads 20ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > invalidates acknowledgment and basis on 库存商品编码（由目录带入） changes 364ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > invalidates acknowledgment and basis on 药品规格（请核对） changes 367ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > invalidates acknowledgment and basis on 检索本诊所临床药品 changes 351ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > discards a late basis response after SKU changes and requires a fresh read 354ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > discards a late search result after changing the query 635ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > does not reuse acknowledgment while re-reading 362ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > preserves selection on missing clinical profile and allows explicit retry 362ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > blocks stale submit after server version rejection and needs a new acknowledgment 373ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > reports saved mapping separately from refresh failure and prevents replay 389ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > blocks repeated writes after transport even if list recovers 376ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > blocks repeated writes after invalid receipt even if list recovers 369ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > recovers from initial list failure without fabricating an empty list 21ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > unit basis and recovery > keeps deactivation saved when list refresh fails and hides stale actions 52ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx > DrugErpMappingPanel > requires an explicit human confirmation before writing a mapping 369ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > decodes the QR actually rendered by the connection dialog to this site's exact capture URL 180ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > refuses timeout recovery after offline preflight changes 28ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > refuses timeout recovery after other-patient preflight changes 32ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > refuses timeout recovery after other-session preflight changes 31ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > refuses timeout recovery after withdrawn preflight changes 31ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > ignores an old timeout preflight after the workspace changes encounter 22ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > clears the previous adoption and loads an empty draft for a new session in the same encounter 35ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > clears adopted facts after withdrawing consent 43ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > guides a timed out PAUSED session through only an explicit valid recovery action 23ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > guides a timed out RECORDING session through only an explicit valid recovery action 21ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > requires patient verification and versioned consent before starting the ready phone 18ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > shows only allowed draft fields with provenance and adopts into the manual draft callback 32ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > explains empty extracted content and prevents adoption ({"fields":[]}) 14ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > explains empty extracted content and prevents adoption ({"fields":[{"field":"CHIEF_COMPLAINT","text":" \n ","sourceSpanIds":[],"uncertaintyPreserved":false}]}) 14ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > omits unavailable provenance, retains uncertainty and waits for editor acknowledgement 26ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > ignores a late draft from the previous encounter 28ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > synchronizes the open encounter and desensitized patient label to live phone 22ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > synchronizes updated desensitized label when doctor switches patient 15ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > retires the matching timed-out session after a fresh phone recovers 1034ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > clears only an old command timeout when fresh READY and closed session converge 1032ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > keeps audit failures visible despite a healthy phone 1087ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > does not enable START for a persisted READY with heartbeat older than ten seconds 31ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0360 preserves history and permits continuing before adoption 1057ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0360 an online phone without a ready microphone cannot start 14ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0360 preserves unadopted first extraction while a second segment records and can review it 37ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0360 double start clicks create one session 15ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx > ACI0360 offers explicit resume for a live microphone after a recording-session interruption 23ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > shows draft copy and keeps save distinct from sign 161ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > shows the not-covered rule-pack notice after safety evaluation 69ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > keeps save as a draft write and only signs after the explicit button 543ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > does not offer prescription-page safety dropdowns 24ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > does not show covered-pass copy when the snapshot is incomplete 55ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > searches the clinic catalog in Chinese and never types an English drug code 398ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > shows a unique ERP mapping as read-only and keeps verify disabled until mapping is unique 48ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > keeps verify disabled when FEFO is blocked and does not offer batch free text 18ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > supports barcode verification and blocks submission on barcode mismatch 60ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > expands licensed leaflet provenance without treating it as a patient record 35ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > saves every prescription line when the middle row is edited 86ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > blocks sign and evaluate while local dose edits are unsaved 59ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > clears treatment fields when the selected catalog item changes 367ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > fills catalog units without copying strength into the patient dose 383ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > does not expose dispense posting controls on the prescribe surface 36ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > does not expose prescribing or signing controls on the dispense surface 11ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > hides abstention acknowledgment until safety is incomplete 22ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > saves then evaluates from one primary action without signing 54ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > disables sign when safety is blocked and does not offer an override 54ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > shows a visible unavailable state when safety evaluation returns 503 61ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > moves catalog highlight with arrow keys and selects only the active option on Enter 403ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > does not select a catalog item while IME is composing 348ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > does not sign or invent a drug when Enter is pressed with no catalog matches 343ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > ignores a stale catalog response after the query has changed 721ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > ignores a stale catalog response after the query is cleared 411ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > offers a confirmable total only when dose and dispensing units match a fixed frequency 88ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > copies a signed historical prescription into a new unsigned draft and does not sign 112ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > restores copied-from provenance from the saved working-layer draft 23ms
+ ✓ src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > renders both standard and large font print buttons when signed and triggers respective print calls 38ms
+ ✓ src/AppPrescriptionPanel.test.tsx > dispense verification outcome recovery > keeps the original key across remount until the same operation is confirmed 43ms
+ ✓ src/AppPrescriptionPanel.test.tsx > dispense verification outcome recovery > does not send a new verification when storage or the response is inconclusive 84ms
+ ✓ src/AppPrescriptionPanel.test.tsx > dispense verification outcome recovery > blocks signing and displays warning when quantity conflicts with dosage 31ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > fills the actual whitespace-only Subjective editor and saves only an unconfirmed draft 261ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > does not report adoption while the note is still restoring and allows retry once ready 159ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > preserves confirmed records and never displays a false successful adoption 96ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > appends to doctor text and prevents repeat adoption after a doctor edit 141ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > keeps adopted text and unsaved state visible when automatic draft saving fails 121ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > does not mark newer doctor edits saved when the previous adoption save returns 116ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > ignores an old adoption save after switching encounters and resets the card acknowledgement 163ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > ACI0359 explicitly appends into a nonempty unconfirmed doctor draft and preserves assessment/plan 125ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > ACI0359 append cannot change a confirmed note 84ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > ACI0359 failed append save retains the combined text for manual retry without confirming 144ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > ACI0360 reloading a source marker protects the clinician's later edits from duplicate append 94ms
+ ✓ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > ACI0360 manual retry after failed adoption saves the same source with preserved text 160ms
+ ✓ src/workspace/FormalDiagnosisCatalogPicker.test.tsx > clears the selected row when its server validity window expires 1176ms
+ ✓ src/workspace/FormalDiagnosisCatalogPicker.test.tsx > only offers formal search results for explicit choice and clears selection on query/refresh 60ms
+ ✓ src/workspace/FormalDiagnosisCatalogPicker.test.tsx > blocks expired result without offering a confirmation choice 29ms
+ ✓ src/workspace/FormalDiagnosisCatalogPicker.test.tsx > blocks profile result without offering a confirmation choice 33ms
+ ✓ src/workspace/FormalDiagnosisCatalogPicker.test.tsx > discards a late search after query change 23ms
+ ✓ src/workspace/FormalDiagnosisCatalogPicker.test.tsx > does not show a late failure from an unmounted encounter's picker 21ms
+ ✓ src/workspace/FormalDiagnosisCatalogPicker.test.tsx > shows unavailable materials and locks all picker controls while an original operation is unknown 34ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > can reach older receiving drafts beyond the first twenty records 285ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > renders drug catalog list and selects drug with shelf location 84ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > opens manual drug entry dialog and submits with human confirmation 83ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > switches to locations tab and shows shelf locations workbench 21ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > switches to purchasing tab without offering fake ERP posting 94ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > opens import dialog, parses spreadsheet draft, and confirms import with human verification 121ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > switches to stock moves tab and displays ERP stock movements 16ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > supports ARIA tab keyboard navigation and highlights selected drug in list 61ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > renders detail danger zone and supports empty stock moves navigation to purchasing 76ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > renders header badges for pending drafts and unassigned shelves, and navigates correctly (B-13) 68ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > prioritizes AI intake button and highlights pending drafts in intake workbench (B-14, B-15) 27ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > renders seamlessly across different font-scale levels (B-16) 51ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > excludes cancelled drafts from pending work 42ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > labels the scope of a truncated pending count 32ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > shows degraded pending indicators when the read fails 37ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > refreshes pending indicators after the intake workbench reloads records 53ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > keeps import actions outside the scrolling body without bypassing confirmation 64ms
+ ✓ src/pages/DrugCatalogPage.test.tsx > DrugCatalogPage and Workbenches > supports Home End wraparound and a focusable tab panel 17ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > official catalog choice and original confirmation recovery > does not confirm on choice; explicit signature carries exact selection and unknown retry keeps it 250ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > official catalog choice and original confirmation recovery > refresh or encounter switch clears the selected complete-catalog row 119ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > official catalog choice and original confirmation recovery > medical profile revision clears the complete-catalog selection 78ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > official catalog choice and original confirmation recovery > drops a late catalog confirmation after changing encounters 86ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > official catalog choice and original confirmation recovery > shows a definite wrong-version refusal, clears the choice and allows a new search 82ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > W04 diagnosis confirmation context isolation > drops a late success after encounter A to B to A without invoking old readback 14ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > W04 diagnosis confirmation context isolation > a late failure cannot show an old patient's error or hold the new diagnosis button 16ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > W04 diagnosis confirmation context isolation > a profile loading transition invalidates a pending success and retains original recovery 25ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > EncounterDiagnosisPanel > shows the unconfigured banner and still confirms with ICD-10 17ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > EncounterDiagnosisPanel > disables TCM formal signing and never posts synthetic GB/T codes 9ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > EncounterDiagnosisPanel > does not assume ICD-10 when medical profile loading fails 6ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > W04 an uncertain confirmation blocks a new signature and retries the original payload/key 30ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx > a pre-write rejection during original recovery cannot clear an earlier uncertain result 35ms
+ ✓ src/workspace/today-board-visit-headers.test.tsx > today board visit headers > recovers 145 tasks with bounded batches and retains successful names 166ms
+ ✓ src/workspace/today-board-visit-headers.test.tsx > today board visit headers > ignores a late response after switching tasks and reloads a returning set after retries 77ms
+ ✓ src/workspace/today-board-visit-headers.test.tsx > today board visit headers > reloads all returning tasks rather than replaying a stale retry subset 307ms
+ ✓ src/workspace/today-board-visit-headers.test.tsx > today board visit headers > rejects mismatched response identities and task bindings without guessing a patient 78ms
+ ✓ src/workspace/today-board-visit-headers.test.tsx > today board visit headers > keeps successful batches and does not fan out to one workspace read per failed row 78ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > KnowledgeReviewPanel > requires review then publish as two clinic-scoped actions 175ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > KnowledgeReviewPanel > keeps the original review auditId after OUTCOME_UNKNOWN and blocks a new-key retry 60ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > KnowledgeReviewPanel > keeps the original publish auditId after OUTCOME_UNKNOWN and blocks a new-key retry 77ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > KnowledgeReviewPanel > treats a lost review HTTP response as unknown and does not mint a new auditId 62ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > KnowledgeReviewPanel > treats a lost publish HTTP response as unknown and does not mint a new auditId 60ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > KnowledgeReviewPanel > reconciles a landed review without retrying the original write 81ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > KnowledgeReviewPanel > allows a new write only after a human confirms the previous review was not seen 88ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > KnowledgeReviewPanel > still allows a new auditId after an explicit audit failure 57ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > knowledge write outcome helpers > does not treat an explicit audit failure as unknown 1ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx > knowledge write outcome helpers > detects a landed review or publish from the read model 0ms
+ ✓ src/AppBillingPanel.test.tsx > BillingPanel G1-04-D extended features > keeps the original operation key and blocks new billing writes after an unknown outcome 148ms
+ ✓ src/AppBillingPanel.test.tsx > BillingPanel G1-04-D extended features > clears the operation key and allows retrying after a standard 409 precondition rejection without locking the panel 60ms
+ ✓ src/AppBillingPanel.test.tsx > BillingPanel G1-04-D extended features > creates a charge with patientId and creditNote, posts it, and displays outstanding balance banner 85ms
+ ✓ src/AppBillingPanel.test.tsx > BillingPanel G1-04-D extended features > records payment with external confirmed method and external reference 85ms
+ ✓ src/AppBillingPanel.test.tsx > BillingPanel G1-04-D extended features > registers a daily expense, refreshes the list, and voids the expense 161ms
+ ✓ src/AppBillingPanel.test.tsx > BillingPanel G1-04-D extended features > displays upgraded daily summary with expenses, net cash drawer, and category breakdown 37ms
+ ✓ src/AppBillingPanel.test.tsx > BillingPanel G1-04-D extended features > locks on unknown expense outcome, reconciles read-only by original key, and unlocks after double manual confirm 71ms
+ ✓ src/workspace/MedicalPrescriptionPad.test.tsx > MedicalPrescriptionPad (高仿真门诊处方笺) > renders realistic outpatient prescription slip header, diagnosis, and Rp: mark 75ms
+ ✓ src/workspace/MedicalPrescriptionPad.test.tsx > MedicalPrescriptionPad (高仿真门诊处方笺) > uses the authorized catalog search terms and requires clinician-entered usage before Enter adds a line 488ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > fails closed with an explicit unavailable screen when OIDC is not configured while providing font scale controls 108ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > allows adjusting font scale on unauthenticated login screen and persists to localStorage 20ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > lets a local walkthrough skip OIDC without minting a session token 65ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > shows an IdP callback failure without entering the clinical workspace 26ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > exchanges the callback, injects the in-memory bearer, and enters the workspace 33ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > keeps the bearer in memory while completing a server-side TOTP challenge 46ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > revokes the current server session before clearing the local login 48ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > mounts the nurse workspace from the server session role 31ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > fails closed when the session omits workspaceRole instead of defaulting to the doctor shell 12ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > restores a valid server session without repeating password login 25ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > shows only the server-reviewed staff name during restore and keeps it out of browser storage 28ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > shows only the server-reviewed staff name during callback and keeps it out of browser storage 31ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > restores an authenticated doctor directly into the dedicated capture page 16ms
+ ✓ src/auth/StaffAuthShell.test.tsx > StaffAuthShell > returns to signed-out when the recovered session was revoked 11ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx > PlatformClinicDirectoryPanel > creates a pending tenant and primary clinic without claiming activation 117ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx > PlatformClinicDirectoryPanel > lets an active legacy clinic verify bindings without deactivating 55ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx > PlatformClinicDirectoryPanel > lets a platform admin assign a frozen western medical type 33ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx > PlatformClinicDirectoryPanel > does not submit the previous clinic type or version after switching clinics 45ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx > PlatformClinicDirectoryPanel > keeps save disabled when the medical profile GET fails 26ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx > PlatformClinicDirectoryPanel > restores the original pending key after switching A to B to A and keeps save disabled 111ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx > PlatformClinicDirectoryPanel > does not apply clinic A in-flight save to clinic B after B has loaded 64ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx > PlatformClinicDirectoryPanel > does not render a historical western receipt as the current TCM configuration 38ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel > requests candidates only after an explicit click and keeps BLOCKED unselectable 143ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel > shows the whole-prescription block message from apply and does not claim a draft write 22ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel > shows structured abstention and does not keep stale candidates 25ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel > labels TCM formula candidates without treating engine PASS as L4 pass 15ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel > keeps a visible manual prescription entry after L4 request failure 16ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel > does not paint BLOCKED candidates with pass-green chrome 17ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > AcupunctureRecordUnavailableCard > does not offer a second clinical acupuncture table 1ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel fail-closed apply > does not POST apply for contradictory BLOCKED + selectable responses 13ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel fail-closed apply > fail-closes missing safety fields and does not POST apply 15ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel fail-closed apply > clears previous encounter candidates and ignores a late response 12ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel unknown apply outcome > keeps the original apply key after a lost receipt and does not POST a second key 55ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel unknown apply outcome > keeps the original apply key after 503 REQUEST_FAILED and does not mint a second key 41ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel unknown apply outcome > does not unlock after 200 {data:null} and does not show a green sync receipt 19ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel unknown apply outcome > does not claim an unrequested candidate was signed with the prescription 2ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel unknown apply outcome > does not label an unapplied blocked candidate as included in a signed prescription 26ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx > MedicationCandidatesPanel unknown apply outcome > does not label an unselected candidate as included in a signed prescription 13ms
+ ✓ src/workspace/DiagnosisMaterialDraftPanel.test.tsx > explicit draft submit records current context and displays pending, never clinical approval 164ms
+ ✓ src/workspace/DiagnosisMaterialDraftPanel.test.tsx > keeps separate unsaved content per kind instead of carrying source text into physician statement 41ms
+ ✓ src/workspace/DiagnosisMaterialDraftPanel.test.tsx > unknown outcome locks new submissions and recovers exact original key/body 68ms
+ ✓ src/workspace/DiagnosisMaterialDraftPanel.test.tsx > a second pre-write refusal never releases an earlier unknown result 57ms
+ ✓ src/workspace/DiagnosisMaterialDraftPanel.test.tsx > admin is visibly unable to submit physician material 24ms
+ ✓ src/workspace/DiagnosisMaterialDraftPanel.test.tsx > unavailable backend never presents a saved form 7ms
+ ✓ src/workspace/DiagnosisMaterialDraftPanel.test.tsx > late completion from an unmounted view cannot contaminate next account 47ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > shows legacy empty extraction honestly and permits only explicit transcript reading 144ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > withdrawal removes original text and blocks a late read 44ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > field state replay against exact deployed component; no cloud writes > RED: microphone-unready must be explained even when last draft is ready 20ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > field state replay against exact deployed component; no cloud writes > RED: expired heartbeat with durable READY must expose a reconnect QR 11ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > field state replay against exact deployed component; no cloud writes > OBSERVED: opening an encounter with an old stopped recording is labelled continuation 22ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > offers an explicit new encounter entry without starting another recording automatically 12ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > clears the previous encounter and opens a fresh encounter as a first recording 35ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > blocks adoption before invoking the editor when the current record is confirmed 13ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > keeps a restored completed segment folded until the physician chooses to review it 35ms
+ ✓ src/RemoteClinicalScribeCard.field-flow.test.tsx > offers explicit extraction retry and a fresh consent-checked segment after empty output 37ms
+ ✓ src/workspace/PaperContinuityPanel.test.tsx > PaperContinuityPanel > renders ACTIVE status and allows triggering stop-write latch 57ms
+ ✓ src/workspace/PaperContinuityPanel.test.tsx > PaperContinuityPanel > switches through all 5 printable paper templates and supports window.print 51ms
+ ✓ src/workspace/PaperContinuityPanel.test.tsx > PaperContinuityPanel > keeps the sheet on screen when this computer has no print interface 66ms
+ ✓ src/workspace/PaperContinuityPanel.test.tsx > PaperContinuityPanel > renders STOP_WRITE banner and allows transition to READ_ONLY mode 18ms
+ ✓ src/workspace/PaperContinuityPanel.test.tsx > PaperContinuityPanel > submits actual paper visit details and never fills clinical example values 63ms
+ ✓ src/workspace/PaperContinuityPanel.test.tsx > PaperContinuityPanel > does not turn an empty charge amount into zero 68ms
+ ✓ src/workspace/PaperContinuityPanel.test.tsx > PaperContinuityPanel > in READ_ONLY mode, displays backlog catch-up form, allows doctor sign-off and latch release 63ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > requires an explicit reason and sends full preserved content, revision and operation key 119ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > retains the same key and exact payload after lost acknowledgement and blocks editing 35ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > does not forget a prior ambiguous operation when replay gets a conflict 30ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > preserves the physician's unsaved correction after a definite rejection 15ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > does not correct a blocked record 8ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > does not correct a entered_in_error record 8ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > restores only non-clinical operation metadata on refresh and requires scoped revision read plus human acknowledgement 25ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > blocks malformed stored operation metadata 17ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > rejects a non-string or malformed operation identifier in session metadata 16ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > rejects a non-string or malformed operation identifier in session metadata 16ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > rejects a non-string or malformed operation identifier in session metadata 17ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > rejects a revision read for another patient and keeps the outstanding operation 30ms
+ ✓ src/clinical-note/EncounterNoteCorrectionPanel.test.tsx > ignores a late correction response after the old view unmounts 9ms
+ ✓ src/pages/drug-import-spreadsheet.test.ts > supplier spreadsheet reading > rejects inflated ZIP sizes before parsing workbook data 2ms
+ ✓ src/pages/drug-import-spreadsheet.test.ts > supplier spreadsheet reading > retains all sheets and original row positions including blank rows 16ms
+ ✓ src/pages/drug-import-spreadsheet.test.ts > supplier spreadsheet reading > rejects oversized sheet ranges before expanding cells 320ms
+ ✓ src/workspace/ClinicFormulaAuthoringPanel.test.tsx > ClinicFormulaAuthoringPanel > stages a clinic formula as a draft and does not publish 162ms
+ ✓ src/workspace/ClinicFormulaAuthoringPanel.test.tsx > ClinicFormulaAuthoringPanel > keeps western clinics from authoring formulas 13ms
+ ✓ src/workspace/ClinicFormulaAuthoringPanel.test.tsx > ClinicFormulaAuthoringPanel > does not unlock an unknown write from GET 404 or a click 68ms
+ ✓ src/workspace/ClinicFormulaAuthoringPanel.test.tsx > ClinicFormulaAuthoringPanel > restores the original pending key after remount 14ms
+ ✓ src/workspace/ClinicFormulaAuthoringPanel.test.tsx > ClinicFormulaAuthoringPanel > locks foreign unresolved writes without using the other doctor's keys 17ms
+ ✓ src/workspace/ClinicFormulaAuthoringPanel.test.tsx > ClinicFormulaAuthoringPanel > unlocks after a foreign gate refresh shows the clinic write is clear 34ms
+ ✓ src/workspace/ClinicFormulaAuthoringPanel.test.tsx > ClinicFormulaAuthoringPanel > keeps the current pending write locked when pending-write read fails 31ms
+ ✓ src/AppPlatformProviderSecretsPanel.test.tsx > PlatformProviderSecretsPanel > submits iFlytek ASR and DeepSeek LLM separately and clears secrets 163ms
+ ✓ src/AppPlatformProviderSecretsPanel.test.tsx > PlatformProviderSecretsPanel > keeps save disabled and explains why until the clinic is platform-verified 38ms
+ ✓ src/AppPlatformProviderSecretsPanel.test.tsx > PlatformProviderSecretsPanel > enables secret save after the platform admin verifies an active legacy clinic 33ms
+ ✓ src/AppPlatformProviderSecretsPanel.test.tsx > PlatformProviderSecretsPanel > enables ASR save with AppID and 接口密钥 and does not require APISecret 28ms
+ ✓ src/AppPlatformProviderSecretsPanel.test.tsx > PlatformProviderSecretsPanel > separates clinic verification, secret custody, and capability assignment 19ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes the actual capture SVG back to its exact URL at 160 px 49ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes the actual capture SVG back to its exact URL at 180 px 29ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes the actual capture SVG back to its exact URL at 200 px 24ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes the actual capture SVG back to its exact URL at 256 px 19ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes supported capture links without truncation: https://clinic-preview.boonai.cn/scribe-capture 19ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?encounterId=enc-00001&practitionerId=prac-00001 30ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?return=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 44ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?label=手机采音 15ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > keeps at least four white modules around whole-pixel QR modules 20ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > generates a valid square matrix and SVG for scribe capture URL 1ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > handles URLs with parameters and different lengths 2ms
+ ✓ src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > correctly embeds top-left finder pattern in matrix 1ms
+ ✓ src/workspace/DoctorTodayHome.test.tsx > marks a carried encounter as historical unfinished work instead of today's waiting patient 132ms
+ ✓ src/workspace/DoctorTodayHome.test.tsx > doctor today home > never displays or opens a cached patient that differs from the task 45ms
+ ✓ src/workspace/DoctorTodayHome.test.tsx > doctor today home > provides a retry control for unavailable names 16ms
+ ✓ src/workspace/DoctorTodayHome.test.tsx > doctor today home > ignores an in-flight resume after the board switches patient binding 31ms
+ ✓ src/workspace/DoctorTodayHome.test.tsx > doctor today home > resumes the current encounter rather than another old task 15ms
+ ✓ src/App.session-restore.test.tsx > App in-progress encounter restore > restores a single today-board Encounter without creating another 207ms
+ ✓ src/App.session-restore.test.tsx > App in-progress encounter restore > leaves multiple today-board visits on the board instead of guessing 28ms
+ ✓ src/FollowUpPanel.test.tsx > FollowUpPanel > creates a coded follow-up bound to the active Encounter 153ms
+ ✓ src/FollowUpPanel.test.tsx > FollowUpPanel > completes a requested follow-up only after an explicit action 44ms
+ ✓ src/FollowUpPanel.test.tsx > FollowUpPanel > requires a controlled reason before an explicit cancellation 47ms
+ ✓ src/FollowUpPanel.test.tsx > FollowUpPanel > shows a fail-closed disabled state without hiding manual workflows 19ms
+ ✓ src/workspace/SyntheticAiDraftTool.test.tsx > SyntheticAiDraftTool > keeps the candidate separate until a doctor reviews and explicitly applies it 182ms
+ ✓ src/workspace/SyntheticAiDraftTool.test.tsx > SyntheticAiDraftTool > restores a pending candidate after remount and still requires review before apply 45ms
+ ✓ src/AppointmentQueuePanel.test.tsx > Appointment queue > shows scoped appointments and requires an explicit arrival action 146ms
+ ✓ src/AppointmentQueuePanel.test.tsx > Appointment queue > keeps Direct Visit available when the optional module is disabled 18ms
+ ✓ src/AppointmentQueuePanel.test.tsx > Appointment queue > hides duplicate primary actions bar when hideActionsBar prop is passed 22ms
+ ✓ src/RemoteClinicalScribeCard.transcript-preview.test.tsx > explicit transcript evidence reading > reads only on explicit action, retains original/revision and uncertainty, clears on close 105ms
+ ✓ src/RemoteClinicalScribeCard.transcript-preview.test.tsx > explicit transcript evidence reading > drops a late response after changing encounter 15ms
+ ✓ src/RemoteClinicalScribeCard.transcript-preview.test.tsx > explicit transcript evidence reading > drops a late response after changing session 16ms
+ ✓ src/RemoteClinicalScribeCard.transcript-preview.test.tsx > explicit transcript evidence reading > rejects an incorrectly bound server response 15ms
+ ✓ src/RemoteClinicalScribeCard.transcript-preview.test.tsx > explicit transcript evidence reading > handles absent and failed reads without losing manual care 31ms
+ ✓ src/AppointmentBookingDialog.test.tsx > Appointment booking dialog > searches first, then requires an explicit patient confirmation before booking 161ms
+ ✓ src/AppointmentBookingDialog.test.tsx > Appointment booking dialog > manages modal keyboard focus: initial focus, Tab trapping loop, and Escape with focus restoration 15ms
+ ✓ src/workspace/KnowledgeRetrievalPanel.test.tsx > KnowledgeRetrievalPanel > searches published identity and never labels results as medication candidates 113ms
+ ✓ src/workspace/KnowledgeRetrievalPanel.test.tsx > KnowledgeRetrievalPanel > shows structured abstention without inventing results 12ms
+ ✓ src/workspace/KnowledgeRetrievalPanel.test.tsx > KnowledgeRetrievalPanel > clears previous results when a later search fails or the query changes 38ms
+ ✓ src/workspace/CrossPanelDraftLock.test.tsx > cross-panel encounter draft write lock > blocks L4 apply and draft PUT while an apply receipt is missing, even if GET returns the old draft 184ms
+ ✓ src/workspace/VisiblePrescriptionDraftTable.test.tsx > VisiblePrescriptionDraftTable > shows the formal draft after apply reload and does not keep a second local list 50ms
+ ✓ src/workspace/VisiblePrescriptionDraftTable.test.tsx > VisiblePrescriptionDraftTable > never PUTs from the visible table even when more than one draft row exists 24ms
+ ✓ src/workspace/VisiblePrescriptionDraftTable.test.tsx > VisiblePrescriptionDraftTable > keeps GET-only loading when an encounter write gate is locked 70ms
+ ✓ src/workspace/VisiblePrescriptionDraftTable.test.tsx > VisiblePrescriptionDraftTable > renders formal signed banner and status without draft copy when status is SIGNED 24ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > does not force a 1024px minimum width and reflows login and patient search at 320 CSS px 2ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > uses dynamic auto columns for .app-shell so side navigation does not overlap main content under font scaling 0ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > eliminates unscaled component heights and hardcoded body font pixels 1ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > keeps extra-large visit cards, pinyin suggestions and prescription rows wrapping instead of clipping 1ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > keeps the V2 visit stepper and note actions sticky so scroll does not cover them 2ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > applies the 16 px tier without clipping visit, suggestion or prescription surfaces 100ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > applies the 19 px tier without clipping visit, suggestion or prescription surfaces 13ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > applies the 22 px tier without clipping visit, suggestion or prescription surfaces 11ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > reflows the extra-large fixture at a 320 CSS px viewport contract 3ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > ensures v4-dual-viewport and v4-side-companion collapse smoothly under narrow viewports and extra-large font tier 1ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > verifies that core clinical action buttons maintain at least 44px touch targets and visible focus indicators 1ms
+ ✓ src/a11y-layout.test.tsx > Doctor Web accessibility layout contract > renders login-bar font scale control with immediate DOM update and localStorage persistence 14ms
+ ✓ src/display/FontScaleControl.test.tsx > FontScaleControl > shows labeled three-tier options and persists the guest choice locally 97ms
+ ✓ src/display/FontScaleControl.test.tsx > FontScaleControl > lets the keyboard move among the three labeled font tiers 10ms
+ ✓ src/display/FontScaleControl.test.tsx > FontScaleControl > loads the stored server preference after login without dropping the local fallback on failure 15ms
+ ✓ src/display/FontScaleControl.test.tsx > FontScaleControl > writes the chosen scale to the server after login without storing credentials 10ms
+ ✓ src/display/FontScaleControl.test.tsx > FontScaleControl > keeps the local scale and shows a text status when server sync fails 22ms
+ ✓ src/display/FontScaleControl.test.tsx > FontScaleControl > steps through the three tiers with Ctrl+Alt++ and Ctrl+Alt+- 3ms
+ ✓ src/workspace/NurseVitalsPanel.test.tsx > NurseVitalsPanel > records a temperature through the existing encounter vital-signs contract 160ms
+ ✓ src/useFocusTrap.test.tsx > useFocusTrap > automatically moves focus into the modal upon opening 104ms
+ ✓ src/useFocusTrap.test.tsx > useFocusTrap > supports initialFocusSelector 8ms
+ ✓ src/useFocusTrap.test.tsx > useFocusTrap > traps keyboard focus with Tab cycling and prevents background leakage 17ms
+ ✓ src/useFocusTrap.test.tsx > useFocusTrap > calls onEscape and restores focus to the trigger button on close 11ms
+ ✓ src/workspace/PlatformAdminWorkspaceView.test.tsx > PlatformAdminWorkspaceView > auto-selects the first clinic for the secrets page 135ms
+ ✓ src/AppScribeRuntimePanel.test.tsx > ScribeRuntimePanel > shows desensitized capability names and has no secret form 114ms
+ ✓ src/workspace/DoctorWorkspaceView.test.tsx > independent prescription visit identity > uses the protected encounter patient name 36ms
+ ✓ src/workspace/DoctorWorkspaceView.test.tsx > independent prescription visit identity > blocks the prescription page when the patient does not match 66ms
+ ✓ src/workspace/DoctorWorkspaceView.test.tsx > independent prescription visit identity > keeps signing unavailable when the protected read fails 20ms
+ ✓ src/workspace/BillingShellPage.test.tsx > BillingShellPage deduplication > renders billing stepper and exactly ONE financial notice without encounterId 94ms
+ ✓ src/workspace/BillingShellPage.test.tsx > BillingShellPage deduplication > renders exactly ONE financial notice when bound to an active encounterId 9ms
+ ✓ src/pages/QuickVisit.test.tsx > QuickVisit modal drawer > manages modal keyboard focus: initial focus, Tab trapping loop, Escape, and trigger focus restoration 104ms
+ ✓ src/workspace/VisitHistoryCompanionCard.test.tsx > VisitHistoryCompanionCard > does not invent chronic, allergy, or history-prescription facts 104ms
+ ✓ src/workspace/VisitHistoryCompanionCard.test.tsx > VisitHistoryCompanionCard > still disables copy when a prior encounter exists without a verifiable prescription 10ms
+ ✓ src/workspace/NurseWorkspaceView.test.tsx > NurseWorkspaceView deduplication and primary CTAs > renders dedicated primary CTA cards and passes hideActionsBar to eliminate duplicate buttons 97ms
+stdout | src/ClinicalScribeCapturePage.connection.test.tsx > RED: a stalled heartbeat must age standby into a disconnected state without further responses
+SYNTHETIC_STALLED_HEARTBEAT calls=5 standby_visible=false
+
+ ✓ src/ClinicalScribeCapturePage.connection.test.tsx > RED: a stalled heartbeat must age standby into a disconnected state without further responses 77ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > persists the marker before network dispatch and clears it only for an exact receipt 18ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > sends nothing when marker persistence is unavailable 4ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > blocks both mutation APIs after unknown response and module reload while reads stay available 3ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > retries confirm persistence in the same module without sending until storage recovers 2ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > retries deactivate persistence in the same module without sending until storage recovers 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > keeps a pending write locked after reload before its promise settles 2ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > clears a definite pre-write version rejection so fresh explicit confirmation remains possible 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > preserves deactivation uncertainty after transport failure 3ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > reads encoded scoped query, preserves decimal precision and never writes 2ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"erpItemCode":"OTHER"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"baseStockUnit":""} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"baseStockUnit":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"sourceUnit":null} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"sourceUnit":"\u0000片"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"dispensingUnit":"box"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"unitConversionVersion":""} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"unitConversionVersion":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"factorToBase":"0"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"factorToBase":"0.000"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"factorToBase":"-1"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"factorToBase":"1e3"} 3ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"factorToBase":1} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"factorToBase":"NaN"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"factorToBase":"0.0000000000000000001"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"confirmationRequired":false} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid basis {"confirmationRequired":"true"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects missing envelope null 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects missing envelope {} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects missing envelope {"data":null} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects missing envelope {"data":[]} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > preserves permission denial rather than treating it as empty basis 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > accepts only an exact active mapping receipt 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"erpItemCode":"OTHER"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"catalogItemId":"OTHER"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"specification":"different"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"baseStockUnit":"盒"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"dispensingUnit":"capsule"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"unitConversionVersion":"old"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"status":"INACTIVE"} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"mappingVersion":0} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > does not claim saved on a mismatched receipt {"confirmedAt":""} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid list null 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid list {} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid list {"data":{"mappings":null}} 1ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > rejects invalid list {"data":{"mappings":[{}]}} 3ms
+ ✓ src/api/clinic-api.unit-basis.test.ts > unit basis API validation > accepts list and exact deactivation but rejects false success 2ms
+ ✓ src/workspace/KnowledgeSourcesPanel.test.tsx > KnowledgeSourcesPanel > shows not-configured abstention instead of inventing a pharmacopeia 48ms
+ ✓ src/workspace/KnowledgeSourcesPanel.test.tsx > KnowledgeSourcesPanel > expands publisher, license, archive and reviewer in one interaction 15ms
+ ✓ src/workspace/VisitSafetyCheckPanel.test.tsx > VisitSafetyCheckPanel > renders the visit safety summary instead of a hardcoded pass 29ms
+ ✓ src/workspace/VisitSafetyCheckPanel.test.tsx > VisitSafetyCheckPanel > maps BLOCKED summaries to danger chrome instead of a green pass 5ms
+ ✓ src/workspace/VisitSafetyCheckPanel.test.tsx > VisitSafetyCheckPanel > uses success chrome only when the summary tone is success 3ms
+ ✓ src/api/clinic-api.test.ts > clinical history API mapping > preserves confirmed Condition status and standard coding for RX safety 5ms
+ ✓ src/api/clinic-api.test.ts > W04 original diagnosis confirmation key and response identity > passes the retained original key rather than generating a replacement 2ms
+ ✓ src/api/clinic-api.test.ts > W04 original diagnosis confirmation key and response identity > cannot label an unverifiable response as confirmed: encounter 1ms
+ ✓ src/api/clinic-api.test.ts > W04 original diagnosis confirmation key and response identity > cannot label an unverifiable response as confirmed: namespace 0ms
+ ✓ src/api/clinic-api.test.ts > W04 original diagnosis confirmation key and response identity > cannot label an unverifiable response as confirmed: state 0ms
+ ✓ src/api/clinic-api.test.ts > W04 original diagnosis confirmation key and response identity > cannot label an unverifiable response as confirmed: version 0ms
+ ✓ src/api/clinic-api.test.ts > W04 original diagnosis confirmation key and response identity > cannot label an unverifiable response as confirmed: coding 0ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > locks the encounter after a lost apply receipt and refuses a new key or draft PUT 2ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > clears the lock after a definite 409 so a later operation may start 1ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > keeps the original apply key after 503 REQUEST_FAILED and refuses a new key 1ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > treats a fuzzy 409 as unknown and does not clear the lock 0ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > sends client expectedVersion in the apply JSON body 0ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > clears the lock after definite unbound and forbidden pre-write rejections 1ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > does not treat 200 {data:null} as apply success or clear the lock 0ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > does not treat signed:true apply JSON as success 0ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > occupies the encounter before a draft PUT so a delayed PUT cannot interleave with apply 1ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > blocks a draft PUT while apply is in flight 0ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > refuses a second apply while the first is in flight 0ms
+ ✓ src/api/clinic-api.test.ts > encounter draft write API gate > keeps a lost PUT receipt unverifiable and blocks later apply 0ms
+ ✓ src/api/clinic-api.test.ts > patient name masking and capture device synchronization > desensitizes Chinese patient names correctly 2ms
+ ✓ src/api/clinic-api.test.ts > patient name masking and capture device synchronization > sends active encounter and desensitized label to backend 1ms
+ ✓ src/api/clinic-api.test.ts > masks the entire Unicode name and drops narrative suffixes 0ms
+ ✓ src/clinical-note/clinic-note-api.test.ts > binds correction to the exact encounter, original key and approved revision contract 6ms
+ ✓ src/clinical-note/clinic-note-api.test.ts > bounds a missing correction response and reports outcome unknown with the original operation intact 3ms
+ ✓ src/clinical-note/clinic-note-api.test.ts > rejects a mismatched or non-advancing correction receipt 1ms
+ ✓ src/clinical-note/clinic-note-api.test.ts > rejects a mismatched or non-advancing correction receipt 0ms
+ ✓ src/clinical-note/clinic-note-api.test.ts > rejects a mismatched or non-advancing correction receipt 0ms
+ ✓ src/clinical-note/clinic-note-api.test.ts > does not accept revision history for another encounter 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > persists only a minimal non-sensitive marker before permitting a request and rejects parallel writes 4ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > restores in-flight as unresolved after module reload 2ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > restores unknown as unresolved after module reload 1ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > preserves a corrupt marker { and refuses writing 1ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > preserves a corrupt marker null and refuses writing 1ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > preserves a corrupt marker {} and refuses writing 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > preserves a corrupt marker {"version":2,"phase":"unknown","nonce":"12345678-1234-4234-8234-123456789abc"} and refuses writing 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > preserves a corrupt marker {"version":1,"phase":"unknown","nonce":"12345678-1234-4234-8234-123456789abc","drug":"unexpected"} and refuses writing 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > refuses an unreadable marker before dispatch 1ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > refuses a write that storage silently drops 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > retains the pre-request marker when persisting unknown fails 1ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > rechecks and persists on each no-marker failure, then permits one fresh write when storage recovers 1ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > does not overwrite a corrupt marker inserted before a pre-dispatch retry 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > does not allow retry if a marker landed before setItem threw 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > does not treat an unreadable post-write check as proof that no marker landed 1ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > releases only the same nonce after a verified known outcome 1ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > does not clear a replacement marker on a late receipt 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > stays blocked when removal throws 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > stays blocked when removal silently drops 0ms
+ ✓ src/api/drug-erp-mapping-write-gate.test.ts > same-tab mapping write latch > does not infer rejection from status or a code without its expected status 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > reads scoped versions and uses only formal-codes with the exact query 5ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects malformed version responses null 1ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects malformed version responses {"releases":[],"usableForFormalDiagnosis":true} 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects malformed version responses {"releases":[{"id":"c0f0852e-23a5-4ae8-b27e-97628f6747d2","version":2,"datasetVersion":"SYNTHETIC-2022","sourceSha256":"invalid","previewSha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","reviewStatus":"APPROVED","status":"STAGED","usableForFormalDiagnosis":false}],"usableForFormalDiagnosis":false} 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects releaseVersion in formal search response 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects sourceSha256 in formal search response 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects previewSha256 in formal search response 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects datasetVersion in formal search response 1ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects missingSelection in formal search response 1ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects extraSelection in formal search response 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > rejects preview in formal search response 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > posts full exact selection with the original operation key and verifies same-version readback 1ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > does not call a sourceRow response a successful confirmation 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > does not call a cosignId response a successful confirmation 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > does not call a releaseVersion response a successful confirmation 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > does not call a sourceSha256 response a successful confirmation 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > does not call a medicalProfileVersion response a successful confirmation 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > does not call a missing response a successful confirmation 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > does not call a codingVersion response a successful confirmation 0ms
+ ✓ src/api/diagnosis-catalog-api.test.ts > does not call a display response a successful confirmation 0ms
+ ✓ src/api/diagnosis-material-api.test.ts > reads account scope and sends only draft fields with account-match header/original key 5ms
+ ✓ src/api/diagnosis-material-api.test.ts > refuses unverifiable approved submission response 1ms
+ ✓ src/api/diagnosis-material-api.test.ts > refuses unverifiable actor submission response 0ms
+ ✓ src/api/diagnosis-material-api.test.ts > refuses unverifiable scope submission response 1ms
+ ✓ src/api/diagnosis-material-api.test.ts > refuses unverifiable source submission response 0ms
+ ✓ src/api/diagnosis-material-api.test.ts > refuses unverifiable body submission response 0ms
+ ✓ src/api/diagnosis-material-api.test.ts > does not trust approved state or unknown role in account context 1ms
+ ✓ src/auth/oidc-client.test.ts > Doctor Web OIDC Authorization Code + PKCE > creates an S256 authorization request and stores only one-time transaction state 3ms
+ ✓ src/auth/oidc-client.test.ts > Doctor Web OIDC Authorization Code + PKCE > rejects a callback with a mismatched CSRF state before token exchange 3ms
+ ✓ src/auth/oidc-client.test.ts > Doctor Web OIDC Authorization Code + PKCE > exchanges a valid callback with its verifier and returns only an in-memory bearer 1ms
+ ✓ src/auth/oidc-client.test.ts > Doctor Web OIDC Authorization Code + PKCE > maps an IdP callback error without contacting the token endpoint 0ms
+ ✓ src/pages/drug-import-document-ocr.test.ts > document recognition orchestration (OCR mocked, not PDF integration) > retains page order, lowest confidence and original-file identity 3ms
+ ✓ src/pages/drug-import-document-ocr.test.ts > document recognition orchestration (OCR mocked, not PDF integration) > does not silently omit a failed page 1ms
+ ✓ src/pages/drug-import-document-ocr.test.ts > document recognition orchestration (OCR mocked, not PDF integration) > rejects empty, excessive or unsupported inputs before recognition 1ms
+ ✓ src/workspace/prescription-print-window.test.ts > desktop prescription print window > opens before the async request and detaches its opener 3ms
+ ✓ src/workspace/prescription-print-window.test.ts > desktop prescription print window > previews without invoking a printer or native print dialog 1ms
+ ✓ src/workspace/prescription-print-window.test.ts > desktop prescription print window > does not request sensitive content when popups are blocked 1ms
+ ✓ src/workspace/prescription-print-window.test.ts > desktop prescription print window > closes without disclosing or printing a response after the encounter changes 0ms
+ ✓ src/workspace/prescription-print-window.test.ts > desktop prescription print window > closes a blank window on request/audit failure and preserves the error 0ms
+ ✓ src/api/encounter-draft-write-gate.test.ts > encounter draft write gate > keeps a stable apply key and does not treat GET-shaped data as an outcome 2ms
+ ✓ src/api/encounter-draft-write-gate.test.ts > encounter draft write gate > promotes an in-flight gate to unverifiable after reload 1ms
+ ✓ src/api/encounter-draft-write-gate.test.ts > encounter draft write gate > does not overwrite an occupied encounter gate 0ms
+ ✓ src/api/encounter-draft-write-gate.test.ts > encounter draft write gate > classifies only allowlisted pre-write 4xx codes as definite 1ms
+ ✓ src/api/encounter-draft-write-gate.test.ts > encounter draft write gate > rejects apply receipts that are missing, signed, or contradictory 0ms
+ ✓ src/workspace/visit-safety-tone.test.ts > visit safety tone > never paints warning or blocked states as a green pass 1ms
+ ✓ src/workspace/visit-safety-tone.test.ts > visit safety tone > keeps danger header and blocked candidate rules off the pass-green token 2ms
+ ✓ src/workspace/DispenseVerificationWriteGate.test.ts > dispense verification write gate > retains the original key across reads and refuses a new key until confirmed 3ms
+ ✓ src/workspace/DispenseVerificationWriteGate.test.ts > dispense verification write gate > fails closed when recovery storage is corrupt or unavailable 1ms
+ ✓ src/workspace/DispenseVerificationWriteGate.test.ts > dispense verification write gate > keeps network and ambiguous server failures locked 0ms
+ ✓ src/clinical-scribe/working-note-facts.test.ts > scribe working note facts > maps working-layer fields into empty doctor draft segments 2ms
+ ✓ src/clinical-scribe/working-note-facts.test.ts > scribe working note facts > does not overwrite clinician-entered draft text 0ms
+ ✓ src/clinical-scribe/working-note-facts.test.ts > scribe working note facts > does not turn whitespace-only extracted fields into a clinical fact or fill 0ms
+ ✓ src/clinical-scribe/working-note-facts.test.ts > ACI0359 appends reviewed continuation facts while preserving the first segment and clinician edits 0ms
+ ✓ src/workspace/visit-workspace.test.ts > visit workspace mapping > maps six milestones onto four workspaces 2ms
+ ✓ src/workspace/visit-workspace.test.ts > visit workspace mapping > keeps the current settlement sub-page when returning to that workspace 0ms
+ ✓ src/workspace/visit-workspace.test.ts > visit workspace mapping > treats declined dispense as resolved but still warns when billing is unpaid 0ms
+ ✓ src/workspace/visit-workspace.test.ts > completion preview blockers > returns no blockers when display states match the server-ready combination 1ms
+ ✓ src/workspace/visit-workspace.test.ts > completion preview blockers > does not treat declined prescriptions as waived billing 0ms
+ ✓ src/workspace/visit-workspace.test.ts > completion preview blockers > does not invent a no-fee skip when billing has not started 0ms
+ ✓ src/workspace/visit-workspace.test.ts > completion preview blockers > keeps payment-due and voided as resolved billing states 0ms
+ ✓ src/workspace/visit-workspace.test.ts > completion preview blockers > still requires dispense resolution for unsigned drafts, matching the server 0ms
+ ✓ src/workspace/prescription-reuse.test.ts > prescription reuse > copies usage into a new line id and does not keep the signed line id 2ms
+ ✓ src/workspace/prescription-reuse.test.ts > prescription reuse > derives frequent catalog pins without repeating the same drug 0ms
+ ✓ src/workspace/prescription-reuse.test.ts > prescription reuse > replaces a blank current row and refuses to exceed the draft line limit 0ms
+ ✓ src/workspace/prescription-reuse.test.ts > prescription reuse > summarizes the persisted copy source without calling it a signature 0ms
+ ✓ src/workspace/prescription-reuse.test.ts > prescription reuse > keeps mixed-copy guidance as a traceability error, not a signature 0ms
+ ✓ src/workspace/visit-v4-status.test.ts > visit V4 status wiring > does not invent vital-sign numbers when none are confirmed 1ms
+ ✓ src/workspace/visit-v4-status.test.ts > visit V4 status wiring > surfaces confirmed vital summaries instead of demo pills 0ms
+ ✓ src/workspace/visit-v4-status.test.ts > visit V4 status wiring > never reports a 3/3 safety pass before evaluation 1ms
+ ✓ src/workspace/visit-v4-status.test.ts > visit V4 status wiring > keeps inventory out of a clinical pass even when safety engine passes 0ms
+ ✓ src/workspace/visit-v4-status.test.ts > visit V4 status wiring > labels unsaved drafts without claiming live cloud sync 0ms
+ ✓ src/workspace/visit-fact-copy.test.ts > visit fact copy > keeps empty chronic and allergy sections as not established 2ms
+ ✓ src/workspace/visit-fact-copy.test.ts > visit fact copy > renders confirmed facts instead of fixtures when they exist 0ms
+ ✓ src/workspace/visit-fact-copy.test.ts > visit fact copy > disables history copy even when a prior encounter exists 1ms
+ ✓ src/workspace/prescription-usage-copy.test.ts > suggestedDispenseTotal > multiplies a confirmed count by a fixed daily frequency and days 2ms
+ ✓ src/workspace/prescription-usage-copy.test.ts > suggestedDispenseTotal > keeps decimal scale without inventing a pack size 0ms
+ ✓ src/workspace/prescription-usage-copy.test.ts > suggestedDispenseTotal > does not guess when dose and dispensing units differ 0ms
+ ✓ src/workspace/prescription-usage-copy.test.ts > suggestedDispenseTotal > does not guess as-needed frequencies 0ms
+ ✓ src/workspace/visible-prescription-draft.test.ts > visible prescription draft helpers > does not invent a sync clock when the draft receipt is missing 2ms
+ ✓ src/workspace/visible-prescription-draft.test.ts > visible prescription draft helpers > does not restore a confirmed green receipt from an old GET while writes are locked 0ms
+ ✓ src/workspace/visible-prescription-draft.test.ts > visible prescription draft helpers > counts draft lines and never treats an empty remainder as writable 0ms
+ ✓ src/workspace/ui-helpers.test.ts > diagnosis workflow display state > confirms only an exact current-Encounter condition fact 1ms
+ ✓ src/workspace/ui-helpers.test.ts > diagnosis workflow display state > does not promote a historical or unbound condition 0ms
+ ✓ src/workspace/ui-helpers.test.ts > diagnosis workflow display state > preserves standard codes only for confirmed active current-Encounter conditions 1ms
+ ✓ src/workspace/ui-helpers.test.ts > diagnosis workflow display state > keeps partial, unavailable, and mismatched responses fail-closed 0ms
+ ✓ src/workspace/in-progress-encounter.test.ts > uniqueInProgressEncounterIds > returns a single encounter when the board has one visit across buckets 1ms
+ ✓ src/workspace/in-progress-encounter.test.ts > uniqueInProgressEncounterIds > keeps multiple visits distinct so the doctor must choose 0ms
+ ✓ src/clinical-scribe/browser-pcm-wav.test.ts > browser PCM WAV encoder > encodes 16 kHz mono PCM with a RIFF header 1ms
+ ✓ src/clinical-scribe/browser-pcm-wav.test.ts > browser PCM WAV encoder > mixes stereo frames to mono before resampling 1ms
+ ✓ src/workspace/clinic-medical-profile.test.ts > clinic medical profile UI helpers > hides acupuncture for western clinics and keeps it for unconfigured clinics 1ms
+ ✓ src/workspace/clinic-medical-profile.test.ts > clinic medical profile UI helpers > keeps synthetic TCM fixtures off the confirmable catalog 1ms
+ ✓ src/workspace/candidate-apply-gate.test.ts > candidateMayApplyToDraft > allows only selectable draft-only blocked-formal candidates with PASS or ABSTAINED 1ms
+ ✓ src/workspace/candidate-apply-gate.test.ts > candidateMayApplyToDraft > fail-closes contradictory BLOCKED responses even when selectable is true 0ms
+ ✓ src/workspace/candidate-apply-gate.test.ts > candidateMayApplyToDraft > fail-closes missing fields 0ms
+ ✓ src/workspace/workspace-model.test.ts > staff operator presentation > shows the server display name and role without clinic-local identifiers 2ms
+ ✓ src/workspace/local-role-switcher.test.ts > isLocalRoleSwitcherEnabled > never enables the walkthrough switcher in a production build 1ms
+ ✓ src/workspace/local-role-switcher.test.ts > isLocalRoleSwitcherEnabled > enables the switcher in Vite DEV without a token 0ms
+ ✓ src/workspace/local-role-switcher.test.ts > isLocalRoleSwitcherEnabled > allows a non-production drill flag when not PROD 0ms
+
+ Test Files  74 passed (74)
+      Tests  597 passed (597)
+   Start at  23:32:32
+   Duration  234.85s (transform 1.70s, setup 20.79s, import 5.45s, tests 99.34s, environment 94.28s)
+
