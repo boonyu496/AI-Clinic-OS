@@ -2,24 +2,26 @@
 
 Rows come from project_archive's optional collector, so this adds no second
 parser and no new dump. Every gating field is validated strictly: a missing
-column, or a boolean column that is NULL or not in {'0','1'}, fails closed
-instead of silently reporting "zero applicable". Returns counts, commitments
-and contract-scoped verdicts only: no role names, share subjects or script
-bodies, and absence is asserted only within the contract doctypes, never
-globally.
+column, a boolean that is NULL or not in {'0','1'}, an unknown script type, or
+a NULL/blank doctype reference fails closed instead of silently reporting
+"zero applicable". The doctype scope is the original permission contract's
+exact target set, bound by its raw hash, never derived from the snapshot
+tables. Returns counts, commitments and contract-scoped verdicts only: no role
+names, share subjects or script bodies, and absence is asserted only within the
+contract doctypes, never globally.
 """
 import hashlib
 from archive_projection import project_archive
-from job_contract import TABLES, canonical
+from job_contract import canonical
 
 EVIDENCE_TABLES = ('tabDocPerm', 'tabCustom DocPerm', 'tabDocShare', 'tabServer Script')
-# Permission applicability is a parent-doctype concern; the three line-item
-# child tables inherit from their parents and have no independent DocPerm,
-# sharing or permission-query script. Deriving from the contract table set keeps
-# this list from drifting out of sync with the snapshot contract.
-CHILD_TABLES = {'tabSales Order Item', 'tabPurchase Order Item', 'tabMaterial Request Item'}
-CONTRACT_DOCTYPES = tuple(sorted(name[3:] for name in TABLES - CHILD_TABLES))
+# Original permission contract (raw SHA-256 below), exact target_doctypes.
+CONTRACT_RAW_SHA256 = '3dd3c58d17c3dbd50d4ac713ef6285bae6a6221b2da24c9667c0515d0d06d52b'
+CONTRACT_DOCTYPES = ('Item', 'Stock Ledger Entry', 'Bin', 'Stock Reservation Entry', 'Sales Order',
+                     'Purchase Order', 'Material Request', 'Company', 'Warehouse', 'Server Script')
 SCRIPT_TYPE = 'Permission Query'
+# Frappe Server Script.script_type options; anything else is undecidable.
+KNOWN_SCRIPT_TYPES = frozenset({'DocType Event', 'Scheduler Event', 'Permission Query', 'API'})
 
 REQUIRED_COLUMNS = {
     'tabDocPerm': ('parent', 'role', 'permlevel', 'read', 'if_owner'),
@@ -35,7 +37,24 @@ def _flag(value):
         raise ValueError('ILLEGAL_OR_NULL_BOOLEAN_FIELD')
     return value == '1'
 
-def project_permission_evidence(path, expected_hash, scope, original_items):
+def _doctype(value):
+    """A doctype reference used for applicability must be non-blank text."""
+    if not isinstance(value, str) or not value or value != value.strip():
+        raise ValueError('NULL_OR_BLANK_DOCTYPE_REFERENCE')
+    return value
+
+def _contract_binding(contract):
+    targets = contract.get('target_doctypes') if isinstance(contract, dict) else None
+    if (not isinstance(contract, dict) or set(contract) != {'contract_raw_sha256', 'target_doctypes'}
+            or contract['contract_raw_sha256'] != CONTRACT_RAW_SHA256
+            or not isinstance(targets, list) or not all(isinstance(t, str) for t in targets)
+            or len(targets) != len(set(targets))
+            or set(targets) != set(CONTRACT_DOCTYPES)):
+        raise ValueError('PERMISSION_CONTRACT_BINDING_MISMATCH')
+    return {'contract_raw_sha256': CONTRACT_RAW_SHA256, 'target_doctypes': list(CONTRACT_DOCTYPES)}
+
+def project_permission_evidence(path, expected_hash, scope, original_items, contract):
+    binding = _contract_binding(contract)
     base = project_archive(path, expected_hash, scope, original_items, collect_tables=EVIDENCE_TABLES)
     collected = base.pop('collected_rows')
     for table, required in REQUIRED_COLUMNS.items():
@@ -52,17 +71,20 @@ def project_permission_evidence(path, expected_hash, scope, original_items):
             ('tabServer Script', ('script_type', 'reference_doctype', 'disabled'))):
         evidence[table] = _commitment(collected[table]['rows'], fields)
 
-    enabled_scripts = []
+    enabled_permission_queries = []
     for row in collected['tabServer Script']['rows']:
-        if not _flag(row['disabled']):  # disabled=='0' means enabled; NULL/illegal raises
-            enabled_scripts.append(row)
-    applicable_scripts = [r for r in enabled_scripts
-                          if r.get('script_type') == SCRIPT_TYPE and r.get('reference_doctype') in CONTRACT_DOCTYPES]
-    shares = [r for r in collected['tabDocShare']['rows'] if r.get('share_doctype') in CONTRACT_DOCTYPES]
+        if row['script_type'] not in KNOWN_SCRIPT_TYPES:
+            raise ValueError('UNKNOWN_SERVER_SCRIPT_TYPE')
+        if not _flag(row['disabled']) and row['script_type'] == SCRIPT_TYPE:  # disabled=='0' means enabled
+            enabled_permission_queries.append(_doctype(row['reference_doctype']))
+    applicable_scripts = [d for d in enabled_permission_queries if d in CONTRACT_DOCTYPES]
+    shares = [d for d in (_doctype(r['share_doctype']) for r in collected['tabDocShare']['rows'])
+              if d in CONTRACT_DOCTYPES]
     return {**base, 'permission_evidence': {
         'tables': evidence,
+        'contract_binding': binding,
         'contract_doctypes_checked': list(CONTRACT_DOCTYPES),
-        'permission_query_scripts_enabled_total': len(enabled_scripts),
+        'permission_query_scripts_enabled_total': len(enabled_permission_queries),
         'permission_query_scripts_for_contract_doctypes': len(applicable_scripts),
         'docshares_total': len(collected['tabDocShare']['rows']),
         'docshares_for_contract_doctypes': len(shares),
