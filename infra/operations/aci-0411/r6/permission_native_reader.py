@@ -6,7 +6,7 @@ from urllib.parse import quote, urlencode
 from native_permission_metadata import IDENTITY, METADATA, CONFIGURATION, MAX_RESPONSE_BYTES
 from native_configuration import APPS, COUNT, USER_PERMISSION_FIELDS
 from permission_projection import CONTRACT_DOCTYPES
-from job_contract import canonical, strict_json
+from r6.job_contract import canonical, strict_json
 
 MAX_REQUESTS = 64
 MAX_TOTAL_BYTES = 32 * 1024 * 1024

@@ -94,15 +94,15 @@ class AuthenticatedObservationTests(unittest.TestCase):
         self.addCleanup(self.fixture.doCleanups)
         f = self.fixture
         f.manifest['source_sha'] = runner.COLLECTOR_SOURCE
-        f.manifest['collector_review_sha256'] = runner.COLLECTOR_REVIEW
+        f.manifest['collector_review_sha256'] = 'f' * 64
         decision = int(time.time())
         f.manifest['not_after_epoch'] = decision + 1800
         f.approval['source_sha'] = runner.COLLECTOR_SOURCE
-        f.approval['envelope_review_sha256'] = runner.ENVELOPE_REVIEW
+        f.approval['envelope_review_sha256'] = 'f' * 64
         f.approval['manifest_sha256'] = execution.digest(f.manifest)
         self.manifest = {'kind': 'ACI0411_NATIVE_AUTHENTICATED_OBSERVATION_V1', 'source_sha': 'b' * 40,
             'plan_review_sha256': runner.PLAN_REVIEW, 'software_review_sha256': 'f' * 64,
-            'collector_manifest': f.manifest, 'collector_approval': f.approval, 'envelope_review_sha256': runner.ENVELOPE_REVIEW,
+            'collector_manifest': f.manifest, 'collector_approval': f.approval, 'envelope_review_sha256': 'f' * 64,
             'source_files': runner.source_files(), 'native_auth_sources': copy.deepcopy(runner.NATIVE_SOURCES),
             'host_context_sha256': runner.HOST_CONTEXT, 'owner_decision_epoch': decision, 'not_after_epoch': decision + 1800,
             'auth_http_seconds': 12, 'auth_max_requests': 4, 'cleanup_seconds': 24}
@@ -118,6 +118,44 @@ class AuthenticatedObservationTests(unittest.TestCase):
     def rebind(self):
         self.fixture.approval['manifest_sha256'] = execution.digest(self.fixture.manifest)
         self.approval['manifest_sha256'] = execution.digest(self.manifest)
+
+    def test_historic_reviews_cannot_approve_changed_source_even_when_rebound(self):
+        for review in runner.HISTORIC_REVIEWS:
+            self.manifest['software_review_sha256'] = review
+            self.manifest['envelope_review_sha256'] = review
+            self.fixture.manifest['collector_review_sha256'] = review
+            self.fixture.approval['envelope_review_sha256'] = review
+            self.approval['software_review_sha256'] = review
+            self.rebind()
+            with self.assertRaises(ValueError):
+                runner.validate(self.manifest, self.approval)
+        self.assertEqual(self.api.events, [])
+
+    def test_fresh_review_must_cover_both_collector_and_envelope(self):
+        self.fixture.manifest['collector_review_sha256'] = 'e' * 64
+        self.rebind()
+        with self.assertRaises(ValueError):
+            runner.validate(self.manifest, self.approval)
+        self.fixture.manifest['collector_review_sha256'] = 'f' * 64
+        self.fixture.approval['envelope_review_sha256'] = 'e' * 64
+        self.manifest['envelope_review_sha256'] = 'e' * 64
+        self.rebind()
+        with self.assertRaises(ValueError):
+            runner.validate(self.manifest, self.approval)
+        self.assertEqual(self.api.events, [])
+
+    def test_failed_authentication_observation_and_parent_cannot_be_reused(self):
+        original_id = self.fixture.manifest['observation_id']
+        self.fixture.manifest['observation_id'] = runner.FAILED_AUTH_ID
+        self.rebind()
+        with self.assertRaises(ValueError):
+            runner.validate(self.manifest, self.approval)
+        self.fixture.manifest['observation_id'] = original_id
+        self.fixture.manifest['private_parent'] = runner.FAILED_AUTH_PARENT
+        self.rebind()
+        with self.assertRaises(ValueError):
+            runner.validate(self.manifest, self.approval)
+        self.assertEqual(self.api.events, [])
 
     def run_once(self):
         f = self.fixture

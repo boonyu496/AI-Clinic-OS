@@ -15,9 +15,9 @@ import sys
 import time
 
 BASE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(BASE / 'r5'))
+sys.path.insert(0, str(BASE))
 sys.path.insert(0, str(BASE / 'r2'))
-from job_contract import canonical, strict_json, private_read, write_new
+from r6.job_contract import canonical, strict_json, private_read, write_new
 from native_configuration import collect as configuration_window
 from native_permission_metadata import collect_native_permission_metadata
 from permission_native_reader import PermissionNativeReader, MAX_SECONDS, MAX_REQUESTS, MAX_TOTAL_BYTES
@@ -28,7 +28,7 @@ ITEMS_RAW_HASH = '4c2cb417806134f85bdada369bcc8bc5f7647687992bf821606761def928a4
 SCOPE_SOURCE_HASH = '806cac8a4a7a3cf726adf7fabc7ef0ce0c6ee8dcf1b3eb0f7044a0a3239084fb'
 REFERENCE_RAW_HASH = 'd2fe0c1b46aa092b55a87042ce8b270d59ca9258a44c4dc5fcdc43f0096fc0c2'
 SOURCE_PATHS = ('worker_snapshot.py', 'r2/snapshot_evidence.py', 'r2/native_configuration.py',
-                'r5/job_contract.py', 'r6/archive_projection.py', 'r6/permission_projection.py',
+                'r6/job_contract.py', 'r6/archive_projection.py', 'r6/permission_projection.py',
                 'r6/native_permission_metadata.py', 'r6/permission_native_reader.py', 'r6/permission_execution.py')
 WATCHDOG_SECONDS = 120
 

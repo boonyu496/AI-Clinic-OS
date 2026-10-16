@@ -10,7 +10,7 @@ import stat
 import time
 from urllib.parse import urlencode
 import permission_execution as execution
-from job_contract import canonical, private_read, strict_json, write_new
+from r6.job_contract import canonical, private_read, strict_json, write_new
 
 DECLARED_PASSWORD = Path('/etc/clinic-os/erpnext-admin.env')
 PASSWORD_KEY = 'PROD_ERPNEXT_ADMIN_PASSWORD'

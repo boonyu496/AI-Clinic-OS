@@ -7,9 +7,9 @@ from pathlib import Path
 import re
 import stat
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'r2'))
-from snapshot_evidence import statements, tuples
-from job_contract import TABLES, NON_SNAPSHOT_TABLES, LIMIT, canonical, strict_json, PROOF_BOUNDARY
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from r2.snapshot_evidence import statements, tuples
+from r6.job_contract import TABLES, NON_SNAPSHOT_TABLES, LIMIT, canonical, strict_json, PROOF_BOUNDARY
 
 def validate_engine(statement, columns_start):
     """Read actual options after the balanced column list, never COMMENT text."""

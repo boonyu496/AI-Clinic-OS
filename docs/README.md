@@ -402,3 +402,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 - [ACI0411 R6-R9会话取得修正方案](./governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md)：DRAFT/仅方案；独占管理员窗口内新原生认证与仅本次SID的POST登出，当前认证执行器未实施，旧停止执行不可复用。
 
 - [ACI0411 R6-R10认证执行器后继](./adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md)：DRAFT/软件已实施自测46项；R6-R9条目为当时方案快照。当前候选待独立软件复核，真实认证与独占窗口仍待确切批准，旧停止执行不复用。
+
+- ACI-0411 R6-R11 软件后继：复用既有R6合同/认证/采集器和运维草案，只修实际包的限定导入及异常收尾；DRAFT / AWAITING_INDEPENDENT_REVIEW，未执行ERP。见 [ADR-055](./adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md) 的 R6-R11 追加段。

@@ -129,3 +129,16 @@ SID必须来自本次无Cookie登录的唯一合法Set-Cookie，重复/缺失/Gu
 已知SID的finally使用独立24秒清理尾段，仅POST当前SID、不指定user/force，不造Origin或绕过CSRF。核验须为403/PermissionError且原SID已被框架回退到Guest cookie，拒绝200/Guest、500、其他错误、仍有原SID或矛盾的Administrator身份；这是安装源码推导并由mock验证的保守合同，真实HTTP未证。只有核验完成才删除匹配inode/owner/nlink/字节的本次私有副本。未确认或私有审计失败不返回成功，保留本次凭据供另行批准的定向收尾；不能把删除文件当服务端TTL。SIGKILL/主机故障可阻止finally，缺失完成记录同样属于未确认，不能保证自动清理。
 
 Linux UID1000新35项真实私有文件/fork/信号与mock HTTP、root新11项临时合成凭据选择测试分别PASS/0skip；正常用例贯通原54 GET及四次认证。原始initial/final/final2日志保留。真实口令、策略/共享session、动态hook、MFA、CSRF、TTL和真实登出仍未核；没有SSH、真实认证/ERPHTTP/DBRedis。无API/迁移/新依赖或业务规则改动。实施者不自终验，下一步由其他AI审完整后继差异；owner另批具体proposal与独占窗口后才执行，所有400/历史/GO_LIVE门禁不变。
+
+## R6-R11：复用既有实现，修正实际包闭包与运维异常收尾（软件候选）
+
+2026-10-16 owner要求执行下一步，并先搜索已有成果以免重复。先核主库refs、E盘后继链、相关旧worktree、保留草案/测试/复核：完整R6合同 `r6/job_contract.py`（raw ff8318397dd68e2d8629b84f63a2292321989d8170ba7f9feeb8ef385c84b856）及认证/采集器都已存在；原r1运维草案及合成测试同样可复用。本后继不重写合同、解析器、认证器或业务模块。
+
+此前固定11文件包选了R5合同，而R6投影需要R6符号；完整仓库又可能解析到同名R5投影，导致仓库内测试和精简包不一致。新后继保持11文件规模，把合同文件改为既有R6版本；相关模块明确使用 `r6.job_contract`、`r6.archive_projection` 和 `r2.snapshot_evidence` 的限定导入，入口显式建立自身路径，不依赖PWD、R5前置路径或同名模块缓存。合同/快照标志、租户及原输入、GET范围、预算、审计、UID1000和确认门禁语义保持；旧R5/R6模块及旧版本字节不改。新collector源和认证外层绑定须分开冻结为新的精确后继，不能借旧VR或旧包hash放行。
+
+运维适配器从上一轮first-party r1草案复用，作为可调用且导入不执行的 `operator_host.py` 进入新候选；没有新服务、连接配置、常驻进程或自动执行CLI。固定backend、临时路径形式、11文件/5私有文件集合及原见证helper hash，拒绝两个已停止observation。仍需实际新owner门禁和已审认证器才能读声明口令。原始诊断只进私有文件，公开记录仅exit/hash/count；异常时冻结原失败phase，认证派发超时先记录UNKNOWN再写诊断，完成/审计失败不得升级成功，未知结果不因finally覆盖或日志失败丢失。Docker客户端退出/超时不能证明容器执行已结束。没有重试、扫描session、改TTL/CSRF或赋权。
+
+验证以实际精简包冷启动、模块file/hash来源、预载旧模块的反例及完整异常→finally→回执为主，复用既有Linux UID1000和相关投影/凭据回归。无真实原始输入、口令、ERP、DB/Redis或云操作。普通缓存和日志落D；仅POSIX权限/UID/fork测试在既有Ubuntu原生临时目录执行（其WSL磁盘已在E），不能用DrvFS chmod结果冒充Linux权限。原始失败run/控制/模板/回执保持，旧执行批准不复用。本候选不证明ERP认证、权限完整性、400五项、历史或整体411完成；GO_LIVE_WITHHELD。
+
+无数据归属、业务API、迁移、依赖、权限政策或临床确认改变。回退是弃用新候选，继续保留旧不可变软件和证据；当前没有任何运行服务变更需要回退。
+R6-R11执行控制还须将新独立软件review同时绑定collector、envelope和outer approval，拒绝历史VR-041117/118/120/121 raw被重绑成新源码批准；PLAN_REVIEW只保留历史方案沿袭。认证器和host适配器均拒绝已经消耗的两个observation/parent。新真实review尚未产生时只能保留null/PENDING的新控制草案，不能用合成测试review值物化执行批准。

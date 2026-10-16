@@ -9,7 +9,7 @@ import hashlib
 import math
 import re
 from permission_projection import _contract_binding
-from job_contract import canonical
+from r6.job_contract import canonical
 
 IDENTITY = '/api/method/frappe.auth.get_logged_user'
 METADATA = '/api/method/frappe.desk.form.load.getdoctype'

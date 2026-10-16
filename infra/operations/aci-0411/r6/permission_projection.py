@@ -11,8 +11,11 @@ names, share subjects or script bodies, and absence is asserted only within the
 contract doctypes, never globally.
 """
 import hashlib
-from archive_projection import project_archive
-from job_contract import canonical
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from r6.archive_projection import project_archive
+from r6.job_contract import canonical
 
 EVIDENCE_TABLES = ('tabDocPerm', 'tabCustom DocPerm', 'tabDocShare', 'tabServer Script')
 # Original permission contract (raw SHA-256 below), exact target_doctypes.
