@@ -49,6 +49,9 @@ class OperatorHostTests(unittest.TestCase):
     def docker(self, argv, input=b'', **kwargs):
         if '-c' in argv:
             code = argv[-1]
+            # Check the exact argument crossing the Docker boundary. Returning a
+            # synthetic result alone previously hid invalid embedded programs.
+            compile(code, '<actual-docker-python-c>', 'exec')
             step = 'staging' if 'STAGING_FAILED_CLOSED' in code else (
                 'predispatch' if 'runtime_and_control_and_original_inputs' in code else 'readback')
             self.calls.append(step)

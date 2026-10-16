@@ -4,6 +4,7 @@ A separately reviewed, owner-approved binding is required by the authentication
 executor. This adapter stages only its fixed private bundle and never retries.
 """
 import base64,contextlib,hashlib,io,json,os,stat,subprocess,sys,time
+import textwrap
 from pathlib import Path
 def sha(x):return hashlib.sha256(x).hexdigest()
 def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
@@ -54,6 +55,8 @@ def run(CONFIG, PAYLOAD):
 
     def run_container(code,stdin=b'',uid='1000',timeout=30,step='readback'):
      if step not in ('staging','predispatch','readback'):raise ValueError('FIXED_OPERATOR_STEP_REQUIRED')
+     code=textwrap.dedent(code)
+     compile(code,'<operator-container-python-c>','exec')
      record['phase']='CONTAINER_'+step.upper()
      try:
       p=subprocess.run(['docker','exec','-i','--user',uid,CONFIG['backend'],'python3','-B','-c',code],input=stdin,capture_output=True,timeout=timeout)
