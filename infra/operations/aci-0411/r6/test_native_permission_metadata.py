@@ -135,7 +135,7 @@ class NativePermissionMetadataTests(unittest.TestCase):
                 self.collect(Reader(mutate))
 
     def test_response_bounds_and_nonjson_rejected(self):
-        for value in (object(), float('nan'), 'x' * 16385, [[[[[[[[[1]]]]]]]]]):
+        for value in (object(), float('nan'), 'x' * (2 * 1024 * 1024 + 1), [[[[[[[[[1]]]]]]]]]):
             def mutate(reader, path, result):
                 if path == CONFIGURATION:
                     result['body']['message'][0]['unexpected'] = value
@@ -163,6 +163,14 @@ class NativePermissionMetadataTests(unittest.TestCase):
                 result['body']['large'] = {str(i): 'x' * 16384 for i in range(129)}
         with self.assertRaisesRegex(ValueError, 'RESPONSE_TOO_LARGE'):
             self.collect(Reader(mutate))
+
+    def test_native_form_asset_above_16kb_is_not_mistaken_for_permission_data(self):
+        def mutate(reader, path, result):
+            if path == METADATA:
+                result['body']['docs'][0]['__js'] = 'synthetic-native-form-asset;' * 1000
+        result = self.collect(Reader(mutate))
+        self.assertNotIn('__js', result['private_evidence']['targets']['Item']['native_metadata_rows'][0])
+        self.assertEqual(result['summary']['request_count'], 22)
 
     def test_transport_exception_does_not_leak_sensitive_details(self):
         class Broken:

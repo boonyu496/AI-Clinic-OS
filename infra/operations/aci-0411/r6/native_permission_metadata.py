@@ -30,7 +30,7 @@ def _json(value, depth=0):
         return value
     if type(value) is float and math.isfinite(value):
         return value
-    if isinstance(value, str) and len(value) <= 16384:
+    if isinstance(value, str) and len(value) <= MAX_RESPONSE_BYTES:
         return value
     if isinstance(value, list) and len(value) <= 1024:
         return [_json(x, depth + 1) for x in value]
