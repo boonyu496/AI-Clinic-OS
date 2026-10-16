@@ -78,3 +78,5 @@
 - [ADR053 原身份InnoDB事务快照候选](ADR-053-INNODB-TRANSACTION-EVIDENCE.md)：DRAFT/ACI0411 R6，只选事务路线，不扩权/全局锁/重启/执行；并发DDL条件未证，整体门禁保持。
 
 - [ADR054 R6非快照对象披露](ADR-054-R6-NON-SNAPSHOT-OBJECTS.md)：DRAFT/ACI0411 R6-R1，ADR053后继；固定放行3张Frappe MyISAM表与InnoDB序列语句并标“不在快照内”，合同表仍须InnoDB，不改argv/权限，整体门禁保持。
+
+- [ADR055 同一归档权限证据离线投影](ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md)：DRAFT/ACI0411 R6-R2，ADR054后继；同一归档离线读DocPerm/DocShare/Server Script，只出计数与承诺，不新run，整体门禁保持。

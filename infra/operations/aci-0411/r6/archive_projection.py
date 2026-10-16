@@ -57,7 +57,7 @@ SEQUENCE_CREATE = re.compile(r'CREATE SEQUENCE `([^`]+)` start with -?\d+ minval
                              r'increment by -?\d+ (?:nocache|cache \d+) (?:nocycle|cycle) ENGINE=([A-Za-z0-9_]+)', re.I)
 SEQUENCE_SETVAL = re.compile(r'DO SETVAL\(`([^`]+)`, (-?\d+), ([01])\)', re.I)
 
-def project_archive(path, expected_hash, scope, original_items):
+def project_archive(path, expected_hash, scope, original_items, collect_tables=()):
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, 'rb') as archive:
         before = os.fstat(archive.fileno())
@@ -78,6 +78,7 @@ def project_archive(path, expected_hash, scope, original_items):
         archive.seek(0)
         selected = {'user': [], 'roles': [], 'user_permissions': [], 'installed_apps': [], 'items': []}
         schemas, counts, commitments, engines, sequences = {}, {}, {}, {}, {}
+        collected = {table: [] for table in collect_tables}
         bases = {x['item_code']: x['stock_uom'] for x in original_items}
         if len(bases) != 3 or len(original_items) != 3:
             raise ValueError('THREE_ORIGINAL_ITEM_BASES_REQUIRED')
@@ -111,6 +112,8 @@ def project_archive(path, expected_hash, scope, original_items):
                             raise ValueError('ROW_WIDTH_MISMATCH')
                         counts[table] += 1
                         commitments[table].update(canonical(values) + b'\n')
+                        if table in collected:
+                            collected[table].append(dict(zip(columns, values)))
                         row = dict(zip(columns, values))
                         if table == 'tabUser' and row.get('name') == scope['user']:
                             selected['user'].append({k: row.get(k) for k in ['name', 'enabled', 'user_type', 'modified', 'role_profile_name']})
@@ -177,4 +180,5 @@ def project_archive(path, expected_hash, scope, original_items):
                 'required_tables': sorted(TABLES), 'required_tables_complete': True,
                 'entire_database_catalog_visibility_proven': False,
                 'history_rows_exported': 0, 'historical_cache_freshness_proven': False,
-                'history_read_authorized': False}
+                'history_read_authorized': False,
+                **({'collected_rows': collected} if collect_tables else {})}
