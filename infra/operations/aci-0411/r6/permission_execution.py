@@ -69,7 +69,7 @@ def container_context(native_paths):
 
 def validate(manifest, approval, envelope_review_hash):
     keys = {'kind', 'observation_id', 'source_sha', 'collector_review_sha256', 'not_after_epoch',
-            'scope_sha256', 'source_files', 'container_context', 'max_seconds', 'max_requests', 'max_total_bytes'}
+            'scope_sha256', 'source_files', 'container_context', 'max_seconds', 'max_requests', 'max_total_bytes', 'private_parent'}
     if (not isinstance(manifest, dict) or set(manifest) != keys
             or manifest['kind'] != 'ACI0411_NATIVE_PERMISSION_OBSERVATION_V1'
             or not all(isinstance(manifest[k], str) for k in ('observation_id', 'source_sha', 'collector_review_sha256'))
@@ -77,6 +77,7 @@ def validate(manifest, approval, envelope_review_hash):
             or not re.fullmatch(r'[a-f0-9]{40}', manifest['source_sha'])
             or not re.fullmatch(r'[a-f0-9]{64}', manifest['collector_review_sha256'])
             or manifest['scope_sha256'] != SCOPE_HASH or manifest['source_files'] != sources()
+            or not isinstance(manifest['private_parent'], str) or not Path(manifest['private_parent']).is_absolute()
             or type(manifest['not_after_epoch']) is not int or not time.time() < manifest['not_after_epoch'] <= time.time() + 86400
             or manifest['max_seconds'] != MAX_SECONDS or manifest['max_requests'] != MAX_REQUESTS
             or manifest['max_total_bytes'] != MAX_TOTAL_BYTES):
@@ -127,7 +128,7 @@ def execute(manifest, approval, envelope_review_hash, parent, session_file, item
     inputs, reference = original_inputs(items_raw, scope_raw, reference_raw)
     parent = Path(parent)
     info = parent.lstat()
-    if not parent.is_absolute() or parent.resolve() != parent or not stat.S_ISDIR(info.st_mode) or info.st_uid != 1000 or info.st_mode & 0o077:
+    if str(parent) != manifest['private_parent'] or not parent.is_absolute() or parent.resolve() != parent or not stat.S_ISDIR(info.st_mode) or info.st_uid != 1000 or info.st_mode & 0o077:
         raise ValueError('PRIVATE_EXISTING_PERMISSION_PARENT_REQUIRED')
     run = parent / manifest['observation_id']
     os.mkdir(run, 0o700)  # A consumed attempt is never retried, including failures.
@@ -205,7 +206,7 @@ def execute_guarded(*args):
         raise ValueError('EXISTING_UID1000_REQUIRED')
     parent = Path(parent)
     info = parent.lstat()
-    if not parent.is_absolute() or parent.resolve() != parent or not stat.S_ISDIR(info.st_mode) or info.st_uid != 1000 or info.st_mode & 0o077:
+    if str(parent) != manifest['private_parent'] or not parent.is_absolute() or parent.resolve() != parent or not stat.S_ISDIR(info.st_mode) or info.st_uid != 1000 or info.st_mode & 0o077:
         raise ValueError('PRIVATE_EXISTING_PERMISSION_PARENT_REQUIRED')
     guard = parent / (manifest['observation_id'] + '.guard.json')
     write_new(guard, canonical({'manifest_sha256': digest(manifest), 'started_at_epoch': time.time()}))

@@ -84,7 +84,7 @@ VR-041117 只通过R6-R6消费软件，没有批准真实执行。本后继补�
 
 `permission_execution.py`只允许既有UID1000。三份输入raw绑定ACI0397原items、R4无key的capture与原配置窗口；其摘要和scope从既有独立复核链派生，不接受替换user/items。前后分别调用已审native_configuration窗口，原用户/三Item版本、角色/profile、空UP和apps顺序必须仍等于冻结原配置。原19份native source与三Gunicorn进程身份/命令承诺在读取前后匹配预采context；本身不读取DB/Redis或调用hook/cache resolver。
 
-manifest绑定source文件、scope、原软件review、代际、nonce和截止时间；外部owner决定另绑定新封装review与整个manifest摘要，不允许把软件PASS当执行许可。独立父进程在120秒截止后只终止本次新建取证子进程，最多2秒TERM及1秒KILL等待，不接触ERP worker。既有socket超时不能替代该父进程watchdog，慢速头/响应体也受父进程截止约束。模块仅对自己的新私有目录作O_EXCL一次性claim；无全局业务锁。失败/超时/过期/漂移均不自动重试或更换身份。
+manifest绑定source文件、scope、原软件review、代际、nonce、唯一private parent和截止时间；外部owner决定另绑定新封装review与整个manifest摘要，不允许把软件PASS当执行许可。独立父进程在120秒截止后只终止本次新建取证子进程，最多2秒TERM及1秒KILL等待，不接触ERP worker。既有socket超时不能替代该父进程watchdog，慢速头/响应体也受父进程截止约束。模块仅对自己的新私有目录作O_EXCL一次性claim；无全局业务锁。失败/超时/过期/漂移均不自动重试或更换身份。
 
 私有parent必须UID1000/0700/绝对无symlink，新attempt目录0700，started/failed/receipt/summary及父guard记录0600、O_EXCL/O_NOFOLLOW、fsync与receipt读回。receipt最多8MiB。开始记录失败时不发HTTP，完成记录失败不能返回成功。失败保留状态/请求状态数，不含错误正文、Cookie或token。session原件不写入回执，也不删除调用方原件；未来operator只能提供审定临时副本并按owner批准的生命周期收回本次副本。
 

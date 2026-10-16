@@ -107,6 +107,7 @@ class PermissionExecutionTests(unittest.TestCase):
         self.manifest = {'kind': 'ACI0411_NATIVE_PERMISSION_OBSERVATION_V1', 'observation_id': 'aci0411_permission_' + '1' * 24,
                          'source_sha': 'c' * 40, 'collector_review_sha256': 'd' * 64,
                          'not_after_epoch': int(time.time()) + 600, 'scope_sha256': execution.digest(SCOPE),
+                         'private_parent': str(self.parent),
                          'source_files': execution.sources(), 'container_context': copy.deepcopy(CONTEXT),
                          'max_seconds': 120, 'max_requests': 64, 'max_total_bytes': 32 * 1024 * 1024}
         self.review_hash = 'e' * 64
@@ -144,6 +145,18 @@ class PermissionExecutionTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.run_observation()
         self.assertEqual(len(self.api.calls), count)
+
+    def test_same_approval_cannot_change_private_parent_to_retry(self):
+        self.run_observation()
+        original_calls = len(self.api.calls)
+        elsewhere = self.parent / 'elsewhere'
+        elsewhere.mkdir(mode=0o700)
+        args = (self.manifest, self.approval, self.review_hash, elsewhere, self.session,
+                self.items_raw, self.scope_raw, self.reference_raw)
+        with self.assertRaisesRegex(ValueError, 'PARENT_REQUIRED'):
+            execution.execute_guarded(*args)
+        self.assertEqual(len(self.api.calls), original_calls)
+        self.assertEqual(list(elsewhere.iterdir()), [])
 
     def test_redirect_fails_once_without_following_or_zero(self):
         self.api.status = 302
