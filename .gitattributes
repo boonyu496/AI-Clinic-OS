@@ -494,3 +494,9 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/agent-outputs/ACI-0412.json -text -whitespace
 .agents/work-items/handoffs/ACI-0412.md -text -whitespace
 .agents/work-items/evidence/ACI-0412/** -text -whitespace
+
+
+# ACI-0413 controlled successor and raw evidence custody
+.agents/work-items/**/ACI-0413.* -text -whitespace
+.agents/work-items/ACI-0413.json -text -whitespace
+.agents/work-items/evidence/ACI-0413/** -text -whitespace

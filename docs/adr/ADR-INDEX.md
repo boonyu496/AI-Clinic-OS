@@ -64,12 +64,9 @@
 
 [ADR-049账号材料草稿](ADR-049-DIAGNOSIS-MATERIAL-DRAFT-INTAKE.md) | DRAFT / ACI0373 | 账户绑定DRAFT_ONLY收集，不替代正式准入或真实会签
 
-
 - [ADR050 worker只观察取证](ADR-050-WORKER-LOCAL-READONLY-EVIDENCE.md)：DRAFT/ACI0411软件实现待独立安全复核；真实ERP设施未部署、缺口未闭环。
 
-
 - ADR050后续owner决定：DEPLOY041101基于VR041101仅批准ec968完整observer实际部署/取证，已执行。原ADR050 DRAFT原件不改，见[实际部署证据](../governance/ACI-0411-W12-REAL-ERP-EVIDENCE.md)。此决定不批准整体历史/临床上线。
-
 
 - [ADR051 请求局部观察/原生快照补证](ADR-051-REQUEST-EVIDENCE-AND-NATIVE-SNAPSHOT.md)：DRAFT/同一ACI0411 R2；新受控能力未安装，无新增DB连接，不覆盖ADR050或V1原件。
 

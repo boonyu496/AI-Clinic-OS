@@ -19,3 +19,5 @@ preflight 的 ReadyForTests 必须为 true；执行器逐命令检查资源，�
 `--receipt <JSON路径>` 只校验本版本证据集合：每组唯一、相同source/计划、正整数执行数、零skip、实际证据文件hash。格式为 `{ "source": "<SHA>", "groups": [{ "id": "local", "status": "PASS", "executed": 1, "skipped": 0, "plan_sha256": "<该组JSON字节SHA256>", "evidence": [{"path":"<日志路径>","sha256":"<raw hash>"}] }] }`，必须包含全部七组。通过仅为 `EVIDENCE_SET_COMPLETE_AWAITING_INDEPENDENT_REVIEW`，不签署测试真实性、整体功能、临床安全或发布许可。
 
 合成门禁负例在 `overall-test-version.test.mjs`，包括漏组、重复组、错source、skip、伪计数和证据字节漂移。不要填造结果以满足格式。
+
+ACI-0413 后继保留全部412产品/录音源，通过受控lint技术保管与六文件纯格式版本解除继承阻断；实际检查和独立复核以新exact候选及本工单回执为准。原0340 baseline/旧原件/Release guard不改；不能把源绑定或verify中的合成/skip当真实外部边界通过。

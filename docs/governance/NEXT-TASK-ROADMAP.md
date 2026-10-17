@@ -566,93 +566,74 @@ ACI-0378接续0377完成五继承文档格式后继与937/44/53完整范围查�
 
 ACI-0379接续0378实际修复CI与scope原格式；复核/owner及注册表激活按ACI-0379-CI-AND-SCOPE-REPAIR.md处理，已完成0376九refs不重做。
 
-
 ## ACI-0396签收与ACI-0397库存基准前置
 
 AP039601接受VR039602/R1全132。397复用393三条循环分数，actual3Item/3SLE/3Bin GET200与部署stock_uom约束/原字节只读核查、3精确DRAFT计划与相称tests已自验待独立。空SLE/Bin不证明无历史；新工单只有完整权威历史/未完结业务、产品包装确认、批次数量/金额、审批/审计原生库存事务与回退前置及具体写授权后才可变更。现有UI保持，不再为提示拆重复任务，不造31清单/编码；W04/31profile/45历史/Release门禁保持。
-
 
 ## ACI0397签收与ACI0398原生历史
 
 AP039701接受397全42；398原生3Item GET200的flag0仅表示未取消SLE未找到，新补版本init/7raw片段/采集器来源与owner3实物一致事实，待独立。不重复问这3包装。下一补取消/全部历史与完整订单预留等变更前置；正式主数据/ERP单位/人工mapping、批次数量价值/备份/审计事务/回退和具体写权限另满足，不能从native0或包装答复自动改旧单位余额。UI/server保持，W04/31clinical/45历史/Release门禁。
 
-
 ## ACI0398签收 / ACI0399覆盖
 
 AP039801接受398全44；399实际45GET七类21组count/list均可见0，待VR039901。下一沿私人五步合同核已有读权限/父单公司/快照与全部SLE(含取消)/订单预留及生产分包适用性；不再重复同凭据空查询当完整。之后批次数量价值/备份/原生审批审计事务/失败核证/回退/具体写权另满足。沿用owner三条实物一致，不重问不改旧清单编码。UI7/server/库存临床/正式Release门禁保持。
-
 
 ## ACI0399签收 / ACI0400权限公司
 
 AP039901接受399全39；400实际21GET19成功/2Script403，配置公司货位/三Itemdefaults一致，self与native权限meta/3apps观测，待VR040001。显式子角色0不是effective角色，403不是脚本不存在。下一依私有具体补件单由现有有权经营负责人核有效角色/权限/动态PermissionQuery/合并hook/cache与父单scope和一致性，再全历史/其它预留/批次价值/备份/审计事务/回退/具体写权，不再用同凭据空查询填纸面门禁或提升身份。UI/server与已确认实物/原清单编码保持；临床/正式Release门禁。
 
-
 ## ACI0400签收 / ACI0401 BLOCKED
 
 AP040001接受400全40；401查明私有ERP/login可达，后端adminEnv白名单引用0，仅2源3raw前置。owner无已知管理账号入口；实际管理员权限补件未执行。等待owner具体已有管理员身份只读授权及可用登录/补件，继续同401；不另开402重复403/空列表或自造完成。不新增账号/角色/密码/权限变更、直连DB、业务/库存/临床/发布写。UI7/server与已确认三包装/原编码保持。
-
 
 ## ACI0401 R1原生管理员配置待独立复核
 
 已按owner明确授权既有管理凭据/身份原生只读采集，60请求200，角色3、相关权限脚本计数观察0、10类六字段meta/live一致。R1 DRAFT/AWAITING_VALIDATION（采集已实施，待独立复核），仅此观测范围；原Inventory实际cache/合并hooks/全历史可见性及事务等未证，旧403/400AP/UI原件保持。同401 independent exactsource review后owner决定签收，不另开402或擅自赋权/库存/临床/Release写。
 
-
 ## ACI0401签收 / ACI0402 runtime-source SSH阻断
 
 AP040101接受401R1全31，只读管理员配置范围；402执行400补件source/runtime inclusion和VR版本缺口，17源/3app/Docker只读采集器已准备7契约测，4SSH banner超时，只有临床22banner成功/经营22TCP连无banner。当前runtime原件未得；先恢复既有经营SSH再续同402，不另造工单重复失败/空查询，不擅自重启/改网络/赋权。UI/库存/临床/Release门禁保持。
-
 
 ## ACI0402 R1 actual runtime待独立复核
 
 现有代理actual Docker/container image状态与17权限源17/17前次raw匹配、读前后一致；三app static/catalog/401native版本相同，三Gitmetadata缺失，OCI/two catalogcommit仅声明。当前AWAITING_VALIDATION，独立exactsource/raw复核后owner；旧SSHblocked快照保持但不再等待采集，原role/cache/hooks/atomic/fullhistory/stock/clinical/Release缺口不自动清除，不另开403重查失败空列表。UI保持。
 
-
 ## ACI0402签收 / ACI0403原Inventory read待独立复核
 
 AP040201接受402R1全32，声明/Git/cache范围不提升；403 current原Inventory native14GET200，前后身份/三Itemscope/unit一致，三docread/hasreadtrue匹配，rawselect0不当select拒绝。4源10raw/import/afterhash/16mock已自验，独立完整source/private复核后owner；不是全role/hookcache、查询过滤/父单/atomic/历史预留或stock写权，不重查空历史或重建UI，GO_LIVE_WITHHELD。
-
 
 ## ACI0403签收 / ACI0404通用读取与配置观测待独立复核
 
 AP040301接受403全38；404原Inventory32GET200，十类通用read/select九true/ServerScript两false，前后原身份/三Item scope/unit/default公司和配置companywarehouse相同。after四源/五raw与403baseline同hash/17mock自验，独立全source/native复核后owner；true可含owner/share，不自动清record/queryfilter/parent/atomic/历史与库存临床Release门禁。UI原件保持，不重复空历史。
 
-
 ## ACI0404签收 / ACI0405查询正控制待独立复核
 
 AP040401接受404全38；405原Inventory18GET200，三精确Item list/count各1、两个最小字段快照前后一致。当前8源九raw/静态hooks绑定及19mock；独立exactsource/原件review后owner。已知正样本不清全历史/parent/角色合并hookcache/atomic/预留批次事务写权，不能重复空历史代替门禁。UI/三包装保持，GO_LIVE_WITHHELD。
-
 
 ## ACI0405签收 / ACI0406生产分包预留结构待独立复核
 
 AP040501接受405全38；406final20GET200/八metadata/18source和core字段匹配，初轮10+诊断1/合法重复子表修复均保留，22mock。独立exactsource/raw/native后owner；结构不证实际使用或全预留/历史，legacyPO/其它适用流程/父单scope/cachehooks/atomic/批次审计备份回退/写权仍未验，不得重复空历史或执行更新dryrun。UI与三包装保持，GO_LIVE_WITHHELD。
 
-
 ## ACI0406签收 / ACI0407旧分包与SRE引用结构待独立复核
 
 AP040601接受406全38；407actual20GET/八metadata/20source和core字段、指定枚举对应，406+407共15根覆盖所查SRE声明引用，26mock且保留每次子表最小数组。独立exactsource/raw/native后owner；结构不证业务使用/全ERP流程/全历史预留/父单scope/runtime角色cachehooks/atomic/批次审计备份回退写权，不重复空历史或执行更新dryrun。UI与三包装保持，GO_LIVE_WITHHELD。
-
 
 ## ACI0407签收 / ACI0408离线证据门禁待独立复核
 
 AP040701接受407全38；408落实397/400原合同，当前401-407七观察+来源/scope9包离线绑定，397三原计划整个JSON重放相同。软件已自测待独立review/owner；400五项完整性均NOT_SATISFIED，实际历史读取BLOCKED。后续补有效角色/完整权限/脚本/合并cachehooks及可复现无业务变动一致性方法；现有授权原生路径不能导出时先明确支持入口/具体授权，不再用空列表/metadata替代。无新HTTP/SSH/库存临床UI发布写，GO_LIVE_WITHHELD。
 
-
 ## ACI0408签收 / ACI0409原生运行态权限诊断待独立复核
 
 AP040801接受408全38，historyBLOCKED保持。409原生PermissionInspector debug，沿401既有管理只读授权1loginPOST+17GET200，显式原Inventory三Item同6有效角色/readtrue，scope前后一致，28源及原选中片段保留。独立exactsource/native后owner；不是cache freshness/mergedhooks/scriptcache/queryfilter全集/atomic/历史清除，通用doc事件外部副作用未导出不称绝对零DB。继续受支持运行态导出与一致性方法，不猜API/DBRedis/清cache/赋权或库存临床发布写。
-
 
 ## ACI0409签收 / ACI0410已加载hook与脚本cache导出路径待独立复核
 
 AP040901接受409全38，历史BLOCKED保持。410源码查找1212索引/8直接候选/25完整源与raw加载链，候选非目标或mutation/external不执行；现有worker进程ClientCache不能由新bench/仅Redis/配置表代替，未证明受支持充分原生export。具体export-plan未实现未授权运行，交维护方确认固定scope/已有worker coverage与代际/只观测MISS不重建/一致性能力；新增扩展需受控后继、适用ADR、安全独立review与部署授权，不改vendor/加临时ServerScript或注入dump。独立410exactsource/25源8候选/raw及方案后owner。不重复空历史/清cache/赋权或DBRedis/库存临床发布写。
 
-
 ## ACI0410签收 / ACI0411可执行取证器待部署前安全复核，运行目标未完成
 
 AP041001接受410全39。411在infra/operations/aci-0411实现8py取证器/短时固定scope签名/只peek驻留缓存/私有回执与native身份/worker覆盖对账；11unit和真实Linux Gunicorn23合成2worker8GET通过，不是ERP。先独立安全复核/ADR050和owner exact部署决定，再在同一411审实际启动差异/hook组合后装入服务、采真实ERP/400逐项对账/最终独立运行态复核；不要把软件PASS终验411或另开只做方案的工单。当前五项仍NOT_SATISFIED、历史BLOCKED；无ERP安装/reload/DBRedis/清cache/赋权/库存临床发布写。
 
-
 - ACI0411同一工单继续到最终运行态独立复核：[真实ERP取证](ACI-0411-W12-REAL-ERP-EVIDENCE.md)已执行2/2worker24回执、70配置/18诊断/20源。剩余角色/UserPermission cachefreshness和历史版本一致性按400原要求处理，不新开仅方案工单、不自动放行历史。
-
 
 - ACI0411 R2继续：[四类返修](ACI-0411-W12-R2-REMEDIATION.md)已实施8py和实际补件；下一步独立安全复核精确新候选及25unit/WSL2worker32合成样本，不把代码PASS当四项实证闭环，不重启/热注入ERP。

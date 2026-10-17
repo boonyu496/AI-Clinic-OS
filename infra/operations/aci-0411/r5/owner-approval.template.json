@@ -6,7 +6,11 @@
   "review_sha256": "REPLACE_WITH_RAW_INDEPENDENT_PASS_REPORT_HASH",
   "bundle_sha256": "REPLACE_WITH_REVIEWED_CLOSED_SOURCE_MAP_CANONICAL_HASH",
   "execution_context_sha256": "REPLACE_WITH_REVIEWED_LAYOUT_AND_INPUT_CONTEXT_HASH",
-  "scope": {"tenant": "FIXED_EXISTING_TENANT", "clinic": "FIXED_EXISTING_CLINIC", "user": "FIXED_ORIGINAL_INSPECTOR"},
+  "scope": {
+    "tenant": "FIXED_EXISTING_TENANT",
+    "clinic": "FIXED_EXISTING_CLINIC",
+    "user": "FIXED_ORIGINAL_INSPECTOR"
+  },
   "run_id": "aci0411_r5_REPLACE_WITH_24_HEX_UNIQUE_ID",
   "max_seconds": 30,
   "expires_at": 0,

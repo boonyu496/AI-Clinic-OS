@@ -298,100 +298,68 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 
 - [ACI-0384受控CI前置入口与用药状态](./governance/ACI-0384-RELEASE-ENTRY-AND-MEDICATION-STATUS.md)：AP038301适用签收，追加入口保留旧检查并严格阻断；线上有候选入口代码，真实推荐/认证会话未验证，无临床启用/部署。
 
-
 - [ACI-0385发布入口自身签收识别返修](./governance/ACI-0385-ENTRY-ACCEPTANCE-REPAIR.md)：DRAFT / AWAITING_VALIDATION；384限定签收已记录，385新后继移除已满足签收缺项，历史/selector/Release继续阻断。
-
 
 - [ACI-0386 V1既有实现复用与全工单闭环边界](./governance/ACI-0386-V1-REUSE-AND-CLOSURE-BOUNDARY.md)：DRAFT / AWAITING_VALIDATION；全30卡/55发现/57scope/8批次、255原工单和902治理原件/52source锚点固定，原实现复用、全范围闭环保持；不是整系统PASS。
 
-
 - [ACI-0387原0305校正与发布前置接线](./governance/ACI-0387-HISTORICAL-CORRECTION-ENTRY.md)：DRAFT / AWAITING_VALIDATION；AP038601观察签收、owner另纸校正记录已追加；软件70自测PASS待独立，新接线/selector/实际Release与临床保持门禁。
-
 
 - [ACI-0388正式scope与控制版本兼容](./governance/ACI-0388-FORMAL-SCOPE-COMPATIBILITY.md)：DRAFT / AWAITING_VALIDATION；AP038701签收、216自测，新v3实际源937/66核对通过；隔离selector null、388独立/owner与actualRelease/临床保持门禁。
 
-
 - [ACI-0389已接受正式scope本地metadata接线](./governance/ACI-0389-FORMAL-SCOPE-METADATA-ACTIVATION.md)：DRAFT / AWAITING_VALIDATION；AP038801签收388全51兼容软件与本地selector，真实source scope66/937PASS，新metadata待独立；实际Release/临床保持门禁。
-
 
 - [ACI-0390 W12实际采购产品整理](./governance/ACI-0390-W12-ACTUAL-PRODUCT-INTAKE.md)：DRAFT / AWAITING_VALIDATION；两实际原件32行→31候选，本地Excel全量回比通过；实际产品输入已取得，完整说明书/使用依据/本人纳入/ERP映射未通过，原W04材料状态保持。
 
-
 - [ACI-0391 W12实际ERP编码与来源核对](./governance/ACI-0391-W12-ERP-AND-SOURCE-RECONCILIATION.md)：DRAFT / AWAITING_VALIDATION；actualERP GET15/目录16，31中15原code复用、16未找到安全草稿、31临床绑定0；不由医生填技术码，原件/许可/本人纳入及实际业务确认未齐。
-
 
 - [ACI-0392 W12现有建档合同与单位依据](./governance/ACI-0392-W12-EXISTING-INTAKE-AND-UNIT-CONTRACT.md)：DRAFT / AWAITING_VALIDATION；actual15商品UOM仅本包装1:1，现有31字段/拒绝与中央单位缺口核证，0正式写入。
 
-
 - [ACI-0393动态拆零与包装来源](./governance/ACI-0393-W12-PACKAGE-OBSERVATION-DRAFTS.md)：DRAFT / AWAITING_VALIDATION；原31包装10明确/17上下文/4owner事实候选，18离线测试，3旧库存循环小数问题待软件后继；0正式建档/映射/临床启用。
-
 
 - [ACI-0394可信ERP单位版本与映射漂移门禁](./governance/ACI-0394-ERP-UNIT-VERSION-AND-MAPPING-GUARD.md)：DRAFT / AWAITING_VALIDATION；隔离九源路径内容版本/basis GET/PUT再读/dispense drift守卫，161本地mock合同；0真实单位表登记/库存迁移或临床启用。
 
-
 - [ACI-0395单位依据前端与视觉走查](./governance/ACI-0395-UNIT-BASIS-UI-AND-VISUAL-QA.md)：DRAFT / AWAITING_VALIDATION；5前端路径、74合同与6视口字号组合合成截图，真实ERP/完整E2E/发布未验。
-
 
 - [ACI-0396映射跨刷新保护与UI连续性](./governance/ACI-0396-MAPPING-RELOAD-GUARD-AND-UI-CONTINUITY.md)：DRAFT / AWAITING_VALIDATION；隔离7前端源、99合同与最终正常/恢复12组合和异常合成图；不含跨tab/持久server回执或真实平台/发布。
 
-
 - ACI-0396 R1：原VR-039601 FAIL保持；未发送且无标记失败提示/同页重试后继，106合同与17合成图自验，DRAFT / AWAITING_VALIDATION。见既有396治理文档与R1复核入口。
-
 
 - [ACI-0397库存基准前置](./governance/ACI-0397-W12-INVENTORY-BASIS-PREFLIGHT.md)：DRAFT / AWAITING_VALIDATION；3Item/3SLE/3Bin GET200、部署16.32.0单位保护源码原字节、3精确DRAFT计划/5tests含24对抗；不称无历史/迁移或临床启用。
 
-
 - [ACI0398原生历史证据](./governance/ACI-0398-W12-NATIVE-HISTORY-EVIDENCE.md)：DRAFT / AWAITING_VALIDATION；3native GET与仅未取消历史含义、版本init/源码7raw切片/可定位采集器及owner3实物一致事实；不解除全历史/订单/库存或临床门禁。
-
 
 - [ACI0399历史与预留覆盖](./governance/ACI-0399-W12-HISTORY-RESERVATION-COVERAGE.md)：DRAFT/AWAITING_VALIDATION；45GET七类可见0、权限及日期/取消报表限制，不作完整清除。
 
-
 - [ACI0400原生读权限与公司核证](./governance/ACI-0400-W12-READ-PERMISSION-COMPANY-PROOF.md)：DRAFT/AWAITING_VALIDATION；21GET19成功2脚本403、权限限制和公司配置观测，非完整清权。
-
 
 - [ACI0401权限补件入口前置](./governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md)：DRAFT/BLOCKED；0400签收、login入口前置，未执行管理员补件。
 
-
 - [ACI0401 R1既有管理员只读配置](./governance/ACI-0401-W12-PERMISSION-COMPLETION-PREFLIGHT.md)：DRAFT/AWAITING_VALIDATION；原BLOCKED前置后继，原权限/cache完整性限制保持。
-
 
 - [ACI0402运行版本来源核证](./governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md)：DRAFT/BLOCKED；401已签收，402采集准备/SSHbanner阻断，未取得当前image/Git/source原件。
 
-
 - [ACI0402 R1运行来源观测](./governance/ACI-0402-W12-ERP-RUNTIME-SOURCE-BINDING.md)：DRAFT/AWAITING_VALIDATION；17当前raw与前次相同/三版本声明一致，三Git metadata缺失，旧blocked为历史。
-
 
 - [ACI0403原库存身份读权限](./governance/ACI-0403-W12-INVENTORY-NATIVE-READ-PERMISSION.md)：DRAFT/AWAITING_VALIDATION；原Inventory14GET200，三Item原生read谓词一致，完整cache/history门禁保持。
 
-
 - [ACI0404通用read/select与配置范围](./governance/ACI-0404-W12-NATIVE-DOCTYPE-READ-SELECT-SCOPE.md)：DRAFT/AWAITING_VALIDATION；十类判定九true一false、配置关联相同，非全历史/query/cache许可。
-
 
 - [ACI0405精确Item查询正控制](./governance/ACI-0405-W12-ITEM-QUERY-POSITIVE-CONTROL.md)：DRAFT/AWAITING_VALIDATION；18GET/三个正样本list=count=1及最小快照可复比，非全历史/缓存核证。
 
-
 - [ACI0406生产分包预留范围](./governance/ACI-0406-W12-PRODUCTION-SUBCONTRACT-RESERVATION-SCOPE.md)：DRAFT/AWAITING_VALIDATION；八原生metadata/18部署源/字段对应，final20GET与初轮10诊断1分开，非业务使用/全预留。
-
 
 - [ACI0407旧采购分包与SRE引用](./governance/ACI-0407-W12-LEGACY-RESERVATION-REFERENCE-SCOPE.md)：DRAFT/AWAITING_VALIDATION；20GET/八metadata/20源、406+407共15根覆盖所查SRE枚举，最小重复数组保留，非业务使用/全流程预留。
 
-
 - [ACI0408历史读取前置证据核验](./governance/ACI-0408-W12-HISTORY-READINESS-EVIDENCE-GATE.md)：DRAFT/AWAITING_VALIDATION；400五要求/401-407包分类及397三原计划离线重放；实际历史读取BLOCKED，不产生新权限或库存授权。
-
 
 - [ACI0409原生运行态权限诊断](./governance/ACI-0409-W12-RUNTIME-EVIDENCE-READONLY-ENTRY.md)：DRAFT/AWAITING_VALIDATION；1login+17GET、三Item原Inventory同6角色/readtrue，28源；不清cache新鲜度/mergedhooks/queryfilter/snapshot/历史门禁。
 
-
 - [ACI0410已加载hook与脚本缓存导出路径](./governance/ACI-0410-W12-LOADED-HOOK-CACHE-EXPORT-PATH.md)：DRAFT/AWAITING_VALIDATION；1212索引/8候选/25原源及具体维护方导出合同；未建立现有worker原生运行态导出。
-
 
 - [ACI0411服务worker取证实现](./governance/ACI-0411-W12-WORKER-EVIDENCE-IMPLEMENTATION.md)：DRAFT/部署前安全复核；8py已实现、11unit/真实Linux隔离fixture通过；实际ERP阶段未完成，不能终验411。
 - [ADR050 worker只观察取证](./adr/ADR-050-WORKER-LOCAL-READONLY-EVIDENCE.md)：DRAFT，特权运维观察能力待独立安全复核及owner部署决定。
 
-
 - [ACI0411真实ERP部署和取证](./governance/ACI-0411-W12-REAL-ERP-EVIDENCE.md)：DRAFT/AWAITING_VALIDATION；DEPLOY041101后2worker24真实回执，70配置读取/18诊断/20源；剩余缓存DB新鲜度与历史一致性未证。
-
 
 - [ACI0411 R2四项返修](./governance/ACI-0411-W12-R2-REMEDIATION.md)：DRAFT/部署前独立安全复核；设施已实现/软件验证与真实补件分开，当前不重启、不部署，四项门禁未解除。
 

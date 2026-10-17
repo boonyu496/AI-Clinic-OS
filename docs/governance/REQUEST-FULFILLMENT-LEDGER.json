@@ -95,7 +95,8 @@
         "ACI-0357",
         "ACI-0358",
         "ACI-0367",
-        "ACI-0412"
+        "ACI-0412",
+        "ACI-0413"
       ],
       "allowed_change_paths": [
         "apps/doctor-web/src/AppPrescriptionPanel.tsx",
@@ -271,7 +272,20 @@
         "services/integration/src/database/aci0412-scribe-recovery.postgres.test.ts",
         "services/integration/src/routes/aci0412-scribe-recovery.test.ts",
         "docs/05-INTEGRATION-CONTRACT.md",
-        ".gitattributes"
+        ".gitattributes",
+        ".agents/scripts/check-source-lint.mjs",
+        ".agents/scripts/source-lint-successor.mjs",
+        ".agents/scripts/source-lint-successor.test.mjs",
+        "docs/governance/ACI-0413-QUALITY-SUCCESSOR.md",
+        ".agents/work-items/ACI-0413.json",
+        ".agents/work-items/task-requests/ACI-0413.json",
+        ".agents/work-items/agent-outputs/ACI-0413.json",
+        ".agents/work-items/handoffs/ACI-0413.md",
+        "docs/adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md",
+        "docs/adr/ADR-INDEX.md",
+        "docs/governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "infra/operations/aci-0411/r5/owner-approval.template.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",

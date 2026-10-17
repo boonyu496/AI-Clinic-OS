@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0413",
+  "correlation_id": "248be776-0b2e-42d2-8ac3-d9a6d3673bcc",
+  "causation_id": "d28b5d41-270b-4b7f-a708-a84b3fd4aecd",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0413/owner-authorization.md",
+        "integrity_sha256": "a4be85be9be1ce56a9a7c86fbdc5af10b54b1d67fa15591147ac19197c236892",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-24T16:00:00Z",
+      "scope_hash": "e6324d6a1b8dbf0b13890ee6f4048b43f112878a84ccc82f4045a0cecb42ef51"
+    }
+  },
+  "message_id": "3e98d348-0729-40f2-83f4-349f711f778a",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0413/owner-authorization.md",
+      "integrity_sha256": "a4be85be9be1ce56a9a7c86fbdc5af10b54b1d67fa15591147ac19197c236892",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0413-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0413-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W01/W02/W24：412之上的lint技术保管后继及六文件纯格式后继，保全冻结原件/录音，推进独立复核与统一源完整本地测试",
+  "non_goals": [
+    "不改冻结原件/旧baseline/规则，不减少实际扫描或放行新错误",
+    "不改业务录音/数据归属/权限/审计/临床安全，无迁移依赖升级",
+    "不做真实外部运行、merge/push/deploy或伪造验收"
+  ],
+  "allowed_paths": [
+    ".gitattributes",
+    "package.json",
+    ".agents/scripts/check-source-lint.mjs",
+    ".agents/scripts/source-lint-successor.mjs",
+    ".agents/scripts/source-lint-successor.test.mjs",
+    "testing/overall/plan.json",
+    "testing/overall/README.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0413-QUALITY-SUCCESSOR.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0413.json",
+    ".agents/work-items/task-requests/ACI-0413.json",
+    ".agents/work-items/agent-outputs/ACI-0413.json",
+    ".agents/work-items/handoffs/ACI-0413.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0413/*",
+    "docs/adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "infra/operations/aci-0411/r5/owner-approval.template.json"
+  ],
+  "forbidden_actions": [
+    "不改冻结原件/旧baseline/规则，不减少实际扫描或放行新错误",
+    "不改业务录音/数据归属/权限/审计/临床安全，无迁移依赖升级",
+    "不做真实外部运行、merge/push/deploy或伪造验收"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0413/owner-authorization.md",
+      "integrity_sha256": "a4be85be9be1ce56a9a7c86fbdc5af10b54b1d67fa15591147ac19197c236892",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "四冻结JS、0340原baseline/module/tests、412全部产品/录音/旧VRAP和旧候选原字节保持；不得称2a180已接受",
+    "六格式文件在新版本纯格式，JSON值/MD文本代码链接顺序保留，原版和raw绑定不改",
+    "新lint扩展只识别4明确路径/7原诊断，绑定source/授权/原件raw；全仓扫描，未知/漂移/缺扫描/manifest篡改拒绝",
+    "full lint/format与适用完整verify在同一exact候选真实执行，PG仅独立合成；外部skip/未跑不称整体E2E",
+    "完整source/tree/变更/证据交给非实施者独立复核；旧Release和临床/真实运行门禁保持"
+  ],
+  "acceptance_criteria": [
+    "四冻结JS、0340原baseline/module/tests、412全部产品/录音/旧VRAP和旧候选原字节保持；不得称2a180已接受",
+    "六格式文件在新版本纯格式，JSON值/MD文本代码链接顺序保留，原版和raw绑定不改",
+    "新lint扩展只识别4明确路径/7原诊断，绑定source/授权/原件raw；全仓扫描，未知/漂移/缺扫描/manifest篡改拒绝",
+    "full lint/format与适用完整verify在同一exact候选真实执行，PG仅独立合成；外部skip/未跑不称整体E2E",
+    "完整source/tree/变更/证据交给非实施者独立复核；旧Release和临床/真实运行门禁保持"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "182264cdf383411e606b1796a35d969d81aa1d043b8eb15ee8ae90c7dee8b71e"
+}

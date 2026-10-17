@@ -1,0 +1,15 @@
+{
+  "phase": "SCOPED_PRECHECK_BEFORE_SOURCE_FREEZE",
+  "source_base": "2a180e8a565bfd0554a228afcf62b81bed4cfff1",
+  "lint_contracts": {
+    "executed": 40,
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test .agents/scripts/source-lint.test.mjs .agents/scripts/source-lint-successor.test.mjs",
+    "stdout_sha256": "9a9e849396bea95047858b9cdadc1173afecb35e2a375c0c2642627eccefd30b"
+  },
+  "supplemental_readonly_review": "loader gap resolved; protected bytes and format semantics matched; not formal Cursor VR",
+  "full_verify": "NOT_RUN_AT_SOURCE_FREEZE",
+  "release_authorized": false
+}

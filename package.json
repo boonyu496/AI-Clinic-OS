@@ -45,7 +45,7 @@
     "test:e2e:staff-login": "node testing/e2e/staff-login/run-regression.mjs",
     "test:e2e:cloud": "corepack pnpm --filter @ai-clinic/doctor-web test:e2e:cloud",
     "audit:dependencies": "corepack pnpm audit --prod --audit-level=high",
-    "test:source-lint": "node --test .agents/scripts/source-lint.test.mjs",
+    "test:source-lint": "node --test .agents/scripts/source-lint.test.mjs .agents/scripts/source-lint-successor.test.mjs",
     "test:overall:version": "node .agents/scripts/overall-test-version.mjs --check",
     "test:overall:contract": "node --test .agents/scripts/overall-test-version.test.mjs",
     "test:audit-test-types": "corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.audit-test.json"

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0413",
+  "purpose": "TECHNICAL_CUSTODY_ONLY_NOT_SOURCE_ACCEPTANCE",
+  "preserved_source": "2a180e8a565bfd0554a228afcf62b81bed4cfff1",
+  "predecessor_report_sha256": "8761bb8639c6c66769ff7f084a3db87ef491401b518674ef679cf7f04b4d2a41",
+  "original_baseline_sha256": "57613018f09d9d6dd87db25a74bdb026e76c20d1900a3fc4fc2ed9d116bb4b3c",
+  "authorization_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0413/owner-authorization.md",
+    "integrity_sha256": "a4be85be9be1ce56a9a7c86fbdc5af10b54b1d67fa15591147ac19197c236892"
+  },
+  "integrity_sha256": "fca8b7ed745d31043f5dffad81b1069bd9d83d87e85cc9dbf51017a558e11497"
+}

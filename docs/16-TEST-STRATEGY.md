@@ -212,3 +212,7 @@ ACI0373新软件自测：465/33files/0skip含22本次真PG，材料浏览器实�
 ## ACI-0412 整体测试版本与历史录音API恢复（DRAFT）
 
 整体测试从同一个完整source/tree与干净候选执行，入口见testing/overall/README.md；七组证据分别记录NOT_RUN/skip，默认单测或unconfigured浏览器不代表真实PG/OIDC/FHIR/ERP/实体采音。类型夹具检查进入verify。录音当前查看/陈旧空段释放按既有05合同恢复，保留0362所有UI与现场原件，新增并发/审计/跨范围复验。软件实施自测不等于正式独立验收。
+
+## ACI-0413 质量门禁受控后继（DRAFT）
+
+六文档/模板在新版本做纯格式返修，旧原件/引用保留；四证据JS采用单独技术保管记录，复用0340全扫描与raw/诊断守卫，不改旧基线或测试。新错误、原件/诊断/manifest/规则漂移仍阻断。实际统一verify、skip与独立结论分别记录；详见governance/ACI-0413-QUALITY-SUCCESSOR.md和工单证据，不升级为真实全链或临床验收。

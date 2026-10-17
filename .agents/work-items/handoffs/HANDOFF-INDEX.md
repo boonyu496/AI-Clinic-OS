@@ -563,3 +563,6 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 
 | ACI-0412 | AWAITING_VALIDATION | W01/W02/W24统一整体测试版本/录音保全；base727，owner授权，未独立验收。 |
+
+
+| ACI-0413 | IN_PROGRESS | Controlled lint custody and pure-format successor; no recording changes. |

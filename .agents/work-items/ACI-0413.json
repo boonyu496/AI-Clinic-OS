@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0413",
+  "title": "冻结证据保管lint后继与纯格式返修",
+  "construction_phase": "INTEGRATION",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W01/W02/W24：412之上的lint技术保管后继及六文件纯格式后继，保全冻结原件/录音，推进独立复核与统一源完整本地测试",
+  "non_goals": [
+    "不改冻结原件/旧baseline/规则，不减少实际扫描或放行新错误",
+    "不改业务录音/数据归属/权限/审计/临床安全，无迁移依赖升级",
+    "不做真实外部运行、merge/push/deploy或伪造验收"
+  ],
+  "allowed_paths": [
+    ".gitattributes",
+    "package.json",
+    ".agents/scripts/check-source-lint.mjs",
+    ".agents/scripts/source-lint-successor.mjs",
+    ".agents/scripts/source-lint-successor.test.mjs",
+    "testing/overall/plan.json",
+    "testing/overall/README.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0413-QUALITY-SUCCESSOR.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0413.json",
+    ".agents/work-items/task-requests/ACI-0413.json",
+    ".agents/work-items/agent-outputs/ACI-0413.json",
+    ".agents/work-items/handoffs/ACI-0413.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0413/*",
+    "docs/adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "infra/operations/aci-0411/r5/owner-approval.template.json"
+  ],
+  "forbidden_actions": [
+    "不改冻结原件/旧baseline/规则，不减少实际扫描或放行新错误",
+    "不改业务录音/数据归属/权限/审计/临床安全，无迁移依赖升级",
+    "不做真实外部运行、merge/push/deploy或伪造验收"
+  ],
+  "acceptance_criteria": [
+    "四冻结JS、0340原baseline/module/tests、412全部产品/录音/旧VRAP和旧候选原字节保持；不得称2a180已接受",
+    "六格式文件在新版本纯格式，JSON值/MD文本代码链接顺序保留，原版和raw绑定不改",
+    "新lint扩展只识别4明确路径/7原诊断，绑定source/授权/原件raw；全仓扫描，未知/漂移/缺扫描/manifest篡改拒绝",
+    "full lint/format与适用完整verify在同一exact候选真实执行，PG仅独立合成；外部skip/未跑不称整体E2E",
+    "完整source/tree/变更/证据交给非实施者独立复核；旧Release和临床/真实运行门禁保持"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0413.json",
+    "integrity_sha256": "29be79fef21c4a932a7979b5ec76479e8285dd4253f2c5011775a97e7fb93d7e"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0413/owner-authorization.md",
+    "integrity_sha256": "a4be85be9be1ce56a9a7c86fbdc5af10b54b1d67fa15591147ac19197c236892"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0413.json",
+    "integrity_sha256": "1b36f36733df5bb90117bce5af026aa15f0ee67a3241446c79d9a7b718bd2fef"
+  },
+  "integrity_sha256": "b7986dd972b973bfe8993ec81c187f24632e3c57c972520487df9d5247f81ef1"
+}

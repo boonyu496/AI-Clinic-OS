@@ -14,14 +14,14 @@ R6-R8 的固定原件已由 R4 合法收尾删除，见 `.agents/work-items/evid
 
 经营机 `154.8.237.187`，固定 backend `clinic-os-production-operations-erpnext-backend-1`。本轮通过既有 SSH 路径读取六份当前安装源码和声明凭据文件元数据，容器源码读取使用现有 UID1000；没有 ERP HTTP、密码内容读取、session 查找或 DB/Redis 调用。原始源码证据在 `secure://local/ACI-0411/r6-r9/installed-auth-source.json`，raw SHA-256 `bbd21387dea1318340541906f7a0875aba31a17dcf9885059e93acf427f73bd8`；公开摘要在 `r6-r9/inspect-auth-summary.json`。
 
-| 项目 | 已核事实 | 边界 |
-| --- | --- | --- |
-| 声明凭据来源 | `/etc/clinic-os/erpnext-admin.env` 存在，root/0600、普通文件、单链接、无路径 symlink、大小在8KiB内 | 未读内容，字段是否存在/是否有效未证明 |
-| 登录 | 安装版 `LoginManager.login` 会检查禁用密码登录、口令到期和2FA，并调用原生触发器、清用户cache | 当前这些策略值及动态 hooks 副作用未证明 |
-| 共享会话 | `clear_active_sessions` 受 conf/DB 的 `deny_multiple_sessions` 控制，后续还使用 User 的 simultaneous_sessions | 没有“Administrator 总获豁免”的依据；当前策略和其他session数量未知 |
-| 登出 | 当前 `frappe.handler.logout` 明确只允许 POST，内部对当前 SID 调用删除会话，再调用原生注销触发器/提交 | GET 登出方案错误；原生副作用不能宣称零 DB/cache 变动 |
-| 身份核验 | `get_logged_user` 是非Guest whitelist；Guest 会在调用函数前被拒绝 | 不能要求登出后一定返回200/Guest；拒绝也不等于已查证所有会话表/缓存 |
-| 生命周期 | 安装版从 System Settings 取得 session_expiry，缺失时源码回退240小时 | 实际设置未知；原生登录不等于短时服务端 TTL，删除文件不等于 token 失效 |
+| 项目         | 已核事实                                                                                                      | 边界                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 声明凭据来源 | `/etc/clinic-os/erpnext-admin.env` 存在，root/0600、普通文件、单链接、无路径 symlink、大小在8KiB内            | 未读内容，字段是否存在/是否有效未证明                                 |
+| 登录         | 安装版 `LoginManager.login` 会检查禁用密码登录、口令到期和2FA，并调用原生触发器、清用户cache                  | 当前这些策略值及动态 hooks 副作用未证明                               |
+| 共享会话     | `clear_active_sessions` 受 conf/DB 的 `deny_multiple_sessions` 控制，后续还使用 User 的 simultaneous_sessions | 没有“Administrator 总获豁免”的依据；当前策略和其他session数量未知     |
+| 登出         | 当前 `frappe.handler.logout` 明确只允许 POST，内部对当前 SID 调用删除会话，再调用原生注销触发器/提交          | GET 登出方案错误；原生副作用不能宣称零 DB/cache 变动                  |
+| 身份核验     | `get_logged_user` 是非Guest whitelist；Guest 会在调用函数前被拒绝                                             | 不能要求登出后一定返回200/Guest；拒绝也不等于已查证所有会话表/缓存    |
+| 生命周期     | 安装版从 System Settings 取得 session_expiry，缺失时源码回退240小时                                           | 实际设置未知；原生登录不等于短时服务端 TTL，删除文件不等于 token 失效 |
 
 安装源码关键承诺：auth.py `30783d5d…`；sessions.py `6bf965d9…`；handler.py `e6b9eca7…`。完整六份 raw hash 以公开摘要为准。后续必须复核安装源码仍匹配，不用上游 moving branch 冒充当前证据。
 
@@ -37,13 +37,13 @@ R6-R8 的固定原件已由 R4 合法收尾删除，见 `.agents/work-items/evid
 
 只走容器回环 `127.0.0.1:8000`、Host `erp.internal`，不跟随重定向，不启用外部代理、不接受替代 URL。
 
-| 阶段 | 方法与路径 | 判定 |
-| --- | --- | --- |
-| 新认证 | 一次 POST `/api/method/login`，usr固定Administrator | 状态/JSON/唯一SID cookie符合合同，不能把200的MFA/口令重置挑战当成功；不自动提交OTP、重置或降级 |
-| 身份绑定 | GET `/api/method/frappe.auth.get_logged_user`，只携带该新SID | 必须实际返回Administrator，否则不运行采集器 |
-| 观察 | 原 `permission_execution.execute_guarded` | 原正常54 GET、最多64、120秒、32MiB及前后配置/代际/私有receipt不变；不合并认证与历史证明 |
-| 仅本次登出 | 一次 POST `/api/method/logout`，只携带该新SID | 不传其他user、不用force/clear_sessions；保留原生CSRF检查，不能设置ignore_csrf、伪造Origin或绕过验证 |
-| 登出核验 | 用同一旧SID GET身份接口 | 按已核Guest whitelist规则验证拒绝；只认可预定的未认证/PermissionError合同，不将网络错误、任意403/500或仍返回Administrator当成功 |
+| 阶段       | 方法与路径                                                   | 判定                                                                                                                            |
+| ---------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| 新认证     | 一次 POST `/api/method/login`，usr固定Administrator          | 状态/JSON/唯一SID cookie符合合同，不能把200的MFA/口令重置挑战当成功；不自动提交OTP、重置或降级                                  |
+| 身份绑定   | GET `/api/method/frappe.auth.get_logged_user`，只携带该新SID | 必须实际返回Administrator，否则不运行采集器                                                                                     |
+| 观察       | 原 `permission_execution.execute_guarded`                    | 原正常54 GET、最多64、120秒、32MiB及前后配置/代际/私有receipt不变；不合并认证与历史证明                                         |
+| 仅本次登出 | 一次 POST `/api/method/logout`，只携带该新SID                | 不传其他user、不用force/clear_sessions；保留原生CSRF检查，不能设置ignore_csrf、伪造Origin或绕过验证                             |
+| 登出核验   | 用同一旧SID GET身份接口                                      | 按已核Guest whitelist规则验证拒绝；只认可预定的未认证/PermissionError合同，不将网络错误、任意403/500或仍返回Administrator当成功 |
 
 正常总请求58：56 GET +2 POST；认证最多4次，原采集最多64，总最多68。每个认证响应限16KiB，不保存错误正文/Cookie或CSRF值；各认证HTTP有独立总时限（实施器需具备可验证的父进程/进程信号截止，而非仅socket idle timeout）。原取证子进程watchdog只终止本次子进程，不碰ERP worker。
 
