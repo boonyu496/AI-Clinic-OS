@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0414",
+  "correlation_id": "d9fdd368-4f97-4e6f-b3a3-5e1a99457e5e",
+  "causation_id": "360217e5-6f7b-4162-bc8d-d63361ad12b1",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0414/owner-authorization.md",
+        "integrity_sha256": "f9ddf621ce6aa7e1063b3afd57da965d67c8b883ee2edc15b6822d2de131cbc2",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-24T16:00:00Z",
+      "scope_hash": "536852aaabbb3520bac461cf8c0067397713a1ae245a9be85a18bb32bcd5ec59"
+    }
+  },
+  "message_id": "16a87736-55da-4a8b-b8aa-8788bfaa941b",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0414/owner-authorization.md",
+      "integrity_sha256": "f9ddf621ce6aa7e1063b3afd57da965d67c8b883ee2edc15b6822d2de131cbc2",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0414-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0414-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W01/W02/W24：复用现有合成夹具修复三份历史PG测试接线/来源声明，保留413质量绿源及全部录音，重绑统一版本复验",
+  "non_goals": [
+    "不改运行源码/录音/安全来源守卫/原冻结证据",
+    "不放宽原断言、不假称真实许可或真实外部通过",
+    "无真实外部运行/发布"
+  ],
+  "allowed_paths": [
+    "services/integration/src/testing/aci0239-postgres-vertical.test.ts",
+    "services/integration/src/testing/aci0242-postgres-licensed.test.ts",
+    "services/integration/src/testing/aci0243-postgres-closed-loop.test.ts",
+    "testing/overall/plan.json",
+    ".gitattributes",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/governance/ACI-0414-TEST-FIXTURE-SUCCESSOR.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0414.json",
+    ".agents/work-items/task-requests/ACI-0414.json",
+    ".agents/work-items/agent-outputs/ACI-0414.json",
+    ".agents/work-items/handoffs/ACI-0414.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0414/*"
+  ],
+  "forbidden_actions": [
+    "不得更改业务或规则来凑测试绿",
+    "不得伪造真实来源/许可、验收、VR/AP或外部结果"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0414/owner-authorization.md",
+      "integrity_sha256": "f9ddf621ce6aa7e1063b3afd57da965d67c8b883ee2edc15b6822d2de131cbc2",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "新exact候选及差异/原件保全/实际测试回执",
+    "其他AI完整diff补审及正式复核请求"
+  ],
+  "acceptance_criteria": [
+    "原4红例在受控414夹具后绿；全部19项0skip、许可缺失拒绝/撤回及原安全断言保持",
+    "全部运行源码/录音/413原件/APVR及规则原字节保持",
+    "新exact统一版本完整适用检查及独立复核，保留失败历史与外部未验项"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "d537e4d1f7ad89ce47da1ad2d5f246bb88bb4d8208861a2f753d746ee4c25911"
+}

@@ -180,6 +180,7 @@ describeWithPostgres("ACI-0243 isolated Postgres synthetic closed loop", () => {
     return {
       resolve: vi.fn().mockResolvedValue({
         id,
+        ...(role === "DOCTOR" ? { displayName: "合成测试医师" } : {}),
         roleAssignments: [{ role, ...scope, active: true }],
         clinicMemberships: [{ ...scope, active: true }],
         clinicalQualifications:
@@ -267,6 +268,16 @@ describeWithPostgres("ACI-0243 isolated Postgres synthetic closed loop", () => {
       findVitalSignByIdempotencyReference: vi.fn(),
       findConditionByIdempotencyReference: vi.fn(),
       findAllergyByIdempotencyReference: vi.fn(),
+      createSafetyObservation: vi
+        .fn()
+        .mockRejectedValue(
+          new Error("not exercised by this synthetic fixture"),
+        ),
+      confirmNoKnownAllergy: vi
+        .fn()
+        .mockRejectedValue(
+          new Error("not exercised by this synthetic fixture"),
+        ),
     };
   }
 
@@ -336,6 +347,16 @@ describeWithPostgres("ACI-0243 isolated Postgres synthetic closed loop", () => {
       safetyRulePackProvider: safetyProvider(),
       knowledgeReferenceCatalogRepository: catalog,
       prescriptionDraftRepository: drafts,
+      // Reuse the synthetic closed-loop note port; no draft is an unknown fact,
+      // never evidence of absent allergy. The existing safety evaluation remains.
+      encounterNoteRepository: {
+        findDraft: vi.fn().mockResolvedValue(undefined),
+        findDraftSummaries: vi.fn().mockResolvedValue([]),
+        saveDraft: vi.fn(),
+        confirmNote: vi.fn(),
+        correctNote: vi.fn(),
+        listRevisions: vi.fn().mockResolvedValue([]),
+      },
       medicationCandidateAuditRepository: audit,
       medicationCandidateRunRepository:
         new InMemoryMedicationCandidateRunRepository(),
@@ -464,7 +485,7 @@ describeWithPostgres("ACI-0243 isolated Postgres synthetic closed loop", () => {
                 "已知晓合成闭环隔离库安全检查未完成或未覆盖全部族",
             },
     });
-    expect(signed.statusCode).toBe(200);
+    expect(signed.statusCode, signed.json().error?.code).toBe(200);
     expect(clinicalGateway.syncFormalMedicationRequest).toHaveBeenCalledTimes(
       1,
     );

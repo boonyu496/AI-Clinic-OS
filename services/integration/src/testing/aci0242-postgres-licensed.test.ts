@@ -52,7 +52,7 @@ if (!emptyOwnerAllowlist.ok) {
 }
 
 describeWithPostgres(
-  "ACI-0242 isolated Postgres licensed path and withdraw",
+  "ACI-0242 isolated Postgres licensed-ingest rejection and synthetic withdraw",
   () => {
     const pool = new Pool({ connectionString: testDatabaseUrl });
     const database = new PostgresSqlDatabase(pool);
@@ -152,7 +152,7 @@ describeWithPostgres(
       });
       expect(releasesAfterIngest).toEqual([]);
 
-      await catalog.saveStagedRelease({
+      const softwareProbe = {
         release: {
           id: RELEASE_ID,
           tenantId,
@@ -209,6 +209,41 @@ describeWithPostgres(
           failureCode: null,
           recordedAt: "2026-09-19T06:20:00.000Z",
         },
+      } satisfies Parameters<typeof catalog.saveStagedRelease>[0];
+
+      // Preserve the original malformed licensed claim as a negative case.
+      const invalidReleaseId = "02420000-0242-4242-8242-000000000022";
+      await catalog.saveStagedRelease({
+        ...softwareProbe,
+        release: {
+          ...softwareProbe.release,
+          id: invalidReleaseId,
+          contentSha256: "e".repeat(64),
+        },
+        drugs: softwareProbe.drugs.map((drug) => ({
+          ...drug,
+          id: randomUUID(),
+          releaseId: invalidReleaseId,
+        })),
+        audit: {
+          ...softwareProbe.audit,
+          id: randomUUID(),
+          releaseId: invalidReleaseId,
+          contentSha256: "e".repeat(64),
+        },
+      });
+      // The withdraw positive case is explicitly synthetic, not licensed proof.
+      await catalog.saveStagedRelease({
+        ...softwareProbe,
+        release: {
+          ...softwareProbe.release,
+          sourceKind: "SYNTHETIC_TEST_ONLY",
+          licenseKind: "SYNTHETIC_TEST_ONLY",
+        },
+        drugs: softwareProbe.drugs.map((drug) => ({
+          ...drug,
+          dataSource: "NEDL_SYNTHETIC",
+        })),
       });
 
       const app = buildApp({
@@ -216,6 +251,25 @@ describeWithPostgres(
         knowledgeReferenceCatalogRepository: catalog,
       });
       apps.push(app);
+      const invalidReview = await app.inject({
+        method: "POST",
+        url: `/v1/knowledge/releases/${invalidReleaseId}/review`,
+        headers,
+        payload: { decision: "APPROVE", auditId: randomUUID() },
+      });
+      expect(invalidReview.statusCode).toBe(409);
+      expect(invalidReview.json().error.code).toBe(
+        "KNOWLEDGE_SOURCE_PROVENANCE_INVALID",
+      );
+      expect(
+        (
+          await catalog.getRelease({
+            tenantId,
+            clinicId,
+            releaseId: invalidReleaseId,
+          })
+        )?.reviewStatus,
+      ).toBe("DRAFT");
       const reviewed = await app.inject({
         method: "POST",
         url: `/v1/knowledge/releases/${RELEASE_ID}/review`,
@@ -233,6 +287,12 @@ describeWithPostgres(
       });
       expect(published.statusCode).toBe(200);
       expect(published.json().data.release.status).toBe("ACTIVE");
+      expect(published.json().data.release.sourceKind).toBe(
+        "SYNTHETIC_TEST_ONLY",
+      );
+      expect(published.json().data.release.licenseKind).toBe(
+        "SYNTHETIC_TEST_ONLY",
+      );
       const publishedIdentities = await listPublishedKnowledgeIdentities(
         catalog,
         { tenantId, clinicId },

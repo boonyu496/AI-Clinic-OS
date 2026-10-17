@@ -1,0 +1,15 @@
+{
+  "phase": "UNCOMMITTED_SCOPED_PRECHECK_BEFORE_FREEZE",
+  "base": "72dbabfb3d723d6ab4061d2251ff9146cc3a346c",
+  "targeted_pg": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "actual_report_sha256": "8cc1633f7641bf8ed81418dd359a7970ee0e0d5f9ffc25ee2317702239ea9076"
+  },
+  "fixture_tsc_exit": 0,
+  "actual_tsc_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "full_verify": "NOT_RUN_AT_SOURCE_FREEZE",
+  "formal_cursor_vr": "PENDING",
+  "release_authorized": false
+}

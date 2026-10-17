@@ -566,3 +566,6 @@ ACI-0373 | AWAITING_VALIDATION | codex@host | 账号材料草稿/UI | .agents/wo
 
 
 | ACI-0413 | IN_PROGRESS | Controlled lint custody and pure-format successor; no recording changes. |
+
+
+| ACI-0414 | IN_PROGRESS | Synthetic PG fixture successor; preserve runtime/recording/frozen evidence. |

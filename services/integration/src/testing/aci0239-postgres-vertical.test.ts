@@ -8,6 +8,10 @@ import {
   vi,
 } from "vitest";
 import { Pool } from "pg";
+import {
+  InMemoryMedicationCandidateApplyReceiptRepository,
+  InMemoryMedicationCandidateApplyWriter,
+} from "../adapters/medication-candidates/in-memory-medication-candidate-apply-receipt-repository.js";
 import { InMemoryMedicationCandidateAuditRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-audit-repository.js";
 import { InMemoryMedicationCandidateRunRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-run-repository.js";
 import { buildApp } from "../app.js";
@@ -270,6 +274,16 @@ describeWithPostgres(
         findVitalSignByIdempotencyReference: vi.fn(),
         findConditionByIdempotencyReference: vi.fn(),
         findAllergyByIdempotencyReference: vi.fn(),
+        createSafetyObservation: vi
+          .fn()
+          .mockRejectedValue(
+            new Error("not exercised by this synthetic fixture"),
+          ),
+        confirmNoKnownAllergy: vi
+          .fn()
+          .mockRejectedValue(
+            new Error("not exercised by this synthetic fixture"),
+          ),
         ...overrides,
       };
     }
@@ -327,15 +341,28 @@ describeWithPostgres(
     function appWith(
       overrides: Parameters<typeof buildApp>[0] = {},
     ): ReturnType<typeof buildApp> {
+      const audit =
+        overrides.medicationCandidateAuditRepository ??
+        new InMemoryMedicationCandidateAuditRepository();
+      const receipts =
+        overrides.medicationCandidateApplyReceiptRepository ??
+        new InMemoryMedicationCandidateApplyReceiptRepository();
+      const draftRepository = overrides.prescriptionDraftRepository ?? drafts;
       const app = buildApp({
         principalResolver: principalFor("DOCTOR", "reviewer-aci0239"),
         clinicalGateway: gateway(),
         clinicalRecordGateway: records(),
         safetyRulePackProvider: safetyProvider(),
         knowledgeReferenceCatalogRepository: catalog,
-        prescriptionDraftRepository: drafts,
-        medicationCandidateAuditRepository:
-          new InMemoryMedicationCandidateAuditRepository(),
+        prescriptionDraftRepository: draftRepository,
+        medicationCandidateAuditRepository: audit,
+        medicationCandidateApplyReceiptRepository: receipts,
+        medicationCandidateApplyWriter:
+          new InMemoryMedicationCandidateApplyWriter({
+            receipts,
+            drafts: draftRepository,
+            audit,
+          }),
         medicationCandidateRunRepository:
           new InMemoryMedicationCandidateRunRepository(),
         medicationCandidateProposer: proposer(),

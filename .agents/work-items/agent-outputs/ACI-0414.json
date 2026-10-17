@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0.0",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "verification-release"
+  ],
+  "claim_status": "DRAFT",
+  "work_item_id": "ACI-0414",
+  "correlation_id": "d9fdd368-4f97-4e6f-b3a3-5e1a99457e5e",
+  "causation_id": "16a87736-55da-4a8b-b8aa-8788bfaa941b",
+  "message_id": "e43c3965-556c-48c0-8c4c-d02ac10b2c16",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0414/owner-authorization.md",
+        "integrity_sha256": "f9ddf621ce6aa7e1063b3afd57da965d67c8b883ee2edc15b6822d2de131cbc2",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-24T16:00:00Z",
+      "scope_hash": "536852aaabbb3520bac461cf8c0067397713a1ae245a9be85a18bb32bcd5ec59"
+    }
+  },
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0414/owner-authorization.md",
+      "integrity_sha256": "f9ddf621ce6aa7e1063b3afd57da965d67c8b883ee2edc15b6822d2de131cbc2",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0414-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0414-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "summary": "冻结前实施记录：三历史PG夹具受控修复，19项PG/0skip与显式test tsc通过；保留原红例及413/录音/所有运行源码。最终exact完整verify另记，不预填通过。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0414-TEST-FIXTURE-SUCCESSOR.md",
+      "integrity_sha256": "735c3f17232b40f76853e2c91cf70ead489f7c90eee32ae3160b45baa9ad1593",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0414/precheck.json",
+      "integrity_sha256": "8b2f3517759c008ccc4868e1ef06c75a6dce8d4f07cc5349d30414a714ca5e24",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ExistingSyntheticPostgresFixtureSuccessor@ACI-0414"
+  ],
+  "risk_and_fallback": "GO_LIVE_WITHHELD；本地合成fixture/许可声明不等于真实许可、真实外部或临床验收；正式Cursor VR/owner接受待完成。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "原4红例在受控414夹具后绿；全部19项0skip、许可缺失拒绝/撤回及原安全断言保持",
+      "全部运行源码/录音/413原件/APVR及规则原字节保持",
+      "新exact统一版本完整适用检查及独立复核，保留失败历史与外部未验项"
+    ],
+    "blocked_by": [
+      "final exact verify pending at source freeze",
+      "formal Cursor VR and owner acceptance",
+      "actual external/physical/runtime groups"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0414/precheck.json",
+      "integrity_sha256": "8b2f3517759c008ccc4868e1ef06c75a6dce8d4f07cc5349d30414a714ca5e24",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0414/review-request.md",
+      "integrity_sha256": "6ba36bab41b9b4ba9b3f3546e962ff6fe98352bac92238832a1f3f89266a0089",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0414/owner-authorization.md",
+      "integrity_sha256": "f9ddf621ce6aa7e1063b3afd57da965d67c8b883ee2edc15b6822d2de131cbc2",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "6410050043f4038a1c9de12f110723391c7402f4b6f4cca165d20a89f19c9b3b"
+}

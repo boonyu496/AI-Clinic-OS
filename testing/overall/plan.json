@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "work_item_id": "ACI-0413",
-  "purpose": "Exact integrated test successor of ACI-0412; technical lint custody and pure formatting only; not formal release activation or acceptance",
+  "work_item_id": "ACI-0414",
+  "purpose": "Exact integrated test successor: preserved runtime and recording; three synthetic PG fixture repairs only; no formal acceptance or release activation",
   "base_source": "727512eea09cd1c00e9a241caa7cdf6ee43d3e0e",
   "accepted_business_source": "00f85edeb7eab05c9a556747359633f43d5136a9",
   "recording_source": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
@@ -121,6 +121,10 @@
     {
       "path": ".agents/work-items/evidence/ACI-0413/lint-custody.json",
       "sha256": "b2b8a86d54a15f307e95a70112770eeadcd419a1786d4c5f59bfc664cb0a4487"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0414/owner-authorization.md",
+      "sha256": "f9ddf621ce6aa7e1063b3afd57da965d67c8b883ee2edc15b6822d2de131cbc2"
     }
   ],
   "overrides": {
@@ -129,7 +133,7 @@
     ".agents/scripts/overall-test-version.test.mjs": "f62562b50b2b6f7d9d82f306b1226b8c680e340e38e68b41393dc218e7724a35",
     ".agents/scripts/source-lint-successor.mjs": "b38ec461119d39e37bcfa73acedc1043a06c091abbc1026454d301a42cd53c44",
     ".agents/scripts/source-lint-successor.test.mjs": "cb193faa49a2d703d8e3bc8a9078eaa78b54e6bc30b0e8ae88a9876633ebbb68",
-    ".gitattributes": "66fcb06e75582635d67af1ebb22403cf27dd64f52bdff7a574b1076050c35ed6",
+    ".gitattributes": "55521897633415e41d3d7df65ffe9ade87a55f6cbf02792c19306d66a28f2213",
     "infra/operations/aci-0411/r5/owner-approval.template.json": "1a46ceb60a15711d8d9191fd1171c43cf1c8c16d5b9ad8495aa9e98156467644",
     "package.json": "b7276b8dc36414e83d5635acd05430a1f9d59b0e59736f317d61aff066d1c760",
     "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts": "2d28628819bcf20275c9190be45cf4f78d589d4a5610d937b0438928b6a7bc93",
@@ -140,6 +144,9 @@
     "services/integration/src/ports/clinical-scribe-capture-repository.ts": "4c24365af5b7ea996e44d19250a746838c030d5efaffab5dda7b6ae7a01ead0e",
     "services/integration/src/routes/aci0412-scribe-recovery.test.ts": "5bcf81211282829bff153c8d4b7f4ec6a292ef00580d355fa790ce4067e66a04",
     "services/integration/src/routes/clinical-scribe.ts": "87d480f7a75d142ad4cee2fdf48a4fb10232fe4ffc670440d8b0baf9b9e87f46",
+    "services/integration/src/testing/aci0239-postgres-vertical.test.ts": "8067de01fe7bbe6e32f9ebf19327735588256f77c246c92537918dd4ade9aa5b",
+    "services/integration/src/testing/aci0242-postgres-licensed.test.ts": "33dc27810bb88a567d210e77452d206e7c8bdb95568b954464600593e5afe6d2",
+    "services/integration/src/testing/aci0243-postgres-closed-loop.test.ts": "677d2da46c70fe389f7fb5f444771ec382edd46bedd2d7edb842a1a6b0419c60",
     "services/integration/tsconfig.audit-test.json": "0e0331eaa5f75d0476907637fe21b544259ae629b5e133aedc049f157032569f",
     "testing/overall/README.md": "406cad4919935e757ffdd68935bd766e92a212e081416857c6f61669e5a961b8"
   }

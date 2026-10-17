@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0414",
+  "title": "历史PostgreSQL合成测试夹具受控后继",
+  "construction_phase": "INTEGRATION",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W01/W02/W24：复用现有合成夹具修复三份历史PG测试接线/来源声明，保留413质量绿源及全部录音，重绑统一版本复验",
+  "non_goals": [
+    "不改运行源码/录音/安全来源守卫/原冻结证据",
+    "不放宽原断言、不假称真实许可或真实外部通过",
+    "无真实外部运行/发布"
+  ],
+  "allowed_paths": [
+    "services/integration/src/testing/aci0239-postgres-vertical.test.ts",
+    "services/integration/src/testing/aci0242-postgres-licensed.test.ts",
+    "services/integration/src/testing/aci0243-postgres-closed-loop.test.ts",
+    "testing/overall/plan.json",
+    ".gitattributes",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/governance/ACI-0414-TEST-FIXTURE-SUCCESSOR.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0414.json",
+    ".agents/work-items/task-requests/ACI-0414.json",
+    ".agents/work-items/agent-outputs/ACI-0414.json",
+    ".agents/work-items/handoffs/ACI-0414.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/evidence/ACI-0414/*"
+  ],
+  "forbidden_actions": [
+    "不得更改业务或规则来凑测试绿",
+    "不得伪造真实来源/许可、验收、VR/AP或外部结果"
+  ],
+  "acceptance_criteria": [
+    "原4红例在受控414夹具后绿；全部19项0skip、许可缺失拒绝/撤回及原安全断言保持",
+    "全部运行源码/录音/413原件/APVR及规则原字节保持",
+    "新exact统一版本完整适用检查及独立复核，保留失败历史与外部未验项"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0414.json",
+    "integrity_sha256": "4c16963d957427c9c955a937a0295bf0b38fb4ed0e05ea47cd5ee55433749443"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0414/owner-authorization.md",
+    "integrity_sha256": "f9ddf621ce6aa7e1063b3afd57da965d67c8b883ee2edc15b6822d2de131cbc2"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0414.json",
+    "integrity_sha256": "a0d8314e379d0a6a1cd74e8f73fc7839b4d2c798a4432b9e5f31016932570a1d"
+  },
+  "integrity_sha256": "cad11f30c299b8a2e618ba8b7f84483868b2353cdc254d2be94371266cd56a6d"
+}

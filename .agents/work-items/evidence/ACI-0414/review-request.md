@@ -1,0 +1,5 @@
+# ACI-0414 独立复核请求
+
+实施codex@host，正式验证cursor@host。完整base72dbabfb3d723d6ab4061d2251ff9146cc3a346c至candidate.json新source；累计整体base727512eea09cd1c00e9a241caa7cdf6ee43d3e0e。核全部差异、三fixture类型与同一audit/drafts/receipts接线、原断言保留、无note不等于无过敏、合成医生身份和许可负例/合成撤回分离。不得把合成许可声明当真实许可证明。
+
+独立检查原413/0340/旧APVR/录音及所有运行源码字节保持、统一plan七组不变与所有overrides；重跑既有19PG及tsc/完整verify的适用部分，分列外部skip，保存正式VR。子代理补审/实施者自测不代Cursor签名或owner接受，禁止复用旧411批准或真实外部运行。

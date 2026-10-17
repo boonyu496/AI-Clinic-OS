@@ -96,7 +96,8 @@
         "ACI-0358",
         "ACI-0367",
         "ACI-0412",
-        "ACI-0413"
+        "ACI-0413",
+        "ACI-0414"
       ],
       "allowed_change_paths": [
         "apps/doctor-web/src/AppPrescriptionPanel.tsx",
@@ -285,7 +286,15 @@
         "docs/adr/ADR-INDEX.md",
         "docs/governance/ACI-0411-R6-R9-SESSION-ACQUISITION.md",
         "docs/governance/NEXT-TASK-ROADMAP.md",
-        "infra/operations/aci-0411/r5/owner-approval.template.json"
+        "infra/operations/aci-0411/r5/owner-approval.template.json",
+        "services/integration/src/testing/aci0239-postgres-vertical.test.ts",
+        "services/integration/src/testing/aci0242-postgres-licensed.test.ts",
+        "services/integration/src/testing/aci0243-postgres-closed-loop.test.ts",
+        "docs/governance/ACI-0414-TEST-FIXTURE-SUCCESSOR.md",
+        ".agents/work-items/ACI-0414.json",
+        ".agents/work-items/task-requests/ACI-0414.json",
+        ".agents/work-items/agent-outputs/ACI-0414.json",
+        ".agents/work-items/handoffs/ACI-0414.md"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
