@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-20T23:51:15.2908028+08:00",
+  "work_item": "ACI-0478",
+  "status": "UNREVIEWED_SOURCE_SNAPSHOT",
+  "parent_sha": "5d4b27f8296d764ea2de5d1016bb046e5038346f",
+  "candidate_sha": "141dda97a1f85b678231ba731459c78687b6ef1c",
+  "tree_sha": "8c8ee8c24aaaa9e17474a75487221d572736eeb8",
+  "paths": [
+    {
+      "path": "services/integration/src/app.ts",
+      "raw_sha256": "bc91b05be53014b39738c13e218849371a3371ec27eea11e1df8d71452e862a2"
+    },
+    {
+      "path": "services/integration/src/routes/platform-drug-references.ts",
+      "raw_sha256": "fb01264c0d4e2286d89620b253bd74e83b09112576a97b0c4cd4027b11330057"
+    },
+    {
+      "path": "services/integration/src/routes/platform-drug-references.test.ts",
+      "raw_sha256": "d011fc3dc4734925401f4eb0c9d128d4b3a1e504c9c30960c337ea50c915bf5c"
+    },
+    {
+      "path": "services/integration/src/domain/platform-drug-reference.ts",
+      "raw_sha256": "da717c28b4092be61e34e679a00c884f9f2d9a72ba794108be92c6a3e131dd63"
+    },
+    {
+      "path": "services/integration/src/domain/platform-drug-reference.test.ts",
+      "raw_sha256": "aba10dbc568aaa5c581961c92bb525080ee2f6ebafc11803561aedbb7a618b7f"
+    },
+    {
+      "path": "services/integration/src/domain/platform-drug-reference-catalog.ts",
+      "raw_sha256": "d1b0288fc1cdb857723ed92727304dad1ca5aa91b4aea126ae13ba4101954bb8"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-platform-drug-reference-store.ts",
+      "raw_sha256": "b68afc28f45a68b8af08717f61b9f83268b76a7983bb1f0b26c8525ddf1602b2"
+    },
+    {
+      "path": "services/integration/migrations/0081_platform_drug_reference.sql",
+      "raw_sha256": "b72e15174b61f54fd00c9919fd7590d65c022543dc9ce976f74c6a7de7fc28c8"
+    },
+    {
+      "path": "docs/adr/ADR-056-PLATFORM-DRUG-REFERENCE-CALL.md",
+      "raw_sha256": "fdd27092f40a0d42fa98becc72b565d39a47c7019f90b407f50595fcb7490101"
+    },
+    {
+      "path": "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "raw_sha256": "b7e331cfcadcdbaa218de9fc5c818e2cee909d695c4b6066bf4d3d0530affe1f"
+    }
+  ],
+  "shared_head_unchanged": true,
+  "shared_index_unchanged": true,
+  "no_business_files_written": true,
+  "scope": "W12 / REQ-W12 / ADR-056: persistence, trusted caller binding and audit repair preparation only",
+  "implementation_author": "cursor@host per handoff; snapshot creator is coordinator, not code author",
+  "ready_for_tests": false
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0478",
+  "at": "2026-10-20T15:54:01.134Z",
+  "record_kind": "DEVELOPMENT_AUTHORIZATION_ONLY",
+  "issuer": "project_owner@ai-clinic-os",
+  "source": "Direct user message in current Codex chat",
+  "quote": "Cursor CLI已经装好，现在由你进行测试，并且来完成这个诊所系统saas的开发",
+  "scope": "Codex coordination and independent code review; Cursor implementation of existing V1 obligations, starting with W12 ADR-056 platform-reference defects. Local isolated source and synthetic tests only.",
+  "excluded": [
+    "No owner final acceptance inferred",
+    "No clinical cosign or knowledge/source license inferred",
+    "No production deployment or old runtime grant reuse"
+  ],
+  "policy": "AGENTS.md and existing accepted-release freeze rules remain effective",
+  "integrity_sha256": "c4fd029663e6c699c133cd9a59911e89899a610df6c8c9176f0dd5c5979d977a"
+}

@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-20T15:57:13.832Z",
+  "authority": "Direct owner message in current chat",
+  "quote": "W12药品的使用说明这些以平台级为准除非单个诊所的才归属单个诊所，而不是以单个诊所为准",
+  "coordination": "Codex负责总指挥复核验证，Cursor负责代码实施；技术问题协商，方向性问题由所有者决定；节省token。",
+  "interpretation": "Common drug instructions, pharmacopoeia, public official medication guidance and common classics are platform-managed source versions; clinic-authored/private material remains tenant/clinic scoped. Platform management is not a copyright claim or clinical approval.",
+  "not_authorized": [
+    "No source-license fabrication",
+    "No automatic clinical publication or production deployment",
+    "No merging patient data into shared knowledge"
+  ],
+  "integrity_sha256": "e9f201b463d5c7ae205b7e4dce521c0f37980deda83128a54a339dec54afb1b8"
+}
