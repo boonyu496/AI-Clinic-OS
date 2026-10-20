@@ -9,6 +9,10 @@ import {
   type ClinicDrugRegimenOverlay,
   type PlatformDrugReference,
 } from "../domain/platform-drug-reference.js";
+import {
+  isPlatformInstructionCurrentlyEligible,
+  type PlatformEligibilityEventKind,
+} from "../domain/platform-knowledge-scope.js";
 import { AppError } from "../errors.js";
 import type {
   PlatformDrugReferenceCallInput,
@@ -51,6 +55,12 @@ type VersionRow = {
   publication_status: NonNullable<PlatformDrugReference["publicationStatus"]>;
   reviewed_by: string | null;
   reviewed_at: Date | string | null;
+  imported_by?: string | null;
+};
+
+type EligibilityRow = {
+  event_kind: PlatformEligibilityEventKind;
+  effective_at: Date | string;
 };
 
 type ReadRow = {
@@ -112,6 +122,7 @@ function mapIdentity(row: IdentityRow): PlatformDrugReference {
 function mapWithVersion(
   identity: IdentityRow,
   version: VersionRow | undefined,
+  currentlyEligible = true,
 ): PlatformDrugReference {
   const base = mapIdentity(identity);
   if (!version) return base;
@@ -122,10 +133,57 @@ function mapWithVersion(
     instructionText: version.instruction_text,
     contentSha256: version.content_sha256,
     licenseStatus: version.license_status,
+    licenseKind: version.license_kind,
     validUntil: iso(version.valid_until),
     publicationStatus: version.publication_status,
     reviewStatus: version.review_status,
+    sourceUri: version.source_uri,
+    sourceLocator: version.source_locator,
+    importedBy: version.imported_by ?? null,
+    reviewedBy: version.reviewed_by,
+    reviewedAt: iso(version.reviewed_at),
+    currentlyEligible,
   });
+}
+
+async function lockOperation(
+  sql: SqlExecutor,
+  input: {
+    tenantId: string;
+    clinicId: string;
+    operationId: string;
+    action: string;
+  },
+): Promise<void> {
+  await sql.query(`SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    JSON.stringify([
+      input.tenantId,
+      input.clinicId,
+      input.operationId,
+      input.action,
+    ]),
+  ]);
+}
+
+async function loadEligibility(
+  sql: SqlExecutor,
+  versionId: string,
+  nowIso: string,
+): Promise<boolean> {
+  const { rows } = await sql.query<EligibilityRow>(
+    `SELECT event_kind, effective_at
+       FROM platform_drug_instruction_eligibility_event
+      WHERE version_id = $1
+      ORDER BY effective_at ASC, created_at ASC`,
+    [versionId],
+  );
+  return isPlatformInstructionCurrentlyEligible(
+    rows.map((row) => ({
+      eventKind: row.event_kind,
+      effectiveAt: iso(row.effective_at) ?? "",
+    })),
+    nowIso,
+  );
 }
 
 async function insertAudit(
@@ -237,7 +295,8 @@ export class PostgresPlatformDrugReferenceStore
     const { rows } = await sql.query<VersionRow>(
       `SELECT version_id, reference_id, version_label, source_kind, instruction_text,
               content_sha256, source_uri, source_locator, license_kind, license_status,
-              valid_until, review_status, publication_status, reviewed_by, reviewed_at
+              valid_until, review_status, publication_status, reviewed_by, reviewed_at,
+              imported_by
          FROM platform_drug_instruction_version
         WHERE reference_id = $1
         ORDER BY created_at DESC, version_id DESC
@@ -254,7 +313,8 @@ export class PostgresPlatformDrugReferenceStore
     const { rows } = await sql.query<VersionRow>(
       `SELECT version_id, reference_id, version_label, source_kind, instruction_text,
               content_sha256, source_uri, source_locator, license_kind, license_status,
-              valid_until, review_status, publication_status, reviewed_by, reviewed_at
+              valid_until, review_status, publication_status, reviewed_by, reviewed_at,
+              imported_by
          FROM platform_drug_instruction_version
         WHERE version_id = $1`,
       [versionId],
@@ -262,7 +322,7 @@ export class PostgresPlatformDrugReferenceStore
     return rows[0];
   }
 
-  async list(): Promise<readonly PlatformDrugReference[]> {
+  async list(nowIso = new Date().toISOString()): Promise<readonly PlatformDrugReference[]> {
     const { rows } = await this.database.query<IdentityRow>(
       `SELECT reference_id, approval_number, generic_name, dosage_form, strength,
               manufacturer, content_sha256
@@ -272,8 +332,14 @@ export class PostgresPlatformDrugReferenceStore
     );
     const merged: PlatformDrugReference[] = [];
     for (const identity of rows) {
-      const version = await this.loadLatestVersion(this.database, identity.reference_id);
-      merged.push(mapWithVersion(identity, version));
+      const version = await this.loadLatestVersion(
+        this.database,
+        identity.reference_id,
+      );
+      const eligible = version
+        ? await loadEligibility(this.database, version.version_id, nowIso)
+        : true;
+      merged.push(mapWithVersion(identity, version, eligible));
     }
     return merged;
   }
@@ -294,6 +360,12 @@ export class PostgresPlatformDrugReferenceStore
     );
     try {
       return await this.database.transaction(async (sql) => {
+        await lockOperation(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "CALL",
+        });
         const receipt = await loadReceipt(sql, {
           tenantId: input.tenantId,
           clinicId: input.clinicId,
@@ -312,10 +384,6 @@ export class PostgresPlatformDrugReferenceStore
             };
           }
           const stored = receipt.result_json as {
-            reference: PlatformDrugReference;
-            read: PlatformDrugReferenceCallResult extends { ok: true }
-              ? PlatformDrugReferenceCallResult & { ok: true }
-              : never;
             readRecord: {
               id: string;
               referenceId: string;
@@ -344,7 +412,10 @@ export class PostgresPlatformDrugReferenceStore
           const version = stored.readRecord.versionId
             ? await this.loadVersionById(sql, stored.readRecord.versionId)
             : undefined;
-          const reference = mapWithVersion(identity, version);
+          const eligible = version
+            ? await loadEligibility(sql, version.version_id, input.readAt)
+            : true;
+          const reference = mapWithVersion(identity, version, eligible);
           const domain = readPlatformDrugReference({
             reference,
             tenantId: stored.readRecord.tenantId,
@@ -395,7 +466,10 @@ export class PostgresPlatformDrugReferenceStore
           };
         }
         const version = await this.loadLatestVersion(sql, input.referenceId);
-        const reference = mapWithVersion(identity, version);
+        const eligible = version
+          ? await loadEligibility(sql, version.version_id, input.readAt)
+          : true;
+        const reference = mapWithVersion(identity, version, eligible);
         const domain = readPlatformDrugReference({
           reference,
           tenantId: input.tenantId,
@@ -514,6 +588,12 @@ export class PostgresPlatformDrugReferenceStore
     );
     try {
       return await this.database.transaction(async (sql) => {
+        await lockOperation(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "OVERLAY_SAVE",
+        });
         const receipt = await loadReceipt(sql, {
           tenantId: input.tenantId,
           clinicId: input.clinicId,
@@ -564,7 +644,10 @@ export class PostgresPlatformDrugReferenceStore
           };
         }
         const version = await this.loadLatestVersion(sql, input.referenceId);
-        const reference = mapWithVersion(identity, version);
+        const eligible = version
+          ? await loadEligibility(sql, version.version_id, new Date().toISOString())
+          : true;
+        const reference = mapWithVersion(identity, version, eligible);
         const domain = createClinicDrugRegimenOverlay({
           overlayId: input.overlayId,
           reference,
@@ -671,6 +754,12 @@ export class PostgresPlatformDrugReferenceStore
     });
     try {
       return await this.database.transaction(async (sql) => {
+        await lockOperation(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "OVERLAY_READ",
+        });
         const receipt = await loadReceipt(sql, {
           tenantId: input.tenantId,
           clinicId: input.clinicId,

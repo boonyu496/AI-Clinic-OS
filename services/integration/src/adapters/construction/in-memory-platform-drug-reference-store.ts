@@ -20,6 +20,10 @@ import type {
   PlatformDrugReferenceOverlayWriteResult,
   PlatformDrugReferenceStore,
 } from "../../ports/platform-drug-reference-store.js";
+import {
+  isPlatformInstructionCurrentlyEligible,
+  type PlatformEligibilityEventKind,
+} from "../../domain/platform-knowledge-scope.js";
 
 export interface StoredPlatformDrugReferenceRead extends PlatformDrugReferenceRead {
   id: string;
@@ -69,7 +73,14 @@ export class InMemoryPlatformDrugReferenceStore
   private readonly callReceipts = new Map<string, CallReceipt>();
   private readonly overlayWriteReceipts = new Map<string, OverlayWriteReceipt>();
   private readonly overlayReadReceipts = new Map<string, OverlayReadReceipt>();
+  private readonly eligibility = new Map<
+    string,
+    { eventKind: PlatformEligibilityEventKind; effectiveAt: string }[]
+  >();
+  private readonly opChains = new Map<string, Promise<unknown>>();
   private auditFail = false;
+  /** 测试钩子：同键交叠时挂起首个临界区。 */
+  holdFirstCriticalSection: Promise<void> | null = null;
 
   constructor(
     catalog: readonly PlatformDrugReference[] = platformDrugReferenceCatalog,
@@ -91,9 +102,10 @@ export class InMemoryPlatformDrugReferenceStore
       versionLabel: string;
       contentSha256: string;
     },
-  ): void {
+  ): string {
     const identity = this.identities.get(referenceId);
     if (!identity) throw new Error("PLATFORM_REFERENCE_NOT_FOUND");
+    const versionId = `${referenceId}|${version.versionLabel}|${version.contentSha256}`;
     const list = this.versions.get(referenceId) ?? [];
     list.push(
       normalizePlatformDrugReference({
@@ -103,6 +115,33 @@ export class InMemoryPlatformDrugReferenceStore
       }),
     );
     this.versions.set(referenceId, list);
+    return versionId;
+  }
+
+  appendEligibilityEvent(
+    versionId: string,
+    eventKind: PlatformEligibilityEventKind,
+    effectiveAt: string,
+  ): void {
+    const list = this.eligibility.get(versionId) ?? [];
+    list.push({ eventKind, effectiveAt });
+    this.eligibility.set(versionId, list);
+  }
+
+  private withEligibility(
+    reference: PlatformDrugReference,
+    versionId: string | null,
+    nowIso: string,
+  ): PlatformDrugReference {
+    if (!versionId) return reference;
+    const eligible = isPlatformInstructionCurrentlyEligible(
+      this.eligibility.get(versionId) ?? [],
+      nowIso,
+    );
+    return normalizePlatformDrugReference({
+      ...reference,
+      currentlyEligible: eligible,
+    });
   }
 
   private latest(referenceId: string): PlatformDrugReference | undefined {
@@ -111,6 +150,11 @@ export class InMemoryPlatformDrugReferenceStore
     const list = this.versions.get(referenceId);
     if (!list || list.length === 0) return identity;
     return list[list.length - 1];
+  }
+
+  private versionIdOf(reference: PlatformDrugReference): string | null {
+    if (!reference.versionLabel || !reference.contentSha256) return null;
+    return `${reference.referenceId}|${reference.versionLabel}|${reference.contentSha256}`;
   }
 
   private byPinned(
@@ -130,13 +174,41 @@ export class InMemoryPlatformDrugReferenceStore
   }
 
   async list(): Promise<readonly PlatformDrugReference[]> {
-    return [...this.identities.keys()].map(
-      (id) => this.latest(id) as PlatformDrugReference,
-    );
+    const nowIso = new Date().toISOString();
+    return [...this.identities.keys()].map((id) => {
+      const latest = this.latest(id) as PlatformDrugReference;
+      return this.withEligibility(latest, this.versionIdOf(latest), nowIso);
+    });
   }
 
-  private opKey(tenantId: string, clinicId: string, operationId: string): string {
-    return `${tenantId}|${clinicId}|${operationId}`;
+  private opKey(
+    tenantId: string,
+    clinicId: string,
+    operationId: string,
+    action: string,
+  ): string {
+    return `${tenantId}|${clinicId}|${operationId}|${action}`;
+  }
+
+  private async serialize<T>(key: string, work: () => Promise<T>): Promise<T> {
+    const previous = this.opChains.get(key) ?? Promise.resolve();
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const chained = previous.catch(() => undefined).then(() => gate);
+    this.opChains.set(key, chained);
+    await previous.catch(() => undefined);
+    if (this.holdFirstCriticalSection) {
+      const hold = this.holdFirstCriticalSection;
+      this.holdFirstCriticalSection = null;
+      await hold;
+    }
+    try {
+      return await work();
+    } finally {
+      release();
+    }
   }
 
   private assertAudit(): void {
@@ -146,7 +218,13 @@ export class InMemoryPlatformDrugReferenceStore
   async recordCall(
     input: PlatformDrugReferenceCallInput,
   ): Promise<PlatformDrugReferenceCallResult> {
-    const key = this.opKey(input.tenantId, input.clinicId, input.operationId);
+    const key = this.opKey(
+      input.tenantId,
+      input.clinicId,
+      input.operationId,
+      "CALL",
+    );
+    return this.serialize(key, async () => {
     const hash = payloadHash(
       platformCallOperationPayload({
         tenantId: input.tenantId,
@@ -180,7 +258,11 @@ export class InMemoryPlatformDrugReferenceStore
         };
       }
       const domain = readPlatformDrugReference({
-        reference: pinned,
+        reference: this.withEligibility(
+          pinned,
+          receipt.result.read.versionId,
+          input.readAt,
+        ),
         tenantId: receipt.result.read.tenantId,
         clinicId: receipt.result.read.clinicId,
         practitionerId: receipt.result.read.practitionerId,
@@ -203,18 +285,16 @@ export class InMemoryPlatformDrugReferenceStore
       };
     }
 
-    const reference = this.latest(input.referenceId);
-    if (!reference) {
+    const latest = this.latest(input.referenceId);
+    if (!latest) {
       return {
         ok: false,
         code: "PLATFORM_REFERENCE_NOT_FOUND",
         message: "平台药品参考不存在。",
       };
     }
-    const versionId =
-      reference.versionLabel != null
-        ? `${reference.referenceId}|${reference.versionLabel}|${reference.contentSha256}`
-        : null;
+    const versionId = this.versionIdOf(latest);
+    const reference = this.withEligibility(latest, versionId, input.readAt);
     const result = readPlatformDrugReference({
       reference,
       tenantId: input.tenantId,
@@ -257,12 +337,19 @@ export class InMemoryPlatformDrugReferenceStore
       result: okResult,
     });
     return okResult;
+    });
   }
 
   async saveOverlay(
     input: PlatformDrugReferenceOverlayWriteInput,
   ): Promise<PlatformDrugReferenceOverlayWriteResult> {
-    const key = this.opKey(input.tenantId, input.clinicId, input.operationId);
+    const key = this.opKey(
+      input.tenantId,
+      input.clinicId,
+      input.operationId,
+      "OVERLAY_SAVE",
+    );
+    return this.serialize(key, async () => {
     const hash = payloadHash(
       platformOverlayWriteOperationPayload({
         tenantId: input.tenantId,
@@ -350,12 +437,19 @@ export class InMemoryPlatformDrugReferenceStore
       result: okResult,
     });
     return okResult;
+    });
   }
 
   async readOverlay(
     input: PlatformDrugReferenceOverlayReadInput,
   ): Promise<PlatformDrugReferenceOverlayReadResult> {
-    const key = this.opKey(input.tenantId, input.clinicId, input.operationId);
+    const key = this.opKey(
+      input.tenantId,
+      input.clinicId,
+      input.operationId,
+      "OVERLAY_READ",
+    );
+    return this.serialize(key, async () => {
     const hash = payloadHash({
       tenantId: input.tenantId,
       clinicId: input.clinicId,
@@ -410,6 +504,7 @@ export class InMemoryPlatformDrugReferenceStore
       result: okResult,
     });
     return okResult;
+    });
   }
 
   readCount(): number {

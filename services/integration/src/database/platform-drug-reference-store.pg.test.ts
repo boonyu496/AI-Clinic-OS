@@ -5,7 +5,7 @@
  */
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { readFile } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { Pool } from "pg";
 import {
   PostgresSqlDatabase,
@@ -58,6 +58,15 @@ beforeAll(async () => {
     await readFile(
       new URL(
         "../../migrations/0083_platform_drug_instruction_versions.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0084_platform_drug_instruction_eligibility.sql",
         import.meta.url,
       ),
       "utf8",
@@ -127,3 +136,48 @@ it("persists call+audit atomically and keeps seeded identities as non-clinical d
   });
   expect(hidden.ok).toBe(false);
 });
+
+it("F06: ACTIVE flags without source/reviewer/license provenance stay non-clinical", async () => {
+  const sha = createHash("sha256").update("pg-f06-body").digest("hex");
+  await pool.query(
+    `INSERT INTO platform_drug_instruction_version (
+       version_id, reference_id, version_label, source_kind, instruction_text,
+       content_sha256, source_uri, source_locator, license_kind, license_status,
+       valid_until, review_status, publication_status, reviewed_by, reviewed_at, imported_by
+     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
+    [
+      `ver-f06-${randomUUID()}`,
+      "DRAFT-81005944F111",
+      "f06-v1",
+      "PRODUCT_INSTRUCTION",
+      "不应临床可用正文",
+      sha,
+      null,
+      null,
+      "UNKNOWN",
+      "AUTHORIZED",
+      null,
+      "APPROVED",
+      "ACTIVE",
+      null,
+      null,
+      null,
+    ],
+  );
+  const result = await store().recordCall({
+    operationId: `op-f06-${randomUUID()}`,
+    referenceId: "DRAFT-81005944F111",
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-f06",
+    actorId: "doctor-pg",
+    practitionerId: "PractitionerRole/doctor-pg",
+    practitionerReference: "PractitionerRole/doctor-pg",
+    encounterId: "enc-pg-f06",
+    correlationId: `corr-${randomUUID()}`,
+    readAt: "2026-10-20T16:00:00.000Z",
+  });
+  expect(result.ok).toBe(true);
+  if (!result.ok) return;
+  expect(result.clinicallyUsable).toBe(false);
+});
+

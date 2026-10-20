@@ -9,7 +9,7 @@
 - 诊所私有补充：tenant/clinic 隔离，不回写平台行；普通诊所发布平台内容被拒绝。
 - 迁移：`0081`/`0082` 字节不改；加法 `0083_platform_drug_instruction_versions.sql`（不可变多版本+操作回执）。
 - 装配：真实 `server.ts` 在有 `DATABASE_URL` 时注入 `PostgresPlatformDrugReferenceStore`；缺配置 503；内存实现仅测试显式注入。
-- VR-047801 F01-F05 候选返修：原始禁字段先拒、幂等去服务器时间并绑 actor、普通 API 屏蔽未许可正文、版本钉扎、A 后 B 再重放 A 不覆盖 B。原 FAIL 保留，未自签通过。
+- VR-047801/802：F01-F05 已返修；F06 临床可用复用 provenance 契约（来源/许可引用/独立审查，仅 PRODUCT_INSTRUCTION）；F07 `0084` 负向资格事件且 list/call/钉扎重放复查；F08 同键 `pg_advisory_xact_lock`/内存串行。原 FAIL 保留，未自签通过。
 
 ## 非目标
 

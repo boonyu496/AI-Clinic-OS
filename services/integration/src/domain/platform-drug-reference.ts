@@ -39,9 +39,17 @@ export interface PlatformDrugReference {
   versionLabel?: string | null;
   instructionText?: string | null;
   licenseStatus?: PlatformLicenseStatus;
+  licenseKind?: string | null;
   validUntil?: string | null;
   publicationStatus?: PlatformPublicationStatus;
   reviewStatus?: PlatformReviewStatus;
+  sourceUri?: string | null;
+  sourceLocator?: string | null;
+  importedBy?: string | null;
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
+  /** 0084 当前有效性；由仓储按事件重算。 */
+  currentlyEligible?: boolean;
 }
 
 export interface PlatformDrugReferenceRead {
@@ -90,9 +98,16 @@ export type NormalizedPlatformDrugReference = PlatformDrugReference & {
   versionLabel: string | null;
   instructionText: string | null;
   licenseStatus: PlatformLicenseStatus;
+  licenseKind: string | null;
   validUntil: string | null;
   publicationStatus: PlatformPublicationStatus;
   reviewStatus: PlatformReviewStatus;
+  sourceUri: string | null;
+  sourceLocator: string | null;
+  importedBy: string | null;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  currentlyEligible: boolean;
 };
 
 /** 将仅身份行补齐为草稿元数据；不编造说明书正文或发布状态。 */
@@ -119,10 +134,55 @@ export function normalizePlatformDrugReference(
         ? draft.instructionText
         : partial.instructionText,
     licenseStatus: partial.licenseStatus ?? draft.licenseStatus,
+    licenseKind:
+      partial.licenseKind === undefined ? draft.licenseKind : partial.licenseKind,
     validUntil:
       partial.validUntil === undefined ? draft.validUntil : partial.validUntil,
     publicationStatus: partial.publicationStatus ?? draft.publicationStatus,
     reviewStatus: partial.reviewStatus ?? draft.reviewStatus,
+    sourceUri:
+      partial.sourceUri === undefined ? draft.sourceUri : partial.sourceUri,
+    sourceLocator:
+      partial.sourceLocator === undefined
+        ? draft.sourceLocator
+        : partial.sourceLocator,
+    importedBy:
+      partial.importedBy === undefined ? draft.importedBy : partial.importedBy,
+    reviewedBy:
+      partial.reviewedBy === undefined ? draft.reviewedBy : partial.reviewedBy,
+    reviewedAt:
+      partial.reviewedAt === undefined ? draft.reviewedAt : partial.reviewedAt,
+    currentlyEligible: partial.currentlyEligible !== false,
+  };
+}
+
+export function usabilityInputFromPlatformReference(
+  reference: NormalizedPlatformDrugReference,
+  nowIso: string,
+) {
+  return {
+    knowledgeScope: reference.knowledgeScope,
+    sourceKind: reference.sourceKind,
+    publicationStatus: reference.publicationStatus,
+    reviewStatus: reference.reviewStatus,
+    licenseStatus: reference.licenseStatus,
+    licenseKind: reference.licenseKind,
+    instructionText: reference.instructionText,
+    validUntil: reference.validUntil,
+    versionLabel: reference.versionLabel,
+    contentSha256: reference.contentSha256,
+    sourceUri: reference.sourceUri,
+    sourceLocator: reference.sourceLocator,
+    importedBy: reference.importedBy,
+    reviewedBy: reference.reviewedBy,
+    reviewedAt: reference.reviewedAt,
+    approvalNumber: reference.approvalNumber,
+    genericName: reference.genericName,
+    dosageForm: reference.dosageForm,
+    strength: reference.strength,
+    manufacturer: reference.manufacturer,
+    currentlyEligible: reference.currentlyEligible,
+    nowIso,
   };
 }
 
@@ -171,15 +231,9 @@ export function readPlatformDrugReference(input: {
       message: "调用平台药品参考必须记下诊所、医师和就诊。",
     };
   }
-  const clinicallyUsable = isClinicallyUsablePlatformInstruction({
-    knowledgeScope: reference.knowledgeScope,
-    publicationStatus: reference.publicationStatus,
-    reviewStatus: reference.reviewStatus,
-    licenseStatus: reference.licenseStatus,
-    instructionText: reference.instructionText,
-    validUntil: reference.validUntil,
-    nowIso: input.readAt,
-  });
+  const clinicallyUsable = isClinicallyUsablePlatformInstruction(
+    usabilityInputFromPlatformReference(reference, input.readAt),
+  );
   return {
     ok: true,
     reference,
@@ -290,15 +344,9 @@ export function clinicalInstructionFromPlatformReference(input: {
   | { ok: true; instructionText: string; clinicallyUsable: true }
   | Failed {
   const reference = normalizePlatformDrugReference(input.reference);
-  const result = clinicalPlatformInstructionOrAbstain({
-    knowledgeScope: reference.knowledgeScope,
-    publicationStatus: reference.publicationStatus,
-    reviewStatus: reference.reviewStatus,
-    licenseStatus: reference.licenseStatus,
-    instructionText: reference.instructionText,
-    validUntil: reference.validUntil,
-    nowIso: input.nowIso,
-  });
+  const result = clinicalPlatformInstructionOrAbstain(
+    usabilityInputFromPlatformReference(reference, input.nowIso),
+  );
   if (!result.ok) {
     return {
       ok: false,
@@ -334,6 +382,7 @@ export function publicPlatformDrugReferenceProjection(
     sourceKind: normalized.sourceKind,
     versionLabel: normalized.versionLabel,
     licenseStatus: normalized.licenseStatus,
+    licenseKind: normalized.licenseKind,
     validUntil: normalized.validUntil,
     publicationStatus: normalized.publicationStatus,
     reviewStatus: normalized.reviewStatus,
