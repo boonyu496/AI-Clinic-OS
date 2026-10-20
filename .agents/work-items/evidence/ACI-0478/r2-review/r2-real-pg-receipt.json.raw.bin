@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-20T16:18:29.852Z",
+  "candidate": "9478f43aeae10a782c389bd7fe14e24156a5a259",
+  "container": "43503fe4ab50da59101a27c0df00588bae16d11f787c8ea8325b2d50e2a3065c",
+  "name": "aci0478-r2-review-pg-20261021",
+  "image": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+  "port": 62136,
+  "database": "aci0478_review",
+  "newSyntheticFixtureOnly": true,
+  "priorContainersChanged": false,
+  "exit_code": 1,
+  "retainedOnFailure": true
+}

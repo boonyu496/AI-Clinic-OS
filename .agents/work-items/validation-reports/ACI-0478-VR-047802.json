@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-047802",
+  "work_item_id": "ACI-0478",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "9478f43aeae10a782c389bd7fe14e24156a5a259",
+  "commands": [
+    "Unit/routes: 20 passed",
+    "tsc --noEmit",
+    "Prior independent probes: 2 passed",
+    "Real PostgreSQL 17: 5 passed, 1 failed"
+  ],
+  "results": [
+    {
+      "command": "Unit/routes: 20 passed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-unit.log.raw.bin",
+        "integrity_sha256": "38f5aa0bf262b23f9746afb0a7e5ed59e1183548acf94b1967116be65a1d2c9a"
+      }
+    },
+    {
+      "command": "tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-typecheck.log.raw.bin",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "Prior independent probes: 2 passed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-independent-probes.log.raw.bin",
+        "integrity_sha256": "64afad2ddd6a75f60786627472df50e2b3757ca533884aeeb6e603d64ea8426d"
+      }
+    },
+    {
+      "command": "Real PostgreSQL 17: 5 passed, 1 failed",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-real-pg.log.raw.bin",
+        "integrity_sha256": "77c40c1fb48b7372a2804307eef0e26b73ae930a7833a80064a5d3e35dd20395"
+      }
+    }
+  ],
+  "coverage": [
+    "F01-F03 negative probes now pass; F04/F05 have version/receipt storage and real PG partial evidence.",
+    "F06 CONFIRMED_REAL_PG: ACTIVE/APPROVED/AUTHORIZED but source_uri/source_locator/reviewed_by/reviewed_at absent and license_kind UNKNOWN still returns clinicallyUsable=true. Status flags are not provenance.",
+    "F07 CONFIRMED_STATIC: instruction versions are immutable including publication/license fields; no successor revocation mechanism. Add monotonic append-only revoke/supersede events, and re-check pinned replay against effective eligibility without rewriting old version/audit.",
+    "F08 NEEDS_DETERMINISTIC_CONCURRENCY_EVIDENCE: receipt check-then-insert has no per-operation serialization. Unforced concurrent test passed but does not close empty-receipt race; force same-key overlap and ensure one durable result safely replayed. Use scope-specific serialization, never global lock.",
+    "ADR057 requires source-kind distinction: classics/pharmacopoeia/guidance must not become product-label dosing merely because status flags are set."
+  ],
+  "unverified_items": [
+    "Fresh synthetic PG only; no clinical/FHIR/ERP/E2E/production acceptance.",
+    "Failed PG fixture 43503fe4 retained, no restart/cleanup/retry.",
+    "New R3 test must use new isolated fixture and preserve all old evidence."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-unit.log.raw.bin",
+      "integrity_sha256": "38f5aa0bf262b23f9746afb0a7e5ed59e1183548acf94b1967116be65a1d2c9a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-typecheck.log.raw.bin",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-independent-probes.log.raw.bin",
+      "integrity_sha256": "64afad2ddd6a75f60786627472df50e2b3757ca533884aeeb6e603d64ea8426d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-real-pg.log.raw.bin",
+      "integrity_sha256": "77c40c1fb48b7372a2804307eef0e26b73ae930a7833a80064a5d3e35dd20395"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r2-review/r2-real-pg-receipt.json.raw.bin",
+      "integrity_sha256": "ed330ced20efd3c11421482dd43f0813e3922fe72ca0e8e6e9347d9c35fda46a"
+    }
+  ],
+  "integrity_sha256": "e95bca08faceb4b2cb6418c2432f52d30c09a80819911c2e736d2f2196683d87"
+}

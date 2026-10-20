@@ -1,0 +1,31 @@
+
+ RUN  v4.1.10 E:/Clinic-Work/candidates/aci0478-r2-independent-review/services/integration
+
+ ❯ src/testing/aci0478-independent-pg.test.ts (5 tests | 1 failed) 209ms
+   × does not treat status flags without source and reviewer provenance as clinical evidence 19ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  00:18:28
+   Duration  1.77s (transform 94ms, setup 0ms, import 996ms, tests 361ms, environment 0ms)
+
+undefined
+E:\Clinic-Work\candidates\aci0478-r2-independent-review\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/platform-drug-reference-store.pg.test.ts src/testing/aci0478-independent-pg.test.ts "--maxWorkers=1"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/testing/aci0478-independent-pg.test.ts > does not treat status flags without source and reviewer provenance as clinical evidence
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/testing/aci0478-independent-pg.test.ts:19:744
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

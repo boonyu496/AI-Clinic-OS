@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 E:/Clinic-Work/candidates/aci0478-r2-independent-review/services/integration
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:16:43
+   Duration  1.65s (transform 819ms, setup 0ms, import 1.30s, tests 164ms, environment 0ms)
+

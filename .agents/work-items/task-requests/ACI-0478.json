@@ -82,7 +82,8 @@
     "docs/06-KNOWLEDGE-ARCHITECTURE.md",
     "services/integration/src/domain/platform-knowledge-scope.ts",
     "services/integration/src/domain/platform-knowledge-scope.test.ts",
-    "services/integration/migrations/0083_platform_drug_instruction_versions.sql"
+    "services/integration/migrations/0083_platform_drug_instruction_versions.sql",
+    "services/integration/migrations/0084_platform_drug_instruction_eligibility.sql"
   ],
   "forbidden_actions": [
     "No .env, tokens, raw patient objects or old private runtime directories",
@@ -113,8 +114,9 @@
     "Run proportionate unit/route/type/static checks and isolated real PG when resource gate permits; report each evidence level accurately.",
     "Manual prescribing remains usable; no knowledge ACTIVE publication or clinical/production readiness inferred.",
     "Canonical common instruction content and version live once at PLATFORM scope; clinic private material remains tenant/clinic scoped and never writes back. Pharmacopoeia, official guidance and classics are distinct source kinds, with no invented clinical approval or licensing.",
-    "VR047801 F01-F05: preserve raw forbidden-field rejection; stable cross-time idempotency; no withheld body leakage; immutable multiple versions with full provenance; opA replay after opB cannot overwrite later clinic supplement. Preserve prior FAIL and 0082 bytes."
+    "VR047801 F01-F05: preserve raw forbidden-field rejection; stable cross-time idempotency; no withheld body leakage; immutable multiple versions with full provenance; opA replay after opB cannot overwrite later clinic supplement. Preserve prior FAIL and 0082 bytes.",
+    "VR047802 F06-F08: actual source/license/reviewer provenance and proper source kind required; append-only monotonic revocation and pinned replay recheck; deterministic same-key concurrency produces one receipt without global locking."
   ],
   "fallback": "Unavailable storage, audit or trusted identity yields visible error; manual visit/prescribing remains available.",
-  "integrity_sha256": "459ade7f9fe3ea550ee0db7d4468b623896b8da31d3f037a1c2bc2d1f2414687"
+  "integrity_sha256": "eeb4f41f995c5587603ab1143e5f037124cbefa337629daf7577fc93fc61d52e"
 }
