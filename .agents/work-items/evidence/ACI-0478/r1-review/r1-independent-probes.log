@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 E:/Clinic-Work/candidates/aci0478-r1-independent-review/services/integration
+
+ ❯ src/testing/aci0478-independent-review.test.ts (2 tests | 2 failed) 169ms
+     × replays same operation when only server time and correlation change 6ms
+     × withholds raw draft instruction from ordinary clinician list JSON 162ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/testing/aci0478-independent-review.test.ts > independent ACI0478 contract probes > replays same operation when only server time and correlation change
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/testing/aci0478-independent-review.test.ts:16:21
+     14|   expect((await store.recordCall(input)).ok).toBe(true);
+     15|   const replay=await store.recordCall({...input,readAt:"2026-10-20T15:…
+     16|   expect(replay.ok).toBe(true);
+       |                     ^
+     17|   if(replay.ok)expect(replay.replayed).toBe(true);
+     18|  });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/testing/aci0478-independent-review.test.ts > independent ACI0478 contract probes > withholds raw draft instruction from ordinary clinician list JSON
+AssertionError: expected '{"data":{"references":[{"referenceId"…' not to contain 'UNLICENSED_DRAFT_BODY_PROBE'
+
+Expected: "UNLICENSED_DRAFT_BODY_PROBE"
+Received: "{"data":{"references":[{"referenceId":"DRAFT-E5FC93C49CED","approvalNumber":"国药准字Z51020005","genericName":"肤痒颗粒（济良方）","dosageForm":"颗粒剂","strength":"9g*6袋","manufacturer":"四川鑫达康药业有限公司","contentSha256":null,"knowledgeScope":"PLATFORM","sourceKind":"PRODUCT_INSTRUCTION","versionLabel":null,"instructionText":"UNLICENSED_DRAFT_BODY_PROBE","licenseStatus":"MISSING","validUntil":null,"publicationStatus":"DRAFT","reviewStatus":"UNREVIEWED","clinicallyUsable":false,"clinicalInstructionText":null}],"sharedAcrossClinics":true,"isPatientRecord":false},"correlationId":"110689fa-bb08-46ab-b19c-f7596d467607"}"
+
+ ❯ src/testing/aci0478-independent-review.test.ts:25:29
+     23|   const response=await app.inject({method:"GET",url:"/v1/platform-drug…
+     24|   expect(response.statusCode).toBe(200);
+     25|   expect(response.body).not.toContain(secret);
+       |                             ^
+     26|  });
+     27| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  00:09:30
+   Duration  1.65s (transform 796ms, setup 0ms, import 1.28s, tests 169ms, environment 0ms)
+
+undefined
+E:\Clinic-Work\candidates\aci0478-r1-independent-review\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/testing/aci0478-independent-review.test.ts "--maxWorkers=1"

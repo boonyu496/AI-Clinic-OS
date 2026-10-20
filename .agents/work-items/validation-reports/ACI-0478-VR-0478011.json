@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0478011",
+  "work_item_id": "ACI-0478",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "376c8528c3bbb45cb3626e6840591b2860094273",
+  "commands": [
+    "frozen-lockfile install in fresh independent clone",
+    "vitest targeted 4 files maxWorkers=1",
+    "tsc --noEmit",
+    "independent boundary probes"
+  ],
+  "results": [
+    {
+      "command": "targeted unit/routes: 17 passed, 1 failed",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0478/r1-review/r1-unit.log",
+        "integrity_sha256": "c163159f0c8fd64da121fc3cb93f2b1476f9c2c5d14e80fe3f0daa0f3861785d"
+      }
+    },
+    {
+      "command": "tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0478/r1-review/r1-typecheck.log",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "independent probes: 2 failed",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0478/r1-review/r1-independent-probes.log",
+        "integrity_sha256": "1199009dfc6b929848533b361a24c5ae11872445e636cc927ad86c8271da1028"
+      }
+    }
+  ],
+  "coverage": [
+    "Original VR047801 raw preserved; this successor corrects JSON serialization only, not evidence or verdict.",
+    "F01: readPlatformDrugReference normalizes away forbidden patient fields before checking them; original fixed test fails. Fix: Reject forbidden fields on original input before normalization. Keep existing test unchanged.",
+    "F02: recordCall hashes server readAt; same request/key one second later conflicts in independent probe. Fix: Hash stable semantic inputs and actor scope, excluding server timestamps/correlation. Replay same key across time; changed payload or actor conflicts. Apply to explicit in-memory test adapter too.",
+    "F03: List spreads raw instructionText into response even when clinicalInstructionText=null. Independent probe exposes UNLICENSED_DRAFT_BODY_PROBE. Fix: Sanitize ordinary list/call/overlay responses; no withheld body anywhere for draft/unlicensed/expired source. Preserve metadata and explicit abstention.",
+    "F04: Single metadata/body columns on 0081 immutable identity row cannot append second product version; approval_number is unique and updates are prohibited. Provenance is just status flags. Fix: Preserve 0081/0082 bytes and add 0083 append-only per-identity version storage with original source/hash/license/review provenance. Pin calls to immutable version/hash; replay returns exact version while current usability is rechecked. Do not create public clinical tenant or publication permissions.",
+    "F05: saveOverlay replay looks only at current overlay.operation_id; ON CONFLICT overwrites that ID. After opA then opB, replayA can restore old content. Fix: Durable append-only operation receipts retaining original result and actor/payload; opA replay after opB must not overwrite B. Bind replay actor, preserve atomic audit and unknown-outcome semantics; reject concurrent duplicates safely."
+  ],
+  "unverified_items": [
+    "Real PostgreSQL migration/transactions not run because source is already blocked",
+    "FHIR/ERP/E2E/production not run",
+    "No owner final acceptance or clinical approval"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r1-review/r1-unit.log",
+      "integrity_sha256": "c163159f0c8fd64da121fc3cb93f2b1476f9c2c5d14e80fe3f0daa0f3861785d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r1-review/r1-typecheck.log",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r1-review/r1-independent-probes.log",
+      "integrity_sha256": "1199009dfc6b929848533b361a24c5ae11872445e636cc927ad86c8271da1028"
+    }
+  ],
+  "integrity_sha256": "d7dcac724d83a1e015527298b5396c400b22b0e723d8464f980e58d68f95a923"
+}

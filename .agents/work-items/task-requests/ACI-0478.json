@@ -42,12 +42,12 @@
     }
   ],
   "approval_plan": {
-    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
     "safe_default": "STOP_NO_WRITE",
     "gates": [
       {
-        "gate_id": "ACI0478-REVIEW",
-        "when": "BEFORE_EXECUTION",
+        "gate_id": "GATE-ACI0478-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
         "approver_role": "INDEPENDENT_REVIEWER",
         "decision": "APPROVE_OR_REJECT",
         "evidence_kinds": [
@@ -116,5 +116,5 @@
     "VR047801 F01-F05: preserve raw forbidden-field rejection; stable cross-time idempotency; no withheld body leakage; immutable multiple versions with full provenance; opA replay after opB cannot overwrite later clinic supplement. Preserve prior FAIL and 0082 bytes."
   ],
   "fallback": "Unavailable storage, audit or trusted identity yields visible error; manual visit/prescribing remains available.",
-  "integrity_sha256": "a0f18c2c45c36793bcbbe76c24dac45952d29a00489c361e106ed3b9017ed723"
+  "integrity_sha256": "459ade7f9fe3ea550ee0db7d4468b623896b8da31d3f037a1c2bc2d1f2414687"
 }

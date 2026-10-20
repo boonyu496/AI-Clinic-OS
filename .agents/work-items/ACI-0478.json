@@ -60,15 +60,19 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0478.json",
-    "integrity_sha256": "31eb3fb1f637770125a55c1abb73fa5c91c316a64f5e8255b1cbc74b33e3b2ff"
+    "integrity_sha256": "49abd05e70adee72c525e0f556ea8db40fa68f57c1d5945c232e920c7a939c53"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0478-owner-development-authorization.json",
     "integrity_sha256": "38919f2069dd9042c8f3ee9b853207367024eb7e8d1a4f95b2296ffce5e5306f"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0478-VR-047801.json",
-    "integrity_sha256": "2d597bd8d2fa74e39800964710c652d228d372e7c1d907ad4deec7ac6e7274a5"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0478-VR-0478011.json",
+    "integrity_sha256": "0cdab30406ee74f9335dc58a5477b861587f55d94dfeb32a4e75667f82a6aa79"
   },
-  "integrity_sha256": "9a34443db1b311e54fb5538e925a6851b01e3d9c5bec404163ee0b75c7820995"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0478/cursor-r1-execution-receipt.json",
+    "integrity_sha256": "46624e75d1098240f38708fe4964070bc8fc5eba6e0c6eed83348fa493ca9d31"
+  },
+  "integrity_sha256": "f6af685975e90ff59e5cb8d7115a6909262409d92b23655abcface469d94f6b5"
 }

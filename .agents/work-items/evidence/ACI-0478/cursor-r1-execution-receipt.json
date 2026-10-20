@@ -1,0 +1,16 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "duration_ms": 355687,
+  "duration_api_ms": 355687,
+  "is_error": false,
+  "result": "先核验三个原件哈希，再只读工单相关代码并在 `allowed_paths` 内实施。原件已在树内。开始在 `allowed_paths` 内写入领域、持久化、路由与定向测试。目录文件不在 allowlist；将版本字段改为可选并通过 `normalize` 补齐，避免改 `catalog.ts`。**改动（allowed_paths）**  \n领域：`platform-knowledge-scope` + 版本/草稿/临床可用弃答；路由强制 `PHYSICIAN.practitionerReference`、ClinicalGateway 就诊、`idempotency-key`、缺店/缺网关 503、诊所 publish 403；`PostgresPlatformDrugReferenceStore` 同事务审计+幂等；内存仅显式注入；`server` 有 DB 时装 SQL；`0082` 加法迁移；31 条仍草稿无正文；定向单测/PG 门闸与文档已写。\n\n**未测**  \n未跑 vitest/安装/DB/网络/提交；不自签 PASS。Codex 验证。\n\n**路径说明**  \n未改 `platform-drug-reference-catalog.ts`（不在 allowlist）；身份行靠 `normalize` 补草稿元数据。若要 catalog 显式带版本字段，需扩允许写该文件。",
+  "session_id": "9e70cb39-f9c3-419f-abaf-a9eec7098163",
+  "request_id": "4a92db06-b8cd-443c-8573-645012cd5f0b",
+  "usage": {
+    "inputTokens": 86195,
+    "outputTokens": 38738,
+    "cacheReadTokens": 2251776,
+    "cacheWriteTokens": 0
+  }
+}

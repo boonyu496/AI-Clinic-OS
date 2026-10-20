@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 E:/Clinic-Work/candidates/aci0478-r1-independent-review/services/integration
+
+ ❯ src/domain/platform-drug-reference.test.ts (5 tests | 1 failed) 8ms
+     × rejects patient, prescription, and stock fields on the shared reference 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/domain/platform-drug-reference.test.ts > platform drug reference > rejects patient, prescription, and stock fields on the shared reference
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/domain/platform-drug-reference.test.ts:83:23
+     81|       readAt: "2026-10-20T14:55:00Z",
+     82|     });
+     83|     expect(result.ok).toBe(false);
+       |                       ^
+     84|     if (result.ok) return;
+     85|     expect(result.code).toBe("PLATFORM_REFERENCE_PATIENT_DATA_FORBIDDE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 17 passed (18)
+   Start at  00:08:26
+   Duration  9.91s (transform 865ms, setup 0ms, import 5.19s, tests 3.73s, environment 0ms)
+
+undefined
+E:\Clinic-Work\candidates\aci0478-r1-independent-review\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/domain/platform-drug-reference.test.ts src/domain/platform-knowledge-scope.test.ts src/routes/platform-drug-references.test.ts src/database/platform-drug-reference-store.test.ts "--maxWorkers=1"
