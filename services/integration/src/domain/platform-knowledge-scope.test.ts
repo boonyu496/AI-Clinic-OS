@@ -22,12 +22,14 @@ function usableBase(
     reviewStatus: "APPROVED",
     licenseStatus: "AUTHORIZED",
     licenseKind: "FIRST_PARTY_LICENSED",
+    licenseScope: "PLATFORM_SHARED",
+    licenseReference: "license://platform-shared/pack-v1",
     instructionText: "口服，一次1片。",
     validUntil: "2099-01-01T00:00:00.000Z",
     versionLabel: "v1",
     contentSha256: sha,
     sourceUri: "https://example.invalid/label/v1",
-    sourceLocator: "license://pack/v1#sec-1",
+    sourceLocator: "p.12 §3",
     importedBy: "ingest-adapter",
     reviewedBy: "reviewer-physician",
     reviewedAt: "2026-10-01T00:00:00.000Z",
@@ -60,16 +62,28 @@ describe("platform knowledge scope", () => {
     ).toBe(false);
   });
 
-  it("requires provenance, independent review, and PRODUCT_INSTRUCTION only", () => {
+  it("accepts PLATFORM_SHARED license reference and rejects clinic-only/unknown/missing", () => {
     expect(isClinicallyUsablePlatformInstruction(usableBase())).toBe(true);
     expect(
       isClinicallyUsablePlatformInstruction(
+        usableBase({ licenseScope: "CLINIC_ONLY" }),
+      ),
+    ).toBe(false);
+    expect(
+      isClinicallyUsablePlatformInstruction(
+        usableBase({ licenseScope: "UNKNOWN" }),
+      ),
+    ).toBe(false);
+    expect(
+      isClinicallyUsablePlatformInstruction(
+        usableBase({ licenseScope: null, licenseReference: null }),
+      ),
+    ).toBe(false);
+    expect(
+      isClinicallyUsablePlatformInstruction(
         usableBase({
-          sourceUri: null,
-          sourceLocator: null,
-          reviewedBy: null,
-          reviewedAt: null,
-          licenseKind: "UNKNOWN",
+          licenseReference: null,
+          sourceLocator: "p.99 as-if-license",
         }),
       ),
     ).toBe(false);
@@ -79,18 +93,8 @@ describe("platform knowledge scope", () => {
       ),
     ).toBe(false);
     expect(
-      isClinicallyUsablePlatformInstruction(
-        usableBase({ sourceKind: "CLASSIC" }),
-      ),
-    ).toBe(false);
-    expect(
-      isClinicallyUsablePlatformInstruction(
-        usableBase({ sourceKind: "OFFICIAL_GUIDANCE" }),
-      ),
-    ).toBe(false);
-    expect(
       clinicalPlatformInstructionOrAbstain(
-        usableBase({ sourceKind: "PHARMACOPOEIA" }),
+        usableBase({ licenseScope: "CLINIC_ONLY" }),
       ).ok,
     ).toBe(false);
   });

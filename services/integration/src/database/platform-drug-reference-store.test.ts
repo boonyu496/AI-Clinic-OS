@@ -156,11 +156,21 @@ describe("PostgresPlatformDrugReferenceStore", () => {
       ),
       "utf8",
     );
+    const sql85 = readFileSync(
+      new URL(
+        "../../migrations/0085_platform_drug_instruction_license_scope.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    );
     expect(sql82).not.toContain("platform_drug_instruction_version");
     expect(sql83).toContain("platform_drug_instruction_version");
     expect(sql83).toContain("platform_drug_reference_operation_receipt");
     expect(sql84).toContain("platform_drug_instruction_eligibility_event");
     expect(sql84).toContain("REVOKED");
+    expect(sql85).toContain("license_scope");
+    expect(sql85).toContain("PLATFORM_SHARED");
+    expect(sql85).toContain("license_reference");
     expect(statementsOrLockHint(sql84)).toBeTruthy();
   });
 });
@@ -170,7 +180,7 @@ function statementsOrLockHint(sql: string): boolean {
 }
 
 describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
-  it("rejects ACTIVE flags without provenance as non-clinical", async () => {
+  it("rejects ACTIVE flags without platform-shared license as non-clinical", async () => {
     const store = new InMemoryPlatformDrugReferenceStore();
     const versionId = store.registerVersion("DRAFT-81005944F111", {
       referenceId: "DRAFT-81005944F111",
@@ -185,11 +195,14 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
       publicationStatus: "ACTIVE",
       reviewStatus: "APPROVED",
       licenseStatus: "AUTHORIZED",
-      licenseKind: "UNKNOWN",
-      sourceUri: null,
-      sourceLocator: null,
-      reviewedBy: null,
-      reviewedAt: null,
+      licenseKind: "FIRST_PARTY_LICENSED",
+      licenseScope: "CLINIC_ONLY",
+      licenseReference: "license://clinic-only/pack",
+      sourceUri: "https://example.invalid/label/probe",
+      sourceLocator: "p.1",
+      importedBy: "ingest-adapter",
+      reviewedBy: "reviewer-physician",
+      reviewedAt: "2026-10-01T00:00:00.000Z",
     });
     expect(versionId).toContain("probe-v1");
     const call = await store.recordCall({
@@ -209,6 +222,75 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
     expect(call.clinicallyUsable).toBe(false);
   });
 
+  it("F09: PLATFORM_SHARED passes; clinic-only/unknown/missing licenseReference fail", async () => {
+    const store = new InMemoryPlatformDrugReferenceStore();
+    const sha = createHash("sha256").update("f09-body").digest("hex");
+    const shared = {
+      referenceId: "DRAFT-81005944F111",
+      approvalNumber: "国药准字H53020638",
+      genericName: "地塞米松磷酸钠注射液",
+      dosageForm: "注射剂",
+      strength: "1ml:5mg*10支",
+      manufacturer: "辰欣药业股份有限公司",
+      contentSha256: sha,
+      versionLabel: "f09-shared",
+      instructionText: "口服，一次1片。",
+      publicationStatus: "ACTIVE" as const,
+      reviewStatus: "APPROVED" as const,
+      licenseStatus: "AUTHORIZED" as const,
+      licenseKind: "FIRST_PARTY_LICENSED",
+      licenseScope: "PLATFORM_SHARED" as const,
+      licenseReference: "license://platform-shared/f09",
+      sourceUri: "https://example.invalid/label/f09",
+      sourceLocator: "p.12 §3",
+      importedBy: "ingest-adapter",
+      reviewedBy: "reviewer-physician",
+      reviewedAt: "2026-10-01T00:00:00.000Z",
+    };
+    store.registerVersion("DRAFT-81005944F111", shared);
+    const ok = await store.recordCall({
+      operationId: "op-f09-shared",
+      referenceId: "DRAFT-81005944F111",
+      tenantId: "ten-a",
+      clinicId: "cli-a",
+      actorId: "doctor-1",
+      practitionerId: "PractitionerRole/doctor-1",
+      practitionerReference: "PractitionerRole/doctor-1",
+      encounterId: "enc-1",
+      correlationId: "corr-f09a",
+      readAt: "2026-10-20T16:00:00.000Z",
+    });
+    expect(ok.ok && ok.clinicallyUsable).toBe(true);
+
+    for (const [label, scope, reference] of [
+      ["clinic", "CLINIC_ONLY", "license://clinic-only/x"],
+      ["unknown", "UNKNOWN", "license://x"],
+      ["missing-ref", "PLATFORM_SHARED", null],
+    ] as const) {
+      const isolated = new InMemoryPlatformDrugReferenceStore();
+      isolated.registerVersion("DRAFT-81005944F111", {
+        ...shared,
+        versionLabel: `f09-${label}`,
+        contentSha256: createHash("sha256").update(`f09-${label}`).digest("hex"),
+        licenseScope: scope,
+        licenseReference: reference,
+      });
+      const call = await isolated.recordCall({
+        operationId: `op-f09-${label}`,
+        referenceId: "DRAFT-81005944F111",
+        tenantId: "ten-a",
+        clinicId: "cli-a",
+        actorId: "doctor-1",
+        practitionerId: "PractitionerRole/doctor-1",
+        practitionerReference: "PractitionerRole/doctor-1",
+        encounterId: "enc-1",
+        correlationId: `corr-f09-${label}`,
+        readAt: "2026-10-20T16:00:00.000Z",
+      });
+      expect(call.ok && call.clinicallyUsable).toBe(false);
+    }
+  });
+
   it("rechecks pinned call after revoke eligibility event", async () => {
     const store = new InMemoryPlatformDrugReferenceStore();
     const sha = createHash("sha256").update("good-body").digest("hex");
@@ -226,8 +308,10 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
       reviewStatus: "APPROVED",
       licenseStatus: "AUTHORIZED",
       licenseKind: "FIRST_PARTY_LICENSED",
+      licenseScope: "PLATFORM_SHARED",
+      licenseReference: "license://platform-shared/good-v1",
       sourceUri: "https://example.invalid/label/good-v1",
-      sourceLocator: "license://pack/good-v1",
+      sourceLocator: "p.12 §3",
       importedBy: "ingest-adapter",
       reviewedBy: "reviewer-physician",
       reviewedAt: "2026-10-01T00:00:00.000Z",

@@ -13,6 +13,7 @@ import {
   rejectClinicSupplementWriteback,
   type KnowledgeOwnershipScope,
   type PlatformKnowledgeSourceKind,
+  type PlatformLicenseScope,
   type PlatformLicenseStatus,
   type PlatformPublicationStatus,
   type PlatformReviewStatus,
@@ -40,6 +41,8 @@ export interface PlatformDrugReference {
   instructionText?: string | null;
   licenseStatus?: PlatformLicenseStatus;
   licenseKind?: string | null;
+  licenseScope?: PlatformLicenseScope | null;
+  licenseReference?: string | null;
   validUntil?: string | null;
   publicationStatus?: PlatformPublicationStatus;
   reviewStatus?: PlatformReviewStatus;
@@ -99,6 +102,8 @@ export type NormalizedPlatformDrugReference = PlatformDrugReference & {
   instructionText: string | null;
   licenseStatus: PlatformLicenseStatus;
   licenseKind: string | null;
+  licenseScope: PlatformLicenseScope;
+  licenseReference: string | null;
   validUntil: string | null;
   publicationStatus: PlatformPublicationStatus;
   reviewStatus: PlatformReviewStatus;
@@ -136,6 +141,11 @@ export function normalizePlatformDrugReference(
     licenseStatus: partial.licenseStatus ?? draft.licenseStatus,
     licenseKind:
       partial.licenseKind === undefined ? draft.licenseKind : partial.licenseKind,
+    licenseScope: partial.licenseScope ?? draft.licenseScope,
+    licenseReference:
+      partial.licenseReference === undefined
+        ? draft.licenseReference
+        : partial.licenseReference,
     validUntil:
       partial.validUntil === undefined ? draft.validUntil : partial.validUntil,
     publicationStatus: partial.publicationStatus ?? draft.publicationStatus,
@@ -167,6 +177,8 @@ export function usabilityInputFromPlatformReference(
     reviewStatus: reference.reviewStatus,
     licenseStatus: reference.licenseStatus,
     licenseKind: reference.licenseKind,
+    licenseScope: reference.licenseScope,
+    licenseReference: reference.licenseReference,
     instructionText: reference.instructionText,
     validUntil: reference.validUntil,
     versionLabel: reference.versionLabel,
@@ -383,6 +395,7 @@ export function publicPlatformDrugReferenceProjection(
     versionLabel: normalized.versionLabel,
     licenseStatus: normalized.licenseStatus,
     licenseKind: normalized.licenseKind,
+    licenseScope: normalized.licenseScope,
     validUntil: normalized.validUntil,
     publicationStatus: normalized.publicationStatus,
     reviewStatus: normalized.reviewStatus,

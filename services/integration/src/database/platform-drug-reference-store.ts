@@ -49,6 +49,8 @@ type VersionRow = {
   source_uri: string | null;
   source_locator: string | null;
   license_kind: string;
+  license_scope: NonNullable<PlatformDrugReference["licenseScope"]> | null;
+  license_reference: string | null;
   license_status: NonNullable<PlatformDrugReference["licenseStatus"]>;
   valid_until: Date | string | null;
   review_status: NonNullable<PlatformDrugReference["reviewStatus"]>;
@@ -134,6 +136,8 @@ function mapWithVersion(
     contentSha256: version.content_sha256,
     licenseStatus: version.license_status,
     licenseKind: version.license_kind,
+    licenseScope: version.license_scope ?? "UNKNOWN",
+    licenseReference: version.license_reference,
     validUntil: iso(version.valid_until),
     publicationStatus: version.publication_status,
     reviewStatus: version.review_status,
@@ -294,9 +298,9 @@ export class PostgresPlatformDrugReferenceStore
   ): Promise<VersionRow | undefined> {
     const { rows } = await sql.query<VersionRow>(
       `SELECT version_id, reference_id, version_label, source_kind, instruction_text,
-              content_sha256, source_uri, source_locator, license_kind, license_status,
-              valid_until, review_status, publication_status, reviewed_by, reviewed_at,
-              imported_by
+              content_sha256, source_uri, source_locator, license_kind, license_scope,
+              license_reference, license_status, valid_until, review_status,
+              publication_status, reviewed_by, reviewed_at, imported_by
          FROM platform_drug_instruction_version
         WHERE reference_id = $1
         ORDER BY created_at DESC, version_id DESC
@@ -312,9 +316,9 @@ export class PostgresPlatformDrugReferenceStore
   ): Promise<VersionRow | undefined> {
     const { rows } = await sql.query<VersionRow>(
       `SELECT version_id, reference_id, version_label, source_kind, instruction_text,
-              content_sha256, source_uri, source_locator, license_kind, license_status,
-              valid_until, review_status, publication_status, reviewed_by, reviewed_at,
-              imported_by
+              content_sha256, source_uri, source_locator, license_kind, license_scope,
+              license_reference, license_status, valid_until, review_status,
+              publication_status, reviewed_by, reviewed_at, imported_by
          FROM platform_drug_instruction_version
         WHERE version_id = $1`,
       [versionId],

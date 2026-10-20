@@ -72,6 +72,15 @@ beforeAll(async () => {
       "utf8",
     ),
   );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0085_platform_drug_instruction_license_scope.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
 });
 
 afterAll(async () => {
@@ -142,9 +151,10 @@ it("F06: ACTIVE flags without source/reviewer/license provenance stay non-clinic
   await pool.query(
     `INSERT INTO platform_drug_instruction_version (
        version_id, reference_id, version_label, source_kind, instruction_text,
-       content_sha256, source_uri, source_locator, license_kind, license_status,
-       valid_until, review_status, publication_status, reviewed_by, reviewed_at, imported_by
-     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
+       content_sha256, source_uri, source_locator, license_kind, license_scope,
+       license_reference, license_status, valid_until, review_status,
+       publication_status, reviewed_by, reviewed_at, imported_by
+     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
     [
       `ver-f06-${randomUUID()}`,
       "DRAFT-81005944F111",
@@ -152,16 +162,18 @@ it("F06: ACTIVE flags without source/reviewer/license provenance stay non-clinic
       "PRODUCT_INSTRUCTION",
       "不应临床可用正文",
       sha,
-      null,
-      null,
-      "UNKNOWN",
+      "https://example.invalid/label/f06",
+      "p.1",
+      "FIRST_PARTY_LICENSED",
+      "CLINIC_ONLY",
+      "license://clinic-only/f06",
       "AUTHORIZED",
       null,
       "APPROVED",
       "ACTIVE",
-      null,
-      null,
-      null,
+      "reviewer-physician",
+      "2026-10-01T00:00:00.000Z",
+      "ingest-adapter",
     ],
   );
   const result = await store().recordCall({

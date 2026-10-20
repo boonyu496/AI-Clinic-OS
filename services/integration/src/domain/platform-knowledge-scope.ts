@@ -1,13 +1,9 @@
 /**
  * 平台通用知识与诊所私有知识的作用域边界（ADR-057）。
- * 不发明许可，不把诊所补充升格为平台权威。
+ * 平台临床分发使用原生许可作用域，不把诊所授权或页码升格为平台共享许可。
  */
 
-import {
-  canUseDrugInstructionSource,
-  hasIndependentDrugInstructionReview,
-  type KnowledgeReleaseSource,
-} from "./knowledge-provenance.js";
+import { isKnowledgeSha256 } from "./knowledge-provenance.js";
 
 export type KnowledgeOwnershipScope = "PLATFORM" | "CLINIC";
 
@@ -38,6 +34,12 @@ export type PlatformEligibilityEventKind =
   | "LICENSE_INVALIDATED"
   | "SUPERSEDED";
 
+/** 平台版本独立许可作用域；不得由诊所授权推导 PLATFORM_SHARED。 */
+export type PlatformLicenseScope =
+  | "PLATFORM_SHARED"
+  | "CLINIC_ONLY"
+  | "UNKNOWN";
+
 export type PlatformKnowledgeScopeCode =
   | "PLATFORM_PUBLISH_FORBIDDEN_FOR_CLINIC"
   | "CLINIC_SUPPLEMENT_WRITEBACK_FORBIDDEN"
@@ -52,11 +54,16 @@ export interface PlatformInstructionUsabilityInput {
   reviewStatus: PlatformReviewStatus;
   licenseStatus: PlatformLicenseStatus;
   licenseKind: string | null;
+  /** 平台共享许可作用域；缺省/未知/诊所专用均不可临床分发。 */
+  licenseScope: PlatformLicenseScope | null;
+  /** 独立许可凭据引用；不得用 sourceLocator（页码章节）代替。 */
+  licenseReference: string | null;
   instructionText: string | null;
   validUntil: string | null;
   versionLabel: string | null;
   contentSha256: string | null;
   sourceUri: string | null;
+  /** 出处页码/章节位置，不是许可凭据。 */
   sourceLocator: string | null;
   importedBy: string | null;
   reviewedBy: string | null;
@@ -66,12 +73,10 @@ export interface PlatformInstructionUsabilityInput {
   dosageForm: string;
   strength: string;
   manufacturer: string;
-  /** 0084 负向事件后当前是否仍有效；缺省 true。 */
   currentlyEligible?: boolean;
   nowIso: string;
 }
 
-/** 药典/古籍/指南不得因状态旗标升格为药品说明书剂量。 */
 export function isProductInstructionSourceKind(
   sourceKind: PlatformKnowledgeSourceKind,
 ): boolean {
@@ -99,49 +104,47 @@ export function isPlatformInstructionCurrentlyEligible(
   });
 }
 
-function toProvenanceRelease(
-  input: PlatformInstructionUsabilityInput,
-): KnowledgeReleaseSource | null {
-  if (
-    !input.versionLabel?.trim() ||
-    !input.contentSha256 ||
-    !input.sourceUri?.trim() ||
-    !input.sourceLocator?.trim() ||
-    !input.licenseKind?.trim()
-  ) {
-    return null;
-  }
-  return {
-    sourceKind: "INTERNAL",
-    licenseKind: input.licenseKind,
-    title: input.genericName,
-    publisher: input.manufacturer,
-    versionLabel: input.versionLabel.trim(),
-    contentSha256: input.contentSha256,
-    importedBy: input.importedBy ?? undefined,
-    reviewedBy: input.reviewedBy,
-    reviewedAt: input.reviewedAt,
-    sourceProvenance: {
-      purpose: "STRUCTURED_DRUG_INSTRUCTION",
-      sourceFileSha256: input.contentSha256,
-      sourceUrl: input.sourceUri.trim(),
-      versionLabel: input.versionLabel.trim(),
-      licenseReference: input.sourceLocator.trim(),
-      allowedUse: "clinic-scoped-structured-fields",
-      expiryDate: input.validUntil,
-      productLinks: [
-        {
-          genericName: input.genericName,
-          approvalNumber: input.approvalNumber,
-          dosageForm: input.dosageForm,
-          strength: input.strength,
-          manufacturer: input.manufacturer,
-        },
-      ],
-    },
-  };
+function requiredText(value: string | null | undefined): boolean {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
+function hasPlatformSharedLicense(input: PlatformInstructionUsabilityInput): boolean {
+  if (input.licenseScope !== "PLATFORM_SHARED") return false;
+  if (!requiredText(input.licenseReference)) return false;
+  if (input.licenseKind === "UNKNOWN" || !requiredText(input.licenseKind)) {
+    return false;
+  }
+  return true;
+}
+
+function hasNeutralIdentityFields(input: PlatformInstructionUsabilityInput): boolean {
+  return [
+    input.approvalNumber,
+    input.genericName,
+    input.dosageForm,
+    input.strength,
+    input.manufacturer,
+    input.versionLabel,
+  ].every((value) => requiredText(value));
+}
+
+function hasIndependentPlatformReview(
+  input: PlatformInstructionUsabilityInput,
+  now: Date,
+): boolean {
+  if (!requiredText(input.importedBy) || !requiredText(input.reviewedBy)) {
+    return false;
+  }
+  if (input.importedBy!.trim() === input.reviewedBy!.trim()) return false;
+  if (!requiredText(input.reviewedAt)) return false;
+  const reviewedAt = Date.parse(input.reviewedAt!);
+  return Number.isFinite(reviewedAt) && reviewedAt <= now.getTime();
+}
+
+/**
+ * 平台原生临床可用性：中立 hash/身份 + 独立 PLATFORM_SHARED 许可引用。
+ * 不调用、不伪造旧诊所 knowledge-provenance allowedUse。
+ */
 export function isClinicallyUsablePlatformInstruction(
   input: PlatformInstructionUsabilityInput,
 ): boolean {
@@ -150,7 +153,7 @@ export function isClinicallyUsablePlatformInstruction(
   if (input.publicationStatus !== "ACTIVE") return false;
   if (input.reviewStatus !== "APPROVED") return false;
   if (input.licenseStatus !== "AUTHORIZED") return false;
-  if (input.licenseKind === "UNKNOWN" || !input.licenseKind?.trim()) return false;
+  if (!hasPlatformSharedLicense(input)) return false;
   if (
     typeof input.instructionText !== "string" ||
     input.instructionText.trim().length === 0
@@ -158,6 +161,12 @@ export function isClinicallyUsablePlatformInstruction(
     return false;
   }
   if (input.currentlyEligible === false) return false;
+  if (!isKnowledgeSha256(input.contentSha256)) return false;
+  if (!hasNeutralIdentityFields(input)) return false;
+  if (!requiredText(input.sourceUri) || /unverified|synthetic/i.test(input.sourceUri!)) {
+    return false;
+  }
+  if (!requiredText(input.sourceLocator)) return false;
   if (input.validUntil) {
     const until = Date.parse(input.validUntil);
     const now = Date.parse(input.nowIso);
@@ -165,11 +174,8 @@ export function isClinicallyUsablePlatformInstruction(
       return false;
     }
   }
-  const release = toProvenanceRelease(input);
-  if (!release) return false;
   const now = new Date(input.nowIso);
-  if (!canUseDrugInstructionSource(release, now)) return false;
-  if (!hasIndependentDrugInstructionReview(input, release, now)) return false;
+  if (!hasIndependentPlatformReview(input, now)) return false;
   return true;
 }
 
@@ -183,7 +189,7 @@ export function clinicalPlatformInstructionOrAbstain(
       ok: false,
       code: "PLATFORM_INSTRUCTION_NOT_CLINICALLY_USABLE",
       message:
-        "缺合法正文、来源/许可引用、独立审查或未发布的平台说明书不得作为临床可用内容返回；药典/古籍/指南不作药品说明书剂量。",
+        "缺平台共享许可引用、来源位置、独立审查或未发布的说明书不得临床分发；诊所专用许可与页码不能推导平台共享。",
     };
   }
   return {
@@ -193,7 +199,6 @@ export function clinicalPlatformInstructionOrAbstain(
   };
 }
 
-/** 普通诊所不得发布或改写平台通用版本。 */
 export function rejectClinicPlatformPublish(): Failed {
   return {
     ok: false,
@@ -202,7 +207,6 @@ export function rejectClinicPlatformPublish(): Failed {
   };
 }
 
-/** 诊所私有补充不得回写平台行。 */
 export function rejectClinicSupplementWriteback(): Failed {
   return {
     ok: false,
@@ -218,6 +222,8 @@ export function defaultDraftPlatformMetadata(): {
   instructionText: null;
   licenseStatus: "MISSING";
   licenseKind: null;
+  licenseScope: "UNKNOWN";
+  licenseReference: null;
   validUntil: null;
   publicationStatus: "DRAFT";
   reviewStatus: "UNREVIEWED";
@@ -234,6 +240,8 @@ export function defaultDraftPlatformMetadata(): {
     instructionText: null,
     licenseStatus: "MISSING",
     licenseKind: null,
+    licenseScope: "UNKNOWN",
+    licenseReference: null,
     validUntil: null,
     publicationStatus: "DRAFT",
     reviewStatus: "UNREVIEWED",
