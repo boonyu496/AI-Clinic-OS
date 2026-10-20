@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0478",
   "title": "W12平台通用说明书版本与可信调用持久化",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -34,7 +34,8 @@
     "docs/adr/ADR-057-PLATFORM-AND-CLINIC-KNOWLEDGE.md",
     "docs/06-KNOWLEDGE-ARCHITECTURE.md",
     "services/integration/src/domain/platform-knowledge-scope.ts",
-    "services/integration/src/domain/platform-knowledge-scope.test.ts"
+    "services/integration/src/domain/platform-knowledge-scope.test.ts",
+    "services/integration/migrations/0083_platform_drug_instruction_versions.sql"
   ],
   "forbidden_actions": [
     "No .env, tokens, raw patient objects or old private runtime directories",
@@ -50,7 +51,8 @@
     "Preserve 0081 bytes; additive 0082 migration describes data impact and rollback; platform rows contain no patient, prescription, stock or new dosing facts.",
     "Run proportionate unit/route/type/static checks and isolated real PG when resource gate permits; report each evidence level accurately.",
     "Manual prescribing remains usable; no knowledge ACTIVE publication or clinical/production readiness inferred.",
-    "Canonical common instruction content and version live once at PLATFORM scope; clinic private material remains tenant/clinic scoped and never writes back. Pharmacopoeia, official guidance and classics are distinct source kinds, with no invented clinical approval or licensing."
+    "Canonical common instruction content and version live once at PLATFORM scope; clinic private material remains tenant/clinic scoped and never writes back. Pharmacopoeia, official guidance and classics are distinct source kinds, with no invented clinical approval or licensing.",
+    "VR047801 F01-F05: preserve raw forbidden-field rejection; stable cross-time idempotency; no withheld body leakage; immutable multiple versions with full provenance; opA replay after opB cannot overwrite later clinic supplement. Preserve prior FAIL and 0082 bytes."
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
@@ -58,11 +60,15 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0478.json",
-    "integrity_sha256": "2dc0b9a6097b3496f41f17d3d2185e337400d9041ab8a920dbf4df207fd9c42f"
+    "integrity_sha256": "31eb3fb1f637770125a55c1abb73fa5c91c316a64f5e8255b1cbc74b33e3b2ff"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0478-owner-development-authorization.json",
     "integrity_sha256": "38919f2069dd9042c8f3ee9b853207367024eb7e8d1a4f95b2296ffce5e5306f"
   },
-  "integrity_sha256": "a2e08634c23c8e204a50249ddecd851c2c261d3b968771c03200cb1495ef00a1"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0478-VR-047801.json",
+    "integrity_sha256": "2d597bd8d2fa74e39800964710c652d228d372e7c1d907ad4deec7ac6e7274a5"
+  },
+  "integrity_sha256": "9a34443db1b311e54fb5538e925a6851b01e3d9c5bec404163ee0b75c7820995"
 }

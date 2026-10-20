@@ -81,7 +81,8 @@
     "docs/adr/ADR-057-PLATFORM-AND-CLINIC-KNOWLEDGE.md",
     "docs/06-KNOWLEDGE-ARCHITECTURE.md",
     "services/integration/src/domain/platform-knowledge-scope.ts",
-    "services/integration/src/domain/platform-knowledge-scope.test.ts"
+    "services/integration/src/domain/platform-knowledge-scope.test.ts",
+    "services/integration/migrations/0083_platform_drug_instruction_versions.sql"
   ],
   "forbidden_actions": [
     "No .env, tokens, raw patient objects or old private runtime directories",
@@ -111,8 +112,9 @@
     "Preserve 0081 bytes; additive 0082 migration describes data impact and rollback; platform rows contain no patient, prescription, stock or new dosing facts.",
     "Run proportionate unit/route/type/static checks and isolated real PG when resource gate permits; report each evidence level accurately.",
     "Manual prescribing remains usable; no knowledge ACTIVE publication or clinical/production readiness inferred.",
-    "Canonical common instruction content and version live once at PLATFORM scope; clinic private material remains tenant/clinic scoped and never writes back. Pharmacopoeia, official guidance and classics are distinct source kinds, with no invented clinical approval or licensing."
+    "Canonical common instruction content and version live once at PLATFORM scope; clinic private material remains tenant/clinic scoped and never writes back. Pharmacopoeia, official guidance and classics are distinct source kinds, with no invented clinical approval or licensing.",
+    "VR047801 F01-F05: preserve raw forbidden-field rejection; stable cross-time idempotency; no withheld body leakage; immutable multiple versions with full provenance; opA replay after opB cannot overwrite later clinic supplement. Preserve prior FAIL and 0082 bytes."
   ],
   "fallback": "Unavailable storage, audit or trusted identity yields visible error; manual visit/prescribing remains available.",
-  "integrity_sha256": "88370a87f219f2ba1d86252ffeb050f75cfca4f87daf5989b23d15b194227ba1"
+  "integrity_sha256": "a0f18c2c45c36793bcbbe76c24dac45952d29a00489c361e106ed3b9017ed723"
 }
