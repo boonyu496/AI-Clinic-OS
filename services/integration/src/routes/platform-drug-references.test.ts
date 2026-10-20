@@ -297,6 +297,45 @@ describe("platform drug references", () => {
     );
   });
 
+  it("withholds draft instructionText from ordinary list JSON", async () => {
+    const store = new InMemoryPlatformDrugReferenceStore([
+      {
+        referenceId: "DRAFT-E5FC93C49CED",
+        approvalNumber: "国药准字Z51020005",
+        genericName: "肤痒颗粒（济良方）",
+        dosageForm: "颗粒剂",
+        strength: "9g*6袋",
+        manufacturer: "四川鑫达康药业有限公司",
+        contentSha256: null,
+        instructionText: "UNLICENSED_DRAFT_BODY_PROBE",
+        publicationStatus: "DRAFT",
+        licenseStatus: "MISSING",
+        reviewStatus: "UNREVIEWED",
+      },
+    ]);
+    const app = buildApp({
+      platformDrugReferenceStore: store,
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(),
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/platform-drug-references",
+      headers: {
+        "x-tenant-id": "ten-platform",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.body).not.toContain("UNLICENSED_DRAFT_BODY_PROBE");
+    expect(response.json().data.references[0].clinicallyUsable).toBe(false);
+    expect(response.json().data.references[0].clinicalInstructionText).toBeNull();
+    expect(response.json().data.references[0]).not.toHaveProperty(
+      "instructionText",
+    );
+  });
+
   it("replays identical operation ids and conflicts on changed payload", async () => {
     const store = new InMemoryPlatformDrugReferenceStore();
     const app = buildApp({

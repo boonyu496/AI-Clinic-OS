@@ -54,6 +54,15 @@ beforeAll(async () => {
       "utf8",
     ),
   );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0083_platform_drug_instruction_versions.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
 });
 
 afterAll(async () => {

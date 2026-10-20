@@ -7,7 +7,7 @@ import type {
   ResourceScope,
 } from "../domain/authorization.js";
 import {
-  clinicalInstructionFromPlatformReference,
+  publicPlatformDrugReferenceProjection,
   publishPlatformDrugReferenceByClinic,
 } from "../domain/platform-drug-reference.js";
 import { requestContextSchema } from "../domain/patient.js";
@@ -166,20 +166,9 @@ export function registerPlatformDrugReferenceRoutes(
     const references = await store().list();
     return {
       data: {
-        references: references.map((reference) => {
-          const clinical = clinicalInstructionFromPlatformReference({
-            reference,
-            nowIso,
-          });
-          return {
-            ...reference,
-            clinicallyUsable: clinical.ok,
-            /** 草稿/缺正文不投影临床可用说明书正文。 */
-            clinicalInstructionText: clinical.ok
-              ? clinical.instructionText
-              : null,
-          };
-        }),
+        references: references.map((reference) =>
+          publicPlatformDrugReferenceProjection(reference, nowIso),
+        ),
         sharedAcrossClinics: true,
         isPatientRecord: false,
       },
@@ -227,19 +216,17 @@ export function registerPlatformDrugReferenceRoutes(
         readAt: (options.now ?? (() => new Date()))().toISOString(),
       });
       if (!result.ok) fail(result);
-      const clinical = clinicalInstructionFromPlatformReference({
-        reference: result.reference,
-        nowIso: result.read.readAt,
-      });
+      const projected = publicPlatformDrugReferenceProjection(
+        result.reference,
+        result.read.readAt,
+      );
       return {
         data: {
-          reference: result.reference,
+          reference: projected,
           read: result.read,
           replayed: result.replayed,
           clinicallyUsable: result.clinicallyUsable,
-          clinicalInstructionText: clinical.ok
-            ? clinical.instructionText
-            : null,
+          clinicalInstructionText: projected.clinicalInstructionText ?? null,
           isPatientRecord: false,
         },
         correlationId: request.id,

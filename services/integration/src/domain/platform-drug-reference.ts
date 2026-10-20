@@ -53,6 +53,8 @@ export interface PlatformDrugReferenceRead {
   encounterId: string;
   readAt: string;
   versionLabel: string | null;
+  versionId: string | null;
+  pinnedContentSha256: string | null;
   clinicallyUsable: boolean;
 }
 
@@ -142,17 +144,19 @@ export function readPlatformDrugReference(input: {
   practitionerReference: string;
   encounterId: string;
   readAt: string;
+  versionId?: string | null;
+  pinnedContentSha256?: string | null;
 }):
   | { ok: true; reference: PlatformDrugReference; read: PlatformDrugReferenceRead }
   | Failed {
-  const reference = normalizePlatformDrugReference(input.reference);
-  if (platformReferenceContainsPatientData(reference)) {
+  if (platformReferenceContainsPatientData(input.reference)) {
     return {
       ok: false,
       code: "PLATFORM_REFERENCE_PATIENT_DATA_FORBIDDEN",
       message: "平台药品参考不得保存患者、处方或库存。",
     };
   }
+  const reference = normalizePlatformDrugReference(input.reference);
   if (
     !requiredText(input.tenantId) ||
     !requiredText(input.clinicId) ||
@@ -188,6 +192,8 @@ export function readPlatformDrugReference(input: {
       encounterId: input.encounterId.trim(),
       readAt: input.readAt.trim(),
       versionLabel: reference.versionLabel,
+      versionId: input.versionId ?? null,
+      pinnedContentSha256: input.pinnedContentSha256 ?? reference.contentSha256,
       clinicallyUsable,
     },
   };
@@ -208,14 +214,14 @@ export function createClinicDrugRegimenOverlay(input: {
       overlay: ClinicDrugRegimenOverlay;
     }
   | Failed {
-  const reference = normalizePlatformDrugReference(input.reference);
-  if (platformReferenceContainsPatientData(reference)) {
+  if (platformReferenceContainsPatientData(input.reference)) {
     return {
       ok: false,
       code: "PLATFORM_REFERENCE_PATIENT_DATA_FORBIDDEN",
       message: "平台药品参考不得保存患者、处方或库存。",
     };
   }
+  const reference = normalizePlatformDrugReference(input.reference);
   if (
     !requiredText(input.overlayId) ||
     !requiredText(input.tenantId) ||
@@ -301,4 +307,81 @@ export function clinicalInstructionFromPlatformReference(input: {
     };
   }
   return result;
+}
+
+/**
+ * 普通 API 投影：无许可/草稿/过期正文不得出现在任何嵌套字段。
+ * 可临床用时才带 instructionText / clinicalInstructionText。
+ */
+export function publicPlatformDrugReferenceProjection(
+  reference: PlatformDrugReference,
+  nowIso: string,
+): Record<string, unknown> {
+  const normalized = normalizePlatformDrugReference(reference);
+  const clinical = clinicalInstructionFromPlatformReference({
+    reference: normalized,
+    nowIso,
+  });
+  const base: Record<string, unknown> = {
+    referenceId: normalized.referenceId,
+    approvalNumber: normalized.approvalNumber,
+    genericName: normalized.genericName,
+    dosageForm: normalized.dosageForm,
+    strength: normalized.strength,
+    manufacturer: normalized.manufacturer,
+    contentSha256: normalized.contentSha256,
+    knowledgeScope: normalized.knowledgeScope,
+    sourceKind: normalized.sourceKind,
+    versionLabel: normalized.versionLabel,
+    licenseStatus: normalized.licenseStatus,
+    validUntil: normalized.validUntil,
+    publicationStatus: normalized.publicationStatus,
+    reviewStatus: normalized.reviewStatus,
+    clinicallyUsable: clinical.ok,
+    clinicalInstructionText: clinical.ok ? clinical.instructionText : null,
+  };
+  if (clinical.ok) {
+    base.instructionText = clinical.instructionText;
+  }
+  return base;
+}
+
+export function platformCallOperationPayload(input: {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  referenceId: string;
+  practitionerId: string;
+  practitionerReference: string;
+  encounterId: string;
+}): Record<string, string> {
+  return {
+    tenantId: input.tenantId,
+    clinicId: input.clinicId,
+    actorId: input.actorId,
+    referenceId: input.referenceId,
+    practitionerId: input.practitionerId,
+    practitionerReference: input.practitionerReference,
+    encounterId: input.encounterId,
+  };
+}
+
+export function platformOverlayWriteOperationPayload(input: {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  referenceId: string;
+  indication: string;
+  dose: string;
+  route: string;
+}): Record<string, string> {
+  return {
+    tenantId: input.tenantId,
+    clinicId: input.clinicId,
+    actorId: input.actorId,
+    referenceId: input.referenceId,
+    indication: input.indication,
+    dose: input.dose,
+    route: input.route,
+  };
 }

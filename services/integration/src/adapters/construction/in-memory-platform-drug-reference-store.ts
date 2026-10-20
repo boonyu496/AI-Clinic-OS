@@ -3,6 +3,8 @@ import { platformDrugReferenceCatalog } from "../../domain/platform-drug-referen
 import {
   createClinicDrugRegimenOverlay,
   normalizePlatformDrugReference,
+  platformCallOperationPayload,
+  platformOverlayWriteOperationPayload,
   readClinicDrugRegimenOverlay,
   readPlatformDrugReference,
   type ClinicDrugRegimenOverlay,
@@ -23,11 +25,31 @@ export interface StoredPlatformDrugReferenceRead extends PlatformDrugReferenceRe
   id: string;
   operationId: string;
   payloadHash: string;
+  actorId: string;
 }
 
 interface StoredOverlay extends ClinicDrugRegimenOverlay {
   operationId: string;
   payloadHash: string;
+  actorId: string;
+}
+
+interface CallReceipt {
+  payloadHash: string;
+  actorId: string;
+  result: Extract<PlatformDrugReferenceCallResult, { ok: true }>;
+}
+
+interface OverlayWriteReceipt {
+  payloadHash: string;
+  actorId: string;
+  result: Extract<PlatformDrugReferenceOverlayWriteResult, { ok: true }>;
+}
+
+interface OverlayReadReceipt {
+  payloadHash: string;
+  actorId: string;
+  result: Extract<PlatformDrugReferenceOverlayReadResult, { ok: true }>;
 }
 
 function payloadHash(value: unknown): string {
@@ -40,18 +62,13 @@ function payloadHash(value: unknown): string {
 export class InMemoryPlatformDrugReferenceStore
   implements PlatformDrugReferenceStore
 {
-  private readonly references = new Map<string, PlatformDrugReference>();
+  private readonly identities = new Map<string, PlatformDrugReference>();
+  private readonly versions = new Map<string, PlatformDrugReference[]>();
   private readonly reads: StoredPlatformDrugReferenceRead[] = [];
   private readonly overlays = new Map<string, StoredOverlay>();
-  private readonly callOps = new Map<string, PlatformDrugReferenceCallResult>();
-  private readonly overlayWriteOps = new Map<
-    string,
-    PlatformDrugReferenceOverlayWriteResult
-  >();
-  private readonly overlayReadOps = new Map<
-    string,
-    PlatformDrugReferenceOverlayReadResult
-  >();
+  private readonly callReceipts = new Map<string, CallReceipt>();
+  private readonly overlayWriteReceipts = new Map<string, OverlayWriteReceipt>();
+  private readonly overlayReadReceipts = new Map<string, OverlayReadReceipt>();
   private auditFail = false;
 
   constructor(
@@ -59,17 +76,63 @@ export class InMemoryPlatformDrugReferenceStore
   ) {
     for (const reference of catalog) {
       const normalized = normalizePlatformDrugReference(reference);
-      this.references.set(normalized.referenceId, normalized);
+      this.identities.set(normalized.referenceId, normalized);
     }
   }
 
-  /** 测试钩子：模拟审计写失败。 */
   setAuditFailure(fail: boolean): void {
     this.auditFail = fail;
   }
 
+  /** 测试夹具：追加不可变版本行（不改身份行）。 */
+  registerVersion(
+    referenceId: string,
+    version: PlatformDrugReference & {
+      versionLabel: string;
+      contentSha256: string;
+    },
+  ): void {
+    const identity = this.identities.get(referenceId);
+    if (!identity) throw new Error("PLATFORM_REFERENCE_NOT_FOUND");
+    const list = this.versions.get(referenceId) ?? [];
+    list.push(
+      normalizePlatformDrugReference({
+        ...identity,
+        ...version,
+        referenceId,
+      }),
+    );
+    this.versions.set(referenceId, list);
+  }
+
+  private latest(referenceId: string): PlatformDrugReference | undefined {
+    const identity = this.identities.get(referenceId);
+    if (!identity) return undefined;
+    const list = this.versions.get(referenceId);
+    if (!list || list.length === 0) return identity;
+    return list[list.length - 1];
+  }
+
+  private byPinned(
+    referenceId: string,
+    versionLabel: string | null,
+    contentSha256: string | null,
+  ): PlatformDrugReference | undefined {
+    const identity = this.identities.get(referenceId);
+    if (!identity) return undefined;
+    const list = this.versions.get(referenceId) ?? [];
+    const pinned = list.find(
+      (item) =>
+        item.versionLabel === versionLabel &&
+        item.contentSha256 === contentSha256,
+    );
+    return pinned ?? identity;
+  }
+
   async list(): Promise<readonly PlatformDrugReference[]> {
-    return [...this.references.values()];
+    return [...this.identities.keys()].map(
+      (id) => this.latest(id) as PlatformDrugReference,
+    );
   }
 
   private opKey(tenantId: string, clinicId: string, operationId: string): string {
@@ -77,37 +140,70 @@ export class InMemoryPlatformDrugReferenceStore
   }
 
   private assertAudit(): void {
-    if (this.auditFail) {
-      throw new Error("AUDIT_UNAVAILABLE");
-    }
+    if (this.auditFail) throw new Error("AUDIT_UNAVAILABLE");
   }
 
   async recordCall(
     input: PlatformDrugReferenceCallInput,
   ): Promise<PlatformDrugReferenceCallResult> {
     const key = this.opKey(input.tenantId, input.clinicId, input.operationId);
-    const hash = payloadHash({
-      referenceId: input.referenceId,
-      practitionerReference: input.practitionerReference,
-      encounterId: input.encounterId,
-      readAt: input.readAt,
-    });
-    const prior = this.callOps.get(key);
-    if (prior) {
-      if (prior.ok && prior.read && (prior as { payloadHash?: string })) {
-        const stored = this.reads.find((item) => item.operationId === input.operationId);
-        if (stored && stored.payloadHash !== hash) {
-          return {
-            ok: false,
-            code: "PLATFORM_REFERENCE_OPERATION_CONFLICT",
-            message: "同一操作号已用于不同调用内容。",
-          };
-        }
+    const hash = payloadHash(
+      platformCallOperationPayload({
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        actorId: input.actorId,
+        referenceId: input.referenceId,
+        practitionerId: input.practitionerId,
+        practitionerReference: input.practitionerReference,
+        encounterId: input.encounterId,
+      }),
+    );
+    const receipt = this.callReceipts.get(key);
+    if (receipt) {
+      if (receipt.payloadHash !== hash || receipt.actorId !== input.actorId) {
+        return {
+          ok: false,
+          code: "PLATFORM_REFERENCE_OPERATION_CONFLICT",
+          message: "同一操作号已用于不同调用内容或操作者。",
+        };
       }
-      if (prior.ok) return { ...prior, replayed: true };
-      return prior;
+      const pinned = this.byPinned(
+        receipt.result.read.referenceId,
+        receipt.result.read.versionLabel,
+        receipt.result.read.pinnedContentSha256,
+      );
+      if (!pinned) {
+        return {
+          ok: false,
+          code: "PLATFORM_REFERENCE_NOT_FOUND",
+          message: "平台药品参考不存在。",
+        };
+      }
+      const domain = readPlatformDrugReference({
+        reference: pinned,
+        tenantId: receipt.result.read.tenantId,
+        clinicId: receipt.result.read.clinicId,
+        practitionerId: receipt.result.read.practitionerId,
+        practitionerReference: receipt.result.read.practitionerReference,
+        encounterId: receipt.result.read.encounterId,
+        readAt: input.readAt,
+        versionId: receipt.result.read.versionId,
+        pinnedContentSha256: receipt.result.read.pinnedContentSha256,
+      });
+      if (!domain.ok) return domain;
+      return {
+        ok: true,
+        reference: domain.reference,
+        read: {
+          ...receipt.result.read,
+          clinicallyUsable: domain.read.clinicallyUsable,
+        },
+        replayed: true,
+        clinicallyUsable: domain.read.clinicallyUsable,
+      };
     }
-    const reference = this.references.get(input.referenceId);
+
+    const reference = this.latest(input.referenceId);
     if (!reference) {
       return {
         ok: false,
@@ -115,6 +211,10 @@ export class InMemoryPlatformDrugReferenceStore
         message: "平台药品参考不存在。",
       };
     }
+    const versionId =
+      reference.versionLabel != null
+        ? `${reference.referenceId}|${reference.versionLabel}|${reference.contentSha256}`
+        : null;
     const result = readPlatformDrugReference({
       reference,
       tenantId: input.tenantId,
@@ -123,6 +223,8 @@ export class InMemoryPlatformDrugReferenceStore
       practitionerReference: input.practitionerReference,
       encounterId: input.encounterId,
       readAt: input.readAt,
+      versionId,
+      pinnedContentSha256: reference.contentSha256,
     });
     if (!result.ok) return result;
     try {
@@ -139,16 +241,21 @@ export class InMemoryPlatformDrugReferenceStore
       ...result.read,
       operationId: input.operationId,
       payloadHash: hash,
+      actorId: input.actorId,
     };
     this.reads.push(read);
-    const okResult: PlatformDrugReferenceCallResult = {
+    const okResult: Extract<PlatformDrugReferenceCallResult, { ok: true }> = {
       ok: true,
       reference: result.reference,
       read,
       replayed: false,
       clinicallyUsable: result.read.clinicallyUsable,
     };
-    this.callOps.set(key, okResult);
+    this.callReceipts.set(key, {
+      payloadHash: hash,
+      actorId: input.actorId,
+      result: okResult,
+    });
     return okResult;
   }
 
@@ -156,30 +263,30 @@ export class InMemoryPlatformDrugReferenceStore
     input: PlatformDrugReferenceOverlayWriteInput,
   ): Promise<PlatformDrugReferenceOverlayWriteResult> {
     const key = this.opKey(input.tenantId, input.clinicId, input.operationId);
-    const hash = payloadHash({
-      referenceId: input.referenceId,
-      indication: input.indication,
-      dose: input.dose,
-      route: input.route,
-    });
-    const prior = this.overlayWriteOps.get(key);
-    if (prior) {
-      if (prior.ok) {
-        const stored = this.overlays.get(
-          `${input.tenantId}|${input.clinicId}|${input.referenceId}`,
-        );
-        if (stored && stored.payloadHash !== hash) {
-          return {
-            ok: false,
-            code: "PLATFORM_REFERENCE_OPERATION_CONFLICT",
-            message: "同一操作号已用于不同诊所用法。",
-          };
-        }
-        return { ...prior, replayed: true };
+    const hash = payloadHash(
+      platformOverlayWriteOperationPayload({
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        actorId: input.actorId,
+        referenceId: input.referenceId,
+        indication: input.indication,
+        dose: input.dose,
+        route: input.route,
+      }),
+    );
+    const receipt = this.overlayWriteReceipts.get(key);
+    if (receipt) {
+      if (receipt.payloadHash !== hash || receipt.actorId !== input.actorId) {
+        return {
+          ok: false,
+          code: "PLATFORM_REFERENCE_OPERATION_CONFLICT",
+          message: "同一操作号已用于不同诊所用法或操作者。",
+        };
       }
-      return prior;
+      return { ...receipt.result, replayed: true };
     }
-    const reference = this.references.get(input.referenceId);
+
+    const reference = this.latest(input.referenceId);
     if (!reference) {
       return {
         ok: false,
@@ -224,18 +331,24 @@ export class InMemoryPlatformDrugReferenceStore
       ...result.overlay,
       operationId: input.operationId,
       payloadHash: hash,
+      actorId: input.actorId,
     };
     this.overlays.set(
       `${overlay.tenantId}|${overlay.clinicId}|${overlay.platformReferenceId}`,
       overlay,
     );
-    const okResult: PlatformDrugReferenceOverlayWriteResult = {
-      ok: true,
-      reference: result.reference,
-      overlay,
-      replayed: false,
-    };
-    this.overlayWriteOps.set(key, okResult);
+    const okResult: Extract<PlatformDrugReferenceOverlayWriteResult, { ok: true }> =
+      {
+        ok: true,
+        reference: result.reference,
+        overlay,
+        replayed: false,
+      };
+    this.overlayWriteReceipts.set(key, {
+      payloadHash: hash,
+      actorId: input.actorId,
+      result: okResult,
+    });
     return okResult;
   }
 
@@ -243,8 +356,23 @@ export class InMemoryPlatformDrugReferenceStore
     input: PlatformDrugReferenceOverlayReadInput,
   ): Promise<PlatformDrugReferenceOverlayReadResult> {
     const key = this.opKey(input.tenantId, input.clinicId, input.operationId);
-    const prior = this.overlayReadOps.get(key);
-    if (prior?.ok) return { ...prior, replayed: true };
+    const hash = payloadHash({
+      tenantId: input.tenantId,
+      clinicId: input.clinicId,
+      actorId: input.actorId,
+      referenceId: input.referenceId,
+    });
+    const receipt = this.overlayReadReceipts.get(key);
+    if (receipt) {
+      if (receipt.payloadHash !== hash || receipt.actorId !== input.actorId) {
+        return {
+          ok: false,
+          code: "PLATFORM_REFERENCE_OPERATION_CONFLICT",
+          message: "同一操作号已用于不同诊所用法读取或操作者。",
+        };
+      }
+      return { ...receipt.result, replayed: true };
+    }
     const overlay = this.overlays.get(
       `${input.tenantId}|${input.clinicId}|${input.referenceId}`,
     );
@@ -270,16 +398,29 @@ export class InMemoryPlatformDrugReferenceStore
         message: "诊所用法读取审计暂不可用。",
       };
     }
-    const okResult: PlatformDrugReferenceOverlayReadResult = {
-      ok: true,
-      overlay: result.overlay,
-      replayed: false,
-    };
-    this.overlayReadOps.set(key, okResult);
+    const okResult: Extract<PlatformDrugReferenceOverlayReadResult, { ok: true }> =
+      {
+        ok: true,
+        overlay: result.overlay,
+        replayed: false,
+      };
+    this.overlayReadReceipts.set(key, {
+      payloadHash: hash,
+      actorId: input.actorId,
+      result: okResult,
+    });
     return okResult;
   }
 
   readCount(): number {
     return this.reads.length;
+  }
+
+  currentOverlay(
+    tenantId: string,
+    clinicId: string,
+    referenceId: string,
+  ): ClinicDrugRegimenOverlay | undefined {
+    return this.overlays.get(`${tenantId}|${clinicId}|${referenceId}`);
   }
 }

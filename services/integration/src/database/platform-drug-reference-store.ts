@@ -2,8 +2,11 @@ import { createHash, randomUUID } from "node:crypto";
 import {
   createClinicDrugRegimenOverlay,
   normalizePlatformDrugReference,
+  platformCallOperationPayload,
+  platformOverlayWriteOperationPayload,
   readClinicDrugRegimenOverlay,
   readPlatformDrugReference,
+  type ClinicDrugRegimenOverlay,
   type PlatformDrugReference,
 } from "../domain/platform-drug-reference.js";
 import { AppError } from "../errors.js";
@@ -22,7 +25,7 @@ import {
   type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
 
-type ReferenceRow = {
+type IdentityRow = {
   reference_id: string;
   approval_number: string;
   generic_name: string;
@@ -30,14 +33,24 @@ type ReferenceRow = {
   strength: string;
   manufacturer: string;
   content_sha256: string | null;
-  knowledge_scope: PlatformDrugReference["knowledgeScope"] | null;
-  source_kind: PlatformDrugReference["sourceKind"] | null;
-  version_label: string | null;
+};
+
+type VersionRow = {
+  version_id: string;
+  reference_id: string;
+  version_label: string;
+  source_kind: NonNullable<PlatformDrugReference["sourceKind"]>;
   instruction_text: string | null;
-  license_status: PlatformDrugReference["licenseStatus"] | null;
+  content_sha256: string;
+  source_uri: string | null;
+  source_locator: string | null;
+  license_kind: string;
+  license_status: NonNullable<PlatformDrugReference["licenseStatus"]>;
   valid_until: Date | string | null;
-  publication_status: PlatformDrugReference["publicationStatus"] | null;
-  review_status: PlatformDrugReference["reviewStatus"] | null;
+  review_status: NonNullable<PlatformDrugReference["reviewStatus"]>;
+  publication_status: NonNullable<PlatformDrugReference["publicationStatus"]>;
+  reviewed_by: string | null;
+  reviewed_at: Date | string | null;
 };
 
 type ReadRow = {
@@ -50,8 +63,11 @@ type ReadRow = {
   encounter_id: string;
   read_at: Date;
   operation_id: string | null;
+  actor_id: string | null;
   payload_hash: string | null;
   version_label: string | null;
+  version_id: string | null;
+  pinned_content_sha256: string | null;
   clinically_usable: boolean | null;
 };
 
@@ -63,9 +79,13 @@ type OverlayRow = {
   indication: string;
   dose: string;
   route: string;
-  operation_id: string | null;
-  payload_hash: string | null;
   platform_version_label: string | null;
+};
+
+type ReceiptRow = {
+  actor_id: string;
+  payload_hash: string;
+  result_json: unknown;
 };
 
 function iso(value: Date | string | null): string | null {
@@ -77,7 +97,7 @@ function hashPayload(value: unknown): string {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
-function mapReference(row: ReferenceRow): PlatformDrugReference {
+function mapIdentity(row: IdentityRow): PlatformDrugReference {
   return normalizePlatformDrugReference({
     referenceId: row.reference_id,
     approvalNumber: row.approval_number,
@@ -86,16 +106,25 @@ function mapReference(row: ReferenceRow): PlatformDrugReference {
     strength: row.strength,
     manufacturer: row.manufacturer,
     contentSha256: row.content_sha256,
-    ...(row.knowledge_scope ? { knowledgeScope: row.knowledge_scope } : {}),
-    ...(row.source_kind ? { sourceKind: row.source_kind } : {}),
-    versionLabel: row.version_label,
-    instructionText: row.instruction_text,
-    ...(row.license_status ? { licenseStatus: row.license_status } : {}),
-    validUntil: iso(row.valid_until),
-    ...(row.publication_status
-      ? { publicationStatus: row.publication_status }
-      : {}),
-    ...(row.review_status ? { reviewStatus: row.review_status } : {}),
+  });
+}
+
+function mapWithVersion(
+  identity: IdentityRow,
+  version: VersionRow | undefined,
+): PlatformDrugReference {
+  const base = mapIdentity(identity);
+  if (!version) return base;
+  return normalizePlatformDrugReference({
+    ...base,
+    sourceKind: version.source_kind,
+    versionLabel: version.version_label,
+    instructionText: version.instruction_text,
+    contentSha256: version.content_sha256,
+    licenseStatus: version.license_status,
+    validUntil: iso(version.valid_until),
+    publicationStatus: version.publication_status,
+    reviewStatus: version.review_status,
   });
 }
 
@@ -135,83 +164,205 @@ async function insertAudit(
   );
 }
 
+async function loadReceipt(
+  sql: SqlExecutor,
+  input: {
+    tenantId: string;
+    clinicId: string;
+    operationId: string;
+    action: string;
+  },
+): Promise<ReceiptRow | undefined> {
+  const { rows } = await sql.query<ReceiptRow>(
+    `SELECT actor_id, payload_hash, result_json
+       FROM platform_drug_reference_operation_receipt
+      WHERE tenant_id = $1 AND clinic_id = $2 AND operation_id = $3 AND action = $4`,
+    [input.tenantId, input.clinicId, input.operationId, input.action],
+  );
+  return rows[0];
+}
+
+async function insertReceipt(
+  sql: SqlExecutor,
+  input: {
+    tenantId: string;
+    clinicId: string;
+    operationId: string;
+    action: string;
+    actorId: string;
+    payloadHash: string;
+    result: unknown;
+  },
+): Promise<void> {
+  await sql.query(
+    `INSERT INTO platform_drug_reference_operation_receipt (
+      id, tenant_id, clinic_id, operation_id, action, actor_id, payload_hash, result_json
+    ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb)`,
+    [
+      randomUUID(),
+      input.tenantId,
+      input.clinicId,
+      input.operationId,
+      input.action,
+      input.actorId,
+      input.payloadHash,
+      JSON.stringify(input.result),
+    ],
+  );
+}
+
 export class PostgresPlatformDrugReferenceStore
   implements PlatformDrugReferenceStore
 {
   constructor(private readonly database: TransactionalSqlExecutor) {}
 
-  async list(): Promise<readonly PlatformDrugReference[]> {
-    const { rows } = await this.database.query<ReferenceRow>(
-      `SELECT reference_id, approval_number, generic_name, dosage_form, strength,
-              manufacturer, content_sha256, knowledge_scope, source_kind,
-              version_label, instruction_text, license_status, valid_until,
-              publication_status, review_status
-         FROM platform_drug_reference
-         ORDER BY approval_number ASC, reference_id ASC`,
-      [],
-    );
-    return rows.map(mapReference);
-  }
-
-  private async loadReference(
+  private async loadIdentity(
     sql: SqlExecutor,
     referenceId: string,
-  ): Promise<PlatformDrugReference | undefined> {
-    const { rows } = await sql.query<ReferenceRow>(
+  ): Promise<IdentityRow | undefined> {
+    const { rows } = await sql.query<IdentityRow>(
       `SELECT reference_id, approval_number, generic_name, dosage_form, strength,
-              manufacturer, content_sha256, knowledge_scope, source_kind,
-              version_label, instruction_text, license_status, valid_until,
-              publication_status, review_status
+              manufacturer, content_sha256
          FROM platform_drug_reference
         WHERE reference_id = $1`,
       [referenceId],
     );
-    const row = rows[0];
-    return row ? mapReference(row) : undefined;
+    return rows[0];
+  }
+
+  private async loadLatestVersion(
+    sql: SqlExecutor,
+    referenceId: string,
+  ): Promise<VersionRow | undefined> {
+    const { rows } = await sql.query<VersionRow>(
+      `SELECT version_id, reference_id, version_label, source_kind, instruction_text,
+              content_sha256, source_uri, source_locator, license_kind, license_status,
+              valid_until, review_status, publication_status, reviewed_by, reviewed_at
+         FROM platform_drug_instruction_version
+        WHERE reference_id = $1
+        ORDER BY created_at DESC, version_id DESC
+        LIMIT 1`,
+      [referenceId],
+    );
+    return rows[0];
+  }
+
+  private async loadVersionById(
+    sql: SqlExecutor,
+    versionId: string,
+  ): Promise<VersionRow | undefined> {
+    const { rows } = await sql.query<VersionRow>(
+      `SELECT version_id, reference_id, version_label, source_kind, instruction_text,
+              content_sha256, source_uri, source_locator, license_kind, license_status,
+              valid_until, review_status, publication_status, reviewed_by, reviewed_at
+         FROM platform_drug_instruction_version
+        WHERE version_id = $1`,
+      [versionId],
+    );
+    return rows[0];
+  }
+
+  async list(): Promise<readonly PlatformDrugReference[]> {
+    const { rows } = await this.database.query<IdentityRow>(
+      `SELECT reference_id, approval_number, generic_name, dosage_form, strength,
+              manufacturer, content_sha256
+         FROM platform_drug_reference
+         ORDER BY approval_number ASC, reference_id ASC`,
+      [],
+    );
+    const merged: PlatformDrugReference[] = [];
+    for (const identity of rows) {
+      const version = await this.loadLatestVersion(this.database, identity.reference_id);
+      merged.push(mapWithVersion(identity, version));
+    }
+    return merged;
   }
 
   async recordCall(
     input: PlatformDrugReferenceCallInput,
   ): Promise<PlatformDrugReferenceCallResult> {
-    const payload = hashPayload({
-      referenceId: input.referenceId,
-      practitionerReference: input.practitionerReference,
-      encounterId: input.encounterId,
-      readAt: input.readAt,
-    });
+    const payload = hashPayload(
+      platformCallOperationPayload({
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        actorId: input.actorId,
+        referenceId: input.referenceId,
+        practitionerId: input.practitionerId,
+        practitionerReference: input.practitionerReference,
+        encounterId: input.encounterId,
+      }),
+    );
     try {
       return await this.database.transaction(async (sql) => {
-        const prior = await sql.query<ReadRow>(
-          `SELECT id, reference_id, tenant_id, clinic_id, practitioner_id,
-                  practitioner_reference, encounter_id, read_at, operation_id,
-                  payload_hash, version_label, clinically_usable
-             FROM platform_drug_reference_read
-            WHERE tenant_id = $1 AND clinic_id = $2 AND operation_id = $3`,
-          [input.tenantId, input.clinicId, input.operationId],
-        );
-        const existing = prior.rows[0];
-        if (existing) {
-          if (existing.payload_hash && existing.payload_hash !== payload) {
+        const receipt = await loadReceipt(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "CALL",
+        });
+        if (receipt) {
+          if (
+            receipt.actor_id !== input.actorId ||
+            receipt.payload_hash !== payload
+          ) {
             return {
               ok: false as const,
               code: "PLATFORM_REFERENCE_OPERATION_CONFLICT",
-              message: "同一操作号已用于不同调用内容。",
+              message: "同一操作号已用于不同调用内容或操作者。",
             };
           }
-          const reference = await this.loadReference(sql, existing.reference_id);
-          if (!reference) {
+          const stored = receipt.result_json as {
+            reference: PlatformDrugReference;
+            read: PlatformDrugReferenceCallResult extends { ok: true }
+              ? PlatformDrugReferenceCallResult & { ok: true }
+              : never;
+            readRecord: {
+              id: string;
+              referenceId: string;
+              tenantId: string;
+              clinicId: string;
+              practitionerId: string;
+              practitionerReference: string;
+              encounterId: string;
+              readAt: string;
+              versionLabel: string | null;
+              versionId: string | null;
+              pinnedContentSha256: string | null;
+            };
+          };
+          const identity = await this.loadIdentity(
+            sql,
+            stored.readRecord.referenceId,
+          );
+          if (!identity) {
             return {
               ok: false as const,
               code: "PLATFORM_REFERENCE_NOT_FOUND",
               message: "平台药品参考不存在。",
             };
           }
+          const version = stored.readRecord.versionId
+            ? await this.loadVersionById(sql, stored.readRecord.versionId)
+            : undefined;
+          const reference = mapWithVersion(identity, version);
+          const domain = readPlatformDrugReference({
+            reference,
+            tenantId: stored.readRecord.tenantId,
+            clinicId: stored.readRecord.clinicId,
+            practitionerId: stored.readRecord.practitionerId,
+            practitionerReference: stored.readRecord.practitionerReference,
+            encounterId: stored.readRecord.encounterId,
+            readAt: input.readAt,
+            versionId: stored.readRecord.versionId,
+            pinnedContentSha256: stored.readRecord.pinnedContentSha256,
+          });
+          if (!domain.ok) return domain;
           await insertAudit(sql, {
             tenantId: input.tenantId,
             clinicId: input.clinicId,
             operationId: input.operationId,
             action: "CALL_REPLAYED",
-            referenceId: existing.reference_id,
+            referenceId: stored.readRecord.referenceId,
             actorId: input.actorId,
             practitionerReference: input.practitionerReference,
             encounterId: input.encounterId,
@@ -220,33 +371,31 @@ export class PostgresPlatformDrugReferenceStore
           });
           return {
             ok: true as const,
-            reference,
+            reference: domain.reference,
             read: {
-              id: existing.id,
-              referenceId: existing.reference_id,
-              tenantId: existing.tenant_id,
-              clinicId: existing.clinic_id,
-              practitionerId: existing.practitioner_id,
-              practitionerReference:
-                existing.practitioner_reference ?? input.practitionerReference,
-              encounterId: existing.encounter_id,
-              readAt: existing.read_at.toISOString(),
-              versionLabel: existing.version_label,
-              clinicallyUsable: Boolean(existing.clinically_usable),
+              id: stored.readRecord.id,
+              ...domain.read,
+              readAt: stored.readRecord.readAt,
+              versionLabel: stored.readRecord.versionLabel,
+              versionId: stored.readRecord.versionId,
+              pinnedContentSha256: stored.readRecord.pinnedContentSha256,
+              clinicallyUsable: domain.read.clinicallyUsable,
             },
             replayed: true,
-            clinicallyUsable: Boolean(existing.clinically_usable),
+            clinicallyUsable: domain.read.clinicallyUsable,
           };
         }
 
-        const reference = await this.loadReference(sql, input.referenceId);
-        if (!reference) {
+        const identity = await this.loadIdentity(sql, input.referenceId);
+        if (!identity) {
           return {
             ok: false as const,
             code: "PLATFORM_REFERENCE_NOT_FOUND",
             message: "平台药品参考不存在。",
           };
         }
+        const version = await this.loadLatestVersion(sql, input.referenceId);
+        const reference = mapWithVersion(identity, version);
         const domain = readPlatformDrugReference({
           reference,
           tenantId: input.tenantId,
@@ -255,6 +404,8 @@ export class PostgresPlatformDrugReferenceStore
           practitionerReference: input.practitionerReference,
           encounterId: input.encounterId,
           readAt: input.readAt,
+          versionId: version?.version_id ?? null,
+          pinnedContentSha256: version?.content_sha256 ?? reference.contentSha256,
         });
         if (!domain.ok) return domain;
 
@@ -263,8 +414,8 @@ export class PostgresPlatformDrugReferenceStore
           `INSERT INTO platform_drug_reference_read (
              id, reference_id, tenant_id, clinic_id, practitioner_id, encounter_id,
              read_at, operation_id, actor_id, practitioner_reference, correlation_id,
-             payload_hash, version_label, clinically_usable
-           ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+             payload_hash, version_label, clinically_usable, version_id, pinned_content_sha256
+           ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
           [
             id,
             domain.read.referenceId,
@@ -280,8 +431,40 @@ export class PostgresPlatformDrugReferenceStore
             payload,
             domain.read.versionLabel,
             domain.read.clinicallyUsable,
+            domain.read.versionId,
+            domain.read.pinnedContentSha256,
           ],
         );
+        const okResult = {
+          ok: true as const,
+          reference: domain.reference,
+          read: { id, ...domain.read },
+          replayed: false,
+          clinicallyUsable: domain.read.clinicallyUsable,
+        };
+        await insertReceipt(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "CALL",
+          actorId: input.actorId,
+          payloadHash: payload,
+          result: {
+            readRecord: {
+              id,
+              referenceId: domain.read.referenceId,
+              tenantId: domain.read.tenantId,
+              clinicId: domain.read.clinicId,
+              practitionerId: domain.read.practitionerId,
+              practitionerReference: domain.read.practitionerReference,
+              encounterId: domain.read.encounterId,
+              readAt: domain.read.readAt,
+              versionLabel: domain.read.versionLabel,
+              versionId: domain.read.versionId,
+              pinnedContentSha256: domain.read.pinnedContentSha256,
+            },
+          },
+        });
         await insertAudit(sql, {
           tenantId: input.tenantId,
           clinicId: input.clinicId,
@@ -294,13 +477,7 @@ export class PostgresPlatformDrugReferenceStore
           payloadHash: payload,
           correlationId: input.correlationId,
         });
-        return {
-          ok: true as const,
-          reference: domain.reference,
-          read: { id, ...domain.read },
-          replayed: false,
-          clinicallyUsable: domain.read.clinicallyUsable,
-        };
+        return okResult;
       });
     } catch (error) {
       if (error instanceof SqlTransactionCommitUnknownError) {
@@ -324,44 +501,46 @@ export class PostgresPlatformDrugReferenceStore
   async saveOverlay(
     input: PlatformDrugReferenceOverlayWriteInput,
   ): Promise<PlatformDrugReferenceOverlayWriteResult> {
-    const payload = hashPayload({
-      referenceId: input.referenceId,
-      indication: input.indication,
-      dose: input.dose,
-      route: input.route,
-    });
+    const payload = hashPayload(
+      platformOverlayWriteOperationPayload({
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        actorId: input.actorId,
+        referenceId: input.referenceId,
+        indication: input.indication,
+        dose: input.dose,
+        route: input.route,
+      }),
+    );
     try {
       return await this.database.transaction(async (sql) => {
-        const prior = await sql.query<OverlayRow>(
-          `SELECT overlay_id, reference_id, tenant_id, clinic_id, indication,
-                  dose, route, operation_id, payload_hash, platform_version_label
-             FROM clinic_drug_regimen_overlay
-            WHERE tenant_id = $1 AND clinic_id = $2 AND operation_id = $3`,
-          [input.tenantId, input.clinicId, input.operationId],
-        );
-        const existing = prior.rows[0];
-        if (existing) {
-          if (existing.payload_hash && existing.payload_hash !== payload) {
+        const receipt = await loadReceipt(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "OVERLAY_SAVE",
+        });
+        if (receipt) {
+          if (
+            receipt.actor_id !== input.actorId ||
+            receipt.payload_hash !== payload
+          ) {
             return {
               ok: false as const,
               code: "PLATFORM_REFERENCE_OPERATION_CONFLICT",
-              message: "同一操作号已用于不同诊所用法。",
+              message: "同一操作号已用于不同诊所用法或操作者。",
             };
           }
-          const reference = await this.loadReference(sql, existing.reference_id);
-          if (!reference) {
-            return {
-              ok: false as const,
-              code: "PLATFORM_REFERENCE_NOT_FOUND",
-              message: "平台药品参考不存在。",
-            };
-          }
+          const stored = receipt.result_json as {
+            reference: PlatformDrugReference;
+            overlay: ClinicDrugRegimenOverlay;
+          };
           await insertAudit(sql, {
             tenantId: input.tenantId,
             clinicId: input.clinicId,
             operationId: input.operationId,
             action: "OVERLAY_SAVE_REPLAYED",
-            referenceId: existing.reference_id,
+            referenceId: stored.overlay.platformReferenceId,
             actorId: input.actorId,
             practitionerReference: input.practitionerReference,
             encounterId: null,
@@ -370,29 +549,22 @@ export class PostgresPlatformDrugReferenceStore
           });
           return {
             ok: true as const,
-            reference,
-            overlay: {
-              overlayId: existing.overlay_id,
-              platformReferenceId: existing.reference_id,
-              tenantId: existing.tenant_id,
-              clinicId: existing.clinic_id,
-              indication: existing.indication,
-              dose: existing.dose,
-              route: existing.route,
-              platformVersionLabel: existing.platform_version_label,
-            },
+            reference: stored.reference,
+            overlay: stored.overlay,
             replayed: true,
           };
         }
 
-        const reference = await this.loadReference(sql, input.referenceId);
-        if (!reference) {
+        const identity = await this.loadIdentity(sql, input.referenceId);
+        if (!identity) {
           return {
             ok: false as const,
             code: "PLATFORM_REFERENCE_NOT_FOUND",
             message: "平台药品参考不存在。",
           };
         }
+        const version = await this.loadLatestVersion(sql, input.referenceId);
+        const reference = mapWithVersion(identity, version);
         const domain = createClinicDrugRegimenOverlay({
           overlayId: input.overlayId,
           reference,
@@ -437,6 +609,24 @@ export class PostgresPlatformDrugReferenceStore
             domain.overlay.platformVersionLabel,
           ],
         );
+        const okResult = {
+          ok: true as const,
+          reference: domain.reference,
+          overlay: domain.overlay,
+          replayed: false,
+        };
+        await insertReceipt(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "OVERLAY_SAVE",
+          actorId: input.actorId,
+          payloadHash: payload,
+          result: {
+            reference: domain.reference,
+            overlay: domain.overlay,
+          },
+        });
         await insertAudit(sql, {
           tenantId: input.tenantId,
           clinicId: input.clinicId,
@@ -449,12 +639,7 @@ export class PostgresPlatformDrugReferenceStore
           payloadHash: payload,
           correlationId: input.correlationId,
         });
-        return {
-          ok: true as const,
-          reference: domain.reference,
-          overlay: domain.overlay,
-          replayed: false,
-        };
+        return okResult;
       });
     } catch (error) {
       if (error instanceof SqlTransactionCommitUnknownError) {
@@ -479,15 +664,55 @@ export class PostgresPlatformDrugReferenceStore
     input: PlatformDrugReferenceOverlayReadInput,
   ): Promise<PlatformDrugReferenceOverlayReadResult> {
     const payload = hashPayload({
-      referenceId: input.referenceId,
       tenantId: input.tenantId,
       clinicId: input.clinicId,
+      actorId: input.actorId,
+      referenceId: input.referenceId,
     });
     try {
       return await this.database.transaction(async (sql) => {
+        const receipt = await loadReceipt(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "OVERLAY_READ",
+        });
+        if (receipt) {
+          if (
+            receipt.actor_id !== input.actorId ||
+            receipt.payload_hash !== payload
+          ) {
+            return {
+              ok: false as const,
+              code: "PLATFORM_REFERENCE_OPERATION_CONFLICT",
+              message: "同一操作号已用于不同诊所用法读取或操作者。",
+            };
+          }
+          const stored = receipt.result_json as {
+            overlay: ClinicDrugRegimenOverlay;
+          };
+          await insertAudit(sql, {
+            tenantId: input.tenantId,
+            clinicId: input.clinicId,
+            operationId: input.operationId,
+            action: "OVERLAY_READ_REPLAYED",
+            referenceId: stored.overlay.platformReferenceId,
+            actorId: input.actorId,
+            practitionerReference: input.practitionerReference,
+            encounterId: null,
+            payloadHash: payload,
+            correlationId: input.correlationId,
+          });
+          return {
+            ok: true as const,
+            overlay: stored.overlay,
+            replayed: true,
+          };
+        }
+
         const { rows } = await sql.query<OverlayRow>(
           `SELECT overlay_id, reference_id, tenant_id, clinic_id, indication,
-                  dose, route, operation_id, payload_hash, platform_version_label
+                  dose, route, platform_version_label
              FROM clinic_drug_regimen_overlay
             WHERE tenant_id = $1 AND clinic_id = $2 AND reference_id = $3`,
           [input.tenantId, input.clinicId, input.referenceId],
@@ -515,6 +740,15 @@ export class PostgresPlatformDrugReferenceStore
           clinicId: input.clinicId,
         });
         if (!domain.ok) return domain;
+        await insertReceipt(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          operationId: input.operationId,
+          action: "OVERLAY_READ",
+          actorId: input.actorId,
+          payloadHash: payload,
+          result: { overlay: domain.overlay },
+        });
         await insertAudit(sql, {
           tenantId: input.tenantId,
           clinicId: input.clinicId,
