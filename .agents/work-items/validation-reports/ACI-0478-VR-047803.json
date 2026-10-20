@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-047803",
+  "work_item_id": "ACI-0478",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "CONTRACT",
+  "commit_or_tree_ref": "9ca6d40f54153d3210454591cb5ac1caff3170dc",
+  "commands": [
+    "vitest targeted + independent clinic-only license scope probe"
+  ],
+  "results": [
+    {
+      "command": "23 passed, 1 failed: clinic-only license scope promoted to shared clinical eligibility",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0478/r3-review/license-scope-log.json",
+        "integrity_sha256": "58cfb3ffa0943a4278ebe947078f252e09b5d463b5086be71449e6498271b830"
+      }
+    }
+  ],
+  "coverage": [
+    "F09 CONFIRMED: platform-knowledge-scope.ts toProvenanceRelease hardcodes allowedUse=clinic-scoped-structured-fields and treats sourceLocator as licenseReference. Actual clinic-only/unknown platform distribution permission is not modeled or enforced.",
+    "Require explicit licenseScope PLATFORM_SHARED/CLINIC_ONLY/UNKNOWN and a separate licenseReference. Missing/unknown/clinic-only must not be eligible for platform clinical distribution. Keep sourceLocator for source page/section.",
+    "New platform-native provenance validator may reuse neutral hash/identity helpers but must not fabricate old clinic permission to pass old contract. Do not weaken accepted clinic validator."
+  ],
+  "unverified_items": [
+    "R3 PG not run because scope probe already blocks; R2 failed fixture preserved.",
+    "No real source authorization, clinical publication, deployment or overall W12 acceptance."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/r3-review/license-scope-log.json",
+      "integrity_sha256": "58cfb3ffa0943a4278ebe947078f252e09b5d463b5086be71449e6498271b830"
+    }
+  ],
+  "integrity_sha256": "4b4c76e3fcf5170a43f9deacdf027ef21b6049809a34ee0c056ce18d4f6ebd61"
+}

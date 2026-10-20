@@ -36,7 +36,8 @@
     "services/integration/src/domain/platform-knowledge-scope.ts",
     "services/integration/src/domain/platform-knowledge-scope.test.ts",
     "services/integration/migrations/0083_platform_drug_instruction_versions.sql",
-    "services/integration/migrations/0084_platform_drug_instruction_eligibility.sql"
+    "services/integration/migrations/0084_platform_drug_instruction_eligibility.sql",
+    "services/integration/migrations/0085_platform_drug_instruction_license_scope.sql"
   ],
   "forbidden_actions": [
     "No .env, tokens, raw patient objects or old private runtime directories",
@@ -54,7 +55,8 @@
     "Manual prescribing remains usable; no knowledge ACTIVE publication or clinical/production readiness inferred.",
     "Canonical common instruction content and version live once at PLATFORM scope; clinic private material remains tenant/clinic scoped and never writes back. Pharmacopoeia, official guidance and classics are distinct source kinds, with no invented clinical approval or licensing.",
     "VR047801 F01-F05: preserve raw forbidden-field rejection; stable cross-time idempotency; no withheld body leakage; immutable multiple versions with full provenance; opA replay after opB cannot overwrite later clinic supplement. Preserve prior FAIL and 0082 bytes.",
-    "VR047802 F06-F08: actual source/license/reviewer provenance and proper source kind required; append-only monotonic revocation and pinned replay recheck; deterministic same-key concurrency produces one receipt without global locking."
+    "VR047802 F06-F08: actual source/license/reviewer provenance and proper source kind required; append-only monotonic revocation and pinned replay recheck; deterministic same-key concurrency produces one receipt without global locking.",
+    "VR047803 F09: explicit platform distribution scope and separate license proof reference; clinic-only/unknown license denied without changing accepted clinic validator."
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
@@ -62,19 +64,19 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0478.json",
-    "integrity_sha256": "f04bee199207a6169ae74aa2f4ac0b95d975f075c3c6d8866ae73e20c8d27ecf"
+    "integrity_sha256": "99a56738c55716c19bf965a2cdc3f87048097b4b6c914b9e5a50970263b14f48"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0478-owner-development-authorization.json",
     "integrity_sha256": "38919f2069dd9042c8f3ee9b853207367024eb7e8d1a4f95b2296ffce5e5306f"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0478-VR-047802.json",
-    "integrity_sha256": "7c44272a2be3dff7519ca7249f06f4a8f8ddf9624baabd6630409cf40e73d3b0"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0478-VR-047803.json",
+    "integrity_sha256": "86d7edf7a4838569547af4a2bfa0336bfc5000746a393f2fcc6f7a830c9cee87"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/evidence/ACI-0478/cursor-r1-execution-receipt.json",
     "integrity_sha256": "46624e75d1098240f38708fe4964070bc8fc5eba6e0c6eed83348fa493ca9d31"
   },
-  "integrity_sha256": "0ee7c025ebf01b042da66d61598a18ce173b82250254a3334b4cb4dff337c4ed"
+  "integrity_sha256": "cfbc4fc43017bfdc98b656f45bc0809427737b05009517c2894a230c5d14440c"
 }
