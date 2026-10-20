@@ -1,0 +1,118 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "50b3027c-36db-427b-a915-da6d244dd5b2",
+  "work_item_id": "ACI-0478",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "692e822b-ad83-49b4-857d-6168309b2465",
+  "causation_id": "18c4afb6-25bf-4508-ab27-58f6edf7d1cc",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0478-owner-development-authorization.json",
+        "integrity_sha256": "38919f2069dd9042c8f3ee9b853207367024eb7e8d1a4f95b2296ffce5e5306f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Development authorization; not final acceptance."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-27T15:54:01.141Z",
+      "scope_hash": "38919f2069dd9042c8f3ee9b853207367024eb7e8d1a4f95b2296ffce5e5306f"
+    }
+  },
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/source-baseline.json",
+      "integrity_sha256": "77b7e9e06736055ef176d5783dce09d267a5b01b0b1f8837fd64e2244a6c6b46",
+      "kind": "source",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/owner-platform-knowledge-direction.json",
+      "integrity_sha256": "799718357086cfccc5ee36846c838d6d6e2a3ff70a177bbd4cc38bf733160031",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "ACI0478-REVIEW",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "INDEPENDENT_REVIEWER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": [
+          "contract",
+          "test",
+          "audit"
+        ]
+      }
+    ]
+  },
+  "objective": "W12 / REQ-W12 / ADR-057: implement platform-managed common drug instruction versions (not identity-only), preserve clinic-private supplements, and repair durable calls, trusted identity/encounter scope and atomic audit.",
+  "non_goals": [
+    "No knowledge-source licensing or medical policy invention; no live patient or production operations",
+    "No edits to other dirty shared files, accepted releases, 0081 migration, old evidence or run grants",
+    "No ASR/speaker task ACI-0477 (owner deferred); no unrelated UI or prescription refactor"
+  ],
+  "allowed_paths": [
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/routes/platform-drug-references.ts",
+    "services/integration/src/routes/platform-drug-references.test.ts",
+    "services/integration/src/domain/platform-drug-reference.ts",
+    "services/integration/src/domain/platform-drug-reference.test.ts",
+    "services/integration/src/ports/platform-drug-reference-store.ts",
+    "services/integration/src/database/platform-drug-reference-store.ts",
+    "services/integration/src/database/platform-drug-reference-store.test.ts",
+    "services/integration/src/database/platform-drug-reference-store.pg.test.ts",
+    "services/integration/src/adapters/construction/in-memory-platform-drug-reference-store.ts",
+    "services/integration/migrations/0082_platform_drug_reference_audit.sql",
+    "docs/governance/ACI-0478-PLATFORM-REFERENCE-DURABILITY.md",
+    "docs/adr/ADR-057-PLATFORM-AND-CLINIC-KNOWLEDGE.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "services/integration/src/domain/platform-knowledge-scope.ts",
+    "services/integration/src/domain/platform-knowledge-scope.test.ts"
+  ],
+  "forbidden_actions": [
+    "No .env, tokens, raw patient objects or old private runtime directories",
+    "No git reset/clean, push, merge, deploy or service restart",
+    "No test skipping, weakened authorization, new privileged platform connection or source-license fabrication"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0478/source-baseline.json",
+      "integrity_sha256": "77b7e9e06736055ef176d5783dce09d267a5b01b0b1f8837fd64e2244a6c6b46",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Exact successor SHA and tree",
+    "Scoped changed-file manifest and tests",
+    "Migration and rollback documentation",
+    "Chinese handoff with unverified boundaries"
+  ],
+  "acceptance_criteria": [
+    "Default production assembly uses durable SQL repository and never silently creates in-memory business storage; unconfigured dependencies fail closed.",
+    "Caller practitioner identity derives from active scoped PHYSICIAN qualification and must match any supplied ID; encounter existence and tenant/clinic/patient scope are checked through existing ClinicalGateway and authorization.",
+    "Platform reference calls and clinic regimen writes have durable operation/audit records with authenticated actor and correlation ID; audit failure rolls back business write.",
+    "Duplicate operation IDs replay once; changed payload for same key conflicts; commit acknowledgment loss is not reported as definite failure or blindly retried.",
+    "Cross-tenant/clinic, missing qualification, spoofed practitioner, nonexistent/out-of-scope encounter and audit-unavailable negative cases reject without durable business change.",
+    "Preserve 0081 bytes; additive 0082 migration describes data impact and rollback; platform rows contain no patient, prescription, stock or new dosing facts.",
+    "Run proportionate unit/route/type/static checks and isolated real PG when resource gate permits; report each evidence level accurately.",
+    "Manual prescribing remains usable; no knowledge ACTIVE publication or clinical/production readiness inferred.",
+    "Canonical common instruction content and version live once at PLATFORM scope; clinic private material remains tenant/clinic scoped and never writes back. Pharmacopoeia, official guidance and classics are distinct source kinds, with no invented clinical approval or licensing."
+  ],
+  "fallback": "Unavailable storage, audit or trusted identity yields visible error; manual visit/prescribing remains available.",
+  "integrity_sha256": "e07b7b9e66bf7086969979ae6cec9b42d8bf4be07e24438d42e69aef0ed1a7f2"
+}

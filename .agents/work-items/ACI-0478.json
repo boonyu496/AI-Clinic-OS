@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0478",
+  "title": "W12平台通用说明书版本与可信调用持久化",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "W12 / REQ-W12 / ADR-057: implement platform-managed common drug instruction versions (not identity-only), preserve clinic-private supplements, and repair durable calls, trusted identity/encounter scope and atomic audit.",
+  "non_goals": [
+    "No knowledge-source licensing or medical policy invention; no live patient or production operations",
+    "No edits to other dirty shared files, accepted releases, 0081 migration, old evidence or run grants",
+    "No ASR/speaker task ACI-0477 (owner deferred); no unrelated UI or prescription refactor"
+  ],
+  "allowed_paths": [
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/routes/platform-drug-references.ts",
+    "services/integration/src/routes/platform-drug-references.test.ts",
+    "services/integration/src/domain/platform-drug-reference.ts",
+    "services/integration/src/domain/platform-drug-reference.test.ts",
+    "services/integration/src/ports/platform-drug-reference-store.ts",
+    "services/integration/src/database/platform-drug-reference-store.ts",
+    "services/integration/src/database/platform-drug-reference-store.test.ts",
+    "services/integration/src/database/platform-drug-reference-store.pg.test.ts",
+    "services/integration/src/adapters/construction/in-memory-platform-drug-reference-store.ts",
+    "services/integration/migrations/0082_platform_drug_reference_audit.sql",
+    "docs/governance/ACI-0478-PLATFORM-REFERENCE-DURABILITY.md",
+    "docs/adr/ADR-057-PLATFORM-AND-CLINIC-KNOWLEDGE.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "services/integration/src/domain/platform-knowledge-scope.ts",
+    "services/integration/src/domain/platform-knowledge-scope.test.ts"
+  ],
+  "forbidden_actions": [
+    "No .env, tokens, raw patient objects or old private runtime directories",
+    "No git reset/clean, push, merge, deploy or service restart",
+    "No test skipping, weakened authorization, new privileged platform connection or source-license fabrication"
+  ],
+  "acceptance_criteria": [
+    "Default production assembly uses durable SQL repository and never silently creates in-memory business storage; unconfigured dependencies fail closed.",
+    "Caller practitioner identity derives from active scoped PHYSICIAN qualification and must match any supplied ID; encounter existence and tenant/clinic/patient scope are checked through existing ClinicalGateway and authorization.",
+    "Platform reference calls and clinic regimen writes have durable operation/audit records with authenticated actor and correlation ID; audit failure rolls back business write.",
+    "Duplicate operation IDs replay once; changed payload for same key conflicts; commit acknowledgment loss is not reported as definite failure or blindly retried.",
+    "Cross-tenant/clinic, missing qualification, spoofed practitioner, nonexistent/out-of-scope encounter and audit-unavailable negative cases reject without durable business change.",
+    "Preserve 0081 bytes; additive 0082 migration describes data impact and rollback; platform rows contain no patient, prescription, stock or new dosing facts.",
+    "Run proportionate unit/route/type/static checks and isolated real PG when resource gate permits; report each evidence level accurately.",
+    "Manual prescribing remains usable; no knowledge ACTIVE publication or clinical/production readiness inferred.",
+    "Canonical common instruction content and version live once at PLATFORM scope; clinic private material remains tenant/clinic scoped and never writes back. Pharmacopoeia, official guidance and classics are distinct source kinds, with no invented clinical approval or licensing."
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0478.json",
+    "integrity_sha256": "bf90094ff17e242ea8cf65600df3f07bee5acd842a4540f4db9d89bb88a4b6b9"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0478-owner-development-authorization.json",
+    "integrity_sha256": "38919f2069dd9042c8f3ee9b853207367024eb7e8d1a4f95b2296ffce5e5306f"
+  },
+  "integrity_sha256": "e7aac7d00126839e79b43b00e6eef5df00ce001c976103b48f76d9137bb82e50"
+}
