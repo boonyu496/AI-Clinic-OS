@@ -35,6 +35,7 @@ import { BillingProviderReconciliationGateway } from "./adapters/today-board/bil
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
 import { PostgresDiagnosisMaterialDraftRepository } from "./database/diagnosis-material-draft-repository.js";
+import { PostgresPlatformDrugReferenceStore } from "./database/platform-drug-reference-store.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
 import { loadSignedClinicP0CoreRulePack } from "./adapters/safety/signed-clinic-rule-pack-loader.js";
 import { clinicP0CoreV1ContentHash } from "./adapters/safety/clinic-p0-core-rule-pack.js";
@@ -602,6 +603,9 @@ const app = buildApp({
           new PostgresDiagnosisMaterialDraftRepository(
             databaseDependencies.database,
           ),
+        platformDrugReferenceStore: new PostgresPlatformDrugReferenceStore(
+          databaseDependencies.database,
+        ),
       }
     : {}),
   ...(clinicalWriteRuntime

@@ -1,9 +1,22 @@
 /**
  * 平台药品参考与诊所调用。
  *
- * 药品身份只保存一份。诊所调用时留下诊所、医师和就诊。患者病历、处方和库存不进入这份参考。
- * 诊所自己的用法另存，不改平台那一份。本模块不发布知识，也不读取其他诊所的病历。
+ * 通用说明书版本归 PLATFORM；诊所私有补充归 CLINIC 且不回写。
+ * 患者病历、处方和库存不进入这份参考。无合法正文保持草稿，不伪造发布。
  */
+
+import {
+  clinicalPlatformInstructionOrAbstain,
+  defaultDraftPlatformMetadata,
+  isClinicallyUsablePlatformInstruction,
+  rejectClinicPlatformPublish,
+  rejectClinicSupplementWriteback,
+  type KnowledgeOwnershipScope,
+  type PlatformKnowledgeSourceKind,
+  type PlatformLicenseStatus,
+  type PlatformPublicationStatus,
+  type PlatformReviewStatus,
+} from "./platform-knowledge-scope.js";
 
 const patientFields = [
   "patientId",
@@ -20,6 +33,15 @@ export interface PlatformDrugReference {
   strength: string;
   manufacturer: string;
   contentSha256: string | null;
+  /** 缺省由 normalize 补为 PLATFORM 草稿；catalog 身份行可不带正文。 */
+  knowledgeScope?: KnowledgeOwnershipScope;
+  sourceKind?: PlatformKnowledgeSourceKind;
+  versionLabel?: string | null;
+  instructionText?: string | null;
+  licenseStatus?: PlatformLicenseStatus;
+  validUntil?: string | null;
+  publicationStatus?: PlatformPublicationStatus;
+  reviewStatus?: PlatformReviewStatus;
 }
 
 export interface PlatformDrugReferenceRead {
@@ -27,8 +49,11 @@ export interface PlatformDrugReferenceRead {
   tenantId: string;
   clinicId: string;
   practitionerId: string;
+  practitionerReference: string;
   encounterId: string;
   readAt: string;
+  versionLabel: string | null;
+  clinicallyUsable: boolean;
 }
 
 export interface ClinicDrugRegimenOverlay {
@@ -39,18 +64,64 @@ export interface ClinicDrugRegimenOverlay {
   indication: string;
   dose: string;
   route: string;
+  platformVersionLabel: string | null;
 }
 
 export type PlatformDrugReferenceCode =
   | "PLATFORM_REFERENCE_PATIENT_DATA_FORBIDDEN"
   | "PLATFORM_REFERENCE_READ_CONTEXT_REQUIRED"
   | "CLINIC_OVERLAY_SCOPE_MISMATCH"
-  | "CLINIC_OVERLAY_INCOMPLETE";
+  | "CLINIC_OVERLAY_INCOMPLETE"
+  | "PLATFORM_PUBLISH_FORBIDDEN_FOR_CLINIC"
+  | "CLINIC_SUPPLEMENT_WRITEBACK_FORBIDDEN"
+  | "PLATFORM_INSTRUCTION_NOT_CLINICALLY_USABLE";
 
 type Failed = { ok: false; code: PlatformDrugReferenceCode; message: string };
 
 function requiredText(value: string | undefined): boolean {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+export type NormalizedPlatformDrugReference = PlatformDrugReference & {
+  knowledgeScope: KnowledgeOwnershipScope;
+  sourceKind: PlatformKnowledgeSourceKind;
+  versionLabel: string | null;
+  instructionText: string | null;
+  licenseStatus: PlatformLicenseStatus;
+  validUntil: string | null;
+  publicationStatus: PlatformPublicationStatus;
+  reviewStatus: PlatformReviewStatus;
+};
+
+/** 将仅身份行补齐为草稿元数据；不编造说明书正文或发布状态。 */
+export function normalizePlatformDrugReference(
+  partial: PlatformDrugReference,
+): NormalizedPlatformDrugReference {
+  const draft = defaultDraftPlatformMetadata();
+  return {
+    referenceId: partial.referenceId,
+    approvalNumber: partial.approvalNumber,
+    genericName: partial.genericName,
+    dosageForm: partial.dosageForm,
+    strength: partial.strength,
+    manufacturer: partial.manufacturer,
+    contentSha256: partial.contentSha256,
+    knowledgeScope: partial.knowledgeScope ?? draft.knowledgeScope,
+    sourceKind: partial.sourceKind ?? draft.sourceKind,
+    versionLabel:
+      partial.versionLabel === undefined
+        ? draft.versionLabel
+        : partial.versionLabel,
+    instructionText:
+      partial.instructionText === undefined
+        ? draft.instructionText
+        : partial.instructionText,
+    licenseStatus: partial.licenseStatus ?? draft.licenseStatus,
+    validUntil:
+      partial.validUntil === undefined ? draft.validUntil : partial.validUntil,
+    publicationStatus: partial.publicationStatus ?? draft.publicationStatus,
+    reviewStatus: partial.reviewStatus ?? draft.reviewStatus,
+  };
 }
 
 export function platformReferenceContainsPatientData(
@@ -68,12 +139,14 @@ export function readPlatformDrugReference(input: {
   tenantId: string;
   clinicId: string;
   practitionerId: string;
+  practitionerReference: string;
   encounterId: string;
   readAt: string;
 }):
   | { ok: true; reference: PlatformDrugReference; read: PlatformDrugReferenceRead }
   | Failed {
-  if (platformReferenceContainsPatientData(input.reference)) {
+  const reference = normalizePlatformDrugReference(input.reference);
+  if (platformReferenceContainsPatientData(reference)) {
     return {
       ok: false,
       code: "PLATFORM_REFERENCE_PATIENT_DATA_FORBIDDEN",
@@ -84,6 +157,7 @@ export function readPlatformDrugReference(input: {
     !requiredText(input.tenantId) ||
     !requiredText(input.clinicId) ||
     !requiredText(input.practitionerId) ||
+    !requiredText(input.practitionerReference) ||
     !requiredText(input.encounterId) ||
     !requiredText(input.readAt)
   ) {
@@ -93,16 +167,28 @@ export function readPlatformDrugReference(input: {
       message: "调用平台药品参考必须记下诊所、医师和就诊。",
     };
   }
+  const clinicallyUsable = isClinicallyUsablePlatformInstruction({
+    knowledgeScope: reference.knowledgeScope,
+    publicationStatus: reference.publicationStatus,
+    reviewStatus: reference.reviewStatus,
+    licenseStatus: reference.licenseStatus,
+    instructionText: reference.instructionText,
+    validUntil: reference.validUntil,
+    nowIso: input.readAt,
+  });
   return {
     ok: true,
-    reference: input.reference,
+    reference,
     read: {
-      referenceId: input.reference.referenceId,
+      referenceId: reference.referenceId,
       tenantId: input.tenantId.trim(),
       clinicId: input.clinicId.trim(),
       practitionerId: input.practitionerId.trim(),
+      practitionerReference: input.practitionerReference.trim(),
       encounterId: input.encounterId.trim(),
       readAt: input.readAt.trim(),
+      versionLabel: reference.versionLabel,
+      clinicallyUsable,
     },
   };
 }
@@ -122,7 +208,8 @@ export function createClinicDrugRegimenOverlay(input: {
       overlay: ClinicDrugRegimenOverlay;
     }
   | Failed {
-  if (platformReferenceContainsPatientData(input.reference)) {
+  const reference = normalizePlatformDrugReference(input.reference);
+  if (platformReferenceContainsPatientData(reference)) {
     return {
       ok: false,
       code: "PLATFORM_REFERENCE_PATIENT_DATA_FORBIDDEN",
@@ -145,15 +232,16 @@ export function createClinicDrugRegimenOverlay(input: {
   }
   return {
     ok: true,
-    reference: input.reference,
+    reference,
     overlay: {
       overlayId: input.overlayId.trim(),
-      platformReferenceId: input.reference.referenceId,
+      platformReferenceId: reference.referenceId,
       tenantId: input.tenantId.trim(),
       clinicId: input.clinicId.trim(),
       indication: input.indication.trim(),
       dose: input.dose.trim(),
       route: input.route.trim(),
+      platformVersionLabel: reference.versionLabel ?? null,
     },
   };
 }
@@ -174,4 +262,43 @@ export function readClinicDrugRegimenOverlay(input: {
     };
   }
   return { ok: true, overlay: input.overlay };
+}
+
+export function publishPlatformDrugReferenceByClinic(_input: {
+  reference: PlatformDrugReference;
+}): Failed {
+  return rejectClinicPlatformPublish();
+}
+
+export function applyClinicOverlayToPlatformReference(_input: {
+  reference: PlatformDrugReference;
+  overlay: ClinicDrugRegimenOverlay;
+}): Failed {
+  return rejectClinicSupplementWriteback();
+}
+
+export function clinicalInstructionFromPlatformReference(input: {
+  reference: PlatformDrugReference;
+  nowIso: string;
+}):
+  | { ok: true; instructionText: string; clinicallyUsable: true }
+  | Failed {
+  const reference = normalizePlatformDrugReference(input.reference);
+  const result = clinicalPlatformInstructionOrAbstain({
+    knowledgeScope: reference.knowledgeScope,
+    publicationStatus: reference.publicationStatus,
+    reviewStatus: reference.reviewStatus,
+    licenseStatus: reference.licenseStatus,
+    instructionText: reference.instructionText,
+    validUntil: reference.validUntil,
+    nowIso: input.nowIso,
+  });
+  if (!result.ok) {
+    return {
+      ok: false,
+      code: result.code,
+      message: result.message,
+    };
+  }
+  return result;
 }

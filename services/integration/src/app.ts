@@ -109,7 +109,7 @@ import { registerKnowledgeReleaseRoutes } from "./routes/knowledge-releases.js";
 import { registerKnowledgeClinicFormulaRoutes } from "./routes/knowledge-clinic-formulas.js";
 import { registerKnowledgeDrugInstructionRoutes } from "./routes/knowledge-drug-instructions.js";
 import { registerPlatformDrugReferenceRoutes } from "./routes/platform-drug-references.js";
-import { InMemoryPlatformDrugReferenceStore } from "./adapters/construction/in-memory-platform-drug-reference-store.js";
+import type { PlatformDrugReferenceStore } from "./ports/platform-drug-reference-store.js";
 import { registerKnowledgeRetrievalRoutes } from "./routes/knowledge-retrieval.js";
 import { registerMedicationCandidateRoutes } from "./routes/medication-candidates.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
@@ -231,7 +231,7 @@ export interface BuildAppOptions {
   drugCatalogWriter?: DrugCatalogWriter;
   drugIntakeDraftStore?: DrugIntakeDraftStore;
   drugImportErpWriter?: ErpNextPurchaseReceiptWriter;
-  platformDrugReferenceStore?: InMemoryPlatformDrugReferenceStore;
+  platformDrugReferenceStore?: PlatformDrugReferenceStore;
 }
 
 function erpPlatformCheck(
@@ -790,9 +790,12 @@ export function buildApp(options: BuildAppOptions = {}) {
     authorizationService,
   });
   registerPlatformDrugReferenceRoutes(app, {
-    platformDrugReferenceStore:
-      options.platformDrugReferenceStore ??
-      new InMemoryPlatformDrugReferenceStore(),
+    ...(options.platformDrugReferenceStore
+      ? { platformDrugReferenceStore: options.platformDrugReferenceStore }
+      : {}),
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),

@@ -4,39 +4,82 @@ import { InMemoryPlatformDrugReferenceStore } from "../adapters/construction/in-
 import { buildApp } from "../app.js";
 import { platformDrugReferenceCatalog } from "../domain/platform-drug-reference-catalog.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
+import { AppError } from "../errors.js";
+import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
+const ROLE = "PractitionerRole/doctor-platform";
 
 afterEach(async () => {
   await Promise.all(apps.splice(0).map(async (app) => app.close()));
 });
 
-function doctor(clinicId: string): PrincipalResolver {
+function doctor(
+  clinicId: string,
+  practitionerReference = ROLE,
+): PrincipalResolver {
   const scope = { tenantId: "ten-platform", clinicId };
   const principal: AuthenticatedPrincipal = {
     id: `doctor-${clinicId}`,
     roleAssignments: [{ role: "DOCTOR", ...scope, active: true }],
     clinicMemberships: [{ ...scope, active: true }],
-    clinicalQualifications: [{ type: "PHYSICIAN", ...scope, active: true }],
+    clinicalQualifications: [
+      {
+        type: "PHYSICIAN",
+        ...scope,
+        active: true,
+        practitionerReference,
+      },
+    ],
   };
   return { resolve: vi.fn().mockResolvedValue(principal) };
+}
+
+function gateway(ok = true): ClinicalGateway {
+  return {
+    checkReady: vi.fn(),
+    searchPatientCandidates: vi.fn(),
+    getPatientCandidate: vi.fn(),
+    registerPatient: vi.fn(),
+    startEncounter: vi.fn(),
+    getEncounter: vi.fn().mockImplementation(async (_ctx, encounterId) => {
+      if (!ok) {
+        throw new AppError(404, "ENCOUNTER_NOT_FOUND", "就诊不存在或不在范围。", false);
+      }
+      return {
+        id: encounterId,
+        patientId: "patient-1",
+        status: "in-progress",
+        startedAt: "2026-10-20T15:00:00.000Z",
+      };
+    }),
+    getDoctorWorkspace: vi.fn(),
+  } as unknown as ClinicalGateway;
 }
 
 describe("platform drug references", () => {
   it("stores 31 identities once and lets two clinics call the same row", async () => {
     const store = new InMemoryPlatformDrugReferenceStore();
-    expect(store.list()).toHaveLength(31);
-    expect(store.list().every((item) => !("dose" in item))).toBe(true);
+    expect(await store.list()).toHaveLength(31);
+    expect((await store.list()).every((item) => !("dose" in item))).toBe(true);
+    expect(
+      (await store.list()).every(
+        (item) =>
+          item.publicationStatus === "DRAFT" && item.instructionText === null,
+      ),
+    ).toBe(true);
     const referenceId = "DRAFT-81005944F111";
     const firstApp = buildApp({
       platformDrugReferenceStore: store,
       principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(),
       now: () => new Date("2026-10-20T15:10:00.000Z"),
     });
     const secondApp = buildApp({
       platformDrugReferenceStore: store,
       principalResolver: doctor("cli-b"),
+      clinicalGateway: gateway(),
       now: () => new Date("2026-10-20T15:11:00.000Z"),
     });
     apps.push(firstApp, secondApp);
@@ -46,8 +89,9 @@ describe("platform drug references", () => {
       headers: {
         "x-tenant-id": "ten-platform",
         "x-clinic-id": "cli-a",
+        "idempotency-key": "call-cli-a-001",
       },
-      payload: { practitionerId: "pract-a", encounterId: "enc-a" },
+      payload: { practitionerId: ROLE, encounterId: "enc-a" },
     });
     const second = await secondApp.inject({
       method: "POST",
@@ -55,8 +99,9 @@ describe("platform drug references", () => {
       headers: {
         "x-tenant-id": "ten-platform",
         "x-clinic-id": "cli-b",
+        "idempotency-key": "call-cli-b-001",
       },
-      payload: { practitionerId: "pract-b", encounterId: "enc-b" },
+      payload: { practitionerId: ROLE, encounterId: "enc-b" },
     });
     expect(first.statusCode).toBe(200);
     expect(second.statusCode).toBe(200);
@@ -66,8 +111,10 @@ describe("platform drug references", () => {
     expect(secondBody.data.reference.referenceId).toBe(referenceId);
     expect(firstBody.data.read.clinicId).toBe("cli-a");
     expect(secondBody.data.read.encounterId).toBe("enc-b");
+    expect(firstBody.data.clinicallyUsable).toBe(false);
+    expect(firstBody.data.clinicalInstructionText).toBeNull();
     expect(store.readCount()).toBe(2);
-    expect(store.list()).toHaveLength(31);
+    expect(await store.list()).toHaveLength(31);
 
     const saved = await firstApp.inject({
       method: "PUT",
@@ -75,6 +122,7 @@ describe("platform drug references", () => {
       headers: {
         "x-tenant-id": "ten-platform",
         "x-clinic-id": "cli-a",
+        "idempotency-key": "overlay-cli-a-001",
       },
       payload: {
         indication: "本诊所适应证",
@@ -89,12 +137,13 @@ describe("platform drug references", () => {
       headers: {
         "x-tenant-id": "ten-platform",
         "x-clinic-id": "cli-b",
+        "idempotency-key": "overlay-read-cli-b-001",
       },
     });
     expect(hidden.statusCode).toBe(404);
-    expect(store.list().find((item) => item.referenceId === referenceId)).not.toHaveProperty(
-      "dose",
-    );
+    expect(
+      (await store.list()).find((item) => item.referenceId === referenceId),
+    ).not.toHaveProperty("dose");
   });
 
   it("keeps the same 31 approval numbers in the database migration", () => {
@@ -107,5 +156,187 @@ describe("platform drug references", () => {
     }
     expect(sql).not.toContain("patient_id");
     expect(sql).not.toContain("stock_quantity");
+    const additive = readFileSync(
+      new URL(
+        "../../migrations/0082_platform_drug_reference_audit.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    expect(additive).toContain("platform_drug_reference_audit");
+    expect(additive).toContain("instruction_text");
+    expect(additive).not.toContain("UPDATE platform_drug_reference SET");
+  });
+
+  it("returns 503 when durable store is not configured", async () => {
+    const app = buildApp({
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(),
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/platform-drug-references",
+      headers: {
+        "x-tenant-id": "ten-platform",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe(
+      "PLATFORM_REFERENCE_STORE_UNCONFIGURED",
+    );
+  });
+
+  it("rejects spoofed practitionerId and missing clinical gateway", async () => {
+    const store = new InMemoryPlatformDrugReferenceStore();
+    const app = buildApp({
+      platformDrugReferenceStore: store,
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(),
+    });
+    apps.push(app);
+    const spoofed = await app.inject({
+      method: "POST",
+      url: "/v1/platform-drug-references/DRAFT-81005944F111/calls",
+      headers: {
+        "x-tenant-id": "ten-platform",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "spoof-00123456",
+      },
+      payload: {
+        practitionerId: "PractitionerRole/other-doctor",
+        encounterId: "enc-a",
+      },
+    });
+    expect(spoofed.statusCode).toBe(403);
+    expect(spoofed.json().error.code).toBe(
+      "PLATFORM_REFERENCE_PRACTITIONER_MISMATCH",
+    );
+
+    const noGateway = buildApp({
+      platformDrugReferenceStore: store,
+      principalResolver: doctor("cli-a"),
+    });
+    apps.push(noGateway);
+    const missingGateway = await noGateway.inject({
+      method: "POST",
+      url: "/v1/platform-drug-references/DRAFT-81005944F111/calls",
+      headers: {
+        "x-tenant-id": "ten-platform",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "nogw-00123456",
+      },
+      payload: { practitionerId: ROLE, encounterId: "enc-a" },
+    });
+    expect(missingGateway.statusCode).toBe(503);
+    expect(missingGateway.json().error.code).toBe(
+      "PLATFORM_REFERENCE_CLINICAL_UNCONFIGURED",
+    );
+  });
+
+  it("rejects out-of-scope encounter, clinic publish, and audit failure", async () => {
+    const store = new InMemoryPlatformDrugReferenceStore();
+    const badEncounterApp = buildApp({
+      platformDrugReferenceStore: store,
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(false),
+    });
+    apps.push(badEncounterApp);
+    const badEncounter = await badEncounterApp.inject({
+      method: "POST",
+      url: "/v1/platform-drug-references/DRAFT-81005944F111/calls",
+      headers: {
+        "x-tenant-id": "ten-platform",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "badenc-001234",
+      },
+      payload: { practitionerId: ROLE, encounterId: "enc-missing" },
+    });
+    expect(badEncounter.statusCode).toBe(404);
+
+    const publishApp = buildApp({
+      platformDrugReferenceStore: store,
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(true),
+    });
+    apps.push(publishApp);
+    const publish = await publishApp.inject({
+      method: "POST",
+      url: "/v1/platform-drug-references/DRAFT-81005944F111/publish",
+      headers: {
+        "x-tenant-id": "ten-platform",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(publish.statusCode).toBe(403);
+    expect(publish.json().error.code).toBe(
+      "PLATFORM_PUBLISH_FORBIDDEN_FOR_CLINIC",
+    );
+
+    store.setAuditFailure(true);
+    const auditApp = buildApp({
+      platformDrugReferenceStore: store,
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(true),
+    });
+    apps.push(auditApp);
+    const auditOnly = await auditApp.inject({
+      method: "POST",
+      url: "/v1/platform-drug-references/DRAFT-81005944F111/calls",
+      headers: {
+        "x-tenant-id": "ten-platform",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "auditfail-0002",
+      },
+      payload: { practitionerId: ROLE, encounterId: "enc-a" },
+    });
+    expect(auditOnly.statusCode).toBe(503);
+    expect(auditOnly.json().error.code).toBe(
+      "PLATFORM_REFERENCE_AUDIT_UNAVAILABLE",
+    );
+  });
+
+  it("replays identical operation ids and conflicts on changed payload", async () => {
+    const store = new InMemoryPlatformDrugReferenceStore();
+    const app = buildApp({
+      platformDrugReferenceStore: store,
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(),
+      now: () => new Date("2026-10-20T15:10:00.000Z"),
+    });
+    apps.push(app);
+    const headers = {
+      "x-tenant-id": "ten-platform",
+      "x-clinic-id": "cli-a",
+      "idempotency-key": "replay-key-0001",
+    };
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/platform-drug-references/DRAFT-81005944F111/calls",
+      headers,
+      payload: { practitionerId: ROLE, encounterId: "enc-a" },
+    });
+    const replay = await app.inject({
+      method: "POST",
+      url: "/v1/platform-drug-references/DRAFT-81005944F111/calls",
+      headers,
+      payload: { practitionerId: ROLE, encounterId: "enc-a" },
+    });
+    expect(first.statusCode).toBe(200);
+    expect(replay.statusCode).toBe(200);
+    expect(replay.json().data.replayed).toBe(true);
+    expect(store.readCount()).toBe(1);
+
+    const conflict = await app.inject({
+      method: "POST",
+      url: "/v1/platform-drug-references/DRAFT-81005944F111/calls",
+      headers,
+      payload: { practitionerId: ROLE, encounterId: "enc-b" },
+    });
+    expect(conflict.statusCode).toBe(409);
+    expect(conflict.json().error.code).toBe(
+      "PLATFORM_REFERENCE_OPERATION_CONFLICT",
+    );
   });
 });
