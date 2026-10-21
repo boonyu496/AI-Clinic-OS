@@ -482,6 +482,151 @@ describe("KnowledgeSourcesPanel", () => {
     expect(posts[1]!.body).toEqual(posts[0]!.body);
   });
 
+  it("keeps original key after OUTCOME_UNKNOWN then retry 403; same-body retry stays locked", async () => {
+    const posts: RequestInit[] = [];
+    let postCount = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockImplementation(async (input: RequestInfo, init?: RequestInit) => {
+          if (init?.method === "POST") {
+            posts.push(init);
+            postCount += 1;
+            if (postCount === 1) {
+              return {
+                ok: false,
+                status: 503,
+                json: async () => ({
+                  error: {
+                    code: "PLATFORM_SOURCE_ADOPTION_OUTCOME_UNKNOWN",
+                    message: "纳入决策提交结果未知，请重试原操作",
+                  },
+                }),
+              };
+            }
+            if (postCount === 2) {
+              return {
+                ok: false,
+                status: 403,
+                json: async () => ({
+                  error: {
+                    code: "FORBIDDEN",
+                    message: "当前无权执行纳入决策",
+                  },
+                }),
+              };
+            }
+            return {
+              ok: true,
+              json: async () => ({
+                data: {
+                  outcome: "APPLIED",
+                  currentDecision: {
+                    catalogKind: "PLATFORM_PHARMACOPOEIA",
+                    sourceId: "plat-pharmacopoeia-1",
+                    versionId: "ver-pharmacopoeia-1",
+                    contentSha256: SHA,
+                    status: "ADOPTED",
+                    revision: 1,
+                    applicability: "adult assumed applicability",
+                    decisionNote: null,
+                    practitionerReference: "Practitioner/doc-1",
+                    actorId: "doc-1",
+                    decidedAt: "2026-10-21T00:00:00.000Z",
+                    effectiveForClinic: true,
+                    clinicalSuggestionsEnabled: false,
+                    platformGate: {
+                      currentlyEligible: true,
+                      ready: true,
+                      catalogState: "ready",
+                      abstentionCode: null,
+                      abstentionMessage: null,
+                      reason: null,
+                    },
+                    ownershipScope: "CLINIC",
+                    isPatientRecord: false,
+                  },
+                  notice: "纳入已记录；不是签署、开方，也不启用临床候选建议。",
+                },
+              }),
+            };
+          }
+          if (String(input).includes("/v1/clinic/platform-source-adoptions")) {
+            return {
+              ok: true,
+              json: async () => ({
+                data: {
+                  adoptions: [],
+                  clinicalSuggestionsEnabled: false,
+                  isPatientRecord: false,
+                },
+              }),
+            };
+          }
+          return {
+            ok: true,
+            json: async () => ({ data: platformReadyPayload() }),
+          };
+        }),
+    );
+    render(<KnowledgeSourcesPanel />);
+    fireEvent.click(
+      await screen.findByText(
+        "假设药典元数据（单元测试） · aci0479-assumed-v1",
+      ),
+    );
+    const field = screen.getByLabelText(
+      /本诊所适用范围（决策必填）/,
+    ) as HTMLInputElement;
+    fireEvent.change(field, {
+      target: { value: "adult assumed applicability" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /纳入本诊所（非签署\/非开方\/不启用候选）/,
+      }),
+    );
+    await waitFor(() => expect(posts).toHaveLength(1));
+    expect(
+      await screen.findByText(/原纳入操作结果未知，请重试原操作/),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /纳入本诊所（非签署\/非开方\/不启用候选）/,
+      }),
+    );
+    await waitFor(() => expect(posts).toHaveLength(2));
+    expect(
+      await screen.findByText(
+        /当前权限暂不可用，原纳入操作仍未确认；恢复权限后请用原操作明确重试/,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/原纳入操作结果未知，请重试原操作/),
+    ).toBeInTheDocument();
+    expect(field).toBeDisabled();
+    expect(field.value).toBe("adult assumed applicability");
+    expect(
+      screen.getByRole("button", {
+        name: /拒绝纳入（非签署\/非开方）/,
+      }),
+    ).toBeDisabled();
+    const retryAfter403 = screen.getByRole("button", {
+      name: /纳入本诊所（非签署\/非开方\/不启用候选）/,
+    });
+    expect(retryAfter403).not.toBeDisabled();
+    fireEvent.click(retryAfter403);
+    await waitFor(() => expect(posts).toHaveLength(3));
+    const headerOf = (init: RequestInit) =>
+      new Headers(init.headers as HeadersInit).get("Idempotency-Key");
+    expect(headerOf(posts[1]!)).toBe(headerOf(posts[0]!));
+    expect(headerOf(posts[2]!)).toBe(headerOf(posts[0]!));
+    expect(posts[1]!.body).toEqual(posts[0]!.body);
+    expect(posts[2]!.body).toEqual(posts[0]!.body);
+    expect(await screen.findByText("已纳入")).toBeInTheDocument();
+  });
+
   it("blocks replacing unresolved adoption; only exact original retry may POST", async () => {
     const posts: RequestInit[] = [];
     vi.stubGlobal(

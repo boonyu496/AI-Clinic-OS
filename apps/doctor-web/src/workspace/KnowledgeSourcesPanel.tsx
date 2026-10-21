@@ -251,21 +251,19 @@ function PlatformSourceAdoptionActions({
         onDecided(result.currentDecision);
         setPendingOperation(undefined);
       } catch (error) {
-        if (isDefiniteAdoptionPreWriteRejection(error)) {
-          if (error instanceof ClinicApiError && error.status === 409) {
-            setActionError("决策版本冲突，已请重新加载当前纳入状态。");
-            onConflictReload();
-            setPendingOperation(undefined);
-          } else {
-            setActionError(errorMessage(error));
-            setPendingOperation(undefined);
-          }
+        // Already uncertain: only authoritative success/replay above clears.
+        // Retry 403/4xx rejects this attempt only — original write may still
+        // have committed. Keep key+payload+locks; never onConflictReload here
+        // (reload must not hide/unmount the explicit same-key retry entry).
+        if (error instanceof ClinicApiError && error.status === 403) {
+          setActionError(
+            "当前权限暂不可用，原纳入操作仍未确认；恢复权限后请用原操作明确重试。",
+          );
         } else {
-          // Non-authoritative: keep original key+payload; no auto-retry.
           setActionError(errorMessage(error));
-          if (error instanceof ClinicApiError && error.status === 503) {
-            onUnavailable(error.message);
-          }
+        }
+        if (error instanceof ClinicApiError && error.status === 503) {
+          onUnavailable(error.message);
         }
       } finally {
         setSubmitting(false);
