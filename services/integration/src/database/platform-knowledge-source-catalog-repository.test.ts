@@ -9,31 +9,32 @@ import { PostgresPlatformKnowledgeSourceCatalogRepository } from "./platform-kno
 
 const sha = "a".repeat(64);
 
+/** Assumed FIRST_PARTY unit fixture — not a real license or publication claim. */
 function readyRow(overrides: Record<string, unknown> = {}) {
   return {
     version_id: "ver-pharmacopoeia-1",
     source_id: "plat-pharmacopoeia-1",
     source_kind: "PHARMACOPOEIA",
-    title: "合成药典条目（测试）",
-    publisher: "AI Clinic OS synthetic pharmacopoeia fixture",
-    version_label: "aci0479-synth-v1",
+    title: "假设药典元数据（单元测试）",
+    publisher: "AI Clinic OS assumed first-party unit fixture",
+    version_label: "aci0479-assumed-v1",
     effective_date: "2026-01-01",
     valid_until: "2027-01-01T00:00:00.000Z",
-    applicability: "合成测试出处元数据，不替代法定药典或剂量",
+    applicability: "假设单元测试出处元数据，不替代法定药典或剂量",
     content_sha256: sha,
     chapter: "通则",
     page_or_paragraph: "p.1",
-    source_url: "https://example.invalid/synthetic-fixture/pharmacopoeia-v1",
-    license_kind: "SYNTHETIC_TEST_ONLY",
+    source_url: "https://example.invalid/docs/pharmacopoeia-v1",
+    license_kind: "FIRST_PARTY_LICENSED",
     license_scope: "PLATFORM_SHARED",
-    license_reference: "license://synthetic-test-only/aci0479-pharmacopoeia",
+    license_reference: "license://assumed-first-party/aci0479-pharmacopoeia",
     license_status: "AUTHORIZED",
     review_status: "APPROVED",
     publication_status: "ACTIVE",
     imported_by: "ingest-adapter",
     reviewed_by: "independent-reviewer",
     reviewed_at: "2026-09-01T00:00:00.000Z",
-    is_synthetic_test_only: true,
+    is_synthetic_test_only: false,
     ...overrides,
   };
 }

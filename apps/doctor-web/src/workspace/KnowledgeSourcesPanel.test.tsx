@@ -132,18 +132,17 @@ describe("KnowledgeSourcesPanel", () => {
                   sourceId: "plat-pharmacopoeia-1",
                   versionId: "ver-pharmacopoeia-1",
                   sourceKind: "PHARMACOPOEIA",
-                  title: "合成药典条目（测试）",
-                  publisher: "AI Clinic OS synthetic pharmacopoeia fixture",
-                  versionLabel: "aci0479-synth-v1",
+                  title: "假设药典元数据（单元测试）",
+                  publisher: "AI Clinic OS assumed first-party unit fixture",
+                  versionLabel: "aci0479-assumed-v1",
                   effectiveDate: "2026-01-01",
                   validUntil: "2027-01-01T00:00:00.000Z",
-                  applicability: "合成测试出处元数据，不替代法定药典或剂量",
+                  applicability: "假设单元测试出处元数据，不替代法定药典或剂量",
                   contentSha256: "a".repeat(64),
                   chapter: "通则",
                   pageOrParagraph: "p.1",
-                  sourceUrl:
-                    "https://example.invalid/synthetic-fixture/pharmacopoeia-v1",
-                  licenseKind: "SYNTHETIC_TEST_ONLY",
+                  sourceUrl: "https://example.invalid/docs/pharmacopoeia-v1",
+                  licenseKind: "FIRST_PARTY_LICENSED",
                   licenseScope: "PLATFORM_SHARED",
                   licenseStatus: "AUTHORIZED",
                   reviewStatus: "APPROVED",
@@ -152,7 +151,7 @@ describe("KnowledgeSourcesPanel", () => {
                   reviewedAt: "2026-09-01T00:00:00.000Z",
                   ownershipScope: "PLATFORM",
                   isPatientRecord: false,
-                  isSyntheticTestOnly: true,
+                  isSyntheticTestOnly: false,
                 },
               ],
               abstention: null,
@@ -167,7 +166,7 @@ describe("KnowledgeSourcesPanel", () => {
     expect(await screen.findByLabelText("平台通用资料")).toBeInTheDocument();
     expect(screen.getByLabelText("本诊所资料")).toBeInTheDocument();
     expect(
-      screen.getByText("合成药典条目（测试） · aci0479-synth-v1"),
+      screen.getByText("假设药典元数据（单元测试） · aci0479-assumed-v1"),
     ).toBeInTheDocument();
     expect(screen.getByText("药典")).toBeInTheDocument();
     expect(

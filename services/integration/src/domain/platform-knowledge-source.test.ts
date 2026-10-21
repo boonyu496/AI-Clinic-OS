@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   evaluatePlatformKnowledgeSourceCatalog,
+  isPublicHttpDisplayLocator,
   isReadyPlatformKnowledgeSource,
   platformKnowledgeSourceCopy,
   publicPlatformKnowledgeSource,
@@ -10,6 +11,7 @@ import {
 const now = new Date("2026-10-21T00:00:00.000Z");
 const sha = "a".repeat(64);
 
+/** Assumed FIRST_PARTY unit fixture — not a real license or publication claim. */
 function source(
   overrides: Partial<PlatformKnowledgeSourceVersion> = {},
 ): PlatformKnowledgeSourceVersion {
@@ -17,19 +19,19 @@ function source(
     sourceId: "plat-pharmacopoeia-1",
     versionId: "ver-pharmacopoeia-1",
     sourceKind: "PHARMACOPOEIA",
-    title: "合成药典条目（测试）",
-    publisher: "AI Clinic OS synthetic pharmacopoeia fixture",
-    versionLabel: "aci0479-synth-v1",
+    title: "假设药典元数据（单元测试）",
+    publisher: "AI Clinic OS assumed first-party unit fixture",
+    versionLabel: "aci0479-assumed-v1",
     effectiveDate: "2026-01-01",
     validUntil: "2027-01-01T00:00:00.000Z",
-    applicability: "合成测试出处元数据，不替代法定药典或剂量",
+    applicability: "假设单元测试出处元数据，不替代法定药典或剂量",
     contentSha256: sha,
     chapter: "通则",
     pageOrParagraph: "p.1",
-    sourceUrl: "https://example.invalid/synthetic-fixture/pharmacopoeia-v1",
-    licenseKind: "SYNTHETIC_TEST_ONLY",
+    sourceUrl: "https://example.invalid/docs/pharmacopoeia-v1",
+    licenseKind: "FIRST_PARTY_LICENSED",
     licenseScope: "PLATFORM_SHARED",
-    licenseReference: "license://synthetic-test-only/aci0479-pharmacopoeia",
+    licenseReference: "license://assumed-first-party/aci0479-pharmacopoeia",
     licenseStatus: "AUTHORIZED",
     reviewStatus: "APPROVED",
     publicationStatus: "ACTIVE",
@@ -37,7 +39,7 @@ function source(
     reviewedBy: "independent-reviewer",
     reviewedAt: "2026-09-01T00:00:00.000Z",
     currentlyEligible: true,
-    isSyntheticTestOnly: true,
+    isSyntheticTestOnly: false,
     ...overrides,
   };
 }
@@ -56,7 +58,7 @@ describe("platform knowledge source catalog", () => {
     });
   });
 
-  it("returns ready synthetic metadata and keeps categories out of product-instruction dose", () => {
+  it("returns ready assumed first-party metadata and keeps categories out of product-instruction dose", () => {
     const view = evaluatePlatformKnowledgeSourceCatalog(
       [
         source(),
@@ -64,20 +66,19 @@ describe("platform knowledge source catalog", () => {
           sourceId: "plat-guidance-1",
           versionId: "ver-guidance-1",
           sourceKind: "OFFICIAL_GUIDANCE",
-          title: "合成官方指南条目（测试）",
+          title: "假设官方指南元数据（单元测试）",
           contentSha256: "b".repeat(64),
-          sourceUrl:
-            "https://example.invalid/synthetic-fixture/official-guidance-v1",
-          licenseReference: "license://synthetic-test-only/aci0479-guidance",
+          sourceUrl: "https://example.invalid/docs/official-guidance-v1",
+          licenseReference: "license://assumed-first-party/aci0479-guidance",
         }),
         source({
           sourceId: "plat-classic-1",
           versionId: "ver-classic-1",
           sourceKind: "CLASSIC",
-          title: "合成古籍条目（测试）",
+          title: "假设古籍元数据（单元测试）",
           contentSha256: "c".repeat(64),
-          sourceUrl: "https://example.invalid/synthetic-fixture/classic-v1",
-          licenseReference: "license://synthetic-test-only/aci0479-classic",
+          sourceUrl: "https://example.invalid/docs/classic-v1",
+          licenseReference: "license://assumed-first-party/aci0479-classic",
         }),
       ],
       now,
@@ -91,12 +92,64 @@ describe("platform knowledge source catalog", () => {
     expect(
       view.sources.every((item) => item.ownershipScope === "PLATFORM"),
     ).toBe(true);
+    expect(
+      view.sources.every((item) => item.isSyntheticTestOnly === false),
+    ).toBe(true);
     expect(view.sources.every((item) => !("licenseReference" in item))).toBe(
       true,
     );
     expect(platformKnowledgeSourceCopy.categoryNotInstruction).toMatch(
       /不转成具体药品说明书/,
     );
+  });
+
+  it("lets unrelated canonical sources of the same category coexist", () => {
+    const view = evaluatePlatformKnowledgeSourceCatalog(
+      [
+        source(),
+        source({
+          sourceId: "plat-pharmacopoeia-2",
+          versionId: "ver-pharmacopoeia-other",
+          title: "假设另一药典元数据（单元测试）",
+          contentSha256: "b".repeat(64),
+          sourceUrl: "https://example.invalid/docs/pharmacopoeia-other-v1",
+          licenseReference:
+            "license://assumed-first-party/aci0479-pharmacopoeia-2",
+        }),
+      ],
+      now,
+    );
+    expect(view.state).toBe("ready");
+    expect(view.sources).toHaveLength(2);
+  });
+
+  it("rejects synthetic-only rows from production readiness", () => {
+    const view = evaluatePlatformKnowledgeSourceCatalog(
+      [
+        source({
+          isSyntheticTestOnly: true,
+          licenseKind: "SYNTHETIC_TEST_ONLY",
+          sourceUrl:
+            "https://example.invalid/synthetic-fixture/pharmacopoeia-v1",
+          licenseReference:
+            "license://synthetic-test-only/aci0479-pharmacopoeia",
+        }),
+      ],
+      now,
+    );
+    expect(view.state).not.toBe("ready");
+    expect(view.sources).toEqual([]);
+    expect(
+      isReadyPlatformKnowledgeSource(
+        source({
+          isSyntheticTestOnly: true,
+          licenseKind: "SYNTHETIC_TEST_ONLY",
+          sourceUrl:
+            "https://example.invalid/synthetic-fixture/pharmacopoeia-v1",
+        }),
+        now,
+      ),
+    ).toBe(false);
   });
 
   it.each([
@@ -114,9 +167,33 @@ describe("platform knowledge source catalog", () => {
     { currentlyEligible: false },
     { validUntil: "2026-01-01T00:00:00.000Z" },
     { effectiveDate: "2026-12-01" },
+    { sourceId: " " },
+    { versionId: " " },
   ])("rejects non-ready platform metadata %j", (patch) => {
     expect(isReadyPlatformKnowledgeSource(source(patch), now)).toBe(false);
   });
+
+  it.each([
+    "file:///D:/Temp/PRIVATE_OPERATOR_ARCHIVE/source.pdf",
+    "D:\\Temp\\PRIVATE_OPERATOR_ARCHIVE\\source.pdf",
+    "\\\\server\\PRIVATE_OPERATOR_ARCHIVE\\source.pdf",
+    "https://operator:PRIVATE_OPERATOR_ARCHIVE@example.invalid/source.pdf",
+  ])(
+    "rejects private path/credential locators without projecting them: %s",
+    (sourceUrl) => {
+      expect(isPublicHttpDisplayLocator(sourceUrl)).toBe(false);
+      const view = evaluatePlatformKnowledgeSourceCatalog(
+        [source({ sourceUrl })],
+        now,
+      );
+      expect(view.state).not.toBe("ready");
+      expect(view.sources).toEqual([]);
+      expect(JSON.stringify(view)).not.toContain("PRIVATE_OPERATOR_ARCHIVE");
+      expect(
+        publicPlatformKnowledgeSource(source({ sourceUrl })).sourceUrl,
+      ).toBeNull();
+    },
+  );
 
   it("does not treat an official webpage alone as a license grant", () => {
     expect(
@@ -133,16 +210,15 @@ describe("platform knowledge source catalog", () => {
     ).toBe(false);
   });
 
-  it("fails closed on conflicting ready versions of the same category", () => {
+  it("fails closed on conflicting ready versions of the same canonical source", () => {
     const view = evaluatePlatformKnowledgeSourceCatalog(
       [
         source({ contentSha256: "d".repeat(64) }),
         source({
           versionId: "ver-pharmacopoeia-2",
-          versionLabel: "aci0479-synth-v2",
+          versionLabel: "aci0479-assumed-v2",
           contentSha256: "e".repeat(64),
-          sourceUrl:
-            "https://example.invalid/synthetic-fixture/pharmacopoeia-v2",
+          sourceUrl: "https://example.invalid/docs/pharmacopoeia-v2",
         }),
       ],
       now,
@@ -161,11 +237,12 @@ describe("platform knowledge source catalog", () => {
       ownershipScope: "PLATFORM",
       isPatientRecord: false,
     });
+    expect(projected.isPatientRecord).toBe(false);
     expect(projected).not.toHaveProperty("licenseReference");
     expect(projected).not.toHaveProperty("importedBy");
-    expect(JSON.stringify(projected)).not.toMatch(
-      /dose|instructionText|patient/i,
-    );
+    expect(projected).not.toHaveProperty("dose");
+    expect(projected).not.toHaveProperty("instructionText");
+    expect(JSON.stringify(projected)).not.toMatch(/"dose"|"instructionText"/);
   });
 
   it("marks revoked or expired active rows as stale without returning ready sources", () => {

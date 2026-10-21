@@ -28,7 +28,7 @@ export const platformKnowledgeSourceCopy = {
   stale:
     "已登记平台来源均已过期、草稿或被撤回。新的建议不得默认引用，系统不会编造替代正文。",
   conflict:
-    "同一平台来源类别存在互相冲突的现行版本。系统并列展示出处，不融合成唯一结论，也不冒充产品说明书。",
+    "同一规范平台来源存在互相冲突的现行版本。系统并列展示出处，不自动择新，不融合成唯一结论，也不冒充产品说明书。",
   insufficient:
     "平台来源缺少共享许可、独立审查、出处哈希或适用范围，证据不足，予以弃答。",
   unavailable: "平台通用来源清单暂不可用。本诊所已登记来源与手工接诊仍可继续。",
@@ -133,17 +133,44 @@ function isCatalogSourceKind(
 
 /**
  * Platform shared license for catalog metadata: explicit allowlist only.
+ * Synthetic/test-only markers are never production-eligible.
  * Official web pages, page numbers, or admin identity never invent a grant.
  */
 function hasPlatformSharedCatalogLicense(
   source: PlatformKnowledgeSourceVersion,
 ): boolean {
+  if (source.isSyntheticTestOnly) return false;
+  if (source.licenseKind === "SYNTHETIC_TEST_ONLY") return false;
   if (source.licenseScope !== "PLATFORM_SHARED") return false;
   if (!requiredText(source.licenseReference)) return false;
-  if (source.isSyntheticTestOnly) {
-    return source.licenseKind === "SYNTHETIC_TEST_ONLY";
-  }
   return source.licenseKind === "FIRST_PARTY_LICENSED";
+}
+
+/**
+ * Public-display provenance locator only: parsed HTTP(S), no userinfo,
+ * no local/file/UNC/drive paths. Does not fetch; never echoes private locators.
+ */
+export function isPublicHttpDisplayLocator(
+  value: string | null | undefined,
+): boolean {
+  if (!requiredText(value)) return false;
+  const trimmed = value!.trim();
+  if (/^(file:|[a-zA-Z]:[\\/]|\\\\)/i.test(trimmed)) return false;
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return false;
+  }
+  if (parsed.username !== "" || parsed.password !== "") return false;
+  return requiredText(parsed.hostname);
+}
+
+function publicDisplaySourceUrl(value: string | null): string | null {
+  return isPublicHttpDisplayLocator(value) ? value!.trim() : null;
 }
 
 function hasIndependentReview(
@@ -161,6 +188,8 @@ function hasIndependentReview(
 
 function hasProvenanceBasics(source: PlatformKnowledgeSourceVersion): boolean {
   if (
+    !requiredText(source.sourceId) ||
+    !requiredText(source.versionId) ||
     !requiredText(source.title) ||
     !requiredText(source.publisher) ||
     !requiredText(source.versionLabel) ||
@@ -169,18 +198,24 @@ function hasProvenanceBasics(source: PlatformKnowledgeSourceVersion): boolean {
     return false;
   }
   if (!isKnowledgeSha256(source.contentSha256)) return false;
-  if (!requiredText(source.sourceUrl)) return false;
-  if (/unverified|synthetic-production/i.test(source.sourceUrl!)) return false;
-  if (source.isSyntheticTestOnly) {
-    return /synthetic|test-only|fixture/i.test(source.sourceUrl!);
+  if (!isPublicHttpDisplayLocator(source.sourceUrl)) return false;
+  if (
+    /unverified|synthetic-production|synthetic|fixture|test-only/i.test(
+      source.sourceUrl!,
+    )
+  ) {
+    return false;
   }
-  return !/synthetic|fixture|test-only/i.test(source.sourceUrl!);
+  return true;
 }
 
 export function isReadyPlatformKnowledgeSource(
   source: PlatformKnowledgeSourceVersion,
   now: Date = new Date(),
 ): boolean {
+  if (!requiredText(source.sourceId) || !requiredText(source.versionId)) {
+    return false;
+  }
   if (!isCatalogSourceKind(source.sourceKind)) return false;
   if (source.publicationStatus !== "ACTIVE") return false;
   if (source.reviewStatus !== "APPROVED") return false;
@@ -226,7 +261,7 @@ export function publicPlatformKnowledgeSource(
     contentSha256: source.contentSha256,
     chapter: source.chapter,
     pageOrParagraph: source.pageOrParagraph,
-    sourceUrl: source.sourceUrl,
+    sourceUrl: publicDisplaySourceUrl(source.sourceUrl),
     licenseKind: source.licenseKind,
     licenseScope: source.licenseScope,
     licenseStatus: source.licenseStatus,
@@ -325,15 +360,18 @@ export function evaluatePlatformKnowledgeSourceCatalog(
     };
   }
 
-  const kindChecksums = new Map<string, Set<string>>();
+  const identitiesByCanonicalSource = new Map<string, Set<string>>();
   for (const source of ready) {
-    const checksum =
-      source.contentSha256 ?? `${source.sourceId}:${source.versionLabel}`;
-    const existing = kindChecksums.get(source.sourceKind) ?? new Set();
-    existing.add(checksum);
-    kindChecksums.set(source.sourceKind, existing);
+    const identity =
+      source.contentSha256 ?? `${source.versionId}:${source.versionLabel}`;
+    const existing =
+      identitiesByCanonicalSource.get(source.sourceId) ?? new Set();
+    existing.add(identity);
+    identitiesByCanonicalSource.set(source.sourceId, existing);
   }
-  const hasConflict = [...kindChecksums.values()].some((set) => set.size > 1);
+  const hasConflict = [...identitiesByCanonicalSource.values()].some(
+    (set) => set.size > 1,
+  );
   if (hasConflict) {
     return {
       state: "conflict",

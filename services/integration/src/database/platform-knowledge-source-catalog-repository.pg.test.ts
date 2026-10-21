@@ -57,7 +57,7 @@ function repository(database: TransactionalSqlExecutor = db) {
   return new PostgresPlatformKnowledgeSourceCatalogRepository(database);
 }
 
-async function insertSyntheticVersion(input: {
+async function insertVersion(input: {
   versionId: string;
   sourceId: string;
   sourceKind: "PHARMACOPOEIA" | "OFFICIAL_GUIDANCE" | "CLASSIC";
@@ -67,7 +67,16 @@ async function insertSyntheticVersion(input: {
   publicationStatus?: string;
   reviewStatus?: string;
   licenseStatus?: string;
+  /** Assumed first-party for ready paths; synthetic retained for explicit rejection. */
+  licenseKind?: "FIRST_PARTY_LICENSED" | "SYNTHETIC_TEST_ONLY";
+  isSyntheticTestOnly?: boolean;
+  sourceUrl?: string;
+  licenseReference?: string;
 }) {
+  const isSynthetic = input.isSyntheticTestOnly === true;
+  const licenseKind =
+    input.licenseKind ??
+    (isSynthetic ? "SYNTHETIC_TEST_ONLY" : "FIRST_PARTY_LICENSED");
   await pool.query(
     `INSERT INTO platform_knowledge_source_version (
        version_id, source_id, source_kind, title, publisher, version_label,
@@ -76,42 +85,57 @@ async function insertSyntheticVersion(input: {
        license_reference, license_status, review_status, publication_status,
        imported_by, reviewed_by, reviewed_at, is_synthetic_test_only
      ) VALUES (
-       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,true
+       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23
      )`,
     [
       input.versionId,
       input.sourceId,
       input.sourceKind,
-      `合成${input.sourceKind}（测试）`,
-      "AI Clinic OS synthetic platform source fixture",
+      isSynthetic
+        ? `合成${input.sourceKind}（测试）`
+        : `假设${input.sourceKind}元数据（单元测试）`,
+      isSynthetic
+        ? "AI Clinic OS synthetic platform source fixture"
+        : "AI Clinic OS assumed first-party unit fixture",
       input.versionLabel,
       "2026-01-01",
       "2027-01-01T00:00:00.000Z",
-      "合成测试出处元数据，不替代法定正文或剂量",
+      isSynthetic
+        ? "合成测试出处元数据，不替代法定正文或剂量"
+        : "假设单元测试出处元数据，不替代法定正文或剂量",
       input.contentSha256,
       "章",
       "p.1",
-      `https://example.invalid/synthetic-fixture/${input.versionLabel}`,
-      "SYNTHETIC_TEST_ONLY",
+      input.sourceUrl ??
+        (isSynthetic
+          ? `https://example.invalid/synthetic-fixture/${input.versionLabel}`
+          : `https://example.invalid/docs/${input.versionLabel}`),
+      licenseKind,
       input.licenseScope ?? "PLATFORM_SHARED",
-      `license://synthetic-test-only/${input.versionLabel}`,
+      input.licenseReference ??
+        (isSynthetic
+          ? `license://synthetic-test-only/${input.versionLabel}`
+          : `license://assumed-first-party/${input.versionLabel}`),
       input.licenseStatus ?? "AUTHORIZED",
       input.reviewStatus ?? "APPROVED",
       input.publicationStatus ?? "ACTIVE",
       "ingest-adapter",
       "independent-reviewer",
       "2026-09-01T00:00:00.000Z",
+      isSynthetic,
     ],
   );
 }
 
 it("two clinics read the same platform version while private clinic pages stay unrelated", async () => {
-  await insertSyntheticVersion({
+  await insertVersion({
     versionId: "ver-shared-1",
     sourceId: "plat-shared-1",
     sourceKind: "PHARMACOPOEIA",
     versionLabel: "aci0479-shared-v1",
     contentSha256: shaA,
+    isSyntheticTestOnly: false,
+    licenseKind: "FIRST_PARTY_LICENSED",
   });
 
   const first = await repository().listCatalog({
@@ -154,20 +178,24 @@ it("two clinics read the same platform version while private clinic pages stay u
 });
 
 it("rejects clinic-only license and revoked versions on real PG", async () => {
-  await insertSyntheticVersion({
+  await insertVersion({
     versionId: "ver-clinic-only",
     sourceId: "plat-clinic-only",
     sourceKind: "OFFICIAL_GUIDANCE",
     versionLabel: "aci0479-clinic-only-v1",
     contentSha256: shaB,
     licenseScope: "CLINIC_ONLY",
+    isSyntheticTestOnly: true,
+    licenseKind: "SYNTHETIC_TEST_ONLY",
   });
-  await insertSyntheticVersion({
+  await insertVersion({
     versionId: "ver-revoked",
     sourceId: "plat-revoked",
     sourceKind: "CLASSIC",
     versionLabel: "aci0479-revoked-v1",
     contentSha256: "c".repeat(64),
+    isSyntheticTestOnly: true,
+    licenseKind: "SYNTHETIC_TEST_ONLY",
   });
   await pool.query(
     `INSERT INTO platform_knowledge_source_invalidation_event (

@@ -47,6 +47,7 @@ function principal(
   };
 }
 
+/** Assumed FIRST_PARTY unit fixture — not a real license or publication claim. */
 function platformVersion(
   overrides: Partial<PlatformKnowledgeSourceVersion> = {},
 ): PlatformKnowledgeSourceVersion {
@@ -54,19 +55,19 @@ function platformVersion(
     sourceId: "plat-pharmacopoeia-1",
     versionId: "ver-pharmacopoeia-1",
     sourceKind: "PHARMACOPOEIA",
-    title: "合成药典条目（测试）",
-    publisher: "AI Clinic OS synthetic pharmacopoeia fixture",
-    versionLabel: "aci0479-synth-v1",
+    title: "假设药典元数据（单元测试）",
+    publisher: "AI Clinic OS assumed first-party unit fixture",
+    versionLabel: "aci0479-assumed-v1",
     effectiveDate: "2026-01-01",
     validUntil: "2027-01-01T00:00:00.000Z",
-    applicability: "合成测试出处元数据，不替代法定药典或剂量",
+    applicability: "假设单元测试出处元数据，不替代法定药典或剂量",
     contentSha256: "a".repeat(64),
     chapter: "通则",
     pageOrParagraph: "p.1",
-    sourceUrl: "https://example.invalid/synthetic-fixture/pharmacopoeia-v1",
-    licenseKind: "SYNTHETIC_TEST_ONLY",
+    sourceUrl: "https://example.invalid/docs/pharmacopoeia-v1",
+    licenseKind: "FIRST_PARTY_LICENSED",
     licenseScope: "PLATFORM_SHARED",
-    licenseReference: "license://synthetic-test-only/aci0479-pharmacopoeia",
+    licenseReference: "license://assumed-first-party/aci0479-pharmacopoeia",
     licenseStatus: "AUTHORIZED",
     reviewStatus: "APPROVED",
     publicationStatus: "ACTIVE",
@@ -74,7 +75,7 @@ function platformVersion(
     reviewedBy: "independent-reviewer",
     reviewedAt: "2026-09-01T00:00:00.000Z",
     currentlyEligible: true,
-    isSyntheticTestOnly: true,
+    isSyntheticTestOnly: false,
     ...overrides,
   };
 }
@@ -289,7 +290,7 @@ describe("knowledge source catalog API", () => {
     expect(body.platformSources.sources[0]).toMatchObject({
       sourceKind: "PHARMACOPOEIA",
       versionId: "ver-pharmacopoeia-1",
-      versionLabel: "aci0479-synth-v1",
+      versionLabel: "aci0479-assumed-v1",
     });
     expect(body.platformSources.sources[0].licenseReference).toBeUndefined();
     expect(reads).toEqual([
