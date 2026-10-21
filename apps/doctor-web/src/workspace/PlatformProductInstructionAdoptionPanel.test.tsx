@@ -91,7 +91,10 @@ describe("PlatformProductInstructionAdoptionPanel", () => {
     expect(screen.getAllByText(/不是签署、开方/).length).toBeGreaterThanOrEqual(
       2,
     );
-    expect(screen.getByText(/平台版本条件满足/)).toBeInTheDocument();
+    // Version summary + actions both show the same eligible-state notice on purpose.
+    expect(
+      screen.getAllByText(/平台版本条件满足/).length,
+    ).toBeGreaterThanOrEqual(2);
   });
 
   it("keeps immutable key after 503 then retry 403/409; does not clear original operation", async () => {

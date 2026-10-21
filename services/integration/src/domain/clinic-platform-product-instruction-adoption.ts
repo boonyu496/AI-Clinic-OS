@@ -11,7 +11,14 @@ import {
   usabilityInputFromPlatformReference,
   type PlatformDrugReference,
 } from "./platform-drug-reference.js";
-import { isClinicallyUsablePlatformInstruction } from "./platform-knowledge-scope.js";
+import {
+  isClinicallyUsablePlatformInstruction,
+  type PlatformKnowledgeSourceKind,
+  type PlatformLicenseScope,
+  type PlatformLicenseStatus,
+  type PlatformPublicationStatus,
+  type PlatformReviewStatus,
+} from "./platform-knowledge-scope.js";
 import { isKnowledgeSha256 } from "./knowledge-provenance.js";
 import type { ClinicPlatformSourceAdoptionPlatformGate } from "./clinic-platform-source-adoption.js";
 
@@ -116,6 +123,9 @@ function productIneligibleGate(
 export function productSnapshotToPlatformReference(
   snapshot: PlatformProductInstructionVersionSnapshot,
 ): PlatformDrugReference {
+  // Cast to concrete unions (not PlatformDrugReference["…"] optionals) so
+  // exactOptionalPropertyTypes does not inject undefined into explicit keys.
+  // sourceKind/license/publication/review still pass through normalize+usability.
   return {
     referenceId: snapshot.referenceId,
     approvalNumber: snapshot.approvalNumber,
@@ -126,20 +136,20 @@ export function productSnapshotToPlatformReference(
     // Nullable identity hash must not shadow a valid version hash.
     contentSha256: snapshot.contentSha256,
     knowledgeScope: "PLATFORM",
-    sourceKind: snapshot.sourceKind as PlatformDrugReference["sourceKind"],
+    sourceKind: snapshot.sourceKind as PlatformKnowledgeSourceKind,
     versionLabel: snapshot.versionLabel,
     instructionText: snapshot.instructionText,
-    licenseStatus:
-      snapshot.licenseStatus as PlatformDrugReference["licenseStatus"],
+    licenseStatus: snapshot.licenseStatus as PlatformLicenseStatus,
     licenseKind: snapshot.licenseKind,
-    licenseScope:
-      snapshot.licenseScope as PlatformDrugReference["licenseScope"],
+    ...(snapshot.licenseScope === null
+      ? { licenseScope: null }
+      : {
+          licenseScope: snapshot.licenseScope as PlatformLicenseScope,
+        }),
     licenseReference: snapshot.licenseReference,
     validUntil: snapshot.validUntil,
-    publicationStatus:
-      snapshot.publicationStatus as PlatformDrugReference["publicationStatus"],
-    reviewStatus:
-      snapshot.reviewStatus as PlatformDrugReference["reviewStatus"],
+    publicationStatus: snapshot.publicationStatus as PlatformPublicationStatus,
+    reviewStatus: snapshot.reviewStatus as PlatformReviewStatus,
     sourceUri: snapshot.sourceUri,
     sourceLocator: snapshot.sourceLocator,
     importedBy: snapshot.importedBy,

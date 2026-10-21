@@ -962,8 +962,10 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
       return await this.database.transaction(async (sql) => {
         const listed = await listProductInstructionVersionSnapshots(sql, {
           nowIso,
-          referenceId: input.referenceId,
           now,
+          ...(input.referenceId !== undefined
+            ? { referenceId: input.referenceId }
+            : {}),
         });
         if (!listed.ok) {
           return {

@@ -505,7 +505,8 @@ export function PlatformProductInstructionAdoptionPanel() {
     setPendingByKey((current) => {
       if (!next) {
         if (!(key in current)) return current;
-        const { [key]: _removed, ...rest } = current;
+        const rest = { ...current };
+        delete rest[key];
         return rest;
       }
       return { ...current, [key]: next };

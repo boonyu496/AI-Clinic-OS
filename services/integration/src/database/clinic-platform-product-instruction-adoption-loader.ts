@@ -228,7 +228,7 @@ export function evaluateProductGateFromLoad(input: {
     versionId: input.versionId,
     contentSha256: input.contentSha256,
     snapshot: input.load.snapshot,
-    now: input.now,
+    ...(input.now !== undefined ? { now: input.now } : {}),
   });
 }
 
