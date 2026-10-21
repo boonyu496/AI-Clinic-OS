@@ -1,8 +1,8 @@
 # ACI0485：切片 C 临床资格门禁 — 实施范围合同（设计冻结候选）
 
-cursor@host | 2026-10-21 | `DRAFT_DESIGN_ONLY` / `READY_FOR_CODEX_FREEZE`。  
-Parent exact `f69954f237bca050871f04ac51a29d6f07ab873a`；0484 新独立 VR048403 软件切片 B 限定 PASS，新 123/types/lint/format 通过。  
-**本文件不是业务实现、不是临床启用、不是全 V1/诊所签收。** Codex 独立冻结本范围后，方可另派业务 WorkItem。
+cursor@host | 2026-10-21 | `DRAFT_DESIGN_ONLY` / cycle1 返修（VR048501）/ `READY_FOR_CODEX_REFREEZE`。  
+Parent exact `52c8e530319ced3ae852ffc21f8caad5241a309f`（其上 `f69954f237bca050871f04ac51a29d6f07ab873a`）。0484 VR048403 软件 B 限定 PASS；本切片仍为设计合同。  
+**本文件不是业务实现、不是临床启用、不是全 V1/诊所签收。** Codex 独立再核冻结后，方可另派业务 WorkItem。
 
 映射：V1 W12/REQ-W12/KNOW-01/G1-03-A 切片 C；依赖权威 `ACI-0481` §3 切片 C；方向权威 **ADR-058**（主树已存在；本 job 只读快照 `ADR-058-PLATFORM-SOURCE-VERIFICATION-AND-CLINIC-ADOPTION.md` 与主树同文；**不得再声称 ADR-058 不存在**。旧工程 clone 缺文件仅属检出缺口，以主树/job 快照为准）。承接 ACI0480 W13 同版证据绑定、ACI0482/0483/0484 纳入 primitive（A/B），不重写已接受 validators。
 
@@ -49,18 +49,32 @@ Parent exact `f69954f237bca050871f04ac51a29d6f07ab873a`；0484 新独立 VR04840
 | Domain A | `evaluateSelectedPlatformSourceForAdoption`；`projectPublicAdoption` | 三类目录；`effectiveForClinic = status===ADOPTED && platformGate.currentlyEligible`；**`clinicalSuggestionsEnabled` 恒 `false`** |
 | Domain B | `evaluateSelectedPlatformProductInstructionForAdoption`；`productSnapshotToPlatformReference` → 既有 `normalizePlatformDrugReference` + `isClinicallyUsablePlatformInstruction` | 产品说明书纳入闸；同样不启用候选 |
 | Routes | `GET/POST /v1/clinic/platform-source-adoptions`；`GET …/product-instruction-versions` | 纳入读写；响应声明非签署/非开方/非启用候选 |
-| 迁移 | `0087_clinic_platform_source_adoption.sql`；`0088_clinic_platform_product_instruction_adoption.sql` | A/B 已落；**切片 C 默认不新表**（除非 §5/开放问题证明映射缺口） |
+| 迁移 | `0087_clinic_platform_source_adoption.sql`；`0088_clinic_platform_product_instruction_adoption.sql` | A/B 已落；完整 C 接线在缺权威 origin→平台 tuple 映射时 **须** §5.1.5 加法存储（见下） |
 
-### 1.3 明确区分（禁止混称）
+### 1.3 明确区分（禁止混称）与来源判定顺序（F01）
 
 | 能力 | 现状 | 与切片 C |
 |------|------|----------|
 | L0 目录/药品元数据浏览 | `GET /v1/knowledge/sources`、`platform-drug-references*`、纳入列表 | **不依赖** ADOPTED；C 不得改为依赖 |
 | Platform call / overlay | ADR-056 路径；纳入 ≠ call | C **不改** call 成功语义 |
 | 诊所已审说明书 loader | `loadClinicReviewed*` | C **不得**弱化独审/provenance；**不得**把 `reviewStatus`/`ready`/`clinicallyUsable` 改义为 ADOPTED |
+| 西药 loader 已授权来源（实核） | `canUseDrugInstructionSource`：**仅** `SYNTHETIC_TEST_ONLY`，或 `FIRST_PARTY_LICENSED` 且 `sourceProvenance.purpose === STRUCTURED_DRUG_INSTRUCTION` | **`FIRST_PARTY_CLINIC_AUTHORED` + `INTERNAL` 不能因此新获西药 L4 资格**；C 不得把「缺 platform keys」改读成私有豁免 |
 | 平台 chunk 摄取进 retrieval | ACI0481 已记：**尚未**进入 `knowledge-retrieval` chunk / `loadClinicReviewed*` | C **禁止臆造**已存在的平台 chunk→候选管道 |
-| L4 候选 | 上表 | C 在此之上加「本诊所 ADOPTED ∧ 平台当前 eligible」**仅当**候选证据可解析到纳入键（见开放问题 Q1） |
-| 患者当次确认 / 签署 / 发药 | Medplum/既有写路径 | C **不授予**；纳入成功 ≠ 当次医嘱 |
+| L4 候选 | 上表；`StructuredDrugInstruction` 有 tenant/clinic/release/id/version/`sourceFileSha256`，**无** canonical `catalogKind+sourceId+versionId+contentSha256` | 见下 **权威 origin 解析 → 再 ADOPT∧eligible**；缺映射不可选 |
+| 患者当次确认 / 签署 / 发药 | Medplum/既有写路径 | C **不授予**；键级 ADOPT ≠ 当次医嘱 ≠ 用例适用已证实 |
+
+**权威 origin 解析（服务器侧，先于纳入门禁；禁止隐式映射）**
+
+对每个拟可选西药候选（0480 绑定之后、selectable 之前，及 apply 对称再核）：
+
+1. **解析 provenance origin**（仅信任服务器已载 release/instruction/权威映射行，不信任请求体自称）：  
+   - `PLATFORM`：证据指向平台共享来源/产品说明书版本（须能得到完整纳入 tuple，见 §5.1.5）；或  
+   - `CLINIC_PRIVATE_AUTHORIZED`：且 **仅** 落在既有 `canUseDrugInstructionSource` 已允许的许可/purpose 路径（上表）；或  
+   - `ORIGIN_UNKNOWN` / 映射缺失 / 多行冲突 / 仅有 hash·药名·drugCode·title·域名等残缺线索 → **一律失败闭包**（typed abstention，候选不可选）。  
+2. **禁止**：因「没有 platform keys」就默认诊所私有；禁止用 genericName/drugCode/latest/title/域名/`contentSha256` 或 `sourceFileSha256` **单独**自动绑定 origin 或版本。  
+3. **PLATFORM** → 必须完整 tuple + §2 ADOPTED∧当前 `currentlyEligible`；失败不可选。  
+4. **CLINIC_PRIVATE_AUTHORIZED** → **只保留**既有已授权 loader+0480+Safety 路径，**不新增**豁免、不放宽 `FIRST_PARTY_CLINIC_AUTHORED`。  
+5. 映射未建立或冲突的候选保持 **disabled**；**domain/store primitive  alone ≠ 完整切片 C**（完整 C = origin 解析 + 映射权威存储 + L4 生成/apply 强制接线 + 适用性合同 §2.5）。
 
 ### 1.4 ADR-058 / ACI0481 切片 C 对合同的约束（摘要）
 
@@ -80,36 +94,50 @@ Parent exact `f69954f237bca050871f04ac51a29d6f07ab873a`；0484 新独立 VR04840
 - `sourceId`、`versionId`、`contentSha256`（64 位小写 hex，与平台登记原文一致）  
 - `now`（服务器时钟；可选注入仅测）
 
-### 2.2 通过条件（全部满足）
+### 2.2 通过条件（PLATFORM 分支；全部满足）
+
+前置：§1.3 origin 已解析为 `PLATFORM` 且权威映射给出完整 tuple（否则走 §2.3，不进入本款「通过」）。
 
 1. 存在本 `tenantId+clinicId` 下该键的纳入行，且 `status === "ADOPTED"`（PENDING/REJECTED/REVOKED/缺行 → 失败）。  
 2. 同事务（或同一次权威读路径）重算 **当前** 平台资格：  
-   - 目录类：既有 `evaluateSelectedPlatformSourceForAdoption`（ready/conflict/expiry/synthetic/hash/kind…）  
-   - 产品类：既有 `evaluateSelectedPlatformProductInstructionForAdoption`（含 clinically usable / eligibility 事件）  
-   - 要求 `platformGate.currentlyEligible === true`（与 `effectiveForClinic` 合取语义一致）。  
-3. 请求/证据中的 `contentSha256` 与纳入行及平台登记一致（失配 → hash 类弃答）。  
-4. **不**因另一诊所 ADOPTED、**不**因旧版本 ADOPTED、**不**因平台 `ready`/`clinicallyUsable`/`reviewStatus` 单独为真而通过。
+   - 目录类：既有 `evaluateSelectedPlatformSourceForAdoption`  
+   - 产品类：既有 `evaluateSelectedPlatformProductInstructionForAdoption`  
+   - 要求 `platformGate.currentlyEligible === true`（与 `effectiveForClinic` 合取一致）。  
+3. 映射/`contentSha256` 与纳入行及平台登记一致（失配 → hash 类弃答）。  
+4. **不**因另一诊所 ADOPTED、**不**因旧版本 ADOPTED、**不**因平台 `ready`/`clinicallyUsable`/`reviewStatus` 单独为真而通过。  
+5. **键级 ADOPT ≠ 患者/用例适用已证实** → 另须满足 §2.5；否则候选仍不可选。
 
 ### 2.3 失败闭包（typed abstention，禁止猜 fallback）
 
-建议域内稳定码（命名可在冻结时微调，语义不可弱化），例如：
+建议域内稳定码（命名可冻微调，语义不可弱化）：
 
 | 条件 | 建议码族 |
 |------|----------|
+| origin 未知 / 映射缺失 / 映射冲突 | `CLINIC_PLATFORM_ORIGIN_NOT_ESTABLISHED` / `…_MAPPING_MISSING` / `…_MAPPING_CONFLICT` |
 | 缺行 / PENDING | `CLINIC_PLATFORM_ADOPTION_MISSING` / `…_NOT_ADOPTED` |
 | REJECTED / REVOKED | `…_REJECTED` / `…_REVOKED` |
 | 平台不可用/过期/撤回/许可不足 | 复用或映射既有 `PLATFORM_SOURCE_ADOPTION_*` / product gate abstention |
 | kind/hash/version 不一致 | `…_KIND_MISMATCH` / `…_HASH_MISMATCH` / `…_VERSION_MISMATCH` |
+| 适用性未权威建立 | `APPLICABILITY_NOT_ESTABLISHED`（§2.5） |
 | 跨诊所 | 授权层 403；不得降级为「无纳入当通过」 |
-| 纳入 store 未配置 / 读失败 | 503 或 run 级知识降级弃答；**禁止**内存权威回退 |
+| 纳入/映射 store 未配置 / 读失败 | 受影响 AI 生成/apply **关闭或弃答**；**禁止**内存权威回退；**禁止**无门禁继续产可选平台候选 |
 
-失败效果：该候选 **不可选**（`selectable=false` 且/或 `instructionStatus`/`新字段` 标明未建立临床资格）；必要时整次 run 弃答。**不得**改推其他版本或静默用 latest。
+失败效果：该候选 **不可选**（`selectable=false`；必要时 `instructionStatus`/finding 标明未建立）；**不得**改推其他版本或静默用 latest。
 
 ### 2.4 明确非门禁
 
 - L0 浏览、纳入 UI、平台 call/overlay、手工病历/开方/Safety 手工路径。  
 - ADOPT 动作本身仍不签署、不开方、不发药。  
 - A/B 已接受的 pending 操作恢复 / CAS / 幂等 receipt **保持不动**。
+
+### 2.5 适用性 `applicability`（F03 — 非键级自动通过）
+
+- 纳入行上的 `applicability`：**医师手写审计上下文**（有界非空文本，A/B 已有）；**不是**机器已验证的患者/适应证/人群范围。  
+- **禁止**：NLP/关键词猜测；因文本非空即推断「适用全部患者/全部适应证」；静默扩大范围；把面板普通保存当作临床确认。  
+- **键级** `ADOPTED ∧ currentlyEligible` **不足以**使候选可选。在下列之一成立前，PLATFORM（及任何依赖诊所纳入范围的）候选必须 `selectable=false` 并带 `APPLICABILITY_NOT_ESTABLISHED`（或等价码）：  
+  1. **后继结构化适用范围合同**（另工单）：例如显式编码的适应证系统+码集合 / 年龄或人群约束 / 排除条件，经合资格医师确认写入、服务器可确定性求值，且与当次确认诊断等权威输入匹配；或  
+  2. **当次、针对该患者与该候选的授权确认证据**（既有临床确认动作路径，非 generic save）：留下 actor、时间、encounter/patient、候选/说明书身份与确认结果的可审计记录。  
+- 未冻结上述（1）或（2）之前：**不得**自动启用「有 ADOPT 即可选」；真实临床政策未知一律 fail-closed。
 
 ---
 
@@ -134,9 +162,9 @@ Parent exact `f69954f237bca050871f04ac51a29d6f07ab873a`；0484 新独立 VR04840
 | 读审计 | 对临床门禁敏感读（按键查纳入+平台资格）应进入既有/加法审计策略；审计写失败 → 高风险正式动作失败闭包（与 AGENTS 一致） |
 | 缺库 / store 未装配 | 与 A/B 一致：生产 503 / 候选 run 知识不可用弃答；**禁止**默认内存 store 作权威 |
 | 跨服务 | 仅 Integration 内既有 port；前端不得持特权凭证直查平台库 |
-| 新服务/DB/依赖 | 默认 **无**；仅当 Q1 证明缺映射且 Codex 冻结批准后，才允许 **下一编号加法迁移** |
+| 新服务/DB/依赖 | 完整 C 接线需要 §5.1.5 权威映射存储（字段实测缺失）；禁止新顶层服务 |
 
-政策歧义（不得发明临床政策）→ §8 开放问题。
+政策歧义（不得发明临床政策）→ §8；**未决一律 fail-closed，不自动启用。**
 
 ---
 
@@ -145,40 +173,50 @@ Parent exact `f69954f237bca050871f04ac51a29d6f07ab873a`；0484 新独立 VR04840
 ### 5.1 建议放置（域 / 适配 / 路由）
 
 1. **Domain（纯函数）**  
-   - 新文件建议：`services/integration/src/domain/clinic-platform-source-clinical-suggestion-gate.ts`（名称可冻微调）  
-   - 输入：纳入状态快照 + 已算好的 `ClinicPlatformSourceAdoptionPlatformGate`  
-   - 输出：`{ ok: true } | { ok: false, code, message }`  
-   - 复用 A/B 闸函数，**不**复制许可/独审规则。
+   - `clinic-platform-source-clinical-suggestion-gate.ts`（名称可冻微调）：纳入状态 + `platformGate` → allow | typed deny。  
+   - **另** origin/mapping 解析纯函数：输入服务器已载 identity + 权威映射行 → `PLATFORM(tuple)` | `CLINIC_PRIVATE_AUTHORIZED` | deny codes；**无**名称/drugCode/latest/title/域名/hash-only 隐式绑定。  
+   - 复用 A/B 闸与既有 `canUseDrugInstructionSource`；**不**复制或放宽许可/独审规则。
 
 2. **Port / Store（加法读）**  
-   - 在 `ClinicPlatformSourceAdoptionStore` **加法**只读方法（例：`resolveAdoptionClinicalGate`）：按完整键查纳入行（**非** `FOR UPDATE`）+ 同路径重算平台闸。  
-   - 实现落在既有 `clinic-platform-source-adoption-store.ts`；缺关系 → typed unavailable。  
-   - **不**改 decide/CAS/receipt 历史语义。
+   - `resolveAdoptionClinicalGate`：按完整纳入键查行（非 `FOR UPDATE`）+ 重算平台闸。  
+   - `resolveInstructionPlatformOriginMapping`（或等价）：按诊所 `releaseId`+`instructionId`（及 tenant/clinic）读 §5.1.5 映射；0 行 / >1 冲突 / 字段不全 → deny。  
+   - **不**改 decide/CAS/receipt。
 
-3. **Application 接线**  
-   - 在 `medication-candidates` 生成富化循环中：`WESTERN_DRUG` 于 `bindWesternDrugCandidateToReviewedInstruction` **CONFIRMED 之后**，若证据可解析出纳入键 → 调门禁；失败则不可选 / NOT_ESTABLISHED 类结果。  
-   - Apply 路径对称再核。  
-   - **不**改 proposer 内部检索算法；**不**新建 retrieval chunk 摄取。
+3. **Application 接线（完整 C 才算接通）**  
+   - `WESTERN_DRUG`：0480 `CONFIRMED` → **强制** origin 解析 → PLATFORM 则 ADOPT∧eligible → §2.5 适用性 → 才可保持可选；任一步失败 → disabled + typed code。  
+   - Apply **对称再核**（TOCTOU）。  
+   - **禁止**「无平台键则跳过门禁、沿用旧可选行为」。  
+   - 仅交付 gate primitive、未完成映射存储与 L4 强制接线、或 §2.5 未满足 → **不得宣称完整切片 C**；未映射候选保持不可选。  
+   - **不**改 proposer 检索算法；**不**新建平台 chunk 摄取冒充映射。
 
 4. **API / 弃答兼容**  
-   - 优先扩展既有候选 item 字段或 findings（保持 run envelope）；新增 abstention code 须列入 `medicationCandidateAbstentionCodes` 或候选级 code，**不**打破既有客户端必选字段。  
-   - 纳入 GET/POST 契约保持 A/B；不把 ADOPT 响应当作 L4 启用收据。
+   - 候选级 findings / `selectable=false`；新增码列入候选或 run abstention 表；不破坏既有必选字段。  
+   - 纳入 GET/POST 保持 A/B；ADOPT 响应 ≠ L4 启用收据。
 
-5. **迁移**  
-   - **默认无新迁移**（0087/0088 已够存纳入）。  
-   - 仅当开放问题 Q1 结论为「诊所说明书 ↔ 平台纳入键」缺少权威列/映射表时，才允许 **0089+** 加法迁移；禁止改写 0081–0088 字节。
+5. **权威映射合同与最小加法存储（字段实测缺失 → 必需）**  
+   - **现状**：`StructuredDrugInstruction` / release 行 **无** `catalogKind`、`sourceId`、`versionId`、平台 `contentSha256` tuple；禁止用 `sourceFileSha256` 单独当 tuple。  
+   - **单一权威路径**：租户诊所作用域下，显式映射行（医师或受控导入确认写入，非隐式爬取）：  
+     - 主键建议：`(tenant_id, clinic_id, knowledge_release_id, instruction_id)` →  
+     - `(origin = PLATFORM | CLINIC_PRIVATE_AUTHORIZED, catalog_kind?, source_id?, version_id?, content_sha256?, mapping_revision, confirmed_by, confirmed_at, correlation_id)`  
+     - `PLATFORM` 时四元组 **全部非空** 且通过既有平台登记核验；`CLINIC_PRIVATE_AUTHORIZED` 时必须仍满足 `canUseDrugInstructionSource`（不得写入该 origin 来「洗白」`FIRST_PARTY_CLINIC_AUTHORED` 西药 L4）。  
+   - **加法迁移**：下一编号（预期 `0089_…`）只加映射表 + append-only 映射审计；**不改** 0081–0088 字节；无回填自动 ADOPTED/自动映射。  
+   - **阶段依赖**：映射表未部署 / 行缺失 → 相关候选 `ORIGIN/MAPPING_*` 弃答且不可选；gate primitive 可先单测，但 **≠** 完整 C 上线。
 
-6. **Rollout / 回滚**  
-   - 默认：门禁以 feature 装配或「证据含平台键才检查」方式引入；未接线前行为与 C 前一致。  
-   - 回滚：卸 L4 门禁接线 / 停新投影；**保留**纳入与审计行；不删平台来源与临床史。  
-   - 软件门禁 PASS ≠ 诊所临床启用批复 ≠ 全 V1。
+6. **Rollout / 回滚（F02 — NON_NEGOTIABLE）**  
+   - 一旦切片 C **管辖**某候选路径（L4 西药生成/apply 已接 origin+gate），feature flag / provider / 管理员开关 / 「卸门禁接线」：  
+     - **允许**：关闭受影响的 **AI 候选生成与 apply**（整路径不可用或硬弃答）；手工病历/开方/L0/纳入浏览继续。  
+     - **禁止**：关闭门禁后继续按 C 前逻辑产出或 apply **平台来源或 origin 未决** 的可选候选；禁止把 Pre-C 源码行为当作运行时旁路。  
+   - Pre-C 提交仅作 **不可变历史证据**，不是许可的生产旁路。  
+   - 回滚保留纳入/映射/审计行；不删平台来源与临床史。  
+   - 软件 PASS ≠ 诊所临床启用批复 ≠ 全 V1。
 
 ### 5.2 明确不做（本切片）
 
-- 不自动开通临床门禁开关给所有租户生产流量而不经冻结与安全复核。  
+- 不自动开通「无适用性合同也可选」或放宽 `canUseDrugInstructionSource`。  
 - 不摄取平台全文进 chunk、不改 Medplum/ERP、不加新顶层服务。  
 - 不弱化固定临床安全套件、不重放旧失败 run。  
-- 不把 A/B/`clinicalSuggestionsEnabled:false` 历史行回填为已启用候选。
+- 不把 A/B/`clinicalSuggestionsEnabled:false` 历史行回填为已启用候选。  
+- 不用 flag 保留「无 ADOPT∧eligible 的平台候选」。
 
 ---
 
@@ -188,8 +226,8 @@ Parent exact `f69954f237bca050871f04ac51a29d6f07ab873a`；0484 新独立 VR04840
 |----|------|
 | Domain | ADOPTED∧eligible 通过；PENDING/REJECTED/REVOKED/缺行失败；hash/kind/version 失配失败；平台过期/撤回后失败 |
 | Store/PG | 同诊所精确键；跨 clinic 不可见；读失败/缺表闭包；与 decide CAS 回归互不破坏 |
-| L4 route | 绑定成功但未纳入 → 不可选；纳入后平台失效 → 生成/apply 失败；0480 同码不同版仍 NOT_ESTABLISHED |
-| 不变式 | 手工 L0、无诊断弃答、Safety unavailable、既有负例；**固定临床安全套件**全绿 |
+| L4 route | origin/映射缺失或冲突 → 不可选；PLATFORM 未纳入/失效 → 不可选；适用性未建立 → `APPLICABILITY_NOT_ESTABLISHED`；0480 同码不同版仍 NOT_ESTABLISHED；flag 关闭时生成/apply 不可用而非无门禁可选 |
+| 不变式 | 手工 L0、`FIRST_PARTY_CLINIC_AUTHORED` 不新获西药 L4、无诊断弃答、Safety unavailable、既有负例；**固定临床安全套件**全绿 |
 | 证据 | 必要真实 PG/HTTP；浏览器若涉 UI 门禁提示另单列；禁止削弱测试或旧失败 fixture 重放 |
 | 独立核 | Codex 新 exact 受影响回归；A17/Home5/纳入 A/B 与 0480 binding 回归保留 |
 
@@ -206,33 +244,32 @@ Parent exact `f69954f237bca050871f04ac51a29d6f07ab873a`；0484 新独立 VR04840
 
 ---
 
-## 8. 开放技术问题（须 Codex/owner 裁决后再编码）
+## 8. 开放技术问题（安全冻结：未决 = 阻断启用，不默许宽松分支）
 
-**Q1 — 纳入键如何从现有 L4 证据得到？（阻塞主路径）**  
-现状：L4 西药证据键为诊所 catalog 的 `instructionId` / `releaseId` / `versionLabel` / `drugCode` / `sourceFileSha256`（0480）；纳入键为 `catalogKind+sourceId+versionId+contentSha256`。二者 **无已实现权威映射**，平台元数据也 **未** 进入 `loadClinicReviewed*` / retrieval chunk。  
-
-备选（不得并存默许）：  
-- **A**：C 仅当证据显式携带平台纳入键（或可证明的一对一 provenance）时施门禁；纯诊所私有已审说明书维持 0480+独审，不强制平台 ADOPTED（须书面确认与 ADR-058「无纳入不标临床候选」的适用范围）。  
-- **B**：先加法迁移/映射表，把已审说明书绑定到平台版本键后，再对所有西药候选强制门禁。  
-- **C**：在平台 chunk/说明书进入 retrieval 之前，C **只交付** domain+store 门禁 primitive 与单测，**暂不**改 medication-candidates 行为（与 ACI0481「接通 proposer」字面有张力，须显式降级范围）。
+**Q1 — 权威 origin + 精确平台 tuple 映射（阻塞完整 C）** — **已收敛设计，待 Codex 冻结存储细节**  
+- **事实**：无现成 instruction→`(catalogKind,sourceId,versionId,contentSha256)` 字段；缺 keys ≠ 私有。  
+- **冻结候选（单一路径）**：§5.1.5 加法映射表 + 服务器强制 origin 解析；PLATFORM 必须完整 tuple；`CLINIC_PRIVATE_AUTHORIZED` 不得宽于 `canUseDrugInstructionSource`；无法建立 → typed abstention、候选 disabled。  
+- **阻断**：无映射迁移/无 L4 强制接线 / 仍「无键跳过」→ **不得**标完整 C；**primitive-only 工单须显式降级命名**，且生产路径不得继续无门禁可选平台候选。  
+- **仍须裁决（细节，非再开豁免）**：映射写入角色（仅 PHYSICIAN vs 受控导入+医师确认）、冲突修订 CAS、是否允许一 instruction 仅绑 PRODUCT 等。
 
 **Q2 — L3**  
-无独立 L3 路由。冻结时应写明：C 范围 = L4 用药候选 + 共享 primitive；真 L3 另工单但强制复用同一 gate。
+无独立 L3 路由。冻结：本切片管辖面 = L4 西药生成/apply + 共享 gate；真 L3 另工单且强制同 primitive。未建 L3 不得声称 L3 已门禁。
 
 **Q3 — `clinicalSuggestionsEnabled` 投影**  
-保持恒 false（纳入≠启用）vs 与 `effectiveForClinic` 对齐作「该版本可供候选核验」信号。推荐：**路由服务器门禁为 SoT**；投影变更另作兼容说明，避免客户端误判「已全局开候选」。
+推荐维持纳入 API 恒 false（纳入≠启用）；**路由服务器门禁 + origin + §2.5 为 SoT**。若对齐 `effectiveForClinic`，须另兼容说明且仍不能单独使候选可选。
 
-**Q4 — 适用性范围 `applicability` 文本**  
-是否参与机器门禁，还是仅人读？默认 **不** 做 NLP 门禁；缺省「有 ADOPTED 即键级通过」。
+**Q4 — `applicability`（已改政策；残留依赖）**  
+文本 = 人读审计，**不**机器通过。可选前必须 §2.5 结构化范围求值合同 **或** 当次授权确认证据；未落地前 PLATFORM 候选保持 `APPLICABILITY_NOT_ESTABLISHED` / disabled。  
+**阻断**：结构化 schema 字段集、求值输入（诊断码等）权威来源、当次确认 API/审计事件名 — 另工单；**禁止**在未定时用 NLP 或「有字」启用。
 
-**Q5 — 中药方剂 / 草药候选**  
-是否同切片要求平台目录 ADOPTED？现状 L4 TCM 走 clinic formula/herb loader，与产品说明书纳入不等价。默认：**本切片先西药+可解析平台键**；TCM 另裁决。
+**Q5 — TCM**  
+默认 **本切片不启用** 方剂/草药平台纳入门禁新资格；未另冻结前 TCM 不因 C 获得新可选路径。是否后续强制目录 ADOPTED = 未决，fail-closed 不自动开。
 
-**Q6 — ADR-058 落盘路径**  
-主树/job 快照权威已确认存在；本 clone `docs/adr/` 可能缺文件。业务工单是否需把 ADR-058 同步进 docs（**非本设计文件任务**）。
+**Q6 — ADR-058 落盘**  
+权威已存在；clone 缺文件是否 sync docs = 文档工单，不阻塞门禁语义。
 
 ---
 
 ## 9. 一句话结论
 
-切片 C 应在 **不改 A/B 纳入历史与 0480 同版绑定** 的前提下，新增 **服务器权威「ADOPTED ∧ 当前平台 eligible」门禁 primitive**，并仅在证据能解析到纳入键时接入现有 L4 `medication-candidates` 生成/apply；**禁止**臆造平台 chunk API、禁止纳入即签署/开方、禁止缺库内存权威。**Q1 未裁决前不得开工业务接线。**
+完整切片 C = **服务器权威 origin 解析**（缺/冲突映射 fail-closed，绝不因无 keys 当私有豁免）+ **精确平台 tuple 映射存储** + **ADOPTED ∧ 当前 eligible** + **适用性未建立则 `APPLICABILITY_NOT_ESTABLISHED`**，强制接入 L4 生成/apply；flag/回滚只能关掉受影响 AI 路径，不能卸门禁后继续产可选平台候选；手工/L0 保留。`canUseDrugInstructionSource` 既有西药授权不放宽。**Primitive-only ≠ 完整 C；政策未决一律不自动启用。**
