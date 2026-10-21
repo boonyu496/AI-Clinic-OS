@@ -621,6 +621,8 @@ const app = buildApp({
           clinicalWriteRuntime.knowledgeSourceCatalogRepository,
         platformKnowledgeSourceCatalogRepository:
           clinicalWriteRuntime.platformKnowledgeSourceCatalogRepository,
+        clinicPlatformSourceAdoptionStore:
+          clinicalWriteRuntime.clinicPlatformSourceAdoptionStore,
         knowledgeReferenceCatalogRepository:
           clinicalWriteRuntime.knowledgeReferenceCatalogRepository,
         knowledgeRetrievalChunkRepository:

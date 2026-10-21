@@ -1,0 +1,303 @@
+/**
+ * Isolated real-PG evidence for ACI-0482 clinic platform source adoption.
+ * Requires CLINIC_PLATFORM_SOURCE_ADOPTION_TEST_DATABASE_URL on localhost; no skip-as-pass.
+ * Synthetic fixture only — never labels fixture as real source rights.
+ * Codex owns execution; this file is authored only.
+ */
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { readFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { Pool } from "pg";
+import {
+  PostgresSqlDatabase,
+  type TransactionalSqlExecutor,
+} from "./encounter-note-repository.js";
+import { PostgresClinicPlatformSourceAdoptionStore } from "./clinic-platform-source-adoption-store.js";
+
+let pool: Pool;
+let db: PostgresSqlDatabase;
+const schema = `aci0482_${randomUUID().replaceAll("-", "")}`;
+const SHA = "a".repeat(64);
+const NOW = new Date("2026-10-21T12:00:00.000Z");
+
+beforeAll(async () => {
+  const url = process.env.CLINIC_PLATFORM_SOURCE_ADOPTION_TEST_DATABASE_URL;
+  if (!url || !["127.0.0.1", "localhost"].includes(new URL(url).hostname)) {
+    throw new Error(
+      "Explicit isolated localhost PG required; no skipped evidence",
+    );
+  }
+  const admin = new Pool({ connectionString: url });
+  try {
+    await admin.query(`CREATE SCHEMA ${schema}`);
+  } finally {
+    await admin.end();
+  }
+  pool = new Pool({
+    connectionString: url,
+    options: `-c search_path=${schema}`,
+    max: 8,
+  });
+  db = new PostgresSqlDatabase(pool);
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0086_platform_knowledge_source_catalog.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0087_clinic_platform_source_adoption.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+});
+
+afterAll(async () => {
+  await pool?.end();
+});
+
+function store(database: TransactionalSqlExecutor = db) {
+  return new PostgresClinicPlatformSourceAdoptionStore(database);
+}
+
+async function insertVersion(input: {
+  versionId: string;
+  sourceId: string;
+  sourceKind: "PHARMACOPOEIA" | "OFFICIAL_GUIDANCE" | "CLASSIC";
+  versionLabel: string;
+  contentSha256: string;
+  isSyntheticTestOnly?: boolean;
+  validUntil?: string;
+  licenseStatus?: string;
+}) {
+  const isSynthetic = input.isSyntheticTestOnly === true;
+  await pool.query(
+    `INSERT INTO platform_knowledge_source_version (
+       version_id, source_id, source_kind, title, publisher, version_label,
+       effective_date, valid_until, applicability, content_sha256, chapter,
+       page_or_paragraph, source_url, license_kind, license_scope,
+       license_reference, license_status, review_status, publication_status,
+       imported_by, reviewed_by, reviewed_at, is_synthetic_test_only
+     ) VALUES (
+       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23
+     )`,
+    [
+      input.versionId,
+      input.sourceId,
+      input.sourceKind,
+      isSynthetic
+        ? `合成${input.sourceKind}（测试）`
+        : `假设${input.sourceKind}元数据（单元测试）`,
+      isSynthetic
+        ? "AI Clinic OS synthetic platform source fixture"
+        : "AI Clinic OS assumed first-party unit fixture",
+      input.versionLabel,
+      "2026-01-01",
+      input.validUntil ?? "2027-01-01T00:00:00.000Z",
+      isSynthetic
+        ? "合成测试出处元数据，不替代法定正文或剂量"
+        : "假设单元测试出处元数据，不替代法定正文或剂量",
+      input.contentSha256,
+      "章",
+      "p.1",
+      isSynthetic
+        ? `https://example.invalid/synthetic-fixture/${input.versionLabel}`
+        : `https://example.invalid/docs/${input.versionLabel}`,
+      isSynthetic ? "SYNTHETIC_TEST_ONLY" : "FIRST_PARTY_LICENSED",
+      "PLATFORM_SHARED",
+      isSynthetic
+        ? `license://synthetic-test-only/${input.versionLabel}`
+        : `license://assumed-first-party/${input.versionLabel}`,
+      input.licenseStatus ?? "AUTHORIZED",
+      "APPROVED",
+      "ACTIVE",
+      "importer-a",
+      "independent-reviewer",
+      "2026-09-01T00:00:00.000Z",
+      isSynthetic,
+    ],
+  );
+}
+
+it("ADOPT + audit + receipt in one transaction; replay after revoke stays non-usable", async () => {
+  const sourceId = `src-${randomUUID()}`;
+  const versionId = `ver-${randomUUID()}`;
+  await insertVersion({
+    versionId,
+    sourceId,
+    sourceKind: "PHARMACOPOEIA",
+    versionLabel: `aci0482-${versionId}`,
+    contentSha256: SHA,
+  });
+  const s = store();
+  const adopt = await s.decide({
+    operationId: `op-adopt-${versionId}`,
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-a",
+    actorId: "doctor-1",
+    practitionerReference: "PractitionerRole/doctor-1",
+    correlationId: "corr-pg-1",
+    catalogKind: "PLATFORM_PHARMACOPOEIA",
+    sourceId,
+    versionId,
+    contentSha256: SHA,
+    decision: "ADOPT",
+    expectedStatus: "PENDING",
+    expectedRevision: 0,
+    applicability: "成人门诊参考（PG）",
+    decisionNote: null,
+    now: NOW,
+  });
+  expect(adopt.ok).toBe(true);
+  if (!adopt.ok) return;
+  expect(adopt.currentDecision.status).toBe("ADOPTED");
+  expect(adopt.currentDecision.clinicalSuggestionsEnabled).toBe(false);
+
+  const audit = await pool.query(
+    `SELECT action, result FROM clinic_platform_source_adoption_audit
+      WHERE tenant_id = $1 AND clinic_id = $2 AND version_id = $3
+      ORDER BY created_at ASC`,
+    ["ten-pg", "cli-pg-a", versionId],
+  );
+  expect(audit.rows.some((row) => row.action === "DECIDE")).toBe(true);
+
+  const revoked = await s.decide({
+    operationId: `op-revoke-${versionId}`,
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-a",
+    actorId: "doctor-1",
+    practitionerReference: "PractitionerRole/doctor-1",
+    correlationId: "corr-pg-2",
+    catalogKind: "PLATFORM_PHARMACOPOEIA",
+    sourceId,
+    versionId,
+    contentSha256: SHA,
+    decision: "REVOKE",
+    expectedStatus: "ADOPTED",
+    expectedRevision: 1,
+    applicability: "撤回",
+    decisionNote: null,
+    now: NOW,
+  });
+  expect(revoked.ok).toBe(true);
+
+  const replay = await s.decide({
+    operationId: `op-adopt-${versionId}`,
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-a",
+    actorId: "doctor-1",
+    practitionerReference: "PractitionerRole/doctor-1",
+    correlationId: "corr-pg-3",
+    catalogKind: "PLATFORM_PHARMACOPOEIA",
+    sourceId,
+    versionId,
+    contentSha256: SHA,
+    decision: "ADOPT",
+    expectedStatus: "PENDING",
+    expectedRevision: 0,
+    applicability: "成人门诊参考（PG）",
+    decisionNote: null,
+    now: NOW,
+  });
+  expect(replay.ok).toBe(true);
+  if (!replay.ok) return;
+  expect(replay.replayed).toBe(true);
+  expect(replay.decisionReceipt.toStatus).toBe("ADOPTED");
+  expect(replay.currentDecision.status).toBe("REVOKED");
+  expect(replay.currentDecision.effectiveForClinic).toBe(false);
+});
+
+it("cross-clinic isolation and synthetic marker deny ADOPT; REJECT while expired", async () => {
+  const sourceId = `src-${randomUUID()}`;
+  const versionId = `ver-${randomUUID()}`;
+  await insertVersion({
+    versionId,
+    sourceId,
+    sourceKind: "CLASSIC",
+    versionLabel: `aci0482-classic-${versionId}`,
+    contentSha256: SHA,
+    isSyntheticTestOnly: true,
+  });
+  const s = store();
+  const denied = await s.decide({
+    operationId: `op-synth-${versionId}`,
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-a",
+    actorId: "doctor-1",
+    practitionerReference: "PractitionerRole/doctor-1",
+    correlationId: "corr-synth",
+    catalogKind: "PLATFORM_CLASSIC",
+    sourceId,
+    versionId,
+    contentSha256: SHA,
+    decision: "ADOPT",
+    expectedStatus: "PENDING",
+    expectedRevision: 0,
+    applicability: "不得合成纳入",
+    decisionNote: null,
+    now: NOW,
+  });
+  expect(denied).toMatchObject({
+    ok: false,
+    code: "PLATFORM_SOURCE_ADOPTION_PLATFORM_INELIGIBLE",
+  });
+
+  const expiredId = `ver-exp-${randomUUID()}`;
+  const expiredSource = `src-exp-${randomUUID()}`;
+  await insertVersion({
+    versionId: expiredId,
+    sourceId: expiredSource,
+    sourceKind: "OFFICIAL_GUIDANCE",
+    versionLabel: `aci0482-expired-${expiredId}`,
+    contentSha256: SHA,
+    validUntil: "2026-01-01T00:00:00.000Z",
+  });
+  const rejected = await s.decide({
+    operationId: `op-reject-${expiredId}`,
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-a",
+    actorId: "doctor-1",
+    practitionerReference: "PractitionerRole/doctor-1",
+    correlationId: "corr-reject",
+    catalogKind: "PLATFORM_OFFICIAL_GUIDANCE",
+    sourceId: expiredSource,
+    versionId: expiredId,
+    contentSha256: SHA,
+    decision: "REJECT",
+    expectedStatus: "PENDING",
+    expectedRevision: 0,
+    applicability: "过期仍可拒绝",
+    decisionNote: null,
+    now: NOW,
+  });
+  expect(rejected.ok).toBe(true);
+
+  const otherClinic = await s.listAdoptions({
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-b",
+    actorId: "doctor-2",
+    correlationId: "corr-other",
+    now: NOW,
+  });
+  expect(otherClinic.ok).toBe(true);
+  if (!otherClinic.ok) return;
+  expect(
+    otherClinic.adoptions.some((item) => item.versionId === expiredId),
+  ).toBe(false);
+});
+
+it("audit table rejects update/delete (append-only)", async () => {
+  await expect(
+    pool.query(`UPDATE clinic_platform_source_adoption_audit SET result = 'X'`),
+  ).rejects.toThrow(/CLINIC_PLATFORM_SOURCE_ADOPTION_IMMUTABLE/);
+  await expect(
+    pool.query(`DELETE FROM clinic_platform_source_adoption_operation_receipt`),
+  ).rejects.toThrow(/CLINIC_PLATFORM_SOURCE_ADOPTION_IMMUTABLE/);
+});

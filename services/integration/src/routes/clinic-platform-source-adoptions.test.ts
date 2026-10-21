@@ -1,0 +1,403 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { InMemoryClinicPlatformSourceAdoptionStore } from "../adapters/construction/in-memory-clinic-platform-source-adoption-store.js";
+import { buildApp } from "../app.js";
+import type { AuthenticatedPrincipal } from "../domain/authorization.js";
+import type { PlatformKnowledgeSourceVersion } from "../domain/platform-knowledge-source.js";
+import type { PrincipalResolver } from "../ports/principal-resolver.js";
+
+const apps: ReturnType<typeof buildApp>[] = [];
+const ROLE = "PractitionerRole/doctor-adoption";
+const SHA = "a".repeat(64);
+const NOW = new Date("2026-10-21T12:00:00.000Z");
+
+afterEach(async () => {
+  await Promise.all(apps.splice(0).map(async (app) => app.close()));
+});
+
+function readySource(): PlatformKnowledgeSourceVersion {
+  return {
+    sourceId: "src-pharma-1",
+    versionId: "ver-pharma-1",
+    sourceKind: "PHARMACOPOEIA",
+    title: "假设药典元数据（单元测试）",
+    publisher: "AI Clinic OS assumed first-party unit fixture",
+    versionLabel: "aci0482-assumed-v1",
+    effectiveDate: "2026-01-01",
+    validUntil: "2027-01-01T00:00:00.000Z",
+    applicability: "假设单元测试出处元数据，不替代法定正文或剂量",
+    contentSha256: SHA,
+    chapter: "通则",
+    pageOrParagraph: "p.1",
+    sourceUrl: "https://example.invalid/docs/pharmacopoeia-v1",
+    licenseKind: "FIRST_PARTY_LICENSED",
+    licenseScope: "PLATFORM_SHARED",
+    licenseReference: "license://assumed-first-party/v1",
+    licenseStatus: "AUTHORIZED",
+    reviewStatus: "APPROVED",
+    publicationStatus: "ACTIVE",
+    importedBy: "importer-a",
+    reviewedBy: "independent-reviewer",
+    reviewedAt: "2026-09-01T00:00:00.000Z",
+    currentlyEligible: true,
+    isSyntheticTestOnly: false,
+  };
+}
+
+function doctor(
+  clinicId: string,
+  overrides: Partial<AuthenticatedPrincipal> = {},
+): PrincipalResolver {
+  const scope = { tenantId: "ten-adoption", clinicId };
+  const principal: AuthenticatedPrincipal = {
+    id: `doctor-${clinicId}`,
+    roleAssignments: [{ role: "DOCTOR", ...scope, active: true }],
+    clinicMemberships: [{ ...scope, active: true }],
+    clinicalQualifications: [
+      {
+        type: "PHYSICIAN",
+        ...scope,
+        active: true,
+        practitionerReference: ROLE,
+      },
+    ],
+    ...overrides,
+  };
+  return { resolve: vi.fn().mockResolvedValue(principal) };
+}
+
+function nurse(clinicId: string): PrincipalResolver {
+  const scope = { tenantId: "ten-adoption", clinicId };
+  const principal: AuthenticatedPrincipal = {
+    id: `nurse-${clinicId}`,
+    roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+    clinicMemberships: [{ ...scope, active: true }],
+    clinicalQualifications: [
+      {
+        type: "REGISTERED_NURSE",
+        ...scope,
+        active: true,
+        practitionerReference: "PractitionerRole/nurse-1",
+      },
+    ],
+  };
+  return { resolve: vi.fn().mockResolvedValue(principal) };
+}
+
+function clinicAdmin(clinicId: string): PrincipalResolver {
+  const scope = { tenantId: "ten-adoption", clinicId };
+  const principal: AuthenticatedPrincipal = {
+    id: `admin-${clinicId}`,
+    roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+    clinicMemberships: [{ ...scope, active: true }],
+    clinicalQualifications: [],
+  };
+  return { resolve: vi.fn().mockResolvedValue(principal) };
+}
+
+function appWith(
+  store: InMemoryClinicPlatformSourceAdoptionStore,
+  principalResolver: PrincipalResolver,
+) {
+  const app = buildApp({
+    clinicPlatformSourceAdoptionStore: store,
+    principalResolver,
+    now: () => NOW,
+  });
+  apps.push(app);
+  return app;
+}
+
+describe("clinic platform source adoptions routes", () => {
+  it("lets physician ADOPT/list and rejects nurse/admin and product instruction", async () => {
+    const store = new InMemoryClinicPlatformSourceAdoptionStore();
+    store.seedPlatformSources([readySource()]);
+    const app = appWith(store, doctor("cli-a"));
+
+    const adopted = await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "adopt-cli-a-001",
+      },
+      payload: {
+        catalogKind: "PLATFORM_PHARMACOPOEIA",
+        sourceId: "src-pharma-1",
+        versionId: "ver-pharma-1",
+        contentSha256: SHA,
+        decision: "ADOPT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "成人门诊参考",
+      },
+    });
+    expect(adopted.statusCode).toBe(200);
+    const body = adopted.json();
+    expect(body.data.currentDecision.status).toBe("ADOPTED");
+    expect(body.data.clinicalSuggestionsEnabled).toBe(false);
+    expect(body.data.currentDecision.practitionerReference).toBe(ROLE);
+    expect(body.data.notice).toMatch(/不是签署/);
+
+    const listed = await app.inject({
+      method: "GET",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(listed.statusCode).toBe(200);
+    expect(listed.json().data.adoptions).toHaveLength(1);
+
+    const product = await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "adopt-product-001",
+      },
+      payload: {
+        catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+        sourceId: "drug-1",
+        versionId: "ver-1",
+        contentSha256: SHA,
+        decision: "ADOPT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "药品原文不在本切片",
+      },
+    });
+    expect(product.statusCode).toBe(400);
+    expect(product.json().error.code).toBe(
+      "PLATFORM_SOURCE_ADOPTION_UNSUPPORTED_KIND",
+    );
+
+    const nurseApp = appWith(store, nurse("cli-a"));
+    const nurseDenied = await nurseApp.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "nurse-adopt-001",
+      },
+      payload: {
+        catalogKind: "PLATFORM_PHARMACOPOEIA",
+        sourceId: "src-pharma-1",
+        versionId: "ver-pharma-1",
+        contentSha256: SHA,
+        decision: "REJECT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "nurse cannot",
+      },
+    });
+    expect(nurseDenied.statusCode).toBe(403);
+
+    const adminApp = appWith(store, clinicAdmin("cli-a"));
+    const adminDenied = await adminApp.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "admin-adopt-001",
+      },
+      payload: {
+        catalogKind: "PLATFORM_PHARMACOPOEIA",
+        sourceId: "src-pharma-1",
+        versionId: "ver-pharma-1",
+        contentSha256: SHA,
+        decision: "REJECT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "admin cannot",
+      },
+    });
+    expect(adminDenied.statusCode).toBe(403);
+  });
+
+  it("denies cross-tenant header spoof against principal membership", async () => {
+    const store = new InMemoryClinicPlatformSourceAdoptionStore();
+    store.seedPlatformSources([readySource()]);
+    const app = appWith(store, doctor("cli-a"));
+    const denied = await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-other",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "cross-tenant-001",
+      },
+      payload: {
+        catalogKind: "PLATFORM_PHARMACOPOEIA",
+        sourceId: "src-pharma-1",
+        versionId: "ver-pharma-1",
+        contentSha256: SHA,
+        decision: "ADOPT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "spoofed tenant",
+      },
+    });
+    expect(denied.statusCode).toBe(403);
+  });
+
+  it("denies cross-clinic and missing physician qualification; 409 on CAS; 503 unconfigured", async () => {
+    const store = new InMemoryClinicPlatformSourceAdoptionStore();
+    store.seedPlatformSources([readySource()]);
+    const appA = appWith(store, doctor("cli-a"));
+    await appA.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "adopt-a-001",
+      },
+      payload: {
+        catalogKind: "PLATFORM_PHARMACOPOEIA",
+        sourceId: "src-pharma-1",
+        versionId: "ver-pharma-1",
+        contentSha256: SHA,
+        decision: "ADOPT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "clinic a",
+      },
+    });
+
+    const appB = appWith(store, doctor("cli-b"));
+    const listB = await appB.inject({
+      method: "GET",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-b",
+      },
+    });
+    expect(listB.statusCode).toBe(200);
+    expect(listB.json().data.adoptions).toHaveLength(0);
+
+    const cas = await appA.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "adopt-a-stale",
+      },
+      payload: {
+        catalogKind: "PLATFORM_PHARMACOPOEIA",
+        sourceId: "src-pharma-1",
+        versionId: "ver-pharma-1",
+        contentSha256: SHA,
+        decision: "ADOPT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "stale cas",
+      },
+    });
+    expect(cas.statusCode).toBe(409);
+
+    const noQual = appWith(
+      store,
+      doctor("cli-a", {
+        clinicalQualifications: [],
+      }),
+    );
+    const denied = await noQual.inject({
+      method: "GET",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(denied.statusCode).toBe(403);
+    expect(denied.json().error.code).toBe(
+      "PLATFORM_SOURCE_ADOPTION_PHYSICIAN_REQUIRED",
+    );
+
+    const bare = buildApp({
+      principalResolver: doctor("cli-a"),
+      now: () => NOW,
+    });
+    apps.push(bare);
+    const unconfigured = await bare.inject({
+      method: "GET",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(unconfigured.statusCode).toBe(503);
+    expect(unconfigured.json().error.code).toBe(
+      "PLATFORM_SOURCE_ADOPTION_STORE_UNCONFIGURED",
+    );
+  });
+
+  it("exact replay returns immutable receipt and current decision separately", async () => {
+    const store = new InMemoryClinicPlatformSourceAdoptionStore();
+    store.seedPlatformSources([readySource()]);
+    const app = appWith(store, doctor("cli-a"));
+    const payload = {
+      catalogKind: "PLATFORM_PHARMACOPOEIA",
+      sourceId: "src-pharma-1",
+      versionId: "ver-pharma-1",
+      contentSha256: SHA,
+      decision: "ADOPT",
+      expectedStatus: "PENDING",
+      expectedRevision: 0,
+      applicability: "replay case",
+    };
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "replay-001",
+      },
+      payload,
+    });
+    expect(first.statusCode).toBe(200);
+
+    await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "revoke-001",
+      },
+      payload: {
+        ...payload,
+        decision: "REVOKE",
+        expectedStatus: "ADOPTED",
+        expectedRevision: 1,
+        applicability: "revoke after",
+      },
+    });
+
+    const replay = await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "replay-001",
+      },
+      payload,
+    });
+    expect(replay.statusCode).toBe(200);
+    const data = replay.json().data;
+    expect(data.replayed).toBe(true);
+    expect(data.decisionReceipt.toStatus).toBe("ADOPTED");
+    expect(data.currentDecision.status).toBe("REVOKED");
+    expect(data.currentDecision.effectiveForClinic).toBe(false);
+  });
+});

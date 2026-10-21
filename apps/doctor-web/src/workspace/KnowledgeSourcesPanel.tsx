@@ -1,6 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
+  ClinicApiError,
+  decideClinicPlatformSourceAdoption,
   getKnowledgeSources,
+  listClinicPlatformSourceAdoptions,
+  mapPlatformSourceKindToAdoptionCatalogKind,
+  type ClinicPlatformSourceAdoption,
+  type ClinicPlatformSourceAdoptionDecision,
+  type ClinicPlatformSourceAdoptionStatus,
   type KnowledgeSource,
   type KnowledgeSourceCatalogView,
   type PlatformKnowledgeSource,
@@ -27,6 +34,30 @@ function platformKindLabel(sourceKind: string): string {
     default:
       return sourceKind;
   }
+}
+
+function adoptionStatusLabel(
+  status: ClinicPlatformSourceAdoptionStatus,
+): string {
+  switch (status) {
+    case "PENDING":
+      return "待纳入";
+    case "ADOPTED":
+      return "已纳入";
+    case "REJECTED":
+      return "已拒绝";
+    case "REVOKED":
+      return "已撤回";
+    default:
+      return status;
+  }
+}
+
+function newIdempotencyKey(prefix: string): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return `${prefix}-${crypto.randomUUID()}`;
+  }
+  return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
 function ClinicSourcesSection({ view }: { view: KnowledgeSourceCatalogView }) {
@@ -96,10 +127,228 @@ function ClinicSourcesSection({ view }: { view: KnowledgeSourceCatalogView }) {
   );
 }
 
+function adoptionForSource(
+  source: PlatformKnowledgeSource,
+  adoptions: readonly ClinicPlatformSourceAdoption[],
+): ClinicPlatformSourceAdoption {
+  const catalogKind = mapPlatformSourceKindToAdoptionCatalogKind(
+    source.sourceKind,
+  );
+  const found = adoptions.find(
+    (item) =>
+      item.sourceId === source.sourceId &&
+      item.versionId === source.versionId &&
+      item.contentSha256 === (source.contentSha256 ?? "") &&
+      item.catalogKind === catalogKind,
+  );
+  if (found) return found;
+  return {
+    catalogKind: catalogKind ?? "PLATFORM_PHARMACOPOEIA",
+    sourceId: source.sourceId,
+    versionId: source.versionId,
+    contentSha256: source.contentSha256 ?? "",
+    status: "PENDING",
+    revision: 0,
+    applicability: null,
+    decisionNote: null,
+    practitionerReference: null,
+    actorId: null,
+    decidedAt: null,
+    effectiveForClinic: false,
+    clinicalSuggestionsEnabled: false,
+    platformGate: {
+      currentlyEligible: false,
+      ready: false,
+      catalogState: "not-configured",
+      abstentionCode: null,
+      abstentionMessage: null,
+      reason: null,
+    },
+    ownershipScope: "CLINIC",
+    isPatientRecord: false,
+  };
+}
+
+function PlatformSourceAdoptionActions({
+  source,
+  adoption,
+  onDecided,
+  onConflictReload,
+  onUnavailable,
+}: {
+  source: PlatformKnowledgeSource;
+  adoption: ClinicPlatformSourceAdoption;
+  onDecided: (next: ClinicPlatformSourceAdoption) => void;
+  onConflictReload: () => void;
+  onUnavailable: (message: string) => void;
+}) {
+  const [applicability, setApplicability] = useState(
+    adoption.applicability ?? source.applicability ?? "",
+  );
+  const [submitting, setSubmitting] = useState(false);
+  const [actionError, setActionError] = useState<string>();
+  const [pendingKey, setPendingKey] = useState<string>();
+  const applicabilityId = useId();
+  const catalogKind = mapPlatformSourceKindToAdoptionCatalogKind(
+    source.sourceKind,
+  );
+
+  if (!catalogKind || !source.contentSha256) {
+    return (
+      <p role="status">
+        该平台来源缺少可纳入键（类别或原文哈希），无法做诊所纳入决策。
+      </p>
+    );
+  }
+
+  const resolvedCatalogKind = catalogKind;
+  const resolvedContentSha256 = source.contentSha256;
+
+  async function submit(decision: ClinicPlatformSourceAdoptionDecision) {
+    if (submitting) return;
+    const trimmed = applicability.trim();
+    if (!trimmed) {
+      setActionError("请填写本诊所适用范围后再决策。");
+      return;
+    }
+    const key = pendingKey ?? newIdempotencyKey(`adoption-${decision}`);
+    setPendingKey(key);
+    setSubmitting(true);
+    setActionError(undefined);
+    try {
+      const result = await decideClinicPlatformSourceAdoption(
+        {
+          catalogKind: resolvedCatalogKind,
+          sourceId: source.sourceId,
+          versionId: source.versionId,
+          contentSha256: resolvedContentSha256,
+          decision,
+          expectedStatus: adoption.status,
+          expectedRevision: adoption.revision,
+          applicability: trimmed,
+        },
+        key,
+      );
+      onDecided(result.currentDecision);
+      setPendingKey(undefined);
+    } catch (error) {
+      if (error instanceof ClinicApiError && error.status === 409) {
+        setActionError("决策版本冲突，已请重新加载当前纳入状态。");
+        onConflictReload();
+        setPendingKey(undefined);
+      } else if (error instanceof ClinicApiError && error.status === 503) {
+        setActionError(error.message);
+        onUnavailable(error.message);
+        // Keep pendingKey for safe retry of the same operation.
+      } else {
+        setActionError(errorMessage(error));
+        setPendingKey(undefined);
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const canAdopt =
+    adoption.status === "PENDING" ||
+    adoption.status === "REJECTED" ||
+    adoption.status === "REVOKED";
+  const canReject = adoption.status === "PENDING";
+  const canRevoke = adoption.status === "ADOPTED";
+
+  return (
+    <div aria-label="本诊所纳入决策">
+      <p>
+        平台出处核验与本诊所纳入分列。纳入不是签署、开方，也不启用候选推荐（本切片
+        clinicalSuggestionsEnabled 恒为 false）。新版本不继承旧决策。
+      </p>
+      <dl>
+        <div>
+          <dt>本诊所纳入状态</dt>
+          <dd>{adoptionStatusLabel(adoption.status)}</dd>
+        </div>
+        <div>
+          <dt>修订号</dt>
+          <dd>{adoption.revision}</dd>
+        </div>
+        <div>
+          <dt>决策医师</dt>
+          <dd>{adoption.practitionerReference ?? "尚未决策"}</dd>
+        </div>
+        <div>
+          <dt>决策时间</dt>
+          <dd>{adoption.decidedAt ?? "尚未决策"}</dd>
+        </div>
+        <div>
+          <dt>本诊所适用说明</dt>
+          <dd>{adoption.applicability ?? "尚未记录"}</dd>
+        </div>
+        <div>
+          <dt>对本诊所当前有效</dt>
+          <dd>{adoption.effectiveForClinic ? "是" : "否"}</dd>
+        </div>
+        <div>
+          <dt>候选建议启用</dt>
+          <dd>否（本切片未激活）</dd>
+        </div>
+      </dl>
+      <label htmlFor={applicabilityId}>
+        本诊所适用范围（决策必填）
+        <input
+          id={applicabilityId}
+          value={applicability}
+          onChange={(event) => setApplicability(event.target.value)}
+          disabled={submitting}
+        />
+      </label>
+      <div>
+        {canAdopt ? (
+          <button
+            type="button"
+            disabled={submitting}
+            onClick={() => void submit("ADOPT")}
+          >
+            纳入本诊所（非签署/非开方/不启用候选）
+          </button>
+        ) : null}
+        {canReject ? (
+          <button
+            type="button"
+            disabled={submitting}
+            onClick={() => void submit("REJECT")}
+          >
+            拒绝纳入（非签署/非开方）
+          </button>
+        ) : null}
+        {canRevoke ? (
+          <button
+            type="button"
+            disabled={submitting}
+            onClick={() => void submit("REVOKE")}
+          >
+            撤回纳入（非签署/非开方）
+          </button>
+        ) : null}
+      </div>
+      {actionError ? <p role="status">{actionError}</p> : null}
+    </div>
+  );
+}
+
 function PlatformSourcesSection({
   platform,
+  adoptions,
+  adoptionLoadError,
+  onDecided,
+  onConflictReload,
+  onUnavailable,
 }: {
   platform: PlatformKnowledgeSourceCatalogView | undefined;
+  adoptions: readonly ClinicPlatformSourceAdoption[];
+  adoptionLoadError?: string;
+  onDecided: (next: ClinicPlatformSourceAdoption) => void;
+  onConflictReload: () => void;
+  onUnavailable: (message: string) => void;
 }) {
   if (!platform) {
     return (
@@ -122,78 +371,118 @@ function PlatformSourcesSection({
           药典、官方指南与古籍保持类别展示，不转成具体药品说明书或剂量。登记出处不等于医学批准。
         </p>
       ) : null}
-      {platform.sources?.map((source) => (
-        <details className="visit-tech-details" key={source.versionId}>
-          <summary>{platformSourceLabel(source)}</summary>
-          <dl>
-            <div>
-              <dt>范围</dt>
-              <dd>平台通用</dd>
-            </div>
-            <div>
-              <dt>类别</dt>
-              <dd>{platformKindLabel(source.sourceKind)}</dd>
-            </div>
-            <div>
-              <dt>发布机构</dt>
-              <dd>{source.publisher}</dd>
-            </div>
-            <div>
-              <dt>版本</dt>
-              <dd>{source.versionLabel}</dd>
-            </div>
-            <div>
-              <dt>适用范围</dt>
-              <dd>{source.applicability}</dd>
-            </div>
-            <div>
-              <dt>许可类别</dt>
-              <dd>{source.licenseKind ?? "未记录"}</dd>
-            </div>
-            <div>
-              <dt>许可作用域</dt>
-              <dd>{source.licenseScope ?? "未记录"}</dd>
-            </div>
-            <div>
-              <dt>生效 / 有效期</dt>
-              <dd>
-                {[source.effectiveDate, source.validUntil]
-                  .filter(Boolean)
-                  .join(" → ") || "未记录"}
-              </dd>
-            </div>
-            <div>
-              <dt>原文位置</dt>
-              <dd>
-                {[source.chapter, source.pageOrParagraph]
-                  .filter(Boolean)
-                  .join(" / ") || "未记录"}
-              </dd>
-            </div>
-            <div>
-              <dt>可展示出处</dt>
-              <dd>{source.sourceUrl ?? "未记录"}</dd>
-            </div>
-            <div>
-              <dt>审查 / 发布</dt>
-              <dd>
-                {source.reviewStatus} / {source.publicationStatus}
-              </dd>
-            </div>
-            <div>
-              <dt>复核人</dt>
-              <dd>{source.reviewedBy ?? "未记录"}</dd>
-            </div>
-          </dl>
-        </details>
-      ))}
+      {adoptionLoadError ? (
+        <p role="status">
+          本诊所纳入状态暂不可用：{adoptionLoadError}
+          。平台出处浏览与手工接诊仍可继续。
+        </p>
+      ) : null}
+      {platform.sources?.map((source) => {
+        const adoption = adoptionForSource(source, adoptions);
+        return (
+          <details className="visit-tech-details" key={source.versionId}>
+            <summary>{platformSourceLabel(source)}</summary>
+            <dl>
+              <div>
+                <dt>范围</dt>
+                <dd>平台通用</dd>
+              </div>
+              <div>
+                <dt>类别</dt>
+                <dd>{platformKindLabel(source.sourceKind)}</dd>
+              </div>
+              <div>
+                <dt>发布机构</dt>
+                <dd>{source.publisher}</dd>
+              </div>
+              <div>
+                <dt>版本</dt>
+                <dd>{source.versionLabel}</dd>
+              </div>
+              <div>
+                <dt>平台适用范围</dt>
+                <dd>{source.applicability}</dd>
+              </div>
+              <div>
+                <dt>许可类别</dt>
+                <dd>{source.licenseKind ?? "未记录"}</dd>
+              </div>
+              <div>
+                <dt>许可作用域</dt>
+                <dd>{source.licenseScope ?? "未记录"}</dd>
+              </div>
+              <div>
+                <dt>生效 / 有效期</dt>
+                <dd>
+                  {[source.effectiveDate, source.validUntil]
+                    .filter(Boolean)
+                    .join(" → ") || "未记录"}
+                </dd>
+              </div>
+              <div>
+                <dt>原文位置</dt>
+                <dd>
+                  {[source.chapter, source.pageOrParagraph]
+                    .filter(Boolean)
+                    .join(" / ") || "未记录"}
+                </dd>
+              </div>
+              <div>
+                <dt>可展示出处</dt>
+                <dd>{source.sourceUrl ?? "未记录"}</dd>
+              </div>
+              <div>
+                <dt>审查 / 发布</dt>
+                <dd>
+                  {source.reviewStatus} / {source.publicationStatus}
+                </dd>
+              </div>
+              <div>
+                <dt>平台复核人</dt>
+                <dd>{source.reviewedBy ?? "未记录"}</dd>
+              </div>
+              <div>
+                <dt>本诊所纳入</dt>
+                <dd>
+                  {adoptionStatusLabel(adoption.status)} · 修订{" "}
+                  {adoption.revision}
+                </dd>
+              </div>
+            </dl>
+            {!adoptionLoadError ? (
+              <PlatformSourceAdoptionActions
+                source={source}
+                adoption={adoption}
+                onDecided={onDecided}
+                onConflictReload={onConflictReload}
+                onUnavailable={onUnavailable}
+              />
+            ) : null}
+          </details>
+        );
+      })}
     </section>
   );
 }
 
 export function KnowledgeSourcesPanel() {
   const [view, setView] = useState<KnowledgeSourceCatalogView>();
+  const [adoptions, setAdoptions] = useState<ClinicPlatformSourceAdoption[]>(
+    [],
+  );
   const [error, setError] = useState<string>();
+  const [adoptionError, setAdoptionError] = useState<string>();
+
+  async function loadAdoptions() {
+    try {
+      const result = await listClinicPlatformSourceAdoptions();
+      setAdoptions(result.adoptions);
+      setAdoptionError(undefined);
+    } catch (requestError) {
+      setAdoptionError(errorMessage(requestError));
+      // Do not clear platform source browsing.
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -206,6 +495,16 @@ export function KnowledgeSourcesPanel() {
       .catch((requestError) => {
         if (!active) return;
         setError(errorMessage(requestError));
+      });
+    void listClinicPlatformSourceAdoptions()
+      .then((result) => {
+        if (!active) return;
+        setAdoptions(result.adoptions);
+        setAdoptionError(undefined);
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        setAdoptionError(errorMessage(requestError));
       });
     return () => {
       active = false;
@@ -227,7 +526,31 @@ export function KnowledgeSourcesPanel() {
       {loadingMessage ? <p role="status">{loadingMessage}</p> : null}
       {view ? (
         <>
-          <PlatformSourcesSection platform={platform} />
+          <PlatformSourcesSection
+            platform={platform}
+            adoptions={adoptions}
+            adoptionLoadError={adoptionError}
+            onDecided={(next) => {
+              setAdoptions((current) => {
+                const without = current.filter(
+                  (item) =>
+                    !(
+                      item.sourceId === next.sourceId &&
+                      item.versionId === next.versionId &&
+                      item.contentSha256 === next.contentSha256 &&
+                      item.catalogKind === next.catalogKind
+                    ),
+                );
+                return [...without, next];
+              });
+            }}
+            onConflictReload={() => {
+              void loadAdoptions();
+            }}
+            onUnavailable={(message) => {
+              setAdoptionError(message);
+            }}
+          />
           <ClinicSourcesSection view={view} />
         </>
       ) : null}

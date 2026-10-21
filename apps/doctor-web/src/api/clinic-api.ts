@@ -4488,6 +4488,121 @@ export async function getKnowledgeSources(): Promise<KnowledgeSourceCatalogView>
   return response.data;
 }
 
+export type ClinicPlatformSourceAdoptionCatalogKind =
+  "PLATFORM_PHARMACOPOEIA" | "PLATFORM_OFFICIAL_GUIDANCE" | "PLATFORM_CLASSIC";
+
+export type ClinicPlatformSourceAdoptionStatus =
+  "PENDING" | "ADOPTED" | "REJECTED" | "REVOKED";
+
+export type ClinicPlatformSourceAdoptionDecision =
+  "ADOPT" | "REJECT" | "REVOKE";
+
+export interface ClinicPlatformSourceAdoptionPlatformGate {
+  currentlyEligible: boolean;
+  ready: boolean;
+  catalogState: string;
+  abstentionCode: string | null;
+  abstentionMessage: string | null;
+  reason: string | null;
+}
+
+export interface ClinicPlatformSourceAdoption {
+  catalogKind: ClinicPlatformSourceAdoptionCatalogKind;
+  sourceId: string;
+  versionId: string;
+  contentSha256: string;
+  status: ClinicPlatformSourceAdoptionStatus;
+  revision: number;
+  applicability: string | null;
+  decisionNote: string | null;
+  practitionerReference: string | null;
+  actorId: string | null;
+  decidedAt: string | null;
+  effectiveForClinic: boolean;
+  clinicalSuggestionsEnabled: false;
+  platformGate: ClinicPlatformSourceAdoptionPlatformGate;
+  ownershipScope: "CLINIC";
+  isPatientRecord: false;
+}
+
+export interface ClinicPlatformSourceAdoptionListView {
+  adoptions: ClinicPlatformSourceAdoption[];
+  clinicalSuggestionsEnabled: false;
+  isPatientRecord: false;
+  notice: string;
+}
+
+export interface ClinicPlatformSourceAdoptionDecideRequest {
+  catalogKind: ClinicPlatformSourceAdoptionCatalogKind;
+  sourceId: string;
+  versionId: string;
+  contentSha256: string;
+  decision: ClinicPlatformSourceAdoptionDecision;
+  expectedStatus: ClinicPlatformSourceAdoptionStatus;
+  expectedRevision: number;
+  applicability: string;
+  decisionNote?: string;
+}
+
+export interface ClinicPlatformSourceAdoptionDecideView {
+  ok: true;
+  replayed: boolean;
+  decisionReceipt: {
+    operationId: string;
+    decision: ClinicPlatformSourceAdoptionDecision;
+    toStatus: ClinicPlatformSourceAdoptionStatus;
+    toRevision: number;
+  };
+  currentDecision: ClinicPlatformSourceAdoption;
+  clinicalSuggestionsEnabled: false;
+  isPatientRecord: false;
+  notice: string;
+}
+
+export async function listClinicPlatformSourceAdoptions(input?: {
+  catalogKind?: ClinicPlatformSourceAdoptionCatalogKind;
+}): Promise<ClinicPlatformSourceAdoptionListView> {
+  const query = input?.catalogKind
+    ? `?catalogKind=${encodeURIComponent(input.catalogKind)}`
+    : "";
+  const response = await apiRequest<{
+    data: ClinicPlatformSourceAdoptionListView;
+  }>(`/v1/clinic/platform-source-adoptions${query}`);
+  return response.data;
+}
+
+export async function decideClinicPlatformSourceAdoption(
+  body: ClinicPlatformSourceAdoptionDecideRequest,
+  idempotencyKey: string,
+): Promise<ClinicPlatformSourceAdoptionDecideView> {
+  const response = await apiRequest<{
+    data: ClinicPlatformSourceAdoptionDecideView;
+  }>("/v1/clinic/platform-source-adoptions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(body),
+  });
+  return response.data;
+}
+
+export function mapPlatformSourceKindToAdoptionCatalogKind(
+  sourceKind: string,
+): ClinicPlatformSourceAdoptionCatalogKind | null {
+  switch (sourceKind) {
+    case "PHARMACOPOEIA":
+      return "PLATFORM_PHARMACOPOEIA";
+    case "OFFICIAL_GUIDANCE":
+      return "PLATFORM_OFFICIAL_GUIDANCE";
+    case "CLASSIC":
+      return "PLATFORM_CLASSIC";
+    default:
+      return null;
+  }
+}
+
 export interface KnowledgeReleaseSummary {
   id: string;
   datasetId: string;

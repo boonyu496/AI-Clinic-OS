@@ -111,6 +111,8 @@ import { registerKnowledgeClinicFormulaRoutes } from "./routes/knowledge-clinic-
 import { registerKnowledgeDrugInstructionRoutes } from "./routes/knowledge-drug-instructions.js";
 import { registerPlatformDrugReferenceRoutes } from "./routes/platform-drug-references.js";
 import type { PlatformDrugReferenceStore } from "./ports/platform-drug-reference-store.js";
+import { registerClinicPlatformSourceAdoptionRoutes } from "./routes/clinic-platform-source-adoptions.js";
+import type { ClinicPlatformSourceAdoptionStore } from "./ports/clinic-platform-source-adoption-store.js";
 import { registerKnowledgeRetrievalRoutes } from "./routes/knowledge-retrieval.js";
 import { registerMedicationCandidateRoutes } from "./routes/medication-candidates.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
@@ -234,6 +236,7 @@ export interface BuildAppOptions {
   drugIntakeDraftStore?: DrugIntakeDraftStore;
   drugImportErpWriter?: ErpNextPurchaseReceiptWriter;
   platformDrugReferenceStore?: PlatformDrugReferenceStore;
+  clinicPlatformSourceAdoptionStore?: ClinicPlatformSourceAdoptionStore;
 }
 
 function erpPlatformCheck(
@@ -803,6 +806,19 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.clinicalGateway
       ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
+    authorizationService,
+  });
+  registerClinicPlatformSourceAdoptionRoutes(app, {
+    ...(options.clinicPlatformSourceAdoptionStore
+      ? {
+          clinicPlatformSourceAdoptionStore:
+            options.clinicPlatformSourceAdoptionStore,
+        }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

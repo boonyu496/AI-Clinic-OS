@@ -4,6 +4,7 @@ import { LocalInventoryStatusProvider } from "./database/local-inventory-status-
 import { PostgresClinicalDrugErpMappingRepository } from "./database/clinical-drug-erp-mapping-repository.js";
 import { PostgresKnowledgeSourceCatalogRepository } from "./database/knowledge-source-catalog-repository.js";
 import { PostgresPlatformKnowledgeSourceCatalogRepository } from "./database/platform-knowledge-source-catalog-repository.js";
+import { PostgresClinicPlatformSourceAdoptionStore } from "./database/clinic-platform-source-adoption-store.js";
 import { PostgresKnowledgeReferenceCatalogRepository } from "./database/knowledge-reference-catalog-repository.js";
 import { PostgresKnowledgeRetrievalChunkRepository } from "./database/knowledge-retrieval-chunk-repository.js";
 import { PostgresEncounterNoteRepository } from "./database/encounter-note-repository.js";
@@ -45,6 +46,9 @@ describe("resolveClinicalWriteRuntime", () => {
     );
     expect(runtime?.platformKnowledgeSourceCatalogRepository).toBeInstanceOf(
       PostgresPlatformKnowledgeSourceCatalogRepository,
+    );
+    expect(runtime?.clinicPlatformSourceAdoptionStore).toBeInstanceOf(
+      PostgresClinicPlatformSourceAdoptionStore,
     );
     expect(runtime?.knowledgeReferenceCatalogRepository).toBeInstanceOf(
       PostgresKnowledgeReferenceCatalogRepository,

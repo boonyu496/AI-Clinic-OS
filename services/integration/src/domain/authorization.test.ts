@@ -73,6 +73,8 @@ describe("authorization action catalog", () => {
       "DISPENSE_LABEL_PRINT",
       "DISPENSE_LEAFLET_READ",
       "KNOWLEDGE_SOURCE_READ",
+      "PLATFORM_SOURCE_ADOPTION_READ",
+      "PLATFORM_SOURCE_ADOPTION_DECIDE",
       "KNOWLEDGE_RELEASE_READ",
       "DIAGNOSIS_CATALOG_STAGE",
       "DIAGNOSIS_CATALOG_READ",
@@ -250,6 +252,16 @@ describe("authorization action catalog", () => {
       resourceKind: "KNOWLEDGE_SOURCE",
       allowedRoles: ["DOCTOR", "NURSE"],
       requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.PLATFORM_SOURCE_ADOPTION_READ).toEqual({
+      resourceKind: "KNOWLEDGE_REFERENCE",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
+    expect(authorizationActionCatalog.PLATFORM_SOURCE_ADOPTION_DECIDE).toEqual({
+      resourceKind: "KNOWLEDGE_REFERENCE",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
     });
     expect(authorizationActionCatalog.KNOWLEDGE_RELEASE_REVIEW).toEqual({
       resourceKind: "KNOWLEDGE_REFERENCE",

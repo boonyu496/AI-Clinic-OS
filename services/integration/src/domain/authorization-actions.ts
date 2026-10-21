@@ -61,6 +61,8 @@ export const authorizationActionIds = {
   DISPENSE_LABEL_PRINT: "DISPENSE_LABEL_PRINT",
   DISPENSE_LEAFLET_READ: "DISPENSE_LEAFLET_READ",
   KNOWLEDGE_SOURCE_READ: "KNOWLEDGE_SOURCE_READ",
+  PLATFORM_SOURCE_ADOPTION_READ: "PLATFORM_SOURCE_ADOPTION_READ",
+  PLATFORM_SOURCE_ADOPTION_DECIDE: "PLATFORM_SOURCE_ADOPTION_DECIDE",
   KNOWLEDGE_RELEASE_READ: "KNOWLEDGE_RELEASE_READ",
   DIAGNOSIS_CATALOG_STAGE: "DIAGNOSIS_CATALOG_STAGE",
   DIAGNOSIS_CATALOG_READ: "DIAGNOSIS_CATALOG_READ",
@@ -394,6 +396,16 @@ export const authorizationActionCatalog: Record<
     resourceKind: "KNOWLEDGE_SOURCE",
     allowedRoles: ["DOCTOR", "NURSE"],
     requiredQualification: null,
+  },
+  [authorizationActionIds.PLATFORM_SOURCE_ADOPTION_READ]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.PLATFORM_SOURCE_ADOPTION_DECIDE]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.KNOWLEDGE_RELEASE_READ]: {
     resourceKind: "KNOWLEDGE_REFERENCE",
