@@ -8,7 +8,6 @@ import {
   applyInstructionOriginMappingDecision,
   assertClinicInstructionEligibleForPlatformMapping,
   assertPlatformTargetMatchesInstruction,
-  CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND,
   clinicInstructionOriginMappingOperationPayload,
   hashClinicInstructionOriginMappingPayload,
   projectPublicInstructionOriginMapping,
@@ -44,7 +43,7 @@ type MappingRow = {
   instruction_id: string;
   status: ClinicInstructionOriginMappingStatus;
   revision: number;
-  catalog_kind: typeof CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
+  catalog_kind: "PLATFORM_PRODUCT_INSTRUCTION";
   source_id: string;
   version_id: string;
   content_sha256: string;
@@ -460,7 +459,7 @@ async function writeMappingWithCas(
       throw error;
     }
   }
-  const { rowCount } = await sql.query(
+  const updated = await sql.query<{ revision: number }>(
     `UPDATE clinic_instruction_origin_mapping
         SET status = $1, revision = $2, catalog_kind = $3, source_id = $4,
             version_id = $5, content_sha256 = $6, practitioner_reference = $7,
@@ -468,7 +467,8 @@ async function writeMappingWithCas(
             updated_at = now()
       WHERE tenant_id = $11 AND clinic_id = $12
         AND knowledge_release_id = $13 AND instruction_id = $14
-        AND revision = $15`,
+        AND revision = $15
+      RETURNING revision`,
     [
       input.next.status,
       input.next.revision,
@@ -487,7 +487,8 @@ async function writeMappingWithCas(
       input.previous.revision,
     ],
   );
-  if ((rowCount ?? 0) !== 1) {
+  // SqlExecutor contract is rows-only; never rely on undeclared rowCount.
+  if (updated.rows.length !== 1) {
     return {
       ok: false,
       code: "INSTRUCTION_ORIGIN_MAPPING_CAS_CONFLICT",

@@ -81,12 +81,12 @@ describe("PostgresClinicInstructionOriginMappingStore", () => {
     const sql: SqlExecutor = {
       async query(text: string) {
         if (text.includes("clinic_instruction_origin_mapping_audit")) {
-          return { rows: [], rowCount: 1 };
+          return { rows: [] };
         }
         if (text.includes("FROM clinic_instruction_origin_mapping")) {
-          return { rows: [], rowCount: 0 };
+          return { rows: [] };
         }
-        return { rows: [], rowCount: 0 };
+        return { rows: [] };
       },
     };
     const db: TransactionalSqlExecutor = {
@@ -113,5 +113,202 @@ describe("PostgresClinicInstructionOriginMappingStore", () => {
     expect(result.mapping.revision).toBe(0);
     expect(result.mapping.clinicalSuggestionsEnabled).toBe(false);
     expect(result.mapping.currentlyEffective).toBe(false);
+  });
+
+  it("rows-only UPDATE RETURNING establishes CAS; stale CAS adds no audit/receipt", async () => {
+    let mappingRevision = 1;
+    let mappingStatus: "BOUND" | "REVOKED" = "BOUND";
+    let decideAudits = 0;
+    let receipts = 0;
+    let returningEmptyConflicts = 0;
+
+    const rowsOnlySql: SqlExecutor = {
+      async query(text: string, values: readonly unknown[] = []) {
+        if (text.includes("pg_advisory_xact_lock")) {
+          return { rows: [] };
+        }
+        if (
+          text.includes(
+            "FROM clinic_instruction_origin_mapping_operation_receipt",
+          )
+        ) {
+          return { rows: [] };
+        }
+        if (
+          text.includes("FROM clinic_instruction_origin_mapping") &&
+          text.includes("FOR UPDATE")
+        ) {
+          return {
+            rows: [
+              {
+                tenant_id: "ten-a",
+                clinic_id: "cli-a",
+                knowledge_release_id: RELEASE_ID,
+                instruction_id: INSTRUCTION_ID,
+                status: mappingStatus,
+                revision: mappingRevision,
+                catalog_kind: "PLATFORM_PRODUCT_INSTRUCTION",
+                source_id: "ref-product-1",
+                version_id: "ver-product-1",
+                content_sha256: "a".repeat(64),
+                practitioner_reference: "PractitionerRole/doctor-1",
+                actor_id: "doctor-1",
+                decided_at: NOW.toISOString(),
+                correlation_id: "corr-bound",
+              },
+            ],
+          };
+        }
+        if (
+          text.includes("UPDATE clinic_instruction_origin_mapping") &&
+          text.includes("RETURNING revision")
+        ) {
+          const expectedRevision = values[14];
+          if (expectedRevision !== mappingRevision) {
+            returningEmptyConflicts += 1;
+            return { rows: [] };
+          }
+          mappingStatus = values[0] as "BOUND" | "REVOKED";
+          mappingRevision = values[1] as number;
+          return { rows: [{ revision: mappingRevision }] };
+        }
+        if (text.includes("SAVEPOINT") || text.includes("RELEASE SAVEPOINT")) {
+          return { rows: [] };
+        }
+        if (text.includes("ROLLBACK TO SAVEPOINT")) {
+          return { rows: [] };
+        }
+        if (
+          text.includes("FROM platform_drug_instruction_version") ||
+          text.includes("FROM platform_drug_reference") ||
+          text.includes("platform_drug_instruction_eligibility")
+        ) {
+          return { rows: [] };
+        }
+        if (
+          text.includes("INSERT INTO clinic_instruction_origin_mapping_audit")
+        ) {
+          if (String(values[5]) === "DECIDE") {
+            decideAudits += 1;
+          }
+          return { rows: [] };
+        }
+        if (
+          text.includes(
+            "INSERT INTO clinic_instruction_origin_mapping_operation_receipt",
+          )
+        ) {
+          receipts += 1;
+          return { rows: [] };
+        }
+        return { rows: [] };
+      },
+    };
+
+    const db: TransactionalSqlExecutor = {
+      async query() {
+        throw new Error("unexpected");
+      },
+      async transaction(work) {
+        return work(rowsOnlySql);
+      },
+    };
+    const store = new PostgresClinicInstructionOriginMappingStore(db);
+
+    const revoked = await store.decide({
+      operationId: "op-revoke-rows-only",
+      tenantId: "ten-a",
+      clinicId: "cli-a",
+      actorId: "doctor-1",
+      practitionerReference: "PractitionerRole/doctor-1",
+      correlationId: "corr-revoke",
+      knowledgeReleaseId: RELEASE_ID,
+      instructionId: INSTRUCTION_ID,
+      decision: "REVOKE",
+      expectedRevision: 1,
+      sourceId: null,
+      versionId: null,
+      contentSha256: null,
+      now: NOW,
+    });
+    expect(revoked.ok).toBe(true);
+    if (!revoked.ok) return;
+    expect(revoked.currentMapping.status).toBe("REVOKED");
+    expect(revoked.currentMapping.revision).toBe(2);
+    expect(decideAudits).toBe(1);
+    expect(receipts).toBe(1);
+
+    // FOR UPDATE sees rev1 (domain CAS passes) but UPDATE RETURNING is empty → conflict, no new audit/receipt.
+    let sawForUpdate = false;
+    const abaSql: SqlExecutor = {
+      async query(text: string, values: readonly unknown[] = []) {
+        if (
+          text.includes("FROM clinic_instruction_origin_mapping") &&
+          text.includes("FOR UPDATE")
+        ) {
+          sawForUpdate = true;
+          return {
+            rows: [
+              {
+                tenant_id: "ten-a",
+                clinic_id: "cli-a",
+                knowledge_release_id: RELEASE_ID,
+                instruction_id: INSTRUCTION_ID,
+                status: "BOUND",
+                revision: 1,
+                catalog_kind: "PLATFORM_PRODUCT_INSTRUCTION",
+                source_id: "ref-product-1",
+                version_id: "ver-product-1",
+                content_sha256: "a".repeat(64),
+                practitioner_reference: "PractitionerRole/doctor-1",
+                actor_id: "doctor-1",
+                decided_at: NOW.toISOString(),
+                correlation_id: "corr-bound",
+              },
+            ],
+          };
+        }
+        if (
+          text.includes("UPDATE clinic_instruction_origin_mapping") &&
+          text.includes("RETURNING revision")
+        ) {
+          returningEmptyConflicts += 1;
+          return { rows: [] };
+        }
+        return rowsOnlySql.query(text, values);
+      },
+    };
+    const abaStore = new PostgresClinicInstructionOriginMappingStore({
+      async query() {
+        throw new Error("unexpected");
+      },
+      async transaction(work) {
+        return work(abaSql);
+      },
+    });
+    const abaResult = await abaStore.decide({
+      operationId: "op-aba-returning-empty",
+      tenantId: "ten-a",
+      clinicId: "cli-a",
+      actorId: "doctor-1",
+      practitionerReference: "PractitionerRole/doctor-1",
+      correlationId: "corr-aba",
+      knowledgeReleaseId: RELEASE_ID,
+      instructionId: INSTRUCTION_ID,
+      decision: "REVOKE",
+      expectedRevision: 1,
+      sourceId: null,
+      versionId: null,
+      contentSha256: null,
+      now: NOW,
+    });
+    expect(sawForUpdate).toBe(true);
+    expect(abaResult).toMatchObject({
+      ok: false,
+      code: "INSTRUCTION_ORIGIN_MAPPING_CAS_CONFLICT",
+    });
+    expect(returningEmptyConflicts).toBe(1);
+    expect(decideAudits).toBe(1);
+    expect(receipts).toBe(1);
   });
 });

@@ -44,6 +44,7 @@ beforeAll(async () => {
   });
   db = new PostgresSqlDatabase(pool);
   for (const file of [
+    "0037_knowledge_source_catalog.sql",
     "0048_knowledge_reference_catalog.sql",
     "0058_knowledge_official_public_notice_license.sql",
     "0059_knowledge_reference_drug_instruction.sql",
@@ -158,8 +159,55 @@ function store(database: TransactionalSqlExecutor = db) {
   return new PostgresClinicInstructionOriginMappingStore(database);
 }
 
+/** Rows-only adapter: strips undeclared rowCount so CAS must use RETURNING.rows. */
+function rowsOnlyDb(inner: TransactionalSqlExecutor): TransactionalSqlExecutor {
+  return {
+    query: async <Row>(text: string, values: readonly unknown[] = []) => ({
+      rows: (await inner.query<Row>(text, values)).rows,
+    }),
+    transaction: (work) =>
+      inner.transaction((sql) =>
+        work({
+          query: async <Row>(
+            text: string,
+            values: readonly unknown[] = [],
+          ) => ({
+            rows: (await sql.query<Row>(text, values)).rows,
+          }),
+        }),
+      ),
+  };
+}
+
+async function countDecideArtifacts(instructionId: string) {
+  const audit = await pool.query<{ n: number }>(
+    `SELECT count(*)::int AS n
+       FROM clinic_instruction_origin_mapping_audit
+      WHERE instruction_id = $1 AND action = 'DECIDE'`,
+    [instructionId],
+  );
+  const receipts = await pool.query<{ n: number }>(
+    `SELECT count(*)::int AS n
+       FROM clinic_instruction_origin_mapping_operation_receipt
+      WHERE result_json->'decisionReceipt'->>'instructionId' = $1`,
+    [instructionId],
+  );
+  const current = await pool.query<{ revision: number; status: string }>(
+    `SELECT revision, status
+       FROM clinic_instruction_origin_mapping
+      WHERE instruction_id = $1 AND tenant_id = $2 AND clinic_id = $3`,
+    [instructionId, "ten-a", "cli-a"],
+  );
+  return {
+    audits: audit.rows[0]?.n ?? 0,
+    receipts: receipts.rows[0]?.n ?? 0,
+    revision: current.rows[0]?.revision,
+    status: current.rows[0]?.status,
+  };
+}
+
 it("CONFIRM/CAS/replay/REVOKE with fresh projection; hash mismatch denied", async () => {
-  const mappingStore = store();
+  const mappingStore = store(rowsOnlyDb(db));
   const confirm = await mappingStore.decide({
     operationId: "op-map-1",
     tenantId: "ten-a",
@@ -201,6 +249,12 @@ it("CONFIRM/CAS/replay/REVOKE with fresh projection; hash mismatch denied", asyn
   expect(cas).toMatchObject({
     ok: false,
     code: "INSTRUCTION_ORIGIN_MAPPING_CAS_CONFLICT",
+  });
+  expect(await countDecideArtifacts(INSTRUCTION_ID)).toMatchObject({
+    audits: 1,
+    receipts: 1,
+    revision: 1,
+    status: "BOUND",
   });
 
   const replay = await mappingStore.decide({
@@ -263,4 +317,38 @@ it("CONFIRM/CAS/replay/REVOKE with fresh projection; hash mismatch denied", asyn
   expect(revoked.currentMapping.status).toBe("REVOKED");
   expect(revoked.currentMapping.currentlyEffective).toBe(false);
   expect(revoked.currentMapping.revision).toBe(2);
+  // Successful CONFIRM+REVOKE under rows-only adapter: 2 DECIDE audits + 2 receipts.
+  expect(await countDecideArtifacts(INSTRUCTION_ID)).toEqual({
+    audits: 2,
+    receipts: 2,
+    revision: 2,
+    status: "REVOKED",
+  });
+
+  const staleAfterRevoke = await mappingStore.decide({
+    operationId: "op-map-stale-after-revoke",
+    tenantId: "ten-a",
+    clinicId: "cli-a",
+    actorId: "doctor-1",
+    practitionerReference: "PractitionerRole/doctor-1",
+    correlationId: "corr-6",
+    knowledgeReleaseId: RELEASE_ID,
+    instructionId: INSTRUCTION_ID,
+    decision: "REVOKE",
+    expectedRevision: 1,
+    sourceId: null,
+    versionId: null,
+    contentSha256: null,
+    now: NOW,
+  });
+  expect(staleAfterRevoke).toMatchObject({
+    ok: false,
+    code: "INSTRUCTION_ORIGIN_MAPPING_CAS_CONFLICT",
+  });
+  expect(await countDecideArtifacts(INSTRUCTION_ID)).toEqual({
+    audits: 2,
+    receipts: 2,
+    revision: 2,
+    status: "REVOKED",
+  });
 });
