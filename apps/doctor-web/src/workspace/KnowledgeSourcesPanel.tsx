@@ -188,6 +188,7 @@ function PlatformSourceAdoptionActions({
   const [submitting, setSubmitting] = useState(false);
   const [actionError, setActionError] = useState<string>();
   const [pendingKey, setPendingKey] = useState<string>();
+  const [pendingPayload, setPendingPayload] = useState<string>();
   const applicabilityId = useId();
   const catalogKind = mapPlatformSourceKindToAdoptionCatalogKind(
     source.sourceKind,
@@ -204,6 +205,22 @@ function PlatformSourceAdoptionActions({
   const resolvedCatalogKind = catalogKind;
   const resolvedContentSha256 = source.contentSha256;
 
+  function payloadFingerprint(
+    decision: ClinicPlatformSourceAdoptionDecision,
+    applicabilityValue: string,
+  ): string {
+    return [
+      decision,
+      applicabilityValue,
+      adoption.status,
+      String(adoption.revision),
+      resolvedCatalogKind,
+      source.sourceId,
+      source.versionId,
+      resolvedContentSha256,
+    ].join("\0");
+  }
+
   async function submit(decision: ClinicPlatformSourceAdoptionDecision) {
     if (submitting) return;
     const trimmed = applicability.trim();
@@ -211,8 +228,15 @@ function PlatformSourceAdoptionActions({
       setActionError("请填写本诊所适用范围后再决策。");
       return;
     }
-    const key = pendingKey ?? newIdempotencyKey(`adoption-${decision}`);
+    const fingerprint = payloadFingerprint(decision, trimmed);
+    // Same unresolved payload keeps the idempotency key; changed decision/
+    // applicability must not reuse an unknown old key or overwrite blindly.
+    const key =
+      pendingKey && pendingPayload === fingerprint
+        ? pendingKey
+        : newIdempotencyKey(`adoption-${decision}`);
     setPendingKey(key);
+    setPendingPayload(fingerprint);
     setSubmitting(true);
     setActionError(undefined);
     try {
@@ -231,18 +255,22 @@ function PlatformSourceAdoptionActions({
       );
       onDecided(result.currentDecision);
       setPendingKey(undefined);
+      setPendingPayload(undefined);
     } catch (error) {
       if (error instanceof ClinicApiError && error.status === 409) {
         setActionError("决策版本冲突，已请重新加载当前纳入状态。");
         onConflictReload();
         setPendingKey(undefined);
+        setPendingPayload(undefined);
       } else if (error instanceof ClinicApiError && error.status === 503) {
+        // Keep actions mounted with pendingKey for explicit same-payload retry.
+        // Parent onUnavailable must not set adoptionLoadError (that unmounts).
         setActionError(error.message);
         onUnavailable(error.message);
-        // Keep pendingKey for safe retry of the same operation.
       } else {
         setActionError(errorMessage(error));
         setPendingKey(undefined);
+        setPendingPayload(undefined);
       }
     } finally {
       setSubmitting(false);
@@ -259,8 +287,7 @@ function PlatformSourceAdoptionActions({
   return (
     <div aria-label="本诊所纳入决策">
       <p>
-        平台出处核验与本诊所纳入分列。纳入不是签署、开方，也不启用候选推荐（本切片
-        clinicalSuggestionsEnabled 恒为 false）。新版本不继承旧决策。
+        平台出处核验与本诊所纳入分列。纳入不是签署、开方，也不启用临床候选。纳入资料仅供本诊所参考，尚未启用临床候选。新版本不继承旧决策。
       </p>
       <dl>
         <div>
@@ -289,7 +316,7 @@ function PlatformSourceAdoptionActions({
         </div>
         <div>
           <dt>候选建议启用</dt>
-          <dd>否（本切片未激活）</dd>
+          <dd>否（尚未启用）</dd>
         </div>
       </dl>
       <label htmlFor={applicabilityId}>
@@ -529,7 +556,9 @@ export function KnowledgeSourcesPanel() {
           <PlatformSourcesSection
             platform={platform}
             adoptions={adoptions}
-            adoptionLoadError={adoptionError}
+            {...(adoptionError !== undefined
+              ? { adoptionLoadError: adoptionError }
+              : {})}
             onDecided={(next) => {
               setAdoptions((current) => {
                 const without = current.filter(
@@ -547,8 +576,9 @@ export function KnowledgeSourcesPanel() {
             onConflictReload={() => {
               void loadAdoptions();
             }}
-            onUnavailable={(message) => {
-              setAdoptionError(message);
+            onUnavailable={() => {
+              // Write-unknown outcomes stay in the action panel so pendingKey
+              // survives; only adoption list/load failures set adoptionError.
             }}
           />
           <ClinicSourcesSection view={view} />

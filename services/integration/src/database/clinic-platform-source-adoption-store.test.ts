@@ -169,6 +169,8 @@ describe("InMemoryClinicPlatformSourceAdoptionStore", () => {
     await expect(
       failing.decide(decideInput({ operationId: "op-audit-fail" })),
     ).rejects.toThrow(/AUDIT_WRITE_FAILED/);
+    // Disarm write-fault only after rejection; list still requires read audit.
+    failing.setAuditFailure(false);
     const listed = await failing.listAdoptions({
       tenantId: "ten-a",
       clinicId: "cli-a",
@@ -294,7 +296,9 @@ describe("PostgresClinicPlatformSourceAdoptionStore unit seams", () => {
           return { rows: [] as Row[] };
         }
         if (
-          text.includes("FROM clinic_platform_source_adoption_operation_receipt")
+          text.includes(
+            "FROM clinic_platform_source_adoption_operation_receipt",
+          )
         ) {
           return { rows: [] as Row[] };
         }

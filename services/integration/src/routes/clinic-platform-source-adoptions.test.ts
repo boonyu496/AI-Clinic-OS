@@ -317,9 +317,9 @@ describe("clinic platform source adoptions routes", () => {
       },
     });
     expect(denied.statusCode).toBe(403);
-    expect(denied.json().error.code).toBe(
-      "PLATFORM_SOURCE_ADOPTION_PHYSICIAN_REQUIRED",
-    );
+    // AuthorizationService denies DOCTOR without PHYSICIAN before route-layer
+    // trustedPhysicianReference; store must not be consulted.
+    expect(denied.json().error.code).toBe("PLATFORM_SOURCE_ADOPTION_FORBIDDEN");
 
     const bare = buildApp({
       principalResolver: doctor("cli-a"),

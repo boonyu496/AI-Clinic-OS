@@ -301,3 +301,88 @@ it("audit table rejects update/delete (append-only)", async () => {
     pool.query(`DELETE FROM clinic_platform_source_adoption_operation_receipt`),
   ).rejects.toThrow(/CLINIC_PLATFORM_SOURCE_ADOPTION_IMMUTABLE/);
 });
+
+// Real PostgreSQL transaction recovery: optional catalog 42P01 must not leave
+// the outer adoption tx aborted (25P02) so identified REJECT/REVOKE can finish.
+it.each(["REJECT", "REVOKE"] as const)(
+  "F01 %s proceeds when platform version table is unavailable in-transaction",
+  async (decision) => {
+    const sourceId = `src-f01-${randomUUID()}`;
+    const versionId = `ver-f01-${randomUUID()}`;
+    await insertVersion({
+      sourceId,
+      versionId,
+      sourceKind: "PHARMACOPOEIA",
+      versionLabel: `aci0482-f01-${versionId}`,
+      contentSha256: SHA,
+    });
+    const base = {
+      tenantId: "ten-pg",
+      clinicId: "cli-pg-a",
+      actorId: "doctor-1",
+      practitionerReference: "PractitionerRole/doctor-1",
+      correlationId: `corr-f01-${decision}`,
+      catalogKind: "PLATFORM_PHARMACOPOEIA" as const,
+      sourceId,
+      versionId,
+      contentSha256: SHA,
+      decisionNote: null as string | null,
+      now: NOW,
+    };
+    if (decision === "REVOKE") {
+      const adopted = await store().decide({
+        ...base,
+        operationId: `op-f01-adopt-${versionId}`,
+        decision: "ADOPT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "F01 adopt before hide",
+      });
+      expect(adopted.ok).toBe(true);
+    }
+    await pool.query(
+      "ALTER TABLE platform_knowledge_source_version RENAME TO platform_knowledge_source_version_hidden",
+    );
+    const errors: { sqlState: string }[] = [];
+    const traced: TransactionalSqlExecutor = {
+      query: (text, values) => db.query(text, values),
+      transaction: (work) =>
+        db.transaction((tx) =>
+          work({
+            query: async (text, values) => {
+              try {
+                return await tx.query(text, values);
+              } catch (e) {
+                errors.push({
+                  sqlState: String((e as { code?: string }).code ?? "unknown"),
+                });
+                throw e;
+              }
+            },
+          }),
+        ),
+    };
+    try {
+      const result = await store(traced).decide({
+        ...base,
+        operationId: `op-f01-${decision}-${versionId}`,
+        decision,
+        expectedStatus: decision === "REVOKE" ? "ADOPTED" : "PENDING",
+        expectedRevision: decision === "REVOKE" ? 1 : 0,
+        applicability: `F01 ${decision} while catalog hidden`,
+      });
+      expect(errors.some((item) => item.sqlState === "42P01")).toBe(true);
+      expect(result).toMatchObject({ ok: true });
+      if (result.ok) {
+        expect(result.currentDecision.status).toBe(
+          decision === "REVOKE" ? "REVOKED" : "REJECTED",
+        );
+        expect(result.currentDecision.effectiveForClinic).toBe(false);
+      }
+    } finally {
+      await pool.query(
+        "ALTER TABLE platform_knowledge_source_version_hidden RENAME TO platform_knowledge_source_version",
+      );
+    }
+  },
+);

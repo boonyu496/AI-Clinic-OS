@@ -89,19 +89,11 @@ export class InMemoryClinicPlatformSourceAdoptionStore implements ClinicPlatform
     work: () => Promise<T>,
   ): Promise<T> {
     const previous = this.opChains.get(scopeKey) ?? Promise.resolve();
-    let release!: () => void;
-    const gate = new Promise<void>((resolve) => {
-      release = resolve;
-    });
     const chained = previous.then(async () => {
       if (this.holdFirstCriticalSection) {
         await this.holdFirstCriticalSection;
       }
-      try {
-        return await work();
-      } finally {
-        release();
-      }
+      return await work();
     });
     this.opChains.set(
       scopeKey,

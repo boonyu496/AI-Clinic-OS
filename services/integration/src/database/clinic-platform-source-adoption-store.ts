@@ -263,6 +263,33 @@ async function loadPlatformCatalogRecords(
   );
 }
 
+/**
+ * Optional catalog read inside the adoption transaction.
+ * A missing platform catalog relation must not abort state/audit/receipt writes:
+ * recover via SAVEPOINT so REJECT/REVOKE can still proceed; ADOPT stays fail-closed.
+ */
+async function tryLoadPlatformCatalogRecords(
+  sql: SqlExecutor,
+  nowIso: string,
+): Promise<{
+  records: PlatformKnowledgeSourceVersion[];
+  unavailable: boolean;
+}> {
+  const savepoint = "clinic_adoption_catalog_read";
+  await sql.query(`SAVEPOINT ${savepoint}`, []);
+  try {
+    const records = await loadPlatformCatalogRecords(sql, nowIso);
+    await sql.query(`RELEASE SAVEPOINT ${savepoint}`, []);
+    return { records, unavailable: false };
+  } catch (error) {
+    await sql.query(`ROLLBACK TO SAVEPOINT ${savepoint}`, []);
+    if (isMissingRelationError(error)) {
+      return { records: [], unavailable: true };
+    }
+    throw error;
+  }
+}
+
 async function loadAdoptionRow(
   sql: SqlExecutor,
   input: {
@@ -534,18 +561,14 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
           params,
         );
 
-        let platformRecords: PlatformKnowledgeSourceVersion[] = [];
-        try {
-          platformRecords = await loadPlatformCatalogRecords(sql, nowIso);
-        } catch {
-          platformRecords = [];
-        }
+        const catalog = await tryLoadPlatformCatalogRecords(sql, nowIso);
+        const platformRecords = catalog.records;
 
         const adoptions: PublicClinicPlatformSourceAdoption[] = [];
         for (const row of rows) {
           const record = mapAdoptionRow(row);
           const gate =
-            platformRecords.length === 0
+            catalog.unavailable || platformRecords.length === 0
               ? unavailableGate()
               : evaluateSelectedPlatformSourceForAdoption({
                   catalogKind: record.catalogKind,
@@ -690,15 +713,17 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
               versionId: input.versionId,
               contentSha256: input.contentSha256,
             });
-          const platformRecords = await loadPlatformCatalogRecords(sql, nowIso);
-          const gate = evaluateSelectedPlatformSourceForAdoption({
-            catalogKind: input.catalogKind,
-            sourceId: input.sourceId,
-            versionId: input.versionId,
-            contentSha256: input.contentSha256,
-            records: platformRecords,
-            now,
-          });
+          const catalog = await tryLoadPlatformCatalogRecords(sql, nowIso);
+          const gate = catalog.unavailable
+            ? unavailableGate()
+            : evaluateSelectedPlatformSourceForAdoption({
+                catalogKind: input.catalogKind,
+                sourceId: input.sourceId,
+                versionId: input.versionId,
+                contentSha256: input.contentSha256,
+                records: catalog.records,
+                now,
+              });
           const currentDecision = projectPublicAdoption({
             record: current,
             platformGate: gate,
@@ -746,20 +771,10 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
             contentSha256: input.contentSha256,
           });
 
-        let platformRecords: PlatformKnowledgeSourceVersion[] = [];
-        let platformCatalogUnavailable = false;
-        try {
-          platformRecords = await loadPlatformCatalogRecords(sql, nowIso);
-        } catch (error) {
-          if (isMissingRelationError(error)) {
-            // REJECT/REVOKE must not be blocked by platform catalog unavailability;
-            // ADOPT still requires a live eligible platform source.
-            platformCatalogUnavailable = true;
-            platformRecords = [];
-          } else {
-            throw error;
-          }
-        }
+        // Optional source-read: SAVEPOINT recovers 42P01 without aborting the
+        // outer state+audit+receipt transaction. ADOPT remains fail-closed.
+        const catalog = await tryLoadPlatformCatalogRecords(sql, nowIso);
+        const platformCatalogUnavailable = catalog.unavailable;
 
         const gate = platformCatalogUnavailable
           ? unavailableGate()
@@ -768,7 +783,7 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
               sourceId: input.sourceId,
               versionId: input.versionId,
               contentSha256: input.contentSha256,
-              records: platformRecords,
+              records: catalog.records,
               now,
             });
         if (input.decision === "ADOPT" && platformCatalogUnavailable) {

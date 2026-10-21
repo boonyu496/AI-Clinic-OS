@@ -389,7 +389,7 @@ describe("KnowledgeSourcesPanel", () => {
       screen.getByText("假设药典元数据（单元测试） · aci0479-assumed-v1"),
     );
     expect(
-      await screen.findByText(/纳入不是签署、开方，也不启用候选推荐/),
+      await screen.findByText(/纳入不是签署、开方，也不启用临床候选/),
     ).toBeInTheDocument();
     expect(screen.getByText("待纳入")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText(/本诊所适用范围（决策必填）/), {
@@ -413,7 +413,138 @@ describe("KnowledgeSourcesPanel", () => {
     });
     expect(await screen.findByText("已纳入")).toBeInTheDocument();
     expect(screen.getByText(/候选建议启用/)).toBeInTheDocument();
-    expect(screen.getByText("否（本切片未激活）")).toBeInTheDocument();
+    expect(screen.getByText("否（尚未启用）")).toBeInTheDocument();
+  });
+
+  it("keeps retryable pending adoption after OUTCOME_UNKNOWN 503", async () => {
+    const posts: RequestInit[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockImplementation(async (input: RequestInfo, init?: RequestInit) => {
+          if (init?.method === "POST") {
+            posts.push(init);
+            return {
+              ok: false,
+              status: 503,
+              json: async () => ({
+                error: {
+                  code: "PLATFORM_SOURCE_ADOPTION_OUTCOME_UNKNOWN",
+                  message: "纳入决策提交结果未知，请重试原操作",
+                },
+              }),
+            };
+          }
+          if (String(input).includes("/v1/clinic/platform-source-adoptions")) {
+            return {
+              ok: true,
+              json: async () => ({
+                data: {
+                  adoptions: [],
+                  clinicalSuggestionsEnabled: false,
+                  isPatientRecord: false,
+                },
+              }),
+            };
+          }
+          return {
+            ok: true,
+            json: async () => ({ data: platformReadyPayload() }),
+          };
+        }),
+    );
+    render(<KnowledgeSourcesPanel />);
+    fireEvent.click(
+      await screen.findByText(
+        "假设药典元数据（单元测试） · aci0479-assumed-v1",
+      ),
+    );
+    fireEvent.change(screen.getByLabelText(/本诊所适用范围（决策必填）/), {
+      target: { value: "adult assumed applicability" },
+    });
+    const adoptButton = screen.getByRole("button", {
+      name: /纳入本诊所（非签署\/非开方\/不启用候选）/,
+    });
+    fireEvent.click(adoptButton);
+    await waitFor(() => expect(posts).toHaveLength(1));
+    expect(
+      await screen.findByText(/纳入决策提交结果未知，请重试原操作/),
+    ).toBeInTheDocument();
+    const retry = screen.getByRole("button", {
+      name: /纳入本诊所（非签署\/非开方\/不启用候选）/,
+    });
+    fireEvent.click(retry);
+    await waitFor(() => expect(posts).toHaveLength(2));
+    const headerOf = (init: RequestInit) =>
+      new Headers(init.headers as HeadersInit).get("Idempotency-Key");
+    expect(headerOf(posts[1]!)).toBe(headerOf(posts[0]!));
+    expect(posts[1]!.body).toEqual(posts[0]!.body);
+  });
+
+  it("does not reuse pending idempotency key after payload change", async () => {
+    const posts: RequestInit[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockImplementation(async (input: RequestInfo, init?: RequestInit) => {
+          if (init?.method === "POST") {
+            posts.push(init);
+            return {
+              ok: false,
+              status: 503,
+              json: async () => ({
+                error: {
+                  code: "PLATFORM_SOURCE_ADOPTION_OUTCOME_UNKNOWN",
+                  message: "纳入决策提交结果未知，请重试原操作",
+                },
+              }),
+            };
+          }
+          if (String(input).includes("/v1/clinic/platform-source-adoptions")) {
+            return {
+              ok: true,
+              json: async () => ({
+                data: {
+                  adoptions: [],
+                  clinicalSuggestionsEnabled: false,
+                  isPatientRecord: false,
+                },
+              }),
+            };
+          }
+          return {
+            ok: true,
+            json: async () => ({ data: platformReadyPayload() }),
+          };
+        }),
+    );
+    render(<KnowledgeSourcesPanel />);
+    fireEvent.click(
+      await screen.findByText(
+        "假设药典元数据（单元测试） · aci0479-assumed-v1",
+      ),
+    );
+    const field = screen.getByLabelText(/本诊所适用范围（决策必填）/);
+    fireEvent.change(field, { target: { value: "first applicability" } });
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /纳入本诊所（非签署\/非开方\/不启用候选）/,
+      }),
+    );
+    await waitFor(() => expect(posts).toHaveLength(1));
+    fireEvent.change(field, { target: { value: "changed applicability" } });
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /纳入本诊所（非签署\/非开方\/不启用候选）/,
+      }),
+    );
+    await waitFor(() => expect(posts).toHaveLength(2));
+    const headerOf = (init: RequestInit) =>
+      new Headers(init.headers as HeadersInit).get("Idempotency-Key");
+    expect(headerOf(posts[1]!)).not.toBe(headerOf(posts[0]!));
+    expect(posts[1]!.body).not.toEqual(posts[0]!.body);
   });
 
   it("keeps L0 platform browsing when adoption read is unavailable", async () => {
