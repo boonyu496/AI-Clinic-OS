@@ -1,9 +1,11 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   applyClinicOverlayToPlatformReference,
   clinicalInstructionFromPlatformReference,
   createClinicDrugRegimenOverlay,
   normalizePlatformDrugReference,
+  publicPlatformDrugReferenceProjection,
   publishPlatformDrugReferenceByClinic,
   readClinicDrugRegimenOverlay,
   readPlatformDrugReference,
@@ -136,5 +138,83 @@ describe("platform drug reference", () => {
         overlay: overlay.overlay,
       }).ok,
     ).toBe(false);
+  });
+
+  it.each([
+    "SYNTHETIC_TEST_ONLY",
+    "OFFICIAL_PUBLIC_NOTICE",
+    "FIRST_PARTY_CLINIC_AUTHORED",
+    "UNRECOGNIZED_LICENSE",
+  ])(
+    "public projection withholds body for unsupported license kind %s",
+    (licenseKind) => {
+      const body = "LEAKED_PRODUCT_INSTRUCTION_BODY";
+      const nowIso = "2026-10-21T00:00:00.000Z";
+      const projected = publicPlatformDrugReferenceProjection(
+        {
+          referenceId: "fixture-ref",
+          approvalNumber: "fixture-approval",
+          genericName: "fixture-drug",
+          dosageForm: "fixture-form",
+          strength: "fixture-strength",
+          manufacturer: "fixture-maker",
+          contentSha256: createHash("sha256").update(body).digest("hex"),
+          knowledgeScope: "PLATFORM",
+          sourceKind: "PRODUCT_INSTRUCTION",
+          publicationStatus: "ACTIVE",
+          reviewStatus: "APPROVED",
+          licenseStatus: "AUTHORIZED",
+          licenseKind,
+          licenseScope: "PLATFORM_SHARED",
+          licenseReference: "fixture://license/platform-shared",
+          instructionText: body,
+          validUntil: "2099-01-01T00:00:00.000Z",
+          versionLabel: "fixture-v1",
+          sourceUri: "https://example.invalid/review/leaflet",
+          sourceLocator: "fixture page 1",
+          importedBy: "review-importer",
+          reviewedBy: "review-independent-actor",
+          reviewedAt: "2026-10-01T00:00:00.000Z",
+        },
+        nowIso,
+      );
+      expect(projected.clinicallyUsable).toBe(false);
+      expect(JSON.stringify(projected)).not.toContain(body);
+    },
+  );
+
+  it("public projection includes body only for FIRST_PARTY_LICENSED shared product instruction", () => {
+    const body = "LICENSED_PRODUCT_INSTRUCTION_BODY";
+    const nowIso = "2026-10-21T00:00:00.000Z";
+    const projected = publicPlatformDrugReferenceProjection(
+      {
+        referenceId: "fixture-ref",
+        approvalNumber: "fixture-approval",
+        genericName: "fixture-drug",
+        dosageForm: "fixture-form",
+        strength: "fixture-strength",
+        manufacturer: "fixture-maker",
+        contentSha256: createHash("sha256").update(body).digest("hex"),
+        knowledgeScope: "PLATFORM",
+        sourceKind: "PRODUCT_INSTRUCTION",
+        publicationStatus: "ACTIVE",
+        reviewStatus: "APPROVED",
+        licenseStatus: "AUTHORIZED",
+        licenseKind: "FIRST_PARTY_LICENSED",
+        licenseScope: "PLATFORM_SHARED",
+        licenseReference: "fixture://license/platform-shared",
+        instructionText: body,
+        validUntil: "2099-01-01T00:00:00.000Z",
+        versionLabel: "fixture-v1",
+        sourceUri: "https://example.invalid/review/leaflet",
+        sourceLocator: "fixture page 1",
+        importedBy: "review-importer",
+        reviewedBy: "review-independent-actor",
+        reviewedAt: "2026-10-01T00:00:00.000Z",
+      },
+      nowIso,
+    );
+    expect(projected.clinicallyUsable).toBe(true);
+    expect(projected.instructionText).toBe(body);
   });
 });

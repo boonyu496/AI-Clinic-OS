@@ -108,13 +108,14 @@ function requiredText(value: string | null | undefined): boolean {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+/**
+ * 平台共享许可：显式允许表，沿用既有 FIRST_PARTY_LICENSED 产品说明书语义。
+ * 不以非空/未知字符串推导许可；合成、公告身份、诊所自撰等不得升格为平台临床分发。
+ */
 function hasPlatformSharedLicense(input: PlatformInstructionUsabilityInput): boolean {
   if (input.licenseScope !== "PLATFORM_SHARED") return false;
   if (!requiredText(input.licenseReference)) return false;
-  if (input.licenseKind === "UNKNOWN" || !requiredText(input.licenseKind)) {
-    return false;
-  }
-  return true;
+  return input.licenseKind === "FIRST_PARTY_LICENSED";
 }
 
 function hasNeutralIdentityFields(input: PlatformInstructionUsabilityInput): boolean {

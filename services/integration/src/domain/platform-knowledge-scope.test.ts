@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { publicPlatformDrugReferenceProjection } from "./platform-drug-reference.js";
 import {
   clinicalPlatformInstructionOrAbstain,
   defaultDraftPlatformMetadata,
@@ -62,8 +63,12 @@ describe("platform knowledge scope", () => {
     ).toBe(false);
   });
 
-  it("accepts PLATFORM_SHARED license reference and rejects clinic-only/unknown/missing", () => {
+  it("accepts FIRST_PARTY_LICENSED + PLATFORM_SHARED as product-instruction positive control", () => {
     expect(isClinicallyUsablePlatformInstruction(usableBase())).toBe(true);
+    expect(clinicalPlatformInstructionOrAbstain(usableBase()).ok).toBe(true);
+  });
+
+  it("rejects clinic-only/unknown/missing scope or reference", () => {
     expect(
       isClinicallyUsablePlatformInstruction(
         usableBase({ licenseScope: "CLINIC_ONLY" }),
@@ -92,12 +97,32 @@ describe("platform knowledge scope", () => {
         usableBase({ sourceKind: "PHARMACOPOEIA" }),
       ),
     ).toBe(false);
-    expect(
-      clinicalPlatformInstructionOrAbstain(
-        usableBase({ licenseScope: "CLINIC_ONLY" }),
-      ).ok,
-    ).toBe(false);
   });
+
+  it.each([
+    "SYNTHETIC_TEST_ONLY",
+    "OFFICIAL_PUBLIC_NOTICE",
+    "FIRST_PARTY_CLINIC_AUTHORED",
+    "UNRECOGNIZED_LICENSE",
+    "UNKNOWN",
+  ])(
+    "withholds clinical body for unsupported license kind %s despite shared scope",
+    (licenseKind) => {
+      const value = usableBase({ licenseKind });
+      const projected = publicPlatformDrugReferenceProjection(
+        {
+          ...value,
+          referenceId: "fixture-reference",
+          contentSha256: value.contentSha256,
+        },
+        value.nowIso,
+      );
+      expect(isClinicallyUsablePlatformInstruction(value)).toBe(false);
+      expect(clinicalPlatformInstructionOrAbstain(value).ok).toBe(false);
+      expect(projected.clinicallyUsable).toBe(false);
+      expect(JSON.stringify(projected)).not.toContain(value.instructionText!);
+    },
+  );
 
   it("treats eligibility revoke events as currently ineligible", () => {
     expect(
