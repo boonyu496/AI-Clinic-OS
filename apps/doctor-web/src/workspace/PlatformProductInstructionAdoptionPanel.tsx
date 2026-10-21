@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ClinicApiError,
   decideClinicPlatformSourceAdoption,
@@ -30,7 +30,11 @@ function adoptionStatusLabel(
 
 function platformConditionLabel(
   gate: ClinicPlatformSourceAdoption["platformGate"],
+  stale = false,
 ): string {
+  if (stale) {
+    return "平台版本条件暂不可判定（非当前）";
+  }
   return gate.currentlyEligible ? "平台版本条件满足" : "平台版本条件不满足";
 }
 
@@ -39,6 +43,14 @@ function newIdempotencyKey(prefix: string): string {
     return `${prefix}-${crypto.randomUUID()}`;
   }
   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function productVersionKey(parts: {
+  sourceId: string;
+  versionId: string;
+  contentSha256: string;
+}): string {
+  return `${parts.sourceId}|${parts.versionId}|${parts.contentSha256}`;
 }
 
 /** Immutable unresolved write: same key + exact original request until authoritative resolve. */
@@ -103,23 +115,29 @@ function adoptionForVersion(
 function ProductAdoptionActions({
   version,
   adoption,
+  pendingOperation,
+  onPendingOperationChange,
   onDecided,
   onConflictReload,
   onUnavailable,
+  platformConditionStale = false,
 }: {
   version: PlatformProductInstructionVersion;
   adoption: ClinicPlatformSourceAdoption;
+  pendingOperation: PendingAdoptionOperation | undefined;
+  onPendingOperationChange: (
+    next: PendingAdoptionOperation | undefined,
+  ) => void;
   onDecided: (next: ClinicPlatformSourceAdoption) => void;
   onConflictReload: () => void;
   onUnavailable: (message: string) => void;
+  platformConditionStale?: boolean;
 }) {
   const [applicability, setApplicability] = useState(
     adoption.applicability ?? "",
   );
   const [submitting, setSubmitting] = useState(false);
   const [actionError, setActionError] = useState<string>();
-  const [pendingOperation, setPendingOperation] =
-    useState<PendingAdoptionOperation>();
   const applicabilityId = useId();
 
   const unresolvedPending = pendingOperation !== undefined;
@@ -143,7 +161,7 @@ function ProductAdoptionActions({
           pendingOperation.idempotencyKey,
         );
         onDecided(result.currentDecision);
-        setPendingOperation(undefined);
+        onPendingOperationChange(undefined);
       } catch (error) {
         // Already uncertain: 403/409 only describe this retry; keep original
         // key+payload+locks; never onConflictReload / unload retry entry.
@@ -183,13 +201,13 @@ function ProductAdoptionActions({
       expectedRevision: adoption.revision,
       applicability: trimmed,
     };
-    setPendingOperation({ idempotencyKey: key, request });
+    onPendingOperationChange({ idempotencyKey: key, request });
     setSubmitting(true);
     setActionError(undefined);
     try {
       const result = await decideClinicPlatformSourceAdoption(request, key);
       onDecided(result.currentDecision);
-      setPendingOperation(undefined);
+      onPendingOperationChange(undefined);
     } catch (error) {
       if (isDefiniteAdoptionPreWriteRejection(error)) {
         if (error instanceof ClinicApiError && error.status === 409) {
@@ -198,7 +216,7 @@ function ProductAdoptionActions({
         } else {
           setActionError(errorMessage(error));
         }
-        setPendingOperation(undefined);
+        onPendingOperationChange(undefined);
       } else {
         setActionError(errorMessage(error));
         if (error instanceof ClinicApiError && error.status === 503) {
@@ -233,7 +251,12 @@ function ProductAdoptionActions({
       <dl>
         <div>
           <dt>平台版本条件</dt>
-          <dd>{platformConditionLabel(adoption.platformGate)}</dd>
+          <dd>
+            {platformConditionLabel(
+              adoption.platformGate,
+              platformConditionStale,
+            )}
+          </dd>
         </div>
         <div>
           <dt>本诊所纳入状态</dt>
@@ -322,14 +345,22 @@ function ProductAdoptionActions({
 
 function HistoricalProductAdoption({
   adoption,
+  pendingOperation,
+  onPendingOperationChange,
   onDecided,
   onConflictReload,
   onUnavailable,
+  platformConditionStale = false,
 }: {
   adoption: ClinicPlatformSourceAdoption;
+  pendingOperation: PendingAdoptionOperation | undefined;
+  onPendingOperationChange: (
+    next: PendingAdoptionOperation | undefined,
+  ) => void;
   onDecided: (next: ClinicPlatformSourceAdoption) => void;
   onConflictReload: () => void;
   onUnavailable: (message: string) => void;
+  platformConditionStale?: boolean;
 }) {
   const syntheticVersion: PlatformProductInstructionVersion = {
     catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
@@ -374,9 +405,12 @@ function HistoricalProductAdoption({
       <ProductAdoptionActions
         version={syntheticVersion}
         adoption={adoption}
+        pendingOperation={pendingOperation}
+        onPendingOperationChange={onPendingOperationChange}
         onDecided={onDecided}
         onConflictReload={onConflictReload}
         onUnavailable={onUnavailable}
+        platformConditionStale={platformConditionStale}
       />
     </details>
   );
@@ -392,6 +426,13 @@ export function PlatformProductInstructionAdoptionPanel() {
   const [error, setError] = useState<string>();
   const [adoptionLoadError, setAdoptionLoadError] = useState<string>();
   const [unavailableNotice, setUnavailableNotice] = useState<string>();
+  const [reloadDeferredNotice, setReloadDeferredNotice] = useState<string>();
+  const [pendingByKey, setPendingByKey] = useState<
+    Record<string, PendingAdoptionOperation>
+  >({});
+  const pendingByKeyRef = useRef(pendingByKey);
+  pendingByKeyRef.current = pendingByKey;
+  const reloadDeferredRef = useRef(false);
 
   async function reload() {
     setError(undefined);
@@ -401,7 +442,13 @@ export function PlatformProductInstructionAdoptionPanel() {
       setVersions(versionView.versions);
     } catch (loadError) {
       setError(errorMessage(loadError));
-      setVersions([]);
+      // Keep rows that still have an unresolved write; do not wipe their
+      // identity by clearing the entire list.
+      setVersions((current) =>
+        current.filter(
+          (version) => pendingByKeyRef.current[productVersionKey(version)],
+        ),
+      );
     }
     try {
       const adoptionView = await listClinicPlatformSourceAdoptions({
@@ -413,9 +460,29 @@ export function PlatformProductInstructionAdoptionPanel() {
     }
   }
 
+  function requestReload() {
+    if (Object.keys(pendingByKeyRef.current).length > 0) {
+      reloadDeferredRef.current = true;
+      setReloadDeferredNotice(
+        "存在未确认的纳入操作，已推迟重新加载；请先重试原操作，确认后再刷新列表。",
+      );
+      return;
+    }
+    setReloadDeferredNotice(undefined);
+    void reload();
+  }
+
   useEffect(() => {
     void reload();
   }, []);
+
+  useEffect(() => {
+    if (Object.keys(pendingByKey).length === 0 && reloadDeferredRef.current) {
+      reloadDeferredRef.current = false;
+      setReloadDeferredNotice(undefined);
+      void reload();
+    }
+  }, [pendingByKey]);
 
   function onDecided(next: ClinicPlatformSourceAdoption) {
     setAdoptions((current) => {
@@ -431,6 +498,21 @@ export function PlatformProductInstructionAdoptionPanel() {
     });
   }
 
+  function setPendingForKey(
+    key: string,
+    next: PendingAdoptionOperation | undefined,
+  ) {
+    setPendingByKey((current) => {
+      if (!next) {
+        if (!(key in current)) return current;
+        const { [key]: _removed, ...rest } = current;
+        return rest;
+      }
+      return { ...current, [key]: next };
+    });
+  }
+
+  const metadataStale = Boolean(error);
   const versionKeys = new Set(
     versions.map(
       (item) => `${item.sourceId}|${item.versionId}|${item.contentSha256}`,
@@ -466,11 +548,18 @@ export function PlatformProductInstructionAdoptionPanel() {
       {unavailableNotice ? (
         <p role="status">服务暂不可用：{unavailableNotice}</p>
       ) : null}
+      {reloadDeferredNotice ? (
+        <p role="status">{reloadDeferredNotice}</p>
+      ) : null}
       {!error && versions.length === 0 ? (
         <p role="status">暂无平台产品说明书版本可纳入。</p>
       ) : null}
       {versions.map((version) => {
         const adoption = adoptionForVersion(version, adoptions);
+        const key = productVersionKey(version);
+        const pendingOperation = pendingByKey[key];
+        const showActions =
+          !adoptionLoadError || pendingOperation !== undefined;
         return (
           <details
             className="visit-tech-details"
@@ -508,7 +597,9 @@ export function PlatformProductInstructionAdoptionPanel() {
               </div>
               <div>
                 <dt>平台版本条件</dt>
-                <dd>{platformConditionLabel(version.platformGate)}</dd>
+                <dd>
+                  {platformConditionLabel(version.platformGate, metadataStale)}
+                </dd>
               </div>
               <div>
                 <dt>本诊所纳入</dt>
@@ -518,27 +609,36 @@ export function PlatformProductInstructionAdoptionPanel() {
                 </dd>
               </div>
             </dl>
-            {!adoptionLoadError ? (
+            {showActions ? (
               <ProductAdoptionActions
                 version={version}
                 adoption={adoption}
+                pendingOperation={pendingOperation}
+                onPendingOperationChange={(next) => setPendingForKey(key, next)}
                 onDecided={onDecided}
-                onConflictReload={() => void reload()}
+                onConflictReload={requestReload}
                 onUnavailable={setUnavailableNotice}
+                platformConditionStale={metadataStale}
               />
             ) : null}
           </details>
         );
       })}
-      {historicalOnly.map((adoption) => (
-        <HistoricalProductAdoption
-          key={`hist-${adoption.sourceId}-${adoption.versionId}-${adoption.contentSha256}`}
-          adoption={adoption}
-          onDecided={onDecided}
-          onConflictReload={() => void reload()}
-          onUnavailable={setUnavailableNotice}
-        />
-      ))}
+      {historicalOnly.map((adoption) => {
+        const key = productVersionKey(adoption);
+        return (
+          <HistoricalProductAdoption
+            key={`hist-${adoption.sourceId}-${adoption.versionId}-${adoption.contentSha256}`}
+            adoption={adoption}
+            pendingOperation={pendingByKey[key]}
+            onPendingOperationChange={(next) => setPendingForKey(key, next)}
+            onDecided={onDecided}
+            onConflictReload={requestReload}
+            onUnavailable={setUnavailableNotice}
+            platformConditionStale={metadataStale}
+          />
+        );
+      })}
     </section>
   );
 }

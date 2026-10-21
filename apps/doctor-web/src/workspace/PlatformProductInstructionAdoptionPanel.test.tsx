@@ -87,7 +87,10 @@ describe("PlatformProductInstructionAdoptionPanel", () => {
         ([, init]) => init && (init as RequestInit).method === "POST",
       ),
     ).toBe(false);
-    expect(screen.getByText(/不是签署、开方/)).toBeInTheDocument();
+    // Panel intro + per-version actions both carry the same safety notice on purpose.
+    expect(screen.getAllByText(/不是签署、开方/).length).toBeGreaterThanOrEqual(
+      2,
+    );
     expect(screen.getByText(/平台版本条件满足/)).toBeInTheDocument();
   });
 
@@ -307,5 +310,113 @@ describe("PlatformProductInstructionAdoptionPanel", () => {
       await screen.findByText(/产品说明书版本元数据暂不可用/),
     ).toBeInTheDocument();
     expect(screen.getByText(/手工接诊仍可继续/)).toBeInTheDocument();
+  });
+
+  it("keeps unresolved A across sibling first-write 409; same-key retry without forcing metadata failure", async () => {
+    const posts: RequestInit[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockImplementation(async (input: RequestInfo, init?: RequestInit) => {
+          const url = String(input);
+          if (init?.method === "POST") {
+            posts.push(init);
+            const body = JSON.parse(String(init.body)) as {
+              sourceId: string;
+            };
+            if (body.sourceId === "ref-product-1") {
+              return {
+                ok: false,
+                status: 503,
+                json: async () => ({
+                  error: {
+                    code: "PLATFORM_SOURCE_ADOPTION_OUTCOME_UNKNOWN",
+                    message: "author A outcome unknown",
+                  },
+                }),
+              };
+            }
+            return {
+              ok: false,
+              status: 409,
+              json: async () => ({
+                error: {
+                  code: "PLATFORM_SOURCE_ADOPTION_CAS_CONFLICT",
+                  message: "author B conflict",
+                },
+              }),
+            };
+          }
+          if (url.includes("product-instruction-versions")) {
+            return {
+              ok: true,
+              json: async () => ({
+                data: {
+                  versions: [
+                    versionPayload(),
+                    versionPayload({
+                      sourceId: "ref-product-2",
+                      versionId: "ver-product-2",
+                      genericName: "author product B",
+                      versionLabel: "author-v2",
+                    }),
+                  ],
+                  clinicalSuggestionsEnabled: false,
+                  isPatientRecord: false,
+                },
+              }),
+            };
+          }
+          if (url.includes("/v1/clinic/platform-source-adoptions")) {
+            return {
+              ok: true,
+              json: async () => ({
+                data: {
+                  adoptions: [],
+                  clinicalSuggestionsEnabled: false,
+                  isPatientRecord: false,
+                },
+              }),
+            };
+          }
+          throw new Error(`unexpected ${url}`);
+        }),
+    );
+    const { within } = await import("@testing-library/react");
+    render(<PlatformProductInstructionAdoptionPanel />);
+    const a = (
+      await screen.findByText("假设通用名（单元测试） · aci0484-assumed-v1")
+    ).closest("details")!;
+    const b = (await screen.findByText("author product B · author-v2")).closest(
+      "details",
+    )!;
+    fireEvent.change(within(a).getByLabelText(/本诊所适用范围/), {
+      target: { value: "author A unresolved" },
+    });
+    fireEvent.click(within(a).getByRole("button", { name: /纳入本诊所/ }));
+    await waitFor(() => expect(posts).toHaveLength(1));
+    await waitFor(() =>
+      expect(
+        screen.getAllByText(/author A outcome unknown/).length,
+      ).toBeGreaterThan(0),
+    );
+    fireEvent.change(within(b).getByLabelText(/本诊所适用范围/), {
+      target: { value: "author B operation" },
+    });
+    fireEvent.click(within(b).getByRole("button", { name: /纳入本诊所/ }));
+    await waitFor(() => expect(posts).toHaveLength(2));
+    expect(
+      await screen.findByText(/存在未确认的纳入操作，已推迟重新加载/),
+    ).toBeInTheDocument();
+    expect(screen.queryByDisplayValue("author A unresolved")).not.toBeNull();
+
+    fireEvent.click(within(a).getByRole("button", { name: /纳入本诊所/ }));
+    await waitFor(() => expect(posts).toHaveLength(3));
+    const headerOf = (init: RequestInit) =>
+      new Headers(init.headers as HeadersInit).get("Idempotency-Key");
+    expect(headerOf(posts[2]!)).toBe(headerOf(posts[0]!));
+    expect(posts[2]!.body).toEqual(posts[0]!.body);
+    expect(String(posts[2]!.body)).toContain("ref-product-1");
   });
 });
