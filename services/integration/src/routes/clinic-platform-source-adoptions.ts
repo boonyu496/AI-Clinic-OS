@@ -7,6 +7,10 @@ import type {
   ResourceScope,
 } from "../domain/authorization.js";
 import {
+  clinicInstructionOriginMappingDecisions,
+  validateInstructionOriginMappingDecisionInput,
+} from "../domain/clinic-instruction-origin-mapping.js";
+import {
   clinicPlatformSourceAdoptionCatalogKinds,
   clinicPlatformSourceAdoptionDecisions,
   clinicPlatformSourceAdoptionStatuses,
@@ -15,6 +19,7 @@ import {
 import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { ClinicInstructionOriginMappingStore } from "../ports/clinic-instruction-origin-mapping-store.js";
 import type { ClinicPlatformSourceAdoptionStore } from "../ports/clinic-platform-source-adoption-store.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
@@ -29,6 +34,21 @@ const decideBodySchema = z
     expectedRevision: z.number().int().nonnegative(),
     applicability: z.string().trim().min(1).max(500),
     decisionNote: z.string().trim().min(1).max(1000).optional(),
+  })
+  .strict();
+
+const mappingDecideBodySchema = z
+  .object({
+    knowledgeReleaseId: z.string().trim().uuid(),
+    instructionId: z.string().trim().uuid(),
+    decision: z.enum(clinicInstructionOriginMappingDecisions),
+    expectedRevision: z.number().int().nonnegative(),
+    sourceId: z.string().trim().min(1).max(128).optional(),
+    versionId: z.string().trim().min(1).max(128).optional(),
+    contentSha256: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
   })
   .strict();
 
@@ -122,6 +142,16 @@ function fail(result: { ok: false; code: string; message: string }): never {
   throw new AppError(status, result.code, result.message, false);
 }
 
+function mappingStore(
+  adoptionStore: ClinicPlatformSourceAdoptionStore,
+): ClinicInstructionOriginMappingStore {
+  return requireConfigured(
+    adoptionStore.instructionOriginMappings,
+    "INSTRUCTION_ORIGIN_MAPPING_STORE_UNCONFIGURED",
+    "说明书来源映射持久化尚未配置。",
+  );
+}
+
 export function registerClinicPlatformSourceAdoptionRoutes(
   app: FastifyInstance,
   options: {
@@ -161,6 +191,101 @@ export function registerClinicPlatformSourceAdoptionRoutes(
       "诊所平台来源纳入持久化尚未配置。",
     );
   }
+
+  app.get(
+    "/v1/clinic/platform-source-adoptions/instruction-origin-mappings",
+    async (request) => {
+      const { context, principal } = await authorize(
+        request,
+        authorizationActionIds.PLATFORM_SOURCE_ADOPTION_READ,
+      );
+      trustedPhysicianReference(principal, context);
+      const query = z
+        .object({
+          knowledgeReleaseId: z.string().trim().uuid(),
+          instructionId: z.string().trim().uuid(),
+        })
+        .strict()
+        .parse(request.query ?? {});
+      const result = await mappingStore(store()).getMapping({
+        ...context,
+        actorId: principal.id,
+        correlationId: request.id,
+        knowledgeReleaseId: query.knowledgeReleaseId,
+        instructionId: query.instructionId,
+        now: (options.now ?? (() => new Date()))(),
+      });
+      if (!result.ok) fail(result);
+      return {
+        data: {
+          mapping: result.mapping,
+          clinicalSuggestionsEnabled: false as const,
+          isPatientRecord: false as const,
+          notice:
+            "说明书来源映射不是纳入、适用性确认、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.post(
+    "/v1/clinic/platform-source-adoptions/instruction-origin-mappings",
+    async (request) => {
+      const { context, principal } = await authorize(
+        request,
+        authorizationActionIds.PLATFORM_SOURCE_ADOPTION_DECIDE,
+      );
+      const practitionerReference = trustedPhysicianReference(
+        principal,
+        context,
+      );
+      const body = mappingDecideBodySchema.parse(request.body);
+      const validated = validateInstructionOriginMappingDecisionInput({
+        knowledgeReleaseId: body.knowledgeReleaseId,
+        instructionId: body.instructionId,
+        decision: body.decision,
+        expectedRevision: body.expectedRevision,
+        ...(body.sourceId !== undefined ? { sourceId: body.sourceId } : {}),
+        ...(body.versionId !== undefined ? { versionId: body.versionId } : {}),
+        ...(body.contentSha256 !== undefined
+          ? { contentSha256: body.contentSha256 }
+          : {}),
+      });
+      if (!validated.ok) fail(validated);
+
+      const result = await mappingStore(store()).decide({
+        operationId: operationId(request),
+        ...context,
+        actorId: principal.id,
+        practitionerReference,
+        correlationId: request.id,
+        knowledgeReleaseId: validated.knowledgeReleaseId,
+        instructionId: validated.instructionId,
+        decision: validated.decision,
+        expectedRevision: validated.expectedRevision,
+        sourceId: validated.sourceId,
+        versionId: validated.versionId,
+        contentSha256: validated.contentSha256,
+        now: (options.now ?? (() => new Date()))(),
+      });
+      if (!result.ok) fail(result);
+
+      return {
+        data: {
+          ok: true as const,
+          replayed: result.replayed,
+          decisionReceipt: result.decisionReceipt,
+          currentMapping: result.currentMapping,
+          clinicalSuggestionsEnabled: false as const,
+          isPatientRecord: false as const,
+          notice:
+            "说明书来源映射不是纳入、适用性确认、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+        },
+        correlationId: request.id,
+      };
+    },
+  );
 
   app.get(
     "/v1/clinic/platform-source-adoptions/product-instruction-versions",

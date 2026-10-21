@@ -6,6 +6,7 @@ import type {
   PublicClinicPlatformSourceAdoption,
 } from "../domain/clinic-platform-source-adoption.js";
 import type { PublicPlatformProductInstructionVersion } from "../domain/clinic-platform-product-instruction-adoption.js";
+import type { ClinicInstructionOriginMappingStore } from "./clinic-instruction-origin-mapping-store.js";
 
 export interface ClinicPlatformSourceAdoptionListInput {
   tenantId: string;
@@ -76,8 +77,11 @@ export type ClinicPlatformProductInstructionVersionListResult =
 /**
  * Durable clinic adoption store. Production must use SQL;
  * in-memory is test/construction injection only.
+ * C1: optional readonly instruction origin mapping port; Postgres wires a
+ * concrete store. Missing configuration → route 503 (no production memory fallback).
  */
 export interface ClinicPlatformSourceAdoptionStore {
+  readonly instructionOriginMappings?: ClinicInstructionOriginMappingStore;
   listAdoptions(
     input: ClinicPlatformSourceAdoptionListInput,
   ): Promise<ClinicPlatformSourceAdoptionListResult>;

@@ -519,4 +519,170 @@ describe("clinic platform source adoptions routes", () => {
     expect(data.currentDecision.status).toBe("REVOKED");
     expect(data.currentDecision.effectiveForClinic).toBe(false);
   });
+
+  it("instruction-origin-mappings require mapping store; physician only; suggestions stay false", async () => {
+    const RELEASE_ID = "11111111-1111-4111-8111-111111111111";
+    const INSTRUCTION_ID = "22222222-2222-4222-8222-222222222222";
+    const withoutMapping = appWith(
+      new InMemoryClinicPlatformSourceAdoptionStore(),
+      doctor("cli-a"),
+    );
+    const missing = await withoutMapping.inject({
+      method: "GET",
+      url: `/v1/clinic/platform-source-adoptions/instruction-origin-mappings?knowledgeReleaseId=${RELEASE_ID}&instructionId=${INSTRUCTION_ID}`,
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(missing.statusCode).toBe(503);
+    expect(missing.json().error.code).toBe(
+      "INSTRUCTION_ORIGIN_MAPPING_STORE_UNCONFIGURED",
+    );
+
+    const fakeMapping = {
+      async getMapping() {
+        return {
+          ok: true as const,
+          mapping: {
+            knowledgeReleaseId: RELEASE_ID,
+            instructionId: INSTRUCTION_ID,
+            status: null,
+            revision: 0,
+            unbound: true,
+            catalogKind: null,
+            sourceId: null,
+            versionId: null,
+            contentSha256: null,
+            practitionerReference: null,
+            actorId: null,
+            decidedAt: null,
+            currentlyEffective: false,
+            platformGate: null,
+            clinicalSuggestionsEnabled: false as const,
+            ownershipScope: "CLINIC" as const,
+            isPatientRecord: false as const,
+            notice:
+              "说明书来源映射不是纳入、适用性确认、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+          },
+        };
+      },
+      async decide(input: {
+        decision: string;
+        sourceId: string | null;
+        contentSha256: string | null;
+      }) {
+        return {
+          ok: true as const,
+          replayed: false,
+          decisionReceipt: {
+            operationId: "op-map-route",
+            decision: input.decision,
+            fromStatus: null,
+            toStatus: "BOUND",
+            fromRevision: 0,
+            toRevision: 1,
+            knowledgeReleaseId: RELEASE_ID,
+            instructionId: INSTRUCTION_ID,
+            catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+            sourceId: input.sourceId ?? "ref-product-1",
+            versionId: "ver-product-1",
+            contentSha256: input.contentSha256 ?? PRODUCT_SHA,
+            practitionerReference: ROLE,
+            actorId: "doctor-cli-a",
+            decidedAt: NOW.toISOString(),
+            correlationId: "corr-map",
+          },
+          currentMapping: {
+            knowledgeReleaseId: RELEASE_ID,
+            instructionId: INSTRUCTION_ID,
+            status: "BOUND" as const,
+            revision: 1,
+            unbound: false,
+            catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+            sourceId: "ref-product-1",
+            versionId: "ver-product-1",
+            contentSha256: PRODUCT_SHA,
+            practitionerReference: ROLE,
+            actorId: "doctor-cli-a",
+            decidedAt: NOW.toISOString(),
+            currentlyEffective: true,
+            platformGate: {
+              currentlyEligible: true,
+              ready: false,
+              catalogState: "ready" as const,
+              abstentionCode: null,
+              abstentionMessage: null,
+              reason: null,
+            },
+            clinicalSuggestionsEnabled: false as const,
+            ownershipScope: "CLINIC" as const,
+            isPatientRecord: false as const,
+            notice:
+              "说明书来源映射不是纳入、适用性确认、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+          },
+        };
+      },
+    };
+    const store = new InMemoryClinicPlatformSourceAdoptionStore();
+    (
+      store as InMemoryClinicPlatformSourceAdoptionStore & {
+        instructionOriginMappings: typeof fakeMapping;
+      }
+    ).instructionOriginMappings = fakeMapping;
+    const app = appWith(store, doctor("cli-a"));
+    const listed = await app.inject({
+      method: "GET",
+      url: `/v1/clinic/platform-source-adoptions/instruction-origin-mappings?knowledgeReleaseId=${RELEASE_ID}&instructionId=${INSTRUCTION_ID}`,
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(listed.statusCode).toBe(200);
+    expect(listed.json().data.clinicalSuggestionsEnabled).toBe(false);
+    expect(listed.json().data.mapping.unbound).toBe(true);
+
+    const confirmed = await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions/instruction-origin-mappings",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "map-confirm-001",
+      },
+      payload: {
+        knowledgeReleaseId: RELEASE_ID,
+        instructionId: INSTRUCTION_ID,
+        decision: "CONFIRM",
+        expectedRevision: 0,
+        sourceId: "ref-product-1",
+        versionId: "ver-product-1",
+        contentSha256: PRODUCT_SHA,
+      },
+    });
+    expect(confirmed.statusCode).toBe(200);
+    expect(confirmed.json().data.clinicalSuggestionsEnabled).toBe(false);
+    expect(confirmed.json().data.notice).toMatch(/不是纳入/);
+
+    const nurseDenied = await appWith(store, nurse("cli-a")).inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions/instruction-origin-mappings",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "map-nurse-001",
+      },
+      payload: {
+        knowledgeReleaseId: RELEASE_ID,
+        instructionId: INSTRUCTION_ID,
+        decision: "CONFIRM",
+        expectedRevision: 0,
+        sourceId: "ref-product-1",
+        versionId: "ver-product-1",
+        contentSha256: PRODUCT_SHA,
+      },
+    });
+    expect(nurseDenied.statusCode).toBe(403);
+  });
 });

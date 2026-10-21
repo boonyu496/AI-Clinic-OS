@@ -41,6 +41,8 @@ import {
   listProductInstructionVersionSnapshots,
   tryLoadProductInstructionSnapshot,
 } from "./clinic-platform-product-instruction-adoption-loader.js";
+import { PostgresClinicInstructionOriginMappingStore } from "./clinic-instruction-origin-mapping-store.js";
+import type { ClinicInstructionOriginMappingStore } from "../ports/clinic-instruction-origin-mapping-store.js";
 import {
   SqlTransactionCommitUnknownError,
   type SqlExecutor,
@@ -600,7 +602,12 @@ async function resolvePlatformGate(
 }
 
 export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatformSourceAdoptionStore {
-  constructor(private readonly database: TransactionalSqlExecutor) {}
+  readonly instructionOriginMappings: ClinicInstructionOriginMappingStore;
+
+  constructor(private readonly database: TransactionalSqlExecutor) {
+    this.instructionOriginMappings =
+      new PostgresClinicInstructionOriginMappingStore(database);
+  }
 
   async listAdoptions(
     input: ClinicPlatformSourceAdoptionListInput,
