@@ -3,6 +3,7 @@
  * 平台临床分发使用原生许可作用域，不把诊所授权或页码升格为平台共享许可。
  */
 
+import { createHash } from "node:crypto";
 import { isKnowledgeSha256 } from "./knowledge-provenance.js";
 
 export type KnowledgeOwnershipScope = "PLATFORM" | "CLINIC";
@@ -109,6 +110,20 @@ function requiredText(value: string | null | undefined): boolean {
 }
 
 /**
+ * 实际原始 UTF8 正文字节与声明 contentSha256 绑定；不靠 trim/仅形状/伪造布尔。
+ */
+function matchesInstructionContentSha256(
+  instructionText: string,
+  contentSha256: string | null,
+): boolean {
+  if (!isKnowledgeSha256(contentSha256)) return false;
+  const digest = createHash("sha256")
+    .update(instructionText, "utf8")
+    .digest("hex");
+  return digest === contentSha256;
+}
+
+/**
  * 平台共享许可：显式允许表，沿用既有 FIRST_PARTY_LICENSED 产品说明书语义。
  * 不以非空/未知字符串推导许可；合成、公告身份、诊所自撰等不得升格为平台临床分发。
  */
@@ -162,7 +177,14 @@ export function isClinicallyUsablePlatformInstruction(
     return false;
   }
   if (input.currentlyEligible === false) return false;
-  if (!isKnowledgeSha256(input.contentSha256)) return false;
+  if (
+    !matchesInstructionContentSha256(
+      input.instructionText,
+      input.contentSha256,
+    )
+  ) {
+    return false;
+  }
   if (!hasNeutralIdentityFields(input)) return false;
   if (!requiredText(input.sourceUri) || /unverified|synthetic/i.test(input.sourceUri!)) {
     return false;

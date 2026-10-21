@@ -204,6 +204,7 @@ export function registerPlatformDrugReferenceRoutes(
       await gateway.getEncounter(context, body.encounterId);
       const referenceId = (request.params as { referenceId: string })
         .referenceId;
+      const nowIso = (options.now ?? (() => new Date()))().toISOString();
       const result = await store().recordCall({
         operationId: operationId(request),
         referenceId,
@@ -213,12 +214,13 @@ export function registerPlatformDrugReferenceRoutes(
         practitionerReference,
         encounterId: body.encounterId,
         correlationId: request.id,
-        readAt: (options.now ?? (() => new Date()))().toISOString(),
+        readAt: nowIso,
       });
       if (!result.ok) fail(result);
+      // 公开投影按本次当前请求时间评估有效期；原 readAt/操作号/版本 pin 由 store 保持。
       const projected = publicPlatformDrugReferenceProjection(
         result.reference,
-        result.read.readAt,
+        nowIso,
       );
       return {
         data: {

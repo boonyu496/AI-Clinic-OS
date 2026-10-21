@@ -189,7 +189,9 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
       dosageForm: "注射剂",
       strength: "1ml:5mg*10支",
       manufacturer: "辰欣药业股份有限公司",
-      contentSha256: createHash("sha256").update("probe").digest("hex"),
+      contentSha256: createHash("sha256")
+        .update("假临床可用正文", "utf8")
+        .digest("hex"),
       versionLabel: "probe-v1",
       instructionText: "假临床可用正文",
       publicationStatus: "ACTIVE",
@@ -224,7 +226,8 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
 
   it("F09: PLATFORM_SHARED passes; clinic-only/unknown/missing licenseReference fail", async () => {
     const store = new InMemoryPlatformDrugReferenceStore();
-    const sha = createHash("sha256").update("f09-body").digest("hex");
+    const sharedBody = "口服，一次1片。";
+    const sha = createHash("sha256").update(sharedBody, "utf8").digest("hex");
     const shared = {
       referenceId: "DRAFT-81005944F111",
       approvalNumber: "国药准字H53020638",
@@ -234,7 +237,7 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
       manufacturer: "辰欣药业股份有限公司",
       contentSha256: sha,
       versionLabel: "f09-shared",
-      instructionText: "口服，一次1片。",
+      instructionText: sharedBody,
       publicationStatus: "ACTIVE" as const,
       reviewStatus: "APPROVED" as const,
       licenseStatus: "AUTHORIZED" as const,
@@ -271,7 +274,9 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
       isolated.registerVersion("DRAFT-81005944F111", {
         ...shared,
         versionLabel: `f09-${label}`,
-        contentSha256: createHash("sha256").update(`f09-${label}`).digest("hex"),
+        contentSha256: createHash("sha256")
+          .update(sharedBody, "utf8")
+          .digest("hex"),
         licenseScope: scope,
         licenseReference: reference,
       });
@@ -293,7 +298,8 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
 
   it("rechecks pinned call after revoke eligibility event", async () => {
     const store = new InMemoryPlatformDrugReferenceStore();
-    const sha = createHash("sha256").update("good-body").digest("hex");
+    const goodBody = "口服，一次1片。";
+    const sha = createHash("sha256").update(goodBody, "utf8").digest("hex");
     const versionId = store.registerVersion("DRAFT-81005944F111", {
       referenceId: "DRAFT-81005944F111",
       approvalNumber: "国药准字H53020638",
@@ -303,7 +309,7 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
       manufacturer: "辰欣药业股份有限公司",
       contentSha256: sha,
       versionLabel: "good-v1",
-      instructionText: "口服，一次1片。",
+      instructionText: goodBody,
       publicationStatus: "ACTIVE",
       reviewStatus: "APPROVED",
       licenseStatus: "AUTHORIZED",
@@ -350,6 +356,50 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
     if (!replay.ok) return;
     expect(replay.replayed).toBe(true);
     expect(replay.clinicallyUsable).toBe(false);
+  });
+
+  it("F11: mismatched UTF8 body digest is not clinically usable", async () => {
+    const store = new InMemoryPlatformDrugReferenceStore();
+    const body = "HASH_MISMATCH_STORE_BODY";
+    store.registerVersion("DRAFT-81005944F111", {
+      referenceId: "DRAFT-81005944F111",
+      approvalNumber: "国药准字H53020638",
+      genericName: "地塞米松磷酸钠注射液",
+      dosageForm: "注射剂",
+      strength: "1ml:5mg*10支",
+      manufacturer: "辰欣药业股份有限公司",
+      contentSha256: createHash("sha256")
+        .update("DIFFERENT BYTES", "utf8")
+        .digest("hex"),
+      versionLabel: "hash-mismatch-v1",
+      instructionText: body,
+      publicationStatus: "ACTIVE",
+      reviewStatus: "APPROVED",
+      licenseStatus: "AUTHORIZED",
+      licenseKind: "FIRST_PARTY_LICENSED",
+      licenseScope: "PLATFORM_SHARED",
+      licenseReference: "license://platform-shared/hash-mismatch",
+      sourceUri: "https://example.invalid/label/hash-mismatch",
+      sourceLocator: "p.12 §3",
+      importedBy: "ingest-adapter",
+      reviewedBy: "reviewer-physician",
+      reviewedAt: "2026-10-01T00:00:00.000Z",
+    });
+    const call = await store.recordCall({
+      operationId: "op-f11-hash",
+      referenceId: "DRAFT-81005944F111",
+      tenantId: "ten-a",
+      clinicId: "cli-a",
+      actorId: "doctor-1",
+      practitionerId: "PractitionerRole/doctor-1",
+      practitionerReference: "PractitionerRole/doctor-1",
+      encounterId: "enc-1",
+      correlationId: "corr-f11",
+      readAt: "2026-10-20T16:00:00.000Z",
+    });
+    expect(call.ok).toBe(true);
+    if (!call.ok) return;
+    expect(call.clinicallyUsable).toBe(false);
   });
 
   it("serializes same-key overlapping calls to one durable receipt", async () => {

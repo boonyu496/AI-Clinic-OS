@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { InMemoryPlatformDrugReferenceStore } from "../adapters/construction/in-memory-platform-drug-reference-store.js";
 import { buildApp } from "../app.js";
@@ -377,5 +378,103 @@ describe("platform drug references", () => {
     expect(conflict.json().error.code).toBe(
       "PLATFORM_REFERENCE_OPERATION_CONFLICT",
     );
+  });
+
+  function clinicalCallFixture(wrongHash = false) {
+    const store = new InMemoryPlatformDrugReferenceStore();
+    const identity = platformDrugReferenceCatalog[0]!;
+    const body = "ROUTE_HTTP_CONTENT_NOT_MEDICAL_GUIDANCE";
+    store.registerVersion(identity.referenceId, {
+      ...identity,
+      knowledgeScope: "PLATFORM",
+      sourceKind: "PRODUCT_INSTRUCTION",
+      versionLabel: "route-http-v1",
+      instructionText: body,
+      contentSha256: createHash("sha256")
+        .update(wrongHash ? "DIFFERENT BYTES" : body, "utf8")
+        .digest("hex"),
+      licenseStatus: "AUTHORIZED",
+      licenseKind: "FIRST_PARTY_LICENSED",
+      licenseScope: "PLATFORM_SHARED",
+      licenseReference: "fixture://license/route-http",
+      validUntil: "2026-10-20T15:11:00.000Z",
+      publicationStatus: "ACTIVE",
+      reviewStatus: "APPROVED",
+      sourceUri: "https://example.invalid/label/route-http",
+      sourceLocator: "fixture page 1",
+      importedBy: "importer",
+      reviewedBy: "independent-reviewer",
+      reviewedAt: "2026-10-01T00:00:00.000Z",
+    });
+    return { store, referenceId: identity.referenceId, body };
+  }
+
+  it("F11: HTTP withholds body when UTF8 bytes disagree with contentSha256", async () => {
+    const fixture = clinicalCallFixture(true);
+    const app = buildApp({
+      platformDrugReferenceStore: fixture.store,
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(),
+      now: () => new Date("2026-10-20T15:10:00.000Z"),
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "POST",
+      url: `/v1/platform-drug-references/${fixture.referenceId}/calls`,
+      headers: {
+        "x-tenant-id": "ten-platform",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "f11-hash-mismatch-key",
+      },
+      payload: { practitionerId: ROLE, encounterId: "enc-a" },
+    });
+    expect(response.statusCode).toBe(200);
+    const data = response.json().data;
+    expect(data.clinicallyUsable).toBe(false);
+    expect(data.reference.clinicallyUsable).toBe(false);
+    expect(data.clinicalInstructionText).toBeNull();
+    expect(JSON.stringify(data)).not.toContain(fixture.body);
+  });
+
+  it("F12: same-key replay after expiry projects at current time and keeps original readAt", async () => {
+    const fixture = clinicalCallFixture(false);
+    let now = "2026-10-20T15:10:00.000Z";
+    const app = buildApp({
+      platformDrugReferenceStore: fixture.store,
+      principalResolver: doctor("cli-a"),
+      clinicalGateway: gateway(),
+      now: () => new Date(now),
+    });
+    apps.push(app);
+    const headers = {
+      "x-tenant-id": "ten-platform",
+      "x-clinic-id": "cli-a",
+      "idempotency-key": "f12-expiry-replay-key",
+    };
+    const first = await app.inject({
+      method: "POST",
+      url: `/v1/platform-drug-references/${fixture.referenceId}/calls`,
+      headers,
+      payload: { practitionerId: ROLE, encounterId: "enc-a" },
+    });
+    expect(first.statusCode).toBe(200);
+    expect(first.json().data.clinicallyUsable).toBe(true);
+    expect(first.json().data.reference.instructionText).toBe(fixture.body);
+
+    now = "2026-10-20T15:12:00.000Z";
+    const replay = await app.inject({
+      method: "POST",
+      url: `/v1/platform-drug-references/${fixture.referenceId}/calls`,
+      headers,
+      payload: { practitionerId: ROLE, encounterId: "enc-a" },
+    });
+    expect(replay.statusCode).toBe(200);
+    const data = replay.json().data;
+    expect(data.replayed).toBe(true);
+    expect(data.clinicallyUsable).toBe(false);
+    expect(data.read.readAt).toBe(first.json().data.read.readAt);
+    expect(data.reference.clinicallyUsable).toBe(false);
+    expect(data.clinicalInstructionText).toBeNull();
+    expect(JSON.stringify(data)).not.toContain(fixture.body);
   });
 });

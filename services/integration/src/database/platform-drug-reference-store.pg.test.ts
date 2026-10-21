@@ -147,7 +147,8 @@ it("persists call+audit atomically and keeps seeded identities as non-clinical d
 });
 
 it("F06: ACTIVE flags without source/reviewer/license provenance stay non-clinical", async () => {
-  const sha = createHash("sha256").update("pg-f06-body").digest("hex");
+  const body = "不应临床可用正文";
+  const sha = createHash("sha256").update(body, "utf8").digest("hex");
   await pool.query(
     `INSERT INTO platform_drug_instruction_version (
        version_id, reference_id, version_label, source_kind, instruction_text,
@@ -160,7 +161,7 @@ it("F06: ACTIVE flags without source/reviewer/license provenance stay non-clinic
       "DRAFT-81005944F111",
       "f06-v1",
       "PRODUCT_INSTRUCTION",
-      "不应临床可用正文",
+      body,
       sha,
       "https://example.invalid/label/f06",
       "p.1",
@@ -185,6 +186,56 @@ it("F06: ACTIVE flags without source/reviewer/license provenance stay non-clinic
     practitionerId: "PractitionerRole/doctor-pg",
     practitionerReference: "PractitionerRole/doctor-pg",
     encounterId: "enc-pg-f06",
+    correlationId: `corr-${randomUUID()}`,
+    readAt: "2026-10-20T16:00:00.000Z",
+  });
+  expect(result.ok).toBe(true);
+  if (!result.ok) return;
+  expect(result.clinicallyUsable).toBe(false);
+});
+
+it("F11: mismatched UTF8 body digest stays non-clinical on real PG", async () => {
+  const body = "PG_HASH_MISMATCH_BODY_NOT_MEDICAL";
+  const wrongSha = createHash("sha256")
+    .update("DIFFERENT REVIEW BODY", "utf8")
+    .digest("hex");
+  await pool.query(
+    `INSERT INTO platform_drug_instruction_version (
+       version_id, reference_id, version_label, source_kind, instruction_text,
+       content_sha256, source_uri, source_locator, license_kind, license_scope,
+       license_reference, license_status, valid_until, review_status,
+       publication_status, reviewed_by, reviewed_at, imported_by
+     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
+    [
+      `ver-f11-${randomUUID()}`,
+      "DRAFT-81005944F111",
+      "f11-hash-mismatch",
+      "PRODUCT_INSTRUCTION",
+      body,
+      wrongSha,
+      "https://example.invalid/label/f11",
+      "p.12 §3",
+      "FIRST_PARTY_LICENSED",
+      "PLATFORM_SHARED",
+      "license://platform-shared/f11",
+      "AUTHORIZED",
+      "2099-01-01T00:00:00.000Z",
+      "APPROVED",
+      "ACTIVE",
+      "reviewer-physician",
+      "2026-10-01T00:00:00.000Z",
+      "ingest-adapter",
+    ],
+  );
+  const result = await store().recordCall({
+    operationId: `op-f11-${randomUUID()}`,
+    referenceId: "DRAFT-81005944F111",
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-f11",
+    actorId: "doctor-pg",
+    practitionerId: "PractitionerRole/doctor-pg",
+    practitionerReference: "PractitionerRole/doctor-pg",
+    encounterId: "enc-pg-f11",
     correlationId: `corr-${randomUUID()}`,
     readAt: "2026-10-20T16:00:00.000Z",
   });

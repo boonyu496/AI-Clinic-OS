@@ -11,7 +11,8 @@ import {
   type PlatformInstructionUsabilityInput,
 } from "./platform-knowledge-scope.js";
 
-const sha = createHash("sha256").update("body-v1").digest("hex");
+const usableBody = "口服，一次1片。";
+const sha = createHash("sha256").update(usableBody, "utf8").digest("hex");
 
 function usableBase(
   overrides: Partial<PlatformInstructionUsabilityInput> = {},
@@ -25,7 +26,7 @@ function usableBase(
     licenseKind: "FIRST_PARTY_LICENSED",
     licenseScope: "PLATFORM_SHARED",
     licenseReference: "license://platform-shared/pack-v1",
-    instructionText: "口服，一次1片。",
+    instructionText: usableBody,
     validUntil: "2099-01-01T00:00:00.000Z",
     versionLabel: "v1",
     contentSha256: sha,
@@ -66,6 +67,56 @@ describe("platform knowledge scope", () => {
   it("accepts FIRST_PARTY_LICENSED + PLATFORM_SHARED as product-instruction positive control", () => {
     expect(isClinicallyUsablePlatformInstruction(usableBase())).toBe(true);
     expect(clinicalPlatformInstructionOrAbstain(usableBase()).ok).toBe(true);
+  });
+
+  it("F11: withholds when declared contentSha256 does not match raw UTF8 body bytes", () => {
+    const mismatched = usableBase({
+      contentSha256: createHash("sha256")
+        .update("DIFFERENT BYTES", "utf8")
+        .digest("hex"),
+    });
+    expect(isClinicallyUsablePlatformInstruction(mismatched)).toBe(false);
+    expect(clinicalPlatformInstructionOrAbstain(mismatched).ok).toBe(false);
+    const projected = publicPlatformDrugReferenceProjection(
+      {
+        ...mismatched,
+        referenceId: "fixture-hash-mismatch",
+      },
+      mismatched.nowIso,
+    );
+    expect(projected.clinicallyUsable).toBe(false);
+    expect(JSON.stringify(projected)).not.toContain(usableBody);
+  });
+
+  it("F11: accepts when contentSha256 matches raw UTF8 body bytes", () => {
+    expect(isClinicallyUsablePlatformInstruction(usableBase())).toBe(true);
+    const projected = publicPlatformDrugReferenceProjection(
+      {
+        ...usableBase(),
+        referenceId: "fixture-hash-match",
+      },
+      usableBase().nowIso,
+    );
+    expect(projected.clinicallyUsable).toBe(true);
+    expect(projected.instructionText).toBe(usableBody);
+  });
+
+  it("F12: public projection after validUntil uses current now and omits body", () => {
+    const base = usableBase({
+      validUntil: "2026-10-20T15:11:00.000Z",
+    });
+    const before = publicPlatformDrugReferenceProjection(
+      { ...base, referenceId: "fixture-expiry" },
+      "2026-10-20T15:10:00.000Z",
+    );
+    const after = publicPlatformDrugReferenceProjection(
+      { ...base, referenceId: "fixture-expiry" },
+      "2026-10-20T15:12:00.000Z",
+    );
+    expect(before.clinicallyUsable).toBe(true);
+    expect(before.instructionText).toBe(usableBody);
+    expect(after.clinicallyUsable).toBe(false);
+    expect(JSON.stringify(after)).not.toContain(usableBody);
   });
 
   it("rejects clinic-only/unknown/missing scope or reference", () => {

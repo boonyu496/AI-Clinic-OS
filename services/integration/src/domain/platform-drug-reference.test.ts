@@ -158,7 +158,7 @@ describe("platform drug reference", () => {
           dosageForm: "fixture-form",
           strength: "fixture-strength",
           manufacturer: "fixture-maker",
-          contentSha256: createHash("sha256").update(body).digest("hex"),
+          contentSha256: createHash("sha256").update(body, "utf8").digest("hex"),
           knowledgeScope: "PLATFORM",
           sourceKind: "PRODUCT_INSTRUCTION",
           publicationStatus: "ACTIVE",
@@ -194,7 +194,7 @@ describe("platform drug reference", () => {
         dosageForm: "fixture-form",
         strength: "fixture-strength",
         manufacturer: "fixture-maker",
-        contentSha256: createHash("sha256").update(body).digest("hex"),
+        contentSha256: createHash("sha256").update(body, "utf8").digest("hex"),
         knowledgeScope: "PLATFORM",
         sourceKind: "PRODUCT_INSTRUCTION",
         publicationStatus: "ACTIVE",
@@ -216,5 +216,42 @@ describe("platform drug reference", () => {
     );
     expect(projected.clinicallyUsable).toBe(true);
     expect(projected.instructionText).toBe(body);
+  });
+
+  it("F11: public projection withholds body when UTF8 bytes disagree with contentSha256", () => {
+    const body = "HASH_MISMATCH_BODY_MUST_NOT_LEAK";
+    const nowIso = "2026-10-21T00:00:00.000Z";
+    const projected = publicPlatformDrugReferenceProjection(
+      {
+        referenceId: "fixture-ref",
+        approvalNumber: "fixture-approval",
+        genericName: "fixture-drug",
+        dosageForm: "fixture-form",
+        strength: "fixture-strength",
+        manufacturer: "fixture-maker",
+        contentSha256: createHash("sha256")
+          .update("DIFFERENT BYTES", "utf8")
+          .digest("hex"),
+        knowledgeScope: "PLATFORM",
+        sourceKind: "PRODUCT_INSTRUCTION",
+        publicationStatus: "ACTIVE",
+        reviewStatus: "APPROVED",
+        licenseStatus: "AUTHORIZED",
+        licenseKind: "FIRST_PARTY_LICENSED",
+        licenseScope: "PLATFORM_SHARED",
+        licenseReference: "fixture://license/platform-shared",
+        instructionText: body,
+        validUntil: "2099-01-01T00:00:00.000Z",
+        versionLabel: "fixture-v1",
+        sourceUri: "https://example.invalid/review/leaflet",
+        sourceLocator: "fixture page 1",
+        importedBy: "review-importer",
+        reviewedBy: "review-independent-actor",
+        reviewedAt: "2026-10-01T00:00:00.000Z",
+      },
+      nowIso,
+    );
+    expect(projected.clinicallyUsable).toBe(false);
+    expect(JSON.stringify(projected)).not.toContain(body);
   });
 });
