@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
@@ -8,6 +8,10 @@ import {
   loadClinicReviewedHerbs,
   loadClinicReviewedFormulas,
 } from "../adapters/medication-candidates/clinic-reviewed-drug-instructions.js";
+import {
+  applyWesternInstructionBindingToCandidate,
+  bindWesternDrugCandidateToReviewedInstruction,
+} from "../application/medication-candidate-instruction-binding.js";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
@@ -58,7 +62,6 @@ import {
   type SafetyObservationDto,
 } from "../domain/safety-fact-snapshot.js";
 import { searchClinicPublishedKnowledge } from "../domain/knowledge-retrieval-entry.js";
-import type { KnowledgeEvidencePackItem } from "../domain/knowledge-retrieval.js";
 import { collectBackgroundCrossFormularyIngredients } from "../domain/cross-formulary.js";
 import { loadPublishedIngredientIndex } from "../domain/cross-formulary-catalog.js";
 import { unsignedCrossCheckSafetyIdentity } from "../domain/cross-check-rule-pack-cosign.js";
@@ -524,68 +527,14 @@ export function registerMedicationCandidateRoutes(
                   formulaComposition: bound.formulaComposition,
                 };
               }
-              if (
-                cand.kind === "WESTERN_DRUG" &&
-                options.knowledgeReferenceCatalogRepository
-              ) {
-                const instruction =
-                  await options.knowledgeReferenceCatalogRepository.findActiveDrugInstruction(
-                    {
-                      tenantId: context.tenantId,
-                      clinicId: context.clinicId,
-                      drugCode: cand.code,
-                    },
-                  );
-                if (instruction) {
-                  const sha = createHash("sha256")
-                    .update(
-                      `${instruction.drugCode}:${instruction.genericName}:${instruction.versionLabel}`,
-                    )
-                    .digest("hex");
-                  const instructionEvidence: KnowledgeEvidencePackItem = {
-                    evidenceId: `instruction:${instruction.id}`,
-                    chunkId: `instruction-chunk:${instruction.id}`,
-                    knowledgeDomain: "KB-DRUG-OFFICIAL",
-                    sourceType: "OFFICIAL_DRUG_INSTRUCTION",
-                    title: `${instruction.genericName} 说明书 (${instruction.versionLabel})`,
-                    version: instruction.versionLabel,
-                    displayLabel: `${instruction.genericName} 药品说明书`,
-                    snippet: `成人用法用量：一次 ${instruction.adultDosage.doseAmount}${instruction.adultDosage.doseUnit}，${instruction.adultDosage.route}给药，${instruction.adultDosage.frequency}。出处：${instruction.sourceName}`,
-                    code: instruction.drugCode,
-                    identityKind: "drug",
-                    releaseId: instruction.releaseId,
-                    contentSha256: sha,
-                    originalSource: instruction.sourceName,
-                    keywordScore: 1,
-                    vectorScore: null,
-                    weightedScore: 1,
-                    isL4Candidate: false,
-                    assistanceOnly: true,
-                  };
-                  return {
-                    ...cand,
-                    instructionStatus: "CONFIRMED" as const,
-                    indications: instruction.indications,
-                    catalogBoundUsage: {
-                      doseAmount: instruction.adultDosage.doseAmount,
-                      doseUnit: instruction.adultDosage.doseUnit,
-                      route: instruction.adultDosage.route,
-                      frequency: instruction.adultDosage.frequency,
-                      ...(instruction.adultDosage.minDurationDays !== undefined
-                        ? {
-                            durationDays: String(
-                              instruction.adultDosage.minDurationDays,
-                            ),
-                          }
-                        : {}),
-                    },
-                    evidence: [...cand.evidence, instructionEvidence],
-                  };
-                }
-                return {
-                  ...cand,
-                  instructionStatus: "NOT_ESTABLISHED" as const,
-                };
+              if (cand.kind === "WESTERN_DRUG") {
+                const binding = bindWesternDrugCandidateToReviewedInstruction({
+                  tenantId: context.tenantId,
+                  clinicId: context.clinicId,
+                  candidate: cand,
+                  reviewedInstructions,
+                });
+                return applyWesternInstructionBindingToCandidate(cand, binding);
               }
               return cand;
             }),
@@ -843,18 +792,25 @@ export function registerMedicationCandidateRoutes(
         options.knowledgeReferenceCatalogRepository &&
         candidate.kind === "WESTERN_DRUG"
       ) {
-        const activeInst =
-          await options.knowledgeReferenceCatalogRepository.findActiveDrugInstruction(
-            {
-              tenantId: context.tenantId,
-              clinicId: context.clinicId,
-              drugCode: catalog?.clinicalCode ?? candidate.code,
-            },
-          );
-        if (activeInst) {
+        const reviewedInstructions = await loadClinicReviewedDrugInstructions({
+          repository: options.knowledgeReferenceCatalogRepository,
+          tenantId: context.tenantId,
+          clinicId: context.clinicId,
+        });
+        const binding = bindWesternDrugCandidateToReviewedInstruction({
+          tenantId: context.tenantId,
+          clinicId: context.clinicId,
+          candidate: {
+            kind: candidate.kind,
+            code: candidate.code,
+            evidence: candidate.evidence,
+          },
+          reviewedInstructions,
+        });
+        if (binding.status === "CONFIRMED") {
           const indication = matchInstructionIndications({
             confirmedDiagnoses: diagnosisCodings,
-            indications: activeInst.indications,
+            indications: binding.instruction.indications,
           });
           if (indication.outcome === "ABSTAIN") {
             throw new AppError(409, indication.code, indication.message, false);
@@ -868,12 +824,12 @@ export function registerMedicationCandidateRoutes(
             throw new AppError(409, dosage.code, dosage.message, false);
           }
           usageFromInstruction = {
-            doseAmount: activeInst.adultDosage.doseAmount,
-            doseUnit: activeInst.adultDosage.doseUnit,
-            route: activeInst.adultDosage.route,
-            frequency: activeInst.adultDosage.frequency,
-            ...(activeInst.adultDosage.minDurationDays !== undefined
-              ? { durationDays: String(activeInst.adultDosage.minDurationDays) }
+            doseAmount: binding.catalogBoundUsage.doseAmount,
+            doseUnit: binding.catalogBoundUsage.doseUnit,
+            route: binding.catalogBoundUsage.route,
+            frequency: binding.catalogBoundUsage.frequency,
+            ...(binding.catalogBoundUsage.durationDays !== undefined
+              ? { durationDays: binding.catalogBoundUsage.durationDays }
               : {}),
           };
         }

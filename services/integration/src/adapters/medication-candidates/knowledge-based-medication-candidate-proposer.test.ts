@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { KnowledgeBasedMedicationCandidateProposer } from "./knowledge-based-medication-candidate-proposer.js";
-import { bindCatalogToProposedCandidate } from "../../domain/medication-candidates.js";
+import {
+  bindCatalogToProposedCandidate,
+  medicationInstructionStructuredContentSha256,
+} from "../../domain/medication-candidates.js";
 import type { ConditionDto } from "../../domain/clinical-history.js";
 import type { DrugCatalogItem } from "../../domain/drug-catalog.js";
 import type { StructuredDrugInstruction } from "../../domain/knowledge-drug-instruction.js";
@@ -212,8 +215,14 @@ async function propose(input: {
 
 describe("KnowledgeBasedMedicationCandidateProposer", () => {
   it("proposes from an approved same-clinic instruction ICD, not from the identity snippet", async () => {
+    const reviewed = instruction({
+      sourceFileSha256: "f1".repeat(32),
+      sourceUrl: "https://fixture.example.test/assumed-reviewed",
+      reviewedBy: "unit-fixture-independent-reviewer",
+      reviewedAt: "2026-09-19T01:00:00.000Z",
+    });
     const result = await propose({
-      instructions: [instruction()],
+      instructions: [reviewed],
       catalogItems: [catalog()],
     });
     expect(result).toHaveLength(1);
@@ -225,6 +234,11 @@ describe("KnowledgeBasedMedicationCandidateProposer", () => {
     expect(result[0]?.evidence[0]?.evidenceId).toBe(
       "instruction:11111111-1111-4111-8111-111111111111",
     );
+    expect(result[0]?.evidence[0]?.sourceFileSha256).toBe("f1".repeat(32));
+    expect(result[0]?.evidence[0]?.contentSha256).toBe(
+      medicationInstructionStructuredContentSha256(reviewed),
+    );
+    expect(result[0]?.evidence[0]?.contentSha256).not.toBe("f1".repeat(32));
   });
 
   it("does not treat an identity snippet that contains the diagnosis or an ICD as an indication", async () => {

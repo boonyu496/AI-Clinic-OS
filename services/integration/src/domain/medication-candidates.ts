@@ -50,9 +50,30 @@ import { unsignedCrossCheckSafetyIdentity } from "./cross-check-rule-pack-cosign
 export const l4MedicationCandidateMax = 4;
 export const l4SoftwareSliceId = "aci-0232-wp32-software-slice";
 export const l4ClinicalKnowledgeProposerVersion =
-  "clinical-knowledge-proposer-v1";
+  "clinical-knowledge-proposer-v1.w13-instruction-evidence";
 export const l4SyntheticProposerVersion = "synthetic-medication-proposer-v1";
 export const l4PromptVersion = "l4-medication-candidate-name-only-v1";
+
+/**
+ * Canonical structured-content hash for a reviewed drug instruction.
+ * Covers dosage, indications and contraindications (plus identity/version).
+ * Distinct from raw `sourceFileSha256` of the original source file.
+ */
+export function medicationInstructionStructuredContentSha256(
+  instruction: StructuredDrugInstruction,
+): string {
+  return hashCanonicalJson({
+    drugCode: instruction.drugCode,
+    genericName: instruction.genericName,
+    versionLabel: instruction.versionLabel,
+    indications: instruction.indications,
+    contraindications: instruction.contraindications,
+    adultDosage: instruction.adultDosage,
+    ...(instruction.pediatricDosage
+      ? { pediatricDosage: instruction.pediatricDosage }
+      : {}),
+  });
+}
 
 export const medicationCandidateKinds = [
   "WESTERN_DRUG",
@@ -998,7 +1019,7 @@ function formulaEvidence(
   };
 }
 
-function instructionEvidence(
+export function buildMedicationInstructionEvidence(
   instruction: StructuredDrugInstruction,
 ): KnowledgeEvidencePackItem {
   return {
@@ -1006,19 +1027,27 @@ function instructionEvidence(
     chunkId: `instruction:${instruction.id}:indications`,
     knowledgeDomain: "KB-DRUG-OFFICIAL",
     sourceType: "OFFICIAL_DRUG_INSTRUCTION",
-    title: instruction.genericName,
+    title: `${instruction.genericName} 说明书`,
     version: instruction.versionLabel,
-    displayLabel: instruction.genericName,
-    snippet: instruction.indications.map((item) => item.text).join("；"),
+    displayLabel: `${instruction.genericName} 药品说明书`,
+    snippet: `成人用法用量：一次 ${instruction.adultDosage.doseAmount}${instruction.adultDosage.doseUnit}，${instruction.adultDosage.route}给药，${instruction.adultDosage.frequency}。出处：${instruction.sourceName}`,
     code: instruction.drugCode,
     identityKind: "drug",
     releaseId: instruction.releaseId,
-    contentSha256: hashCanonicalJson({
-      drugCode: instruction.drugCode,
-      versionLabel: instruction.versionLabel,
-      indications: instruction.indications,
-    }),
+    contentSha256: medicationInstructionStructuredContentSha256(instruction),
     originalSource: instruction.sourceName,
+    ...(instruction.sourceFileSha256 !== undefined
+      ? { sourceFileSha256: instruction.sourceFileSha256 }
+      : {}),
+    ...(instruction.sourceUrl !== undefined
+      ? { sourceUrl: instruction.sourceUrl }
+      : {}),
+    ...(instruction.reviewedBy !== undefined
+      ? { reviewedBy: instruction.reviewedBy }
+      : {}),
+    ...(instruction.reviewedAt !== undefined
+      ? { reviewedAt: instruction.reviewedAt }
+      : {}),
     keywordScore: 0,
     vectorScore: null,
     weightedScore: 0,
@@ -1074,7 +1103,7 @@ export function proposeFromReviewedInstructions(input: {
       kind: "WESTERN_DRUG",
       code: instruction.drugCode,
       displayName: instruction.genericName,
-      evidence: [instructionEvidence(instruction)],
+      evidence: [buildMedicationInstructionEvidence(instruction)],
       indications: instruction.indications,
     };
     ranked.push({

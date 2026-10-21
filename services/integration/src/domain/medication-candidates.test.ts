@@ -6,14 +6,18 @@ import type { AllergyDto } from "./clinical-records.js";
 import type { KnowledgeEvidencePackItem } from "./knowledge-retrieval.js";
 import {
   assembleMedicationCandidateResult,
+  buildMedicationInstructionEvidence,
   candidateIsSelectableForDraft,
   capMedicationCandidates,
   encounterConfirmedDiagnoses,
   l4OutcomeForTcm,
   l4OutcomeForWestern,
+  medicationInstructionStructuredContentSha256,
+  proposeFromReviewedInstructions,
   type MedicationCandidateItem,
   type ProposedMedicationCandidate,
 } from "./medication-candidates.js";
+import type { StructuredDrugInstruction } from "./knowledge-drug-instruction.js";
 import { assembleSafetyFactSnapshot } from "./safety-fact-snapshot.js";
 import { tcmProcessingCatalogVersion } from "./tcm-processing.js";
 
@@ -700,5 +704,99 @@ describe("medication candidate domain", () => {
     expect(missingProcessing.candidates[0]?.safety.findings[0]?.code).toBe(
       "TCM_PROCESSING_NOT_ESTABLISHED",
     );
+  });
+
+  it("keeps structured instruction contentSha256 distinct from raw sourceFileSha256 and changes when dosage changes", () => {
+    const base: StructuredDrugInstruction = {
+      id: "11111111-1111-4111-8111-111111111111",
+      releaseId: "22222222-2222-4222-8222-222222222222",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      drugCode: "AMOXICILLIN",
+      genericName: "阿莫西林胶囊",
+      indications: [{ text: "呼吸道感染", icd10Code: "J06.9" }],
+      contraindications: [{ text: "青霉素过敏" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg",
+        route: "oral",
+        frequency: "tid",
+        minDurationDays: 5,
+      },
+      sourceName: "fixture-assumed-reviewed",
+      sourceFileSha256: "f1".repeat(32),
+      sourceUrl: "https://fixture.example.test/assumed-reviewed",
+      reviewedBy: "unit-fixture-independent-reviewer",
+      reviewedAt: "2026-09-19T01:00:00.000Z",
+      versionLabel: "2024V1",
+      reviewStatus: "APPROVED",
+    };
+    const mutatedDose: StructuredDrugInstruction = {
+      ...base,
+      adultDosage: {
+        ...base.adultDosage,
+        doseAmount: "250",
+      },
+    };
+    const evidence = buildMedicationInstructionEvidence(base);
+    expect(evidence.sourceFileSha256).toBe(base.sourceFileSha256);
+    expect(evidence.sourceUrl).toBe(base.sourceUrl);
+    expect(evidence.reviewedBy).toBe(base.reviewedBy);
+    expect(evidence.contentSha256).toBe(
+      medicationInstructionStructuredContentSha256(base),
+    );
+    expect(evidence.contentSha256).not.toBe(base.sourceFileSha256);
+    expect(medicationInstructionStructuredContentSha256(mutatedDose)).not.toBe(
+      medicationInstructionStructuredContentSha256(base),
+    );
+    expect(mutatedDose.versionLabel).toBe(base.versionLabel);
+    expect(mutatedDose.genericName).toBe(base.genericName);
+  });
+
+  it("proposes western candidates with instruction provenance when assumed reviewed metadata is present", () => {
+    const coded = proposeFromReviewedInstructions({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      diagnoses: [
+        condition({
+          code: [
+            {
+              system: "http://hl7.org/fhir/sid/icd-10",
+              code: "J06.9",
+              display: "急性上呼吸道感染",
+            },
+          ],
+        }),
+      ],
+      catalogItems: [],
+      instructions: [
+        {
+          id: "11111111-1111-4111-8111-111111111111",
+          releaseId: "22222222-2222-4222-8222-222222222222",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          drugCode: "AMOXICILLIN",
+          genericName: "阿莫西林",
+          indications: [{ text: "急性上呼吸道感染", icd10Code: "J06.9" }],
+          contraindications: [],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+          },
+          sourceName: "fixture-assumed-reviewed",
+          sourceFileSha256: "f1".repeat(32),
+          sourceUrl: "https://fixture.example.test/assumed-reviewed",
+          reviewedBy: "unit-fixture-independent-reviewer",
+          reviewedAt: "2026-09-19T01:00:00.000Z",
+          versionLabel: "2024V1",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    expect(coded).toHaveLength(1);
+    expect(coded[0]?.evidence[0]?.sourceFileSha256).toBe("f1".repeat(32));
+    expect(coded[0]?.evidence[0]?.contentSha256).not.toBe("f1".repeat(32));
   });
 });

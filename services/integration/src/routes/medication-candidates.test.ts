@@ -21,7 +21,11 @@ import type { DrugCatalogItem } from "../domain/drug-catalog.js";
 import type { KnowledgeSourceKind } from "../domain/knowledge-source-catalog.js";
 import type { KnowledgeHerbRecord } from "../domain/knowledge-tcm-ingestion.js";
 import type { WesternKnowledgeLicenseKind } from "../domain/knowledge-western-ingestion.js";
-import type { ProposedMedicationCandidate } from "../domain/medication-candidates.js";
+import {
+  buildMedicationInstructionEvidence,
+  type ProposedMedicationCandidate,
+} from "../domain/medication-candidates.js";
+import type { StructuredDrugInstruction } from "../domain/knowledge-drug-instruction.js";
 import { prescriptionUiCopy } from "../domain/prescription.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
@@ -38,6 +42,47 @@ const headers = {
   "x-correlation-id": "l4-cand-1",
 };
 const CATALOG_ID = "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101";
+/** Assumed reviewed fixture metadata only; not a real licensed source claim. */
+const ASSUMED_INSTRUCTION_SOURCE_FILE_SHA = "f1".repeat(32);
+
+function assumedReviewedInstructionFields<
+  T extends {
+    id: string;
+    releaseId: string;
+    drugCode: string;
+    genericName: string;
+    versionLabel: string;
+    sourceName: string;
+    indications: StructuredDrugInstruction["indications"];
+    contraindications: StructuredDrugInstruction["contraindications"];
+    adultDosage: StructuredDrugInstruction["adultDosage"];
+  },
+>(instruction: T): T & {
+  sourceFileSha256: string;
+  sourceUrl: string;
+  reviewedBy: string;
+  reviewedAt: string;
+} {
+  return {
+    ...instruction,
+    sourceFileSha256: ASSUMED_INSTRUCTION_SOURCE_FILE_SHA,
+    sourceUrl: "https://fixture.example.test/assumed-reviewed",
+    reviewedBy: "unit-fixture-independent-reviewer",
+    reviewedAt: "2026-09-19T01:00:00.000Z",
+  };
+}
+
+function assumedInstructionEvidence(
+  instruction: Parameters<typeof assumedReviewedInstructionFields>[0],
+) {
+  const withSource = assumedReviewedInstructionFields(instruction);
+  return buildMedicationInstructionEvidence({
+    ...withSource,
+    tenantId: "tenant-a",
+    clinicId: "clinic-a",
+    reviewStatus: "APPROVED",
+  });
+}
 
 afterEach(async () => {
   await Promise.all(apps.splice(0).map(async (app) => app.close()));
@@ -741,30 +786,33 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
+    const applyOkInstruction = assumedReviewedInstructionFields({
+      id: "33333333-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "发热、轻中度疼痛", icd10Code: "J06.9" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+        maxDurationDays: 7,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "33333333-4444-5555-6666-777777777777",
-          releaseId,
+          ...applyOkInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "PARACETAMOL",
-          genericName: "对乙酰氨基酚片",
-          indications: [{ text: "发热、轻中度疼痛", icd10Code: "J06.9" }],
-          contraindications: [{ text: "严重肝功能不全" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 3,
-            maxDurationDays: 7,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -781,7 +829,7 @@ describe("medication candidate API", () => {
           code: "PARACETAMOL",
           displayName: "对乙酰氨基酚",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(applyOkInstruction)],
           catalogBoundUsage: {
             doseAmount: "500",
             doseUnit: "mg",
@@ -1086,30 +1134,33 @@ describe("medication candidate API", () => {
       },
     });
 
+    const enrichInstruction = assumedReviewedInstructionFields({
+      id: "33333333-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "AMOXICILLIN",
+      genericName: "阿莫西林胶囊",
+      indications: [{ text: "呼吸道感染", icd10Code: "J06.9" }],
+      contraindications: [{ text: "青霉素过敏" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 5,
+        maxDurationDays: 7,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "33333333-4444-5555-6666-777777777777",
-          releaseId,
+          ...enrichInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "AMOXICILLIN",
-          genericName: "阿莫西林胶囊",
-          indications: [{ text: "呼吸道感染", icd10Code: "J06.9" }],
-          contraindications: [{ text: "青霉素过敏" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 5,
-            maxDurationDays: 7,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -1131,7 +1182,7 @@ describe("medication candidate API", () => {
           code: "AMOXICILLIN",
           displayName: "阿莫西林",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(enrichInstruction)],
         },
       ]),
     });
@@ -1154,6 +1205,12 @@ describe("medication candidate API", () => {
     );
     expect(instructionEvidence).toBeDefined();
     expect(instructionEvidence.title).toContain("阿莫西林胶囊 说明书");
+    expect(instructionEvidence.sourceFileSha256).toBe(
+      ASSUMED_INSTRUCTION_SOURCE_FILE_SHA,
+    );
+    expect(instructionEvidence.contentSha256).not.toBe(
+      ASSUMED_INSTRUCTION_SOURCE_FILE_SHA,
+    );
 
     // Apply candidate to draft
     const applied = await app.inject({
@@ -1177,6 +1234,250 @@ describe("medication candidate API", () => {
         }),
       }),
     );
+  });
+
+  it("binds the evidenced instruction version when the same drugCode has two reviewed versions", async () => {
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseV1 = "aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa";
+    const releaseV2 = "bbbbbbbb-2222-4222-8222-bbbbbbbbbbbb";
+    for (const [releaseId, versionLabel, contentSha] of [
+      [releaseV1, "2024V1", "c1"],
+      [releaseV2, "2025V2", "c2"],
+    ] as const) {
+      await catalogRepo.saveStagedRelease({
+        release: {
+          id: releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          datasetId: "instruction-set",
+          sourceKind: "SYNTHETIC_TEST_ONLY",
+          title: "说明书批次",
+          publisher: "NMPA",
+          versionLabel,
+          licenseKind: "SYNTHETIC_TEST_ONLY",
+          sourceUrl: null,
+          sourceRevision: null,
+          contentSha256: contentSha.repeat(32),
+          rowCount: 1,
+          status: "STAGED",
+          reviewStatus: "DRAFT",
+          importedBy: "doctor-chief",
+          importedAt: "2026-09-18T00:00:00.000Z",
+          reviewedBy: null,
+          reviewedAt: null,
+          isPatientRecord: false,
+        },
+        audit: {
+          id: `${releaseId.slice(0, 8)}-3333-4444-8555-666666666666`,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          eventType: "KNOWLEDGE_RELEASE_IMPORTED",
+          releaseId,
+          actorId: "doctor-chief",
+          actorRole: "DOCTOR",
+          correlationId: "corr-inst",
+          datasetId: "instruction-set",
+          contentSha256: contentSha.repeat(32),
+          rowCount: 1,
+          failureCode: null,
+          recordedAt: "2026-09-18T00:00:00.000Z",
+        },
+      });
+    }
+    const v1 = assumedReviewedInstructionFields({
+      id: "11111111-4444-4555-8666-111111111111",
+      releaseId: releaseV1,
+      drugCode: "AMOXICILLIN",
+      genericName: "阿莫西林胶囊",
+      indications: [{ text: "呼吸道感染", icd10Code: "J06.9" }],
+      contraindications: [{ text: "青霉素过敏" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 5,
+      },
+      sourceName: "fixture-assumed-reviewed-v1",
+      versionLabel: "2024V1",
+    });
+    const v2 = assumedReviewedInstructionFields({
+      id: "22222222-4444-4555-8666-222222222222",
+      releaseId: releaseV2,
+      drugCode: "AMOXICILLIN",
+      genericName: "阿莫西林胶囊",
+      indications: [{ text: "呼吸道感染", icd10Code: "J06.9" }],
+      contraindications: [{ text: "青霉素过敏" }],
+      adultDosage: {
+        doseAmount: "250",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "bid" as const,
+        minDurationDays: 3,
+      },
+      sourceName: "fixture-assumed-reviewed-v2",
+      versionLabel: "2025V2",
+    });
+    await saveReviewedInstructionTestFixture(catalogRepo, {
+      releaseId: releaseV1,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          ...v1,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    await saveReviewedInstructionTestFixture(catalogRepo, {
+      releaseId: releaseV2,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          ...v2,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:amox-v1",
+          kind: "WESTERN_DRUG",
+          code: "AMOXICILLIN",
+          displayName: "阿莫西林",
+          catalogItemId: CATALOG_ID,
+          evidence: [assumedInstructionEvidence(v1)],
+        },
+      ]),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const candidate = generated.json().data.candidates.find(
+      (c: { code: string }) => c.code === "AMOXICILLIN",
+    );
+    expect(candidate.instructionStatus).toBe("CONFIRMED");
+    expect(candidate.dosageInstruction?.doseAmount).toBe("500");
+    expect(candidate.dosageInstruction?.frequency).toBe("tid");
+    expect(candidate.evidence.find((e: { evidenceId: string }) =>
+      e.evidenceId.startsWith("instruction:"),
+    )?.version).toBe("2024V1");
+  });
+
+  it("marks NOT_ESTABLISHED when evidenced instruction lacks original sourceFileSha256", async () => {
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "cccccccc-1111-4111-8111-cccccccccccc";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2024V1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        status: "STAGED",
+        reviewStatus: "DRAFT",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: null,
+        reviewedAt: null,
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "dddddddd-3333-4444-8555-666666666666",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_IMPORTED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-inst",
+        datasetId: "instruction-set",
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+    const bare = {
+      id: "eeeeeeee-4444-4555-8666-eeeeeeeeeeee",
+      releaseId,
+      drugCode: "AMOXICILLIN",
+      genericName: "阿莫西林胶囊",
+      indications: [{ text: "呼吸道感染", icd10Code: "J06.9" }],
+      contraindications: [{ text: "青霉素过敏" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 5,
+      },
+      sourceName: "fixture-missing-raw-hash",
+      versionLabel: "2024V1",
+    };
+    await saveReviewedInstructionTestFixture(catalogRepo, {
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          ...bare,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          sourceFileSha256: null,
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    const evidence = buildMedicationInstructionEvidence({
+      ...bare,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      sourceFileSha256: null,
+      reviewStatus: "APPROVED",
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:amox-no-raw",
+          kind: "WESTERN_DRUG",
+          code: "AMOXICILLIN",
+          displayName: "阿莫西林",
+          catalogItemId: CATALOG_ID,
+          evidence: [evidence],
+        },
+      ]),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const candidate = generated.json().data.candidates.find(
+      (c: { code: string }) => c.code === "AMOXICILLIN",
+    );
+    expect(candidate.instructionStatus).toBe("NOT_ESTABLISHED");
+    expect(candidate.dosageInstruction).toBeUndefined();
   });
 
   it("marks candidate as NOT_ESTABLISHED and rejects apply with 409 when no active instruction exists (P1-5)", async () => {
@@ -1268,29 +1569,32 @@ describe("medication candidate API", () => {
       },
     });
 
+    const noDurationInstruction = assumedReviewedInstructionFields({
+      id: "33333333-4444-4555-8666-777777777777",
+      releaseId,
+      drugCode: "AMOXICILLIN",
+      genericName: "阿莫西林胶囊",
+      indications: [{ text: "呼吸道感染", icd10Code: "J06.9" }],
+      contraindications: [{ text: "青霉素过敏" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        // minDurationDays intentionally omitted
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "33333333-4444-4555-8666-777777777777",
-          releaseId,
+          ...noDurationInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "AMOXICILLIN",
-          genericName: "阿莫西林胶囊",
-          indications: [{ text: "呼吸道感染", icd10Code: "J06.9" }],
-          contraindications: [{ text: "青霉素过敏" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            // minDurationDays intentionally omitted
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -1312,7 +1616,7 @@ describe("medication candidate API", () => {
           code: "AMOXICILLIN",
           displayName: "阿莫西林",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(noDurationInstruction)],
         },
       ]),
     });
@@ -1330,7 +1634,7 @@ describe("medication candidate API", () => {
     expect(candidate).toBeDefined();
     expect(candidate.instructionStatus).toBe("CONFIRMED");
     // CRITICAL: candidate MUST NOT have faked durationDays = "3"
-    expect(candidate.catalogBoundUsage?.durationDays).toBeUndefined();
+    expect(candidate.dosageInstruction?.durationDays).toBeUndefined();
 
     // Apply candidate to draft MUST fail with 409 because duration is missing/blocked and not save draft
     const applied = await app.inject({
@@ -1384,30 +1688,33 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
+    const mismatchInstruction = assumedReviewedInstructionFields({
+      id: "66666666-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "2型糖尿病", icd10Code: "E11" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+        maxDurationDays: 7,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "66666666-4444-5555-6666-777777777777",
-          releaseId,
+          ...mismatchInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "PARACETAMOL",
-          genericName: "对乙酰氨基酚片",
-          indications: [{ text: "2型糖尿病", icd10Code: "E11" }],
-          contraindications: [{ text: "严重肝功能不全" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 3,
-            maxDurationDays: 7,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -1427,7 +1734,7 @@ describe("medication candidate API", () => {
           code: "PARACETAMOL",
           displayName: "对乙酰氨基酚",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(mismatchInstruction)],
         },
       ]),
       drugCatalogReader: drugCatalogReader({
@@ -1498,30 +1805,33 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
+    const snomedInstruction = assumedReviewedInstructionFields({
+      id: "bbbbbbbb-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "发热", icd10Code: "J06.9" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+        maxDurationDays: 7,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "bbbbbbbb-4444-5555-6666-777777777777",
-          releaseId,
+          ...snomedInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "PARACETAMOL",
-          genericName: "对乙酰氨基酚片",
-          indications: [{ text: "发热", icd10Code: "J06.9" }],
-          contraindications: [{ text: "严重肝功能不全" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 3,
-            maxDurationDays: 7,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -1559,7 +1869,7 @@ describe("medication candidate API", () => {
           code: "PARACETAMOL",
           displayName: "对乙酰氨基酚",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(snomedInstruction)],
         },
       ]),
       drugCatalogReader: drugCatalogReader({
@@ -1636,30 +1946,33 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
+    const pediatricInstruction = assumedReviewedInstructionFields({
+      id: "99999999-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "发热", icd10Code: "J06.9" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+        maxDurationDays: 7,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "99999999-4444-5555-6666-777777777777",
-          releaseId,
+          ...pediatricInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "PARACETAMOL",
-          genericName: "对乙酰氨基酚片",
-          indications: [{ text: "发热", icd10Code: "J06.9" }],
-          contraindications: [{ text: "严重肝功能不全" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 3,
-            maxDurationDays: 7,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -1697,7 +2010,7 @@ describe("medication candidate API", () => {
           code: "PARACETAMOL",
           displayName: "对乙酰氨基酚",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(pediatricInstruction)],
         },
       ]),
       drugCatalogReader: drugCatalogReader({
@@ -1765,30 +2078,33 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
+    const aspirinInstruction = assumedReviewedInstructionFields({
+      id: "cccccccc-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "ASPIRIN",
+      genericName: "阿司匹林肠溶片",
+      indications: [{ text: "发热", icd10Code: "J06.9" }],
+      contraindications: [{ text: "出血倾向" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 5,
+        maxDurationDays: 7,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "cccccccc-4444-5555-6666-777777777777",
-          releaseId,
+          ...aspirinInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "ASPIRIN",
-          genericName: "阿司匹林肠溶片",
-          indications: [{ text: "发热", icd10Code: "J06.9" }],
-          contraindications: [{ text: "出血倾向" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 5,
-            maxDurationDays: 7,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -1841,7 +2157,7 @@ describe("medication candidate API", () => {
           code: "ASPIRIN",
           displayName: "阿司匹林",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(aspirinInstruction)],
         },
       ]),
       drugCatalogReader: drugCatalogReader({
@@ -1910,30 +2226,33 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
+    const warfarinObsInstruction = assumedReviewedInstructionFields({
+      id: "ffffffff-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "发热", icd10Code: "J06.9" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+        maxDurationDays: 7,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "ffffffff-4444-5555-6666-777777777777",
-          releaseId,
+          ...warfarinObsInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "PARACETAMOL",
-          genericName: "对乙酰氨基酚片",
-          indications: [{ text: "发热", icd10Code: "J06.9" }],
-          contraindications: [{ text: "严重肝功能不全" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 3,
-            maxDurationDays: 7,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -1995,7 +2314,7 @@ describe("medication candidate API", () => {
           code: "PARACETAMOL",
           displayName: "对乙酰氨基酚",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(warfarinObsInstruction)],
         },
       ]),
       drugCatalogReader: drugCatalogReader({
@@ -2092,29 +2411,32 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
+    const replayInstruction = assumedReviewedInstructionFields({
+      id: "33333333-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "发热", icd10Code: "J06.9" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "33333333-4444-5555-6666-777777777777",
-          releaseId,
+          ...replayInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "PARACETAMOL",
-          genericName: "对乙酰氨基酚片",
-          indications: [{ text: "发热", icd10Code: "J06.9" }],
-          contraindications: [{ text: "严重肝功能不全" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 3,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -2129,7 +2451,7 @@ describe("medication candidate API", () => {
           code: "PARACETAMOL",
           displayName: "对乙酰氨基酚",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(replayInstruction)],
           catalogBoundUsage: {
             doseAmount: "500",
             doseUnit: "mg",
@@ -2265,29 +2587,32 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
+    const staleInstruction = assumedReviewedInstructionFields({
+      id: "33333333-4444-5555-6666-777777777778",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "发热", icd10Code: "J06.9" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
     await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
       instructions: [
         {
-          id: "33333333-4444-5555-6666-777777777778",
-          releaseId,
+          ...staleInstruction,
           tenantId: "tenant-a",
           clinicId: "clinic-a",
-          drugCode: "PARACETAMOL",
-          genericName: "对乙酰氨基酚片",
-          indications: [{ text: "发热", icd10Code: "J06.9" }],
-          contraindications: [{ text: "严重肝功能不全" }],
-          adultDosage: {
-            doseAmount: "500",
-            doseUnit: "mg",
-            route: "oral",
-            frequency: "tid",
-            minDurationDays: 3,
-          },
-          sourceName: "官方说明书范本",
-          versionLabel: "2024V1",
           reviewStatus: "APPROVED",
         },
       ],
@@ -2302,7 +2627,7 @@ describe("medication candidate API", () => {
           code: "PARACETAMOL",
           displayName: "对乙酰氨基酚",
           catalogItemId: CATALOG_ID,
-          evidence: [],
+          evidence: [assumedInstructionEvidence(staleInstruction)],
           catalogBoundUsage: {
             doseAmount: "500",
             doseUnit: "mg",
