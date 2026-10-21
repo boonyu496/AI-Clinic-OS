@@ -1,5 +1,7 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { InMemoryClinicPlatformSourceAdoptionStore } from "../adapters/construction/in-memory-clinic-platform-source-adoption-store.js";
+import type { PlatformProductInstructionVersionSnapshot } from "../domain/clinic-platform-product-instruction-adoption.js";
 import type { PlatformKnowledgeSourceVersion } from "../domain/platform-knowledge-source.js";
 import {
   SqlTransactionCommitUnknownError,
@@ -9,7 +11,44 @@ import {
 import { PostgresClinicPlatformSourceAdoptionStore } from "./clinic-platform-source-adoption-store.js";
 
 const SHA = "a".repeat(64);
+const PRODUCT_BODY = "ACI0484_STORE_PRODUCT_FIXTURE_BODY";
+const PRODUCT_SHA = createHash("sha256")
+  .update(PRODUCT_BODY, "utf8")
+  .digest("hex");
 const NOW = new Date("2026-10-21T12:00:00.000Z");
+
+function readyProduct(
+  overrides: Partial<PlatformProductInstructionVersionSnapshot> = {},
+): PlatformProductInstructionVersionSnapshot {
+  return {
+    referenceId: "ref-product-1",
+    versionId: "ver-product-1",
+    contentSha256: PRODUCT_SHA,
+    approvalNumber: "国药准字H00000001",
+    genericName: "假设通用名（单元测试）",
+    dosageForm: "片剂",
+    strength: "10mg",
+    manufacturer: "假设生产企业（单元测试）",
+    versionLabel: "aci0484-assumed-v1",
+    instructionText: PRODUCT_BODY,
+    sourceKind: "PRODUCT_INSTRUCTION",
+    licenseKind: "FIRST_PARTY_LICENSED",
+    licenseScope: "PLATFORM_SHARED",
+    licenseReference: "license://assumed-first-party/product-v1",
+    licenseStatus: "AUTHORIZED",
+    validUntil: "2027-01-01T00:00:00.000Z",
+    reviewStatus: "APPROVED",
+    publicationStatus: "ACTIVE",
+    sourceUri: "https://example.invalid/docs/product-v1",
+    sourceLocator: "ch.1/p.1",
+    importedBy: "importer-a",
+    reviewedBy: "independent-reviewer",
+    reviewedAt: "2026-09-01T00:00:00.000Z",
+    currentlyEligible: true,
+    identityContentSha256: null,
+    ...overrides,
+  };
+}
 
 function readySource(
   overrides: Partial<PlatformKnowledgeSourceVersion> = {},
@@ -240,6 +279,86 @@ describe("InMemoryClinicPlatformSourceAdoptionStore", () => {
     expect(replay.currentDecision.effectiveForClinic).toBe(false);
     expect(replay.currentDecision.clinicalSuggestionsEnabled).toBe(false);
   });
+
+  it("product instruction ADOPT/list isolates from A kinds; REJECT when product tables down", async () => {
+    const store = new InMemoryClinicPlatformSourceAdoptionStore();
+    store.seedPlatformSources([readySource()]);
+    store.seedProductInstructionVersions([readyProduct()]);
+
+    const productAdopt = await store.decide(
+      decideInput({
+        operationId: "op-product-1",
+        catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+        sourceId: "ref-product-1",
+        versionId: "ver-product-1",
+        contentSha256: PRODUCT_SHA,
+        applicability: "产品说明书本诊所参考",
+      }),
+    );
+    expect(productAdopt.ok).toBe(true);
+    if (!productAdopt.ok) return;
+    expect(productAdopt.currentDecision.catalogKind).toBe(
+      "PLATFORM_PRODUCT_INSTRUCTION",
+    );
+    expect(productAdopt.currentDecision.clinicalSuggestionsEnabled).toBe(false);
+    expect(productAdopt.currentDecision.platformGate.ready).toBe(false);
+    expect(productAdopt.currentDecision.platformGate.currentlyEligible).toBe(
+      true,
+    );
+
+    const aList = await store.listAdoptions({
+      tenantId: "ten-a",
+      clinicId: "cli-a",
+      actorId: "doctor-1",
+      correlationId: "corr-a",
+      catalogKind: "PLATFORM_PHARMACOPOEIA",
+      now: NOW,
+    });
+    expect(aList.ok).toBe(true);
+    if (!aList.ok) return;
+    expect(aList.adoptions).toHaveLength(0);
+
+    const versions = await store.listProductInstructionVersions({
+      tenantId: "ten-a",
+      clinicId: "cli-a",
+      actorId: "doctor-1",
+      correlationId: "corr-versions",
+      now: NOW,
+    });
+    expect(versions.ok).toBe(true);
+    if (!versions.ok) return;
+    expect(versions.versions).toHaveLength(1);
+    expect(versions.versions[0]?.versionId).toBe("ver-product-1");
+    expect(versions.versions[0]).not.toHaveProperty("instructionText");
+
+    store.setProductPlatformUnavailable(true);
+    const adoptDenied = await store.decide(
+      decideInput({
+        operationId: "op-product-down-adopt",
+        catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+        sourceId: "ref-product-2",
+        versionId: "ver-product-2",
+        contentSha256: PRODUCT_SHA,
+        applicability: "平台缺表不得 ADOPT",
+      }),
+    );
+    expect(adoptDenied).toMatchObject({
+      ok: false,
+      code: "PLATFORM_SOURCE_ADOPTION_PLATFORM_UNAVAILABLE",
+    });
+    const rejected = await store.decide(
+      decideInput({
+        operationId: "op-product-down-reject",
+        catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+        sourceId: "ref-product-2",
+        versionId: "ver-product-2",
+        contentSha256: PRODUCT_SHA,
+        decision: "REJECT",
+        applicability: "平台缺表仍可拒绝",
+      }),
+    );
+    expect(rejected.ok).toBe(true);
+  });
 });
 
 describe("PostgresClinicPlatformSourceAdoptionStore unit seams", () => {
@@ -341,5 +460,73 @@ describe("PostgresClinicPlatformSourceAdoptionStore unit seams", () => {
     if (!rejected.ok) return;
     expect(rejected.currentDecision.status).toBe("REJECTED");
     expect(rejected.currentDecision.effectiveForClinic).toBe(false);
+  });
+
+  it("product ADOPT fails closed when drug tables missing; REJECT still commits", async () => {
+    const executor: SqlExecutor = {
+      query: async <Row>(text: string) => {
+        if (
+          text.includes("pg_advisory_xact_lock") ||
+          text.startsWith("SAVEPOINT") ||
+          text.startsWith("RELEASE") ||
+          text.startsWith("ROLLBACK TO SAVEPOINT")
+        ) {
+          return { rows: [] as Row[] };
+        }
+        if (
+          text.includes(
+            "FROM clinic_platform_source_adoption_operation_receipt",
+          )
+        ) {
+          return { rows: [] as Row[] };
+        }
+        if (
+          text.includes("FROM clinic_platform_source_adoption") &&
+          text.includes("FOR UPDATE")
+        ) {
+          return { rows: [] as Row[] };
+        }
+        if (text.includes("platform_drug_instruction_version")) {
+          throw Object.assign(
+            new Error(
+              'relation "platform_drug_instruction_version" does not exist',
+            ),
+            { code: "42P01" },
+          );
+        }
+        return { rows: [] as Row[] };
+      },
+    };
+    const database: TransactionalSqlExecutor = {
+      query: executor.query,
+      transaction: async (work) => work(executor),
+    };
+    const store = new PostgresClinicPlatformSourceAdoptionStore(database);
+    const adoptDenied = await store.decide(
+      decideInput({
+        catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+        sourceId: "ref-product-1",
+        versionId: "ver-product-1",
+        contentSha256: PRODUCT_SHA,
+      }),
+    );
+    expect(adoptDenied).toMatchObject({
+      ok: false,
+      code: "PLATFORM_SOURCE_ADOPTION_PLATFORM_UNAVAILABLE",
+    });
+    const rejected = await store.decide(
+      decideInput({
+        operationId: "op-product-reject-down",
+        catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+        sourceId: "ref-product-1",
+        versionId: "ver-product-1",
+        contentSha256: PRODUCT_SHA,
+        decision: "REJECT",
+        applicability: "产品平台缺表仍可拒绝",
+      }),
+    );
+    expect(rejected.ok).toBe(true);
+    if (!rejected.ok) return;
+    expect(rejected.currentDecision.status).toBe("REJECTED");
   });
 });

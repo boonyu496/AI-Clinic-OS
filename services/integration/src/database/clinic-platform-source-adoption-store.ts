@@ -5,6 +5,8 @@ import {
   defaultPendingAdoption,
   evaluateSelectedPlatformSourceForAdoption,
   hashClinicPlatformSourceAdoptionPayload,
+  isClinicPlatformCatalogSourceAdoptionKind,
+  isPlatformProductInstructionAdoptionKind,
   projectPublicAdoption,
   type ClinicPlatformSourceAdoptionCatalogKind,
   type ClinicPlatformSourceAdoptionDecisionReceipt,
@@ -26,12 +28,19 @@ import type {
   PlatformReviewStatus,
 } from "../domain/platform-knowledge-scope.js";
 import type {
+  ClinicPlatformProductInstructionVersionListInput,
+  ClinicPlatformProductInstructionVersionListResult,
   ClinicPlatformSourceAdoptionDecideInput,
   ClinicPlatformSourceAdoptionDecideResult,
   ClinicPlatformSourceAdoptionListInput,
   ClinicPlatformSourceAdoptionListResult,
   ClinicPlatformSourceAdoptionStore,
 } from "../ports/clinic-platform-source-adoption-store.js";
+import {
+  evaluateProductGateFromLoad,
+  listProductInstructionVersionSnapshots,
+  tryLoadProductInstructionSnapshot,
+} from "./clinic-platform-product-instruction-adoption-loader.js";
 import {
   SqlTransactionCommitUnknownError,
   type SqlExecutor,
@@ -535,6 +544,61 @@ function unavailableGate(): ClinicPlatformSourceAdoptionPlatformGate {
   };
 }
 
+async function resolvePlatformGate(
+  sql: SqlExecutor,
+  input: {
+    catalogKind: ClinicPlatformSourceAdoptionCatalogKind;
+    sourceId: string;
+    versionId: string;
+    contentSha256: string;
+    catalogRecords: PlatformKnowledgeSourceVersion[];
+    catalogUnavailable: boolean;
+    now: Date;
+    nowIso: string;
+    forList?: boolean;
+  },
+): Promise<{
+  gate: ClinicPlatformSourceAdoptionPlatformGate;
+  productPlatformUnavailable: boolean;
+}> {
+  if (isPlatformProductInstructionAdoptionKind(input.catalogKind)) {
+    const load = await tryLoadProductInstructionSnapshot(sql, {
+      versionId: input.versionId,
+      nowIso: input.nowIso,
+    });
+    return {
+      gate: evaluateProductGateFromLoad({
+        sourceId: input.sourceId,
+        versionId: input.versionId,
+        contentSha256: input.contentSha256,
+        load,
+        now: input.now,
+      }),
+      productPlatformUnavailable: load.unavailable,
+    };
+  }
+  if (!isClinicPlatformCatalogSourceAdoptionKind(input.catalogKind)) {
+    return {
+      gate: unavailableGate(),
+      productPlatformUnavailable: false,
+    };
+  }
+  // List projection treats empty catalog as unavailable; decide evaluates missing.
+  const gate = input.catalogUnavailable
+    ? unavailableGate()
+    : input.catalogRecords.length === 0 && input.forList
+      ? unavailableGate()
+      : evaluateSelectedPlatformSourceForAdoption({
+          catalogKind: input.catalogKind,
+          sourceId: input.sourceId,
+          versionId: input.versionId,
+          contentSha256: input.contentSha256,
+          records: input.catalogRecords,
+          now: input.now,
+        });
+  return { gate, productPlatformUnavailable: false };
+}
+
 export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatformSourceAdoptionStore {
   constructor(private readonly database: TransactionalSqlExecutor) {}
 
@@ -567,17 +631,17 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
         const adoptions: PublicClinicPlatformSourceAdoption[] = [];
         for (const row of rows) {
           const record = mapAdoptionRow(row);
-          const gate =
-            catalog.unavailable || platformRecords.length === 0
-              ? unavailableGate()
-              : evaluateSelectedPlatformSourceForAdoption({
-                  catalogKind: record.catalogKind,
-                  sourceId: record.sourceId,
-                  versionId: record.versionId,
-                  contentSha256: record.contentSha256,
-                  records: platformRecords,
-                  now,
-                });
+          const { gate } = await resolvePlatformGate(sql, {
+            catalogKind: record.catalogKind,
+            sourceId: record.sourceId,
+            versionId: record.versionId,
+            contentSha256: record.contentSha256,
+            catalogRecords: platformRecords,
+            catalogUnavailable: catalog.unavailable,
+            now,
+            nowIso,
+            forList: true,
+          });
           adoptions.push(projectPublicAdoption({ record, platformGate: gate }));
           await insertAudit(sql, {
             tenantId: input.tenantId,
@@ -714,19 +778,19 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
               contentSha256: input.contentSha256,
             });
           const catalog = await tryLoadPlatformCatalogRecords(sql, nowIso);
-          const gate = catalog.unavailable
-            ? unavailableGate()
-            : evaluateSelectedPlatformSourceForAdoption({
-                catalogKind: input.catalogKind,
-                sourceId: input.sourceId,
-                versionId: input.versionId,
-                contentSha256: input.contentSha256,
-                records: catalog.records,
-                now,
-              });
+          const resolved = await resolvePlatformGate(sql, {
+            catalogKind: input.catalogKind,
+            sourceId: input.sourceId,
+            versionId: input.versionId,
+            contentSha256: input.contentSha256,
+            catalogRecords: catalog.records,
+            catalogUnavailable: catalog.unavailable,
+            now,
+            nowIso,
+          });
           const currentDecision = projectPublicAdoption({
             record: current,
-            platformGate: gate,
+            platformGate: resolved.gate,
           });
           await insertAudit(sql, {
             tenantId: input.tenantId,
@@ -774,23 +838,29 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
         // Optional source-read: SAVEPOINT recovers 42P01 without aborting the
         // outer state+audit+receipt transaction. ADOPT remains fail-closed.
         const catalog = await tryLoadPlatformCatalogRecords(sql, nowIso);
-        const platformCatalogUnavailable = catalog.unavailable;
+        const resolved = await resolvePlatformGate(sql, {
+          catalogKind: input.catalogKind,
+          sourceId: input.sourceId,
+          versionId: input.versionId,
+          contentSha256: input.contentSha256,
+          catalogRecords: catalog.records,
+          catalogUnavailable: catalog.unavailable,
+          now,
+          nowIso,
+        });
+        const gate = resolved.gate;
+        const platformCatalogUnavailable =
+          isPlatformProductInstructionAdoptionKind(input.catalogKind)
+            ? resolved.productPlatformUnavailable
+            : catalog.unavailable;
 
-        const gate = platformCatalogUnavailable
-          ? unavailableGate()
-          : evaluateSelectedPlatformSourceForAdoption({
-              catalogKind: input.catalogKind,
-              sourceId: input.sourceId,
-              versionId: input.versionId,
-              contentSha256: input.contentSha256,
-              records: catalog.records,
-              now,
-            });
         if (input.decision === "ADOPT" && platformCatalogUnavailable) {
           return {
             ok: false as const,
             code: "PLATFORM_SOURCE_ADOPTION_PLATFORM_UNAVAILABLE",
-            message: "平台来源目录不可用，无法核验 ADOPT。",
+            message: isPlatformProductInstructionAdoptionKind(input.catalogKind)
+              ? "平台产品说明书不可用，无法核验 ADOPT。"
+              : "平台来源目录不可用，无法核验 ADOPT。",
           };
         }
 
@@ -879,6 +949,71 @@ export class PostgresClinicPlatformSourceAdoptionStore implements ClinicPlatform
           message: "诊所平台来源纳入持久化尚未就绪。",
         };
       }
+      throw error;
+    }
+  }
+
+  async listProductInstructionVersions(
+    input: ClinicPlatformProductInstructionVersionListInput,
+  ): Promise<ClinicPlatformProductInstructionVersionListResult> {
+    const now = input.now ?? new Date();
+    const nowIso = now.toISOString();
+    try {
+      return await this.database.transaction(async (sql) => {
+        const listed = await listProductInstructionVersionSnapshots(sql, {
+          nowIso,
+          referenceId: input.referenceId,
+          now,
+        });
+        if (!listed.ok) {
+          return {
+            ok: false as const,
+            code: listed.code,
+            message: listed.message,
+          };
+        }
+
+        await insertAudit(sql, {
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+          sourceId: input.referenceId ?? "",
+          versionId: "",
+          contentSha256: "0".repeat(64),
+          action: "READ_PRODUCT_VERSIONS",
+          fromStatus: null,
+          toStatus: null,
+          fromRevision: null,
+          toRevision: null,
+          decision: null,
+          applicability: null,
+          decisionNote: null,
+          practitionerReference: null,
+          actorId: input.actorId,
+          operationId: null,
+          payloadHash: null,
+          correlationId: input.correlationId,
+          result: listed.versions.length === 0 ? "EMPTY" : "OK",
+        });
+
+        return { ok: true as const, versions: listed.versions };
+      });
+    } catch (error) {
+      if (error instanceof SqlTransactionCommitUnknownError) {
+        return {
+          ok: false,
+          code: "PLATFORM_SOURCE_ADOPTION_OUTCOME_UNKNOWN",
+          message: "产品说明书版本元数据读取提交结果未知，请勿盲目重试写操作。",
+        };
+      }
+      if (isMissingRelationError(error)) {
+        return {
+          ok: false,
+          code: "PLATFORM_SOURCE_ADOPTION_STORE_UNCONFIGURED",
+          message: "诊所平台来源纳入持久化尚未就绪。",
+        };
+      }
+      // Audit write failure must fail closed — not degraded as missing platform tables.
       throw error;
     }
   }

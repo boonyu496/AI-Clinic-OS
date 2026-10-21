@@ -1,14 +1,50 @@
+import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryClinicPlatformSourceAdoptionStore } from "../adapters/construction/in-memory-clinic-platform-source-adoption-store.js";
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
+import type { PlatformProductInstructionVersionSnapshot } from "../domain/clinic-platform-product-instruction-adoption.js";
 import type { PlatformKnowledgeSourceVersion } from "../domain/platform-knowledge-source.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const ROLE = "PractitionerRole/doctor-adoption";
 const SHA = "a".repeat(64);
+const PRODUCT_BODY = "ACI0484_ROUTE_PRODUCT_FIXTURE_BODY";
+const PRODUCT_SHA = createHash("sha256")
+  .update(PRODUCT_BODY, "utf8")
+  .digest("hex");
 const NOW = new Date("2026-10-21T12:00:00.000Z");
+
+function readyProduct(): PlatformProductInstructionVersionSnapshot {
+  return {
+    referenceId: "ref-product-1",
+    versionId: "ver-product-1",
+    contentSha256: PRODUCT_SHA,
+    approvalNumber: "国药准字H00000001",
+    genericName: "假设通用名（单元测试）",
+    dosageForm: "片剂",
+    strength: "10mg",
+    manufacturer: "假设生产企业（单元测试）",
+    versionLabel: "aci0484-assumed-v1",
+    instructionText: PRODUCT_BODY,
+    sourceKind: "PRODUCT_INSTRUCTION",
+    licenseKind: "FIRST_PARTY_LICENSED",
+    licenseScope: "PLATFORM_SHARED",
+    licenseReference: "license://assumed-first-party/product-v1",
+    licenseStatus: "AUTHORIZED",
+    validUntil: "2027-01-01T00:00:00.000Z",
+    reviewStatus: "APPROVED",
+    publicationStatus: "ACTIVE",
+    sourceUri: "https://example.invalid/docs/product-v1",
+    sourceLocator: "ch.1/p.1",
+    importedBy: "importer-a",
+    reviewedBy: "independent-reviewer",
+    reviewedAt: "2026-09-01T00:00:00.000Z",
+    currentlyEligible: true,
+    identityContentSha256: null,
+  };
+}
 
 afterEach(async () => {
   await Promise.all(apps.splice(0).map(async (app) => app.close()));
@@ -108,9 +144,10 @@ function appWith(
 }
 
 describe("clinic platform source adoptions routes", () => {
-  it("lets physician ADOPT/list and rejects nurse/admin and product instruction", async () => {
+  it("lets physician ADOPT/list A kinds and product versions; rejects nurse/admin", async () => {
     const store = new InMemoryClinicPlatformSourceAdoptionStore();
     store.seedPlatformSources([readySource()]);
+    store.seedProductInstructionVersions([readyProduct()]);
     const app = appWith(store, doctor("cli-a"));
 
     const adopted = await app.inject({
@@ -150,7 +187,25 @@ describe("clinic platform source adoptions routes", () => {
     expect(listed.statusCode).toBe(200);
     expect(listed.json().data.adoptions).toHaveLength(1);
 
-    const product = await app.inject({
+    const productVersions = await app.inject({
+      method: "GET",
+      url: "/v1/clinic/platform-source-adoptions/product-instruction-versions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(productVersions.statusCode).toBe(200);
+    const versionBody = productVersions.json().data;
+    expect(versionBody.clinicalSuggestionsEnabled).toBe(false);
+    expect(versionBody.isPatientRecord).toBe(false);
+    expect(versionBody.versions).toHaveLength(1);
+    expect(versionBody.versions[0].versionId).toBe("ver-product-1");
+    expect(versionBody.versions[0].contentSha256).toBe(PRODUCT_SHA);
+    expect(versionBody.versions[0]).not.toHaveProperty("instructionText");
+    expect(versionBody.versions[0]).not.toHaveProperty("licenseReference");
+
+    const productAdopt = await app.inject({
       method: "POST",
       url: "/v1/clinic/platform-source-adoptions",
       headers: {
@@ -160,17 +215,42 @@ describe("clinic platform source adoptions routes", () => {
       },
       payload: {
         catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
-        sourceId: "drug-1",
-        versionId: "ver-1",
+        sourceId: "ref-product-1",
+        versionId: "ver-product-1",
+        contentSha256: PRODUCT_SHA,
+        decision: "ADOPT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "产品说明书本诊所参考",
+      },
+    });
+    expect(productAdopt.statusCode).toBe(200);
+    expect(productAdopt.json().data.currentDecision.status).toBe("ADOPTED");
+    expect(
+      productAdopt.json().data.currentDecision.clinicalSuggestionsEnabled,
+    ).toBe(false);
+
+    const illegalKind = await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "adopt-unknown-001",
+      },
+      payload: {
+        catalogKind: "PLATFORM_UNKNOWN_KIND",
+        sourceId: "x",
+        versionId: "y",
         contentSha256: SHA,
         decision: "ADOPT",
         expectedStatus: "PENDING",
         expectedRevision: 0,
-        applicability: "药品原文不在本切片",
+        applicability: "非法类别",
       },
     });
-    expect(product.statusCode).toBe(400);
-    expect(product.json().error.code).toBe(
+    expect(illegalKind.statusCode).toBe(400);
+    expect(illegalKind.json().error.code).toBe(
       "PLATFORM_SOURCE_ADOPTION_UNSUPPORTED_KIND",
     );
 
@@ -195,6 +275,16 @@ describe("clinic platform source adoptions routes", () => {
       },
     });
     expect(nurseDenied.statusCode).toBe(403);
+
+    const nurseVersions = await nurseApp.inject({
+      method: "GET",
+      url: "/v1/clinic/platform-source-adoptions/product-instruction-versions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(nurseVersions.statusCode).toBe(403);
 
     const adminApp = appWith(store, clinicAdmin("cli-a"));
     const adminDenied = await adminApp.inject({
@@ -338,6 +428,35 @@ describe("clinic platform source adoptions routes", () => {
     expect(unconfigured.json().error.code).toBe(
       "PLATFORM_SOURCE_ADOPTION_STORE_UNCONFIGURED",
     );
+  });
+
+  it("product metadata read audits and fails closed when audit write throws", async () => {
+    const store = new InMemoryClinicPlatformSourceAdoptionStore();
+    store.seedProductInstructionVersions([readyProduct()]);
+    const app = appWith(store, doctor("cli-a"));
+    const ok = await app.inject({
+      method: "GET",
+      url: "/v1/clinic/platform-source-adoptions/product-instruction-versions",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(ok.statusCode).toBe(200);
+    expect(
+      store.auditLog.some((item) => item.action === "READ_PRODUCT_VERSIONS"),
+    ).toBe(true);
+
+    store.setAuditFailure(true);
+    await expect(
+      store.listProductInstructionVersions({
+        tenantId: "ten-adoption",
+        clinicId: "cli-a",
+        actorId: "doctor-cli-a",
+        correlationId: "corr-audit-fail",
+        now: NOW,
+      }),
+    ).rejects.toThrow(/AUDIT_WRITE_FAILED/);
   });
 
   it("exact replay returns immutable receipt and current decision separately", async () => {

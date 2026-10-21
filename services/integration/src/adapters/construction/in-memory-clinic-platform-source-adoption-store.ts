@@ -1,15 +1,28 @@
 import {
+  evaluateSelectedPlatformProductInstructionForAdoption,
+  PRODUCT_INSTRUCTION_VERSION_LIST_LIMIT,
+  productPlatformUnavailableGate,
+  projectPublicProductInstructionVersion,
+  type PlatformProductInstructionVersionSnapshot,
+  type PublicPlatformProductInstructionVersion,
+} from "../../domain/clinic-platform-product-instruction-adoption.js";
+import {
   applyAdoptionDecision,
   clinicPlatformSourceAdoptionOperationPayload,
   defaultPendingAdoption,
   evaluateSelectedPlatformSourceForAdoption,
   hashClinicPlatformSourceAdoptionPayload,
+  isClinicPlatformCatalogSourceAdoptionKind,
+  isPlatformProductInstructionAdoptionKind,
   projectPublicAdoption,
   type ClinicPlatformSourceAdoptionDecisionReceipt,
+  type ClinicPlatformSourceAdoptionPlatformGate,
   type ClinicPlatformSourceAdoptionRecord,
 } from "../../domain/clinic-platform-source-adoption.js";
 import type { PlatformKnowledgeSourceVersion } from "../../domain/platform-knowledge-source.js";
 import type {
+  ClinicPlatformProductInstructionVersionListInput,
+  ClinicPlatformProductInstructionVersionListResult,
   ClinicPlatformSourceAdoptionDecideInput,
   ClinicPlatformSourceAdoptionDecideResult,
   ClinicPlatformSourceAdoptionListInput,
@@ -62,6 +75,8 @@ export class InMemoryClinicPlatformSourceAdoptionStore implements ClinicPlatform
   private readonly opChains = new Map<string, Promise<unknown>>();
   readonly auditLog: ClinicPlatformSourceAdoptionAuditEntry[] = [];
   private platformRecords: PlatformKnowledgeSourceVersion[] = [];
+  private productSnapshots: PlatformProductInstructionVersionSnapshot[] = [];
+  private productPlatformUnavailable = false;
   private auditFail = false;
   private commitUnknown = false;
   holdFirstCriticalSection: Promise<void> | null = null;
@@ -70,6 +85,16 @@ export class InMemoryClinicPlatformSourceAdoptionStore implements ClinicPlatform
     records: readonly PlatformKnowledgeSourceVersion[],
   ): void {
     this.platformRecords = [...records];
+  }
+
+  seedProductInstructionVersions(
+    snapshots: readonly PlatformProductInstructionVersionSnapshot[],
+  ): void {
+    this.productSnapshots = [...snapshots];
+  }
+
+  setProductPlatformUnavailable(unavailable: boolean): void {
+    this.productPlatformUnavailable = unavailable;
   }
 
   setAuditFailure(fail: boolean): void {
@@ -112,6 +137,42 @@ export class InMemoryClinicPlatformSourceAdoptionStore implements ClinicPlatform
     this.auditLog.push(entry);
   }
 
+  private resolveGate(input: {
+    catalogKind: string;
+    sourceId: string;
+    versionId: string;
+    contentSha256: string;
+    now: Date;
+  }): ClinicPlatformSourceAdoptionPlatformGate {
+    if (isPlatformProductInstructionAdoptionKind(input.catalogKind)) {
+      if (this.productPlatformUnavailable) {
+        return productPlatformUnavailableGate();
+      }
+      const snapshot =
+        this.productSnapshots.find(
+          (item) => item.versionId === input.versionId,
+        ) ?? null;
+      return evaluateSelectedPlatformProductInstructionForAdoption({
+        sourceId: input.sourceId,
+        versionId: input.versionId,
+        contentSha256: input.contentSha256,
+        snapshot,
+        now: input.now,
+      });
+    }
+    if (!isClinicPlatformCatalogSourceAdoptionKind(input.catalogKind)) {
+      return productPlatformUnavailableGate();
+    }
+    return evaluateSelectedPlatformSourceForAdoption({
+      catalogKind: input.catalogKind,
+      sourceId: input.sourceId,
+      versionId: input.versionId,
+      contentSha256: input.contentSha256,
+      records: this.platformRecords,
+      now: input.now,
+    });
+  }
+
   async listAdoptions(
     input: ClinicPlatformSourceAdoptionListInput,
   ): Promise<ClinicPlatformSourceAdoptionListResult> {
@@ -124,12 +185,11 @@ export class InMemoryClinicPlatformSourceAdoptionStore implements ClinicPlatform
           (!input.catalogKind || row.catalogKind === input.catalogKind),
       )
       .map((record) => {
-        const gate = evaluateSelectedPlatformSourceForAdoption({
+        const gate = this.resolveGate({
           catalogKind: record.catalogKind,
           sourceId: record.sourceId,
           versionId: record.versionId,
           contentSha256: record.contentSha256,
-          records: this.platformRecords,
           now,
         });
         this.appendAudit({
@@ -159,6 +219,61 @@ export class InMemoryClinicPlatformSourceAdoptionStore implements ClinicPlatform
       });
     }
     return { ok: true, adoptions };
+  }
+
+  async listProductInstructionVersions(
+    input: ClinicPlatformProductInstructionVersionListInput,
+  ): Promise<ClinicPlatformProductInstructionVersionListResult> {
+    const now = input.now ?? new Date();
+    if (this.productPlatformUnavailable) {
+      return {
+        ok: false,
+        code: "PLATFORM_SOURCE_ADOPTION_PLATFORM_UNAVAILABLE",
+        message: "平台产品说明书闸门暂不可用。",
+      };
+    }
+    let snapshots = this.productSnapshots.filter((item) =>
+      input.referenceId ? item.referenceId === input.referenceId : true,
+    );
+    snapshots = [...snapshots].sort((a, b) => {
+      const byRef = a.referenceId.localeCompare(b.referenceId);
+      return byRef !== 0 ? byRef : a.versionId.localeCompare(b.versionId);
+    });
+    if (snapshots.length > PRODUCT_INSTRUCTION_VERSION_LIST_LIMIT) {
+      return {
+        ok: false,
+        code: "PLATFORM_PRODUCT_INSTRUCTION_CATALOG_UNAVAILABLE",
+        message:
+          "产品说明书版本目录范围过大，请按 referenceId 缩小查询；系统不会静默截断。",
+      };
+    }
+    const versions: PublicPlatformProductInstructionVersion[] = snapshots.map(
+      (snapshot) => {
+        const gate = evaluateSelectedPlatformProductInstructionForAdoption({
+          sourceId: snapshot.referenceId,
+          versionId: snapshot.versionId,
+          contentSha256: snapshot.contentSha256,
+          snapshot,
+          now,
+        });
+        return projectPublicProductInstructionVersion({
+          snapshot,
+          platformGate: gate,
+        });
+      },
+    );
+    this.appendAudit({
+      action: "READ_PRODUCT_VERSIONS",
+      tenantId: input.tenantId,
+      clinicId: input.clinicId,
+      catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+      sourceId: input.referenceId ?? "",
+      versionId: "",
+      result: versions.length === 0 ? "EMPTY" : "OK",
+      actorId: input.actorId,
+      operationId: null,
+    });
+    return { ok: true, versions };
   }
 
   async decide(
@@ -219,12 +334,11 @@ export class InMemoryClinicPlatformSourceAdoptionStore implements ClinicPlatform
             versionId: input.versionId,
             contentSha256: input.contentSha256,
           });
-        const gate = evaluateSelectedPlatformSourceForAdoption({
+        const gate = this.resolveGate({
           catalogKind: input.catalogKind,
           sourceId: input.sourceId,
           versionId: input.versionId,
           contentSha256: input.contentSha256,
-          records: this.platformRecords,
           now,
         });
         this.appendAudit({
@@ -262,12 +376,23 @@ export class InMemoryClinicPlatformSourceAdoptionStore implements ClinicPlatform
           contentSha256: input.contentSha256,
         });
 
-      const gate = evaluateSelectedPlatformSourceForAdoption({
+      if (
+        input.decision === "ADOPT" &&
+        isPlatformProductInstructionAdoptionKind(input.catalogKind) &&
+        this.productPlatformUnavailable
+      ) {
+        return {
+          ok: false as const,
+          code: "PLATFORM_SOURCE_ADOPTION_PLATFORM_UNAVAILABLE",
+          message: "平台产品说明书不可用，无法核验 ADOPT。",
+        };
+      }
+
+      const gate = this.resolveGate({
         catalogKind: input.catalogKind,
         sourceId: input.sourceId,
         versionId: input.versionId,
         contentSha256: input.contentSha256,
-        records: this.platformRecords,
         now,
       });
 

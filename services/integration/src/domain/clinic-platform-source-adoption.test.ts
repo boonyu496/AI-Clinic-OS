@@ -50,7 +50,7 @@ function readySource(
 }
 
 describe("clinic-platform-source-adoption domain", () => {
-  it("maps catalogKind exactly to existing sourceKind and rejects product instruction", () => {
+  it("maps catalogKind exactly to existing sourceKind and accepts product instruction key", () => {
     expect(mapCatalogKindToSourceKind("PLATFORM_PHARMACOPOEIA")).toBe(
       "PHARMACOPOEIA",
     );
@@ -61,6 +61,21 @@ describe("clinic-platform-source-adoption domain", () => {
     expect(
       validateAdoptionDecisionInput({
         catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+        sourceId: "x",
+        versionId: "y",
+        contentSha256: SHA,
+        decision: "ADOPT",
+        expectedStatus: "PENDING",
+        expectedRevision: 0,
+        applicability: "clinic scope",
+      }),
+    ).toMatchObject({
+      ok: true,
+      catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+    });
+    expect(
+      validateAdoptionDecisionInput({
+        catalogKind: "PLATFORM_UNKNOWN_KIND",
         sourceId: "x",
         versionId: "y",
         contentSha256: SHA,

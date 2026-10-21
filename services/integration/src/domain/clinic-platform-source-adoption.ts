@@ -17,13 +17,25 @@ export const clinicPlatformSourceAdoptionCatalogKinds = [
   "PLATFORM_PHARMACOPOEIA",
   "PLATFORM_OFFICIAL_GUIDANCE",
   "PLATFORM_CLASSIC",
+  "PLATFORM_PRODUCT_INSTRUCTION",
 ] as const;
 
 export type ClinicPlatformSourceAdoptionCatalogKind =
   (typeof clinicPlatformSourceAdoptionCatalogKinds)[number];
 
+/** A-slice catalog kinds that map onto platform_knowledge_source_version. */
+export const clinicPlatformCatalogSourceAdoptionKinds = [
+  "PLATFORM_PHARMACOPOEIA",
+  "PLATFORM_OFFICIAL_GUIDANCE",
+  "PLATFORM_CLASSIC",
+] as const;
+
+export type ClinicPlatformCatalogSourceAdoptionKind =
+  (typeof clinicPlatformCatalogSourceAdoptionKinds)[number];
+
+/** Reserved for future illegal kinds; PRODUCT is supported in slice B. */
 export const unsupportedClinicPlatformSourceAdoptionCatalogKinds = [
-  "PLATFORM_PRODUCT_INSTRUCTION",
+  "PLATFORM_UNKNOWN_KIND",
 ] as const;
 
 export type UnsupportedClinicPlatformSourceAdoptionCatalogKind =
@@ -57,15 +69,14 @@ export const clinicPlatformSourceAdoptionCopy = {
     "平台来源当前不可用、冲突、过期、许可不足或哈希不匹配，不得 ADOPT。",
   withdrawalAllowedWhileIneligible:
     "REJECT/REVOKE 不受平台来源失效阻挡；撤回从不授予临床使用。",
-  productInstructionUnsupported:
-    "PLATFORM_PRODUCT_INSTRUCTION 不在本切片范围，予以拒绝。",
+  productInstructionUnsupported: "未知或不支持的 catalogKind。",
 } as const;
 
 const APPLICABILITY_MAX = 500;
 const DECISION_NOTE_MAX = 1000;
 
 const catalogKindToSourceKind: Record<
-  ClinicPlatformSourceAdoptionCatalogKind,
+  ClinicPlatformCatalogSourceAdoptionKind,
   PlatformCatalogSourceKind
 > = {
   PLATFORM_PHARMACOPOEIA: "PHARMACOPOEIA",
@@ -81,6 +92,14 @@ export function isClinicPlatformSourceAdoptionCatalogKind(
   ).includes(value);
 }
 
+export function isClinicPlatformCatalogSourceAdoptionKind(
+  value: string,
+): value is ClinicPlatformCatalogSourceAdoptionKind {
+  return (
+    clinicPlatformCatalogSourceAdoptionKinds as readonly string[]
+  ).includes(value);
+}
+
 export function isUnsupportedClinicPlatformSourceAdoptionCatalogKind(
   value: string,
 ): value is UnsupportedClinicPlatformSourceAdoptionCatalogKind {
@@ -89,15 +108,21 @@ export function isUnsupportedClinicPlatformSourceAdoptionCatalogKind(
   ).includes(value);
 }
 
+export function isPlatformProductInstructionAdoptionKind(
+  value: string,
+): value is "PLATFORM_PRODUCT_INSTRUCTION" {
+  return value === "PLATFORM_PRODUCT_INSTRUCTION";
+}
+
 export function mapCatalogKindToSourceKind(
-  catalogKind: ClinicPlatformSourceAdoptionCatalogKind,
+  catalogKind: ClinicPlatformCatalogSourceAdoptionKind,
 ): PlatformCatalogSourceKind {
   return catalogKindToSourceKind[catalogKind];
 }
 
 export function mapSourceKindToCatalogKind(
   sourceKind: PlatformCatalogSourceKind,
-): ClinicPlatformSourceAdoptionCatalogKind {
+): ClinicPlatformCatalogSourceAdoptionKind {
   switch (sourceKind) {
     case "PHARMACOPOEIA":
       return "PLATFORM_PHARMACOPOEIA";
@@ -395,7 +420,7 @@ export function assertCasMatch(input: {
  * conflict/ready semantics without mutating catalog repository contracts.
  */
 export function evaluateSelectedPlatformSourceForAdoption(input: {
-  catalogKind: ClinicPlatformSourceAdoptionCatalogKind;
+  catalogKind: ClinicPlatformCatalogSourceAdoptionKind;
   sourceId: string;
   versionId: string;
   contentSha256: string;

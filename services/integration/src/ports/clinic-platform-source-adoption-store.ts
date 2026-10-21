@@ -5,6 +5,7 @@ import type {
   ClinicPlatformSourceAdoptionStatus,
   PublicClinicPlatformSourceAdoption,
 } from "../domain/clinic-platform-source-adoption.js";
+import type { PublicPlatformProductInstructionVersion } from "../domain/clinic-platform-product-instruction-adoption.js";
 
 export interface ClinicPlatformSourceAdoptionListInput {
   tenantId: string;
@@ -34,6 +35,15 @@ export interface ClinicPlatformSourceAdoptionDecideInput {
   now?: Date;
 }
 
+export interface ClinicPlatformProductInstructionVersionListInput {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  correlationId: string;
+  referenceId?: string;
+  now?: Date;
+}
+
 export type ClinicPlatformSourceAdoptionStoreFailure = {
   ok: false;
   code: string;
@@ -56,6 +66,13 @@ export type ClinicPlatformSourceAdoptionDecideResult =
     }
   | ClinicPlatformSourceAdoptionStoreFailure;
 
+export type ClinicPlatformProductInstructionVersionListResult =
+  | {
+      ok: true;
+      versions: readonly PublicPlatformProductInstructionVersion[];
+    }
+  | ClinicPlatformSourceAdoptionStoreFailure;
+
 /**
  * Durable clinic adoption store. Production must use SQL;
  * in-memory is test/construction injection only.
@@ -67,4 +84,7 @@ export interface ClinicPlatformSourceAdoptionStore {
   decide(
     input: ClinicPlatformSourceAdoptionDecideInput,
   ): Promise<ClinicPlatformSourceAdoptionDecideResult>;
+  listProductInstructionVersions(
+    input: ClinicPlatformProductInstructionVersionListInput,
+  ): Promise<ClinicPlatformProductInstructionVersionListResult>;
 }

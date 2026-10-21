@@ -6,7 +6,7 @@
  */
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { readFile } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { Pool } from "pg";
 import {
   PostgresSqlDatabase,
@@ -18,6 +18,10 @@ let pool: Pool;
 let db: PostgresSqlDatabase;
 const schema = `aci0482_${randomUUID().replaceAll("-", "")}`;
 const SHA = "a".repeat(64);
+const PRODUCT_BODY = "ACI0484_PG_SYNTHETIC_PRODUCT_BODY_NOT_REAL_SOURCE";
+const PRODUCT_SHA = createHash("sha256")
+  .update(PRODUCT_BODY, "utf8")
+  .digest("hex");
 const NOW = new Date("2026-10-21T12:00:00.000Z");
 
 beforeAll(async () => {
@@ -52,6 +56,60 @@ beforeAll(async () => {
     await readFile(
       new URL(
         "../../migrations/0087_clinic_platform_source_adoption.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0081_platform_drug_reference.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0082_platform_drug_reference_audit.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0083_platform_drug_instruction_versions.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0084_platform_drug_instruction_eligibility.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0085_platform_drug_instruction_license_scope.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await pool.query(
+    await readFile(
+      new URL(
+        "../../migrations/0088_clinic_platform_product_instruction_adoption.sql",
         import.meta.url,
       ),
       "utf8",
@@ -300,6 +358,137 @@ it("audit table rejects update/delete (append-only)", async () => {
   await expect(
     pool.query(`DELETE FROM clinic_platform_source_adoption_operation_receipt`),
   ).rejects.toThrow(/CLINIC_PLATFORM_SOURCE_ADOPTION_IMMUTABLE/);
+});
+
+async function insertProductVersion(input: {
+  referenceId: string;
+  versionId: string;
+  versionLabel: string;
+  contentSha256: string;
+  identityHashNull?: boolean;
+}) {
+  await pool.query(
+    `INSERT INTO platform_drug_reference (
+       reference_id, approval_number, generic_name, dosage_form, strength,
+       manufacturer, content_sha256
+     ) VALUES ($1,$2,$3,$4,$5,$6,$7)
+     ON CONFLICT (reference_id) DO NOTHING`,
+    [
+      input.referenceId,
+      `合成准字-${input.referenceId}`,
+      "合成通用名（测试）",
+      "片剂",
+      "10mg",
+      "AI Clinic OS synthetic product fixture",
+      input.identityHashNull === false ? input.contentSha256 : null,
+    ],
+  );
+  await pool.query(
+    `INSERT INTO platform_drug_instruction_version (
+       version_id, reference_id, version_label, source_kind, instruction_text,
+       content_sha256, source_uri, source_locator, license_kind, license_scope,
+       license_reference, license_status, valid_until, review_status,
+       publication_status, reviewed_by, reviewed_at, imported_by
+     ) VALUES (
+       $1,$2,$3,'PRODUCT_INSTRUCTION',$4,$5,$6,$7,'FIRST_PARTY_LICENSED',
+       'PLATFORM_SHARED',$8,'AUTHORIZED',$9,'APPROVED','ACTIVE',$10,$11,$12
+     )`,
+    [
+      input.versionId,
+      input.referenceId,
+      input.versionLabel,
+      PRODUCT_BODY,
+      input.contentSha256,
+      `https://example.invalid/docs/${input.versionLabel}`,
+      "ch.1/p.1",
+      `license://assumed-first-party/${input.versionLabel}`,
+      "2027-01-01T00:00:00.000Z",
+      "independent-reviewer",
+      "2026-09-01T00:00:00.000Z",
+      "importer-a",
+    ],
+  );
+}
+
+it("product ADOPT with nullable identity hash; metadata list; REVOKE without current catalog", async () => {
+  const referenceId = `ref-prod-${randomUUID()}`;
+  const versionId = `ver-prod-${randomUUID()}`;
+  await insertProductVersion({
+    referenceId,
+    versionId,
+    versionLabel: `aci0484-${versionId}`,
+    contentSha256: PRODUCT_SHA,
+    identityHashNull: true,
+  });
+  const s = store();
+  const listed = await s.listProductInstructionVersions({
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-a",
+    actorId: "doctor-1",
+    correlationId: "corr-product-list",
+    referenceId,
+    now: NOW,
+  });
+  expect(listed.ok).toBe(true);
+  if (!listed.ok) return;
+  expect(listed.versions).toHaveLength(1);
+  expect(listed.versions[0]?.versionId).toBe(versionId);
+  expect(listed.versions[0]).not.toHaveProperty("instructionText");
+
+  const adopted = await s.decide({
+    operationId: `op-product-adopt-${versionId}`,
+    tenantId: "ten-pg",
+    clinicId: "cli-pg-a",
+    actorId: "doctor-1",
+    practitionerReference: "PractitionerRole/doctor-1",
+    correlationId: "corr-product-adopt",
+    catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+    sourceId: referenceId,
+    versionId,
+    contentSha256: PRODUCT_SHA,
+    decision: "ADOPT",
+    expectedStatus: "PENDING",
+    expectedRevision: 0,
+    applicability: "合成产品说明书纳入（测试）",
+    decisionNote: null,
+    now: NOW,
+  });
+  expect(adopted.ok).toBe(true);
+  if (!adopted.ok) return;
+  expect(adopted.currentDecision.status).toBe("ADOPTED");
+  expect(adopted.currentDecision.platformGate.ready).toBe(false);
+  expect(adopted.currentDecision.clinicalSuggestionsEnabled).toBe(false);
+
+  await pool.query(
+    "ALTER TABLE platform_drug_instruction_version RENAME TO platform_drug_instruction_version_hidden",
+  );
+  try {
+    const revoked = await s.decide({
+      operationId: `op-product-revoke-${versionId}`,
+      tenantId: "ten-pg",
+      clinicId: "cli-pg-a",
+      actorId: "doctor-1",
+      practitionerReference: "PractitionerRole/doctor-1",
+      correlationId: "corr-product-revoke",
+      catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+      sourceId: referenceId,
+      versionId,
+      contentSha256: PRODUCT_SHA,
+      decision: "REVOKE",
+      expectedStatus: "ADOPTED",
+      expectedRevision: 1,
+      applicability: "平台版本表不可用仍可撤回",
+      decisionNote: null,
+      now: NOW,
+    });
+    expect(revoked.ok).toBe(true);
+    if (!revoked.ok) return;
+    expect(revoked.currentDecision.status).toBe("REVOKED");
+  } finally {
+    await pool.query(
+      "ALTER TABLE platform_drug_instruction_version_hidden RENAME TO platform_drug_instruction_version",
+    );
+  }
 });
 
 // Real PostgreSQL transaction recovery: optional catalog 42P01 must not leave

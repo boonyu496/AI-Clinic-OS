@@ -18,6 +18,7 @@ import {
 import { errorMessage } from "./ui-helpers";
 import { workspaceGreeting } from "./workspace-model";
 import { KnowledgeSourcesPanel } from "./KnowledgeSourcesPanel";
+import { PlatformProductInstructionAdoptionPanel } from "./PlatformProductInstructionAdoptionPanel";
 import {
   toVisitPatient,
   useTodayBoardVisitHeaders,
@@ -581,6 +582,7 @@ export function DoctorTodayHome({
 
         <aside className="home-aside">
           <KnowledgeSourcesPanel />
+          <PlatformProductInstructionAdoptionPanel />
           <article className="ai-summary-card">
             <h2>✦ AI 交班摘要 · 仅供参考</h2>
             <p>

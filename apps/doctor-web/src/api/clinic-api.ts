@@ -4489,7 +4489,10 @@ export async function getKnowledgeSources(): Promise<KnowledgeSourceCatalogView>
 }
 
 export type ClinicPlatformSourceAdoptionCatalogKind =
-  "PLATFORM_PHARMACOPOEIA" | "PLATFORM_OFFICIAL_GUIDANCE" | "PLATFORM_CLASSIC";
+  | "PLATFORM_PHARMACOPOEIA"
+  | "PLATFORM_OFFICIAL_GUIDANCE"
+  | "PLATFORM_CLASSIC"
+  | "PLATFORM_PRODUCT_INSTRUCTION";
 
 export type ClinicPlatformSourceAdoptionStatus =
   "PENDING" | "ADOPTED" | "REJECTED" | "REVOKED";
@@ -4559,6 +4562,26 @@ export interface ClinicPlatformSourceAdoptionDecideView {
   notice: string;
 }
 
+export interface PlatformProductInstructionVersion {
+  catalogKind: "PLATFORM_PRODUCT_INSTRUCTION";
+  sourceId: string;
+  versionId: string;
+  contentSha256: string;
+  approvalNumber: string;
+  genericName: string;
+  dosageForm: string;
+  strength: string;
+  manufacturer: string;
+  versionLabel: string;
+  platformGate: ClinicPlatformSourceAdoptionPlatformGate;
+}
+
+export interface PlatformProductInstructionVersionListView {
+  versions: PlatformProductInstructionVersion[];
+  clinicalSuggestionsEnabled: false;
+  isPatientRecord: false;
+}
+
 export async function listClinicPlatformSourceAdoptions(input?: {
   catalogKind?: ClinicPlatformSourceAdoptionCatalogKind;
 }): Promise<ClinicPlatformSourceAdoptionListView> {
@@ -4568,6 +4591,20 @@ export async function listClinicPlatformSourceAdoptions(input?: {
   const response = await apiRequest<{
     data: ClinicPlatformSourceAdoptionListView;
   }>(`/v1/clinic/platform-source-adoptions${query}`);
+  return response.data;
+}
+
+export async function listPlatformProductInstructionVersions(input?: {
+  referenceId?: string;
+}): Promise<PlatformProductInstructionVersionListView> {
+  const query = input?.referenceId
+    ? `?referenceId=${encodeURIComponent(input.referenceId)}`
+    : "";
+  const response = await apiRequest<{
+    data: PlatformProductInstructionVersionListView;
+  }>(
+    `/v1/clinic/platform-source-adoptions/product-instruction-versions${query}`,
+  );
   return response.data;
 }
 
@@ -4590,7 +4627,10 @@ export async function decideClinicPlatformSourceAdoption(
 
 export function mapPlatformSourceKindToAdoptionCatalogKind(
   sourceKind: string,
-): ClinicPlatformSourceAdoptionCatalogKind | null {
+): Exclude<
+  ClinicPlatformSourceAdoptionCatalogKind,
+  "PLATFORM_PRODUCT_INSTRUCTION"
+> | null {
   switch (sourceKind) {
     case "PHARMACOPOEIA":
       return "PLATFORM_PHARMACOPOEIA";

@@ -115,7 +115,8 @@ function fail(result: { ok: false; code: string; message: string }): never {
       ? 409
       : result.code.includes("UNAVAILABLE") ||
           result.code.includes("UNCONFIGURED") ||
-          result.code.includes("OUTCOME_UNKNOWN")
+          result.code.includes("OUTCOME_UNKNOWN") ||
+          result.code === "PLATFORM_PRODUCT_INSTRUCTION_CATALOG_UNAVAILABLE"
         ? 503
         : 400;
   throw new AppError(status, result.code, result.message, false);
@@ -160,6 +161,39 @@ export function registerClinicPlatformSourceAdoptionRoutes(
       "诊所平台来源纳入持久化尚未配置。",
     );
   }
+
+  app.get(
+    "/v1/clinic/platform-source-adoptions/product-instruction-versions",
+    async (request) => {
+      const { context, principal } = await authorize(
+        request,
+        authorizationActionIds.PLATFORM_SOURCE_ADOPTION_READ,
+      );
+      trustedPhysicianReference(principal, context);
+      const query = z
+        .object({
+          referenceId: z.string().trim().min(1).max(128).optional(),
+        })
+        .strict()
+        .parse(request.query ?? {});
+      const result = await store().listProductInstructionVersions({
+        ...context,
+        actorId: principal.id,
+        correlationId: request.id,
+        ...(query.referenceId ? { referenceId: query.referenceId } : {}),
+        now: (options.now ?? (() => new Date()))(),
+      });
+      if (!result.ok) fail(result);
+      return {
+        data: {
+          versions: result.versions,
+          clinicalSuggestionsEnabled: false as const,
+          isPatientRecord: false as const,
+        },
+        correlationId: request.id,
+      };
+    },
+  );
 
   app.get("/v1/clinic/platform-source-adoptions", async (request) => {
     const { context, principal } = await authorize(
