@@ -23,6 +23,7 @@ import type { KnowledgeHerbRecord } from "../domain/knowledge-tcm-ingestion.js";
 import type { WesternKnowledgeLicenseKind } from "../domain/knowledge-western-ingestion.js";
 import {
   buildMedicationInstructionEvidence,
+  medicationInstructionStructuredContentSha256,
   type ProposedMedicationCandidate,
 } from "../domain/medication-candidates.js";
 import type { StructuredDrugInstruction } from "../domain/knowledge-drug-instruction.js";
@@ -57,7 +58,9 @@ function assumedReviewedInstructionFields<
     contraindications: StructuredDrugInstruction["contraindications"];
     adultDosage: StructuredDrugInstruction["adultDosage"];
   },
->(instruction: T): T & {
+>(
+  instruction: T,
+): T & {
   sourceFileSha256: string;
   sourceUrl: string;
   reviewedBy: string;
@@ -1208,6 +1211,14 @@ describe("medication candidate API", () => {
     expect(instructionEvidence.sourceFileSha256).toBe(
       ASSUMED_INSTRUCTION_SOURCE_FILE_SHA,
     );
+    expect(instructionEvidence.contentSha256).toBe(
+      medicationInstructionStructuredContentSha256({
+        ...enrichInstruction,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        reviewStatus: "APPROVED",
+      }),
+    );
     expect(instructionEvidence.contentSha256).not.toBe(
       ASSUMED_INSTRUCTION_SOURCE_FILE_SHA,
     );
@@ -1363,15 +1374,27 @@ describe("medication candidate API", () => {
       headers,
     });
     expect(generated.statusCode).toBe(200);
-    const candidate = generated.json().data.candidates.find(
-      (c: { code: string }) => c.code === "AMOXICILLIN",
-    );
+    const candidate = generated
+      .json()
+      .data.candidates.find((c: { code: string }) => c.code === "AMOXICILLIN");
     expect(candidate.instructionStatus).toBe("CONFIRMED");
     expect(candidate.dosageInstruction?.doseAmount).toBe("500");
     expect(candidate.dosageInstruction?.frequency).toBe("tid");
-    expect(candidate.evidence.find((e: { evidenceId: string }) =>
+    const boundEvidence = candidate.evidence.find((e: { evidenceId: string }) =>
       e.evidenceId.startsWith("instruction:"),
-    )?.version).toBe("2024V1");
+    );
+    expect(boundEvidence?.version).toBe("2024V1");
+    expect(boundEvidence?.contentSha256).toBe(
+      medicationInstructionStructuredContentSha256({
+        ...v1,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        reviewStatus: "APPROVED",
+      }),
+    );
+    expect(boundEvidence?.sourceFileSha256).toBe(
+      ASSUMED_INSTRUCTION_SOURCE_FILE_SHA,
+    );
   });
 
   it("marks NOT_ESTABLISHED when evidenced instruction lacks original sourceFileSha256", async () => {
@@ -1473,9 +1496,9 @@ describe("medication candidate API", () => {
       headers,
     });
     expect(generated.statusCode).toBe(200);
-    const candidate = generated.json().data.candidates.find(
-      (c: { code: string }) => c.code === "AMOXICILLIN",
-    );
+    const candidate = generated
+      .json()
+      .data.candidates.find((c: { code: string }) => c.code === "AMOXICILLIN");
     expect(candidate.instructionStatus).toBe("NOT_ESTABLISHED");
     expect(candidate.dosageInstruction).toBeUndefined();
   });

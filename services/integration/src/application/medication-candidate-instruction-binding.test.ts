@@ -194,9 +194,8 @@ describe("medication-candidate-instruction-binding", () => {
         clinicId: "clinic-a",
         candidate: candidateFor(missingHash, {
           sourceFileSha256: null,
-          contentSha256: medicationInstructionStructuredContentSha256(
-            missingHash,
-          ),
+          contentSha256:
+            medicationInstructionStructuredContentSha256(missingHash),
         }),
         reviewedInstructions: [missingHash],
       }),
@@ -217,6 +216,119 @@ describe("medication-candidate-instruction-binding", () => {
       status: "NOT_ESTABLISHED",
       reason: "SOURCE_FILE_HASH_MISMATCH",
     });
+  });
+
+  it("F01: same id/release/version/raw hash with structured dose drift cannot silently rebind", () => {
+    const original = reviewedInstruction();
+    const candidate = candidateFor(original);
+    const mutated = reviewedInstruction({
+      adultDosage: {
+        ...original.adultDosage,
+        doseAmount: "900",
+      },
+    });
+    expect(mutated.id).toBe(original.id);
+    expect(mutated.releaseId).toBe(original.releaseId);
+    expect(mutated.versionLabel).toBe(original.versionLabel);
+    expect(mutated.sourceFileSha256).toBe(original.sourceFileSha256);
+    expect(medicationInstructionStructuredContentSha256(mutated)).not.toBe(
+      candidate.evidence[0]!.contentSha256,
+    );
+    expect(
+      bindWesternDrugCandidateToReviewedInstruction({
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        candidate,
+        reviewedInstructions: [mutated],
+      }),
+    ).toEqual({
+      status: "NOT_ESTABLISHED",
+      reason: "STRUCTURED_CONTENT_HASH_MISMATCH",
+    });
+  });
+
+  it.each(["0".repeat(64), "not-a-hash"] as const)(
+    "F01: supplied structured content digest must match authoritative snapshot (%s)",
+    (contentSha256) => {
+      const instruction = reviewedInstruction();
+      const binding = bindWesternDrugCandidateToReviewedInstruction({
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        candidate: candidateFor(instruction, { contentSha256 }),
+        reviewedInstructions: [instruction],
+      });
+      expect(binding.status).toBe("NOT_ESTABLISHED");
+      if (binding.status !== "NOT_ESTABLISHED") return;
+      expect(
+        binding.reason === "STRUCTURED_CONTENT_HASH_INVALID" ||
+          binding.reason === "STRUCTURED_CONTENT_HASH_MISMATCH",
+      ).toBe(true);
+    },
+  );
+
+  it("F02: duplicate anchors with contradictory raw source hashes fail closed", () => {
+    const instruction = reviewedInstruction();
+    const base = buildMedicationInstructionEvidence(instruction);
+    const binding = bindWesternDrugCandidateToReviewedInstruction({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      candidate: {
+        candidateId: "l4:amox",
+        kind: "WESTERN_DRUG",
+        code: "AMOXICILLIN",
+        displayName: "阿莫西林",
+        evidence: [base, { ...base, sourceFileSha256: "b".repeat(64) }],
+      },
+      reviewedInstructions: [instruction],
+    });
+    expect(binding).toEqual({
+      status: "NOT_ESTABLISHED",
+      reason: "SOURCE_FILE_HASH_MISMATCH",
+    });
+  });
+
+  it("F02: duplicate anchors with contradictory structured digests fail closed", () => {
+    const instruction = reviewedInstruction();
+    const base = buildMedicationInstructionEvidence(instruction);
+    const binding = bindWesternDrugCandidateToReviewedInstruction({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      candidate: {
+        candidateId: "l4:amox",
+        kind: "WESTERN_DRUG",
+        code: "AMOXICILLIN",
+        displayName: "阿莫西林",
+        evidence: [base, { ...base, contentSha256: "b".repeat(64) }],
+      },
+      reviewedInstructions: [instruction],
+    });
+    expect(binding).toEqual({
+      status: "NOT_ESTABLISHED",
+      reason: "STRUCTURED_CONTENT_HASH_MISMATCH",
+    });
+  });
+
+  it("positive: byte-consistent duplicate instruction evidence remains compatible", () => {
+    const instruction = reviewedInstruction();
+    const base = buildMedicationInstructionEvidence(instruction);
+    const binding = bindWesternDrugCandidateToReviewedInstruction({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      candidate: {
+        candidateId: "l4:amox",
+        kind: "WESTERN_DRUG",
+        code: "AMOXICILLIN",
+        displayName: "阿莫西林",
+        evidence: [base, { ...base }],
+      },
+      reviewedInstructions: [instruction],
+    });
+    expect(binding.status).toBe("CONFIRMED");
+    if (binding.status !== "CONFIRMED") return;
+    expect(binding.evidence.contentSha256).toBe(
+      medicationInstructionStructuredContentSha256(instruction),
+    );
+    expect(binding.evidence.sourceFileSha256).toBe(SOURCE_FILE_SHA);
   });
 
   it("marks applied candidate NOT_ESTABLISHED when binding fails and CONFIRMED when it succeeds", () => {

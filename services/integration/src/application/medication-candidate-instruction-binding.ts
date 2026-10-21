@@ -14,7 +14,9 @@ export type InstructionBindingFailureReason =
   | "SCOPE_MISMATCH"
   | "VERSION_MISMATCH"
   | "SOURCE_FILE_HASH_MISSING"
-  | "SOURCE_FILE_HASH_MISMATCH";
+  | "SOURCE_FILE_HASH_MISMATCH"
+  | "STRUCTURED_CONTENT_HASH_INVALID"
+  | "STRUCTURED_CONTENT_HASH_MISMATCH";
 
 export type WesternInstructionBindingResult =
   | {
@@ -30,9 +32,7 @@ export type WesternInstructionBindingResult =
       reason: InstructionBindingFailureReason;
     };
 
-function isInstructionEvidenceItem(
-  item: KnowledgeEvidencePackItem,
-): boolean {
+function isInstructionEvidenceItem(item: KnowledgeEvidencePackItem): boolean {
   return (
     item.identityKind === "drug" &&
     (item.sourceType === "OFFICIAL_DRUG_INSTRUCTION" ||
@@ -85,10 +85,7 @@ function mergeBoundInstructionEvidence(
 export function bindWesternDrugCandidateToReviewedInstruction(input: {
   tenantId: string;
   clinicId: string;
-  candidate: Pick<
-    ProposedMedicationCandidate,
-    "kind" | "code" | "evidence"
-  >;
+  candidate: Pick<ProposedMedicationCandidate, "kind" | "code" | "evidence">;
   reviewedInstructions: readonly StructuredDrugInstruction[];
 }): WesternInstructionBindingResult {
   if (input.candidate.kind !== "WESTERN_DRUG") {
@@ -178,18 +175,37 @@ export function bindWesternDrugCandidateToReviewedInstruction(input: {
       reason: "SOURCE_FILE_HASH_MISSING",
     };
   }
-  if (
-    typeof anchor.sourceFileSha256 === "string" &&
-    anchor.sourceFileSha256.length > 0 &&
-    anchor.sourceFileSha256 !== instruction.sourceFileSha256
-  ) {
-    return {
-      status: "NOT_ESTABLISHED",
-      reason: "SOURCE_FILE_HASH_MISMATCH",
-    };
+
+  // Authoritative structured digest from the current reviewed snapshot only.
+  // Never regenerate/replace candidate hashes to bless a stale evidence row.
+  const evidence = buildMedicationInstructionEvidence(instruction);
+  const authoritativeContentSha256 = evidence.contentSha256;
+
+  for (const item of instructionEvidenceItems) {
+    if (
+      typeof item.sourceFileSha256 === "string" &&
+      item.sourceFileSha256.length > 0 &&
+      item.sourceFileSha256 !== instruction.sourceFileSha256
+    ) {
+      return {
+        status: "NOT_ESTABLISHED",
+        reason: "SOURCE_FILE_HASH_MISMATCH",
+      };
+    }
+    if (!isKnowledgeSha256(item.contentSha256)) {
+      return {
+        status: "NOT_ESTABLISHED",
+        reason: "STRUCTURED_CONTENT_HASH_INVALID",
+      };
+    }
+    if (item.contentSha256 !== authoritativeContentSha256) {
+      return {
+        status: "NOT_ESTABLISHED",
+        reason: "STRUCTURED_CONTENT_HASH_MISMATCH",
+      };
+    }
   }
 
-  const evidence = buildMedicationInstructionEvidence(instruction);
   return {
     status: "CONFIRMED",
     instruction,
@@ -220,6 +236,9 @@ export function applyWesternInstructionBindingToCandidate(
     instructionStatus: "CONFIRMED",
     indications: binding.instruction.indications,
     catalogBoundUsage: binding.catalogBoundUsage,
-    evidence: mergeBoundInstructionEvidence(candidate.evidence, binding.evidence),
+    evidence: mergeBoundInstructionEvidence(
+      candidate.evidence,
+      binding.evidence,
+    ),
   };
 }
