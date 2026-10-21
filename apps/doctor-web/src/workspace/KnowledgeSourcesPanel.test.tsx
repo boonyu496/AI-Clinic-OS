@@ -482,7 +482,7 @@ describe("KnowledgeSourcesPanel", () => {
     expect(posts[1]!.body).toEqual(posts[0]!.body);
   });
 
-  it("does not reuse pending idempotency key after payload change", async () => {
+  it("blocks replacing unresolved adoption; only exact original retry may POST", async () => {
     const posts: RequestInit[] = [];
     vi.stubGlobal(
       "fetch",
@@ -526,7 +526,9 @@ describe("KnowledgeSourcesPanel", () => {
         "假设药典元数据（单元测试） · aci0479-assumed-v1",
       ),
     );
-    const field = screen.getByLabelText(/本诊所适用范围（决策必填）/);
+    const field = screen.getByLabelText(
+      /本诊所适用范围（决策必填）/,
+    ) as HTMLInputElement;
     fireEvent.change(field, { target: { value: "first applicability" } });
     fireEvent.click(
       screen.getByRole("button", {
@@ -534,7 +536,17 @@ describe("KnowledgeSourcesPanel", () => {
       }),
     );
     await waitFor(() => expect(posts).toHaveLength(1));
+    expect(
+      await screen.findByText(/原纳入操作结果未知，请重试原操作/),
+    ).toBeInTheDocument();
+    expect(field).toBeDisabled();
     fireEvent.change(field, { target: { value: "changed applicability" } });
+    expect(field.value).toBe("first applicability");
+    const rejectButton = screen.getByRole("button", {
+      name: /拒绝纳入（非签署\/非开方）/,
+    });
+    expect(rejectButton).toBeDisabled();
+    fireEvent.click(rejectButton);
     fireEvent.click(
       screen.getByRole("button", {
         name: /纳入本诊所（非签署\/非开方\/不启用候选）/,
@@ -543,8 +555,9 @@ describe("KnowledgeSourcesPanel", () => {
     await waitFor(() => expect(posts).toHaveLength(2));
     const headerOf = (init: RequestInit) =>
       new Headers(init.headers as HeadersInit).get("Idempotency-Key");
-    expect(headerOf(posts[1]!)).not.toBe(headerOf(posts[0]!));
-    expect(posts[1]!.body).not.toEqual(posts[0]!.body);
+    expect(headerOf(posts[1]!)).toBe(headerOf(posts[0]!));
+    expect(posts[1]!.body).toEqual(posts[0]!.body);
+    expect(posts).toHaveLength(2);
   });
 
   it("keeps L0 platform browsing when adoption read is unavailable", async () => {

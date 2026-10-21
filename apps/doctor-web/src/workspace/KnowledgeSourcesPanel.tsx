@@ -60,6 +60,29 @@ function newIdempotencyKey(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
+/** Immutable unresolved write: same key + exact original request until authoritative resolve. */
+type PendingAdoptionOperation = {
+  idempotencyKey: string;
+  request: {
+    catalogKind: NonNullable<
+      ReturnType<typeof mapPlatformSourceKindToAdoptionCatalogKind>
+    >;
+    sourceId: string;
+    versionId: string;
+    contentSha256: string;
+    decision: ClinicPlatformSourceAdoptionDecision;
+    expectedStatus: ClinicPlatformSourceAdoptionStatus;
+    expectedRevision: number;
+    applicability: string;
+  };
+};
+
+function isDefiniteAdoptionPreWriteRejection(error: unknown): boolean {
+  if (!(error instanceof ClinicApiError)) return false;
+  const status = error.status;
+  return typeof status === "number" && status >= 400 && status < 500;
+}
+
 function ClinicSourcesSection({ view }: { view: KnowledgeSourceCatalogView }) {
   const clinicAbstention = view.abstention?.message;
   const hasClinicSources = (view.sources?.length ?? 0) > 0;
@@ -187,8 +210,8 @@ function PlatformSourceAdoptionActions({
   );
   const [submitting, setSubmitting] = useState(false);
   const [actionError, setActionError] = useState<string>();
-  const [pendingKey, setPendingKey] = useState<string>();
-  const [pendingPayload, setPendingPayload] = useState<string>();
+  const [pendingOperation, setPendingOperation] =
+    useState<PendingAdoptionOperation>();
   const applicabilityId = useId();
   const catalogKind = mapPlatformSourceKindToAdoptionCatalogKind(
     source.sourceKind,
@@ -204,73 +227,94 @@ function PlatformSourceAdoptionActions({
 
   const resolvedCatalogKind = catalogKind;
   const resolvedContentSha256 = source.contentSha256;
-
-  function payloadFingerprint(
-    decision: ClinicPlatformSourceAdoptionDecision,
-    applicabilityValue: string,
-  ): string {
-    return [
-      decision,
-      applicabilityValue,
-      adoption.status,
-      String(adoption.revision),
-      resolvedCatalogKind,
-      source.sourceId,
-      source.versionId,
-      resolvedContentSha256,
-    ].join("\0");
-  }
+  const unresolvedPending = pendingOperation !== undefined;
+  const pendingDecision = pendingOperation?.request.decision;
 
   async function submit(decision: ClinicPlatformSourceAdoptionDecision) {
     if (submitting) return;
+
+    if (pendingOperation) {
+      if (decision !== pendingOperation.request.decision) {
+        setActionError(
+          "原纳入决策结果未知，请重试原操作；不能改换决策或另开新操作。",
+        );
+        return;
+      }
+      // Explicit retry of the immutable original snapshot only.
+      setSubmitting(true);
+      setActionError(undefined);
+      try {
+        const result = await decideClinicPlatformSourceAdoption(
+          { ...pendingOperation.request },
+          pendingOperation.idempotencyKey,
+        );
+        onDecided(result.currentDecision);
+        setPendingOperation(undefined);
+      } catch (error) {
+        if (isDefiniteAdoptionPreWriteRejection(error)) {
+          if (error instanceof ClinicApiError && error.status === 409) {
+            setActionError("决策版本冲突，已请重新加载当前纳入状态。");
+            onConflictReload();
+            setPendingOperation(undefined);
+          } else {
+            setActionError(errorMessage(error));
+            setPendingOperation(undefined);
+          }
+        } else {
+          // Non-authoritative: keep original key+payload; no auto-retry.
+          setActionError(errorMessage(error));
+          if (error instanceof ClinicApiError && error.status === 503) {
+            onUnavailable(error.message);
+          }
+        }
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
     const trimmed = applicability.trim();
     if (!trimmed) {
       setActionError("请填写本诊所适用范围后再决策。");
       return;
     }
-    const fingerprint = payloadFingerprint(decision, trimmed);
-    // Same unresolved payload keeps the idempotency key; changed decision/
-    // applicability must not reuse an unknown old key or overwrite blindly.
-    const key =
-      pendingKey && pendingPayload === fingerprint
-        ? pendingKey
-        : newIdempotencyKey(`adoption-${decision}`);
-    setPendingKey(key);
-    setPendingPayload(fingerprint);
+    const key = newIdempotencyKey(`adoption-${decision}`);
+    const request: PendingAdoptionOperation["request"] = {
+      catalogKind: resolvedCatalogKind,
+      sourceId: source.sourceId,
+      versionId: source.versionId,
+      contentSha256: resolvedContentSha256,
+      decision,
+      expectedStatus: adoption.status,
+      expectedRevision: adoption.revision,
+      applicability: trimmed,
+    };
+    const nextPending: PendingAdoptionOperation = {
+      idempotencyKey: key,
+      request,
+    };
+    setPendingOperation(nextPending);
     setSubmitting(true);
     setActionError(undefined);
     try {
-      const result = await decideClinicPlatformSourceAdoption(
-        {
-          catalogKind: resolvedCatalogKind,
-          sourceId: source.sourceId,
-          versionId: source.versionId,
-          contentSha256: resolvedContentSha256,
-          decision,
-          expectedStatus: adoption.status,
-          expectedRevision: adoption.revision,
-          applicability: trimmed,
-        },
-        key,
-      );
+      const result = await decideClinicPlatformSourceAdoption(request, key);
       onDecided(result.currentDecision);
-      setPendingKey(undefined);
-      setPendingPayload(undefined);
+      setPendingOperation(undefined);
     } catch (error) {
-      if (error instanceof ClinicApiError && error.status === 409) {
-        setActionError("决策版本冲突，已请重新加载当前纳入状态。");
-        onConflictReload();
-        setPendingKey(undefined);
-        setPendingPayload(undefined);
-      } else if (error instanceof ClinicApiError && error.status === 503) {
-        // Keep actions mounted with pendingKey for explicit same-payload retry.
-        // Parent onUnavailable must not set adoptionLoadError (that unmounts).
-        setActionError(error.message);
-        onUnavailable(error.message);
+      if (isDefiniteAdoptionPreWriteRejection(error)) {
+        if (error instanceof ClinicApiError && error.status === 409) {
+          setActionError("决策版本冲突，已请重新加载当前纳入状态。");
+          onConflictReload();
+        } else {
+          setActionError(errorMessage(error));
+        }
+        setPendingOperation(undefined);
       } else {
+        // 503 / other 5xx / network / unparseable success body: keep identity.
         setActionError(errorMessage(error));
-        setPendingKey(undefined);
-        setPendingPayload(undefined);
+        if (error instanceof ClinicApiError && error.status === 503) {
+          onUnavailable(error.message);
+        }
       }
     } finally {
       setSubmitting(false);
@@ -283,6 +327,15 @@ function PlatformSourceAdoptionActions({
     adoption.status === "REVOKED";
   const canReject = adoption.status === "PENDING";
   const canRevoke = adoption.status === "ADOPTED";
+
+  function decisionDisabled(
+    decision: ClinicPlatformSourceAdoptionDecision,
+  ): boolean {
+    if (submitting) return true;
+    if (!unresolvedPending) return false;
+    // Only the original decision button may explicitly retry the snapshot.
+    return decision !== pendingDecision;
+  }
 
   return (
     <div aria-label="本诊所纳入决策">
@@ -323,16 +376,29 @@ function PlatformSourceAdoptionActions({
         本诊所适用范围（决策必填）
         <input
           id={applicabilityId}
-          value={applicability}
-          onChange={(event) => setApplicability(event.target.value)}
-          disabled={submitting}
+          value={pendingOperation?.request.applicability ?? applicability}
+          onChange={(event) => {
+            if (unresolvedPending) {
+              setActionError(
+                "原纳入决策结果未知，请重试原操作；不能修改适用范围。",
+              );
+              return;
+            }
+            setApplicability(event.target.value);
+          }}
+          disabled={submitting || unresolvedPending}
         />
       </label>
+      {unresolvedPending ? (
+        <p role="status">
+          原纳入操作结果未知，请重试原操作；适用范围与其他决策已锁定。
+        </p>
+      ) : null}
       <div>
         {canAdopt ? (
           <button
             type="button"
-            disabled={submitting}
+            disabled={decisionDisabled("ADOPT")}
             onClick={() => void submit("ADOPT")}
           >
             纳入本诊所（非签署/非开方/不启用候选）
@@ -341,7 +407,7 @@ function PlatformSourceAdoptionActions({
         {canReject ? (
           <button
             type="button"
-            disabled={submitting}
+            disabled={decisionDisabled("REJECT")}
             onClick={() => void submit("REJECT")}
           >
             拒绝纳入（非签署/非开方）
@@ -350,7 +416,7 @@ function PlatformSourceAdoptionActions({
         {canRevoke ? (
           <button
             type="button"
-            disabled={submitting}
+            disabled={decisionDisabled("REVOKE")}
             onClick={() => void submit("REVOKE")}
           >
             撤回纳入（非签署/非开方）
@@ -577,8 +643,8 @@ export function KnowledgeSourcesPanel() {
               void loadAdoptions();
             }}
             onUnavailable={() => {
-              // Write-unknown outcomes stay in the action panel so pendingKey
-              // survives; only adoption list/load failures set adoptionError.
+              // Write-unknown stays mounted so pendingOperation survives;
+              // only adoption list/load failures set adoptionError.
             }}
           />
           <ClinicSourcesSection view={view} />
