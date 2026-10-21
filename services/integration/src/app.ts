@@ -888,6 +888,12 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.clinicMedicalProfileRepository,
         }
       : {}),
+    ...(options.clinicPlatformSourceAdoptionStore
+      ? {
+          clinicPlatformSourceAdoptionStore:
+            options.clinicPlatformSourceAdoptionStore,
+        }
+      : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),

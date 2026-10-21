@@ -12,6 +12,7 @@ import {
   applyWesternInstructionBindingToCandidate,
   bindWesternDrugCandidateToReviewedInstruction,
 } from "../application/medication-candidate-instruction-binding.js";
+import { evaluateMedicationCandidateClinicalGate } from "../application/medication-candidate-clinical-gate.js";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
@@ -19,14 +20,18 @@ import type {
   ResourceScope,
 } from "../domain/authorization.js";
 import {
+  applyClinicalGateDenialToCandidate,
+  applyClinicalGateProofToCandidate,
   assembleMedicationCandidateResult,
   candidateIsSelectableForDraft,
   diagnosisQueryText,
   emptyMedicationCandidateResult,
   encounterConfirmedDiagnoses,
   medicationCandidateAbstention,
+  type MedicationCandidateItem,
   type MedicationCandidateResult,
 } from "../domain/medication-candidates.js";
+import type { ClinicPlatformSourceAdoptionStore } from "../ports/clinic-platform-source-adoption-store.js";
 import {
   assertCandidateKindAllowed,
   rxModeAllowsCandidateKind,
@@ -108,6 +113,8 @@ export interface MedicationCandidateRouteOptions {
   medicationCandidateApplyWriter?: MedicationCandidateApplyWriter;
   prescriptionDraftRepository?: PrescriptionDraftRepository;
   drugCatalogReader?: DrugCatalogReader;
+  /** C2: same adoption store as platform-source-adoptions (mapping+scope). */
+  clinicPlatformSourceAdoptionStore?: ClinicPlatformSourceAdoptionStore;
   now?: () => Date;
 }
 
@@ -593,6 +600,82 @@ export function registerMedicationCandidateRoutes(
         ),
       };
 
+      // C2: after 0480 + Safety assemble, sticky origin/adoption/scope gate.
+      if (
+        options.knowledgeReferenceCatalogRepository &&
+        result.candidates.some((c) => c.kind === "WESTERN_DRUG")
+      ) {
+        const reviewedForGate = await loadClinicReviewedDrugInstructions({
+          repository: options.knowledgeReferenceCatalogRepository,
+          tenantId: context.tenantId,
+          clinicId: context.clinicId,
+        });
+        const diagnosisCodings = diagnoses.flatMap((item) => item.code);
+        const gated: MedicationCandidateItem[] = [];
+        for (const candidate of result.candidates) {
+          if (
+            candidate.kind !== "WESTERN_DRUG" ||
+            candidate.instructionStatus !== "CONFIRMED"
+          ) {
+            gated.push(candidate);
+            continue;
+          }
+          if (!options.clinicPlatformSourceAdoptionStore) {
+            gated.push(
+              applyClinicalGateDenialToCandidate(candidate, {
+                code: "PLATFORM_SOURCE_ADOPTION_STORE_UNCONFIGURED",
+                message:
+                  "诊所平台来源纳入/适用范围尚未配置，不能点选平台候选。手工开方仍可用。",
+              }),
+            );
+            continue;
+          }
+          const binding = bindWesternDrugCandidateToReviewedInstruction({
+            tenantId: context.tenantId,
+            clinicId: context.clinicId,
+            candidate: {
+              kind: candidate.kind,
+              code: candidate.code,
+              evidence: candidate.evidence,
+            },
+            reviewedInstructions: reviewedForGate,
+          });
+          if (binding.status !== "CONFIRMED") {
+            gated.push(
+              applyClinicalGateDenialToCandidate(candidate, {
+                code: "INSTRUCTION_BINDING_NOT_ESTABLISHED",
+                message: "说明书绑定未确认，不能点选平台候选。",
+              }),
+            );
+            continue;
+          }
+          const gate = await evaluateMedicationCandidateClinicalGate({
+            adoptionStore: options.clinicPlatformSourceAdoptionStore,
+            tenantId: context.tenantId,
+            clinicId: context.clinicId,
+            actorId: principal.id,
+            correlationId: request.id,
+            instruction: binding.instruction,
+            confirmedDiagnoses: diagnosisCodings,
+            ...(snapshot.patientContext.ageYears !== undefined
+              ? { ageYears: snapshot.patientContext.ageYears }
+              : {}),
+            now: capturedAt,
+          });
+          if (!gate.ok) {
+            gated.push(
+              applyClinicalGateDenialToCandidate(candidate, {
+                code: gate.code,
+                message: gate.message,
+              }),
+            );
+            continue;
+          }
+          gated.push(applyClinicalGateProofToCandidate(candidate, gate.proof));
+        }
+        result = { ...result, candidates: gated };
+      }
+
       try {
         await audit.recordGeneration({
           event: "L4_MEDICATION_CANDIDATE_GENERATED",
@@ -792,6 +875,22 @@ export function registerMedicationCandidateRoutes(
         options.knowledgeReferenceCatalogRepository &&
         candidate.kind === "WESTERN_DRUG"
       ) {
+        if (!candidate.clinicalGateProof) {
+          throw new AppError(
+            409,
+            "CLINICAL_GATE_PROOF_MISSING",
+            "旧运行缺少临床门禁证明，不能点选；请重新生成用药候选。手工开方仍可用。",
+            false,
+          );
+        }
+        if (!options.clinicPlatformSourceAdoptionStore) {
+          throw new AppError(
+            503,
+            "PLATFORM_SOURCE_ADOPTION_STORE_UNCONFIGURED",
+            "诊所平台来源纳入/适用范围尚未配置，不能点选平台候选。手工开方仍可用。",
+            false,
+          );
+        }
         const reviewedInstructions = await loadClinicReviewedDrugInstructions({
           repository: options.knowledgeReferenceCatalogRepository,
           tenantId: context.tenantId,
@@ -807,32 +906,55 @@ export function registerMedicationCandidateRoutes(
           },
           reviewedInstructions,
         });
-        if (binding.status === "CONFIRMED") {
-          const indication = matchInstructionIndications({
-            confirmedDiagnoses: diagnosisCodings,
-            indications: binding.instruction.indications,
-          });
-          if (indication.outcome === "ABSTAIN") {
-            throw new AppError(409, indication.code, indication.message, false);
-          }
-          const dosage = adultDosageAppliesToPatient({
-            ...(snapshot.patientContext.ageYears !== undefined
-              ? { ageYears: snapshot.patientContext.ageYears }
-              : {}),
-          });
-          if (dosage.outcome === "ABSTAIN") {
-            throw new AppError(409, dosage.code, dosage.message, false);
-          }
-          usageFromInstruction = {
-            doseAmount: binding.catalogBoundUsage.doseAmount,
-            doseUnit: binding.catalogBoundUsage.doseUnit,
-            route: binding.catalogBoundUsage.route,
-            frequency: binding.catalogBoundUsage.frequency,
-            ...(binding.catalogBoundUsage.durationDays !== undefined
-              ? { durationDays: binding.catalogBoundUsage.durationDays }
-              : {}),
-          };
+        if (binding.status !== "CONFIRMED") {
+          throw new AppError(
+            409,
+            "INSTRUCTION_BINDING_NOT_ESTABLISHED",
+            "说明书绑定未确认，不能点选平台候选。",
+            false,
+          );
         }
+        const indication = matchInstructionIndications({
+          confirmedDiagnoses: diagnosisCodings,
+          indications: binding.instruction.indications,
+        });
+        if (indication.outcome === "ABSTAIN") {
+          throw new AppError(409, indication.code, indication.message, false);
+        }
+        const dosage = adultDosageAppliesToPatient({
+          ...(snapshot.patientContext.ageYears !== undefined
+            ? { ageYears: snapshot.patientContext.ageYears }
+            : {}),
+        });
+        if (dosage.outcome === "ABSTAIN") {
+          throw new AppError(409, dosage.code, dosage.message, false);
+        }
+        const gate = await evaluateMedicationCandidateClinicalGate({
+          adoptionStore: options.clinicPlatformSourceAdoptionStore,
+          tenantId: context.tenantId,
+          clinicId: context.clinicId,
+          actorId: principal.id,
+          correlationId: request.id,
+          instruction: binding.instruction,
+          confirmedDiagnoses: diagnosisCodings,
+          ...(snapshot.patientContext.ageYears !== undefined
+            ? { ageYears: snapshot.patientContext.ageYears }
+            : {}),
+          pinnedProof: candidate.clinicalGateProof,
+          now: capturedAt,
+        });
+        if (!gate.ok) {
+          throw new AppError(409, gate.code, gate.message, false);
+        }
+        usageFromInstruction = {
+          doseAmount: binding.catalogBoundUsage.doseAmount,
+          doseUnit: binding.catalogBoundUsage.doseUnit,
+          route: binding.catalogBoundUsage.route,
+          frequency: binding.catalogBoundUsage.frequency,
+          ...(binding.catalogBoundUsage.durationDays !== undefined
+            ? { durationDays: binding.catalogBoundUsage.durationDays }
+            : {}),
+        };
       }
 
       const doseUnit = (usageFromInstruction.doseUnit ??

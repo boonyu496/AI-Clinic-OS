@@ -13,6 +13,7 @@ import type {
   DrugIndication,
   StructuredDrugInstruction,
 } from "./knowledge-drug-instruction.js";
+import type { MedicationCandidateClinicalGateProof } from "./clinic-product-instruction-clinical-scope.js";
 import {
   adultDosageAppliesToPatient,
   matchInstructionIndications,
@@ -146,11 +147,48 @@ export interface MedicationCandidateItem {
     frequency: string;
     durationDays?: string | undefined;
   };
+  /** Non-patient C2 gate proof pinned at generation for apply TOCTOU. */
+  clinicalGateProof?: MedicationCandidateClinicalGateProof;
   selectable: boolean;
   draftOnly: true;
   formalState: "blocked";
   isL4: true;
   assistanceOnly: true;
+}
+
+/** Sticky clinical-gate deny: never upgrades selectable to true. */
+export function applyClinicalGateDenialToCandidate(
+  item: MedicationCandidateItem,
+  denial: { code: string; message: string },
+): MedicationCandidateItem {
+  return {
+    ...item,
+    selectable: false,
+    clinicalGateProof: undefined,
+    safety: {
+      ...item.safety,
+      l4Overall: "ABSTAINED",
+      l4SafetyPassed: false,
+      findings: [
+        ...item.safety.findings,
+        {
+          checkKind: "CLINICAL_GATE",
+          outcome: "ABSTAIN",
+          code: denial.code,
+        },
+      ],
+    },
+  };
+}
+
+export function applyClinicalGateProofToCandidate(
+  item: MedicationCandidateItem,
+  proof: MedicationCandidateClinicalGateProof,
+): MedicationCandidateItem {
+  if (!item.selectable) {
+    return { ...item, clinicalGateProof: proof };
+  }
+  return { ...item, clinicalGateProof: proof };
 }
 
 export interface MedicationCandidateAbstention {

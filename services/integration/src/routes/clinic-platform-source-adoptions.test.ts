@@ -685,4 +685,182 @@ describe("clinic platform source adoptions routes", () => {
     });
     expect(nurseDenied.statusCode).toBe(403);
   });
+
+  it("instruction-clinical-scopes require scope store; physician only; suggestions stay false", async () => {
+    const RELEASE_ID = "11111111-1111-4111-8111-111111111111";
+    const INSTRUCTION_ID = "22222222-2222-4222-8222-222222222222";
+    const STRUCT_SHA = "b".repeat(64);
+    const withoutScope = appWith(
+      new InMemoryClinicPlatformSourceAdoptionStore(),
+      doctor("cli-a"),
+    );
+    const missing = await withoutScope.inject({
+      method: "GET",
+      url: `/v1/clinic/platform-source-adoptions/instruction-clinical-scopes?knowledgeReleaseId=${RELEASE_ID}&instructionId=${INSTRUCTION_ID}`,
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(missing.statusCode).toBe(503);
+    expect(missing.json().error.code).toBe("CLINICAL_SCOPE_STORE_UNCONFIGURED");
+
+    const fakeClinicalScopes = {
+      async getScope() {
+        return {
+          ok: true as const,
+          scope: {
+            knowledgeReleaseId: RELEASE_ID,
+            instructionId: INSTRUCTION_ID,
+            status: null,
+            revision: 0,
+            unbound: true,
+            catalogKind: null,
+            sourceId: null,
+            versionId: null,
+            contentSha256: null,
+            mappingRevision: null,
+            instructionStructuredContentSha256: null,
+            reviewedBy: null,
+            reviewedAt: null,
+            indicationIcd10Codes: [] as const,
+            scopePayloadSha256: null,
+            practitionerReference: null,
+            actorId: null,
+            decidedAt: null,
+            effectiveForClinic: false,
+            clinicalSuggestionsEnabled: false as const,
+            ownershipScope: "CLINIC" as const,
+            isPatientRecord: false as const,
+            notice:
+              "说明书临床适用范围不是纳入、来源映射、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+          },
+          authoritySnapshot: null,
+        };
+      },
+      async decide(input: {
+        decision: string;
+        indicationIcd10Codes: readonly string[] | null;
+      }) {
+        return {
+          ok: true as const,
+          replayed: false,
+          decisionReceipt: {
+            operationId: "op-scope-route",
+            decision: input.decision,
+            fromStatus: null,
+            toStatus: "CONFIRMED" as const,
+            fromRevision: 0,
+            toRevision: 1,
+            knowledgeReleaseId: RELEASE_ID,
+            instructionId: INSTRUCTION_ID,
+            catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+            sourceId: "ref-product-1",
+            versionId: "ver-product-1",
+            contentSha256: PRODUCT_SHA,
+            mappingRevision: 1,
+            instructionStructuredContentSha256: STRUCT_SHA,
+            reviewedBy: "independent-reviewer",
+            reviewedAt: "2026-09-01T00:00:00.000Z",
+            indicationIcd10Codes: input.indicationIcd10Codes ?? ["J06.9"],
+            scopePayloadSha256: "c".repeat(64),
+            practitionerReference: ROLE,
+            actorId: "doctor-cli-a",
+            decidedAt: NOW.toISOString(),
+            correlationId: "corr-scope",
+          },
+          currentScope: {
+            knowledgeReleaseId: RELEASE_ID,
+            instructionId: INSTRUCTION_ID,
+            status: "CONFIRMED" as const,
+            revision: 1,
+            unbound: false,
+            catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+            sourceId: "ref-product-1",
+            versionId: "ver-product-1",
+            contentSha256: PRODUCT_SHA,
+            mappingRevision: 1,
+            instructionStructuredContentSha256: STRUCT_SHA,
+            reviewedBy: "independent-reviewer",
+            reviewedAt: "2026-09-01T00:00:00.000Z",
+            indicationIcd10Codes: input.indicationIcd10Codes ?? ["J06.9"],
+            scopePayloadSha256: "c".repeat(64),
+            practitionerReference: ROLE,
+            actorId: "doctor-cli-a",
+            decidedAt: NOW.toISOString(),
+            effectiveForClinic: true,
+            clinicalSuggestionsEnabled: false as const,
+            ownershipScope: "CLINIC" as const,
+            isPatientRecord: false as const,
+            notice:
+              "说明书临床适用范围不是纳入、来源映射、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+          },
+        };
+      },
+    };
+    const store = new InMemoryClinicPlatformSourceAdoptionStore();
+    (
+      store as InMemoryClinicPlatformSourceAdoptionStore & {
+        clinicalScopes: typeof fakeClinicalScopes;
+      }
+    ).clinicalScopes = fakeClinicalScopes;
+    const app = appWith(store, doctor("cli-a"));
+    const listed = await app.inject({
+      method: "GET",
+      url: `/v1/clinic/platform-source-adoptions/instruction-clinical-scopes?knowledgeReleaseId=${RELEASE_ID}&instructionId=${INSTRUCTION_ID}`,
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+      },
+    });
+    expect(listed.statusCode).toBe(200);
+    expect(listed.json().data.clinicalSuggestionsEnabled).toBe(false);
+    expect(listed.json().data.scope.unbound).toBe(true);
+
+    const confirmed = await app.inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions/instruction-clinical-scopes",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "scope-confirm-001",
+      },
+      payload: {
+        knowledgeReleaseId: RELEASE_ID,
+        instructionId: INSTRUCTION_ID,
+        decision: "CONFIRM",
+        expectedRevision: 0,
+        expectedMappingRevision: 1,
+        expectedInstructionStructuredContentSha256: STRUCT_SHA,
+        expectedReviewedBy: "independent-reviewer",
+        expectedReviewedAt: "2026-09-01T00:00:00.000Z",
+        indicationIcd10Codes: ["J06.9"],
+      },
+    });
+    expect(confirmed.statusCode).toBe(200);
+    expect(confirmed.json().data.clinicalSuggestionsEnabled).toBe(false);
+    expect(confirmed.json().data.notice).toMatch(/不是签署/);
+
+    const nurseDenied = await appWith(store, nurse("cli-a")).inject({
+      method: "POST",
+      url: "/v1/clinic/platform-source-adoptions/instruction-clinical-scopes",
+      headers: {
+        "x-tenant-id": "ten-adoption",
+        "x-clinic-id": "cli-a",
+        "idempotency-key": "scope-nurse-001",
+      },
+      payload: {
+        knowledgeReleaseId: RELEASE_ID,
+        instructionId: INSTRUCTION_ID,
+        decision: "CONFIRM",
+        expectedRevision: 0,
+        expectedMappingRevision: 1,
+        expectedInstructionStructuredContentSha256: STRUCT_SHA,
+        expectedReviewedBy: "independent-reviewer",
+        expectedReviewedAt: "2026-09-01T00:00:00.000Z",
+        indicationIcd10Codes: ["J06.9"],
+      },
+    });
+    expect(nurseDenied.statusCode).toBe(403);
+  });
 });

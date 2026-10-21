@@ -4625,6 +4625,239 @@ export async function decideClinicPlatformSourceAdoption(
   return response.data;
 }
 
+export type ClinicInstructionOriginMappingStatus = "BOUND" | "REVOKED";
+
+export type ClinicInstructionOriginMappingDecision = "CONFIRM" | "REVOKE";
+
+export interface ClinicInstructionOriginMapping {
+  knowledgeReleaseId: string;
+  instructionId: string;
+  status: ClinicInstructionOriginMappingStatus | null;
+  revision: number;
+  unbound: boolean;
+  catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" | null;
+  sourceId: string | null;
+  versionId: string | null;
+  contentSha256: string | null;
+  practitionerReference: string | null;
+  actorId: string | null;
+  decidedAt: string | null;
+  currentlyEffective: boolean;
+  platformGate: ClinicPlatformSourceAdoptionPlatformGate | null;
+  clinicalSuggestionsEnabled: false;
+  ownershipScope: "CLINIC";
+  isPatientRecord: false;
+  notice: string;
+}
+
+export interface ClinicInstructionOriginMappingGetView {
+  mapping: ClinicInstructionOriginMapping;
+  clinicalSuggestionsEnabled: false;
+  isPatientRecord: false;
+  notice: string;
+}
+
+export type ClinicInstructionOriginMappingConfirmRequest = {
+  knowledgeReleaseId: string;
+  instructionId: string;
+  decision: "CONFIRM";
+  expectedRevision: number;
+  sourceId: string;
+  versionId: string;
+  contentSha256: string;
+};
+
+export type ClinicInstructionOriginMappingRevokeRequest = {
+  knowledgeReleaseId: string;
+  instructionId: string;
+  decision: "REVOKE";
+  expectedRevision: number;
+};
+
+export type ClinicInstructionOriginMappingDecideRequest =
+  | ClinicInstructionOriginMappingConfirmRequest
+  | ClinicInstructionOriginMappingRevokeRequest;
+
+export interface ClinicInstructionOriginMappingDecideView {
+  ok: true;
+  replayed: boolean;
+  decisionReceipt: {
+    operationId: string;
+    decision: ClinicInstructionOriginMappingDecision;
+    toStatus: ClinicInstructionOriginMappingStatus;
+    toRevision: number;
+    knowledgeReleaseId: string;
+    instructionId: string;
+  };
+  currentMapping: ClinicInstructionOriginMapping;
+  clinicalSuggestionsEnabled: false;
+  isPatientRecord: false;
+  notice: string;
+}
+
+export async function getClinicInstructionOriginMapping(input: {
+  knowledgeReleaseId: string;
+  instructionId: string;
+}): Promise<ClinicInstructionOriginMappingGetView> {
+  const query = `?knowledgeReleaseId=${encodeURIComponent(input.knowledgeReleaseId)}&instructionId=${encodeURIComponent(input.instructionId)}`;
+  const response = await apiRequest<{
+    data: ClinicInstructionOriginMappingGetView;
+  }>(
+    `/v1/clinic/platform-source-adoptions/instruction-origin-mappings${query}`,
+  );
+  return response.data;
+}
+
+export async function decideClinicInstructionOriginMapping(
+  body: ClinicInstructionOriginMappingDecideRequest,
+  idempotencyKey: string,
+): Promise<ClinicInstructionOriginMappingDecideView> {
+  const response = await apiRequest<{
+    data: ClinicInstructionOriginMappingDecideView;
+  }>("/v1/clinic/platform-source-adoptions/instruction-origin-mappings", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(body),
+  });
+  return response.data;
+}
+
+export type ClinicProductInstructionClinicalScopeStatus =
+  "CONFIRMED" | "REVOKED";
+
+export type ClinicProductInstructionClinicalScopeDecision =
+  "CONFIRM" | "REVOKE";
+
+export interface ClinicProductInstructionClinicalScope {
+  knowledgeReleaseId: string;
+  instructionId: string;
+  status: ClinicProductInstructionClinicalScopeStatus | null;
+  revision: number;
+  unbound: boolean;
+  catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" | null;
+  sourceId: string | null;
+  versionId: string | null;
+  contentSha256: string | null;
+  mappingRevision: number | null;
+  instructionStructuredContentSha256: string | null;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  indicationIcd10Codes: readonly string[];
+  scopePayloadSha256: string | null;
+  practitionerReference: string | null;
+  actorId: string | null;
+  decidedAt: string | null;
+  effectiveForClinic: boolean;
+  clinicalSuggestionsEnabled: false;
+  ownershipScope: "CLINIC";
+  isPatientRecord: false;
+  notice: string;
+}
+
+export interface ClinicProductInstructionClinicalScopeAuthoritySnapshot {
+  knowledgeReleaseId: string;
+  instructionId: string;
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  instructionStructuredContentSha256: string;
+  supportedIndicationIcd10Codes: readonly string[];
+  genericName: string;
+  manufacturer: string | null;
+  strength: string | null;
+  dosageForm: string | null;
+  versionLabel: string;
+  sourceFileSha256: string | null;
+  mappingStatus: "BOUND" | "REVOKED" | null;
+  mappingRevision: number | null;
+  catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" | null;
+  sourceId: string | null;
+  versionId: string | null;
+  contentSha256: string | null;
+  adoptionEffectiveForClinic: boolean;
+}
+
+export interface ClinicProductInstructionClinicalScopeGetView {
+  scope: ClinicProductInstructionClinicalScope;
+  authoritySnapshot: ClinicProductInstructionClinicalScopeAuthoritySnapshot | null;
+  clinicalSuggestionsEnabled: false;
+  isPatientRecord: false;
+  notice?: string;
+}
+
+export type ClinicProductInstructionClinicalScopeConfirmRequest = {
+  knowledgeReleaseId: string;
+  instructionId: string;
+  decision: "CONFIRM";
+  expectedRevision: number;
+  expectedMappingRevision: number;
+  expectedInstructionStructuredContentSha256: string;
+  expectedReviewedBy: string;
+  expectedReviewedAt: string;
+  indicationIcd10Codes: string[];
+};
+
+export type ClinicProductInstructionClinicalScopeRevokeRequest = {
+  knowledgeReleaseId: string;
+  instructionId: string;
+  decision: "REVOKE";
+  expectedRevision: number;
+};
+
+export type ClinicProductInstructionClinicalScopeDecideRequest =
+  | ClinicProductInstructionClinicalScopeConfirmRequest
+  | ClinicProductInstructionClinicalScopeRevokeRequest;
+
+export interface ClinicProductInstructionClinicalScopeDecideView {
+  ok: true;
+  replayed: boolean;
+  decisionReceipt: {
+    operationId: string;
+    decision: ClinicProductInstructionClinicalScopeDecision;
+    toStatus: ClinicProductInstructionClinicalScopeStatus;
+    toRevision: number;
+    knowledgeReleaseId: string;
+    instructionId: string;
+  };
+  currentScope: ClinicProductInstructionClinicalScope;
+  clinicalSuggestionsEnabled: false;
+  isPatientRecord: false;
+  notice: string;
+}
+
+export async function getClinicProductInstructionClinicalScope(input: {
+  knowledgeReleaseId: string;
+  instructionId: string;
+}): Promise<ClinicProductInstructionClinicalScopeGetView> {
+  const query = `?knowledgeReleaseId=${encodeURIComponent(input.knowledgeReleaseId)}&instructionId=${encodeURIComponent(input.instructionId)}`;
+  const response = await apiRequest<{
+    data: ClinicProductInstructionClinicalScopeGetView;
+  }>(
+    `/v1/clinic/platform-source-adoptions/instruction-clinical-scopes${query}`,
+  );
+  return response.data;
+}
+
+export async function decideClinicProductInstructionClinicalScope(
+  body: ClinicProductInstructionClinicalScopeDecideRequest,
+  idempotencyKey: string,
+): Promise<ClinicProductInstructionClinicalScopeDecideView> {
+  const response = await apiRequest<{
+    data: ClinicProductInstructionClinicalScopeDecideView;
+  }>("/v1/clinic/platform-source-adoptions/instruction-clinical-scopes", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(body),
+  });
+  return response.data;
+}
+
 export function mapPlatformSourceKindToAdoptionCatalogKind(
   sourceKind: string,
 ): Exclude<
@@ -4682,6 +4915,43 @@ export interface KnowledgeReleaseDetailView {
 export async function listKnowledgeReleases(): Promise<KnowledgeReleaseListView> {
   const response = await apiRequest<{ data: KnowledgeReleaseListView }>(
     "/v1/knowledge/releases",
+  );
+  return response.data;
+}
+
+export interface KnowledgeDrugInstructionIndication {
+  text: string;
+  icd10Code?: string;
+}
+
+export interface KnowledgeDrugInstructionListItem {
+  id: string;
+  releaseId: string;
+  drugCode: string;
+  genericName: string;
+  manufacturer: string | null;
+  strength: string | null;
+  dosageForm: string | null;
+  versionLabel: string;
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  sourceFileSha256: string | null;
+  indications: readonly KnowledgeDrugInstructionIndication[];
+  approvalNumber: string | null;
+}
+
+export interface KnowledgeDrugInstructionListView {
+  instructions: KnowledgeDrugInstructionListItem[];
+  isPatientRecord: false;
+  isL4: false;
+}
+
+export async function listKnowledgeReleaseDrugInstructions(
+  releaseId: string,
+): Promise<KnowledgeDrugInstructionListView> {
+  const response = await apiRequest<{ data: KnowledgeDrugInstructionListView }>(
+    `/v1/knowledge/releases/${encodeURIComponent(releaseId)}/drug-instructions`,
   );
   return response.data;
 }

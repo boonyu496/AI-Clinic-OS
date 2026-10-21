@@ -26,10 +26,16 @@ import {
   medicationInstructionStructuredContentSha256,
   type ProposedMedicationCandidate,
 } from "../domain/medication-candidates.js";
+import {
+  clinicalScopeInstructionStructuredContentSha256,
+  hashClinicalScopeBindingPayload,
+  normalizeScopeIndicationCodes,
+} from "../domain/clinic-product-instruction-clinical-scope.js";
 import type { StructuredDrugInstruction } from "../domain/knowledge-drug-instruction.js";
 import { prescriptionUiCopy } from "../domain/prescription.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
+import type { ClinicPlatformSourceAdoptionStore } from "../ports/clinic-platform-source-adoption-store.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { MedicationCandidateProposer } from "../ports/medication-candidate-proposer.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
@@ -45,6 +51,9 @@ const headers = {
 const CATALOG_ID = "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101";
 /** Assumed reviewed fixture metadata only; not a real licensed source claim. */
 const ASSUMED_INSTRUCTION_SOURCE_FILE_SHA = "f1".repeat(32);
+const PLATFORM_PRODUCT_SOURCE_ID = "ref-product-fixture";
+const PLATFORM_PRODUCT_VERSION_ID = "ver-product-fixture";
+const PLATFORM_PRODUCT_CONTENT_SHA = "ab".repeat(32);
 
 function assumedReviewedInstructionFields<
   T extends {
@@ -85,6 +94,160 @@ function assumedInstructionEvidence(
     clinicId: "clinic-a",
     reviewStatus: "APPROVED",
   });
+}
+
+/**
+ * Typed fake adoption store: BOUND mapping + ADOPTED product + CONFIRMED scope
+ * matching the fixture instruction so western generate/apply can pass C2 gate.
+ */
+function passingClinicPlatformAdoptionStoreForInstruction(
+  fixture: Parameters<typeof assumedReviewedInstructionFields>[0],
+): ClinicPlatformSourceAdoptionStore {
+  const withSource = assumedReviewedInstructionFields(fixture);
+  const full: StructuredDrugInstruction = {
+    ...withSource,
+    tenantId: "tenant-a",
+    clinicId: "clinic-a",
+    reviewStatus: "APPROVED",
+  };
+  const digest = clinicalScopeInstructionStructuredContentSha256(full);
+  const indicationIcd10Codes = normalizeScopeIndicationCodes(
+    full.indications
+      .map((item) => item.icd10Code)
+      .filter(
+        (code): code is string =>
+          typeof code === "string" && code.trim().length > 0,
+      ),
+  );
+  const scopePayloadSha256 = hashClinicalScopeBindingPayload({
+    tenantId: "tenant-a",
+    clinicId: "clinic-a",
+    knowledgeReleaseId: full.releaseId,
+    instructionId: full.id,
+    catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+    sourceId: PLATFORM_PRODUCT_SOURCE_ID,
+    versionId: PLATFORM_PRODUCT_VERSION_ID,
+    contentSha256: PLATFORM_PRODUCT_CONTENT_SHA,
+    mappingRevision: 1,
+    instructionStructuredContentSha256: digest,
+    reviewedBy: full.reviewedBy!,
+    reviewedAt: full.reviewedAt!,
+    indicationIcd10Codes,
+  });
+  const decidedAt = "2026-10-21T12:00:00.000Z";
+
+  const instructionOriginMappings = {
+    async getMapping() {
+      return {
+        ok: true as const,
+        mapping: {
+          knowledgeReleaseId: full.releaseId,
+          instructionId: full.id,
+          status: "BOUND" as const,
+          revision: 1,
+          unbound: false,
+          catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+          sourceId: PLATFORM_PRODUCT_SOURCE_ID,
+          versionId: PLATFORM_PRODUCT_VERSION_ID,
+          contentSha256: PLATFORM_PRODUCT_CONTENT_SHA,
+          practitionerReference: "PractitionerRole/doctor-1",
+          actorId: "doctor-1",
+          decidedAt,
+          currentlyEffective: true,
+          platformGate: null,
+          clinicalSuggestionsEnabled: false as const,
+          ownershipScope: "CLINIC" as const,
+          isPatientRecord: false as const,
+          notice:
+            "说明书来源映射不是纳入、适用性确认、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+        },
+      };
+    },
+    async decide() {
+      throw new Error("not used in medication candidate route tests");
+    },
+  };
+
+  const clinicalScopes = {
+    async getScope() {
+      return {
+        ok: true as const,
+        scope: {
+          knowledgeReleaseId: full.releaseId,
+          instructionId: full.id,
+          status: "CONFIRMED" as const,
+          revision: 1,
+          unbound: false,
+          catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+          sourceId: PLATFORM_PRODUCT_SOURCE_ID,
+          versionId: PLATFORM_PRODUCT_VERSION_ID,
+          contentSha256: PLATFORM_PRODUCT_CONTENT_SHA,
+          mappingRevision: 1,
+          instructionStructuredContentSha256: digest,
+          reviewedBy: full.reviewedBy!,
+          reviewedAt: full.reviewedAt!,
+          indicationIcd10Codes,
+          scopePayloadSha256,
+          practitionerReference: "PractitionerRole/doctor-1",
+          actorId: "doctor-1",
+          decidedAt,
+          effectiveForClinic: true,
+          clinicalSuggestionsEnabled: false as const,
+          ownershipScope: "CLINIC" as const,
+          isPatientRecord: false as const,
+          notice:
+            "说明书临床适用范围不是纳入、来源映射、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+        },
+        authoritySnapshot: null,
+      };
+    },
+    async decide() {
+      throw new Error("not used in medication candidate route tests");
+    },
+  };
+
+  return {
+    instructionOriginMappings,
+    clinicalScopes,
+    async listAdoptions() {
+      return {
+        ok: true as const,
+        adoptions: [
+          {
+            catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+            sourceId: PLATFORM_PRODUCT_SOURCE_ID,
+            versionId: PLATFORM_PRODUCT_VERSION_ID,
+            contentSha256: PLATFORM_PRODUCT_CONTENT_SHA,
+            status: "ADOPTED" as const,
+            revision: 1,
+            applicability: "unit fixture",
+            decisionNote: null,
+            practitionerReference: "PractitionerRole/doctor-1",
+            actorId: "doctor-1",
+            decidedAt,
+            effectiveForClinic: true,
+            clinicalSuggestionsEnabled: false as const,
+            platformGate: {
+              currentlyEligible: true,
+              ready: true,
+              catalogState: "ready" as const,
+              abstentionCode: null,
+              abstentionMessage: null,
+              reason: null,
+            },
+            ownershipScope: "CLINIC" as const,
+            isPatientRecord: false as const,
+          },
+        ],
+      };
+    },
+    async decide() {
+      throw new Error("not used in medication candidate route tests");
+    },
+    async listProductInstructionVersions() {
+      return { ok: true as const, versions: [] };
+    },
+  };
 }
 
 afterEach(async () => {
@@ -825,6 +988,8 @@ describe("medication candidate API", () => {
       knowledgeReferenceCatalogRepository: catalogRepo,
       medicationCandidateRunRepository: runs,
       prescriptionDraftRepository: drafts,
+      clinicPlatformSourceAdoptionStore:
+        passingClinicPlatformAdoptionStoreForInstruction(applyOkInstruction),
       medicationCandidateProposer: proposerOf([
         {
           candidateId: "l4:para",
@@ -868,6 +1033,262 @@ describe("medication candidate API", () => {
     expect(
       vi.mocked(drafts.saveDraft).mock.calls[0]?.[0].draft.sourceType,
     ).toBe("AI_GENERATED");
+  });
+
+  it("denies western selectable when clinicPlatformSourceAdoptionStore is missing", async () => {
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "11111111-2222-3333-4444-555555555555";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2024V1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        status: "STAGED",
+        reviewStatus: "DRAFT",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: null,
+        reviewedAt: null,
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "22222222-3333-4444-5555-666666666666",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_IMPORTED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-inst",
+        datasetId: "instruction-set",
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+    const missingStoreInstruction = assumedReviewedInstructionFields({
+      id: "33333333-4444-5555-6666-777777777777",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "发热、轻中度疼痛", icd10Code: "J06.9" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+        maxDurationDays: 7,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
+    await saveReviewedInstructionTestFixture(catalogRepo, {
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          ...missingStoreInstruction,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para-no-store",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          catalogItemId: CATALOG_ID,
+          evidence: [assumedInstructionEvidence(missingStoreInstruction)],
+          catalogBoundUsage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            durationDays: "3",
+          },
+        },
+      ]),
+      drugCatalogReader: drugCatalogReader({
+        ...catalogItem(),
+        clinicalCode: "PARACETAMOL",
+        name: "对乙酰氨基酚片",
+      }),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const candidate = generated.json().data.candidates[0];
+    expect(candidate.selectable).toBe(false);
+    expect(candidate.safety.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "CLINICAL_GATE",
+          outcome: "ABSTAIN",
+          code: "PLATFORM_SOURCE_ADOPTION_STORE_UNCONFIGURED",
+        }),
+      ]),
+    );
+  });
+
+  it("rejects apply when stored western candidate lacks clinicalGateProof", async () => {
+    const runs = new InMemoryMedicationCandidateRunRepository();
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "11111111-2222-3333-4444-555555555599";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2024V1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "d".repeat(64),
+        rowCount: 1,
+        status: "STAGED",
+        reviewStatus: "DRAFT",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: null,
+        reviewedAt: null,
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "22222222-3333-4444-5555-666666666699",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_IMPORTED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-proof-missing",
+        datasetId: "instruction-set",
+        contentSha256: "d".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+    const proofMissingInstruction = assumedReviewedInstructionFields({
+      id: "33333333-4444-5555-6666-777777777799",
+      releaseId,
+      drugCode: "PARACETAMOL",
+      genericName: "对乙酰氨基酚片",
+      indications: [{ text: "发热", icd10Code: "J06.9" }],
+      contraindications: [{ text: "严重肝功能不全" }],
+      adultDosage: {
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        minDurationDays: 3,
+      },
+      sourceName: "官方说明书范本",
+      versionLabel: "2024V1",
+    });
+    await saveReviewedInstructionTestFixture(catalogRepo, {
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          ...proofMissingInstruction,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    await runs.save({
+      runId: "missing-proof-run",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      encounterId: "encounter-7",
+      patientId: "patient-7",
+      createdAt: "2026-09-18T00:00:00.000Z",
+      candidates: [
+        {
+          candidateId: "l4:para-no-proof",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          catalogItemId: CATALOG_ID,
+          evidence: [assumedInstructionEvidence(proofMissingInstruction)],
+          safety: {
+            engineVersion: "1",
+            rulePackId: "p0",
+            rulePackVersion: "1",
+            rulePackContentHash: "a".repeat(64),
+            rulePackProductionPinned: true,
+            engineOverall: "PASS",
+            l4Overall: "PASS",
+            l4SafetyPassed: true,
+            findings: [],
+          },
+          instructionStatus: "CONFIRMED",
+          selectable: true,
+          draftOnly: true,
+          formalState: "blocked",
+          isL4: true,
+          assistanceOnly: true,
+        },
+      ],
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      medicationCandidateRunRepository: runs,
+      prescriptionDraftRepository: drafts,
+      clinicPlatformSourceAdoptionStore:
+        passingClinicPlatformAdoptionStoreForInstruction(
+          proofMissingInstruction,
+        ),
+      drugCatalogReader: drugCatalogReader({
+        ...catalogItem(),
+        clinicalCode: "PARACETAMOL",
+        name: "对乙酰氨基酚片",
+      }),
+    });
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:para-no-proof/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-no-proof" },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(applied.json().error.code).toBe("CLINICAL_GATE_PROOF_MISSING");
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
   });
 
   it("degrades when knowledge retrieval is unconfigured and does not block the route contract", async () => {
@@ -1178,6 +1599,8 @@ describe("medication candidate API", () => {
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalogRepo,
       prescriptionDraftRepository: drafts,
+      clinicPlatformSourceAdoptionStore:
+        passingClinicPlatformAdoptionStoreForInstruction(enrichInstruction),
       medicationCandidateProposer: proposerOf([
         {
           candidateId: "l4:amox",
@@ -2173,6 +2596,8 @@ describe("medication candidate API", () => {
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalogRepo,
       prescriptionDraftRepository: drafts,
+      clinicPlatformSourceAdoptionStore:
+        passingClinicPlatformAdoptionStoreForInstruction(aspirinInstruction),
       medicationCandidateProposer: proposerOf([
         {
           candidateId: "l4:aspirin-dup",
@@ -2330,6 +2755,10 @@ describe("medication candidate API", () => {
       }),
       knowledgeReferenceCatalogRepository: catalogRepo,
       prescriptionDraftRepository: drafts,
+      clinicPlatformSourceAdoptionStore:
+        passingClinicPlatformAdoptionStoreForInstruction(
+          warfarinObsInstruction,
+        ),
       medicationCandidateProposer: proposerOf([
         {
           candidateId: "l4:para-obs",
@@ -2467,6 +2896,8 @@ describe("medication candidate API", () => {
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalogRepo,
       prescriptionDraftRepository: drafts,
+      clinicPlatformSourceAdoptionStore:
+        passingClinicPlatformAdoptionStoreForInstruction(replayInstruction),
       medicationCandidateProposer: proposerOf([
         {
           candidateId: "l4:para",
@@ -2643,6 +3074,8 @@ describe("medication candidate API", () => {
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalogRepo,
       prescriptionDraftRepository: drafts,
+      clinicPlatformSourceAdoptionStore:
+        passingClinicPlatformAdoptionStoreForInstruction(staleInstruction),
       medicationCandidateProposer: proposerOf([
         {
           candidateId: "l4:para",

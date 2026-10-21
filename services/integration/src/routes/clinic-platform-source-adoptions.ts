@@ -11,6 +11,10 @@ import {
   validateInstructionOriginMappingDecisionInput,
 } from "../domain/clinic-instruction-origin-mapping.js";
 import {
+  clinicProductInstructionClinicalScopeDecisions,
+  validateClinicalScopeDecisionInput,
+} from "../domain/clinic-product-instruction-clinical-scope.js";
+import {
   clinicPlatformSourceAdoptionCatalogKinds,
   clinicPlatformSourceAdoptionDecisions,
   clinicPlatformSourceAdoptionStatuses,
@@ -20,6 +24,7 @@ import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicInstructionOriginMappingStore } from "../ports/clinic-instruction-origin-mapping-store.js";
+import type { ClinicProductInstructionClinicalScopeStore } from "../ports/clinic-product-instruction-clinical-scope-store.js";
 import type { ClinicPlatformSourceAdoptionStore } from "../ports/clinic-platform-source-adoption-store.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
@@ -49,6 +54,23 @@ const mappingDecideBodySchema = z
       .string()
       .regex(/^[a-f0-9]{64}$/)
       .optional(),
+  })
+  .strict();
+
+const clinicalScopeDecideBodySchema = z
+  .object({
+    knowledgeReleaseId: z.string().trim().uuid(),
+    instructionId: z.string().trim().uuid(),
+    decision: z.enum(clinicProductInstructionClinicalScopeDecisions),
+    expectedRevision: z.number().int().nonnegative(),
+    expectedMappingRevision: z.number().int().positive().optional(),
+    expectedInstructionStructuredContentSha256: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+    expectedReviewedBy: z.string().trim().min(1).max(256).optional(),
+    expectedReviewedAt: z.string().trim().min(1).max(64).optional(),
+    indicationIcd10Codes: z.array(z.string().trim().min(1).max(32)).optional(),
   })
   .strict();
 
@@ -149,6 +171,16 @@ function mappingStore(
     adoptionStore.instructionOriginMappings,
     "INSTRUCTION_ORIGIN_MAPPING_STORE_UNCONFIGURED",
     "说明书来源映射持久化尚未配置。",
+  );
+}
+
+function clinicalScopeStore(
+  adoptionStore: ClinicPlatformSourceAdoptionStore,
+): ClinicProductInstructionClinicalScopeStore {
+  return requireConfigured(
+    adoptionStore.clinicalScopes,
+    "CLINICAL_SCOPE_STORE_UNCONFIGURED",
+    "说明书临床适用范围持久化尚未配置。",
   );
 }
 
@@ -281,6 +313,117 @@ export function registerClinicPlatformSourceAdoptionRoutes(
           isPatientRecord: false as const,
           notice:
             "说明书来源映射不是纳入、适用性确认、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.get(
+    "/v1/clinic/platform-source-adoptions/instruction-clinical-scopes",
+    async (request) => {
+      const { context, principal } = await authorize(
+        request,
+        authorizationActionIds.PLATFORM_SOURCE_ADOPTION_READ,
+      );
+      const query = z
+        .object({
+          knowledgeReleaseId: z.string().trim().uuid(),
+          instructionId: z.string().trim().uuid(),
+        })
+        .strict()
+        .parse(request.query ?? {});
+      const result = await clinicalScopeStore(store()).getScope({
+        ...context,
+        actorId: principal.id,
+        correlationId: request.id,
+        knowledgeReleaseId: query.knowledgeReleaseId,
+        instructionId: query.instructionId,
+        now: (options.now ?? (() => new Date()))(),
+      });
+      if (!result.ok) fail(result);
+      return {
+        data: {
+          scope: result.scope,
+          authoritySnapshot: result.authoritySnapshot,
+          clinicalSuggestionsEnabled: false as const,
+          isPatientRecord: false as const,
+          notice:
+            "说明书临床适用范围不是纳入、来源映射、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.post(
+    "/v1/clinic/platform-source-adoptions/instruction-clinical-scopes",
+    async (request) => {
+      const { context, principal } = await authorize(
+        request,
+        authorizationActionIds.PLATFORM_SOURCE_ADOPTION_DECIDE,
+      );
+      const practitionerReference = trustedPhysicianReference(
+        principal,
+        context,
+      );
+      const body = clinicalScopeDecideBodySchema.parse(request.body);
+      const validated = validateClinicalScopeDecisionInput({
+        knowledgeReleaseId: body.knowledgeReleaseId,
+        instructionId: body.instructionId,
+        decision: body.decision,
+        expectedRevision: body.expectedRevision,
+        ...(body.expectedMappingRevision !== undefined
+          ? { expectedMappingRevision: body.expectedMappingRevision }
+          : {}),
+        ...(body.expectedInstructionStructuredContentSha256 !== undefined
+          ? {
+              expectedInstructionStructuredContentSha256:
+                body.expectedInstructionStructuredContentSha256,
+            }
+          : {}),
+        ...(body.expectedReviewedBy !== undefined
+          ? { expectedReviewedBy: body.expectedReviewedBy }
+          : {}),
+        ...(body.expectedReviewedAt !== undefined
+          ? { expectedReviewedAt: body.expectedReviewedAt }
+          : {}),
+        ...(body.indicationIcd10Codes !== undefined
+          ? { indicationIcd10Codes: body.indicationIcd10Codes }
+          : {}),
+      });
+      if (!validated.ok) fail(validated);
+
+      const result = await clinicalScopeStore(store()).decide({
+        operationId: operationId(request),
+        ...context,
+        actorId: principal.id,
+        practitionerReference,
+        correlationId: request.id,
+        knowledgeReleaseId: validated.knowledgeReleaseId,
+        instructionId: validated.instructionId,
+        decision: validated.decision,
+        expectedRevision: validated.expectedRevision,
+        expectedMappingRevision: validated.expectedMappingRevision,
+        expectedInstructionStructuredContentSha256:
+          validated.expectedInstructionStructuredContentSha256,
+        expectedReviewedBy: validated.expectedReviewedBy,
+        expectedReviewedAt: validated.expectedReviewedAt,
+        indicationIcd10Codes: validated.indicationIcd10Codes,
+        now: (options.now ?? (() => new Date()))(),
+      });
+      if (!result.ok) fail(result);
+
+      return {
+        data: {
+          ok: true as const,
+          replayed: result.replayed,
+          decisionReceipt: result.decisionReceipt,
+          currentScope: result.currentScope,
+          clinicalSuggestionsEnabled: false as const,
+          isPatientRecord: false as const,
+          notice:
+            "说明书临床适用范围决策不是签署、开方或启用候选推荐；clinicalSuggestionsEnabled 恒为 false。",
         },
         correlationId: request.id,
       };
