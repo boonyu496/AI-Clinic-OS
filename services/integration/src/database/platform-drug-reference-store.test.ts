@@ -6,7 +6,7 @@ import {
   type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
 import { PostgresPlatformDrugReferenceStore } from "./platform-drug-reference-store.js";
-import { AppError } from "../errors.js";
+import type { AppError } from "../errors.js";
 import { InMemoryPlatformDrugReferenceStore } from "../adapters/construction/in-memory-platform-drug-reference-store.js";
 import {
   platformCallOperationPayload,
@@ -51,7 +51,10 @@ describe("PostgresPlatformDrugReferenceStore", () => {
       fakeDb((sql, values) => {
         statements.push(sql);
         valuesLog.push([...values]);
-        if (sql.includes("platform_drug_reference_operation_receipt") && sql.includes("SELECT")) {
+        if (
+          sql.includes("platform_drug_reference_operation_receipt") &&
+          sql.includes("SELECT")
+        ) {
           return { rows: [] };
         }
         if (
@@ -500,9 +503,9 @@ describe("in-memory F02/F05/F06/F07/F08 counterexamples", () => {
     if (!replayA.ok) return;
     expect(replayA.replayed).toBe(true);
     expect(replayA.overlay.indication).toBe("A适应证");
-    expect(store.currentOverlay("ten-a", "cli-a", "DRAFT-81005944F111")?.indication).toBe(
-      "B适应证",
-    );
+    expect(
+      store.currentOverlay("ten-a", "cli-a", "DRAFT-81005944F111")?.indication,
+    ).toBe("B适应证");
     expect(
       hash(
         platformOverlayWriteOperationPayload({

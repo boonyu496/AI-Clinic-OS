@@ -46,7 +46,12 @@ function gateway(ok = true): ClinicalGateway {
     startEncounter: vi.fn(),
     getEncounter: vi.fn().mockImplementation(async (_ctx, encounterId) => {
       if (!ok) {
-        throw new AppError(404, "ENCOUNTER_NOT_FOUND", "就诊不存在或不在范围。", false);
+        throw new AppError(
+          404,
+          "ENCOUNTER_NOT_FOUND",
+          "就诊不存在或不在范围。",
+          false,
+        );
       }
       return {
         id: encounterId,
@@ -149,7 +154,10 @@ describe("platform drug references", () => {
 
   it("keeps the same 31 approval numbers in the database migration", () => {
     const sql = readFileSync(
-      new URL("../../migrations/0081_platform_drug_reference.sql", import.meta.url),
+      new URL(
+        "../../migrations/0081_platform_drug_reference.sql",
+        import.meta.url,
+      ),
       "utf8",
     );
     for (const item of platformDrugReferenceCatalog) {
@@ -331,7 +339,9 @@ describe("platform drug references", () => {
     expect(response.statusCode).toBe(200);
     expect(response.body).not.toContain("UNLICENSED_DRAFT_BODY_PROBE");
     expect(response.json().data.references[0].clinicallyUsable).toBe(false);
-    expect(response.json().data.references[0].clinicalInstructionText).toBeNull();
+    expect(
+      response.json().data.references[0].clinicalInstructionText,
+    ).toBeNull();
     expect(response.json().data.references[0]).not.toHaveProperty(
       "instructionText",
     );

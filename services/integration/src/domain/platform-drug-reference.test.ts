@@ -158,7 +158,9 @@ describe("platform drug reference", () => {
           dosageForm: "fixture-form",
           strength: "fixture-strength",
           manufacturer: "fixture-maker",
-          contentSha256: createHash("sha256").update(body, "utf8").digest("hex"),
+          contentSha256: createHash("sha256")
+            .update(body, "utf8")
+            .digest("hex"),
           knowledgeScope: "PLATFORM",
           sourceKind: "PRODUCT_INSTRUCTION",
           publicationStatus: "ACTIVE",

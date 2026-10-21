@@ -16,30 +16,19 @@ export type PlatformKnowledgeSourceKind =
   | "UNKNOWN";
 
 export type PlatformLicenseStatus =
-  | "MISSING"
-  | "AUTHORIZED"
-  | "EXPIRED"
-  | "UNKNOWN";
+  "MISSING" | "AUTHORIZED" | "EXPIRED" | "UNKNOWN";
 
 export type PlatformPublicationStatus =
-  | "DRAFT"
-  | "APPROVED"
-  | "ACTIVE"
-  | "SUPERSEDED"
-  | "REVOKED";
+  "DRAFT" | "APPROVED" | "ACTIVE" | "SUPERSEDED" | "REVOKED";
 
 export type PlatformReviewStatus = "UNREVIEWED" | "APPROVED" | "REJECTED";
 
 export type PlatformEligibilityEventKind =
-  | "REVOKED"
-  | "LICENSE_INVALIDATED"
-  | "SUPERSEDED";
+  "REVOKED" | "LICENSE_INVALIDATED" | "SUPERSEDED";
 
 /** 平台版本独立许可作用域；不得由诊所授权推导 PLATFORM_SHARED。 */
 export type PlatformLicenseScope =
-  | "PLATFORM_SHARED"
-  | "CLINIC_ONLY"
-  | "UNKNOWN";
+  "PLATFORM_SHARED" | "CLINIC_ONLY" | "UNKNOWN";
 
 export type PlatformKnowledgeScopeCode =
   | "PLATFORM_PUBLISH_FORBIDDEN_FOR_CLINIC"
@@ -127,13 +116,17 @@ function matchesInstructionContentSha256(
  * 平台共享许可：显式允许表，沿用既有 FIRST_PARTY_LICENSED 产品说明书语义。
  * 不以非空/未知字符串推导许可；合成、公告身份、诊所自撰等不得升格为平台临床分发。
  */
-function hasPlatformSharedLicense(input: PlatformInstructionUsabilityInput): boolean {
+function hasPlatformSharedLicense(
+  input: PlatformInstructionUsabilityInput,
+): boolean {
   if (input.licenseScope !== "PLATFORM_SHARED") return false;
   if (!requiredText(input.licenseReference)) return false;
   return input.licenseKind === "FIRST_PARTY_LICENSED";
 }
 
-function hasNeutralIdentityFields(input: PlatformInstructionUsabilityInput): boolean {
+function hasNeutralIdentityFields(
+  input: PlatformInstructionUsabilityInput,
+): boolean {
   return [
     input.approvalNumber,
     input.genericName,
@@ -178,15 +171,15 @@ export function isClinicallyUsablePlatformInstruction(
   }
   if (input.currentlyEligible === false) return false;
   if (
-    !matchesInstructionContentSha256(
-      input.instructionText,
-      input.contentSha256,
-    )
+    !matchesInstructionContentSha256(input.instructionText, input.contentSha256)
   ) {
     return false;
   }
   if (!hasNeutralIdentityFields(input)) return false;
-  if (!requiredText(input.sourceUri) || /unverified|synthetic/i.test(input.sourceUri!)) {
+  if (
+    !requiredText(input.sourceUri) ||
+    /unverified|synthetic/i.test(input.sourceUri!)
+  ) {
     return false;
   }
   if (!requiredText(input.sourceLocator)) return false;
@@ -204,9 +197,7 @@ export function isClinicallyUsablePlatformInstruction(
 
 export function clinicalPlatformInstructionOrAbstain(
   input: PlatformInstructionUsabilityInput,
-):
-  | { ok: true; instructionText: string; clinicallyUsable: true }
-  | Failed {
+): { ok: true; instructionText: string; clinicallyUsable: true } | Failed {
   if (!isClinicallyUsablePlatformInstruction(input)) {
     return {
       ok: false,

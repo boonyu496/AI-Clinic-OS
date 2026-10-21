@@ -64,25 +64,29 @@ function requireAllowed(
     resourceScope,
   });
   if (decision.outcome === "DENY") {
-    throw new AppError(403, "PLATFORM_REFERENCE_FORBIDDEN", "无权调用平台药品参考。", false);
+    throw new AppError(
+      403,
+      "PLATFORM_REFERENCE_FORBIDDEN",
+      "无权调用平台药品参考。",
+      false,
+    );
   }
 }
 
 function fail(result: { ok: false; code: string; message: string }): never {
-  const status =
-    result.code.endsWith("NOT_FOUND")
-      ? 404
-      : result.code.includes("FORBIDDEN") ||
-          result.code.includes("SCOPE_MISMATCH") ||
-          result.code === "PLATFORM_PUBLISH_FORBIDDEN_FOR_CLINIC"
-        ? 403
-        : result.code.includes("CONFLICT")
-          ? 409
-          : result.code.includes("UNAVAILABLE") ||
-              result.code.includes("UNCONFIGURED") ||
-              result.code.includes("OUTCOME_UNKNOWN")
-            ? 503
-            : 400;
+  const status = result.code.endsWith("NOT_FOUND")
+    ? 404
+    : result.code.includes("FORBIDDEN") ||
+        result.code.includes("SCOPE_MISMATCH") ||
+        result.code === "PLATFORM_PUBLISH_FORBIDDEN_FOR_CLINIC"
+      ? 403
+      : result.code.includes("CONFLICT")
+        ? 409
+        : result.code.includes("UNAVAILABLE") ||
+            result.code.includes("UNCONFIGURED") ||
+            result.code.includes("OUTCOME_UNKNOWN")
+          ? 503
+          : 400;
   throw new AppError(status, result.code, result.message, false);
 }
 

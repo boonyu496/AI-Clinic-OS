@@ -243,4 +243,3 @@ it("F11: mismatched UTF8 body digest stays non-clinical on real PG", async () =>
   if (!result.ok) return;
   expect(result.clinicallyUsable).toBe(false);
 });
-
