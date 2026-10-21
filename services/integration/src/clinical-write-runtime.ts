@@ -4,6 +4,7 @@ import type { DiagnosisCatalogReleaseRepository } from "./ports/diagnosis-catalo
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresClinicalDrugErpMappingRepository } from "./database/clinical-drug-erp-mapping-repository.js";
 import { PostgresKnowledgeSourceCatalogRepository } from "./database/knowledge-source-catalog-repository.js";
+import { PostgresPlatformKnowledgeSourceCatalogRepository } from "./database/platform-knowledge-source-catalog-repository.js";
 import { PostgresKnowledgeReferenceCatalogRepository } from "./database/knowledge-reference-catalog-repository.js";
 import { PostgresKnowledgeRetrievalChunkRepository } from "./database/knowledge-retrieval-chunk-repository.js";
 import {
@@ -13,6 +14,7 @@ import {
 import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
 import type { ClinicalDrugErpMappingRepository } from "./ports/clinical-drug-erp-mapping-repository.js";
 import type { KnowledgeSourceCatalogRepository } from "./ports/knowledge-source-catalog-repository.js";
+import type { PlatformKnowledgeSourceCatalogRepository } from "./ports/platform-knowledge-source-catalog-repository.js";
 import type { KnowledgeReferenceCatalogRepository } from "./ports/knowledge-reference-catalog-repository.js";
 import type { KnowledgeRetrievalChunkRepository } from "./ports/knowledge-retrieval-chunk-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
@@ -27,6 +29,7 @@ export interface ClinicalWriteRuntime {
   inventoryStatusReader: InventoryStatusReader;
   clinicalDrugErpMappingRepository: ClinicalDrugErpMappingRepository;
   knowledgeSourceCatalogRepository: KnowledgeSourceCatalogRepository;
+  platformKnowledgeSourceCatalogRepository: PlatformKnowledgeSourceCatalogRepository;
   knowledgeReferenceCatalogRepository: KnowledgeReferenceCatalogRepository;
   knowledgeRetrievalChunkRepository: KnowledgeRetrievalChunkRepository;
 }
@@ -51,6 +54,8 @@ export function resolveClinicalWriteRuntime(input: {
       new PostgresClinicalDrugErpMappingRepository(input.database),
     knowledgeSourceCatalogRepository:
       new PostgresKnowledgeSourceCatalogRepository(input.database),
+    platformKnowledgeSourceCatalogRepository:
+      new PostgresPlatformKnowledgeSourceCatalogRepository(input.database),
     knowledgeReferenceCatalogRepository:
       new PostgresKnowledgeReferenceCatalogRepository(input.database),
     knowledgeRetrievalChunkRepository:

@@ -4427,6 +4427,46 @@ export interface KnowledgeSource {
   isPatientRecord: false;
 }
 
+export interface PlatformKnowledgeSource {
+  sourceId: string;
+  versionId: string;
+  sourceKind: string;
+  title: string;
+  publisher: string;
+  versionLabel: string;
+  effectiveDate: string | null;
+  validUntil: string | null;
+  applicability: string;
+  contentSha256: string | null;
+  chapter: string | null;
+  pageOrParagraph: string | null;
+  sourceUrl: string | null;
+  licenseKind: string | null;
+  licenseScope: string | null;
+  licenseStatus: string;
+  reviewStatus: string;
+  publicationStatus: string;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  ownershipScope: "PLATFORM";
+  isPatientRecord: false;
+  isSyntheticTestOnly: boolean;
+}
+
+export interface PlatformKnowledgeSourceCatalogView {
+  state:
+    | "ready"
+    | "not-configured"
+    | "stale"
+    | "conflict"
+    | "insufficient"
+    | "unavailable";
+  sources: PlatformKnowledgeSource[];
+  abstention: { code: string; message: string } | null;
+  ownershipScope: "PLATFORM";
+  isPatientRecord: false;
+}
+
 export interface KnowledgeSourceCatalogView {
   state:
     | "ready"
@@ -4438,6 +4478,7 @@ export interface KnowledgeSourceCatalogView {
   sources: KnowledgeSource[];
   abstention: { code: string; message: string } | null;
   isPatientRecord: false;
+  platformSources?: PlatformKnowledgeSourceCatalogView;
 }
 
 export async function getKnowledgeSources(): Promise<KnowledgeSourceCatalogView> {

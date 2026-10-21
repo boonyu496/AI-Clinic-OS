@@ -619,6 +619,8 @@ const app = buildApp({
           clinicalWriteRuntime.clinicalDrugErpMappingRepository,
         knowledgeSourceCatalogRepository:
           clinicalWriteRuntime.knowledgeSourceCatalogRepository,
+        platformKnowledgeSourceCatalogRepository:
+          clinicalWriteRuntime.platformKnowledgeSourceCatalogRepository,
         knowledgeReferenceCatalogRepository:
           clinicalWriteRuntime.knowledgeReferenceCatalogRepository,
         knowledgeRetrievalChunkRepository:

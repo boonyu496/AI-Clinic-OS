@@ -10,14 +10,17 @@ import {
   knowledgeSourceCatalogCopy,
   publicKnowledgeSource,
 } from "../domain/knowledge-source-catalog.js";
+import { unavailablePlatformKnowledgeSourceCatalog } from "../domain/platform-knowledge-source.js";
 import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { KnowledgeSourceCatalogRepository } from "../ports/knowledge-source-catalog-repository.js";
+import type { PlatformKnowledgeSourceCatalogRepository } from "../ports/platform-knowledge-source-catalog-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 export interface KnowledgeSourceRouteOptions {
   knowledgeSourceCatalogRepository?: KnowledgeSourceCatalogRepository;
+  platformKnowledgeSourceCatalogRepository?: PlatformKnowledgeSourceCatalogRepository;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
   now?: () => Date;
@@ -90,33 +93,43 @@ export function registerKnowledgeSourceRoutes(
       context,
     );
 
+    const now = options.now?.() ?? new Date();
     const repository = options.knowledgeSourceCatalogRepository;
-    if (!repository) {
-      return {
-        data: {
-          state: "unavailable",
+    const clinicView = repository
+      ? evaluateKnowledgeSourceCatalog(
+          await repository.listForClinic(context),
+          now,
+        )
+      : {
+          state: "unavailable" as const,
           sources: [],
           abstention: {
-            code: "KNOWLEDGE_SOURCE_UNAVAILABLE",
+            code: "KNOWLEDGE_SOURCE_UNAVAILABLE" as const,
             message: knowledgeSourceCatalogCopy.unavailable,
           },
-          isPatientRecord: false,
-        },
-        correlationId: request.id,
-      };
-    }
+          isPatientRecord: false as const,
+        };
 
-    const records = await repository.listForClinic(context);
-    const view = evaluateKnowledgeSourceCatalog(
-      records,
-      options.now?.() ?? new Date(),
-    );
+    const platformRepository = options.platformKnowledgeSourceCatalogRepository;
+    const platformSources = platformRepository
+      ? (
+          await platformRepository.listCatalog({
+            tenantId: context.tenantId,
+            clinicId: context.clinicId,
+            actorId: principal.id,
+            correlationId: request.id,
+            now,
+          })
+        ).view
+      : unavailablePlatformKnowledgeSourceCatalog();
+
     return {
       data: {
-        state: view.state,
-        sources: view.sources.map(publicKnowledgeSource),
-        abstention: view.abstention,
+        state: clinicView.state,
+        sources: clinicView.sources.map(publicKnowledgeSource),
+        abstention: clinicView.abstention,
         isPatientRecord: false,
+        platformSources,
       },
       correlationId: request.id,
     };

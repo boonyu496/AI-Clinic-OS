@@ -49,6 +49,7 @@ import type { EncounterAccessAuditRepository } from "./ports/encounter-access-au
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextInventoryReader } from "./ports/erpnext-inventory-reader.js";
 import type { KnowledgeSourceCatalogRepository } from "./ports/knowledge-source-catalog-repository.js";
+import type { PlatformKnowledgeSourceCatalogRepository } from "./ports/platform-knowledge-source-catalog-repository.js";
 import type { KnowledgeReferenceCatalogRepository } from "./ports/knowledge-reference-catalog-repository.js";
 import type { KnowledgeRetrievalChunkRepository } from "./ports/knowledge-retrieval-chunk-repository.js";
 import type { KnowledgeEmbeddingProvider } from "./ports/knowledge-embedding-provider.js";
@@ -179,6 +180,7 @@ export interface BuildAppOptions {
   drugCatalogReader?: DrugCatalogReader;
   clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
   knowledgeSourceCatalogRepository?: KnowledgeSourceCatalogRepository;
+  platformKnowledgeSourceCatalogRepository?: PlatformKnowledgeSourceCatalogRepository;
   knowledgeReferenceCatalogRepository?: KnowledgeReferenceCatalogRepository;
   knowledgeRetrievalChunkRepository?: KnowledgeRetrievalChunkRepository;
   diagnosisCatalogReleaseRepository?: DiagnosisCatalogReleaseRepository;
@@ -755,6 +757,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? {
           knowledgeSourceCatalogRepository:
             options.knowledgeSourceCatalogRepository,
+        }
+      : {}),
+    ...(options.platformKnowledgeSourceCatalogRepository
+      ? {
+          platformKnowledgeSourceCatalogRepository:
+            options.platformKnowledgeSourceCatalogRepository,
         }
       : {}),
     ...(options.principalResolver
