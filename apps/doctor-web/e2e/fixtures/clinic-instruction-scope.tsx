@@ -17,8 +17,7 @@ if (!import.meta.env.DEV) {
 const RELEASE_ID = "11111111-1111-4111-8111-111111111111";
 const INSTRUCTION_A = "22222222-2222-4222-8222-222222222222";
 const INSTRUCTION_B = "33333333-3333-4333-8333-333333333333";
-const SHA =
-  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const SHA = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const STRUCT_SHA =
   "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 
@@ -201,9 +200,7 @@ function completeAuthority(instructionId: string) {
     reviewedAt: "2026-10-01T02:00:00.000Z",
     instructionStructuredContentSha256: STRUCT_SHA,
     supportedIndicationIcd10Codes: ["J15.9", "J18.9"],
-    genericName: forA
-      ? "假设通用名A（单元测试）"
-      : "假设通用名B（单元测试）",
+    genericName: forA ? "假设通用名A（单元测试）" : "假设通用名B（单元测试）",
     manufacturer: forA ? "假设厂家A" : "假设厂家B",
     strength: "10mg",
     dosageForm: "片剂",
@@ -278,14 +275,6 @@ function jsonResponse(status: number, body: unknown): Response {
   });
 }
 
-function readHeader(
-  headers: HeadersInit | undefined,
-  name: string,
-): string | null {
-  if (!headers) return null;
-  return new Headers(headers).get(name);
-}
-
 function ensureRows(instructionId: string) {
   const key = targetKey(RELEASE_ID, instructionId);
   if (!harnessState.mappings[key]) {
@@ -323,7 +312,7 @@ function resetStoresForScenario(scenario: ScenarioId) {
 
 function pathnameOf(url: string): string {
   try {
-    return new URL(url, "http://127.0.0.1").pathname;
+    return new URL(url, "http://127.0.0.1:5189").pathname;
   } catch {
     return url;
   }
@@ -331,9 +320,104 @@ function pathnameOf(url: string): string {
 
 function queryOf(url: string): URLSearchParams {
   try {
-    return new URL(url, "http://127.0.0.1").searchParams;
+    return new URL(url, "http://127.0.0.1:5189").searchParams;
   } catch {
     return new URLSearchParams();
+  }
+}
+
+function bodyInitToText(body: BodyInit | null | undefined): string | null {
+  if (body == null) return null;
+  if (typeof body === "string") return body;
+  if (
+    typeof URLSearchParams !== "undefined" &&
+    body instanceof URLSearchParams
+  ) {
+    return body.toString();
+  }
+  return String(body);
+}
+
+type NormalizedFetch = {
+  url: string;
+  method: string;
+  headers: Headers;
+  bodyText: string | null;
+};
+
+/** Resolve string | URL | Request with Fetch init override semantics. Never touches network. */
+async function normalizeFetchInput(
+  input: RequestInfo | URL,
+  init?: RequestInit,
+): Promise<NormalizedFetch> {
+  let url: string;
+  let method = "GET";
+  let headers = new Headers();
+  let bodyText: string | null = null;
+
+  if (typeof input === "string") {
+    url = input;
+  } else if (typeof URL !== "undefined" && input instanceof URL) {
+    url = input.href;
+  } else if (typeof Request !== "undefined" && input instanceof Request) {
+    url = input.url;
+    method = input.method || "GET";
+    headers = new Headers(input.headers);
+    if (init?.body === undefined && method !== "GET" && method !== "HEAD") {
+      try {
+        bodyText = await input.clone().text();
+      } catch {
+        bodyText = null;
+      }
+    }
+  } else {
+    url = String(input);
+  }
+
+  if (init?.method) {
+    method = init.method;
+  }
+  if (init?.headers) {
+    const overrides = new Headers(init.headers);
+    overrides.forEach((value, key) => {
+      headers.set(key, value);
+    });
+  }
+  if (init && "body" in init) {
+    bodyText = bodyInitToText(init.body);
+  }
+
+  return {
+    url,
+    method: method.toUpperCase(),
+    headers,
+    bodyText,
+  };
+}
+
+/** Only explicit local synthetic /api paths; external hosts never qualify. */
+function isRecognizedLocalSyntheticApi(url: string): boolean {
+  if (url.startsWith("/api/") || url === "/api") {
+    return true;
+  }
+  if (!/^https?:\/\//i.test(url)) {
+    try {
+      const path = new URL(url, "http://127.0.0.1:5189").pathname;
+      return path === "/api" || path.startsWith("/api/");
+    } catch {
+      return false;
+    }
+  }
+  try {
+    const absolute = new URL(url);
+    const localHost =
+      absolute.hostname === "127.0.0.1" || absolute.hostname === "localhost";
+    if (!localHost) return false;
+    return (
+      absolute.pathname === "/api" || absolute.pathname.startsWith("/api/")
+    );
+  } catch {
+    return false;
   }
 }
 
@@ -341,15 +425,9 @@ async function handleSynthetic(
   input: RequestInfo | URL,
   init?: RequestInit,
 ): Promise<Response> {
-  const url = String(input);
-  const method = (init?.method ?? "GET").toUpperCase();
-  const bodyText =
-    typeof init?.body === "string"
-      ? init.body
-      : init?.body == null
-        ? null
-        : String(init.body);
-  const idempotencyKey = readHeader(init?.headers, "Idempotency-Key");
+  const normalized = await normalizeFetchInput(input, init);
+  const { url, method, headers, bodyText } = normalized;
+  const idempotencyKey = headers.get("Idempotency-Key");
 
   harnessState.requestLog.push({
     seq: harnessState.requestLog.length + 1,
@@ -360,6 +438,15 @@ async function handleSynthetic(
     body: bodyText,
   });
   notify();
+
+  if (!isRecognizedLocalSyntheticApi(url)) {
+    return jsonResponse(599, {
+      error: {
+        code: "SYNTHETIC_UNKNOWN_ROUTE",
+        message: `合成入口拒绝未知/外部请求且未发网: ${method} ${url}`,
+      },
+    });
+  }
 
   const path = pathnameOf(url);
   const apiPath = path.startsWith("/api") ? path.slice(4) : path;
@@ -603,8 +690,7 @@ async function handleSynthetic(
           instructionStructuredContentSha256:
             parsed.expectedInstructionStructuredContentSha256 ?? STRUCT_SHA,
           reviewedBy: parsed.expectedReviewedBy ?? "PractitionerRole/doctor-1",
-          reviewedAt:
-            parsed.expectedReviewedAt ?? "2026-10-01T02:00:00.000Z",
+          reviewedAt: parsed.expectedReviewedAt ?? "2026-10-01T02:00:00.000Z",
           indicationIcd10Codes: [...(parsed.indicationIcd10Codes ?? [])],
           scopePayloadSha256: "synthetic-scope-payload",
           effectiveForClinic: true,
@@ -644,21 +730,15 @@ async function handleSynthetic(
   return jsonResponse(599, {
     error: {
       code: "SYNTHETIC_UNKNOWN_ROUTE",
-      message: `合成入口拒绝未知请求且未转发远端: ${method} ${url}`,
+      message: `合成入口拒绝未知/外部请求且未发网: ${method} ${url}`,
     },
   });
 }
 
 function installSyntheticFetch() {
-  const original = window.fetch.bind(window);
-  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
-    const url = String(input);
-    if (url.includes("/api/") || pathnameOf(url).startsWith("/api")) {
-      return handleSynthetic(input, init);
-    }
-    // Non-API (Vite module/HMR) may use real fetch; never proxy clinic APIs.
-    return original(input, init);
-  }) as typeof window.fetch;
+  // Terminal local mock: every window.fetch ends here. No original transport.
+  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+    handleSynthetic(input, init)) as typeof window.fetch;
 }
 
 installSyntheticFetch();
@@ -735,8 +815,7 @@ function HarnessShell({ children }: { children: ReactNode }) {
         <strong>ACI0489 合成浏览器入口 · 非生产 · 非真实 API/PG/OIDC</strong>
         <p style={{ margin: "8px 0 0" }}>
           本页仅在本地 Vite 下挂载未改动的生产组件
-          InstructionOriginMappingPanel；fetch
-          在挂载前被纯浏览器合成拦截，未知
+          InstructionOriginMappingPanel；fetch 在挂载前被纯浏览器合成拦截，未知
           /api 请求拒绝且不转发远端。不构成临床/许可/全链 E2E 证据。
         </p>
       </header>
@@ -770,7 +849,8 @@ function HarnessShell({ children }: { children: ReactNode }) {
         </p>
         <p>
           合成常量：RELEASE={RELEASE_ID}；A={INSTRUCTION_A}；B=
-          {INSTRUCTION_B}；platform=ref-product-1|ver-product-1|{SHA.slice(0, 8)}
+          {INSTRUCTION_B}；platform=ref-product-1|ver-product-1|
+          {SHA.slice(0, 8)}
           …；STRUCT={STRUCT_SHA.slice(0, 8)}…
         </p>
       </section>
