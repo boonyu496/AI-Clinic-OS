@@ -268,6 +268,18 @@ async function selectReleaseAndInstruction(instructionLabel: RegExp | string) {
   fireEvent.change(instructionSelect, {
     target: { value: (option as HTMLOptionElement).value },
   });
+  await screen.findByText(/已选说明书/);
+}
+
+async function selectPlatformVersionAndAwaitMappingConfirm() {
+  fireEvent.change(screen.getByLabelText(/平台产品说明书版本/), {
+    target: {
+      value: `ref-product-1|ver-product-1|${SHA}`,
+    },
+  });
+  return screen.findByRole("button", {
+    name: /确认来源映射（非纳入\/非签署\/不启用候选）/,
+  });
 }
 
 describe("InstructionOriginMappingPanel", () => {
@@ -347,17 +359,7 @@ describe("InstructionOriginMappingPanel", () => {
       /假设通用名A（单元测试） · 假设厂家A · 10mg · 片剂 · aci0488-inst-v1/,
     );
 
-    const versionSelect = screen.getByLabelText(/平台产品说明书版本/);
-    fireEvent.change(versionSelect, {
-      target: {
-        value: `ref-product-1|ver-product-1|${SHA}`,
-      },
-    });
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: /确认来源映射（非纳入\/非签署\/不启用候选）/,
-      }),
-    );
+    fireEvent.click(await selectPlatformVersionAndAwaitMappingConfirm());
     await waitFor(() => expect(posts).toHaveLength(1));
     expect(await screen.findByText(/原映射操作结果未知/)).toBeInTheDocument();
 
@@ -385,7 +387,7 @@ describe("InstructionOriginMappingPanel", () => {
     );
 
     fireEvent.click(
-      screen.getByRole("button", {
+      await screen.findByRole("button", {
         name: /确认来源映射（非纳入\/非签署\/不启用候选）/,
       }),
     );
@@ -443,14 +445,7 @@ describe("InstructionOriginMappingPanel", () => {
     await selectReleaseAndInstruction(
       /假设通用名A（单元测试） · 假设厂家A · 10mg · 片剂 · aci0488-inst-v1/,
     );
-    fireEvent.change(screen.getByLabelText(/平台产品说明书版本/), {
-      target: { value: `ref-product-1|ver-product-1|${SHA}` },
-    });
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: /确认来源映射（非纳入\/非签署\/不启用候选）/,
-      }),
-    );
+    fireEvent.click(await selectPlatformVersionAndAwaitMappingConfirm());
     await waitFor(() => expect(posts).toHaveLength(1));
     await waitFor(() =>
       expect(
@@ -469,14 +464,7 @@ describe("InstructionOriginMappingPanel", () => {
     await waitFor(() =>
       expect(screen.getByText(/已选说明书 · 假设通用名B/)).toBeInTheDocument(),
     );
-    fireEvent.change(screen.getByLabelText(/平台产品说明书版本/), {
-      target: { value: `ref-product-1|ver-product-1|${SHA}` },
-    });
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: /确认来源映射（非纳入\/非签署\/不启用候选）/,
-      }),
-    );
+    fireEvent.click(await selectPlatformVersionAndAwaitMappingConfirm());
     await waitFor(() => expect(posts).toHaveLength(2));
     expect(
       await screen.findByText(/存在未确认的映射或适用范围操作，已推迟重新加载/),
@@ -493,7 +481,7 @@ describe("InstructionOriginMappingPanel", () => {
       expect(screen.getByText(/原映射操作结果未知/)).toBeInTheDocument(),
     );
     fireEvent.click(
-      screen.getByRole("button", {
+      await screen.findByRole("button", {
         name: /确认来源映射（非纳入\/非签署\/不启用候选）/,
       }),
     );
@@ -504,5 +492,114 @@ describe("InstructionOriginMappingPanel", () => {
     expect(headerOf(posts[2]!)).toBe(headerOf(posts[0]!));
     expect(posts[2]!.body).toEqual(posts[0]!.body);
     expect(String(posts[2]!.body)).toContain(INSTRUCTION_A);
+  });
+
+  it("preserves exact scope idempotency key and body across instruction selection change after unknown outcome", async () => {
+    const posts: RequestInit[] = [];
+    let postCount = 0;
+    vi.stubGlobal(
+      "fetch",
+      defaultFetchMock((input, init) => {
+        const url = String(input);
+        if (
+          url.includes("instruction-origin-mappings") &&
+          (!init || !init.method || init.method === "GET")
+        ) {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                mapping: {
+                  ...unboundMapping(),
+                  unbound: false,
+                  status: "BOUND",
+                  revision: 1,
+                  catalogKind: "PLATFORM_PRODUCT_INSTRUCTION",
+                  sourceId: "ref-product-1",
+                  versionId: "ver-product-1",
+                  contentSha256: SHA,
+                  currentlyEffective: true,
+                },
+                clinicalSuggestionsEnabled: false,
+                isPatientRecord: false,
+                notice: "说明书来源映射不是纳入",
+              },
+            }),
+          } as Response;
+        }
+        if (
+          init?.method === "POST" &&
+          url.includes("instruction-clinical-scopes")
+        ) {
+          posts.push(init);
+          postCount += 1;
+          return {
+            ok: false,
+            status: 503,
+            json: async () => ({
+              error: {
+                code: "CLINICAL_SCOPE_OUTCOME_UNKNOWN",
+                message:
+                  postCount === 1
+                    ? "适用范围决策提交结果未知，请重试原操作"
+                    : "仍未知",
+              },
+            }),
+          } as unknown as Response;
+        }
+        return undefined;
+      }),
+    );
+
+    render(<InstructionOriginMappingPanel />);
+    await selectReleaseAndInstruction(
+      /假设通用名A（单元测试） · 假设厂家A · 10mg · 片剂 · aci0488-inst-v1/,
+    );
+    await screen.findByText(/适用范围状态/);
+    const icd = await screen.findByLabelText("J18.9");
+    fireEvent.click(icd);
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: /确认临床适用范围（非纳入\/非映射\/不启用候选）/,
+      }),
+    );
+    await waitFor(() => expect(posts).toHaveLength(1));
+    expect(
+      await screen.findByText(/原适用范围操作结果未知/),
+    ).toBeInTheDocument();
+
+    const instructionSelect = screen.getByLabelText(/诊所药品说明书/);
+    const optionB =
+      within(instructionSelect).getByText(
+        /假设通用名B（单元测试） · 假设厂家B/,
+      );
+    fireEvent.change(instructionSelect, {
+      target: { value: (optionB as HTMLOptionElement).value },
+    });
+    await waitFor(() =>
+      expect(screen.getByText(/已选说明书 · 假设通用名B/)).toBeInTheDocument(),
+    );
+    const optionA =
+      within(instructionSelect).getByText(
+        /假设通用名A（单元测试） · 假设厂家A/,
+      );
+    fireEvent.change(instructionSelect, {
+      target: { value: (optionA as HTMLOptionElement).value },
+    });
+    await waitFor(() =>
+      expect(screen.getByText(/原适用范围操作结果未知/)).toBeInTheDocument(),
+    );
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: /确认临床适用范围（非纳入\/非映射\/不启用候选）/,
+      }),
+    );
+    await waitFor(() => expect(posts).toHaveLength(2));
+    const headerOf = (init: RequestInit) =>
+      new Headers(init.headers as HeadersInit).get("Idempotency-Key");
+    expect(headerOf(posts[1]!)).toBe(headerOf(posts[0]!));
+    expect(posts[1]!.body).toEqual(posts[0]!.body);
+    expect(String(posts[0]!.body)).toContain("CONFIRM");
+    expect(String(posts[0]!.body)).toContain(INSTRUCTION_A);
   });
 });

@@ -21,9 +21,12 @@ import type { DrugCatalogItem } from "../domain/drug-catalog.js";
 import type { KnowledgeSourceKind } from "../domain/knowledge-source-catalog.js";
 import type { KnowledgeHerbRecord } from "../domain/knowledge-tcm-ingestion.js";
 import type { WesternKnowledgeLicenseKind } from "../domain/knowledge-western-ingestion.js";
+import { hashCanonicalJson } from "../domain/canonical-json-hash.js";
 import {
   buildMedicationInstructionEvidence,
   medicationInstructionStructuredContentSha256,
+  recomputeMedicationCandidateOutputHash,
+  type MedicationCandidateResult,
   type ProposedMedicationCandidate,
 } from "../domain/medication-candidates.js";
 import {
@@ -198,7 +201,28 @@ function passingClinicPlatformAdoptionStoreForInstruction(
           notice:
             "说明书临床适用范围不是纳入、来源映射、签署、开方或启用临床候选；clinicalSuggestionsEnabled 恒为 false。",
         },
-        authoritySnapshot: null,
+        authoritySnapshot: {
+          knowledgeReleaseId: full.releaseId,
+          instructionId: full.id,
+          reviewStatus: "APPROVED" as const,
+          reviewedBy: full.reviewedBy!,
+          reviewedAt: full.reviewedAt!,
+          instructionStructuredContentSha256: digest,
+          supportedIndicationIcd10Codes: indicationIcd10Codes,
+          genericName: full.genericName,
+          manufacturer: full.manufacturer ?? null,
+          strength: full.strength ?? null,
+          dosageForm: full.dosageForm ?? null,
+          versionLabel: full.versionLabel,
+          sourceFileSha256: full.sourceFileSha256 ?? null,
+          mappingStatus: "BOUND" as const,
+          mappingRevision: 1,
+          catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+          sourceId: PLATFORM_PRODUCT_SOURCE_ID,
+          versionId: PLATFORM_PRODUCT_VERSION_ID,
+          contentSha256: PLATFORM_PRODUCT_CONTENT_SHA,
+          adoptionEffectiveForClinic: true,
+        },
       };
     },
     async decide() {
@@ -1020,6 +1044,14 @@ describe("medication candidate API", () => {
     });
     expect(generated.statusCode).toBe(200);
     expect(generated.json().data.candidates[0].selectable).toBe(true);
+    const generatedBody = generated.json().data as MedicationCandidateResult;
+    expect(generatedBody.candidates[0]?.clinicalGateProof).toBeDefined();
+    const { outputHash: _dropPass, ...passWithoutHash } = generatedBody;
+    void _dropPass;
+    expect(generatedBody.outputHash).toBe(hashCanonicalJson(passWithoutHash));
+    expect(generatedBody.outputHash).toBe(
+      recomputeMedicationCandidateOutputHash(generatedBody).outputHash,
+    );
     const applied = await app.inject({
       method: "POST",
       url: "/v1/encounters/encounter-7/medication-candidates/l4:para/apply",
@@ -1139,8 +1171,10 @@ describe("medication candidate API", () => {
       headers,
     });
     expect(generated.statusCode).toBe(200);
-    const candidate = generated.json().data.candidates[0];
+    const deniedBody = generated.json().data as MedicationCandidateResult;
+    const candidate = deniedBody.candidates[0];
     expect(candidate.selectable).toBe(false);
+    expect(candidate.clinicalGateProof).toBeUndefined();
     expect(candidate.safety.findings).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -1150,6 +1184,9 @@ describe("medication candidate API", () => {
         }),
       ]),
     );
+    const { outputHash: _dropDeny, ...denyWithoutHash } = deniedBody;
+    void _dropDeny;
+    expect(deniedBody.outputHash).toBe(hashCanonicalJson(denyWithoutHash));
   });
 
   it("rejects apply when stored western candidate lacks clinicalGateProof", async () => {

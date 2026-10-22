@@ -8,6 +8,7 @@ import { randomUUID } from "node:crypto";
 import {
   CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND,
   assertClinicInstructionEligibleForPlatformMapping,
+  assertPlatformTargetMatchesInstruction,
   type ClinicInstructionOriginMappingRecord,
   type ClinicInstructionOriginMappingStatus,
 } from "../domain/clinic-instruction-origin-mapping.js";
@@ -603,18 +604,25 @@ async function tryLoadAuthoritativeClinicInstruction(
 ): Promise<{
   instruction: StructuredDrugInstruction | null;
   release: ReleaseRow | null;
+  drugs: DrugRow[];
 }> {
   const savepoint = "clinical_scope_instruction_read";
   await sql.query(`SAVEPOINT ${savepoint}`, []);
   try {
     const loaded = await loadAuthoritativeClinicInstruction(sql, input);
     await sql.query(`RELEASE SAVEPOINT ${savepoint}`, []);
-    if (!loaded.ok) return { instruction: null, release: null };
-    return { instruction: loaded.instruction, release: loaded.release };
+    if (!loaded.ok) {
+      return { instruction: null, release: null, drugs: [] };
+    }
+    return {
+      instruction: loaded.instruction,
+      release: loaded.release,
+      drugs: loaded.drugs,
+    };
   } catch (error) {
     await sql.query(`ROLLBACK TO SAVEPOINT ${savepoint}`, []);
     if (isMissingRelationError(error)) {
-      return { instruction: null, release: null };
+      return { instruction: null, release: null, drugs: [] };
     }
     throw error;
   }
@@ -664,7 +672,13 @@ function computeBindingStillEffective(input: {
   record: ClinicProductInstructionClinicalScopeRecord | null;
   mapping: ClinicInstructionOriginMappingRecord | null;
   instruction: StructuredDrugInstruction | null;
+  release: ReleaseRow | null;
+  drugs: readonly DrugRow[];
   adoptionEffectiveForClinic: boolean;
+  platformTargetMatches: boolean;
+  tenantId: string;
+  clinicId: string;
+  now: Date;
 }): boolean {
   if (!input.record || input.record.status !== "CONFIRMED") return false;
   if (!input.mapping || input.mapping.status !== "BOUND") return false;
@@ -677,7 +691,11 @@ function computeBindingStillEffective(input: {
   ) {
     return false;
   }
-  if (!input.instruction || input.instruction.reviewStatus !== "APPROVED") {
+  if (
+    !input.instruction ||
+    !input.release ||
+    input.instruction.reviewStatus !== "APPROVED"
+  ) {
     return false;
   }
   const liveDigest = clinicalScopeInstructionStructuredContentSha256(
@@ -692,6 +710,25 @@ function computeBindingStillEffective(input: {
   ) {
     return false;
   }
+  // Same C1 clinic source/release/provenance/review predicates as CONFIRM.
+  const clinicOk = assertClinicInstructionEligibleForPlatformMapping({
+    release: releaseAsKnowledgeSource(input.release),
+    instruction: input.instruction,
+    drugs: input.drugs.map((drug) => ({
+      id: drug.id,
+      nedlCode: drug.nedl_code,
+      genericName: drug.generic_name,
+      approvalNumber: drug.approval_number,
+      dosageForm: drug.dosage_form,
+      strength: drug.strength,
+      manufacturer: drug.manufacturer,
+    })),
+    tenantId: input.tenantId,
+    clinicId: input.clinicId,
+    now: input.now,
+  });
+  if (clinicOk !== true) return false;
+  if (!input.platformTargetMatches) return false;
   return input.adoptionEffectiveForClinic;
 }
 
@@ -707,19 +744,19 @@ function buildAuthoritySnapshot(input: {
     knowledgeReleaseId: input.knowledgeReleaseId,
     instructionId: input.instructionId,
     reviewStatus: input.instruction.reviewStatus,
-    reviewedBy: input.instruction.reviewedBy,
-    reviewedAt: input.instruction.reviewedAt,
+    reviewedBy: input.instruction.reviewedBy ?? null,
+    reviewedAt: input.instruction.reviewedAt ?? null,
     instructionStructuredContentSha256:
       clinicalScopeInstructionStructuredContentSha256(input.instruction),
     supportedIndicationIcd10Codes: supportedIndicationCodesFromInstruction(
       input.instruction,
     ),
     genericName: input.instruction.genericName,
-    manufacturer: input.instruction.manufacturer,
-    strength: input.instruction.strength,
-    dosageForm: input.instruction.dosageForm,
+    manufacturer: input.instruction.manufacturer ?? null,
+    strength: input.instruction.strength ?? null,
+    dosageForm: input.instruction.dosageForm ?? null,
     versionLabel: input.instruction.versionLabel,
-    sourceFileSha256: input.instruction.sourceFileSha256,
+    sourceFileSha256: input.instruction.sourceFileSha256 ?? null,
     mappingStatus: input.mapping?.status ?? null,
     mappingRevision: input.mapping?.revision ?? null,
     catalogKind: input.mapping?.catalogKind ?? null,
@@ -965,8 +1002,14 @@ async function projectCurrentScope(input: {
           input.sql,
           input,
         );
-        if (!loaded.ok) return { instruction: null, release: null };
-        return { instruction: loaded.instruction, release: loaded.release };
+        if (!loaded.ok) {
+          return { instruction: null, release: null, drugs: [] as DrugRow[] };
+        }
+        return {
+          instruction: loaded.instruction,
+          release: loaded.release,
+          drugs: loaded.drugs,
+        };
       })();
   const adoptionEffectiveForClinic = await resolveAdoptionEffective({
     sql: input.sql,
@@ -977,11 +1020,36 @@ async function projectCurrentScope(input: {
     nowIso: input.nowIso,
     optional: input.optionalReads,
   });
+  let platformTargetMatches = false;
+  if (mapping && clinic.instruction && clinic.release) {
+    const load = await tryLoadProductInstructionSnapshot(input.sql, {
+      versionId: mapping.versionId,
+      nowIso: input.nowIso,
+    });
+    if (load.snapshot) {
+      const matched = assertPlatformTargetMatchesInstruction({
+        instruction: clinic.instruction,
+        release: releaseAsKnowledgeSource(clinic.release),
+        snapshot: load.snapshot,
+        sourceId: mapping.sourceId,
+        versionId: mapping.versionId,
+        contentSha256: mapping.contentSha256,
+        now: input.now,
+      });
+      platformTargetMatches = matched.ok === true;
+    }
+  }
   const bindingStillEffective = computeBindingStillEffective({
     record: input.record,
     mapping,
     instruction: clinic.instruction,
+    release: clinic.release,
+    drugs: clinic.drugs,
     adoptionEffectiveForClinic,
+    platformTargetMatches,
+    tenantId: input.tenantId,
+    clinicId: input.clinicId,
+    now: input.now,
   });
   return {
     scope: projectPublicClinicalScope({

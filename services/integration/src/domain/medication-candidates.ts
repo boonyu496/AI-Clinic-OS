@@ -161,16 +161,17 @@ export function applyClinicalGateDenialToCandidate(
   item: MedicationCandidateItem,
   denial: { code: string; message: string },
 ): MedicationCandidateItem {
+  const { clinicalGateProof: _removedProof, ...withoutProof } = item;
+  void _removedProof;
   return {
-    ...item,
+    ...withoutProof,
     selectable: false,
-    clinicalGateProof: undefined,
     safety: {
-      ...item.safety,
+      ...withoutProof.safety,
       l4Overall: "ABSTAINED",
       l4SafetyPassed: false,
       findings: [
-        ...item.safety.findings,
+        ...withoutProof.safety.findings,
         {
           checkKind: "CLINICAL_GATE",
           outcome: "ABSTAIN",
@@ -178,6 +179,16 @@ export function applyClinicalGateDenialToCandidate(
         },
       ],
     },
+  };
+}
+
+/** Recompute outputHash after C2 candidate/proof/denial mutations. */
+export function recomputeMedicationCandidateOutputHash(
+  result: MedicationCandidateResult,
+): MedicationCandidateResult {
+  return {
+    ...result,
+    outputHash: hashCanonicalJson(resultWithoutOutputHash(result)),
   };
 }
 

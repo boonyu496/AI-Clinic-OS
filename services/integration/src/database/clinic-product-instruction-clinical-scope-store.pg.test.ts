@@ -422,3 +422,117 @@ it("CONFIRM/CAS/replay/REVOKE with fresh projection; unsupported ICD denied", as
   expect(getAfter.scope.effectiveForClinic).toBe(false);
   expect(getAfter.authoritySnapshot?.adoptionEffectiveForClinic).toBe(true);
 });
+
+it("rejected live release makes CONFIRMED scope ineffective on getScope", async () => {
+  const url = process.env.CLINIC_PLATFORM_SOURCE_ADOPTION_TEST_DATABASE_URL;
+  if (!url || !["127.0.0.1", "localhost"].includes(new URL(url).hostname)) {
+    throw new Error(
+      "Explicit isolated localhost PG required; no skipped evidence",
+    );
+  }
+  const digest =
+    clinicalScopeInstructionStructuredContentSha256(liveInstruction());
+  // Prior suite left REVOKED@revision 2; reconfirm then invalidate release review.
+  const confirm = await scopeStore.decide({
+    operationId: `op-scope-reject-release-${randomUUID()}`,
+    tenantId: "ten-a",
+    clinicId: "cli-a",
+    actorId: "doctor-1",
+    practitionerReference: "PractitionerRole/doctor-1",
+    correlationId: "corr-reject-release",
+    knowledgeReleaseId: RELEASE_ID,
+    instructionId: INSTRUCTION_ID,
+    decision: "CONFIRM",
+    expectedRevision: 2,
+    expectedMappingRevision: 1,
+    expectedInstructionStructuredContentSha256: digest,
+    expectedReviewedBy: REVIEWED_BY,
+    expectedReviewedAt: REVIEWED_AT,
+    indicationIcd10Codes: ["J06.9"],
+    now: NOW,
+  });
+  expect(confirm).toMatchObject({
+    ok: true,
+    currentScope: {
+      status: "CONFIRMED",
+      revision: 3,
+      effectiveForClinic: true,
+    },
+  });
+  await pool.query(
+    `UPDATE knowledge_ingestion_release SET review_status = $1 WHERE id = $2`,
+    ["REJECTED", RELEASE_ID],
+  );
+  const view = await scopeStore.getScope({
+    tenantId: "ten-a",
+    clinicId: "cli-a",
+    actorId: "doctor-1",
+    correlationId: "corr-reject-read",
+    knowledgeReleaseId: RELEASE_ID,
+    instructionId: INSTRUCTION_ID,
+    now: NOW,
+  });
+  expect(view).toMatchObject({
+    ok: true,
+    scope: { status: "CONFIRMED", effectiveForClinic: false },
+  });
+  await pool.query(
+    `UPDATE knowledge_ingestion_release SET review_status = $1 WHERE id = $2`,
+    ["APPROVED", RELEASE_ID],
+  );
+});
+
+it("audit insertion fault rejects and rolls back scope plus receipt", async () => {
+  const url = process.env.CLINIC_PLATFORM_SOURCE_ADOPTION_TEST_DATABASE_URL;
+  if (!url || !["127.0.0.1", "localhost"].includes(new URL(url).hostname)) {
+    throw new Error(
+      "Explicit isolated localhost PG required; no skipped evidence",
+    );
+  }
+  const digest =
+    clinicalScopeInstructionStructuredContentSha256(liveInstruction());
+  const before = await countDecideArtifacts(INSTRUCTION_ID);
+  const failDb: TransactionalSqlExecutor = {
+    query: db.query.bind(db),
+    transaction: (work) =>
+      db.transaction((sql) =>
+        work({
+          query: async <Row>(text: string, values: readonly unknown[] = []) => {
+            if (
+              text.includes(
+                "INSERT INTO clinic_product_instruction_clinical_scope_audit",
+              )
+            ) {
+              throw new Error("synthetic audit fault");
+            }
+            return sql.query<Row>(text, values);
+          },
+        }),
+      ),
+  };
+  const failingStore = new PostgresClinicProductInstructionClinicalScopeStore(
+    failDb,
+  );
+  await expect(
+    failingStore.decide({
+      operationId: `op-scope-audit-fault-${randomUUID()}`,
+      tenantId: "ten-a",
+      clinicId: "cli-a",
+      actorId: "doctor-1",
+      practitionerReference: "PractitionerRole/doctor-1",
+      correlationId: "corr-audit-fault",
+      knowledgeReleaseId: RELEASE_ID,
+      instructionId: INSTRUCTION_ID,
+      decision: "REVOKE",
+      expectedRevision: 3,
+      expectedMappingRevision: null,
+      expectedInstructionStructuredContentSha256: null,
+      expectedReviewedBy: null,
+      expectedReviewedAt: null,
+      indicationIcd10Codes: null,
+      now: NOW,
+    }),
+  ).rejects.toThrow(/synthetic audit fault/);
+  expect(await countDecideArtifacts(INSTRUCTION_ID)).toEqual(before);
+  void digest;
+});

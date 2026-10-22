@@ -28,6 +28,7 @@ import {
   emptyMedicationCandidateResult,
   encounterConfirmedDiagnoses,
   medicationCandidateAbstention,
+  recomputeMedicationCandidateOutputHash,
   type MedicationCandidateItem,
   type MedicationCandidateResult,
 } from "../domain/medication-candidates.js";
@@ -673,7 +674,10 @@ export function registerMedicationCandidateRoutes(
           }
           gated.push(applyClinicalGateProofToCandidate(candidate, gate.proof));
         }
-        result = { ...result, candidates: gated };
+        result = recomputeMedicationCandidateOutputHash({
+          ...result,
+          candidates: gated,
+        });
       }
 
       try {
