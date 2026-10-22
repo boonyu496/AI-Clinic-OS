@@ -447,11 +447,14 @@ describe("InstructionOriginMappingPanel", () => {
     );
     fireEvent.click(await selectPlatformVersionAndAwaitMappingConfirm());
     await waitFor(() => expect(posts).toHaveLength(1));
-    await waitFor(() =>
+    await waitFor(() => {
       expect(
-        screen.getByText(/author A mapping unknown|原映射操作结果未知/),
-      ).toBeInTheDocument(),
-    );
+        screen.getByText("原映射操作结果未知，请重试原操作；其他决策已锁定。"),
+      ).toBeInTheDocument();
+      expect(
+        screen.getAllByText(/author A mapping unknown/).length,
+      ).toBeGreaterThanOrEqual(1);
+    });
 
     const instructionSelect = screen.getByLabelText(/诊所药品说明书/);
     const optionB =
@@ -478,7 +481,9 @@ describe("InstructionOriginMappingPanel", () => {
       target: { value: (optionA as HTMLOptionElement).value },
     });
     await waitFor(() =>
-      expect(screen.getByText(/原映射操作结果未知/)).toBeInTheDocument(),
+      expect(
+        screen.getByText("原映射操作结果未知，请重试原操作；其他决策已锁定。"),
+      ).toBeInTheDocument(),
     );
     fireEvent.click(
       await screen.findByRole("button", {
@@ -497,20 +502,54 @@ describe("InstructionOriginMappingPanel", () => {
   it("preserves exact scope idempotency key and body across instruction selection change after unknown outcome", async () => {
     const posts: RequestInit[] = [];
     let postCount = 0;
+    function completeAuthoritySnapshot(instructionId: string) {
+      const forA = instructionId === INSTRUCTION_A;
+      return {
+        knowledgeReleaseId: RELEASE_ID,
+        instructionId,
+        reviewStatus: "APPROVED" as const,
+        reviewedBy: "PractitionerRole/doctor-1",
+        reviewedAt: "2026-10-01T02:00:00.000Z",
+        instructionStructuredContentSha256: STRUCT_SHA,
+        supportedIndicationIcd10Codes: ["J15.9", "J18.9"],
+        genericName: forA
+          ? "假设通用名A（单元测试）"
+          : "假设通用名B（单元测试）",
+        manufacturer: forA ? "假设厂家A" : "假设厂家B",
+        strength: "10mg",
+        dosageForm: "片剂",
+        versionLabel: forA ? "aci0488-inst-v1" : "aci0488-inst-v2",
+        sourceFileSha256: SHA,
+        mappingStatus: "BOUND" as const,
+        mappingRevision: 1,
+        catalogKind: "PLATFORM_PRODUCT_INSTRUCTION" as const,
+        sourceId: "ref-product-1",
+        versionId: "ver-product-1",
+        contentSha256: SHA,
+        adoptionEffectiveForClinic: true,
+      };
+    }
     vi.stubGlobal(
       "fetch",
       defaultFetchMock((input, init) => {
         const url = String(input);
+        const instructionId = new URL(
+          url,
+          "http://local.test",
+        ).searchParams.get("instructionId");
         if (
           url.includes("instruction-origin-mappings") &&
           (!init || !init.method || init.method === "GET")
         ) {
+          const id = instructionId ?? INSTRUCTION_A;
           return {
             ok: true,
             json: async () => ({
               data: {
                 mapping: {
                   ...unboundMapping(),
+                  knowledgeReleaseId: RELEASE_ID,
+                  instructionId: id,
                   unbound: false,
                   status: "BOUND",
                   revision: 1,
@@ -523,6 +562,27 @@ describe("InstructionOriginMappingPanel", () => {
                 clinicalSuggestionsEnabled: false,
                 isPatientRecord: false,
                 notice: "说明书来源映射不是纳入",
+              },
+            }),
+          } as Response;
+        }
+        if (
+          url.includes("instruction-clinical-scopes") &&
+          (!init || !init.method || init.method === "GET")
+        ) {
+          const id = instructionId ?? INSTRUCTION_A;
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                scope: {
+                  ...unboundScope(),
+                  knowledgeReleaseId: RELEASE_ID,
+                  instructionId: id,
+                },
+                authoritySnapshot: completeAuthoritySnapshot(id),
+                clinicalSuggestionsEnabled: false,
+                isPatientRecord: false,
               },
             }),
           } as Response;
@@ -556,6 +616,10 @@ describe("InstructionOriginMappingPanel", () => {
       /假设通用名A（单元测试） · 假设厂家A · 10mg · 片剂 · aci0488-inst-v1/,
     );
     await screen.findByText(/适用范围状态/);
+    await waitFor(() => {
+      expect(screen.getByText(STRUCT_SHA)).toBeInTheDocument();
+      expect(screen.getByText("BOUND")).toBeInTheDocument();
+    });
     const icd = await screen.findByLabelText("J18.9");
     fireEvent.click(icd);
     fireEvent.click(
@@ -565,7 +629,9 @@ describe("InstructionOriginMappingPanel", () => {
     );
     await waitFor(() => expect(posts).toHaveLength(1));
     expect(
-      await screen.findByText(/原适用范围操作结果未知/),
+      await screen.findByText(
+        "原适用范围操作结果未知，请重试原操作；其他决策已锁定。",
+      ),
     ).toBeInTheDocument();
 
     const instructionSelect = screen.getByLabelText(/诊所药品说明书/);
@@ -587,7 +653,11 @@ describe("InstructionOriginMappingPanel", () => {
       target: { value: (optionA as HTMLOptionElement).value },
     });
     await waitFor(() =>
-      expect(screen.getByText(/原适用范围操作结果未知/)).toBeInTheDocument(),
+      expect(
+        screen.getByText(
+          "原适用范围操作结果未知，请重试原操作；其他决策已锁定。",
+        ),
+      ).toBeInTheDocument(),
     );
     fireEvent.click(
       await screen.findByRole("button", {
@@ -601,5 +671,7 @@ describe("InstructionOriginMappingPanel", () => {
     expect(posts[1]!.body).toEqual(posts[0]!.body);
     expect(String(posts[0]!.body)).toContain("CONFIRM");
     expect(String(posts[0]!.body)).toContain(INSTRUCTION_A);
+    expect(String(posts[0]!.body)).toContain(STRUCT_SHA);
+    expect(String(posts[0]!.body)).toContain('"expectedMappingRevision":1');
   });
 });
