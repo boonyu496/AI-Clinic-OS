@@ -57,7 +57,7 @@ export type ClinicProductInstructionClinicalScopeRecord = {
   instructionId: string;
   status: ClinicProductInstructionClinicalScopeStatus;
   revision: number;
-  catalogKind: CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
+  catalogKind: typeof CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
   sourceId: string;
   versionId: string;
   contentSha256: string;
@@ -82,7 +82,7 @@ export type ClinicProductInstructionClinicalScopeDecisionReceipt = {
   toRevision: number;
   knowledgeReleaseId: string;
   instructionId: string;
-  catalogKind: CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
+  catalogKind: typeof CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
   sourceId: string;
   versionId: string;
   contentSha256: string;
@@ -104,7 +104,7 @@ export type PublicClinicProductInstructionClinicalScope = {
   status: ClinicProductInstructionClinicalScopeStatus | null;
   revision: number;
   unbound: boolean;
-  catalogKind: CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND | null;
+  catalogKind: typeof CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND | null;
   sourceId: string | null;
   versionId: string | null;
   contentSha256: string | null;
@@ -140,7 +140,7 @@ export type ClinicProductInstructionClinicalScopeAuthoritySnapshot = {
   sourceFileSha256: string | null;
   mappingStatus: "BOUND" | "REVOKED" | null;
   mappingRevision: number | null;
-  catalogKind: CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND | null;
+  catalogKind: typeof CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND | null;
   sourceId: string | null;
   versionId: string | null;
   contentSha256: string | null;
@@ -208,7 +208,7 @@ export function buildClinicalScopePayloadForHash(input: {
   clinicId: string;
   knowledgeReleaseId: string;
   instructionId: string;
-  catalogKind: CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
+  catalogKind: typeof CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
   sourceId: string;
   versionId: string;
   contentSha256: string;
@@ -522,7 +522,7 @@ export function applyClinicalScopeDecision(input: {
   decision: ClinicProductInstructionClinicalScopeDecision;
   expectedRevision: number;
   binding: {
-    catalogKind: CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
+    catalogKind: typeof CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
     sourceId: string;
     versionId: string;
     contentSha256: string;
@@ -690,7 +690,7 @@ export function applyClinicalScopeDecision(input: {
 export type MedicationCandidateClinicalGateProof = {
   knowledgeReleaseId: string;
   instructionId: string;
-  catalogKind: CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
+  catalogKind: typeof CLINIC_INSTRUCTION_ORIGIN_MAPPING_CATALOG_KIND;
   sourceId: string;
   versionId: string;
   contentSha256: string;
