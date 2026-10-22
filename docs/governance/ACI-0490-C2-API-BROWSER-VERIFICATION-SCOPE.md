@@ -1,7 +1,7 @@
 # ACI-0490 C2：浏览器 → 实际 Integration HTTP → 本地 PG 验收接线范围
 
-状态：`DRAFT` / **设计 only**（cycle2，对齐 VR049002 F02–F04；F01 身份接口已关闭）。  
-设计父：`6fa0b4d9abfed4e85b01fcc1450565ce0489a698`。  
+状态：`DRAFT` / **设计 only**（cycle3 最后一轮普通设计，对齐 VR049003 F02–F04；F01 已关闭）。  
+设计父：`a870fa6c7b96da4029e8844ed99e9832997a4228`。  
 **不授权**实现/启动/SQL/OIDC/医师·来源许可/release；不虚构 PASS。  
 ACI0488/0489 业务修复额度 **0**；本轮只改本 md。
 
@@ -73,6 +73,7 @@ ACI0488/0489 业务修复额度 **0**；本轮只改本 md。
   "indicationIcd10Codes": ["J18.9", "J15.9"],
   "labClockIso": "2026-10-22T12:00:00.000Z",
   "fault": {
+    "observationTimeoutMs": 2000,
     "mappingA": {
       "mode": "dropDownstreamResponseOnceAfterUpstreamCommit",
       "method": "POST",
@@ -218,66 +219,116 @@ SELECT count(*)::int AS receipts FROM clinic_instruction_origin_mapping_operatio
 
 期望相对 fault 前基线：**增量均为 0**（`injectConflictWithoutForward` 不转发上游）。
 
-### 3.5 Windows PowerShell 契约（唯一命令面）
+### 3.5 Windows 子进程契约（ProcessStartInfo；可 inline 于 `serve-c2-instruction-scope-lab.mts` 旁的同一允许文件内 helper，或 `c2-instruction-scope-lab.probe.mts` 启动器段落——**不**新增未审路径）
+
+**Preflight（失败即停，不创建目录复用）：**
+
+1. `$RunDir` / `$Evidence` / `$PidFile` **必须尚不存在**（`Test-Path` 为 false）；禁止 `New-Item -Force` 覆盖旧 run。  
+2. `git rev-parse HEAD`（只读）= 设计冻结 exact；`$Config`/`$Secrets` 文件已由操作者放入且 `secrets` 不在 `evidence` 子树。  
+3. 端口 `3410,3411,3420,3421,3422,5190` 均空闲；E≥20 / RAM≥2 / C≥3 / D≥10；提案未过期。  
+4. 解析绝对 `node.exe`：`(Get-Command node).Source`；Vite 入口绝对路径：`$RepoRoot\apps\doctor-web\node_modules\vite\bin\vite.js`（**直接** `node.exe <vite.js> ...`，不用 `corepack`/`pnpm` shim）。
+
+**启动子进程（每个孩子立即写回执，含负角色；禁止管道 `Out-Null`）：**
 
 ```powershell
-# 变量均为绝对路径；每个命令独立 Set-Location；env 仅注入子进程
-$RepoRoot   = "E:\Clinic-Work\candidates\<exact-checkout>"
-$RunId      = "aci0490-c2lab-<stamp>-<rand>"
-$RunDir     = "D:\Temp\ai-clinic-os-tests\aci0490-c2lab\$RunId"
-$Config     = "$RunDir\c2-instruction-scope-lab.config.json"
-$Secrets    = "$RunDir\c2-instruction-scope-lab.secrets.json"
-$Evidence   = "$RunDir\evidence"
-$PidFile    = "$RunDir\owned-pids.json"
-New-Item -ItemType Directory -Force -Path $Evidence | Out-Null
-# preflight: E/RAM/C/D；3410/3411/3420/3421/3422/5190 空闲；secrets 存在且非 evidence 子树
-
-# 1 seed
-Set-Location "$RepoRoot\services\integration"
-$p = Start-Process -FilePath "node" -ArgumentList "--import","tsx","src/testing/live/c2-instruction-scope-lab.seed.mts" `
-  -WorkingDirectory "$RepoRoot\services\integration" `
-  -Environment @{ C2_LAB_CONFIG = $Config; C2_LAB_SECRETS = $Secrets } `
-  -PassThru -NoNewWindow -Wait
-if ($p.ExitCode -ne 0) { throw "seed failed" }
-
-# 2 doctor lab 3411（保持存活至探针结束；不因负角色重启）
-$lab = Start-Process -FilePath "node" -ArgumentList "--import","tsx","src/testing/live/serve-c2-instruction-scope-lab.mts" `
-  -WorkingDirectory "$RepoRoot\services\integration" `
-  -Environment @{ C2_LAB_CONFIG = $Config; C2_LAB_SECRETS = $Secrets; C2_LAB_ROLE = "DOCTOR_PHYSICIAN" } `
-  -PassThru -NoNewWindow
-# 将 $lab.Id 追加 $PidFile
-
-# 3 proxy 3410→3411
-$proxy = Start-Process -FilePath "node" -ArgumentList "--import","tsx","src/testing/live/c2-lab-response-drop-proxy.mts" `
-  -WorkingDirectory "$RepoRoot\services\integration" `
-  -Environment @{ C2_LAB_CONFIG = $Config } `
-  -PassThru -NoNewWindow
-
-# 4 vite 5190
-Set-Location "$RepoRoot\apps\doctor-web"
-$vite = Start-Process -FilePath "corepack" -ArgumentList "pnpm","exec","vite","--config","e2e/fixtures/vite.c2-instruction-scope-lab.config.ts","--host","127.0.0.1","--port","5190","--strictPort" `
-  -WorkingDirectory "$RepoRoot\apps\doctor-web" `
-  -Environment @{ C2_LAB_CONFIG = $Config; VITE_CLINIC_TENANT_ID = "ten-c2-lab"; VITE_CLINIC_ID = "cli-c2-lab" } `
-  -PassThru -NoNewWindow
-
-# 5 playwright-cli 打开 http://127.0.0.1:5190/e2e/fixtures/clinic-instruction-scope-live.html （操作见 §4）
-# 6 probe（同医生 app：HTTP→3411 或 probe 附接；见 §5）
-Set-Location "$RepoRoot\services\integration"
-$probe = Start-Process -FilePath "node" -ArgumentList "--import","tsx","src/testing/live/c2-instruction-scope-lab.probe.mts" `
-  -WorkingDirectory "$RepoRoot\services\integration" `
-  -Environment @{ C2_LAB_CONFIG = $Config; C2_LAB_SECRETS = $Secrets } `
-  -PassThru -NoNewWindow -Wait
-
-# 7 负角色（新进程/固定端口；医生不杀）
-foreach ($role in @(@{r="NURSE";p=3420},@{r="CLINIC_ADMIN";p=3421},@{r="FOREIGN_CLINIC_DOCTOR";p=3422})) {
-  Start-Process -FilePath "node" -ArgumentList "--import","tsx","src/testing/live/serve-c2-instruction-scope-lab.mts" `
-    -WorkingDirectory "$RepoRoot\services\integration" `
-    -Environment @{ C2_LAB_CONFIG = $Config; C2_LAB_SECRETS = $Secrets; C2_LAB_ROLE = $role.r; C2_LAB_PORT = "$($role.p)" } `
-    -PassThru -NoNewWindow | Out-Null
+# 实现须等价于 System.Diagnostics.ProcessStartInfo；可 inline 于已允许 lab/probe 文件
+function Start-C2LabChild([string]$WorkDir, [string]$FileName, [string[]]$ArgList, [hashtable]$EnvMap, [string]$Identity, [int]$Port) {
+  $psi = [System.Diagnostics.ProcessStartInfo]::new()
+  $psi.FileName = $FileName
+  foreach ($a in $ArgList) { [void]$psi.ArgumentList.Add($a) }
+  $psi.WorkingDirectory = $WorkDir
+  $psi.UseShellExecute = $false
+  $psi.CreateNoWindow = $true
+  $psi.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden
+  $psi.RedirectStandardOutput = $true
+  $psi.RedirectStandardError = $true
+  $psi.Environment.Clear()
+  foreach ($k in @(
+      "SystemRoot","windir","ComSpec","PATHEXT","PROCESSOR_ARCHITECTURE",
+      "NUMBER_OF_PROCESSORS","USERPROFILE","HOMEDRIVE","HOMEPATH","PUBLIC"
+    )) {
+    $v = [Environment]::GetEnvironmentVariable($k, "Machine")
+    if (-not $v) { $v = [Environment]::GetEnvironmentVariable($k, "User") }
+    if ($v) { $psi.Environment[$k] = $v }
+  }
+  $psi.Environment["PATH"] = Split-Path $FileName -Parent
+  $psi.Environment["TEMP"] = "$RunDir\tmp"
+  $psi.Environment["TMP"]  = "$RunDir\tmp"
+  $psi.Environment["C2_LAB_CONFIG"] = $Config
+  foreach ($key in $EnvMap.Keys) { $psi.Environment[$key] = [string]$EnvMap[$key] }
+  $proc = [System.Diagnostics.Process]::Start($psi)
+  $rows = @(Get-Content $PidFile -Raw | ConvertFrom-Json)
+  if ($null -eq $rows) { $rows = @() }
+  $rows += [pscustomobject]@{
+    pid = $proc.Id; identity = $Identity; fileName = $FileName; args = $ArgList;
+    workDir = $WorkDir; port = $Port;
+    startedAt = (Get-Date).ToUniversalTime().ToString("o"); runId = $RunId
+  }
+  ($rows | ConvertTo-Json -Depth 5) | Set-Content -Path $PidFile -Encoding utf8
+  return $proc
 }
-# 负角色 DECIDE 探针后 Stop-Process 仅这些 PID
 
-# 8 收尾：按 $PidFile 逆序 Stop-Process（vite→proxy→负角色→doctor lab）；保留 $Evidence；失败不重试、不复用 runId
+# Preflight 已保证 $RunDir 不存在；此处首次创建（禁止 -Force 覆盖已有树）
+if (Test-Path $RunDir) { throw "runDir exists — no reuse" }
+New-Item -ItemType Directory -Path $RunDir | Out-Null
+New-Item -ItemType Directory -Path $Evidence | Out-Null
+New-Item -ItemType Directory -Path "$RunDir\tmp" | Out-Null
+Set-Content -Path $PidFile -Value "[]" -Encoding utf8
+
+$node = (Get-Command node).Source
+try {
+  $seed = Start-C2LabChild "$RepoRoot\services\integration" $node @(
+    "--import","tsx","$RepoRoot\services\integration\src\testing\live\c2-instruction-scope-lab.seed.mts"
+  ) @{ C2_LAB_SECRETS = $Secrets } "seed" 0
+  $seed.WaitForExit(); if ($seed.ExitCode -ne 0) { throw "seed failed" }
+
+  $doctor = Start-C2LabChild "$RepoRoot\services\integration" $node @(
+    "--import","tsx","$RepoRoot\services\integration\src\testing\live\serve-c2-instruction-scope-lab.mts"
+  ) @{ C2_LAB_SECRETS = $Secrets; C2_LAB_ROLE = "DOCTOR_PHYSICIAN"; C2_LAB_PORT = "3411" } "doctor-lab" 3411
+
+  $proxy = Start-C2LabChild "$RepoRoot\services\integration" $node @(
+    "--import","tsx","$RepoRoot\services\integration\src\testing\live\c2-lab-response-drop-proxy.mts"
+  ) @{ } "drop-proxy" 3410
+
+  $viteJs = "$RepoRoot\apps\doctor-web\node_modules\vite\bin\vite.js"
+  $vite = Start-C2LabChild "$RepoRoot\apps\doctor-web" $node @(
+    $viteJs,"--config","$RepoRoot\apps\doctor-web\e2e\fixtures\vite.c2-instruction-scope-lab.config.ts",
+    "--host","127.0.0.1","--port","5190","--strictPort"
+  ) @{ VITE_CLINIC_TENANT_ID = "ten-c2-lab"; VITE_CLINIC_ID = "cli-c2-lab" } "vite-ui" 5190
+
+  # 浏览器操作（§4）后：
+  $probe = Start-C2LabChild "$RepoRoot\services\integration" $node @(
+    "--import","tsx","$RepoRoot\services\integration\src\testing\live\c2-instruction-scope-lab.probe.mts"
+  ) @{ C2_LAB_SECRETS = $Secrets } "probe" 0
+  $probe.WaitForExit(); if ($probe.ExitCode -ne 0) { throw "probe failed" }
+
+  $negProcs = @()
+  foreach ($r in @(
+      @{ id="nurse-lab"; role="NURSE"; port=3420 },
+      @{ id="admin-lab"; role="CLINIC_ADMIN"; port=3421 },
+      @{ id="foreign-doctor-lab"; role="FOREIGN_CLINIC_DOCTOR"; port=3422 }
+    )) {
+    $neg = Start-C2LabChild "$RepoRoot\services\integration" $node @(
+      "--import","tsx","$RepoRoot\services\integration\src\testing\live\serve-c2-instruction-scope-lab.mts"
+    ) @{ C2_LAB_SECRETS = $Secrets; C2_LAB_ROLE = $r.role; C2_LAB_PORT = "$($r.port)" } $r.id $r.port
+    $negProcs += $neg
+  }
+  # 负角色 DECIDE 探针（HTTP→各固定 port）完成后落入 finally
+}
+finally {
+  $rows = @(Get-Content $PidFile -Raw | ConvertFrom-Json)
+  foreach ($row in ($rows | Sort-Object { switch ($_.identity) {
+      "vite-ui" {0}; "drop-proxy" {1}; "nurse-lab" {2}; "admin-lab" {3};
+      "foreign-doctor-lab" {4}; "probe" {5}; "doctor-lab" {6}; "seed" {7}; default {8}
+    } })) {
+    $p = Get-Process -Id $row.pid -ErrorAction SilentlyContinue
+    if (-not $p) { continue }
+    if ($p.Path -ne $row.fileName -and $p.Path -ne $node) { continue } # identity 不匹配则不杀
+    if ($row.runId -ne $RunId) { continue }
+    Stop-Process -Id $row.pid -ErrorAction SilentlyContinue  # 不用 -Force 杀非本回执进程
+  }
+  # 保留 $Evidence；不重试；不复用 $RunDir
+}
 ```
 
 `vite.c2-instruction-scope-lab.config.ts`：`proxy["/api"].target="http://127.0.0.1:3410"`，rewrite 去 `/api`。  
@@ -285,30 +336,76 @@ live TSX：挂载生产 `InstructionOriginMappingPanel`；**不** mock `fetch`�
 
 ## 4. F04 故障与 UI 识别（单一确定契约）
 
-### 4.1 Mapping A503（真实 commit 后仅下游丢响应）
+### 4.0 医生 loopback 收据观察（proxy **无** PG secret）
 
-1. Proxy 将 POST A **完整转发**到 3411。  
-2. 观察到上游 200，且 SQL `DECIDE_ORIGIN_MAPPING` 收据对应该 `operation_id` **count=1**，当前行 `status=BOUND`。  
-3. Proxy **丢弃上游响应体**，对浏览器返回一次 503 + `error.code=INSTRUCTION_ORIGIN_MAPPING_OUTCOME_UNKNOWN`（**proxy 合成客户端可见码**，不冒充服务端授权结论）。  
-4. UI（`InstructionOriginMappingPanel.tsx`）：503 → `ClinicApiError` 非 4xx → **保留 pending**；可见文案「原映射操作结果未知…」；`unavailableNotice` 可含服务暂不可用。  
-5. 同 `Idempotency-Key`+body 重试 → 上游重放；收据仍 1。
+仅在 `serve-c2-instruction-scope-lab.mts`（已允许文件）注册 test-only 路由，**不**进生产 `server.ts`：
 
-### 4.2 Mapping B409（选定唯一来源：`injectConflictWithoutForward`）
+`POST http://127.0.0.1:3411/v1/testing/c2-lab/receipt-observation/verify`
 
-1. 在 A pending 期间浏览器对 B CONFIRM。  
-2. Proxy **不转发** B 到 3411，直接 409 + `INSTRUCTION_ORIGIN_MAPPING_CAS_CONFLICT`。  
-3. SQL：B 的 mapping 行与 `DECIDE_ORIGIN_MAPPING` 收据相对基线 **增量 0**。  
-4. UI：409 为 definite pre-write（4xx）→ 清该目标 pending 语义按现组件；A pending 仍在；文案可含「本次重试冲突…」类路径仅当重试 A 遇 409。  
-5. **不**采用“真实 CAS 或写失败均可”的双轨。
+请求（proxy 在持有已转发 body 后调用；timeout **2000ms**）：
+
+```json
+{
+  "runId": "<frozen>",
+  "tenantId": "ten-c2-lab",
+  "clinicId": "cli-c2-lab",
+  "family": "ORIGIN_MAPPING",
+  "operationId": "<Idempotency-Key>",
+  "requestBody": { }
+}
+```
+
+`family` 白名单仅 `ORIGIN_MAPPING` | `CLINICAL_SCOPE`。  
+服务端：校验 `runId/tenantId/clinicId` 与进程冻结配置完全一致；用域内既有 `hashClinicInstructionOriginMappingPayload` / scope 对应 hash 对 `requestBody` 算 `payloadHash`；只跑固定 SQL（无任意 query/路径/角色覆盖）：
+
+- ORIGIN_MAPPING → `clinic_instruction_origin_mapping_operation_receipt` 且 `action='DECIDE_ORIGIN_MAPPING'`；并读 `clinic_instruction_origin_mapping` 的 `status,revision,correlation_id`（按 instruction_id from body）。  
+- CLINICAL_SCOPE → `..._clinical_scope_operation_receipt` 且 `action='DECIDE_CLINICAL_SCOPE'`；并读 scope 表 `status,revision,mapping_revision,correlation_id`。
+
+成功响应（**禁止** `result_json` / 密钥 / 患者字段）：
+
+```json
+{
+  "ok": true,
+  "runId": "...",
+  "tenantId": "ten-c2-lab",
+  "clinicId": "cli-c2-lab",
+  "family": "ORIGIN_MAPPING",
+  "operationId": "...",
+  "action": "DECIDE_ORIGIN_MAPPING",
+  "payloadHash": "<64-hex>",
+  "count": 1,
+  "status": "BOUND",
+  "revision": 1,
+  "correlationId": "..."
+}
+```
+
+`count≠1`、hash 不匹配、超时、run 不符 → `ok:false`；proxy **fail-closed**，不丢弃响应、不重试、不伪造 commit。
+
+### 4.1 Mapping A503（上游已提交 + 观察通过后才丢下游一次）
+
+1. Proxy 将 POST A **完整转发**到 3411，缓冲上游完整响应。  
+2. 上游 status **必须为 200**。  
+3. Proxy 用同一 `Idempotency-Key` + **原请求 body** 调 §4.0 verify（`family=ORIGIN_MAPPING`）；须 `ok=true` 且 `count=1` 且 `action=DECIDE_ORIGIN_MAPPING` 且返回 `payloadHash` 与 body 派生 hash 一致，且 `status=BOUND`。  
+4. **仅此时** 对浏览器丢弃上游体，改写一次 503 + `error.code=INSTRUCTION_ORIGIN_MAPPING_OUTCOME_UNKNOWN`（proxy 客户端可见码，非 IAM 证明）。  
+5. UI：503 → 保留 pending；文案「原映射操作结果未知…」。  
+6. 同 key+body 重试 → 上游重放；收据 `count` 仍 1。
+
+### 4.2 Mapping B409（`injectConflictWithoutForward`）
+
+1. A pending 时浏览器 POST B。  
+2. Proxy **不转发** B；直接 409 + `INSTRUCTION_ORIGIN_MAPPING_CAS_CONFLICT`。  
+3. 可选：对 B 的 `operationId` 调 verify 期望 `count=0` / `ok:false`；SQL 基线增量 0（行+收据）。  
+4. UI 按 4xx pending 语义；医生实例不重启。
 
 ### 4.3 Scope 对称
 
-同 §4.1–4.2，码分别为 `CLINICAL_SCOPE_OUTCOME_UNKNOWN` / `CLINICAL_SCOPE_CAS_CONFLICT`；收据 action=`DECIDE_CLINICAL_SCOPE`；UI「原适用范围操作结果未知…」。
+同 §4.1–4.2：`CLINICAL_SCOPE_OUTCOME_UNKNOWN` / `CLINICAL_SCOPE_CAS_CONFLICT`；`family=CLINICAL_SCOPE`；`action=DECIDE_CLINICAL_SCOPE`；UI「原适用范围操作结果未知…」。
 
 ### 4.4 跨租户/诊所与负角色
 
-医生 app/Map **保持**。Probe 用错误 `x-tenant-id`/`x-clinic-id` 打 3411 → 拒绝；目标行不变。  
-NURSE@3420、ADMIN@3421、FOREIGN_CLINIC_DOCTOR@3422：各自固定 principal；DECIDE → 非 2xx；医生 schema 无副作用。
+医生 app/Map **保持**。错误 tenant/clinic 头 → 拒绝且行不变。  
+NURSE@3420 / ADMIN@3421 / FOREIGN_CLINIC_DOCTOR@3422：各自 PID 回执；DECIDE 非 2xx；无医生 schema 副作用。
 
 ## 5. F03 同 app gen / proof / stale apply（不可用 400 冒充门禁）
 
@@ -333,26 +430,24 @@ Run/audit 存 **进程内 Map**（标 `IN_MEMORY_RUN_STORE`）；**决策真相*
 - Header：新 `Idempotency-Key`；`x-tenant-id`/`x-clinic-id` 为 lab 医师范围。  
 - Proof 只来自服务端 **saved candidate**（generate 写入 run 仓储）。
 
-### 5.3 失效场景 → 精确 409 `gate.code`（须到达 `evaluateMedicationCandidateClinicalGate` / suggestion gate，writer=0）
+### 5.3 失效场景（每 S：**先**恢复有效 mapping+scope 并 **各自 generate** 出 `selectable===true` 的 saved baseline，再 **仅**做一处预期 mutation）
 
-| 场景（仅经现有 mapping/scope 路由改 PG） | 期望 HTTP | 期望 `error.code` |
-| --- | --- | --- |
-| S1 scope REVOKE 后 apply 原 candidate | 409 | `APPLICABILITY_NOT_ESTABLISHED` |
-| S2 mapping REVOKE 后 apply | 409 | `CLINIC_PLATFORM_ORIGIN_NOT_ESTABLISHED` |
-| S3 mapping 换新 platform tuple（revision↑）且 scope 未按新 binding 重确认后 apply | 409 | `APPLICABILITY_MAPPING_BINDING_STALE`（`clinic-platform-clinical-suggestion-gate.ts` L115）或权威不一致时 `CLINICAL_SCOPE_AUTHORITY_MISMATCH`（须在探针日志二选一钉死实测码，设计默认前者若 scope.mapping_revision 仍旧） |
-| S4 重新 CONFIRM 映射+scope 使新鲜 proof 可生成后，对 **旧** candidateId apply | 409 | `CLINICAL_GATE_PROOF_MISMATCH`（L194–197） |
+| 场景 | 唯一允许的 PG mutation | GET scope 期望 | apply 原 baseline `candidateId` | HTTP | `error.code` |
+| --- | --- | --- | --- | --- | --- |
+| S1 | scope REVOKE | `effectiveForClinic=false` 或 unbound | 该 S generate 的 candidate | 409 | `APPLICABILITY_NOT_ESTABLISHED` |
+| S2 | mapping REVOKE | （mapping 非 BOUND） | 该 S generate 的 candidate | 409 | `CLINIC_PLATFORM_ORIGIN_NOT_ESTABLISHED` |
+| S3 | **同一已 ADOPTED** platform tuple（相同 sourceId/versionId/contentSha256）用 **新** Idempotency-Key + `expectedRevision=当前revision` 再 CONFIRM mapping，使 `mapping.revision`↑；**不**改 adoption、**不**换未纳入 tuple；scope **保持**旧 `mapping_revision` | `computeBindingStillEffective`（store L671–693）因 revision 漂移为 false → 投影 `effectiveForClinic===false`（domain L490–491） | 该 S generate 的 candidate | 409 | **`APPLICABILITY_NOT_ESTABLISHED`**（outer `medication-candidate-clinical-gate.ts` L199–208，在 suggestion gate 之前） |
 
-每步断言：响应 **不是** 400 `VALIDATION_ERROR`；`applyWriter.commitApplyCalls===0`；草稿/sign 调用 0。  
-若缺 `clinicalGateProof` 走 L882 `CLINICAL_GATE_PROOF_MISSING` —— baseline 禁止进入该分支。
+**S3 不可达说明：** inner `APPLICABILITY_MAPPING_BINDING_STALE`（suggestion-gate L115）在 outer 已因 `effectiveForClinic!==true` 返回后 **不会执行**；设计 **禁止** 接受该 inner 码或 `CLINICAL_SCOPE_AUTHORITY_MISMATCH` 作为 S3 PASS。换未 ADOPTED tuple 会更早 `CLINIC_PLATFORM_ORIGIN_NOT_ADOPTED` —— **禁止**该前置。
 
-### 5.4 同进程只读 snapshot 契约（`probe.mts` 导出）
+| S4 | 在新 baseline generate 后：再 CONFIRM **同一** ADOPTED tuple mapping（revision 再↑）并 **CONFIRM scope** 绑定新 `mappingRevision`（新 op key）；**不**重新 generate | （新 scope 有效） | **旧** baseline `candidateId`（仍持旧 `clinicalGateProof`） | 409 | `CLINICAL_GATE_PROOF_MISMATCH`（suggestion-gate L194–197） |
 
-医生 lab 在 loopback 额外注册 **仅 test-only** 路由（不进生产 `server.ts`）：
+每步：body 仅 `{expectedVersion}`；**不是** 400 validation；非权限/Safety 早退；`commitApplyCalls===0`；draft/sign 0。缺 proof 的 `CLINICAL_GATE_PROOF_MISSING` 不得充当本表 PASS。
 
-- `GET /v1/testing/c2-lab/snapshot` → JSON：`{ runId, role, mappingReceiptCounts, scopeReceiptCounts, lastGeneration: { candidateId, selectable, outputHash, clinicalGateProofHash }, applyWriterCalls, ports }`；**无** password、无完整患者对象、无 Authorization。  
-- `POST /v1/testing/c2-lab/snapshot/refresh-sql` → 用 secrets 在 lab 内跑 §3.4 只读 SQL，返回红acted 行列计数与 status/revision。
+### 5.4 附加只读 snapshot（probe；与 §4.0 observation 分离）
 
-Probe CLI 只打医生 `http://127.0.0.1:3411`（直连，不经丢响应 proxy），避免污染 fault 计数。
+`GET /v1/testing/c2-lab/snapshot` → `{ runId, role, lastGeneration:{ candidateId, selectable, outputHash, clinicalGateProofHash }, applyWriterCalls, ports }`（无密钥/患者）。  
+Probe 只直连 `127.0.0.1:3411`，不经 3410 proxy。
 
 ## 6. Synthetic 依赖清单 / Safety
 
@@ -364,4 +459,5 @@ Probe CLI 只打医生 `http://127.0.0.1:3411`（直连，不经丢响应 proxy�
 
 最多：`CONNECTED_TRANSPORT_SYNTHETIC_PRINCIPAL_LOCAL_PG`。  
 不是 full E2E / 真实 OIDC / 源许可 / 医师签收 / V1 / 生产验收。  
-失败只停本 run `$PidFile` 进程；保留 evidence；不重试、不复用 runId。
+失败只停本 run `$PidFile` 内 identity 校验通过的孩子；保留 evidence；不重试、不复用 runId。  
+**ACI0490 普通设计 3 轮已用尽**；若仍 FAIL 只保留报告交裁决，**不再自动续修**；0488/0489 业务额度仍 0。
