@@ -377,11 +377,9 @@ async function normalizeFetchInput(
   if (init?.method) {
     method = init.method;
   }
-  if (init?.headers) {
-    const overrides = new Headers(init.headers);
-    overrides.forEach((value, key) => {
-      headers.set(key, value);
-    });
+  // Fetch Request(input, { headers }) replaces the header set; do not merge.
+  if (init && "headers" in init) {
+    headers = new Headers(init.headers);
   }
   if (init && "body" in init) {
     bodyText = bodyInitToText(init.body);
@@ -395,26 +393,17 @@ async function normalizeFetchInput(
   };
 }
 
-/** Only explicit local synthetic /api paths; external hosts never qualify. */
+const LOCAL_SYNTHETIC_ORIGIN = "http://127.0.0.1:5189";
+
+/** Resolve via fixed local base; permit only that origin + /api path. */
 function isRecognizedLocalSyntheticApi(url: string): boolean {
-  if (url.startsWith("/api/") || url === "/api") {
-    return true;
-  }
-  if (!/^https?:\/\//i.test(url)) {
-    try {
-      const path = new URL(url, "http://127.0.0.1:5189").pathname;
-      return path === "/api" || path.startsWith("/api/");
-    } catch {
+  try {
+    const resolved = new URL(url, LOCAL_SYNTHETIC_ORIGIN);
+    if (resolved.origin !== LOCAL_SYNTHETIC_ORIGIN) {
       return false;
     }
-  }
-  try {
-    const absolute = new URL(url);
-    const localHost =
-      absolute.hostname === "127.0.0.1" || absolute.hostname === "localhost";
-    if (!localHost) return false;
     return (
-      absolute.pathname === "/api" || absolute.pathname.startsWith("/api/")
+      resolved.pathname === "/api" || resolved.pathname.startsWith("/api/")
     );
   } catch {
     return false;
