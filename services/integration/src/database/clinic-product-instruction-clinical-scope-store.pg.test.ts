@@ -432,6 +432,7 @@ it("rejected live release makes CONFIRMED scope ineffective on getScope", async 
   }
   const digest =
     clinicalScopeInstructionStructuredContentSha256(liveInstruction());
+  const scopeStore = store(rowsOnlyDb(db));
   // Prior suite left REVOKED@revision 2; reconfirm then invalidate release review.
   const confirm = await scopeStore.decide({
     operationId: `op-scope-reject-release-${randomUUID()}`,
