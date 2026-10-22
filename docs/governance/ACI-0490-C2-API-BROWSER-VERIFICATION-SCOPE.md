@@ -1,9 +1,9 @@
 # ACI-0490 C2：浏览器 → 实际 Integration HTTP → 本地 PG 验收接线范围
 
-状态：`DRAFT` / **设计 only**（cycle3 最后一轮普通设计，对齐 VR049003 F02–F04；F01 已关闭）。  
-设计父：`a870fa6c7b96da4029e8844ed99e9832997a4228`。  
+状态：`DRAFT` / **设计 only**（owner 额外且仅 1 轮文档修订，对齐 VR049004 F02A/F02B/F04；ordinary3 已尽）。  
+设计父：`26d608f731b68eb42f267fcf269b3bd698c35b4c`。  
 **不授权**实现/启动/SQL/OIDC/医师·来源许可/release；不虚构 PASS。  
-ACI0488/0489 业务修复额度 **0**；本轮只改本 md。
+ACI0488/0489 业务额度 **0**；本额外 design namespace **用尽后若仍 FAIL 不得再修**。
 
 ## 0. 已证 / 未证
 
@@ -43,9 +43,14 @@ ACI0488/0489 业务修复额度 **0**；本轮只改本 md。
 {
   "runId": "aci0490-c2lab-YYYYMMDD-HHMMSS-xxxxxxxx",
   "repoRoot": "E:/Clinic-Work/candidates/<exact-checkout>",
-  "configPath": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab/<runId>/c2-instruction-scope-lab.config.json",
-  "secretsPath": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab/<runId>/c2-instruction-scope-lab.secrets.json",
-  "evidenceDir": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab/<runId>/evidence",
+  "prepRoot": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab-prep/<runId>",
+  "configPath": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab-prep/<runId>/c2-instruction-scope-lab.config.json",
+  "secretsPath": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab-prep/<runId>/c2-instruction-scope-lab.secrets.json",
+  "execRoot": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab-exec/<runId>",
+  "evidenceDir": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab-exec/<runId>/evidence",
+  "pidFile": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab-exec/<runId>/owned-pids.json",
+  "streamDir": "D:/Temp/ai-clinic-os-tests/aci0490-c2lab-exec/<runId>/child-streams",
+  "proposalDeadlineUtc": "<ISO8601>",
   "databaseHost": "127.0.0.1",
   "databasePort": 5432,
   "databaseName": "aci0490_c2_lab",
@@ -122,6 +127,13 @@ ACI0488/0489 业务修复额度 **0**；本轮只改本 md。
 ```
 
 凭据契约：每 run **新建**库 `aci0490_c2_lab`（或专用实例）+ 唯一 `schemaName`；`secretsPath` ACL 仅执行者可读；启动用子进程环境变量 `C2_LAB_CONFIG` / `C2_LAB_SECRETS` 指向绝对路径；**禁止**继承交互 shell 里无关密钥、**禁止**假设 peer/trust 无密码、**禁止**改本机 `pg_hba`/全局角色；evidence 只记 `databaseHost/Port/Name/schemaName` 红acted，**不**记 password/完整 URL。
+
+**F02A 目录生命周期（prep ≠ exec，互不矛盾）：**
+
+1. **外部 prep（人手/离线准备，可先于执行存在）：** `prepRoot=<.../aci0490-c2lab-prep/<runId>>` 下放置 `config.json` + `secrets.json` 原件；旧失败/旧准备根 **保留不删**。  
+2. **新鲜执行根（启动前必须不存在）：** `execRoot=<.../aci0490-c2lab-exec/<runId>>`、`evidenceDir`、`pidFile`、`streamDir`、`execRoot/tmp` — preflight 要求整棵 `execRoot` **尚不存在**；通过后创建；**禁止** `-Force` 复用已跑过的 exec。  
+3. 同一 `runId` 绑定 exact source + proposal + `proposalDeadlineUtc`；已存在同 `runId` 的 `execRoot` → 换新 `runId`，不得覆盖。  
+4. `C2_LAB_CONFIG`/`C2_LAB_SECRETS` 指向 **prep** 绝对路径；孩子 TEMP/TMP 与日志写入 **exec**。
 
 ### 3.2 `buildApp` 装配（医生主进程 `serve-c2-instruction-scope-lab.mts`）
 
@@ -219,168 +231,155 @@ SELECT count(*)::int AS receipts FROM clinic_instruction_origin_mapping_operatio
 
 期望相对 fault 前基线：**增量均为 0**（`injectConflictWithoutForward` 不转发上游）。
 
-### 3.5 Windows 子进程契约（ProcessStartInfo；可 inline 于 `serve-c2-instruction-scope-lab.mts` 旁的同一允许文件内 helper，或 `c2-instruction-scope-lab.probe.mts` 启动器段落——**不**新增未审路径）
+### 3.5 Windows 子进程契约（F02B；ProcessStartInfo；helper 仅 inline 已允许文件）
 
-**Preflight（失败即停，不创建目录复用）：**
+变量：`$PrepRoot/$Config/$Secrets`（prep）；`$ExecRoot/$Evidence/$PidFile/$StreamDir`（exec）；`$Deadline=[datetime]::Parse($cfg.proposalDeadlineUtc)`。
 
-1. `$RunDir` / `$Evidence` / `$PidFile` **必须尚不存在**（`Test-Path` 为 false）；禁止 `New-Item -Force` 覆盖旧 run。  
-2. `git rev-parse HEAD`（只读）= 设计冻结 exact；`$Config`/`$Secrets` 文件已由操作者放入且 `secrets` 不在 `evidence` 子树。  
-3. 端口 `3410,3411,3420,3421,3422,5190` 均空闲；E≥20 / RAM≥2 / C≥3 / D≥10；提案未过期。  
-4. 解析绝对 `node.exe`：`(Get-Command node).Source`；Vite 入口绝对路径：`$RepoRoot\apps\doctor-web\node_modules\vite\bin\vite.js`（**直接** `node.exe <vite.js> ...`，不用 `corepack`/`pnpm` shim）。
-
-**启动子进程（每个孩子立即写回执，含负角色；禁止管道 `Out-Null`）：**
+**Preflight（失败即停）：** `$ExecRoot` **不存在**；`$Config`+`$Secrets` **已在 prep 存在**；HEAD=冻结 exact；端口空闲；E/RAM/C/D；`UtcNow < $Deadline`。然后创建 `$ExecRoot/$Evidence/$StreamDir/$ExecRoot\tmp`（无 `-Force` 覆盖）。
 
 ```powershell
-# 实现须等价于 System.Diagnostics.ProcessStartInfo；可 inline 于已允许 lab/probe 文件
-function Start-C2LabChild([string]$WorkDir, [string]$FileName, [string[]]$ArgList, [hashtable]$EnvMap, [string]$Identity, [int]$Port) {
-  $psi = [System.Diagnostics.ProcessStartInfo]::new()
-  $psi.FileName = $FileName
-  foreach ($a in $ArgList) { [void]$psi.ArgumentList.Add($a) }
+function Start-C2LabChild([string]$WorkDir,[string]$FileName,[string[]]$ArgList,[hashtable]$EnvMap,[string]$Identity,[int]$Port) {
+  $psi = [Diagnostics.ProcessStartInfo]::new()
+  $psi.FileName = $FileName; foreach ($a in $ArgList) { [void]$psi.ArgumentList.Add($a) }
   $psi.WorkingDirectory = $WorkDir
-  $psi.UseShellExecute = $false
-  $psi.CreateNoWindow = $true
-  $psi.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden
-  $psi.RedirectStandardOutput = $true
-  $psi.RedirectStandardError = $true
+  $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
+  $psi.WindowStyle = [Diagnostics.ProcessWindowStyle]::Hidden
+  $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
   $psi.Environment.Clear()
-  foreach ($k in @(
-      "SystemRoot","windir","ComSpec","PATHEXT","PROCESSOR_ARCHITECTURE",
-      "NUMBER_OF_PROCESSORS","USERPROFILE","HOMEDRIVE","HOMEPATH","PUBLIC"
-    )) {
-    $v = [Environment]::GetEnvironmentVariable($k, "Machine")
-    if (-not $v) { $v = [Environment]::GetEnvironmentVariable($k, "User") }
+  foreach ($k in @("SystemRoot","windir","ComSpec","PATHEXT","PROCESSOR_ARCHITECTURE","NUMBER_OF_PROCESSORS","USERPROFILE","HOMEDRIVE","HOMEPATH","PUBLIC")) {
+    $v = [Environment]::GetEnvironmentVariable($k,"Machine"); if (-not $v) { $v = [Environment]::GetEnvironmentVariable($k,"User") }
     if ($v) { $psi.Environment[$k] = $v }
   }
   $psi.Environment["PATH"] = Split-Path $FileName -Parent
-  $psi.Environment["TEMP"] = "$RunDir\tmp"
-  $psi.Environment["TMP"]  = "$RunDir\tmp"
+  $psi.Environment["TEMP"] = "$ExecRoot\tmp"; $psi.Environment["TMP"] = "$ExecRoot\tmp"
   $psi.Environment["C2_LAB_CONFIG"] = $Config
   foreach ($key in $EnvMap.Keys) { $psi.Environment[$key] = [string]$EnvMap[$key] }
-  $proc = [System.Diagnostics.Process]::Start($psi)
-  $rows = @(Get-Content $PidFile -Raw | ConvertFrom-Json)
-  if ($null -eq $rows) { $rows = @() }
-  $rows += [pscustomobject]@{
-    pid = $proc.Id; identity = $Identity; fileName = $FileName; args = $ArgList;
-    workDir = $WorkDir; port = $Port;
-    startedAt = (Get-Date).ToUniversalTime().ToString("o"); runId = $RunId
+  $proc = [Diagnostics.Process]::Start($psi)
+  # OS 创建时间（非墙钟 now）：StartTime UTC
+  $osStart = $proc.StartTime.ToUniversalTime().ToString("o")
+  $outPath = Join-Path $StreamDir "$Identity-$($proc.Id).stdout.log"
+  $errPath = Join-Path $StreamDir "$Identity-$($proc.Id).stderr.log"
+  # 异步排水，防管道填满死锁；有界+脱敏；单文件硬顶 2MiB
+  $bound = 2MB
+  $drain = {
+    param($path,$line,$max)
+    if (-not $line) { return }
+    $len = 0; if (Test-Path $path) { $len = (Get-Item $path).Length }
+    if ($len -ge $max) { return }
+    Add-Content -Path $path -Value ($line -replace '(?i)(password|authorization|bearer)\S*','[REDACTED]')
   }
-  ($rows | ConvertTo-Json -Depth 5) | Set-Content -Path $PidFile -Encoding utf8
+  Register-ObjectEvent $proc OutputDataReceived -MessageData @{p=$outPath;b=$bound;d=$drain} -Action {
+    & $Event.MessageData.d $Event.MessageData.p $EventArgs.Data $Event.MessageData.b
+  } | Out-Null
+  Register-ObjectEvent $proc ErrorDataReceived -MessageData @{p=$errPath;b=$bound;d=$drain} -Action {
+    & $Event.MessageData.d $Event.MessageData.p $EventArgs.Data $Event.MessageData.b
+  } | Out-Null
+  $proc.BeginOutputReadLine(); $proc.BeginErrorReadLine()
+  $row = [pscustomobject]@{
+    pid=$proc.Id; identity=$Identity; fileName=$FileName; args=$ArgList; workDir=$WorkDir; port=$Port;
+    osStartTimeUtc=$osStart; runId=$RunId; stdout=$outPath; stderr=$errPath
+  }
+  $rows = @((Get-Content $PidFile -Raw | ConvertFrom-Json)); if (-not $rows) { $rows=@() }; $rows += $row
+  ($rows | ConvertTo-Json -Depth 6) | Set-Content $PidFile -Encoding utf8
+  # 保留 $proc 句柄于会话表 $Owned[$Identity]=$proc（实现用）；禁止 Out-Null 丢弃
   return $proc
 }
 
-# Preflight 已保证 $RunDir 不存在；此处首次创建（禁止 -Force 覆盖已有树）
-if (Test-Path $RunDir) { throw "runDir exists — no reuse" }
-New-Item -ItemType Directory -Path $RunDir | Out-Null
-New-Item -ItemType Directory -Path $Evidence | Out-Null
-New-Item -ItemType Directory -Path "$RunDir\tmp" | Out-Null
-Set-Content -Path $PidFile -Value "[]" -Encoding utf8
-
-$node = (Get-Command node).Source
-try {
-  $seed = Start-C2LabChild "$RepoRoot\services\integration" $node @(
-    "--import","tsx","$RepoRoot\services\integration\src\testing\live\c2-instruction-scope-lab.seed.mts"
-  ) @{ C2_LAB_SECRETS = $Secrets } "seed" 0
-  $seed.WaitForExit(); if ($seed.ExitCode -ne 0) { throw "seed failed" }
-
-  $doctor = Start-C2LabChild "$RepoRoot\services\integration" $node @(
-    "--import","tsx","$RepoRoot\services\integration\src\testing\live\serve-c2-instruction-scope-lab.mts"
-  ) @{ C2_LAB_SECRETS = $Secrets; C2_LAB_ROLE = "DOCTOR_PHYSICIAN"; C2_LAB_PORT = "3411" } "doctor-lab" 3411
-
-  $proxy = Start-C2LabChild "$RepoRoot\services\integration" $node @(
-    "--import","tsx","$RepoRoot\services\integration\src\testing\live\c2-lab-response-drop-proxy.mts"
-  ) @{ } "drop-proxy" 3410
-
-  $viteJs = "$RepoRoot\apps\doctor-web\node_modules\vite\bin\vite.js"
-  $vite = Start-C2LabChild "$RepoRoot\apps\doctor-web" $node @(
-    $viteJs,"--config","$RepoRoot\apps\doctor-web\e2e\fixtures\vite.c2-instruction-scope-lab.config.ts",
-    "--host","127.0.0.1","--port","5190","--strictPort"
-  ) @{ VITE_CLINIC_TENANT_ID = "ten-c2-lab"; VITE_CLINIC_ID = "cli-c2-lab" } "vite-ui" 5190
-
-  # 浏览器操作（§4）后：
-  $probe = Start-C2LabChild "$RepoRoot\services\integration" $node @(
-    "--import","tsx","$RepoRoot\services\integration\src\testing\live\c2-instruction-scope-lab.probe.mts"
-  ) @{ C2_LAB_SECRETS = $Secrets } "probe" 0
-  $probe.WaitForExit(); if ($probe.ExitCode -ne 0) { throw "probe failed" }
-
-  $negProcs = @()
-  foreach ($r in @(
-      @{ id="nurse-lab"; role="NURSE"; port=3420 },
-      @{ id="admin-lab"; role="CLINIC_ADMIN"; port=3421 },
-      @{ id="foreign-doctor-lab"; role="FOREIGN_CLINIC_DOCTOR"; port=3422 }
-    )) {
-    $neg = Start-C2LabChild "$RepoRoot\services\integration" $node @(
-      "--import","tsx","$RepoRoot\services\integration\src\testing\live\serve-c2-instruction-scope-lab.mts"
-    ) @{ C2_LAB_SECRETS = $Secrets; C2_LAB_ROLE = $r.role; C2_LAB_PORT = "$($r.port)" } $r.id $r.port
-    $negProcs += $neg
-  }
-  # 负角色 DECIDE 探针（HTTP→各固定 port）完成后落入 finally
+function Wait-C2LabChild([Diagnostics.Process]$Proc) {
+  $ms = [math]::Max(0, [int]($Deadline - [datetime]::UtcNow).TotalMilliseconds)
+  if (-not $Proc.WaitForExit($ms)) { throw "child wait exceeded proposalDeadlineUtc" }
+  return $Proc.ExitCode
 }
-finally {
-  $rows = @(Get-Content $PidFile -Raw | ConvertFrom-Json)
-  foreach ($row in ($rows | Sort-Object { switch ($_.identity) {
-      "vite-ui" {0}; "drop-proxy" {1}; "nurse-lab" {2}; "admin-lab" {3};
-      "foreign-doctor-lab" {4}; "probe" {5}; "doctor-lab" {6}; "seed" {7}; default {8}
-    } })) {
-    $p = Get-Process -Id $row.pid -ErrorAction SilentlyContinue
-    if (-not $p) { continue }
-    if ($p.Path -ne $row.fileName -and $p.Path -ne $node) { continue } # identity 不匹配则不杀
-    if ($row.runId -ne $RunId) { continue }
-    Stop-Process -Id $row.pid -ErrorAction SilentlyContinue  # 不用 -Force 杀非本回执进程
+
+function Stop-C2LabChildIfOwned($row, [Diagnostics.Process]$Handle) {
+  # 优先用持有句柄；否则 Get-Process -Id
+  $live = if ($Handle -and -not $Handle.HasExited) { $Handle } else { Get-Process -Id $row.pid -EA SilentlyContinue }
+  if (-not $live) { return }
+  $pathOk = ($live.Path -eq $row.fileName)
+  $startOk = ($live.StartTime.ToUniversalTime().ToString("o") -eq $row.osStartTimeUtc)
+  $cwdOk = $true  # 若 OS 暴露 CommandLine：须含每个 expected argv 片段且 WorkingDirectory 记录=$row.workDir
+  if ($env:C2_LAB_VERIFY_CMDLINE -eq "1") {
+    $cmd = (Get-CimInstance Win32_Process -Filter "ProcessId=$($row.pid)").CommandLine
+    foreach ($a in $row.args) { if ($cmd -notlike "*$a*") { $cwdOk = $false } }
   }
-  # 保留 $Evidence；不重试；不复用 $RunDir
+  if ($row.runId -ne $RunId -or -not $pathOk -or -not $startOk -or -not $cwdOk) { return } # PID 复用/不符 → 不杀
+  $live.Kill(); $live.WaitForExit(5000)
 }
+
+# … seed/doctor/proxy/vite/probe/neg 调用同前序身份列表；Wait-C2LabChild 用于 seed/probe …
+# finally：逆序 vite→proxy→neg→probe→doctor→seed，对每行 Stop-C2LabChildIfOwned；保留 evidence；不重试不复用 execRoot
 ```
 
-`vite.c2-instruction-scope-lab.config.ts`：`proxy["/api"].target="http://127.0.0.1:3410"`，rewrite 去 `/api`。  
-live TSX：挂载生产 `InstructionOriginMappingPanel`；**不** mock `fetch`。
+保持：Hidden、`Environment.Clear`+白名单、每孩子立即 PidFile 回执、负角色独立端口、医生不重启。  
+`vite`：绝对 `node.exe` + 绝对 `vite.js`（不用 corepack）。
 
 ## 4. F04 故障与 UI 识别（单一确定契约）
 
-### 4.0 医生 loopback 收据观察（proxy **无** PG secret）
+### 4.0 医生 loopback 收据观察（proxy **无** PG secret；F04 规范化 payload）
 
-仅在 `serve-c2-instruction-scope-lab.mts`（已允许文件）注册 test-only 路由，**不**进生产 `server.ts`：
+仅在 `serve-c2-instruction-scope-lab.mts` 注册 test-only：  
+`POST http://127.0.0.1:3411/v1/testing/c2-lab/receipt-observation/verify`  
+timeout = `fault.observationTimeoutMs`（2000）。
 
-`POST http://127.0.0.1:3411/v1/testing/c2-lab/receipt-observation/verify`
-
-请求（proxy 在持有已转发 body 后调用；timeout **2000ms**）：
+请求：
 
 ```json
 {
   "runId": "<frozen>",
-  "tenantId": "ten-c2-lab",
-  "clinicId": "cli-c2-lab",
   "family": "ORIGIN_MAPPING",
   "operationId": "<Idempotency-Key>",
+  "rawBodySha256": "<sha256 of exact HTTP body bytes for replay equality only>",
   "requestBody": { }
 }
 ```
 
-`family` 白名单仅 `ORIGIN_MAPPING` | `CLINICAL_SCOPE`。  
-服务端：校验 `runId/tenantId/clinicId` 与进程冻结配置完全一致；用域内既有 `hashClinicInstructionOriginMappingPayload` / scope 对应 hash 对 `requestBody` 算 `payloadHash`；只跑固定 SQL（无任意 query/路径/角色覆盖）：
+**禁止**请求内覆盖 tenant/clinic（忽略 body 内若有的 tenant 字段）。服务端只用冻结配置的 `tenantId`/`clinicId`/`runId`。
 
-- ORIGIN_MAPPING → `clinic_instruction_origin_mapping_operation_receipt` 且 `action='DECIDE_ORIGIN_MAPPING'`；并读 `clinic_instruction_origin_mapping` 的 `status,revision,correlation_id`（按 instruction_id from body）。  
-- CLINICAL_SCOPE → `..._clinical_scope_operation_receipt` 且 `action='DECIDE_CLINICAL_SCOPE'`；并读 scope 表 `status,revision,mapping_revision,correlation_id`。
+**步骤（与 store 一致，禁止对 raw HTTP body 直接 hash 当 receipt）：**
 
-成功响应（**禁止** `result_json` / 密钥 / 患者字段）：
+1. Schema 校验 `requestBody` 形状（对齐 route decide body：mapping 的 `knowledgeReleaseId,instructionId,decision,expectedRevision` + CONFIRM 时 `sourceId,versionId,contentSha256`；REVOKE 时后三者缺省按 store 传入 `null`。scope：`decision,expectedRevision` + CONFIRM 时 `expectedMappingRevision,expectedInstructionStructuredContentSha256,expectedReviewedBy,expectedReviewedAt,indicationIcd10Codes`；REVOKE 时后列 `null`）。失败 → `ok:false`，不查库。  
+2. **ORIGIN_MAPPING**（同 `clinic-instruction-origin-mapping-store.ts` L683–694）：
 
-```json
-{
-  "ok": true,
-  "runId": "...",
-  "tenantId": "ten-c2-lab",
-  "clinicId": "cli-c2-lab",
-  "family": "ORIGIN_MAPPING",
-  "operationId": "...",
-  "action": "DECIDE_ORIGIN_MAPPING",
-  "payloadHash": "<64-hex>",
-  "count": 1,
-  "status": "BOUND",
-  "revision": 1,
-  "correlationId": "..."
-}
+```ts
+const payload = clinicInstructionOriginMappingOperationPayload({
+  tenantId: frozen.tenantId,       // 冻结配置
+  clinicId: frozen.clinicId,
+  knowledgeReleaseId,
+  instructionId,
+  decision,                        // CONFIRM|REVOKE
+  expectedRevision,
+  sourceId,                        // CONFIRM: string; REVOKE: null
+  versionId,                       // 同上
+  contentSha256,                   // 同上
+});
+// payload 字段顺序/内容由 domain L269–291 固定，并注入 catalogKind=PLATFORM_PRODUCT_INSTRUCTION
+const payloadHash = hashClinicInstructionOriginMappingPayload(payload);
 ```
 
-`count≠1`、hash 不匹配、超时、run 不符 → `ok:false`；proxy **fail-closed**，不丢弃响应、不重试、不伪造 commit。
+3. **CLINICAL_SCOPE**（同 store L1152–1167）：
+
+```ts
+const payload = clinicProductInstructionClinicalScopeOperationPayload({
+  tenantId: frozen.tenantId,
+  clinicId: frozen.clinicId,
+  knowledgeReleaseId,
+  instructionId,
+  decision,
+  expectedRevision,
+  expectedMappingRevision,                         // CONFIRM: number; REVOKE: null
+  expectedInstructionStructuredContentSha256,      // CONFIRM: string; REVOKE: null
+  expectedReviewedBy,                              // CONFIRM: string; REVOKE: null
+  expectedReviewedAt,                              // CONFIRM: string; REVOKE: null
+  indicationIcd10Codes,                            // CONFIRM: string[]; REVOKE: null
+});
+// domain L253–281：若 indicationIcd10Codes 非 null，内部 normalizeScopeIndicationCodes
+// （trim+UPPER+去空+Set+sort，L187–194）；为 null 则保持 null
+const payloadHash = hashClinicProductInstructionClinicalScopePayload(payload);
+```
+
+4. 固定 SQL：按 `operationId`+`action`（`DECIDE_ORIGIN_MAPPING` / `DECIDE_CLINICAL_SCOPE`）读 receipt 的 `payload_hash` 与 count；再读当前投影 `status,revision[,mapping_revision],correlation_id`。无任意 SQL。  
+5. 成功当且仅当：`count===1` 且库中 `payload_hash===payloadHash`（步骤 2/3）。`rawBodySha256` **只**存证/同字节重试比对，**不得**与 `payload_hash` 相等断言。  
+6. 响应仅：`{ ok, runId, tenantId, clinicId, family, operationId, action, payloadHash, count, status, revision, correlationId }`（禁 `result_json`/密钥）。失败/超时 → proxy fail-closed，不丢下游、不重试、不伪造。
 
 ### 4.1 Mapping A503（上游已提交 + 观察通过后才丢下游一次）
 
@@ -460,4 +459,4 @@ Probe 只直连 `127.0.0.1:3411`，不经 3410 proxy。
 最多：`CONNECTED_TRANSPORT_SYNTHETIC_PRINCIPAL_LOCAL_PG`。  
 不是 full E2E / 真实 OIDC / 源许可 / 医师签收 / V1 / 生产验收。  
 失败只停本 run `$PidFile` 内 identity 校验通过的孩子；保留 evidence；不重试、不复用 runId。  
-**ACI0490 普通设计 3 轮已用尽**；若仍 FAIL 只保留报告交裁决，**不再自动续修**；0488/0489 业务额度仍 0。
+ACI0490 普通设计 3 轮 + owner 额外设计 1 轮均已用尽；若仍 FAIL 只保留报告交裁决，**不得再修**；0488/0489 业务额度仍 0。
