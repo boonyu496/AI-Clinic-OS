@@ -2987,6 +2987,35 @@ h2 {
   gap: var(--clinic-space-4);
 }
 
+/* ACI-0489: shrink/wrap InstructionOriginMappingPanel in home-aside and harness. */
+.instruction-origin-mapping-panel {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.instruction-origin-mapping-panel :where(label, fieldset, details, dl, div, p) {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.instruction-origin-mapping-panel label {
+  display: block;
+}
+
+.instruction-origin-mapping-panel select {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.instruction-origin-mapping-panel :where(p, label, legend, summary, dd, dt) {
+  overflow-wrap: anywhere;
+}
+
 .ai-summary-card {
   background: var(--clinic-color-ai-background);
   border-color: var(--clinic-color-ai-border);

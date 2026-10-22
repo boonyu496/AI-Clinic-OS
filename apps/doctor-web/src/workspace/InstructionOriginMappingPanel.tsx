@@ -677,7 +677,10 @@ export function InstructionOriginMappingPanel() {
   }
 
   return (
-    <section aria-label="说明书来源映射与临床适用范围">
+    <section
+      className="instruction-origin-mapping-panel"
+      aria-label="说明书来源映射与临床适用范围"
+    >
       <h3>说明书来源映射与临床适用范围</h3>
       <p>
         明确选择知识发布批次、诊所说明书与平台产品版本后确认来源映射，再勾选已审适应证确认适用范围。映射、纳入与适用范围均不独立启用临床候选建议；clinicalSuggestionsEnabled
