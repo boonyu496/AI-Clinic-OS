@@ -374,3 +374,8 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 - ACI-0411 R6-R11 软件后继：复用既有R6合同/认证/采集器和运维草案，只修实际包的限定导入及异常收尾；DRAFT / AWAITING_INDEPENDENT_REVIEW，未执行ERP。见 [ADR-055](./adr/ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md) 的 R6-R11 追加段。
 
 - [ACI-0412 整体测试版本与录音接线后继](governance/ACI-0412-OVERALL-TEST-VERSION.md)：DRAFT；复用0362/0396/411，精确统一测试版本与历史录音API安全恢复；新软件待独立复核，不是发布或现场验收。
+
+- [领域术语](../CONTEXT.md)：平台来源核验、诊所临床纳入和患者当次确认是三件不同的事。
+- [已签收版本冻结规则](governance/ACI-0312-ACCEPTED-RELEASE-FREEZE-RULES.md)：已接受版本保持不可变，后续变更走新的受控后继。
+- [本机磁盘布局](governance/LOCAL-DEV-DISK-LAYOUT.md)：这台 Windows 主机的主仓库、副本和缓存位置。
+- [ADR058 平台来源核验与诊所临床纳入](adr/ADR-058-PLATFORM-SOURCE-VERIFICATION-AND-CLINIC-ADOPTION.md)、[ACI0481 职责合同](governance/ACI-0481-SOURCE-REVIEW-AND-CLINIC-ADOPTION.md)：来源核验不代替本诊所医师确认。

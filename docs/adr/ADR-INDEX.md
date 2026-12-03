@@ -77,3 +77,9 @@
 - [ADR054 R6非快照对象披露](ADR-054-R6-NON-SNAPSHOT-OBJECTS.md)：DRAFT/ACI0411 R6-R1，ADR053后继；固定放行3张Frappe MyISAM表与InnoDB序列语句并标“不在快照内”，合同表仍须InnoDB，不改argv/权限，整体门禁保持。
 
 - [ADR055 同一归档权限证据离线投影](ADR-055-R6-PERMISSION-EVIDENCE-PROJECTION.md)：DRAFT/ACI0411 R6-R2，ADR054后继；同一归档离线读DocPerm/DocShare/Server Script，只出计数与承诺，不新run，整体门禁保持。
+
+- [ADR056 平台药品参考与诊所调用](ADR-056-PLATFORM-DRUG-REFERENCE-CALL.md)：所有者 2026-10-20 指示的策略切片。药品身份保存一份，诊所调用时留下诊所、医师和就诊；诊所用法不写回平台行。不改 0048，不发布 ACTIVE，不共享患者、处方或库存。
+
+- [ADR-057 平台通用知识与诊所私有知识](ADR-057-PLATFORM-AND-CLINIC-KNOWLEDGE.md)：所有者方向决定；后继实现待核，替代ADR-056平台仅身份范围。
+
+- [ADR-058：平台来源核验与诊所临床纳入分开](ADR-058-PLATFORM-SOURCE-VERIFICATION-AND-CLINIC-ADOPTION.md) — DRAFT后继合同，owner职责方向已收到，代码/独立复核未完成。

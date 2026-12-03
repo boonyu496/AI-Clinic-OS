@@ -20,6 +20,7 @@
 | `codex@vm`         | Codex CLI       | VM 虚拟机 |
 | `antigravity@host` | Antigravity     | 主机      |
 | `cursor@host`      | Cursor          | 主机      |
+| `museai@reviewer` | Muse AI | 独立隔离复核环境（ACI-0364 owner指定） |
 
 - 主机与 VM **共享同一份磁盘工作树**（同一个仓库目录）。因此任何时刻对该工作树的改动会被所有工具立即看到，冲突风险来自"同时改动"，而不是"同步延迟"。
 - 新增 AI 或改变运行位置时，先在本表登记统一身份，再开始工作。
@@ -163,6 +164,7 @@
 - [ ] 读 `AGENTS.md` + 本总纲 + 当前 Task 交接 + `AI-HANDOFF.md` 最后一条。
 - [ ] 领取的任务能映射到交付计划的工作包；只做一个子工作项。
 - [ ] 在锁文件写：身份、任务、允许路径、起始 SHA、状态改 `ACTIVE`。
+- [ ] 若要新建隔离副本或 worktree，位置符合第 12 节；不在 C 盘或用户配置目录新建完整仓库。
 
 **离岗前**（每个 AI 必做）：
 
@@ -172,17 +174,30 @@
 - [ ] 追加 `AI-HANDOFF.md`（含 AI 身份，只追加）；更新 Task 交接。
 - [ ] 锁文件状态改回 `FREE`，写清下一步与下一个可领取任务。
 
+## 12. 本机磁盘（避免副本再次堆满 C 盘）
+
+新的隔离副本和 worktree MUST 放在 `E:\Clinic-Work`，测试缓存 MUST 放在 D 盘，主仓库保持 `D:\chengxu\Clinic Management System`。MUST NOT 在 `C:\Temp` 或用户配置目录新建完整仓库。清理时 MUST NOT 跟随 `node_modules` 联接。路径、余量、保留名单和允许清理的类别只以 [`LOCAL-DEV-DISK-LAYOUT.md`](./LOCAL-DEV-DISK-LAYOUT.md) 为准，本节约不重复。
+
+独立复核的检出目录服从该布局，不再使用 `C:\Temp\clinic-*` 作为新副本位置。`C:\Temp\ai-clinic-os-handoff.md` 仍只作为交接快照。
+
 ## 相关文档
 
 - 宪法：[`AGENTS.md`](../../AGENTS.md)
 - 在岗锁：[`AI-ONDUTY.md`](../../AI-ONDUTY.md)
 - 独立复核协议规范：[`INDEPENDENT-REVIEW-PROTOCOL.md`](./INDEPENDENT-REVIEW-PROTOCOL.md)
+- 本机开发磁盘布局：[LOCAL-DEV-DISK-LAYOUT.md](./LOCAL-DEV-DISK-LAYOUT.md)
 - 交接协议细则：[`HANDOFF-PROTOCOL.md`](./HANDOFF-PROTOCOL.md)
 - 任务执行协议：[`TASK-EXECUTION-PROTOCOL.md`](./TASK-EXECUTION-PROTOCOL.md)
 - 下一步路线图：[`NEXT-TASK-ROADMAP.md`](./NEXT-TASK-ROADMAP.md)
 - 环境与验证命令：[`.clinerules/02-environment-and-commands.md`](../../.clinerules/02-environment-and-commands.md)
 - 角色/工作项治理：[`.agents/README.md`](../../.agents/README.md)
 
+
+## Codex/Muse 当前委托补充（2026-10-11T19:14:04.547552+08:00）
+
+见 [标准驱动协作制度第11项](./CODEX-MUSE-STANDARDS-COLLABORATION-2026-10-11.md)：Codex必须核验Muse的复核结论及反证处理；此核验不替代非实施者最终复核，不允许单方面解除阻断。原Candidate/VR/AP、临床安全及证据门禁保持。
+
+
 ## 2026-10-12 owner补充：本地/GitHub多agent同步
 
-用户明确要求同时对齐本机Antigravity/Cursor/Copilot与GitHub Muse/Pax/Grok bot等协作进展。遵循已有单一本地在岗锁与主体分离；每次开工/交付按工单、完整SHA、报告ID关联两端，区分开发/复核/签收/同步/合并/部署，以增量回执去重。候选/证据变更必须新后继；远端bot仅潜在参与者，不自行新增权限。统一状态和待办见[ACI0377](./ACI-0377-COORDINATION-AND-CLOSEOUT.md)，远端执行入口沿用Issue6，不另建派工主线。
+用户明确要求对齐本机Antigravity/Cursor/Copilot与GitHub Muse/Pax/Grok bot等协作。遵循既有单本地锁与主体分离；开工/交付按工单、完整SHA、报告ID关联两端，区分开发/复核/签收/同步/合并/部署，以增量回执去重。潜在远端bot不自动赋权；唯一远端入口Issue6，状态与待办见[ACI0377](./ACI-0377-COORDINATION-AND-CLOSEOUT.md)，不另建主线。

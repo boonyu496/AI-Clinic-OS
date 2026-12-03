@@ -37,6 +37,10 @@ tools/knowledge-ingestion/data/processed/*.json
 .agents-v2-backup-20260817/
 .p0-note-draft-backup/
 .p0-note-draft-frontend-backup/
+# Local identity documents. Do not commit certificate scans.
+医师资格证1.jpg
+医师资格证2.jpg
+
 # Local secrets, database artifacts and temporary files
 *.db
 *.sqlite

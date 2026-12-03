@@ -29,7 +29,7 @@
 ### 步骤 2：在干净隔离目录检出 exact SHA
 
 - **严禁在脏的共享工作树直接切换分支或修改候选代码**。
-- 在独立的临时干净目录（例如系统临时目录 `C:\Temp\clinic-aciXXXX-review-<short_sha>`）执行全新 clone 或 worktree，检出 exact SHA（detached HEAD）。
+- 在独立的干净目录检出 exact SHA（detached HEAD）。新副本放在 `E:\Clinic-Work\candidates` 或 `E:\Clinic-Work\worktrees`，用 [`LOCAL-DEV-DISK-LAYOUT.md`](./LOCAL-DEV-DISK-LAYOUT.md) 的入口创建。不得再把新的完整副本放到 `C:\Temp` 或用户配置目录。历史证据中的旧 `C:\Temp\clinic-*` 路径只代表当时的取证位置。
 - 运行 `git rev-parse HEAD` 确认当前检出的 commit 与候选 SHA 100% 一致。
 - 运行 `git log -1 --pretty=format:"%P"` 确认父提交与要求一致。
 - 运行 `git diff --check <parent_sha>..HEAD` 确保无代码空白符/冲突标记问题。

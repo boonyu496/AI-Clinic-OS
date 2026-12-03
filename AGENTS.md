@@ -138,6 +138,13 @@ These rules apply to the entire repository. They are enforcement rules, not opti
 
 ## Change discipline and truthful delivery
 
+### Accepted-version freeze and release inclusion (owner instruction, 2026-10-07)
+
+- Final accepted candidates, tags, scoped behavior/contracts, evidence, rule/knowledge snapshots, and released artifacts MUST be immutable. A change MUST use an authorized WorkItem and a new reviewed successor version; preserve the original and link the successor. Shared files are not permanently uneditable, but accepted behavior MUST NOT change without this record.
+- Every formal release MUST include all currently accepted mandatory functions in its approved scope, using the accepted version or an explicitly approved successor. Missing inclusion or version drift blocks completion of that release scope. Record any pending release with an owner, reason, and target batch; an AI MUST NOT silently omit or hide an accepted function.
+- Build from a clean exact integrated candidate and bind a release manifest to source/tree, static asset hashes, actual runtime image/artifact hashes, migrations, non-secret configuration versions, knowledge/rule versions, approvals, and rollback evidence. MUST NOT overwrite old releases, build directly from a mixed dirty worktree, patch running dist without a governed successor, or reuse a stale source-revision as proof.
+- Freeze does not waive patient-safety, independent review, clinical cosign, source licensing, or deployment authorization. Historical acceptance/runtime conflicts MUST be reconciled rather than relabeled as verified. Full operational rules and pending technical enforcement are in [ACI-0312-ACCEPTED-RELEASE-FREEZE-RULES.md](docs/governance/ACI-0312-ACCEPTED-RELEASE-FREEZE-RULES.md).
+
 - Make the smallest safe change. Do not combine unrelated refactors, formatting, broad renames, or architecture changes with a feature/fix, and preserve user work already present in the worktree.
 - Do not use destructive Git/file operations, overwrite `.env`, remove migrations, or bulk-delete user files without explicit authorization. Do not replace a surgical fix with a module rewrite unless the existing structure cannot be fixed safely and that conclusion is documented.
 - Stubs may exist only when explicit, gated out of production, and tracked. A TODO, mock, static response, or permissive fallback MUST NOT masquerade as a production implementation for prescribing, allergy/safety, inventory, payment, audit, or another medical/operational core path.
@@ -147,6 +154,7 @@ These rules apply to the entire repository. They are enforcement rules, not opti
 ## 多 AI 轮流开发（在岗锁与协作）
 
 - 本项目由多个 AI 工具轮流开发（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`），共用同一份工作树。协作总纲为 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`，所有工具专属指令文件只作入口指针，不重复定义规则。
+- 本机新的隔离副本和缓存位置不在本文件展开。MUST 遵守协作总纲第 12 节和 `docs/governance/LOCAL-DEV-DISK-LAYOUT.md`。不得在 `C:\Temp` 或用户配置目录新建完整仓库副本。
 - **一次只有一个 AI 在岗。** 开工前 MUST 读取根目录 `AI-ONDUTY.md`：状态为 `FREE`（或已按总纲第 2.1 节接管过期锁）才能修改代码；状态为 `ACTIVE` 且非本身份时，只做只读分析或停止，不并行修改同一工作树。
 - 上岗后在 `AI-ONDUTY.md` 填写统一身份（`工具@主机`）、当前主线任务、允许修改路径、起始 SHA，并把状态改为 `ACTIVE`；离岗时改回 `FREE` 并写清下一步。
 - 当前该做什么只能来自唯一真相链（`AI-ONDUTY.md` → 受控工单与交接 → `NEXT-TASK-ROADMAP.md` → 交付计划），任务须映射到交付计划工作包，MUST NOT 自行发明范围。
